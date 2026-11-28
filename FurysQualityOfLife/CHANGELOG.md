@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 0.6.2
+- **Fury's Command Center tile** (optional, starts turned off): one light for anything that needs you, from the features you turned on: a queue waiting for you to accept, no fishing bait left, worn gear that isn't locked.
+- **Fury's Command Center isn't installed?** A small panel beside this addon's window says what it is and how to get it: in Minion, search for Fury's Command Center, or open its ESOUI page or copy the link. It shows only while the window is open and never pops up by itself. "Don't show again" hides it in every Fury addon.
+- **More from Fury** now lists Fury's Command Center.
+
 ## 0.6.1
 - **Fury's Addons Menu is now optional.** This addon no longer needs it to load. With it installed you still get the Fury sidebar, `/fury` and the title-bar icons; without it everything else works the same. Fury's Addons Menu is being replaced by Fury's Command Center soon.
 
