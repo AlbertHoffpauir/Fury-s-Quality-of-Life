@@ -3,6 +3,7 @@
 --   queue alert on:           a group finder queue is waiting for you to accept
 --   fishing alert or bait on: no bait left in your bag
 --   lock buttons on:          something you are wearing is not locked
+-- A second tile, "Combat log on", lights while the game's combat log records.
 -- The Command Center counts it every few seconds. Without it installed, nothing here runs.
 local QOL = FurysQualityOfLife
 if not FurysCommandCenter then return end
@@ -60,5 +61,23 @@ CC:RegisterTile({
         return table.concat(list, "; ")
     end,
     tip = "One light for anything in this addon that needs you, from the features you turned on: a queue waiting for you to accept (queue alert), no bait left (fishing alert or right bait), and worn gear that isn't locked (lock buttons). Click to open the settings.",
+    open = function() QOL.OpenSettings() end,
+})
+
+CC:RegisterTile({
+    id = "FurysQualityOfLife.combatLog",
+    addon = ADDON,
+    name = "Combat log on",
+    glyph = "EsoUI/Art/MainMenu/menuBar_journal_up.dds",
+    order = 20,
+    count = function()
+        if IsEncounterLogEnabled() then return 1, "good" end
+        return 0
+    end,
+    line = function()
+        if IsEncounterLogEnabled() then return "The combat log is recording" end
+        return "The combat log is off"
+    end,
+    tip = "Lights while the game's combat log (/encounterlog) is recording, however it was started. Click to open the settings, where Combat log on/off turns it off.",
     open = function() QOL.OpenSettings() end,
 })

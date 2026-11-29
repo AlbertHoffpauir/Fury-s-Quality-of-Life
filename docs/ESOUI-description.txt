@@ -4,15 +4,15 @@
 [LIST]
 [*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
 [*][COLOR="#B4B0D8"]Works alongside [B]FCO ItemSaver[/B] by Baertram and [B]Item Saver[/B] by Randactyl: what they protect is left alone. Neither is needed.[/COLOR]
+[*][COLOR="#B4B0D8"]Ideas from these addons, with thanks to their authors (our code is written from scratch): [URL="https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html"]DungeonOrder[/URL] by KrykiZZ (Dungeon Finder A to Z), [URL="https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html"]Easy Stalking[/URL] by muh (combat log on autopilot), [URL="https://www.esoui.com/downloads/info2589-GroupUserID.html"]Group User ID[/URL] by @Jarva and @Masteroshi430 (@names in groups), [URL="https://www.esoui.com/downloads/info3085-LockpickNotifier.html"]Lockpick Notifier[/URL] by Rednas (chest callout), [B]Who Pulled[/B] by @Duesentrieb (who pulled), [URL="https://www.esoui.com/downloads/info3938-FancyActionBar.html"]Fancy Action Bar+[/URL] by Incanus, dack_janiels, nogetrandom and andy.s (both bars), [URL="https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html"]Armory Style Manager[/URL] by @CyberOnEso, @Dekakaruk and loosej (armory style), [URL="https://www.esoui.com/downloads/info3217-AutoBind.html"]AutoBind[/URL] by ShinyBones (bind for the Set Collection), and [URL="https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html"]Advanced Game Settings[/URL] by @code65536 (hidden game settings).[/COLOR]
 [*][COLOR="#B4B0D8"]Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.[/COLOR]
 [*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
 [/LIST][/QUOTE]
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Quality of Life[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]Small comforts for everyday play. Turn on only what you want.[/I][/COLOR][/SIZE][/CENTER]
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5126-FurysAddonsMenu.html"]Addons Menu[/URL][/SIZE][/CENTER]
 
-[QUOTE][COLOR="#5CC2FF"][B]New:[/B][/COLOR] [URL="https://www.esoui.com/downloads/info5131.html"][B]Fury's Command Center[/B][/URL] is out (optional): a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each. In Minion, search for Fury's Command Center. Fury's Addons Menu is retired: you can uninstall it.[/QUOTE]
 [B]Tired of clicking forty items into the deconstruct slot one by one, or of staring at a bobber?[/B] This addon collects small comforts like that. Each one is a switch on the settings page, and you turn on only the ones you want.
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]Headline comfort: Select all when you deconstruct[/B][/COLOR][/SIZE]
 A [B]Select all[/B] button next to the big item slot puts every item of the list you are looking at into the slot with one click. It leaves your locked, set and researchable items alone, and it only selects: you still press Deconstruct yourself.[/QUOTE]
@@ -22,9 +22,7 @@ A [B]Select all[/B] button next to the big item slot puts every item of the list
 [*][COLOR="#A08CFF"][B]Careful to begin with.[/B][/COLOR]  Set items, gear you can still research, crafted gear, Armory gear and anything better than Superior (blue) are left out until you allow them.
 [*][COLOR="#A08CFF"][B]Locks are respected.[/B][/COLOR]  Items you locked in the game are never selected. Neither are items FCO ItemSaver or Item Saver protect, if you use one of them.
 [/LIST]
-[B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you). Without it, this addon will not load.
-
-[B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] shows this addon's counts on its strip and a card in its window.
+[B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]First steps[/B][/COLOR][/FONT][/SIZE]
 [LIST=1]
@@ -92,14 +90,83 @@ When the dungeon finder, a battleground queue or another group finder queue asks
 [*]It locks what is worn at that moment. After you change gear, click it again.
 [/LIST]
 
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Dungeon Finder A to Z[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Two switches. Both start turned off.[/I][/COLOR]
+[LIST]
+[*][B]Dungeons in A to Z order:[/B] the normal and veteran dungeon lists of the Dungeon Finder in A to Z order, by the game's own names, so it works in every language. Random dungeon stays at the top.
+[*][B]DLC dungeons in gold:[/B] dungeons that come with a DLC or chapter stand out in gold.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Combat log on autopilot[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]One switch per place. All start turned off.[/I][/COLOR]
+The game's own combat log ([FONT="Courier New"][B]/encounterlog[/B][/FONT]) writes every hit, heal and buff of a fight to Documents\Elder Scrolls Online\live\Logs\Encounter.log, for combat log websites. Pick the places: group dungeons, trials, arenas, the Endless Archive, houses, battlegrounds, Cyrodiil, Imperial City. The log turns on when you arrive and off again when you leave.
+[LIST]
+[*]Only a log this addon started is turned off. A log you started yourself is left alone.
+[*][B]Normal or veteran:[/B] group dungeons, trials and arenas each have their own choice: both, veteran only, or normal only.
+[*][B]When you arrive:[/B] Automatically, or Ask each time (a small pop-up asks "Start the combat log here?").
+[*][B]LOG marker:[/B] a small movable marker on screen while the log records.
+[*][FONT="Courier New"][B]/qol log[/B][/FONT] and a key turn it on or off by hand. The game's own "Appear anonymous" setting is there too.
+[*]The file grows fast, hundreds of MB over an evening of trials. Delete old logs now and then.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]@names in the group window[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Three switches. All start turned off.[/I][/COLOR]
+Shows @names instead of character names in the [B]group window[/B], the [B]leaderboards[/B] and the [B]Emperor list[/B]. Hover a name to see the character name.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Chest and heavy sack callout[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Two switches. Both start turned off.[/I][/COLOR]
+Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send it, or Escape to drop it. Only while you are in a group, and never while you are already typing.
+[LIST]
+[*][B]Chests:[/B] when you finish picking a chest's lock in a group dungeon or trial, the box opens with "Chest found (Advanced)". It waits for the lockpicking screen to close. Its own switch adds chests in delves and out in the world.
+[*][B]Heavy sacks:[/B] when your crosshair lands on a Heavy Sack, the box opens with "Heavy sack here". Needs the game in English.
+[*]Change both texts in the settings. In the chest text, %s is the lock: Simple, Intermediate, Advanced or Master.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Who pulled[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
+In group dungeons, trials and arenas, one line in your own chat window says which group member went into combat first. Nobody else sees it. It can also flash on screen, or go in the group chat box for you to send. The game doesn't tell addons what other players hit, so it is a good guess, not a referee.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Both bars[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
+[LIST]
+[*]Our own action bar in two rows: your front bar on top, your back bar under it, and a green arrow at the bar you are on.
+[*]Your quickslot on the left, and both ultimates on the right, front on top and back under it.
+[*]Every slot shows how long its effect has left. Each ultimate can show your ultimate points: green when you have enough for it, yellow at 90%, red below.
+[*]The bar you are not on is dimmed, ultimate included. Key labels, the quickslot and points with cost each have their own switch. Move it and size it in the settings, and hide the game's own action bar if you like.
+[*]It only shows: your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Armory style[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
+[LIST]
+[*]The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving a build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet. Your title and group finder role have their own switches.
+[*]Loading the build puts them back one at a time, waiting until the game confirms each one, and never in combat. A pet or mount you can't use where you are (a house, Cyrodiil) goes back when you next arrive where you can.
+[*]The title is saved by its name, so unlocking a new title can't change it. Nothing is added to the armory screen: a chat line says what was saved or put back, and [FONT="Courier New"][B]/qol styles[/B][/FONT] lists what each build keeps.
+[*]Its own switch shows "Last loaded:" with the build's icon and name at the top of the armory screen (keyboard mode): the build you last loaded or saved on this character, since the game doesn't say which one you have on.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Bind for the Set Collection[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
+[LIST]
+[*]Gear that binds when equipped only goes into your Set Collection once it is bound. One click (settings button, key or [FONT="Courier New"][B]/qol bind[/B][/FONT]) binds every such piece in your bag you haven't collected yet, after a pop-up that says how many.
+[*]Locked and stolen items are left alone, and so are items looted in a group that can still be traded. Only the lowest quality of each piece is bound, and nothing better than Epic unless you change it.
+[*]Bound items can't be traded or sold to other players any more. "Bind when looted" does it as new pieces land in your bag, without asking.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Hidden game settings[/B][/COLOR][/FONT][/SIZE]
+A few of the game's own settings that its menus don't show: the frame rate limit (takes full effect after logging out to character select), skipping the logos at start-up, detail texture maps and the game language (asks first, then reloads the UI). They are saved by the game for every character and stay as you set them even without this addon. Nothing changes until you change it.
+
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Settings, commands and keys[/B][/COLOR][/FONT][/SIZE]
 [B]Settings:[/B] the gear on the Start here page, Settings > Addons > Fury's Quality of Life, or [FONT="Courier New"][B]/qol settings[/B][/FONT].
-[B]Key:[/B] Controls > Keybindings > Fury's Quality of Life has keys for Select all, Lock what I'm wearing and Unlock what I'm wearing. They start unbound.
+[B]Key:[/B] Controls > Keybindings > Fury's Quality of Life has keys for Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off and Bind set pieces. They start unbound.
 [LIST]
 [*][FONT="Courier New"][B]/qol[/B][/FONT] open or close the Start here page
 [*][FONT="Courier New"][B]/qol settings[/B][/FONT] the settings page
 [*][FONT="Courier New"][B]/qol select[/B][/FONT] Select all on the deconstruct screen you have open
 [*][FONT="Courier New"][B]/qol lock[/B][/FONT] and [FONT="Courier New"][B]/qol unlock[/B][/FONT] lock or unlock everything you are wearing
+[*][FONT="Courier New"][B]/qol log[/B][/FONT] turn the combat log on or off
+[*][FONT="Courier New"][B]/qol bind[/B][/FONT] bind your uncollected set pieces (asks first)
+[*][FONT="Courier New"][B]/qol styles[/B][/FONT] list the look saved with each armory build
 [*][FONT="Courier New"][B]/qol help[/B][/FONT] list the commands
 [*][FONT="Courier New"][B]/furyqol[/B][/FONT] does the same, in case another addon uses /qol
 [/LIST]
@@ -120,13 +187,18 @@ No. It tells you a fish is on the line; you press your interact key.
 [B]Do I need FCO ItemSaver?[/B]
 No. If you use it, what it protects from deconstruction is left alone. Without it, the game's own item lock does the job.
 
+[B]Does it send chat for me?[/B]
+No. Addons can't. The chest, heavy sack and who-pulled callouts only fill the group chat box; you press Enter.
+
+[B]I use DungeonOrder, Armory Style Manager, AutoBind or one of the others. Do I need both?[/B]
+No. Turn the matching switch on here and the other addon off, so the two don't get in each other's way.
+
 [B]What comes next?[/B]
 More small comforts, each with its own switch that starts turned off. Ideas are welcome in the comments.
 
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]
-[*][URL="https://www.esoui.com/downloads/info5131.html"][B]Fury's Command Center[/B][/URL]: a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
 [*][URL="https://www.esoui.com/downloads/info5063.html"][B]Fury's Guild Toolset[/B][/URL]: an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
 [*][URL="https://www.esoui.com/downloads/info5078.html"][B]Fury's Character Tracker[/B][/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 [*][URL="https://www.esoui.com/downloads/info5099.html"][B]Fury's Inventory Ledger[/B][/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
@@ -138,4 +210,4 @@ All free here on ESOUI and in Minion.
 Bug reports and ideas are welcome in the comments.
 Source code: [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life"]GitHub[/URL]
 
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5126-FurysAddonsMenu.html"]Addons Menu[/URL][/SIZE][/CENTER]
