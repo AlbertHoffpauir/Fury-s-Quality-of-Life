@@ -38,6 +38,48 @@ local function Seconds(ms)
 end
 
 ------------------------------------------------------------------------------
+-- Hover tips: our own slots show the tip of the skill under the mouse, the same tip the
+-- game's own buttons show.
+------------------------------------------------------------------------------
+local shownTip
+local OnMoveStop
+
+local function HideTip()
+    if shownTip then ClearTooltip(shownTip) end
+    shownTip = nil
+end
+
+local function ShowTip(slot)
+    HideTip()
+    if IsInGamepadPreferredMode() then return end
+    if slot.isQuick then
+        local index = GetCurrentQuickslot()
+        local wheel = HOTBAR_CATEGORY_QUICKSLOT_WHEEL
+        if not index or GetSlotType(index, wheel) == ACTION_TYPE_NOTHING then return end
+        InitializeTooltip(ItemTooltip, slot.control, BOTTOM, 0, -5, TOP)
+        ItemTooltip:SetAction(index, wheel)
+        shownTip = ItemTooltip
+        return
+    end
+    if not IsSlotUsed(slot.index, slot.bar) then return end
+    -- the game's own way (it knows scribed skills too); if it has nothing, the plain skill tip
+    local hotbar = ACTION_BAR_ASSIGNMENT_MANAGER:GetHotbar(slot.bar)
+    local slotData = hotbar and hotbar:GetSlotData(slot.index)
+    local tooltip = slotData and slotData:GetKeyboardTooltipControl()
+    if tooltip then
+        InitializeTooltip(tooltip, slot.control, BOTTOM, 0, -5, TOP)
+        slotData:SetKeyboardTooltip(tooltip)
+        shownTip = tooltip
+        return
+    end
+    local abilityId = GetSlotBoundId(slot.index, slot.bar)
+    if not abilityId or abilityId == 0 then return end
+    InitializeTooltip(AbilityTooltip, slot.control, BOTTOM, 0, -5, TOP)
+    AbilityTooltip:SetAbilityId(abilityId)
+    shownTip = AbilityTooltip
+end
+
+------------------------------------------------------------------------------
 -- Building the bar
 ------------------------------------------------------------------------------
 local function MakeSlot(name, x, y)
@@ -65,6 +107,22 @@ local function MakeSlot(name, x, y)
     slot.number:SetFont("$(BOLD_FONT)|" .. NUMBER_SIZE .. "|thick-outline")
     slot.number:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -3, 0)
     slot.number:SetDrawLevel(5)
+    slot.control:SetHandler("OnMouseEnter", function() ShowTip(slot) end)
+    slot.control:SetHandler("OnMouseExit", HideTip)
+    -- the slots take the mouse for their tips, so while "Move the action bar" is on a drag
+    -- that starts on a slot moves the whole bar
+    slot.control:SetHandler("OnMouseDown", function(_, button)
+        if button == MOUSE_BUTTON_INDEX_LEFT and QOL.SV().barMove then
+            HideTip()
+            win:StartMoving()
+        end
+    end)
+    slot.control:SetHandler("OnMouseUp", function(_, button)
+        if button == MOUSE_BUTTON_INDEX_LEFT and QOL.SV().barMove then
+            win:StopMovingOrResizing()
+            OnMoveStop()
+        end
+    end)
     return slot
 end
 
@@ -78,7 +136,7 @@ local function KeyLabel(name, slot, action)
     return label
 end
 
-local function OnMoveStop()
+OnMoveStop = function()
     local sv = QOL.SV()
     local x, y = win:GetCenter()
     local cx = GuiRoot:GetCenter()
@@ -96,6 +154,7 @@ local function Make()
     body:SetAnchorFill(win)
 
     quick = MakeSlot(PREFIX .. "Quick", 0, zo_floor((SIZE + GAP) / 2))
+    quick.isQuick = true
     quick.key = KeyLabel(PREFIX .. "Quick", quick, "ACTION_BUTTON_9")
 
     arrow = WINDOW_MANAGER:CreateControl(PREFIX .. "Arrow", body, CT_TEXTURE)
@@ -109,9 +168,11 @@ local function Make()
         for i = 1, 5 do
             local slot = MakeSlot(PREFIX .. r .. "_" .. i, skillsX + (i - 1) * (SIZE + GAP), y)
             if r == 2 then slot.key = KeyLabel(PREFIX .. r .. "_" .. i, slot, "ACTION_BUTTON_" .. (FIRST + i - 1)) end
+            slot.index, slot.bar = FIRST + i - 1, BARS[r]
             rows[r][i] = slot
         end
         rows[r].ult = MakeSlot(PREFIX .. r .. "_Ult", ultX, y)
+        rows[r].ult.index, rows[r].ult.bar = ULT, BARS[r]
     end
     -- the points on the two ultimates are 75% of the normal number size
     for r = 1, 2 do rows[r].ult.number:SetFont("$(BOLD_FONT)|" .. ULT_NUMBER_SIZE .. "|thick-outline") end
@@ -223,9 +284,45 @@ local function RefreshQuickslot()
     end
 end
 
+-- The game's own buttons, so a hidden game bar can't show its hover tips through ours.
+local function GameButtons()
+    local list = {}
+    for _, bar in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
+        for index = FIRST, ULT do
+            local button = ZO_ActionBar_GetButton(index, bar)
+            if button then list[#list + 1] = button end
+        end
+    end
+    local quickButton = ZO_ActionBar_GetButton(nil, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
+    if quickButton then list[#list + 1] = quickButton end
+    return list
+end
+
+-- Every part of the game's bar that answers the mouse (skill buttons, the weapon swap button
+-- and the rest), remembered the first time so they can be given back as they were.
+local gameMouse = {}
+
+local function SetGameMouse(control, hide)
+    -- some of the game's bar parts have empty child slots, so skip those
+    if not control then return end
+    if gameMouse[control] == nil then gameMouse[control] = control:IsMouseEnabled() end
+    if gameMouse[control] then control:SetMouseEnabled(not hide) end
+    for i = 1, control:GetNumChildren() do
+        local child = control:GetChild(i)
+        if child then SetGameMouse(child, hide) end
+    end
+end
+
 local function HideGameBar(hide)
     -- the game fades its own bar in and out, so this is set again on every refresh
-    if ZO_ActionBar1 then ZO_ActionBar1:SetAlpha(hide and 0 or 1) end
+    if ZO_ActionBar1 then
+        ZO_ActionBar1:SetAlpha(hide and 0 or 1)
+        -- invisible parts still answer the mouse (and show their tips through ours)
+        SetGameMouse(ZO_ActionBar1, hide)
+    end
+    for _, button in ipairs(GameButtons()) do
+        if button.button then SetGameMouse(button.button, hide) end
+    end
 end
 
 local function Refresh()
@@ -275,6 +372,12 @@ function QOL.RefreshActionBars()
     win:SetScale((sv.barScale or 100) / 100)
     win:SetMovable(sv.barMove)
     win:SetMouseEnabled(sv.barMove)
+    -- hover tips on our slots, always (while moving, a drag on a slot moves the bar)
+    quick.control:SetMouseEnabled(true)
+    for r = 1, 2 do
+        for i = 1, 5 do rows[r][i].control:SetMouseEnabled(true) end
+        rows[r].ult.control:SetMouseEnabled(true)
+    end
     body:SetHidden(false)
     quick.control:SetHidden(not sv.barQuickslot)
     -- the game shows and hides key labels itself when you rebind, so ours fade instead

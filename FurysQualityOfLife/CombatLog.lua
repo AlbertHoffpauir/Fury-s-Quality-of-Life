@@ -18,6 +18,19 @@ local MARKER_WATCH = QOL.name .. "LogMarkerWatch"   -- the game has no event for
 -- Arenas by zone id: Dragonstar, Maelstrom, Blackrose Prison, Vateshran Hollows.
 local ARENA_ZONES = { [635] = true, [677] = true, [1082] = true, [1227] = true }
 
+-- Trials by zone id: Hel Ra, Aetherian Archive, Sanctum Ophidia, Maw of Lorkhaj, Halls of
+-- Fabrication, Asylum Sanctorium, Cloudrest, Sunspire, Kyne's Aegis, Rockgrove, Dreadsail Reef,
+-- Sanity's Edge, Lucent Citadel, Ossein Cage. A newer trial is still caught by the game's raid id.
+local TRIAL_ZONES = {
+    [636] = true, [638] = true, [639] = true, [725] = true, [975] = true, [1000] = true, [1051] = true,
+    [1121] = true, [1196] = true, [1263] = true, [1344] = true, [1427] = true, [1478] = true, [1548] = true,
+}
+
+-- In a trial? The zone, not the group: a group of four or fewer isn't a "raid" group.
+local function InTrial(zoneId)
+    return TRIAL_ZONES[zoneId] or GetCurrentParticipatingRaidId() ~= 0
+end
+
 -- The kinds of places, in the order of the settings: { saved switch, words }.
 QOL.LOG_PLACES = {
     { "logDungeons", "group dungeons" },
@@ -43,8 +56,9 @@ local function PlaceSwitch()
     if IsInImperialCity() then return "logIC" end
     if IsInCyrodiil() then return "logCyrodiil" end
     if IsInstanceEndlessDungeon() then return "logEndless" end
-    if ARENA_ZONES[GetZoneId(GetUnitZoneIndex("player"))] then return "logArenas" end
-    if IsPlayerInRaid() then return "logTrials" end
+    local zoneId = GetZoneId(GetUnitZoneIndex("player"))
+    if ARENA_ZONES[zoneId] then return "logArenas" end
+    if InTrial(zoneId) then return "logTrials" end
     if GetCurrentZoneDungeonDifficulty() ~= DUNGEON_DIFFICULTY_NONE then return "logDungeons" end
     return nil
 end

@@ -1,5 +1,20 @@
 # Fury's Quality of Life changelog
 
+## 0.6.18
+- **Combat log:** trials are found by the place you are in, not by your group. Before, a trial with a group of four or fewer (or alone) counted as a dungeon, so "Log in trials" did nothing there.
+
+## 0.6.17
+- **Both bars:** fixes the Lua error at login that came with 0.6.16.
+
+## 0.6.16
+- **Both bars:** with the game's action bar hidden, none of its parts answer the mouse any more, so the weapon swap button's tip no longer shows over the first skill.
+
+## 0.6.15
+- **Both bars:** hover tips also show while "Move the action bar" is on; dragging a slot still moves the bar.
+
+## 0.6.14
+- **Both bars:** hovering a slot shows that slot's own tip. Before, the game's hidden bar underneath answered the mouse, so the tip could belong to the slot next to it. With "Hide the game's action bar" on, the game's buttons no longer answer the mouse at all.
+
 ## 0.6.13
 - **Both bars:** the bar you are not on really is dimmed now (in 0.6.12 the "can't use" check undid the dimming).
 
