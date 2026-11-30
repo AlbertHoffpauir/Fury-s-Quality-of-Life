@@ -4,14 +4,14 @@
 [LIST]
 [*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
 [*][COLOR="#B4B0D8"]Works alongside [B]FCO ItemSaver[/B] by Baertram and [B]Item Saver[/B] by Randactyl: what they protect is left alone. Neither is needed.[/COLOR]
-[*][COLOR="#B4B0D8"]Ideas from these addons, with thanks to their authors (our code is written from scratch): [URL="https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html"]DungeonOrder[/URL] by KrykiZZ (Dungeon Finder A to Z), [URL="https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html"]Easy Stalking[/URL] by muh (combat log on autopilot), [URL="https://www.esoui.com/downloads/info2589-GroupUserID.html"]Group User ID[/URL] by @Jarva and @Masteroshi430 (@names in groups), [URL="https://www.esoui.com/downloads/info3085-LockpickNotifier.html"]Lockpick Notifier[/URL] by Rednas (chest callout), [B]Who Pulled[/B] by @Duesentrieb (who pulled), [URL="https://www.esoui.com/downloads/info3938-FancyActionBar.html"]Fancy Action Bar+[/URL] by Incanus, dack_janiels, nogetrandom and andy.s (both bars), [URL="https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html"]Armory Style Manager[/URL] by @CyberOnEso, @Dekakaruk and loosej (armory style), [URL="https://www.esoui.com/downloads/info3217-AutoBind.html"]AutoBind[/URL] by ShinyBones (bind for the Set Collection), and [URL="https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html"]Advanced Game Settings[/URL] by @code65536 (hidden game settings).[/COLOR]
+[*][COLOR="#B4B0D8"]Ideas from these addons, with thanks to their authors (our code is written from scratch): [URL="https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html"]DungeonOrder[/URL] by KrykiZZ (Dungeon Finder A to Z), [URL="https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html"]Easy Stalking[/URL] by muh (combat log on autopilot), [URL="https://www.esoui.com/downloads/info2589-GroupUserID.html"]Group User ID[/URL] by @Jarva and @Masteroshi430 (@names in groups), [URL="https://www.esoui.com/downloads/info3085-LockpickNotifier.html"]Lockpick Notifier[/URL] by Rednas (chest callout), [B]Who Pulled[/B] by @Duesentrieb (who pulled), [URL="https://www.esoui.com/downloads/info3938-FancyActionBar.html"]Fancy Action Bar+[/URL] by Incanus, dack_janiels, nogetrandom and andy.s (both bars and crux on skills), [URL="https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html"]Combat Metronome[/URL] by Darianopolis and barny (stack tracker), [URL="https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html"]Armory Style Manager[/URL] by @CyberOnEso, @Dekakaruk and loosej (armory style, saved-look icons and build lock), [URL="https://www.esoui.com/downloads/info3217-AutoBind.html"]AutoBind[/URL] by ShinyBones (bind for the Set Collection), and [URL="https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html"]Advanced Game Settings[/URL] by @code65536 (hidden game settings).[/COLOR]
 [*][COLOR="#B4B0D8"]Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.[/COLOR]
 [*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
 [/LIST][/QUOTE]
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Quality of Life[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]Small comforts for everyday play. Turn on only what you want.[/I][/COLOR][/SIZE][/CENTER]
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5126-FurysAddonsMenu.html"]Addons Menu[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
 
 [B]Tired of clicking forty items into the deconstruct slot one by one, or of staring at a bobber?[/B] This addon collects small comforts like that. Each one is a switch on the settings page, and you turn on only the ones you want.
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]Headline comfort: Select all when you deconstruct[/B][/COLOR][/SIZE]
@@ -136,13 +136,29 @@ In group dungeons, trials and arenas, one line in your own chat window says whic
 [*]It only shows: your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first.
 [/LIST]
 
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Crux on skills[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
+For Arcanists: the number of crux you have (1 to 3), bottom right on every slotted skill that uses crux, such as Fatecarver and Remedy Cascade, on the game's action bar and on Both bars. Green at 3.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Stack tracker[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
+[LIST]
+[*]A small row for each class stack you turn on: Arcanist crux, Sorcerer Bound Armaments, Dragonknight Molten Whip (Seething Fury), Nightblade Grim Focus and its morphs, Necromancer Flame Skull and its morphs, and Warden Fetcher Infection.
+[*]Each row has a box per stack that lights up with the skill's icon, filling in from the bottom as the stack comes in, framed gold when they are all full. A row shows while its skill is slotted on either bar, or while you have stacks.
+[*]Its own switches add the time left as a number, a timer bar, a warning when the stacks are about to run out (red, pulsing, and a sound if you like), a pulse or a sound when they are full, and only in combat. Move it and size it in the settings.
+[/LIST]
+
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Armory style[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
 [LIST]
 [*]The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving a build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet. Your title and group finder role have their own switches.
 [*]Loading the build puts them back one at a time, waiting until the game confirms each one, and never in combat. A pet or mount you can't use where you are (a house, Cyrodiil) goes back when you next arrive where you can.
-[*]The title is saved by its name, so unlocking a new title can't change it. Nothing is added to the armory screen: a chat line says what was saved or put back, and [FONT="Courier New"][B]/qol styles[/B][/FONT] lists what each build keeps.
-[*]Its own switch shows "Last loaded:" with the build's icon and name at the top of the armory screen (keyboard mode): the build you last loaded or saved on this character, since the game doesn't say which one you have on.
+[*]The title is saved by its name, so unlocking a new title can't change it. A chat line says what was saved or put back, and [FONT="Courier New"][B]/qol styles[/B][/FONT] lists what each build keeps.
+[*]With its own switch, small icons at the right of the open build's header on the armory screen show what that build keeps (hover one for its name and the saved title).
+[*]With its own switch, a lock next to the open build's arrow keeps that build from being saved over by accident (Save is greyed out); loading still works.
+[*]With its own switch, "Sort:" at the top right of the armory screen lists your builds in the game's order, by name, first saved, last saved, last loaded or group role. Only the list order changes; the game keeps no dates for builds, so the times count from the first save or load with it on.
+[*]With its own switch, "Suggest a name" in the armory's build settings window fills in a short name from the build's role (Tank, Heal, DPS), the classes its skills come from (Arc, DK, NB, Sorc, Plar, Den, Necro) and up to three gear sets by their common nicknames, for example "Tank Arc/DK/NB Null/Spat/Slime", cut down to fit the game's name limit.
+[*]Its own switch shows "Current build:" with the build's icon and name at the top of the armory screen (keyboard mode): the build whose skills on both bars and gear match what you have on now, or UNK when none does.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Bind for the Set Collection[/B][/COLOR][/FONT][/SIZE]
@@ -199,10 +215,12 @@ More small comforts, each with its own switch that starts turned off. Ideas are 
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]
+[*][URL="https://www.esoui.com/downloads/info5131.html"][B]Fury's Command Center[/B][/URL]: a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
 [*][URL="https://www.esoui.com/downloads/info5063.html"][B]Fury's Guild Toolset[/B][/URL]: an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
 [*][URL="https://www.esoui.com/downloads/info5078.html"][B]Fury's Character Tracker[/B][/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 [*][URL="https://www.esoui.com/downloads/info5099.html"][B]Fury's Inventory Ledger[/B][/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
 [*][URL="https://www.esoui.com/downloads/info5106.html"][B]Fury's Account Sync[/B][/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
+[*][URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"][B]Fury's Tank Tools[/B][/URL]: for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, a page with your mitigation against the caps, and a full breakdown of every fight you can save.
 [/LIST]
 All free here on ESOUI and in Minion.
 
@@ -210,4 +228,4 @@ All free here on ESOUI and in Minion.
 Bug reports and ideas are welcome in the comments.
 Source code: [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life"]GitHub[/URL]
 
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5126-FurysAddonsMenu.html"]Addons Menu[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]

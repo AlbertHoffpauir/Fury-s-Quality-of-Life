@@ -235,7 +235,10 @@ local function RefreshSkills(r, bar, active)
         local used = IsSlotUsed(index, bar)
         ShowIcon(slot, used and GetSlotTexture(index, bar) or nil, active, used and Unusable(index, bar, active, false))
         ShowTimer(slot, used and GetActionSlotEffectTimeRemaining(index, bar) or 0)
-        slot.number:SetHidden(true)
+        -- the crux count on skills that use crux (Crux.lua), else nothing
+        local abilityId = 0
+        if used and GetSlotType(index, bar) == ACTION_TYPE_ABILITY then abilityId = GetSlotBoundId(index, bar) end
+        QOL.ShowCrux(slot.number, abilityId)
     end
 end
 
