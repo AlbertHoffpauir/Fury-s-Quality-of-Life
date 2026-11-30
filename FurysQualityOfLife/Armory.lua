@@ -323,7 +323,7 @@ local function MakeParts(control)
         if locks[buildIndex] then locks[buildIndex] = nil else locks[buildIndex] = true end
         PlaySound(SOUNDS.DEFAULT_CLICK)
         RefreshEntry(control)
-        if ARMORY_KEYBOARD then KEYBIND_STRIP:UpdateKeybindButtonGroup(ARMORY_KEYBOARD.keybindStripDescriptor) end
+        KEYBIND_STRIP:UpdateKeybindButtonGroup(ARMORY_KEYBOARD.keybindStripDescriptor)
         QOL.Theme.ShowTip(p.lock, p.lockTip())
     end)
     p.lockTip = function()
@@ -451,7 +451,6 @@ RefreshEntry = function(control)
 end
 
 RefreshEntries = function()
-    if not ARMORY_KEYBOARD or not ARMORY_KEYBOARD.list then return end
     for _, control in ipairs(ARMORY_KEYBOARD.list.activeControls or {}) do
         if control.championBar then RefreshEntry(control) end   -- only the open (expanded) build
     end
@@ -513,7 +512,7 @@ end
 
 local function SortList(scrollToSelected)
     local sv = QOL.SV()
-    if not sv.armorySort or not ARMORY_KEYBOARD or not ARMORY_KEYBOARD.list then return end
+    if not sv.armorySort then return end
     local key = SortInfo().key
     if key == "game" then return end
     local list = ARMORY_KEYBOARD.list
@@ -776,7 +775,7 @@ local screenHooked = false
 
 -- Hooks the armory screen once, the first time either switch is on.
 local function HookScreen()
-    if screenHooked or not ARMORY_KEYBOARD or not ZO_ARMORY_MANAGER then return end
+    if screenHooked then return end
     screenHooked = true
     SecurePostHook(ARMORY_KEYBOARD, "RefreshBuilds", OnBuildsRefreshed)
 
@@ -809,7 +808,7 @@ local function RefreshScreen()
     if sv.armoryNames then MakeNameLink() end
     if nameLink then nameLink:SetHidden(not sv.armoryNames) end
     RefreshSortLabel()
-    if ARMORY_KEYBOARD and ARMORY_KEYBOARD_FRAGMENT and ARMORY_KEYBOARD_FRAGMENT:IsShowing() then
+    if ARMORY_KEYBOARD_FRAGMENT:IsShowing() then
         ARMORY_KEYBOARD:RefreshBuilds()   -- the game's refresh; our hook sorts and adds our parts
     else
         RefreshEntries()
@@ -989,7 +988,7 @@ function QOL.RefreshArmory()
     if sv.armoryStyle then
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
     end
-    if sv.armoryLoaded and not fragmentHooked and ARMORY_KEYBOARD_FRAGMENT then
+    if sv.armoryLoaded and not fragmentHooked then
         fragmentHooked = true
         ARMORY_KEYBOARD_FRAGMENT:RegisterCallback("StateChange", OnArmoryShown)
     end

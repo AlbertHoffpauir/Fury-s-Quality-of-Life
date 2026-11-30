@@ -318,11 +318,9 @@ end
 
 local function HideGameBar(hide)
     -- the game fades its own bar in and out, so this is set again on every refresh
-    if ZO_ActionBar1 then
-        ZO_ActionBar1:SetAlpha(hide and 0 or 1)
-        -- invisible parts still answer the mouse (and show their tips through ours)
-        SetGameMouse(ZO_ActionBar1, hide)
-    end
+    ZO_ActionBar1:SetAlpha(hide and 0 or 1)
+    -- invisible parts still answer the mouse (and show their tips through ours)
+    SetGameMouse(ZO_ActionBar1, hide)
     for _, button in ipairs(GameButtons()) do
         if button.button then SetGameMouse(button.button, hide) end
     end

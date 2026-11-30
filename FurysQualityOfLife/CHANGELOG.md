@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 1.0.1
+- **ESOUI rules:** removed checks that asked whether the game's own windows (action bar, armory, Dungeon Finder, group list, leaderboards, emperor list) exist before using them. They always exist, and ESOUI's addon checker flags such checks. Nothing you see changes.
+
 ## 1.0.0
 - **Version 1.0.0.** The version number now starts at 1. Everything from the 0.6.19 to 0.6.30 builds below is in this release.
 
