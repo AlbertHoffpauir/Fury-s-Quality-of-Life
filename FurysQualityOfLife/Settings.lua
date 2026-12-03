@@ -12,7 +12,9 @@ local function Switch(field, name, tooltip, refresh)
         QOL.SV()[field] = value
         if refresh then refresh() end
     end
-    return { type = "checkbox", name = name, tooltip = tooltip, getFunc = Get, setFunc = Set, default = false }
+    -- 1.0.20: the @name switches start turned on; every other switch starts turned off
+    local default = field == "groupNames" or field == "boardNames" or field == "emperorNames"
+    return { type = "checkbox", name = name, tooltip = tooltip, getFunc = Get, setFunc = Set, default = default }
 end
 
 local function GetSound() return QOL.SV().fishSound end
@@ -24,22 +26,10 @@ local function SetQueueSound(value) QOL.SV().queueSound = value end
 local function GetQuality() return QOL.SV().maxQuality end
 local function SetQuality(value) QOL.SV().maxQuality = value end
 
--- Puts each feature's settings in its own box that opens and closes: every header and the
--- controls under it become one LibAddonMenu submenu. What comes before the first header stays open.
+-- Every feature sits in its own box that opens and closes. 1.0.17: done by the shared file
+-- (Theme.lua, T.Boxes), which also sorts the boxes A to Z.
 local function Boxes(options)
-    local boxed, box = {}, nil
-    for _, option in ipairs(options) do
-        if option.type == "header" then
-            box = { type = "submenu", name = option.name, controls = {},
-                    tooltip = "Click to show or hide the " .. option.name .. " settings." }
-            boxed[#boxed + 1] = box
-        elseif box then
-            box.controls[#box.controls + 1] = option
-        else
-            boxed[#boxed + 1] = option
-        end
-    end
-    return boxed
+    return QOL.Theme.Boxes(options)
 end
 
 function QOL.InitSettings()
@@ -211,13 +201,13 @@ function QOL.InitSettings()
         { type = "header", name = "@names in the group window" },
         { type = "description",
           text = "Shows @names instead of character names. Hover a name to see the character name. These ignore the game's own name setting." },
-        Switch("groupNames", "@names in the group window", "The group window (Group menu) shows each member's @name. Starts turned off.", QOL.RefreshGroupNames),
-        Switch("boardNames", "@names in the leaderboards", "The leaderboards (trials, arenas, Endless Archive, battlegrounds, Tales of Tribute, Cyrodiil) show @names. Starts turned off.", QOL.RefreshGroupNames),
-        Switch("emperorNames", "@names in the Emperor list", "The Alliance War Emperor list shows @names. Starts turned off.", QOL.RefreshGroupNames),
+        Switch("groupNames", "@names in the group window", "The group window (Group menu) shows each member's @name. Starts turned on.", QOL.RefreshGroupNames),
+        Switch("boardNames", "@names in the leaderboards", "The leaderboards (trials, arenas, Endless Archive, battlegrounds, Tales of Tribute, Cyrodiil) show @names. Starts turned on.", QOL.RefreshGroupNames),
+        Switch("emperorNames", "@names in the Emperor list", "The Alliance War Emperor list shows @names. Starts turned on.", QOL.RefreshGroupNames),
 
         { type = "header", name = "Chest and heavy sack callout" },
         { type = "description",
-          text = "Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send, or Escape to drop it. Only while you are in a group, and never while you are already typing." },
+          text = "Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send, or Escape to drop it. Only while you are in a group, never while you are already typing, and never in the middle of a fight." },
         Switch("chestCallout", "Chest callout",
             "When you finish picking a chest's lock in a group dungeon or trial, the group chat box opens with \"Chest found (Advanced)\". It waits for the lockpicking screen to close. Starts turned off.", QOL.RefreshCallouts),
         Switch("chestOverland", "Chests outside dungeons too",
@@ -228,7 +218,7 @@ function QOL.InitSettings()
           setFunc = function(value) QOL.SV().chestText = value end,
           default = "Chest found (%s)" },
         Switch("sackCallout", "Heavy sack callout",
-            "When your crosshair lands on a Heavy Sack while you are in a group, the group chat box opens with \"Heavy sack here\". Once per sack. Reads the English name, so it needs the game in English. Starts turned off.", QOL.RefreshCallouts),
+            "When your crosshair lands on a Heavy Sack while you are in a group, the group chat box opens with \"Heavy sack here\". Once per sack (the spot is remembered until your next loading screen), and not while you are in combat. Reads the English name, so it needs the game in English. Starts turned off.", QOL.RefreshCallouts),
         { type = "editbox", name = "Heavy sack text",
           tooltip = "What the heavy sack callout puts in the chat box.",
           getFunc = function() return QOL.SV().sackText end,
@@ -244,7 +234,7 @@ function QOL.InitSettings()
         Switch("pullFlash", "Flash it on screen",
             "Only matters when Who pulled is on. Also flashes the line across the screen, without a sound. Starts turned off."),
         Switch("pullShare", "Put it in the group chat box",
-            "Only matters when Who pulled is on. Also puts the line in the group chat box, for you to send with Enter or drop with Escape. Careful: in groups of strangers it can start arguments. Starts turned off."),
+            "Only matters when Who pulled is on. Also puts the line in the group chat box once the fight is over, for you to send with Enter or drop with Escape. It never opens the chat box while the group is fighting. Careful: in groups of strangers it can start arguments. Starts turned off."),
 
         { type = "header", name = "Both bars" },
         { type = "description",
@@ -319,10 +309,12 @@ function QOL.InitSettings()
             "Only matters when Save my look is on. Also saves and puts back your title. It is saved by its name, so unlocking a new title can't change it. Starts turned off."),
         Switch("armoryRole", "The group finder role too",
             "Only matters when Save my look is on. Also saves and puts back your group finder role (tank, healer or damage). Starts turned off."),
+        Switch("armorySkillStyles", "Skill styles too",
+            "Only matters when Save my look is on. Also saves the skill style (or no style) on each skill slotted on both bars, and puts them back when you load the build. Builds saved before you turn this on need saving once more. Starts turned off."),
         Switch("armoryLoaded", "Current build on the armory screen",
             "Shows \"Current build:\" with the icon and name of the build you have on now, at the top of the armory screen. It compares your skills on both bars and your gear (the very same items) with each build; champion points are not compared. If none matches, for example after you changed a skill or a piece of gear by hand, it says UNK. Keyboard mode only. Works without Save my look. Starts turned off.", QOL.RefreshArmory),
         Switch("armoryShowLook", "Show the saved look on the armory screen",
-            "Small icons at the right of the open build's header show what it keeps: costume, hat, mount, pet, personality and the rest, plus the group finder role. Hover an icon for its name and the saved title. Keyboard mode only. Needs Save my look to have something to show. Starts turned off.", QOL.RefreshArmory),
+            "Small icons at the right of the open build's header show what it keeps: costume, hat, mount, pet, personality and the rest, plus the group finder role and skill styles. Hover an icon for its name and the saved title. Keyboard mode only. Needs Save my look to have something to show. Starts turned off.", QOL.RefreshArmory),
         Switch("armoryLock", "Lock button for armory builds",
             "Adds a lock next to the open build's arrow on the armory screen. Click it to lock that build: Save is greyed out for it so you can't overwrite it by accident; loading still works. Locks are per character. Turning this switch off lifts every lock (they come back if you turn it on again). Works without Save my look. Starts turned off.", QOL.RefreshArmory),
         Switch("armorySort", "Sort the armory builds",
@@ -350,10 +342,107 @@ function QOL.InitSettings()
           default = ITEM_FUNCTIONAL_QUALITY_ARTIFACT },
         Switch("bindOnLoot", "Bind when looted",
             "Binds new uncollected set pieces as they land in your bag, without asking. Only the same pieces the button would bind, and of the same piece only one. Starts turned off.", QOL.RefreshBind),
+
+        { type = "header", name = "Food" },
+        { type = "description", title = "What it does",
+          text = "Auto eat eats the same food again before its buff runs out. It finds the food in your bag that gives the buff you have, " ..
+                 "like Wizard's Wardrobe does, so there is nothing to set up. Addons can only use items outside combat, so it eats when the fight is over. " ..
+                 "With LibFoodDrinkBuff installed (in Minion, search for LibFoodDrinkBuff) it knows nearly every food and drink; without it, only the foods it saw you eat." },
+        Switch("foodEat", "Auto eat",
+            "When your food or drink buff has the minutes below or less left, the same food is eaten again from your bag. With no buff at all, it eats the food this character ate last. Never in combat or while dead. A chat line says what it ate, or that the food ran out. Starts turned off. If you use Wizard's Wardrobe, turn off its own food option so only one of them eats.", QOL.RefreshFood),
+        { type = "slider", name = "Eat again with this many minutes left",
+          tooltip = "Auto eat eats again once the buff has this many minutes or less left. A bigger number means it is less likely to run out in a long fight.",
+          min = 1, max = 30, step = 1,
+          getFunc = function() return QOL.SV().foodMinutes end,
+          setFunc = function(value) QOL.SV().foodMinutes = value end,
+          disabled = function() return not QOL.SV().foodEat end,
+          default = 5 },
+        { type = "dropdown", name = "Where to eat",
+          tooltip = "Instances: group dungeons, trials, arenas, the Endless Archive and battlegrounds. Everywhere: it keeps a food buff up wherever you are.",
+          choices = { "Instances only", "Everywhere" }, choicesValues = { "instance", "always" },
+          getFunc = function() return QOL.SV().foodWhere end,
+          setFunc = function(value) QOL.SV().foodWhere = value end,
+          disabled = function() return not QOL.SV().foodEat end,
+          default = "instance" },
+        { type = "description", title = "Warning", text = "A short flash and a chat line when you arrive without food, and again every few minutes until you eat." },
+        Switch("foodWarn", "No food warning",
+            "When you arrive in a group dungeon, trial, arena, the Endless Archive or a battleground without a food or drink buff, \"No food buff!\" flashes for a second with the sound below, and a chat line says so. With Auto eat on, it first gets a few seconds to eat. Starts turned off.", QOL.RefreshFood),
+        { type = "dropdown", name = "No food warning sound",
+          tooltip = "The sound the no food warning plays. Pick No sound for the flash alone.",
+          choices = soundNames, choicesValues = soundKeys,
+          getFunc = function() return QOL.SV().foodWarnSound end,
+          setFunc = function(value) QOL.SV().foodWarnSound = value end,
+          default = "NEW_NOTIFICATION" },
+        { type = "slider", name = "Warn again every this many minutes",
+          tooltip = "While you still have no food buff, the warning comes back this often until you eat or leave the place. Never in a fight or while dead: it waits until the fight is over. 0 warns only once, when you arrive.",
+          min = 0, max = 15, step = 1,
+          getFunc = function() return QOL.SV().foodWarnRepeat end,
+          setFunc = function(value) QOL.SV().foodWarnRepeat = value end,
+          disabled = function() return not QOL.SV().foodWarn end,
+          default = 3 },
+        { type = "button", name = "Try the warning",
+          tooltip = "Plays the sound and shows the flash once. Close the settings to see the flash on the game world.",
+          func = function() QOL.NoFoodAlert() end },
+
+        { type = "header", name = "Auto repair" },
+        { type = "description", title = "What it does",
+          text = "Repairs the gear you have on with repair kits from your bag when a piece drops to the durability you pick. " ..
+                 "A Crown Repair Kit repairs everything you have on at once; the ordinary kits repair one piece each. Group repair kits are never used. " ..
+                 "It waits while you are in combat or dead." },
+        Switch("repairKits", "Auto repair with repair kits",
+            "When a piece of gear you have on drops to the durability below, it is repaired with a kit from your bag: of the ordinary kits, the cheapest one that brings it back to 100%. A chat line says what was repaired and how many kits are left. Starts turned off. If you use Wizard's Wardrobe or PersonalAssistant, turn off their own repair-kit option so only one of them repairs.", QOL.RefreshRepair),
+        { type = "slider", name = "Repair at this durability (%)",
+          tooltip = "A piece is repaired once its durability is at or below this. Gear at 0% gives none of its armor or stats.",
+          min = 1, max = 99, step = 1,
+          getFunc = function() return QOL.SV().repairAt end,
+          setFunc = function(value) QOL.SV().repairAt = value end,
+          disabled = function() return not QOL.SV().repairKits end,
+          default = 25 },
+        Switch("repairCrownFirst", "Crown Repair Kits first",
+            "On: a Crown Repair Kit (from the Crown Store) is used first, repairing everything you have on at once. Off: Crown Repair Kits are used only when your ordinary kits are gone. Starts turned off."),
+        Switch("repairBag", "Gear in your bag too",
+            "Also repairs damaged gear in your backpack (for example gear you took off) once it is at or below the durability above, with ordinary kits. A Crown Repair Kit only repairs what you have on. Uses up kits on spare gear, so leave it off if kits are scarce. Needs Auto repair on. Starts turned off.", QOL.RefreshRepair),
+        { type = "dropdown", name = "Where to repair",
+          tooltip = "Instances: group dungeons, trials, arenas, the Endless Archive and battlegrounds. Everywhere: wherever you are.",
+          choices = { "Instances only", "Everywhere" }, choicesValues = { "instance", "always" },
+          getFunc = function() return QOL.SV().repairWhere end,
+          setFunc = function(value) QOL.SV().repairWhere = value end,
+          disabled = function() return not QOL.SV().repairKits end,
+          default = "instance" },
+        { type = "description", title = "At merchants", text = "Repair with gold instead of kits when you talk to a merchant." },
+        Switch("repairMerchant", "Repair at merchants",
+            "When you talk to a merchant who repairs, everything you have on and everything in your bag is repaired for gold, at any durability, and a chat line says what it cost. Works with or without Auto repair. If you can't afford it, a chat line says so and nothing is repaired. Starts turned off. If you use Wizard's Wardrobe or PersonalAssistant, turn off their merchant repair so only one of them pays.", QOL.RefreshRepair),
+        { type = "description", title = "Warning", text = "A short flash and a chat line when you are out of repair kits." },
+        Switch("repairWarn", "Out of kits warning",
+            "When gear needs a repair and you have no kits left, or you arrive in a group dungeon, trial, arena, the Endless Archive or a battleground with no kits at all, \"Out of repair kits!\" flashes for a second with the sound below, and a chat line says so. Said once, until you have kits again or change zones. Needs Auto repair on. Starts turned off."),
+        { type = "dropdown", name = "Out of kits warning sound",
+          tooltip = "The sound the out of kits warning plays. Pick No sound for the flash alone.",
+          choices = soundNames, choicesValues = soundKeys,
+          getFunc = function() return QOL.SV().repairSound end,
+          setFunc = function(value) QOL.SV().repairSound = value end,
+          default = "NEW_NOTIFICATION" },
+        { type = "button", name = "Try the warning",
+          tooltip = "Plays the sound and shows the flash once. Close the settings to see the flash on the game world.",
+          func = function() QOL.OutOfKitsAlert() end },
+
+        { type = "header", name = "Pets and companions away" },
+        { type = "description", title = "What it does",
+          text = "Puts your vanity pet and your companion away when you arrive in the places below, and again if one comes out while you are there. " ..
+                 "In a full group the game only hides your companion, and it pops back out when someone drops (for example goes link dead), then taunts or hits the wrong thing. This really dismisses it, hidden or not, so it can't pop back out. It can only put away your own companion, not other players'. Pets wait until a fight is over; a companion that comes out mid-fight gets one try at once and is put away again as soon as the fight ends." },
+        Switch("petsAway", "Put my pet away",
+            "Puts your vanity pet away in the places you tick below, so it doesn't clutter the fight. A chat line says so. Starts turned off.", QOL.RefreshPets),
+        Switch("companionAway", "Put my companion away",
+            "Puts your companion away in the places you tick below, whenever it comes out. In a full group the game only hides your companion, and it pops back out when someone drops (for example goes link dead), then taunts or hits the wrong thing. This really dismisses it, hidden or not, so it can't pop back out. If one comes out during a fight, it tries at once and again as soon as the fight ends. It can only put away your own companion, not other players'. A chat line says so. Starts turned off.", QOL.RefreshPets),
+        { type = "description", title = "Where", text = "Trials is ticked to begin with; tick the others you want." },
+        (function() local o = Switch("petsTrials", "Trials", "Put them away in trials. Ticked to begin with.", QOL.RefreshPets); o.default = true; return o end)(),
+        Switch("petsDungeons", "Group dungeons", "Put them away in group dungeons, normal and veteran.", QOL.RefreshPets),
+        Switch("petsArenas", "Arenas", "Put them away in Dragonstar, Maelstrom, Blackrose Prison and Vateshran Hollows.", QOL.RefreshPets),
+        Switch("petsEndless", "Endless Archive", "Put them away in the Endless Archive.", QOL.RefreshPets),
+        { type = "description", title = "When you leave", text = "When you leave for anywhere else, the pet and companion you had out when you arrived come back out (as soon as you are somewhere they are allowed, and not in combat). One you dismissed yourself stays away." },
     }
     QOL.GameSettingsOptions(options)
     local credits = {
-        { type = "header", name = "Credits" },
+        { type = "header", name = "Credits", fixed = true },   -- 1.0.17: stays last
         { type = "description", text = QOL.CREDITS_INTRO .. "\n" .. QOL.CreditLines() },
     }
     for _, option in ipairs(credits) do options[#options + 1] = option end
@@ -361,6 +450,7 @@ function QOL.InitSettings()
     options = Boxes(options)
     QOL.Theme.MoreOptions(options)
     LAM:RegisterOptionControls("FurysQualityOfLife_Settings", options)
+    QOL.Theme.StylePanel(panel)   -- 1.0.17: glyph and Prose Antique title
 end
 
 function QOL.OpenSettings()

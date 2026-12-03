@@ -250,6 +250,7 @@ local function MakeButton(place)
     button:SetAnchor(RIGHT, slotControl, LEFT, -place.gap, -18)
     button:SetText("Select all")
     button:SetHandler("OnClicked", function() ClickSelectAll(place) end)
+    QOL.Theme.SkinButton(button)   -- 1.0.17: the Fury Night button look
     QOL.Theme.Tip(button, TipText)
     button:SetHidden(true)
     place.button = button
@@ -260,6 +261,7 @@ local function MakeButton(place)
     none:SetAnchor(TOP, button, BOTTOM, 0, 6)
     none:SetText("Select none")
     none:SetHandler("OnClicked", function() SelectNone(place) end)
+    QOL.Theme.SkinButton(none)
     QOL.Theme.Tip(none, NONE_TIP)
     none:SetHidden(true)
     place.none = none

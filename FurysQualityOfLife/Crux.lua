@@ -70,15 +70,22 @@ end
 
 -- Puts the crux count on `label` when the skill uses crux and you have some. Used by our
 -- Both bars too. Returns true when it shows.
+-- 1.0.10: the label is only touched when the number on it changes (this is asked ten times a
+-- second for every slot of the Both bars).
+local shownOn = {}        -- label -> the count it shows, 0 when hidden
+
 function QOL.ShowCrux(label, abilityId)
-    if QOL.SV().cruxCounter and count > 0 and QOL.IsCruxSkill(abilityId) then
-        label:SetText(tostring(count))
-        if count >= MAX then Paint(label, QOL.Theme.GOOD) else Paint(label, QOL.Theme.TEXT) end
-        label:SetHidden(false)
-        return true
+    local show = 0
+    if QOL.SV().cruxCounter and count > 0 and QOL.IsCruxSkill(abilityId) then show = count end
+    if shownOn[label] ~= show then
+        shownOn[label] = show
+        if show > 0 then
+            label:SetText(tostring(show))
+            if show >= MAX then Paint(label, QOL.Theme.GOOD) else Paint(label, QOL.Theme.TEXT) end
+        end
+        label:SetHidden(show == 0)
     end
-    label:SetHidden(true)
-    return false
+    return show > 0
 end
 
 local function GameLabel(button)
@@ -105,7 +112,7 @@ local function RefreshGameButtons()
             if sv.cruxCounter then
                 QOL.ShowCrux(GameLabel(button), QOL.SlotAbility(index, bar))
             elseif gameLabels[button.slot:GetName()] then
-                gameLabels[button.slot:GetName()]:SetHidden(true)
+                QOL.ShowCrux(gameLabels[button.slot:GetName()], 0)
             end
         end
     end

@@ -11,15 +11,24 @@
 --   Sacks:  when your crosshair lands on a Heavy Sack while you are in a group, the box opens
 --           with "Heavy sack here". Reads the English name, so it needs the game in English.
 -- Never while you are already typing, and once per chest or sack.
+-- 1.0.18 (Albert: "it keeps calling out the same heavy sack every time I glance at one"): a sack
+-- used to be remembered by the exact spot you stood on, and only for a minute, so one step or a
+-- look away called it out again. Now every spot where a sack was called out is remembered until
+-- the next loading screen, and a sack seen from within SACK_SAME_CM of one is the same sack.
+-- 1.0.10: never during a fight either. The chat box opening mid-fight sent your next key presses
+-- into chat instead of to your skills. A sack you look at in a fight is called out when the fight
+-- is over, if your crosshair is still (or again) on it.
 
 local QOL = FurysQualityOfLife
 
 local EVENT_NAME = QOL.name .. "Callouts"
 local SACK_UPDATE = QOL.name .. "SackWatch"
-local SACK_AGAIN_MS = 60000   -- the same sack is called out again only after a minute away
+-- You can target a sack from about 7 m on any side of it, so two looks at the same sack can be
+-- up to about 14 m apart. World positions are in centimeters.
+local SACK_SAME_CM = 1600
 
 local lockQuality = nil
-local lastSack, lastSackTime = nil, 0
+local calledSacks = {}   -- { x, y, z } of where you stood for each sack called out since the last loading screen
 
 local function InGroupContent()
     return IsPlayerInRaid() or GetCurrentZoneDungeonDifficulty() ~= DUNGEON_DIFFICULTY_NONE
@@ -54,7 +63,7 @@ local function OnLockpickDone()
     if not (InGroupContent() or sv.chestOverland) then return end
     -- the lockpicking screen is closing: open the chat box a moment later
     zo_callLater(function()
-        if not CanFill() then return end
+        if not CanFill() or IsUnitInCombat("player") then return end
         local text = sv.chestText
         if text == nil or text == "" then text = QOL.CHEST_TEXT end
         local message = string.gsub(text, "%%s", QualityWord(quality), 1)
@@ -65,22 +74,30 @@ end
 ------------------------------------------------------------------------------
 -- Heavy sacks
 ------------------------------------------------------------------------------
+local function SackAlreadyCalled(x, y, z)
+    for _, spot in ipairs(calledSacks) do
+        local dx, dy, dz = x - spot.x, y - spot.y, z - spot.z
+        if dx * dx + dy * dy + dz * dz < SACK_SAME_CM * SACK_SAME_CM then return true end
+    end
+    return false
+end
+
 local function WatchSack()
-    if not IsUnitGrouped("player") then return end
+    if not IsUnitGrouped("player") or IsUnitInCombat("player") then return end
     local _, name = GetGameCameraInteractableActionInfo()
     if name == nil or zo_strlower(name) ~= "heavy sack" then return end
-    local x, y = GetMapPlayerPosition("player")
-    local here = string.format("%d:%.2f:%.2f", GetUnitZoneIndex("player"), x, y)
-    local now = GetGameTimeMilliseconds()
-    if here == lastSack and now - lastSackTime < SACK_AGAIN_MS then
-        lastSackTime = now
-        return
-    end
+    local _, x, y, z = GetUnitRawWorldPosition("player")
+    if SackAlreadyCalled(x, y, z) then return end
     if not CanFill() then return end
-    lastSack, lastSackTime = here, now
+    calledSacks[#calledSacks + 1] = { x = x, y = y, z = z }
     local text = QOL.SV().sackText
     if text == nil or text == "" then text = QOL.SACK_TEXT end
     Fill(text)
+end
+
+-- A loading screen (new zone, new instance, a wayshrine): the sacks ahead are new ones.
+local function OnSackZoneChange()
+    calledSacks = {}
 end
 
 ------------------------------------------------------------------------------
@@ -93,6 +110,7 @@ function QOL.RefreshCallouts()
     EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_LOCKPICK_SUCCESS)
     EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_LOCKPICK_FAILED)
     EVENT_MANAGER:UnregisterForUpdate(SACK_UPDATE)
+    EVENT_MANAGER:UnregisterForEvent(SACK_UPDATE, EVENT_PLAYER_ACTIVATED)
     if sv.chestCallout then
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_BEGIN_LOCKPICK, OnBeginLockpick)
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_LOCKPICK_SUCCESS, OnLockpickDone)
@@ -100,6 +118,7 @@ function QOL.RefreshCallouts()
     end
     if sv.sackCallout then
         EVENT_MANAGER:RegisterForUpdate(SACK_UPDATE, 300, WatchSack)
+        EVENT_MANAGER:RegisterForEvent(SACK_UPDATE, EVENT_PLAYER_ACTIVATED, OnSackZoneChange)
     end
 end
 

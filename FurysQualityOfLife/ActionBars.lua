@@ -24,7 +24,7 @@ local NUMBER_SIZE = 18                             -- quickslot count
 local ULT_NUMBER_SIZE = zo_round(NUMBER_SIZE * 0.75) -- ultimate points (14)
 local ARROW = "EsoUI/Art/Buttons/large_rightArrow_up.dds"
 
-local win, body, arrow
+local win, body, arrow, hud
 local rows = {}          -- rows[1..2][1..5] skill slots, rows[r].ult the ultimate of that bar
 local quick              -- the quickslot
 
@@ -178,6 +178,11 @@ local function Make()
     for r = 1, 2 do rows[r].ult.number:SetFont("$(BOLD_FONT)|" .. ULT_NUMBER_SIZE .. "|thick-outline") end
     rows[2].ult.key = KeyLabel(PREFIX .. "2_Ult", rows[2].ult, "ACTION_BUTTON_" .. ULT)
 
+    -- 1.0.19: while it is unlocked, the shared "Unlocked: drag to move" frame (Theme.lua, T.Hud)
+    local moveBox = WINDOW_MANAGER:CreateControl(PREFIX .. "MoveBox", body, CT_CONTROL)
+    moveBox:SetAnchor(TOPLEFT, body, TOPLEFT, -4, -4)
+    moveBox:SetAnchor(BOTTOMRIGHT, body, BOTTOMRIGHT, 4, 4)
+    hud = QOL.Theme.Hud(PREFIX, moveBox)
     QOL.Theme.Tip(win, "Fury's Quality of Life: both bars. Turn \"Move the action bar\" off in the settings when it is where you want it.")
     -- Only on the game screen (with or without the mouse cursor), never in menus.
     local fragment = ZO_HUDFadeSceneFragment:New(win)
@@ -189,12 +194,52 @@ end
 ------------------------------------------------------------------------------
 -- Keeping it up to date
 ------------------------------------------------------------------------------
+-- 1.0.10: the bars are read ten times a second, but most of the time nothing on them changes.
+-- Each slot remembers what it last showed (slot.seen), and only what is different is sent to
+-- the game: an icon is set once, not ten times a second.
+local function Seen(slot)
+    local seen = slot.seen
+    if not seen then
+        seen = {}
+        slot.seen = seen
+    end
+    return seen
+end
+
+local function HideOnce(seen, key, control, hidden)
+    if seen[key] ~= hidden then
+        seen[key] = hidden
+        control:SetHidden(hidden)
+    end
+end
+
+local function TextOnce(seen, key, control, text)
+    if seen[key] ~= text then
+        seen[key] = text
+        control:SetText(text)
+    end
+end
+
+local function PaintOnce(seen, key, control, color)
+    if seen[key] ~= color then
+        seen[key] = color
+        Paint(control, color)
+    end
+end
+
 local function ShowTimer(slot, ms)
+    local seen = Seen(slot)
     if ms and ms > 0 then
-        slot.timer:SetText(Seconds(ms))
-        slot.timer:SetHidden(false)
+        -- whole seconds from 10 s up, tenths below: the text is only made when it would change
+        local step = ms >= 10000 and zo_floor(ms / 1000) * 10 or zo_floor(ms / 100 + 0.5)
+        if seen.timerStep ~= step then
+            seen.timerStep = step
+            slot.timer:SetText(Seconds(ms))
+        end
+        HideOnce(seen, "timerHidden", slot.timer, false)
     else
-        slot.timer:SetHidden(true)
+        seen.timerStep = nil
+        HideOnce(seen, "timerHidden", slot.timer, true)
     end
 end
 
@@ -210,11 +255,15 @@ local function Unusable(index, bar, active, isUltimate)
 end
 
 local function ShowIcon(slot, texture, active, unusable)
+    local seen = Seen(slot)
     if texture and texture ~= "" then
-        slot.icon:SetTexture(texture)
-        slot.icon:SetHidden(false)
+        if seen.texture ~= texture then
+            seen.texture = texture
+            slot.icon:SetTexture(texture)
+        end
+        HideOnce(seen, "iconHidden", slot.icon, false)
     else
-        slot.icon:SetHidden(true)
+        HideOnce(seen, "iconHidden", slot.icon, true)
     end
     -- Brightness is set with the icon's color only: SetColor also sets the alpha, so dimming
     -- with SetAlpha was undone by it. The bar you are not on is always dimmed and greyed;
@@ -224,8 +273,14 @@ local function ShowIcon(slot, texture, active, unusable)
     local shade = 1
     if unusable then shade = 0.5 end
     if dim then shade = shade * 0.45 end
-    slot.icon:SetColor(shade, shade, shade, 1)
-    slot.icon:SetDesaturation(dim and 0.7 or 0)
+    if seen.shade ~= shade then
+        seen.shade = shade
+        slot.icon:SetColor(shade, shade, shade, 1)
+    end
+    if seen.dim ~= dim then
+        seen.dim = dim
+        slot.icon:SetDesaturation(dim and 0.7 or 0)
+    end
 end
 
 local function RefreshSkills(r, bar, active)
@@ -251,19 +306,23 @@ local function RefreshUltimate(r, bar, active, power)
     ShowIcon(slot, used and GetSlotTexture(ULT, bar) or nil, active, used and Unusable(ULT, bar, active, true))
     ShowTimer(slot, used and GetActionSlotEffectTimeRemaining(ULT, bar) or 0)
     local ready = used and cost > 0 and power >= cost
-    Paint(slot.frame, ready and T.GOOD or T.EDGE)
+    local seen = Seen(slot)
+    PaintOnce(seen, "frameColor", slot.frame, ready and T.GOOD or T.EDGE)
     if used and sv.barUltPoints then
-        slot.number:SetText(sv.barUltCost and (power .. "/" .. cost) or tostring(power))
-        if ready then
-            Paint(slot.number, T.GOOD)
-        elseif cost > 0 and power >= cost * 0.9 then
-            Paint(slot.number, T.WARN)
-        else
-            Paint(slot.number, T.BAD)
+        if seen.power ~= power or seen.cost ~= cost or seen.withCost ~= sv.barUltCost then
+            seen.power, seen.cost, seen.withCost = power, cost, sv.barUltCost
+            slot.number:SetText(sv.barUltCost and (power .. "/" .. cost) or tostring(power))
         end
-        slot.number:SetHidden(false)
+        if ready then
+            PaintOnce(seen, "numberColor", slot.number, T.GOOD)
+        elseif cost > 0 and power >= cost * 0.9 then
+            PaintOnce(seen, "numberColor", slot.number, T.WARN)
+        else
+            PaintOnce(seen, "numberColor", slot.number, T.BAD)
+        end
+        HideOnce(seen, "numberHidden", slot.number, false)
     else
-        slot.number:SetHidden(true)
+        HideOnce(seen, "numberHidden", slot.number, true)
     end
 end
 
@@ -278,12 +337,13 @@ local function RefreshQuickslot()
         local remain = GetSlotCooldownInfo(index, wheel)
         ShowTimer(quick, remain)
         local count = GetSlotItemCount(index, wheel)
-        quick.number:SetText(count or "")
-        quick.number:SetHidden(not count or count == 0)
-        Paint(quick.number, T.TEXT)
+        local seen = Seen(quick)
+        TextOnce(seen, "count", quick.number, count or "")
+        HideOnce(seen, "numberHidden", quick.number, not count or count == 0)
+        PaintOnce(seen, "numberColor", quick.number, T.TEXT)
     else
         ShowTimer(quick, 0)
-        quick.number:SetHidden(true)
+        HideOnce(Seen(quick), "numberHidden", quick.number, true)
     end
 end
 
@@ -316,15 +376,28 @@ local function SetGameMouse(control, hide)
     end
 end
 
-local function HideGameBar(hide)
+-- 1.0.10: `quick` is the ten-times-a-second call. It only keeps the game's bar invisible (the
+-- game fades it back in by itself). Walking every part of the game's bar to switch its mouse off
+-- is done when the setting is applied and then once a second, not ten times a second.
+local MOUSE_EVERY_MS = 1000
+local mouseAt = 0
+
+local function HideGameBar(hide, quick)
     -- the game fades its own bar in and out, so this is set again on every refresh
     ZO_ActionBar1:SetAlpha(hide and 0 or 1)
+    if quick then
+        local now = GetFrameTimeMilliseconds()
+        if now - mouseAt < MOUSE_EVERY_MS and now >= mouseAt then return end
+    end
+    mouseAt = GetFrameTimeMilliseconds()
     -- invisible parts still answer the mouse (and show their tips through ours)
     SetGameMouse(ZO_ActionBar1, hide)
     for _, button in ipairs(GameButtons()) do
         if button.button then SetGameMouse(button.button, hide) end
     end
 end
+
+local arrowRow = false          -- the row the arrow points at (false: not placed yet)
 
 local function Refresh()
     if not body or body:IsHidden() then return end
@@ -338,16 +411,20 @@ local function Refresh()
         RefreshSkills(r, bar, active)
         RefreshUltimate(r, bar, active, power)
     end
-    -- the arrow points at the bar you are on (none on a special bar, such as werewolf)
-    if activeRow then
-        arrow:ClearAnchors()
-        arrow:SetAnchor(LEFT, body, TOPLEFT, SIZE + GAP - 2, rows[activeRow].y + SIZE / 2)
-        arrow:SetHidden(false)
-    else
-        arrow:SetHidden(true)
+    -- the arrow points at the bar you are on (none on a special bar, such as werewolf);
+    -- 1.0.10: moved only when you change bars
+    if activeRow ~= arrowRow then
+        arrowRow = activeRow
+        if activeRow then
+            arrow:ClearAnchors()
+            arrow:SetAnchor(LEFT, body, TOPLEFT, SIZE + GAP - 2, rows[activeRow].y + SIZE / 2)
+            arrow:SetHidden(false)
+        else
+            arrow:SetHidden(true)
+        end
     end
     RefreshQuickslot()
-    if sv.barHideGame then HideGameBar(true) end
+    if sv.barHideGame then HideGameBar(true, true) end
 end
 
 local gameBarHidden = false
@@ -373,6 +450,7 @@ function QOL.RefreshActionBars()
     win:SetScale((sv.barScale or 100) / 100)
     win:SetMovable(sv.barMove)
     win:SetMouseEnabled(sv.barMove)
+    hud.Set(false, sv.barMove)
     -- hover tips on our slots, always (while moving, a drag on a slot moves the bar)
     quick.control:SetMouseEnabled(true)
     for r = 1, 2 do
@@ -387,6 +465,7 @@ function QOL.RefreshActionBars()
     for i = 1, 5 do rows[2][i].key:SetAlpha(keyAlpha) end
     rows[2].ult.key:SetAlpha(keyAlpha)
     gameBarHidden = sv.barHideGame
+    mouseAt = 0   -- walk the game's bar on the next refresh
     EVENT_MANAGER:RegisterForUpdate(UPDATE_NAME, 100, Refresh)
     Refresh()
 end

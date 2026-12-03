@@ -4,7 +4,8 @@
 [LIST]
 [*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
 [*][COLOR="#B4B0D8"]Works alongside [B]FCO ItemSaver[/B] by Baertram and [B]Item Saver[/B] by Randactyl: what they protect is left alone. Neither is needed.[/COLOR]
-[*][COLOR="#B4B0D8"]Ideas from these addons, with thanks to their authors (our code is written from scratch): [URL="https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html"]DungeonOrder[/URL] by KrykiZZ (Dungeon Finder A to Z), [URL="https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html"]Easy Stalking[/URL] by muh (combat log on autopilot), [URL="https://www.esoui.com/downloads/info2589-GroupUserID.html"]Group User ID[/URL] by @Jarva and @Masteroshi430 (@names in groups), [URL="https://www.esoui.com/downloads/info3085-LockpickNotifier.html"]Lockpick Notifier[/URL] by Rednas (chest callout), [B]Who Pulled[/B] by @Duesentrieb (who pulled), [URL="https://www.esoui.com/downloads/info3938-FancyActionBar.html"]Fancy Action Bar+[/URL] by Incanus, dack_janiels, nogetrandom and andy.s (both bars and crux on skills), [URL="https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html"]Combat Metronome[/URL] by Darianopolis and barny (stack tracker), [URL="https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html"]Armory Style Manager[/URL] by @CyberOnEso, @Dekakaruk and loosej (armory style, saved-look icons and build lock), [URL="https://www.esoui.com/downloads/info3217-AutoBind.html"]AutoBind[/URL] by ShinyBones (bind for the Set Collection), [URL="https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html"]Advanced Game Settings[/URL] by @code65536 (hidden game settings), and [URL="https://www.esoui.com/downloads/info1643-BanditsUserInterface.html"]Bandits User Interface[/URL] by secretrob and Hoft (accept the ready check).[/COLOR]
+[*][COLOR="#B4B0D8"]Ideas from these addons, with thanks to their authors (our code is written from scratch): [URL="https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html"]DungeonOrder[/URL] by KrykiZZ (Dungeon Finder A to Z), [URL="https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html"]Easy Stalking[/URL] by muh (combat log on autopilot), [URL="https://www.esoui.com/downloads/info2589-GroupUserID.html"]Group User ID[/URL] by @Jarva and @Masteroshi430 (@names in groups), [URL="https://www.esoui.com/downloads/info3085-LockpickNotifier.html"]Lockpick Notifier[/URL] by Rednas (chest callout), [B]Who Pulled[/B] by @Duesentrieb (who pulled), [URL="https://www.esoui.com/downloads/info3938-FancyActionBar.html"]Fancy Action Bar+[/URL] by Incanus, dack_janiels, nogetrandom and andy.s (both bars and crux on skills), [URL="https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html"]Combat Metronome[/URL] by Darianopolis and barny (stack tracker), [URL="https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html"]Armory Style Manager[/URL] by @CyberOnEso, @Dekakaruk and loosej (armory style, saved-look icons and build lock), [URL="https://www.esoui.com/downloads/info3217-AutoBind.html"]AutoBind[/URL] by ShinyBones (bind for the Set Collection), [URL="https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html"]Advanced Game Settings[/URL] by @code65536 (hidden game settings), [URL="https://www.esoui.com/downloads/info1643-BanditsUserInterface.html"]Bandits User Interface[/URL] by secretrob and Hoft (accept the ready check), and [URL="https://www.esoui.com/downloads/info3170-WizardsWardrobe.html"]Wizard's Wardrobe[/URL] by STUDLETON, ownedbynico and JN_Slevin (auto eat, auto repair with kits and at merchants).[/COLOR]
+[*][COLOR="#B4B0D8"]The food features use [B]LibFoodDrinkBuff[/B] by Scootworks and Baertram when it is installed (optional).[/COLOR]
 [*][COLOR="#B4B0D8"]Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.[/COLOR]
 [*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
 [/LIST][/QUOTE]
@@ -23,6 +24,7 @@ A [B]Select all[/B] button next to the big item slot puts every item of the list
 [*][COLOR="#A08CFF"][B]Locks are respected.[/B][/COLOR]  Items you locked in the game are never selected. Neither are items FCO ItemSaver or Item Saver protect, if you use one of them.
 [/LIST]
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.
+[B]Optional:[/B] [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] lets the food features know nearly every food and drink.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]First steps[/B][/COLOR][/FONT][/SIZE]
 [LIST=1]
@@ -117,16 +119,16 @@ Shows @names instead of character names in the [B]group window[/B], the [B]leade
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Chest and heavy sack callout[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I]Two switches. Both start turned off.[/I][/COLOR]
-Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send it, or Escape to drop it. Only while you are in a group, and never while you are already typing.
+Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send it, or Escape to drop it. Only while you are in a group, never while you are already typing, and never in the middle of a fight.
 [LIST]
 [*][B]Chests:[/B] when you finish picking a chest's lock in a group dungeon or trial, the box opens with "Chest found (Advanced)". It waits for the lockpicking screen to close. Its own switch adds chests in delves and out in the world.
-[*][B]Heavy sacks:[/B] when your crosshair lands on a Heavy Sack, the box opens with "Heavy sack here". Needs the game in English.
+[*][B]Heavy sacks:[/B] when your crosshair lands on a Heavy Sack, the box opens with "Heavy sack here", once for each sack. Needs the game in English.
 [*]Change both texts in the settings. In the chest text, %s is the lock: Simple, Intermediate, Advanced or Master.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Who pulled[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
-In group dungeons, trials and arenas, one line in your own chat window says which group member went into combat first. Nobody else sees it. It can also flash on screen, or go in the group chat box for you to send. The game doesn't tell addons what other players hit, so it is a good guess, not a referee.
+In group dungeons, trials and arenas, one line in your own chat window says which group member went into combat first. Nobody else sees it. It can also flash on screen, or go in the group chat box once the fight is over, for you to send. The game doesn't tell addons what other players hit, so it is a good guess, not a referee.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Both bars[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
@@ -153,7 +155,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Armory style[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
 [LIST]
-[*]The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving a build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet. Your title and group finder role have their own switches.
+[*]The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving a build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet. Your title, group finder role and the skill styles on your slotted skills have their own switches.
 [*]Loading the build puts them back one at a time, waiting until the game confirms each one, and never in combat. A pet or mount you can't use where you are (a house, Cyrodiil) goes back when you next arrive where you can.
 [*]The title is saved by its name, so unlocking a new title can't change it. A chat line says what was saved or put back, and [FONT="Courier New"][B]/qol styles[/B][/FONT] lists what each build keeps.
 [*]With its own switch, small icons at the right of the open build's header on the armory screen show what that build keeps (hover one for its name and the saved title).
@@ -171,6 +173,37 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 [*]Bound items can't be traded or sold to other players any more. "Bind when looted" does it as new pieces land in your bag, without asking.
 [/LIST]
 
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Food[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
+[LIST]
+[*][B]Auto eat:[/B] when your food or drink buff has 5 minutes or less left (you pick 1 to 30), the same food is eaten again from your bag. With no buff at all, it eats the food this character ate last. It finds the food in your bag that gives the buff you have, like Wizard's Wardrobe does, so there is nothing to set up: by the item's buff, its name, or what its buff does, and every food it sees you eat is remembered for next time. [FONT="Courier New"][B]/qol fooddebug[/B][/FONT] lists your food buff and what each food in your bag gives.
+[*]Addons can only use items outside combat, so it never eats in a fight or while dead: it eats as soon as the fight is over. A chat line says what it ate, or that the food ran out. Experience drinks such as Psijic Ambrosia are never counted as food: Auto eat leaves them alone.
+[*]"Where to eat": instances only (group dungeons, trials, arenas, the Endless Archive and battlegrounds) or everywhere.
+[*][B]No food warning[/B] (its own switch): when you arrive in one of those places without a food or drink buff, [B]No food buff![/B] flashes for a second with a sound, and a chat line says so. It comes back every 3 minutes (you pick 1 to 15, or 0 for only once) until you eat or leave, but never in a fight.
+[*]With [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] installed (optional; in Minion, search for LibFoodDrinkBuff) it knows nearly every food and drink. Without it, only the foods it saw you eat count as food.
+[*]If you use Wizard's Wardrobe, turn off its own food option so only one of them eats.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Auto repair[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
+[LIST]
+[*]When a piece of gear you have on drops to 25% durability (you pick 1 to 99), it is repaired with a repair kit from your bag: of the ordinary kits, the cheapest one that brings it back to 100%. A chat line says what was repaired and how many kits are left.
+[*]A Crown Repair Kit (from the Crown Store) repairs everything you have on at once. "Crown Repair Kits first" uses them before the ordinary kits; otherwise they are used only when the ordinary kits are gone. Group repair kits are never used.
+[*]It waits while you are in combat or dead. "Where to repair": instances only or everywhere.
+[*][B]Gear in your bag too[/B] (its own switch): damaged gear in your backpack, such as gear you took off, is repaired with ordinary kits as well. A Crown Repair Kit only repairs what you have on.
+[*][B]Repair at merchants[/B] (its own switch, works on its own): when you talk to a merchant who repairs, everything you have on and in your bag is repaired for gold, and a chat line says what it cost.
+[*][B]Out of kits warning[/B] (its own switch): when gear needs a repair and you have no kits, or you arrive in an instance with none, [B]Out of repair kits![/B] flashes for a second with a sound, and a chat line says so.
+[*]If you use Wizard's Wardrobe or PersonalAssistant, turn off their own repair-kit option so only one of them repairs.
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Pets and companions away[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
+[LIST]
+[*]In trials (and, if you tick them, group dungeons, arenas and the Endless Archive), your vanity pet and your companion are put away when you arrive, and again if one comes out while you are there. Pet and companion each have their own switch.
+[*]In a full group the game only hides your companion, and it pops back out when someone drops (for example goes link dead), then taunts or hits the wrong thing. This really dismisses it, hidden or not, so it can't pop back out. The companion is put away whenever it comes out, again right after a fight if it came out during one. It can only put away your own companion, not other players'.
+[*]When you leave for anywhere else, the pet and companion you had out when you arrived come back out (as soon as you are somewhere they are allowed, and not in combat). One you dismissed yourself stays away. Pets wait until a fight is over. A chat line says what was put away or brought back.
+[/LIST]
+
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Hidden game settings[/B][/COLOR][/FONT][/SIZE]
 A few of the game's own settings that its menus don't show: the frame rate limit (takes full effect after logging out to character select), skipping the logos at start-up, detail texture maps and the game language (asks first, then reloads the UI). They are saved by the game for every character and stay as you set them even without this addon. Nothing changes until you change it.
 
@@ -185,6 +218,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 [*][FONT="Courier New"][B]/qol log[/B][/FONT] turn the combat log on or off
 [*][FONT="Courier New"][B]/qol bind[/B][/FONT] bind your uncollected set pieces (asks first)
 [*][FONT="Courier New"][B]/qol styles[/B][/FONT] list the look saved with each armory build
+[*][FONT="Courier New"][B]/qol armorycheck[/B][/FONT] say why each armory build does or doesn't match what you have on
 [*][FONT="Courier New"][B]/qol help[/B][/FONT] list the commands
 [*][FONT="Courier New"][B]/furyqol[/B][/FONT] does the same, in case another addon uses /qol
 [/LIST]

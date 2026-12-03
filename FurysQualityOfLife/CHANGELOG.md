@@ -1,5 +1,75 @@
 # Fury's Quality of Life changelog
 
+## 1.0.20
+- **@names are the default:** on a new install, "@names in the group window", "@names in the leaderboards" and "@names in the Emperor list" now start turned on. If you already set them, your choice stays.
+
+## 1.0.19
+- **One look for the big alerts:** the fishing, queue, no-food, repair-kit and who-pulled alerts are now drawn the same way in every Fury addon: slightly smaller text, a softer violet wash, a short colored line under the text (yellow for the no-food warning, red for out of repair kits, green for a rare fish) and a quick fade out in place of a hard cut.
+- **Unlocked pieces say so:** while "Move the stack tracker", "Move the action bar" or "Move the LOG marker" is on, that piece gets a violet frame and "Unlocked: drag to move" above it.
+
+## 1.0.18
+- **Heavy sack callout:** it called out the same sack again every time you looked back at it. Each sack is now called out once: the spot is remembered until your next loading screen, so looking away, stepping around it or coming back later stays quiet. Two sacks closer than about 16 meters to each other count as one.
+
+## 1.0.17
+A new look, same colors. Nothing new to turn on.
+- **Its own icon:** a heart with a spark, in the title bar and on the settings page.
+- **Buttons** (Select all, Select none, Lock worn gear, Unlock worn gear) are flat Fury Night buttons that light up under the mouse.
+- **Hover tips** are drawn in the addon's own colors, in place of the game's tooltip.
+- **Confirm pop-ups** are drawn in Fury Night colors: Enter confirms, Esc cancels.
+- **Windows fade in** when they open (0.12 seconds).
+- **Settings:** the boxes are sorted A to Z, with Credits last, and the page title matches the windows.
+
+## 1.0.16
+- **No food warning:** it now comes back every 3 minutes while you still have no food buff, until you eat or leave the place. New slider "Warn again every this many minutes" (Quality of Life settings > Food): 1 to 15, or 0 to warn only once. Never in a fight or while dead: it waits until the fight is over.
+- **Food:** /qol fooddebug shows Crown foods by a readable name ("Crown Food: Health, Stamina and Magicka, Meal") instead of the game's internal "_CRWN Food: HSM, Meal". The same goes for the Auto eat chat lines.
+
+## 1.0.15
+- **Pets and companions away:** only the pet and companion you had out when you arrived come back when you leave; one you dismissed yourself stays away. The companion is now really dismissed even when the game has only hidden it (in a full group), so it can't pop back out when someone goes link dead.
+
+## 1.0.14
+- **Pets and companions away:** the pet and companion it put away now always come back out when you leave (the separate "Bring them back when you leave" switch is gone; it is part of each switch now).
+
+## 1.0.13
+- **Pets and companions away:** fixed the wording: the game does NOT keep companions out of trials (they pop out when someone goes link dead and taunt or hit the wrong thing). The companion is now also put away when it comes out during a fight: one try at once, then again as soon as the fight ends. Only your own companion: addons can't touch other players'.
+
+## 1.0.12
+- **New: Pets and companions away** (Quality of Life settings > Pets and companions away). Your vanity pet and your companion (each its own switch) are put away in trials, and in group dungeons, arenas and the Endless Archive if you tick them. "Bring them back when you leave" takes them out again afterwards. Never in combat. Each starts turned off.
+
+## 1.0.11
+- **Auto repair:** new switch "Gear in your bag too": damaged gear in your backpack is repaired with ordinary repair kits as well (a Crown Repair Kit only repairs what you have on). Starts turned off.
+- **Auto repair:** new switch "Repair at merchants": when you talk to a merchant who repairs, everything you have on and in your bag is repaired for gold, and a chat line says what it cost. Works on its own. Starts turned off.
+
+## 1.0.10
+Same features, less work for your game. Nothing new to turn on.
+- **Chat box:** The chat box never opens in the middle of a fight any more. With "Put it in the group chat box" on, the who-pulled line is now offered when the fight is over, and the heavy sack and chest callouts wait until you are out of combat. Before, the box could open at the pull and swallow your key presses.
+- **Both bars:** Does far less work while you play. It only redraws a slot when its icon, timer, number or color changes, a timer's text is only written when the figure on it changes, and with "Hide the game's action bar" on it no longer walks through every button of the game's bar ten times a second.
+- **Stacks:** The stack tracker only redraws a row when something on it changes, so a row that just sits there costs nothing.
+- **Crux:** The crux number on a skill is only touched when the count changes.
+- **Fishing:** The bait count is only read while you are at a fishing hole. Before, it was read ten times a second all day with the bite alert or the bag warning on.
+- **Who pulled:** Checks who is in combat without building a new list each time.
+
+## 1.0.9
+- **Food:** Auto eat never treats an experience drink as food. Psijic, Aetherial and Mythic Aetherial Ambrosia are no longer learned as a food, their experience buff is not counted as your food buff, and Auto eat never drinks them. It also only learns a food from really eating it: selling, banking or mailing food no longer counts. Anything an earlier version learned from an experience drink is forgotten. /qol fooddebug now lists experience drinks and buffs it leaves alone.
+
+## 1.0.8
+- **Food:** Auto eat now finds foods whose buff has a different number from the item, such as Lava Foot Soup-and-Saltrice: it also matches the food by its name and by what its buff does, and falls back to the food this character ate last. /qol fooddebug says how the food was matched.
+
+## 1.0.7
+- **Food:** Auto eat now finds the food in your bag that gives the buff you have, the way Wizard's Wardrobe does, so there is no need to eat by hand once first. New command /qol fooddebug lists your food buff and what each food in your bag gives.
+
+## 1.0.6
+- **New: Food** (Quality of Life settings > Food). "Auto eat" eats the same food again before its buff runs out (5 minutes left unless you change it, 1 to 30), outside combat only, in instances (group dungeons, trials, arenas, the Endless Archive, battlegrounds) or everywhere. "No food warning" flashes "No food buff!" for a second with a sound, plus a chat line, when you arrive in an instance without a food or drink buff. Uses LibFoodDrinkBuff (optional) to know every food. Each starts turned off.
+- **New: Auto repair** (Quality of Life settings > Auto repair). Repairs the gear you have on with repair kits when a piece drops to 25% (1 to 99), outside combat, in instances or everywhere. "Crown Repair Kits first" uses a Crown Repair Kit (repairs everything at once) before the ordinary kits. "Out of kits warning" flashes "Out of repair kits!" plus a chat line when you have none. Each starts turned off.
+- **Credits:** Wizard's Wardrobe by STUDLETON, ownedbynico and JN_Slevin, whose food and repair options gave the idea.
+
+## 1.0.5
+- **Armory style:** a build saved with "Skill styles too" shows a skill style icon among its saved-look icons on the armory screen; hover it for the styles it keeps.
+
+## 1.0.4
+- **Armory style:** new switch "Skill styles too": saving a build also saves the skill style (or no style) on each skill slotted on both bars, and loading the build puts them back. Starts turned off.
+- **Armory style:** "Current build" no longer says UNK just because the build has a scribed skill, or because your two rings are swapped.
+- **Armory style:** new command /qol armorycheck lists, for each build, whether it matches what you have on and, if not, the first thing that differs.
+
 ## 1.0.3
 - **Credits:** Bandits User Interface by secretrob and Hoft, whose "Auto confirm" box does the same as Accept the ready check.
 - **Accept the ready check:** its tip says to untick Bandits User Interface's "Auto confirm" box if you use it, so only one of them accepts.

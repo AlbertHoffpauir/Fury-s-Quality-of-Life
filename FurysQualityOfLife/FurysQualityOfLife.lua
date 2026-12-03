@@ -18,6 +18,9 @@
 --   Armory.lua     your look saved and put back with each armory build
 --   Bind.lua       bind set pieces for the Set Collection
 --   GameSettings.lua  game settings the menus don't show
+--   Food.lua       eat again before the food buff runs out; warning when you arrive without food
+--   Repair.lua     repair your gear with repair kits
+--   Pets.lua       put your pet and companion away in trials and other group content
 --   Credits.lua    the addons we took ideas from, with their authors
 
 FurysQualityOfLife = {}
@@ -25,7 +28,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "1.0.3"
+QOL.version = "1.0.18"
 
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.
@@ -85,9 +88,9 @@ local defaults = {
     logStartedByUs = false,    -- the running log was started by this addon (so leaving turns it off)
 
     -- @names
-    groupNames = false,        -- group window
-    boardNames = false,        -- leaderboards
-    emperorNames = false,      -- Alliance War Emperor list
+    groupNames = true,         -- group window (1.0.20: @names are the default)
+    boardNames = true,         -- leaderboards
+    emperorNames = true,       -- Alliance War Emperor list
 
     -- Chest and heavy sack callouts
     chestCallout = false,
@@ -141,6 +144,7 @@ local defaults = {
     armoryStyle = false,       -- save and put back your look with each armory build
     armoryTitle = false,       -- the title too
     armoryRole = false,        -- the group finder role too
+    armorySkillStyles = false, -- the skill styles on the slotted skills too
     armoryLoaded = false,      -- "Current build" at the top of the armory screen
     armoryShowLook = false,    -- icons of the saved look on the open build (armory screen)
     armoryLock = false,        -- lock button so a build can't be saved over
@@ -151,6 +155,32 @@ local defaults = {
     -- Bind for the Set Collection
     bindOnLoot = false,        -- bind new pieces as they are looted
     bindQuality = ITEM_FUNCTIONAL_QUALITY_ARTIFACT,   -- nothing better than this is bound
+
+    -- Food
+    foodEat = false,           -- eat again before the food buff runs out
+    foodWhere = "instance",    -- "instance" (dungeons, trials, arenas, Endless Archive, battlegrounds) or "always"
+    foodMinutes = 5,           -- eat again with this many minutes left
+    foodWarn = false,          -- pop-up and chat line when you arrive in an instance without food
+    foodWarnSound = "NEW_NOTIFICATION",
+    foodWarnRepeat = 3,        -- 1.0.16: warn again every this many minutes until you eat (0 = once)
+
+    -- Auto repair with repair kits
+    repairKits = false,
+    repairWhere = "instance",  -- "instance" or "always"
+    repairAt = 25,             -- repair a piece at or below this durability (%)
+    repairCrownFirst = false,  -- Crown Repair Kits before the ordinary kits
+    repairBag = false,         -- also gear in the backpack (ordinary kits only)
+    repairMerchant = false,    -- pay gold to repair everything at a merchant
+
+    -- Pets and companions away
+    petsAway = false,          -- put the vanity pet away
+    companionAway = false,     -- put the companion away
+    petsTrials = true,         -- where: only matters once one of the two switches above is on
+    petsDungeons = false,
+    petsArenas = false,
+    petsEndless = false,
+    repairWarn = false,        -- pop-up and chat line when gear needs a repair and there is no kit
+    repairSound = "NEW_NOTIFICATION",
 }
 
 local sv
@@ -239,7 +269,7 @@ local START_SECTIONS = {
       } },
     { title = "12. Chest and heavy sack callout",
       lines = {
-          "Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send, or Escape to drop it.",
+          "Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send, or Escape to drop it. The box never opens in the middle of a fight.",
           "Chests: when you finish picking a chest in a group dungeon or trial, the box opens with \"Chest found (Advanced)\". Its own switch adds chests in delves and out in the world while you are in a group.",
           "Heavy sacks: when your crosshair lands on a Heavy Sack while you are in a group, the box opens with \"Heavy sack here\". Needs the game in English.",
           "You can change both texts in the settings.",
@@ -247,7 +277,7 @@ local START_SECTIONS = {
     { title = "13. Who pulled",
       lines = {
           "In group dungeons, trials and arenas, one line in your own chat window says which group member went into combat first. Nobody else sees it.",
-          "It can also flash on screen, or go in the group chat box for you to send. The game doesn't tell addons what other players hit, so it is a good guess, not a referee.",
+          "It can also flash on screen, or go in the group chat box once the fight is over, for you to send. The game doesn't tell addons what other players hit, so it is a good guess, not a referee.",
       } },
     { title = "14. Both bars",
       lines = {
@@ -263,7 +293,7 @@ local START_SECTIONS = {
       } },
     { title = "16. Armory style",
       lines = {
-          "The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving an armory build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet, and with their own switches your title and group finder role.",
+          "The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving an armory build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet, and with their own switches your title, group finder role and the skill styles on your slotted skills.",
           "Loading the build puts them back one at a time, waiting until the game confirms each one, and never in combat. A pet or mount you can't use where you are (a house, Cyrodiil) goes back when you next arrive where you can.",
           "Its own switch shows \"Current build\" with the build's icon and name at the top of the armory screen: the build whose skills (both bars) and gear match what you have on now. If none matches, for example after you changed a skill or a piece of gear by hand, it says UNK.",
           "\"Show the saved look on the armory screen\" puts small icons of what the open build keeps at the right of its header (hover one for its name and the saved title). \"Lock button for armory builds\" adds a lock next to the build's arrow: a locked build can't be saved over by accident (Save is greyed out), but still loads.",
@@ -282,14 +312,40 @@ local START_SECTIONS = {
           "The settings page shows a few of the game's own settings that its menus don't: the frame rate limit, skipping the logos at start-up, detail texture maps and the game language.",
           "They are saved by the game for every character and stay as you set them even without this addon. Changing the language asks first, then reloads the UI.",
       } },
-    { title = "19. Commands and keys",
+    { title = "19. Food",
+      lines = {
+          "Auto eat: when your food or drink buff has 5 minutes or less left (you pick how many), the same food is eaten again for you. With no buff at all, it eats the food this character ate last.",
+          "It finds the food in your bag that gives the buff you have, like Wizard's Wardrobe does, so there is nothing to set up. A chat line says what it ate, or that the food ran out. /qol fooddebug lists your food buff and what each food in your bag gives. Experience drinks such as Psijic Ambrosia are never counted as food: Auto eat leaves them alone.",
+          "Addons can only use items outside combat, so it never eats in a fight or while dead: it eats as soon as the fight is over.",
+          "\"Where\" picks group dungeons, trials, arenas, the Endless Archive and battlegrounds only, or everywhere.",
+          "No food warning: when you arrive in a dungeon, trial, arena, the Endless Archive or a battleground without a food or drink buff, \"No food buff!\" flashes for a second with a sound, and a chat line says so. It comes back every 3 minutes (you pick how often, or only once) until you eat or leave, never in a fight.",
+          "With LibFoodDrinkBuff installed (in Minion, search for LibFoodDrinkBuff) it knows nearly every food and drink. Without it, only the foods it saw you eat count as food.",
+      } },
+    { title = "20. Auto repair",
+      lines = {
+          "When a piece of gear you have on drops to 25% durability (you pick the number), it is repaired with a repair kit from your bag. A chat line says what was repaired and how many kits are left.",
+          "A Crown Repair Kit (from the Crown Store) repairs everything you have on at once. \"Crown Repair Kits first\" uses them before the ordinary kits; otherwise they are used only when the ordinary kits are gone. Group repair kits are never used.",
+          "Of the ordinary kits, the cheapest one that brings the piece back to 100% is used.",
+          "\"Gear in your bag too\" also repairs damaged gear in your backpack (gear you took off) with ordinary kits. A Crown Repair Kit only repairs what you have on.",
+          "\"Repair at merchants\" (works without Auto repair): when you talk to a merchant who repairs, everything you have on and in your bag is repaired for gold, at any durability, and a chat line says what it cost.",
+          "It waits while you are in combat or dead, and repairs as soon as you can.",
+          "\"Where\" picks group dungeons, trials, arenas, the Endless Archive and battlegrounds only, or everywhere.",
+          "Out of kits warning: when gear needs a repair and you have no kits, or you arrive in one of those places with no kits at all, \"Out of repair kits!\" flashes for a second with a sound, and a chat line says so.",
+      } },
+    { title = "21. Pets and companions away",
+      lines = {
+          "In trials (and, if you pick them, group dungeons, arenas and the Endless Archive), your vanity pet and your companion are put away when you arrive, and again if one comes out while you are there. Pet and companion each have their own switch.",
+          "In a full group the game only hides your companion, and it pops back out when someone drops (for example goes link dead), then taunts or hits the wrong thing. This really dismisses it, hidden or not, so it can't pop back out. The companion is put away whenever it comes out, again right after a fight if it came out during one. It can only put away your own companion, not other players'.",
+          "When you leave for anywhere else, the pet and companion you had out when you arrived come back out (as soon as you are somewhere they are allowed, and not in combat). One you dismissed yourself stays away. A chat line says what was put away or brought back.",
+      } },
+    { title = "22. Commands and keys",
       lines = {
           "/qol opens this page. /qol settings opens the settings. /qol help lists the commands. /furyqol does the same if another addon uses /qol.",
-          "/qol log turns the combat log on or off. /qol bind binds your uncollected set pieces (it asks first). /qol styles lists the look saved with each armory build.",
+          "/qol log turns the combat log on or off. /qol bind binds your uncollected set pieces (it asks first). /qol styles lists the look saved with each armory build. /qol armorycheck says why a build does or doesn't count as the one you have on.",
           "Under Controls > Keybindings > Fury's Quality of Life you can give Select all, Lock, Unlock, the combat log and Bind for the Set Collection their own keys.",
           "The Select all buttons are part of the keyboard and mouse interface. In gamepad mode they are not added.",
       } },
-    { title = "20. Credits",
+    { title = "23. Credits",
       lines = {},
     },
 }
@@ -345,6 +401,8 @@ local function Help()
     Say("/qol log  turn the combat log on or off")
     Say("/qol bind  bind your uncollected set pieces (asks first)")
     Say("/qol styles  the look saved with each armory build")
+    Say("/qol armorycheck  why each armory build does or doesn't match what you have on")
+    Say("/qol fooddebug  your food buff and what each food in your bag gives")
     Say("/qol help  this list")
 end
 
@@ -368,6 +426,10 @@ local function Slash(args)
         QOL.BindForCollection()
     elseif cmd == "styles" then
         QOL.ShowArmoryLooks()
+    elseif cmd == "armorycheck" then
+        QOL.ArmoryCheck()
+    elseif cmd == "fooddebug" then
+        QOL.FoodDebug()
     elseif cmd == "fishdebug" then
         QOL.FishDebug()
     else
@@ -414,6 +476,9 @@ local function OnAddOnLoaded(_, name)
     QOL.InitStacks()
     QOL.InitArmory()
     QOL.InitBind()
+    QOL.InitFood()
+    QOL.InitRepair()
+    QOL.InitPets()
     QOL.InitSettings()
 
     SLASH_COMMANDS["/qol"] = Slash

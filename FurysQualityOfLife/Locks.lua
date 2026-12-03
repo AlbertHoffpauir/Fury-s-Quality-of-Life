@@ -51,6 +51,7 @@ local function MakeButton(name, text, onClick, tip)
     button:SetDimensions(172, 28)
     button:SetText(text)
     button:SetHandler("OnClicked", onClick)
+    QOL.Theme.SkinButton(button)   -- 1.0.17: the Fury Night button look
     QOL.Theme.Tip(button, tip)
     button:SetHidden(true)
     return button
