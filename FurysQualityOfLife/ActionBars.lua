@@ -98,13 +98,13 @@ local function MakeSlot(name, x, y)
     slot.icon:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -3, -3)
     slot.icon:SetDrawLevel(3)
     slot.timer = WINDOW_MANAGER:CreateControl(name .. "Timer", slot.control, CT_LABEL)
-    slot.timer:SetFont("$(BOLD_FONT)|22|thick-outline")
+    slot.timer:SetFont("$(ANTIQUE_FONT)|22|thick-outline")
     slot.timer:SetAnchor(CENTER, slot.control, CENTER, 0, 0)
     slot.timer:SetDrawLevel(5)
     Paint(slot.timer, T.TEXT)
     -- bottom right number: points on an ultimate, the count on the quickslot
     slot.number = WINDOW_MANAGER:CreateControl(name .. "Number", slot.control, CT_LABEL)
-    slot.number:SetFont("$(BOLD_FONT)|" .. NUMBER_SIZE .. "|thick-outline")
+    slot.number:SetFont("$(ANTIQUE_FONT)|" .. NUMBER_SIZE .. "|thick-outline")
     slot.number:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -3, 0)
     slot.number:SetDrawLevel(5)
     slot.control:SetHandler("OnMouseEnter", function() ShowTip(slot) end)
@@ -129,7 +129,7 @@ end
 -- A key label under a slot, kept up to date by the game when you rebind.
 local function KeyLabel(name, slot, action)
     local label = WINDOW_MANAGER:CreateControl(name .. "Key", slot.control, CT_LABEL)
-    label:SetFont("$(MEDIUM_FONT)|16|soft-shadow-thick")
+    label:SetFont("$(ANTIQUE_FONT)|16|soft-shadow-thick")
     label:SetAnchor(TOP, slot.control, BOTTOM, 0, 2)
     Paint(label, QOL.Theme.SUB)
     ZO_Keybindings_RegisterLabelForBindingUpdate(label, action, false, "GAMEPAD_" .. action)
@@ -175,7 +175,7 @@ local function Make()
         rows[r].ult.index, rows[r].ult.bar = ULT, BARS[r]
     end
     -- the points on the two ultimates are 75% of the normal number size
-    for r = 1, 2 do rows[r].ult.number:SetFont("$(BOLD_FONT)|" .. ULT_NUMBER_SIZE .. "|thick-outline") end
+    for r = 1, 2 do rows[r].ult.number:SetFont("$(ANTIQUE_FONT)|" .. ULT_NUMBER_SIZE .. "|thick-outline") end
     rows[2].ult.key = KeyLabel(PREFIX .. "2_Ult", rows[2].ult, "ACTION_BUTTON_" .. ULT)
 
     -- 1.0.19: while it is unlocked, the shared "Unlocked: drag to move" frame (Theme.lua, T.Hud)

@@ -277,9 +277,18 @@ function QOL.RefreshFishing()
         end
     end
     if debugOn then StartLureWatch() end   -- the check prints bait counts anywhere
+    -- 1.0.29 (ESOUI best practice): the crosshair is only looked at out of combat (you can't
+    -- fish in a fight). A combat listener stops and restarts the look.
+    EVENT_MANAGER:UnregisterForEvent(BAIT_UPDATE, EVENT_PLAYER_COMBAT_STATE)
     if sv.fishBait or sv.fishAlert or sv.fishBagWarn or debugOn then
         lookingAt = nil
-        EVENT_MANAGER:RegisterForUpdate(BAIT_UPDATE, 250, WatchCrosshair)
+        EVENT_MANAGER:RegisterForEvent(BAIT_UPDATE, EVENT_PLAYER_COMBAT_STATE, function(_, inCombat)
+            EVENT_MANAGER:UnregisterForUpdate(BAIT_UPDATE)
+            if not inCombat then EVENT_MANAGER:RegisterForUpdate(BAIT_UPDATE, 250, WatchCrosshair) end
+        end)
+        if not IsUnitInCombat("player") then
+            EVENT_MANAGER:RegisterForUpdate(BAIT_UPDATE, 250, WatchCrosshair)
+        end
     end
 end
 

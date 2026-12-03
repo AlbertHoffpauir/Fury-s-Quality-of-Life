@@ -93,7 +93,7 @@ local function GameLabel(button)
     local label = gameLabels[key]
     if not label then
         label = WINDOW_MANAGER:CreateControl(PREFIX .. "On" .. key, button.slot, CT_LABEL)
-        label:SetFont("$(BOLD_FONT)|" .. NUMBER_SIZE .. "|thick-outline")
+        label:SetFont("$(ANTIQUE_FONT)|" .. NUMBER_SIZE .. "|thick-outline")
         label:SetAnchor(BOTTOMRIGHT, button.slot, BOTTOMRIGHT, -3, 0)
         label:SetDrawLayer(DL_OVERLAY)
         label:SetDrawLevel(10)
@@ -159,8 +159,14 @@ function QOL.RefreshCrux()
         EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_PLAYER_ACTIVATED)
         registered = false
     end
-    Scan()
-    RefreshGameButtons()
+    -- 1.0.28: with the switch off, no buff scan at login; the game's buttons are only gone
+    -- through to take our numbers off them again.
+    if on then
+        Scan()
+    else
+        count = 0
+    end
+    if on or next(gameLabels) then RefreshGameButtons() end
 end
 
 function QOL.InitCrux()

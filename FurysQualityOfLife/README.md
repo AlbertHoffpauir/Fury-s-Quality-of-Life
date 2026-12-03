@@ -4,7 +4,7 @@
 
 > **New:** [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) is out (optional): a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each. In Minion, search for Fury's Command Center. Fury's Addons Menu is retired: you can uninstall it.
 
-Small comforts for everyday play in The Elder Scrolls Online. Each one is a switch on the settings page.
+Small comforts for everyday play in The Elder Scrolls Online. Type `/qol` for its main window: the features A to Z on the left, each marked On or Off; pick one and what it does comes first on the right, with its settings right under it. The same settings are also in Settings > Addons > Fury's Quality of Life (the gear at the top right of the window, or `/qol settings`).
 
 **Everything starts turned off.** The addon does nothing until you turn a feature on.
 
@@ -141,8 +141,8 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 
 | Command | What it does |
 | --- | --- |
-| `/qol` | Open or close the Start here page |
-| `/qol settings` | Open the settings |
+| `/qol` | Open or close the main window: what each feature does, with its settings |
+| `/qol settings` | Open the settings in the game's Settings > Addons |
 | `/qol select` | Select all on the deconstruct screen you have open |
 | `/qol lock` | Lock everything you are wearing |
 | `/qol unlock` | Unlock everything you are wearing |
@@ -155,7 +155,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 
 `/furyqol` does the same, in case another addon uses `/qol`.
 
-Under Controls > Keybindings > Fury's Quality of Life you can give Select all, Lock, Unlock, the combat log and Bind for the Set Collection their own keys.
+Under Controls > Keybindings > Fury's Quality of Life you can give the main window, Select all, Lock, Unlock, the combat log and Bind for the Set Collection their own keys.
 
 The Select all buttons are part of the keyboard and mouse interface. In gamepad mode they are not added.
 

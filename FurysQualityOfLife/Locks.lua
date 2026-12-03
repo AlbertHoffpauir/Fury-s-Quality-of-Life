@@ -57,18 +57,26 @@ local function MakeButton(name, text, onClick, tip)
     return button
 end
 
-function QOL.RefreshLockButtons()
-    local hidden = not QOL.SV().lockButtons
-    lockButton:SetHidden(hidden)
-    unlockButton:SetHidden(hidden)
-end
-
-function QOL.InitLocks()
+local function Build()
     lockButton = MakeButton("FurysQualityOfLife_LockWorn", "Lock worn gear", QOL.LockWorn,
         "Fury's Quality of Life: puts the game's lock on everything this character is wearing, both weapon bars included. Locked items can't be deconstructed, sold, traded or destroyed.")
     lockButton:SetAnchor(TOPLEFT, ZO_CharacterEquipmentSlotsBackupMain, BOTTOMLEFT, 0, 14)
     unlockButton = MakeButton("FurysQualityOfLife_UnlockWorn", "Unlock worn gear", QOL.UnlockWorn,
         "Fury's Quality of Life: takes the lock off everything this character is wearing.")
     unlockButton:SetAnchor(TOPLEFT, lockButton, BOTTOMLEFT, 0, 6)
+end
+
+-- 1.0.28: the two buttons are made the first time the switch is turned on, not at every login.
+function QOL.RefreshLockButtons()
+    local hidden = not QOL.SV().lockButtons
+    if not lockButton then
+        if hidden then return end
+        Build()
+    end
+    lockButton:SetHidden(hidden)
+    unlockButton:SetHidden(hidden)
+end
+
+function QOL.InitLocks()
     QOL.RefreshLockButtons()
 end

@@ -1,8 +1,8 @@
-## Title: |cA08CFFFury's Quality of Life|r |c8A86B0v1.0.20|r
+## Title: |cA08CFFFury's Quality of Life|r |c8A86B0v1.0.30|r
 ## Description: Small comforts for everyday play: Select all, fishing, queue alert, gear lock, Dungeon Finder A to Z, combat log, @names in groups, chest callouts, who pulled, both bars, stacks, armory looks, set binding, auto eat, auto repair, pets away. Everything starts turned off.
 ## Author: Furyous
-## Version: 1.0.20
-## AddOnVersion: 120
+## Version: 1.0.30
+## AddOnVersion: 130
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysQualityOfLife_SV
 ## DependsOn: LibAddonMenu-2.0>=43
@@ -10,7 +10,6 @@
 
 FurysQualityOfLife.lua
 Theme.lua
-StartHere.xml
 Alerts.lua
 SelectAll.lua
 Fishing.lua

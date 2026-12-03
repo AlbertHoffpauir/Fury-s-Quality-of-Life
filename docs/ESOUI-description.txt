@@ -28,8 +28,8 @@ A [B]Select all[/B] button next to the big item slot puts every item of the list
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]First steps[/B][/COLOR][/FONT][/SIZE]
 [LIST=1]
-[*]Type [FONT="Courier New"][B]/qol[/B][/FONT] in chat. The [B]Start here[/B] page opens and explains everything in one page.
-[*]Click the gear at its top right (or open Settings > Addons > Fury's Quality of Life) and turn on [B]Select all and Select none buttons[/B].
+[*]Type [FONT="Courier New"][B]/qol[/B][/FONT] in chat. The main window opens: the features A to Z on the left, each marked On or Off, with an Overview first. Pick one and what it does comes first on the right, with its settings right under it.
+[*]Pick [B]Select all on the deconstruct screens[/B] on the left and turn on [B]Select all and Select none buttons[/B].
 [*]Open a crafting station's Deconstruct tab and click [B]Select all[/B].
 [/LIST]
 
@@ -208,11 +208,11 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 A few of the game's own settings that its menus don't show: the frame rate limit (takes full effect after logging out to character select), skipping the logos at start-up, detail texture maps and the game language (asks first, then reloads the UI). They are saved by the game for every character and stay as you set them even without this addon. Nothing changes until you change it.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Settings, commands and keys[/B][/COLOR][/FONT][/SIZE]
-[B]Settings:[/B] the gear on the Start here page, Settings > Addons > Fury's Quality of Life, or [FONT="Courier New"][B]/qol settings[/B][/FONT].
-[B]Key:[/B] Controls > Keybindings > Fury's Quality of Life has keys for Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off and Bind set pieces. They start unbound.
+[B]Main window:[/B] [FONT="Courier New"][B]/qol[/B][/FONT] or its key. The features are listed A to Z on the left, each marked On or Off; pick one and what it does comes first, with its settings right under it. A search box finds a feature by any word in its text, settings or tips. [B]Settings page:[/B] the gear at the top right of the window, or [FONT="Courier New"][B]/qol settings[/B][/FONT], opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other.
+[B]Key:[/B] Controls > Keybindings > Fury's Quality of Life has keys for the main window, Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off and Bind set pieces. They start unbound.
 [LIST]
-[*][FONT="Courier New"][B]/qol[/B][/FONT] open or close the Start here page
-[*][FONT="Courier New"][B]/qol settings[/B][/FONT] the settings page
+[*][FONT="Courier New"][B]/qol[/B][/FONT] open or close the main window
+[*][FONT="Courier New"][B]/qol settings[/B][/FONT] the settings in the game's Settings > Addons
 [*][FONT="Courier New"][B]/qol select[/B][/FONT] Select all on the deconstruct screen you have open
 [*][FONT="Courier New"][B]/qol lock[/B][/FONT] and [FONT="Courier New"][B]/qol unlock[/B][/FONT] lock or unlock everything you are wearing
 [*][FONT="Courier New"][B]/qol log[/B][/FONT] turn the combat log on or off

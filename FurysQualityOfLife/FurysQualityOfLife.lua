@@ -28,7 +28,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "1.0.18"
+QOL.version = "1.0.30"
 
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.
@@ -88,9 +88,11 @@ local defaults = {
     logStartedByUs = false,    -- the running log was started by this addon (so leaving turns it off)
 
     -- @names
-    groupNames = true,         -- group window (1.0.20: @names are the default)
-    boardNames = true,         -- leaderboards
-    emperorNames = true,       -- Alliance War Emperor list
+    -- 1.0.27 (Albert): these change the game's own menus, so they start turned off again like
+    -- every other switch. A saved choice (on or off) stays as it is.
+    groupNames = false,        -- group window
+    boardNames = false,        -- leaderboards
+    emperorNames = false,      -- Alliance War Emperor list
 
     -- Chest and heavy sack callouts
     chestCallout = false,
@@ -195,18 +197,22 @@ end
 local Say = QOL.Msg
 
 ------------------------------------------------------------------------------
--- Start here: the one window of this addon. Its title carries the version and its gear opens
--- the settings.
+-- The main window (1.0.22): Start here and the settings in one. Pick a feature on the left; on the
+-- right, what it does comes first and its settings right under it. Each part of the guide below
+-- names the box of the settings page it belongs with (box), and a title when a feature has more
+-- than one part. "Overview" is the first entry of the menu. The window itself is T.SettingsWindow
+-- in Theme.lua; its gear opens the game's settings page.
 ------------------------------------------------------------------------------
-local START_INTRO = "Small comforts for everyday play. Everything starts turned off: the addon does nothing until you turn a feature on in the settings (the gear at the top right of this page)."
+local START_INTRO = "Small comforts for everyday play. Everything starts turned off: the addon does nothing until you turn a feature on."
 
 local START_SECTIONS = {
-    { title = "1. Turn on what you want",
+    { box = "Overview", title = "How it works",
       lines = {
-          "Click the gear at the top right, or open Settings > Addons > Fury's Quality of Life.",
-          "Each feature has its own switch, and each switch has a hover tip that says what it does.",
+          "Pick a feature on the left. On the right, what it does comes first and its settings right under it. Each feature on the left says On or Off.",
+          "Each setting has a hover tip that says what it does. The search box above the list finds a feature by any word in its text, settings or tips.",
+          "The gear at the top right opens the same settings in the game's own settings page (Settings > Addons > Fury's Quality of Life). A change in one shows in the other.",
       } },
-    { title = "2. Select all on the deconstruct screens",
+    { box = "Select all on the deconstruct screens",
       lines = {
           "Adds a Select all button next to the big item slot on every deconstruct screen: blacksmithing, clothing, woodworking and jewelry stations, enchanting tables (extracting glyphs) and the deconstruct-anything screen of Giladil the Ragpicker. One switch turns it on everywhere.",
           "One click puts every item in the list you are looking at into the slot. It only selects: nothing is deconstructed until you press the game's own Deconstruct key, and the game still asks you to confirm.",
@@ -214,48 +220,48 @@ local START_SECTIONS = {
           "Select none, right under it, empties the slot again.",
           "Keep the slot filled (its own switch): after Select all, each deconstruct is followed by the next batch, so a full bag is only a few presses of the Deconstruct key. It stops when the list is empty, when you click Select none or when you leave the station.",
       } },
-    { title = "3. What Select all leaves alone",
+    { box = "Select all on the deconstruct screens", title = "What Select all leaves alone",
       lines = {
           "Always: items you locked in the game, and items FCO ItemSaver or Item Saver protect from deconstruction (if you use one of them).",
           "Unless you allow it in the settings: gear that belongs to a set, set pieces you have not collected yet, gear with a trait this character can still research, gear made by a player, gear saved in an Armory build, and anything better than the quality you choose (Superior, blue, to begin with).",
           "After each click a chat line says how many items were selected and why the others were left out. You can still add any of them by hand.",
       } },
-    { title = "4. Fishing: bite alert",
+    { box = "Fishing", title = "Bite alert",
       lines = {
           "Plays a sound and flashes \"Fish on the line!\" across the screen the moment a fish bites, so you can look away while you wait. Press your interact key to reel in as usual; the addon never reels in for you.",
           "The settings let you pick the sound, or no sound, and have a button to try it.",
       } },
-    { title = "5. Fishing: the right bait",
+    { box = "Fishing", title = "The right bait",
       lines = {
           "When you look at a fishing hole, the bait that fits its water is chosen for you: Crawlers or Fish Roe for foul water, Insect Parts or Shad for rivers, Guts or Minnow for lakes, Worms or Chub for salt water. If you carry both baits for that water, the one you have the most of is used.",
           "With neither in the bag, Simple Bait is used if you have any. A chat line says what was chosen.",
           "The bait is chosen once each time you look at a hole. If you then pick another bait by hand, yours stays until you look away.",
           "The water is read from the English name of the fishing hole, so this part needs the game in English.",
       } },
-    { title = "6. Fishing: bag warning and rare fish",
+    { box = "Fishing", title = "Bag warning and rare fish",
       lines = {
           "Bag warning: when a fish bites and your bag has 5 free slots or fewer, a chat line and a short sound say so. It is said once, and again only after the bag had room in between.",
           "Rare fish: when a rare fish (the kind the fishing achievements count) lands in your bag, its name flashes across the screen and a chat line links it.",
       } },
-    { title = "7. Queue alert",
+    { box = "Queue alert",
       lines = {
           "When the dungeon finder, a battleground queue or any other group finder queue asks if you are ready, the same sound and flash as the bite alert tell you, for longer. You still accept it yourself, unless Accept the ready check is on.",
           "It has its own sound choice and a button to try it.",
           "Accept the ready check (its own switch): when the queue pops, it is accepted for you after a short wait (3 seconds unless you change it). Decline it in that time to stay out. It waits while you are in combat, and a chat line says when it accepted.",
       } },
-    { title = "8. Lock what I'm wearing",
+    { box = "Lock what I'm wearing",
       lines = {
           "One click puts the game's own lock on every piece of gear the character has on, both weapon bars included. A locked item can't be deconstructed, sold, traded or destroyed, and Select all never picks it up.",
           "Unlock what I'm wearing takes the locks off again. Both are buttons in the settings, /qol lock and /qol unlock, and keys you can bind.",
           "Turn on \"Buttons on the inventory screen\" in the settings and both buttons also sit under your weapons on the left of the inventory screen.",
           "It locks what is worn at that moment. After you change gear, click it again.",
       } },
-    { title = "9. Dungeon Finder A to Z",
+    { box = "Dungeon Finder A to Z",
       lines = {
           "Puts the normal and veteran dungeon lists of the Dungeon Finder in A to Z order, by the game's own names, so it works in every language. Random dungeon stays at the top.",
           "Its own switch shows dungeons that come with a DLC or chapter in gold.",
       } },
-    { title = "10. Combat log on autopilot",
+    { box = "Combat log on autopilot",
       lines = {
           "The game's own combat log writes every hit, heal and buff to Documents\\Elder Scrolls Online\\live\\Logs\\Encounter.log, for combat log websites.",
           "Pick the places in the settings: group dungeons, trials, arenas, the Endless Archive, houses, battlegrounds, Cyrodiil, Imperial City. The log turns on when you arrive and off again when you leave. A log you started yourself is left alone.",
@@ -263,35 +269,38 @@ local START_SECTIONS = {
           "A LOG marker on screen (its own switch) shows while it records. /qol log and a key turn it on or off by hand.",
           "The file grows fast, hundreds of MB over an evening of trials. Delete old logs now and then.",
       } },
-    { title = "11. @names in the group window",
+    { box = "@names in the group window",
       lines = {
           "Shows @names instead of character names in the group window, the leaderboards and the Emperor list, one switch each. Hover a name to see the character name.",
       } },
-    { title = "12. Chest and heavy sack callout",
+    { box = "Chest and heavy sack callout",
       lines = {
           "Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send, or Escape to drop it. The box never opens in the middle of a fight.",
           "Chests: when you finish picking a chest in a group dungeon or trial, the box opens with \"Chest found (Advanced)\". Its own switch adds chests in delves and out in the world while you are in a group.",
           "Heavy sacks: when your crosshair lands on a Heavy Sack while you are in a group, the box opens with \"Heavy sack here\". Needs the game in English.",
           "You can change both texts in the settings.",
       } },
-    { title = "13. Who pulled",
+    { box = "Who pulled",
       lines = {
           "In group dungeons, trials and arenas, one line in your own chat window says which group member went into combat first. Nobody else sees it.",
           "It can also flash on screen, or go in the group chat box once the fight is over, for you to send. The game doesn't tell addons what other players hit, so it is a good guess, not a referee.",
       } },
-    { title = "14. Both bars",
+    { box = "Both bars",
       lines = {
           "Our own action bar, in two rows: your front bar on top, your back bar under it, and a green arrow pointing at the bar you are on. Your quickslot sits on the left, and on the right both ultimates, front on top and back under it.",
           "Every slot shows how long its effect has left. Each ultimate can show your ultimate points: green when you have enough for it, yellow at 90%, red below. The bar you are not on is dimmed. Key labels and the quickslot each have their own switch. Move it and size it in the settings.",
           "It only shows: your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first. \"Hide the game's action bar\" leaves only ours on screen.",
-          "For Arcanists, \"Crux on skills\" puts the number of crux you have on every skill that uses crux, on the game's bar and on ours.",
       } },
-    { title = "15. Stack tracker",
+    { box = "Crux on skills",
+      lines = {
+          "For Arcanists: puts the number of crux you have on every skill that uses crux, on the game's bar and on Both bars.",
+      } },
+    { box = "Stack tracker",
       lines = {
           "A small row for each class stack you turn on: Arcanist crux, Sorcerer Bound Armaments, Dragonknight Molten Whip, Nightblade Grim Focus, Necromancer Flame Skull and Warden Fetcher Infection. Each row has a box per stack that lights up with the skill's icon, filling in from the bottom as it comes in, framed gold when they are all full.",
           "A row shows while its skill is slotted on either bar. Its own switches add the time left (a number, a bar or both), a warning when it is about to run out (red, pulsing, a sound), a pulse or a sound when the stacks are full, and only in combat. Move it and size it in the settings.",
       } },
-    { title = "16. Armory style",
+    { box = "Armory style",
       lines = {
           "The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving an armory build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet, and with their own switches your title, group finder role and the skill styles on your slotted skills.",
           "Loading the build puts them back one at a time, waiting until the game confirms each one, and never in combat. A pet or mount you can't use where you are (a house, Cyrodiil) goes back when you next arrive where you can.",
@@ -301,18 +310,18 @@ local START_SECTIONS = {
           "\"Suggest build names\" adds \"Suggest a name\" to the armory's build settings window (where you rename a build). It fills in a short name from what the build holds: role (Tank, Heal or DPS), the classes its skills come from (Arc, DK, NB, Sorc, Plar, Den, Necro) and up to three gear sets by their common nicknames, for example \"Tank Arc/DK/NB Null/Spat/Slime\". Parts are dropped to fit the game's name limit, and you can still edit it.",
           "Builds you saved before turning it on have no look yet: save them once. \"Show saved styles\" in the settings lists what each build keeps.",
       } },
-    { title = "17. Bind for the Set Collection",
+    { box = "Bind for the Set Collection",
       lines = {
           "Gear that binds when equipped only goes into your Set Collection once it is bound. One click binds every such piece in your bag that you haven't collected yet, after a pop-up that says how many.",
           "Locked and stolen items are left alone, and so are items looted in a group that can still be traded. Of the same piece only one is bound, the lowest quality, and nothing better than the quality you pick (Epic at first).",
           "Bound items can't be traded or sold to other players any more. \"Bind when looted\" does it as new pieces land in your bag, without asking.",
       } },
-    { title = "18. Hidden game settings",
+    { box = "Hidden game settings",
       lines = {
           "The settings page shows a few of the game's own settings that its menus don't: the frame rate limit, skipping the logos at start-up, detail texture maps and the game language.",
           "They are saved by the game for every character and stay as you set them even without this addon. Changing the language asks first, then reloads the UI.",
       } },
-    { title = "19. Food",
+    { box = "Food",
       lines = {
           "Auto eat: when your food or drink buff has 5 minutes or less left (you pick how many), the same food is eaten again for you. With no buff at all, it eats the food this character ate last.",
           "It finds the food in your bag that gives the buff you have, like Wizard's Wardrobe does, so there is nothing to set up. A chat line says what it ate, or that the food ran out. /qol fooddebug lists your food buff and what each food in your bag gives. Experience drinks such as Psijic Ambrosia are never counted as food: Auto eat leaves them alone.",
@@ -321,7 +330,7 @@ local START_SECTIONS = {
           "No food warning: when you arrive in a dungeon, trial, arena, the Endless Archive or a battleground without a food or drink buff, \"No food buff!\" flashes for a second with a sound, and a chat line says so. It comes back every 3 minutes (you pick how often, or only once) until you eat or leave, never in a fight.",
           "With LibFoodDrinkBuff installed (in Minion, search for LibFoodDrinkBuff) it knows nearly every food and drink. Without it, only the foods it saw you eat count as food.",
       } },
-    { title = "20. Auto repair",
+    { box = "Auto repair",
       lines = {
           "When a piece of gear you have on drops to 25% durability (you pick the number), it is repaired with a repair kit from your bag. A chat line says what was repaired and how many kits are left.",
           "A Crown Repair Kit (from the Crown Store) repairs everything you have on at once. \"Crown Repair Kits first\" uses them before the ordinary kits; otherwise they are used only when the ordinary kits are gone. Group repair kits are never used.",
@@ -332,60 +341,47 @@ local START_SECTIONS = {
           "\"Where\" picks group dungeons, trials, arenas, the Endless Archive and battlegrounds only, or everywhere.",
           "Out of kits warning: when gear needs a repair and you have no kits, or you arrive in one of those places with no kits at all, \"Out of repair kits!\" flashes for a second with a sound, and a chat line says so.",
       } },
-    { title = "21. Pets and companions away",
+    { box = "Pets and companions away",
       lines = {
           "In trials (and, if you pick them, group dungeons, arenas and the Endless Archive), your vanity pet and your companion are put away when you arrive, and again if one comes out while you are there. Pet and companion each have their own switch.",
           "In a full group the game only hides your companion, and it pops back out when someone drops (for example goes link dead), then taunts or hits the wrong thing. This really dismisses it, hidden or not, so it can't pop back out. The companion is put away whenever it comes out, again right after a fight if it came out during one. It can only put away your own companion, not other players'.",
           "When you leave for anywhere else, the pet and companion you had out when you arrived come back out (as soon as you are somewhere they are allowed, and not in combat). One you dismissed yourself stays away. A chat line says what was put away or brought back.",
       } },
-    { title = "22. Commands and keys",
+    { box = "Overview", title = "Commands and keys",
       lines = {
-          "/qol opens this page. /qol settings opens the settings. /qol help lists the commands. /furyqol does the same if another addon uses /qol.",
+          "/qol opens or closes this window. /qol settings opens the game's settings page. /qol help lists the commands. /furyqol does the same if another addon uses /qol.",
           "/qol log turns the combat log on or off. /qol bind binds your uncollected set pieces (it asks first). /qol styles lists the look saved with each armory build. /qol armorycheck says why a build does or doesn't count as the one you have on.",
-          "Under Controls > Keybindings > Fury's Quality of Life you can give Select all, Lock, Unlock, the combat log and Bind for the Set Collection their own keys.",
+          "Under Controls > Keybindings > Fury's Quality of Life you can give this window, Select all, Lock, Unlock, the combat log and Bind for the Set Collection their own keys.",
           "The Select all buttons are part of the keyboard and mouse interface. In gamepad mode they are not added.",
       } },
-    { title = "23. Credits",
-      lines = {},
-    },
 }
 
--- The credits section is filled from Credits.lua.
-local function FillCredits()
-    local section = START_SECTIONS[#START_SECTIONS]
-    if #section.lines > 0 then return end
-    section.lines[1] = QOL.CREDITS_INTRO
-    for _, credit in ipairs(QOL.CREDITS) do
-        section.lines[#section.lines + 1] = credit.name .. " by " .. credit.by .. " (" .. credit.what .. ")"
+-- The guide for the main window: { ["Fishing"] = { { title = "Bite alert", lines = {...} }, ... } },
+-- plus the intro and the "Overview" parts.
+function QOL.StartGuide()
+    local about, overview = {}, { intro = START_INTRO, sections = {} }
+    for _, section in ipairs(START_SECTIONS) do
+        if section.box == "Overview" then
+            overview.sections[#overview.sections + 1] = section
+        else
+            about[section.box] = about[section.box] or {}
+            table.insert(about[section.box], section)
+        end
     end
+    return about, overview
 end
 
-local startReady = false
-
+-- /qol, the Start here key, Command Center and the sidebar all open the main window.
 function QOL.ShowStart()
-    local win = FurysQualityOfLife_StartHere
-    local T = QOL.Theme
-    FillCredits()
-    T.StartPage(win, START_INTRO, START_SECTIONS)
-    if not startReady then
-        startReady = true
-        T.SetTitle(win, QOL.title, QOL.version)
-        local gear = T.Gear(win, win:GetNamedChild("Close"), QOL.OpenSettings, "Settings: turn features on and off (also /qol settings)")
-    -- The other Fury addons, one click each, in the title bar (Theme.lua).
-        T.TitleIcons(win, gear)
-    end
+    QOL.settingsWindow:Show()
 end
 
 function QOL.HideStart()
-    SCENE_MANAGER:HideTopLevel(FurysQualityOfLife_StartHere)
+    QOL.settingsWindow:Hide()
 end
 
 function QOL.ToggleStart()
-    if FurysQualityOfLife_StartHere:IsHidden() then
-        QOL.ShowStart()
-    else
-        QOL.HideStart()
-    end
+    QOL.settingsWindow:Toggle()
 end
 
 ------------------------------------------------------------------------------
@@ -393,8 +389,8 @@ end
 ------------------------------------------------------------------------------
 local function Help()
     Say(QOL.title .. " v" .. QOL.version .. " commands:")
-    Say("/qol  open or close the Start here page")
-    Say("/qol settings  open the settings")
+    Say("/qol  open or close the main window (what each feature does, and its settings)")
+    Say("/qol settings  open the settings in the game's Settings > Addons")
     Say("/qol select  Select all on the deconstruct screen you have open")
     Say("/qol lock  lock everything you are wearing")
     Say("/qol unlock  unlock everything you are wearing")
@@ -412,7 +408,7 @@ local function Slash(args)
     cmd = string.gsub(cmd, "%s+$", "")
     if cmd == "" or cmd == "guide" or cmd == "start" then
         QOL.ToggleStart()
-    elseif cmd == "settings" then
+    elseif cmd == "settings" or cmd == "options" then
         QOL.OpenSettings()
     elseif cmd == "select" then
         QOL.SelectAllKey()
@@ -455,7 +451,7 @@ local function OnAddOnLoaded(_, name)
     end
 
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_SELECT_ALL", "Select all (deconstruct screens)")
-    ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GUIDE", "Open/close the Start here page")
+    ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GUIDE", "Open/close Quality of Life")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_LOCK", "Lock what I'm wearing")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_UNLOCK", "Unlock what I'm wearing")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_COMBAT_LOG", "Combat log on/off")

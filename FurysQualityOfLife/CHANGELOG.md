@@ -1,5 +1,45 @@
 # Fury's Quality of Life changelog
 
+## 1.0.30
+- **Fixed:** an error when you hovered over a text box that has a hover tip.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.29
+- **Listens only where it is needed:** Select all listens to the crafting animations only while a deconstruct screen with its buttons is open, and stops the moment you leave it (it no longer listens for leaving a station at all). The Select all key now always uses the screen you are on.
+- **Fishing:** the fishing helpers look at your crosshair only out of combat.
+- **Nothing new to turn on.** No setting changed. Thanks to Baertram for pointing to the ESOUI best practices.
+
+## 1.0.28
+- **Off means off:** the Select all and Select none buttons and the Lock worn gear buttons are now made the first time you turn them on, not at every login, and Select all listens to the crafting station only while it is on. With Crux on skills off, there is no crux check at login. Thanks to M0R for pointing it out.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.27
+- **@names start turned off again:** on a new install, "@names in the group window", "@names in the leaderboards" and "@names in the Emperor list" start turned off, like every other switch. They change the game's own menus, so they are yours to turn on. If you already have them on (or off), your choice stays.
+
+## 1.0.26
+- **Taller window:** drag the top or bottom edge of the main window to make it taller, so more shows without scrolling. It remembers the height. The width stays, as the pages are laid out for it.
+- **Nothing new to turn on.** No setting changed. Until you drag a window, it opens at its old size.
+
+## 1.0.25
+- **Search boxes:** the text you type and the grey hint in every text box use the header font too.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.24
+- **Prose Antique everywhere:** lists, tables, numbers and every other text the addon draws now use the header font too, at the same sizes as before.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.23
+- **A worn, in-game look, same colors:** the windows now use the game's own controls (check box, slider, dropdown list) in the Fury Night colors, on a worn backdrop that fades out at the window's edges in place of a frame line.
+- **One font:** all text in the windows uses the header font (Prose Antique).
+- **Softer buttons:** buttons have a faint outline that brightens under the mouse.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.22
+- **One main window:** Start here and the settings are now one window (/qol, the Start here key, Command Center or the Fury sidebar). The features are listed A to Z on the left, each marked On or Off in words, with an Overview first. Click one: what it does comes first on the right, and its settings right under it, so you read about a feature and turn it on in the same place. A search box above the list finds a feature by any word in its text, settings or tips. Each setting keeps its hover tip.
+- **The game's settings page stays:** the gear at the top right of the window (or /qol settings) opens the same settings in Settings > Addons > Fury's Quality of Life. Both change the same settings, so a change in one shows in the other. The boxes there now say on or off beside their name too.
+- **Title bar version:** it showed v1.0.18 since 1.0.19; it now shows the real version.
+- The Start here key is now called "Open/close Quality of Life".
+
 ## 1.0.20
 - **@names are the default:** on a new install, "@names in the group window", "@names in the leaderboards" and "@names in the Emperor list" now start turned on. If you already set them, your choice stays.
 

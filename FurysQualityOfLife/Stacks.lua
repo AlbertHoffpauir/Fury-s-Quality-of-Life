@@ -134,7 +134,7 @@ local function MakeRow(t)
     row.boxes = {}
     for n = 1, MOST do row.boxes[n] = MakeBox(name .. "Box" .. n, row.holder, (n - 1) * (SIZE + GAP)) end
     row.timer = WINDOW_MANAGER:CreateControl(name .. "Timer", row.control, CT_LABEL)
-    row.timer:SetFont("$(BOLD_FONT)|18|thick-outline")
+    row.timer:SetFont("$(ANTIQUE_FONT)|18|thick-outline")
     row.timer:SetDimensions(TIMER_W, SIZE)
     row.timer:SetVerticalAlignment(TEXT_ALIGN_CENTER)
     row.timer:SetHidden(true)

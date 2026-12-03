@@ -1,5 +1,6 @@
 -- Fury's Quality of Life - settings page (Settings > Addons > Fury's Quality of Life)
--- Each feature sits in its own box that opens and closes (see Boxes).
+-- Each feature sits in its own box that opens and closes (see Boxes). 1.0.22: the same list
+-- also fills the main window (/qol), so both always hold the same settings.
 
 local QOL = FurysQualityOfLife
 
@@ -12,9 +13,8 @@ local function Switch(field, name, tooltip, refresh)
         QOL.SV()[field] = value
         if refresh then refresh() end
     end
-    -- 1.0.20: the @name switches start turned on; every other switch starts turned off
-    local default = field == "groupNames" or field == "boardNames" or field == "emperorNames"
-    return { type = "checkbox", name = name, tooltip = tooltip, getFunc = Get, setFunc = Set, default = default }
+    -- every switch starts turned off (1.0.27: the @name switches too, again)
+    return { type = "checkbox", name = name, tooltip = tooltip, getFunc = Get, setFunc = Set, default = false }
 end
 
 local function GetSound() return QOL.SV().fishSound end
@@ -25,6 +25,18 @@ local function SetQueueSound(value) QOL.SV().queueSound = value end
 
 local function GetQuality() return QOL.SV().maxQuality end
 local function SetQuality(value) QOL.SV().maxQuality = value end
+
+-- 1.0.21: "On" when any of these switches is on, "Off" when none is. Shown beside each box's name
+-- on this page and in the settings window's menu.
+local function On(...)
+    local fields = { ... }
+    return function()
+        for _, field in ipairs(fields) do
+            if QOL.SV()[field] then return true end
+        end
+        return false
+    end
+end
 
 -- Every feature sits in its own box that opens and closes. 1.0.17: done by the shared file
 -- (Theme.lua, T.Boxes), which also sorts the boxes A to Z.
@@ -59,10 +71,10 @@ function QOL.InitSettings()
           text = "Small comforts for everyday play. Everything starts turned off: turn on what you want below. " ..
                  "The Start here page explains each feature in plain words." },
         { type = "button", name = "Start here",
-          tooltip = "Opens the Start here page (/qol): what each feature does and how to use it.",
+          tooltip = "Opens Quality of Life's main window (/qol): pick a feature on the left to see what it does, with its settings right under it. It changes the same settings as this page.",
           func = QOL.ShowStart },
 
-        { type = "header", name = "Select all on the deconstruct screens" },
+        { type = "header", name = "Select all on the deconstruct screens", state = On("selectAll") },
         { type = "description",
           text = "Adds a Select all button next to the big item slot on every deconstruct screen. One click puts every item of the list you are " ..
                  "looking at into the slot, up to the 100 the game takes at a time. It only selects: nothing is " ..
@@ -93,7 +105,7 @@ function QOL.InitSettings()
           getFunc = GetQuality, setFunc = SetQuality,
           default = ITEM_FUNCTIONAL_QUALITY_ARCANE },
 
-        { type = "header", name = "Fishing" },
+        { type = "header", name = "Fishing", state = On("fishAlert", "fishBait", "fishBagWarn", "fishRare") },
         Switch("fishAlert", "Bite alert",
             "Plays a sound and flashes \"Fish on the line!\" across the screen the moment a fish bites. You still reel in yourself. Starts turned off.", QOL.RefreshFishing),
         { type = "dropdown", name = "Bite alert sound",
@@ -111,7 +123,7 @@ function QOL.InitSettings()
         Switch("fishRare", "Rare fish callout",
             "When a rare fish (the kind the fishing achievements count) lands in your bag, its name flashes across the screen with the bite alert sound, and a chat line links it. Starts turned off.", QOL.RefreshFishing),
 
-        { type = "header", name = "Queue alert" },
+        { type = "header", name = "Queue alert", state = On("queueAlert", "queueAccept") },
         Switch("queueAlert", "Alert when a queue is ready",
             "Plays a sound and flashes \"Your queue is ready!\" across the screen when the dungeon finder, a battleground queue or another group finder queue asks if you are ready. You still accept it yourself, unless Accept the ready check is on. Starts turned off.", QOL.RefreshQueueAlert),
         { type = "dropdown", name = "Queue alert sound",
@@ -132,7 +144,7 @@ function QOL.InitSettings()
           disabled = function() return not QOL.SV().queueAccept end,
           default = 3 },
 
-        { type = "header", name = "Lock what I'm wearing" },
+        { type = "header", name = "Lock what I'm wearing", state = On("lockButtons") },
         { type = "description",
           text = "Puts the game's own lock on every piece of gear this character has on, both weapon bars included. A locked " ..
                  "item can't be deconstructed, sold, traded or destroyed, and Select all never picks it up. It locks what is " ..
@@ -146,13 +158,13 @@ function QOL.InitSettings()
           tooltip = "Takes the lock off every item this character has equipped right now. Also /qol unlock, and a key you can bind.",
           func = QOL.UnlockWorn },
 
-        { type = "header", name = "Dungeon Finder A to Z" },
+        { type = "header", name = "Dungeon Finder A to Z", state = On("dungeonSort", "dungeonDlcGold") },
         Switch("dungeonSort", "Dungeons in A to Z order",
             "Puts the normal and veteran dungeon lists of the Dungeon Finder (Group menu) in A to Z order, by the game's own names, so it works in every game language. Random dungeon stays at the top. Off: the game's own order. Starts turned off.", QOL.RefreshDungeons),
         Switch("dungeonDlcGold", "DLC dungeons in gold",
             "Shows dungeons that come with a DLC or chapter in gold, so they stand out from base game dungeons. Dungeons you can't enter yet keep the game's grey. Starts turned off.", QOL.RefreshDungeons),
 
-        { type = "header", name = "Combat log on autopilot" },
+        { type = "header", name = "Combat log on autopilot", state = On("logDungeons", "logTrials", "logArenas", "logEndless", "logHouses", "logBGs", "logCyrodiil", "logIC", "logMarker") },
         { type = "description",
           text = "The game's own combat log (/encounterlog) writes every hit, heal and buff of a fight to Documents\\Elder Scrolls Online\\live\\Logs\\Encounter.log, " ..
                  "for combat log websites. Pick the places below: it turns the log on when you arrive and off again when you leave " ..
@@ -198,14 +210,14 @@ function QOL.InitSettings()
           tooltip = "Turns the combat log on or off by hand. Also /qol log, and a key you can bind. A log you start this way is left on when you leave.",
           func = QOL.ToggleCombatLog },
 
-        { type = "header", name = "@names in the group window" },
+        { type = "header", name = "@names in the group window", state = On("groupNames", "boardNames", "emperorNames") },
         { type = "description",
           text = "Shows @names instead of character names. Hover a name to see the character name. These ignore the game's own name setting." },
-        Switch("groupNames", "@names in the group window", "The group window (Group menu) shows each member's @name. Starts turned on.", QOL.RefreshGroupNames),
-        Switch("boardNames", "@names in the leaderboards", "The leaderboards (trials, arenas, Endless Archive, battlegrounds, Tales of Tribute, Cyrodiil) show @names. Starts turned on.", QOL.RefreshGroupNames),
-        Switch("emperorNames", "@names in the Emperor list", "The Alliance War Emperor list shows @names. Starts turned on.", QOL.RefreshGroupNames),
+        Switch("groupNames", "@names in the group window", "The group window (Group menu) shows each member's @name. Starts turned off.", QOL.RefreshGroupNames),
+        Switch("boardNames", "@names in the leaderboards", "The leaderboards (trials, arenas, Endless Archive, battlegrounds, Tales of Tribute, Cyrodiil) show @names. Starts turned off.", QOL.RefreshGroupNames),
+        Switch("emperorNames", "@names in the Emperor list", "The Alliance War Emperor list shows @names. Starts turned off.", QOL.RefreshGroupNames),
 
-        { type = "header", name = "Chest and heavy sack callout" },
+        { type = "header", name = "Chest and heavy sack callout", state = On("chestCallout", "sackCallout") },
         { type = "description",
           text = "Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send, or Escape to drop it. Only while you are in a group, never while you are already typing, and never in the middle of a fight." },
         Switch("chestCallout", "Chest callout",
@@ -225,7 +237,7 @@ function QOL.InitSettings()
           setFunc = function(value) QOL.SV().sackText = value end,
           default = "Heavy sack here" },
 
-        { type = "header", name = "Who pulled" },
+        { type = "header", name = "Who pulled", state = On("pullCallout") },
         { type = "description",
           text = "In group dungeons, trials and arenas: the first group member to go into combat pulled. The game doesn't tell addons what other players hit, " ..
                  "so it is a good guess, not a referee: an enemy that walks into the group can make it name the wrong person." },
@@ -236,7 +248,7 @@ function QOL.InitSettings()
         Switch("pullShare", "Put it in the group chat box",
             "Only matters when Who pulled is on. Also puts the line in the group chat box once the fight is over, for you to send with Enter or drop with Escape. It never opens the chat box while the group is fighting. Careful: in groups of strangers it can start arguments. Starts turned off."),
 
-        { type = "header", name = "Both bars" },
+        { type = "header", name = "Both bars", state = On("barWidget") },
         { type = "description",
           text = "Our own action bar in two rows: the front bar on top, the back bar under it, a green arrow at the bar you are on (the other bar is dimmed), the quickslot on the left and both ultimates on the right. " ..
                  "Every slot shows how long its effect has left. It only shows: your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first." },
@@ -254,12 +266,12 @@ function QOL.InitSettings()
           default = 100 },
         Switch("barMove", "Move the action bar", "Lets you drag our action bar with the mouse (open the cursor first). Turn this off again when it is where you want it. Starts turned off.", QOL.RefreshActionBars),
 
-        { type = "header", name = "Crux on skills" },
+        { type = "header", name = "Crux on skills", state = On("cruxCounter") },
         Switch("cruxCounter", "Crux on skills",
             "For Arcanists. Puts the number of crux you have (1 to 3) bottom right on every slotted skill that uses crux, such as Fatecarver and Remedy Cascade, on the game's action bar and on our Both bars. Green at 3. Starts turned off.",
             function() QOL.RefreshCrux(); QOL.RefreshActionBars() end),
 
-        { type = "header", name = "Stack tracker" },
+        { type = "header", name = "Stack tracker", state = On("stackCrux", "stackBA", "stackMW", "stackGF", "stackFS", "stackFI") },
         { type = "description",
           text = "A small row for each class stack you turn on below: a box per stack that lights up with the skill's icon, filling in from the bottom as it comes in, framed gold when they are all full. " ..
                  "A row shows while its skill is slotted on either bar, or while you have stacks." },
@@ -298,7 +310,7 @@ function QOL.InitSettings()
         Switch("stackMove", "Move the stack tracker",
             "Only matters with a row turned on. Shows every row you turned on and lets you drag them with the mouse (open the cursor first). Turn this off again when it is where you want it. Starts turned off.", QOL.RefreshStacks),
 
-        { type = "header", name = "Armory style" },
+        { type = "header", name = "Armory style", state = On("armoryStyle", "armoryLoaded", "armoryShowLook", "armoryLock", "armorySort", "armoryNames") },
         { type = "description",
           text = "The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving a build also saves what you have out " ..
                  "(costume, hat, hair, skin, polymorph, markings, adornments, personality, mount, pet), and loading the build puts it back, one piece at a time and never in combat. " ..
@@ -325,7 +337,7 @@ function QOL.InitSettings()
           tooltip = "Lists in your chat window what each armory build of this character keeps (also /qol styles).",
           func = function() QOL.ShowArmoryLooks() end },
 
-        { type = "header", name = "Bind for the Set Collection" },
+        { type = "header", name = "Bind for the Set Collection", state = On("bindOnLoot") },
         { type = "description",
           text = "Gear that binds when equipped only goes into your Set Collection once it is bound. This binds the pieces in your bag that you haven't collected yet. " ..
                  "Bound items can't be traded or sold to other players any more. Locked and stolen items, and items looted in a group that can still be traded, are left alone. " ..
@@ -343,7 +355,7 @@ function QOL.InitSettings()
         Switch("bindOnLoot", "Bind when looted",
             "Binds new uncollected set pieces as they land in your bag, without asking. Only the same pieces the button would bind, and of the same piece only one. Starts turned off.", QOL.RefreshBind),
 
-        { type = "header", name = "Food" },
+        { type = "header", name = "Food", state = On("foodEat", "foodWarn") },
         { type = "description", title = "What it does",
           text = "Auto eat eats the same food again before its buff runs out. It finds the food in your bag that gives the buff you have, " ..
                  "like Wizard's Wardrobe does, so there is nothing to set up. Addons can only use items outside combat, so it eats when the fight is over. " ..
@@ -384,7 +396,7 @@ function QOL.InitSettings()
           tooltip = "Plays the sound and shows the flash once. Close the settings to see the flash on the game world.",
           func = function() QOL.NoFoodAlert() end },
 
-        { type = "header", name = "Auto repair" },
+        { type = "header", name = "Auto repair", state = On("repairKits", "repairMerchant", "repairWarn") },
         { type = "description", title = "What it does",
           text = "Repairs the gear you have on with repair kits from your bag when a piece drops to the durability you pick. " ..
                  "A Crown Repair Kit repairs everything you have on at once; the ordinary kits repair one piece each. Group repair kits are never used. " ..
@@ -425,7 +437,7 @@ function QOL.InitSettings()
           tooltip = "Plays the sound and shows the flash once. Close the settings to see the flash on the game world.",
           func = function() QOL.OutOfKitsAlert() end },
 
-        { type = "header", name = "Pets and companions away" },
+        { type = "header", name = "Pets and companions away", state = On("petsAway", "companionAway") },
         { type = "description", title = "What it does",
           text = "Puts your vanity pet and your companion away when you arrive in the places below, and again if one comes out while you are there. " ..
                  "In a full group the game only hides your companion, and it pops back out when someone drops (for example goes link dead), then taunts or hits the wrong thing. This really dismisses it, hidden or not, so it can't pop back out. It can only put away your own companion, not other players'. Pets wait until a fight is over; a companion that comes out mid-fight gets one try at once and is put away again as soon as the fight ends." },
@@ -451,8 +463,19 @@ function QOL.InitSettings()
     QOL.Theme.MoreOptions(options)
     LAM:RegisterOptionControls("FurysQualityOfLife_Settings", options)
     QOL.Theme.StylePanel(panel)   -- 1.0.17: glyph and Prose Antique title
+    -- 1.0.22: the main window, Start here and these settings in one (Theme.lua, T.SettingsWindow).
+    -- It is filled from this same list, so both always hold the same settings.
+    local about, overview = QOL.StartGuide()
+    QOL.settingsWindow = QOL.Theme.SettingsWindow(options, {
+        panel = panel, title = QOL.title, version = QOL.version,
+        about = about, overview = overview,
+        gear = function() QOL.OpenSettings() end,
+        gearTip = "The same settings in the game's settings page (also /qol settings)",
+    })
 end
 
+-- The game's own settings page (Settings > Addons > Fury's Quality of Life): the main window's gear,
+-- /qol settings, the Command Center tiles and the sidebar.
 function QOL.OpenSettings()
     QOL.HideStart()
     LibAddonMenu2:OpenToPanel(panel)
