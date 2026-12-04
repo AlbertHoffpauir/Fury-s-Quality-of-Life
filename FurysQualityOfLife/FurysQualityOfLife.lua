@@ -28,7 +28,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "1.0.30"
+QOL.version = "1.0.36"
 
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.
@@ -111,8 +111,8 @@ local defaults = {
     barHideGame = false,       -- hide the game's own action bar
     barQuickslot = false,      -- the quickslot on the left
     barKeys = false,           -- key labels under the bottom row
-    barUltPoints = false,      -- ultimate points on both ultimates
-    barUltCost = false,        -- "points/cost" instead of points
+    barUltPoints = false,      -- your ultimate points, once beside both ultimates
+    barUltCost = false,        -- each ultimate's cost on it
     barScale = 100,
     barMove = false,
     barX = 0,
@@ -156,6 +156,7 @@ local defaults = {
 
     -- Bind for the Set Collection
     bindOnLoot = false,        -- bind new pieces as they are looted
+    bindTradeable = false,     -- also bind group loot that can still be traded
     bindQuality = ITEM_FUNCTIONAL_QUALITY_ARTIFACT,   -- nothing better than this is bound
 
     -- Food
@@ -277,7 +278,7 @@ local START_SECTIONS = {
       lines = {
           "Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send, or Escape to drop it. The box never opens in the middle of a fight.",
           "Chests: when you finish picking a chest in a group dungeon or trial, the box opens with \"Chest found (Advanced)\". Its own switch adds chests in delves and out in the world while you are in a group.",
-          "Heavy sacks: when your crosshair lands on a Heavy Sack while you are in a group, the box opens with \"Heavy sack here\". Needs the game in English.",
+          "Heavy sacks: when you loot a Heavy Sack while you are in a group, the box opens with \"Heavy sack here\". Needs the game in English.",
           "You can change both texts in the settings.",
       } },
     { box = "Who pulled",
@@ -288,7 +289,7 @@ local START_SECTIONS = {
     { box = "Both bars",
       lines = {
           "Our own action bar, in two rows: your front bar on top, your back bar under it, and a green arrow pointing at the bar you are on. Your quickslot sits on the left, and on the right both ultimates, front on top and back under it.",
-          "Every slot shows how long its effect has left. Each ultimate can show your ultimate points: green when you have enough for it, yellow at 90%, red below. The bar you are not on is dimmed. Key labels and the quickslot each have their own switch. Move it and size it in the settings.",
+          "Every slot shows how long its effect has left. Your ultimate points can show once, to the right of the two ultimates, and each ultimate its cost: green when you have enough for it, yellow at 90%, red below. A ready ultimate gets a thicker frame. The bar you are not on is dimmed. Key labels and the quickslot each have their own switch. Move it and size it in the settings.",
           "It only shows: your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first. \"Hide the game's action bar\" leaves only ours on screen.",
       } },
     { box = "Crux on skills",
@@ -313,7 +314,7 @@ local START_SECTIONS = {
     { box = "Bind for the Set Collection",
       lines = {
           "Gear that binds when equipped only goes into your Set Collection once it is bound. One click binds every such piece in your bag that you haven't collected yet, after a pop-up that says how many.",
-          "Locked and stolen items are left alone, and so are items looted in a group that can still be traded. Of the same piece only one is bound, the lowest quality, and nothing better than the quality you pick (Epic at first).",
+          "Locked and stolen items are left alone, and so are items looted in a group that can still be traded, unless you turn on \"Also bind group loot you could still trade\". Of the same piece only one is bound, the lowest quality, and nothing better than the quality you pick (Epic at first).",
           "Bound items can't be traded or sold to other players any more. \"Bind when looted\" does it as new pieces land in your bag, without asking.",
       } },
     { box = "Hidden game settings",
@@ -399,6 +400,7 @@ local function Help()
     Say("/qol styles  the look saved with each armory build")
     Say("/qol armorycheck  why each armory build does or doesn't match what you have on")
     Say("/qol fooddebug  your food buff and what each food in your bag gives")
+    Say("/qol sackdebug  show each step of the heavy sack callout in chat")
     Say("/qol help  this list")
 end
 
@@ -426,6 +428,8 @@ local function Slash(args)
         QOL.ArmoryCheck()
     elseif cmd == "fooddebug" then
         QOL.FoodDebug()
+    elseif cmd == "sackdebug" then
+        QOL.SackDebug()
     elseif cmd == "fishdebug" then
         QOL.FishDebug()
     else

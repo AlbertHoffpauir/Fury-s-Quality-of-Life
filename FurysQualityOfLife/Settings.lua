@@ -230,7 +230,7 @@ function QOL.InitSettings()
           setFunc = function(value) QOL.SV().chestText = value end,
           default = "Chest found (%s)" },
         Switch("sackCallout", "Heavy sack callout",
-            "When your crosshair lands on a Heavy Sack while you are in a group, the group chat box opens with \"Heavy sack here\". Once per sack (the spot is remembered until your next loading screen), and not while you are in combat. Reads the English name, so it needs the game in English. Starts turned off.", QOL.RefreshCallouts),
+            "When you loot a Heavy Sack while you are in a group, the group chat box opens with \"Heavy sack here\". Nothing happens while you only look at it or run past. Once per sack (the spot is remembered until your next loading screen). Looted in a fight, it waits until the fight is over. Reads the English name, so it needs the game in English. Starts turned off.", QOL.RefreshCallouts),
         { type = "editbox", name = "Heavy sack text",
           tooltip = "What the heavy sack callout puts in the chat box.",
           getFunc = function() return QOL.SV().sackText end,
@@ -257,8 +257,8 @@ function QOL.InitSettings()
             "Only matters when Both bars is on. Hides the game's own action bar, so ours is the only one on screen. Your keys work the same. If you also turned on the game's Settings > Combat > Action Bar Back Row, you can turn that off. Starts turned off.", QOL.RefreshActionBars),
         Switch("barQuickslot", "Quickslot", "Shows your quickslot on the left, with how many are left and its cooldown. Starts turned off.", QOL.RefreshActionBars),
         Switch("barKeys", "Key labels", "Shows your keys under the bottom row, the quickslot and the ultimate. They follow your keybindings. Starts turned off.", QOL.RefreshActionBars),
-        Switch("barUltPoints", "Ultimate points", "Shows your ultimate points on both ultimates: green when you have enough for that one, yellow at 90%, red below. Starts turned off.", QOL.RefreshActionBars),
-        Switch("barUltCost", "Points and cost", "Only matters when Ultimate points is on. Shows \"points/cost\" instead of just your points. Starts turned off.", QOL.RefreshActionBars),
+        Switch("barUltPoints", "Ultimate points", "Shows your ultimate points once, to the right of the two ultimates. Starts turned off.", QOL.RefreshActionBars),
+        Switch("barUltCost", "Points and cost", "Only matters when Ultimate points is on. Shows each ultimate's cost on a dark strip at the bottom of its icon: green when you have enough for it, yellow at 90%, red below. A ready ultimate also gets a thicker frame, so it shows without the colors. Starts turned off.", QOL.RefreshActionBars),
         { type = "slider", name = "Action bar size", tooltip = "How big our action bar is, in percent.",
           min = 50, max = 200, step = 5,
           getFunc = function() return QOL.SV().barScale end,
@@ -340,7 +340,7 @@ function QOL.InitSettings()
         { type = "header", name = "Bind for the Set Collection", state = On("bindOnLoot") },
         { type = "description",
           text = "Gear that binds when equipped only goes into your Set Collection once it is bound. This binds the pieces in your bag that you haven't collected yet. " ..
-                 "Bound items can't be traded or sold to other players any more. Locked and stolen items, and items looted in a group that can still be traded, are left alone. " ..
+                 "Bound items can't be traded or sold to other players any more. Locked and stolen items are left alone, and so are items looted in a group that can still be traded, unless you turn on the switch for them below. " ..
                  "Of the same piece only one is bound, the lowest quality." },
         { type = "button", name = "Bind set pieces",
           tooltip = "Finds the uncollected set pieces in your bag and asks before it binds them (also /qol bind, or a key under Controls > Keybindings).",
@@ -354,6 +354,8 @@ function QOL.InitSettings()
           default = ITEM_FUNCTIONAL_QUALITY_ARTIFACT },
         Switch("bindOnLoot", "Bind when looted",
             "Binds new uncollected set pieces as they land in your bag, without asking. Only the same pieces the button would bind, and of the same piece only one. Starts turned off.", QOL.RefreshBind),
+        Switch("bindTradeable", "Also bind group loot you could still trade",
+            "Dungeon and trial drops bind when you pick them up, but for 2 hours you can still trade them to the group, and they only go into your Set Collection once that time runs out. With this on, the button and \"Bind when looted\" bind them right away, so group mates can't ask you for them any more. Starts turned off."),
 
         { type = "header", name = "Food", state = On("foodEat", "foodWarn") },
         { type = "description", title = "What it does",

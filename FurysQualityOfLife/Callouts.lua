@@ -8,9 +8,18 @@
 --           box opens with "Chest found (Advanced)". In group dungeons and trials, and with its
 --           own switch also everywhere else while you are in a group. It waits for the
 --           lockpicking screen to close, so typing never gets in the way of the pick.
---   Sacks:  when your crosshair lands on a Heavy Sack while you are in a group, the box opens
---           with "Heavy sack here". Reads the English name, so it needs the game in English.
+--   Sacks:  when you loot a Heavy Sack while you are in a group, the box opens with
+--           "Heavy sack here". Reads the English name, so it needs the game in English.
 -- Never while you are already typing, and once per chest or sack.
+-- 1.0.32 (Albert: "going off before [I loot it] screws up my running"): the sack callout used to
+-- open the chat box the moment your crosshair touched a sack, so your running keys went into chat
+-- before you even reached it. Now it waits until you actually loot the sack. Looking at a sack only
+-- starts listening for loot, nothing else.
+-- 1.0.33 (Albert: "I looted a heavy sack but no message"): 1.0.32 only counted loot that came in
+-- within 1 second of the crosshair last showing the sack, and stopped listening 2 seconds after.
+-- Searching a sack takes a moment and the crosshair goes blank meanwhile, so the loot came too
+-- late. Now it keeps listening until the crosshair lands on something else (or 8 seconds pass),
+-- and /qol sackdebug prints each step in chat.
 -- 1.0.18 (Albert: "it keeps calling out the same heavy sack every time I glance at one"): a sack
 -- used to be remembered by the exact spot you stood on, and only for a minute, so one step or a
 -- look away called it out again. Now every spot where a sack was called out is remembered until
@@ -82,22 +91,143 @@ local function SackAlreadyCalled(x, y, z)
     return false
 end
 
-local function WatchSack()
-    if not IsUnitGrouped("player") or IsUnitInCombat("player") then return end
-    local _, name = GetGameCameraInteractableActionInfo()
-    if name == nil or zo_strlower(name) ~= "heavy sack" then return end
-    local _, x, y, z = GetUnitRawWorldPosition("player")
-    if SackAlreadyCalled(x, y, z) then return end
-    if not CanFill() then return end
-    calledSacks[#calledSacks + 1] = { x = x, y = y, z = z }
+local SACK_LOOT = QOL.name .. "SackLoot"
+local SACK_LISTEN_MS = 8000       -- keep listening for loot this long after the crosshair leaves the sack
+local sackSeenAt = 0              -- GetGameTimeMilliseconds() when the crosshair was last on a sack
+local sackSpot = nil              -- { x, y, z } where you stood when you last looked at a sack
+local sackListening = false
+local sackWaiting = false         -- looted in a fight: call it out when the fight ends
+local sackWindowOpen = false      -- the loot window is open on the sack (keep listening until it closes)
+
+local function Dbg(text)
+    if QOL.sackDebug then QOL.Msg("Sack: " .. text) end
+end
+
+local function IsSackName(name)
+    if name == nil or name == "" then return false end
+    -- names can carry grammar codes like "^n"
+    name = zo_strlower(name)
+    name = string.gsub(name, "%^.*$", "")
+    return name == "heavy sack"
+end
+
+local StopSackListen
+
+local function FillSack()
+    if not IsUnitGrouped("player") then Dbg("not in a group, no callout") return end
+    if CHAT_SYSTEM:IsTextEntryOpen() then Dbg("you were typing, no callout") return end
+    Dbg("callout")
     local text = QOL.SV().sackText
     if text == nil or text == "" then text = QOL.SACK_TEXT end
     Fill(text)
 end
 
+local function OnSackCombatState(_, inCombat)
+    if inCombat then return end
+    EVENT_MANAGER:UnregisterForEvent(SACK_LOOT .. "Fight", EVENT_PLAYER_COMBAT_STATE)
+    sackWaiting = false
+    FillSack()
+end
+
+-- You just looted the sack in front of you.
+local function SackLooted()
+    local spot = sackSpot
+    StopSackListen("looted")
+    if spot == nil then return end
+    if SackAlreadyCalled(spot.x, spot.y, spot.z) then Dbg("already called out this sack") return end
+    if not IsUnitGrouped("player") then Dbg("not in a group, no callout") return end
+    calledSacks[#calledSacks + 1] = spot
+    if IsUnitInCombat("player") then
+        Dbg("in a fight, waiting until it ends")
+        if not sackWaiting then
+            sackWaiting = true
+            EVENT_MANAGER:RegisterForEvent(SACK_LOOT .. "Fight", EVENT_PLAYER_COMBAT_STATE, OnSackCombatState)
+        end
+        return
+    end
+    -- let the loot settle (and the loot window close) before the chat box opens
+    zo_callLater(FillSack, 400)
+end
+
+-- Loot window (auto loot off, or bags full): fires when it opens on the sack.
+local function OnSackLootUpdated()
+    local name = GetLootTargetInfo()
+    Dbg("loot window opened on \"" .. tostring(name) .. "\"")
+    if IsSackName(name) then
+        sackWindowOpen = true
+        EVENT_MANAGER:UnregisterForEvent(SACK_LOOT, EVENT_LOOT_UPDATED)
+        EVENT_MANAGER:RegisterForEvent(SACK_LOOT, EVENT_LOOT_CLOSED, function()
+            EVENT_MANAGER:UnregisterForEvent(SACK_LOOT, EVENT_LOOT_CLOSED)
+            SackLooted()
+        end)
+    end
+end
+
+-- Auto loot: the items land in your bags while your crosshair is still on the sack.
+local function OnSackLootReceived(_, _, _, _, _, _, lootedBySelf)
+    if not lootedBySelf then return end
+    Dbg("loot received")
+    SackLooted()
+end
+
+local function StartSackListen()
+    if sackListening then return end
+    Dbg("crosshair on a sack, listening for loot")
+    sackListening = true
+    EVENT_MANAGER:RegisterForEvent(SACK_LOOT, EVENT_LOOT_UPDATED, OnSackLootUpdated)
+    EVENT_MANAGER:RegisterForEvent(SACK_LOOT, EVENT_LOOT_RECEIVED, OnSackLootReceived)
+end
+
+StopSackListen = function(why)
+    if sackListening and why then Dbg("stopped listening (" .. why .. ")") end
+    sackListening = false
+    sackWindowOpen = false
+    sackSpot = nil
+    EVENT_MANAGER:UnregisterForEvent(SACK_LOOT, EVENT_LOOT_UPDATED)
+    EVENT_MANAGER:UnregisterForEvent(SACK_LOOT, EVENT_LOOT_RECEIVED)
+    EVENT_MANAGER:UnregisterForEvent(SACK_LOOT, EVENT_LOOT_CLOSED)
+end
+
+-- Looks at the crosshair only to know a sack is in front of you; it never opens the chat box.
+local function WatchSack()
+    local now = GetGameTimeMilliseconds()
+    local name = nil
+    if not IsUnitInCombat("player") then
+        local _
+        _, name = GetGameCameraInteractableActionInfo()
+    end
+    if IsUnitGrouped("player") and IsSackName(name) then
+        local _, x, y, z = GetUnitRawWorldPosition("player")
+        if not SackAlreadyCalled(x, y, z) then
+            sackSeenAt = now
+            sackSpot = { x = x, y = y, z = z }
+            StartSackListen()
+        end
+    elseif sackListening and not sackWindowOpen then
+        -- while you search the sack the crosshair is blank: keep listening. Something else under
+        -- the crosshair (a body, a chest, a door) means you moved on.
+        if name ~= nil and name ~= "" then
+            StopSackListen("crosshair on " .. name)
+        elseif now - sackSeenAt > SACK_LISTEN_MS then
+            StopSackListen("no loot came")
+        end
+    end
+end
+
+-- /qol sackdebug: print each step of the heavy sack callout in chat (until the next reload).
+function QOL.SackDebug()
+    QOL.sackDebug = not QOL.sackDebug
+    if not QOL.sackDebug then QOL.Msg("Sack debug off.") return end
+    local sv = QOL.SV()
+    QOL.Msg("Sack debug on. Heavy sack callout is " .. (sv.sackCallout and "on" or "OFF") ..
+        ", you are " .. (IsUnitGrouped("player") and "in a group" or "NOT in a group") ..
+        ", game language " .. tostring(GetCVar("Language.2")) .. ". Type /qol sackdebug again to stop.")
+end
+
 -- A loading screen (new zone, new instance, a wayshrine): the sacks ahead are new ones.
 local function OnSackZoneChange()
     calledSacks = {}
+    StopSackListen()
 end
 
 ------------------------------------------------------------------------------
@@ -111,6 +241,9 @@ function QOL.RefreshCallouts()
     EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_LOCKPICK_FAILED)
     EVENT_MANAGER:UnregisterForUpdate(SACK_UPDATE)
     EVENT_MANAGER:UnregisterForEvent(SACK_UPDATE, EVENT_PLAYER_ACTIVATED)
+    StopSackListen()
+    EVENT_MANAGER:UnregisterForEvent(SACK_LOOT .. "Fight", EVENT_PLAYER_COMBAT_STATE)
+    sackWaiting = false
     if sv.chestCallout then
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_BEGIN_LOCKPICK, OnBeginLockpick)
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_LOCKPICK_SUCCESS, OnLockpickDone)

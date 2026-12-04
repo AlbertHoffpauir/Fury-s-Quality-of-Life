@@ -4,8 +4,10 @@
 --
 -- A movable two-row action bar: the front bar on top, the back bar under it, and an arrow
 -- pointing at the bar you are on. The quickslot sits on the left. On the right are both
--- ultimates, the front one on top and the back one under it, each with your ultimate points
--- (green when you have enough for it). Every slot shows how long its effect has left.
+-- ultimates, the front one on top and the back one under it. 1.0.35: your ultimate points show
+-- once, beside the two ultimates, and each ultimate can show its own cost on a dark strip; a
+-- ready ultimate gets a thicker frame (not only a green one). Every slot shows how long its
+-- effect has left.
 -- It only shows: your keys still fire the game's own buttons, so a back-bar skill or the
 -- back-bar ultimate needs a bar swap first (the game decides that, not addons). With "Hide the
 -- game's action bar" on, ours is the only one you see.
@@ -21,10 +23,17 @@ local SIZE = 50
 local GAP = 6
 local ARROW_W = 34
 local NUMBER_SIZE = 18                             -- quickslot count
-local ULT_NUMBER_SIZE = zo_round(NUMBER_SIZE * 0.75) -- ultimate points (14)
+local COST_SIZE = 16                               -- the cost on each ultimate (1.0.35)
+local PLATE_H = 18                                 -- the dark strip under that cost
+local PTS_W = 50                                   -- the points column right of the ultimates
+local PTS_SIZE = 22                                -- your ultimate points
+local PTS_CAPTION_SIZE = 14
+local FRAME = 2                                    -- frame width; a ready ultimate gets READY_FRAME
+local READY_FRAME = 4
 local ARROW = "EsoUI/Art/Buttons/large_rightArrow_up.dds"
 
 local win, body, arrow, hud
+local points             -- 1.0.35: your ultimate points, shown once (points.value, points.caption)
 local rows = {}          -- rows[1..2][1..5] skill slots, rows[r].ult the ultimate of that bar
 local quick              -- the quickslot
 
@@ -91,8 +100,9 @@ local function MakeSlot(name, x, y)
     slot.frame = T.Rect(name .. "Frame", slot.control, T.EDGE, DL_BACKGROUND, 1)
     slot.frame:SetAnchorFill(slot.control)
     local back = T.Rect(name .. "Back", slot.control, T.VOID, DL_BACKGROUND, 2)
-    back:SetAnchor(TOPLEFT, slot.control, TOPLEFT, 2, 2)
-    back:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -2, -2)
+    back:SetAnchor(TOPLEFT, slot.control, TOPLEFT, FRAME, FRAME)
+    back:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -FRAME, -FRAME)
+    slot.back = back
     slot.icon = WINDOW_MANAGER:CreateControl(name .. "Icon", slot.control, CT_TEXTURE)
     slot.icon:SetAnchor(TOPLEFT, slot.control, TOPLEFT, 3, 3)
     slot.icon:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -3, -3)
@@ -140,14 +150,20 @@ OnMoveStop = function()
     local sv = QOL.SV()
     local x, y = win:GetCenter()
     local cx = GuiRoot:GetCenter()
-    sv.barX, sv.barY = zo_round(x - cx), zo_round(y - GuiRoot:GetBottom())
+    sv.barX, sv.barY = zo_round(x - cx - PTS_W / 2), zo_round(y - GuiRoot:GetBottom())
+end
+
+-- 1.0.35: the bar grew PTS_W on the right for the points. Its saved place is still the center
+-- of the old width, so your bar's left edge stays where you put it.
+local function SavedCenterX(sv)
+    return sv.barX + PTS_W / 2
 end
 
 local function Make()
     local skillsX = SIZE + GAP + ARROW_W
     local ultX = skillsX + 5 * (SIZE + GAP) + GAP
     win = WINDOW_MANAGER:CreateTopLevelWindow(PREFIX)
-    win:SetDimensions(ultX + SIZE, 2 * SIZE + GAP + 22)
+    win:SetDimensions(ultX + SIZE + PTS_W, 2 * SIZE + GAP + 22)
     win:SetClampedToScreen(true)
     win:SetHandler("OnMoveStop", OnMoveStop)
     body = WINDOW_MANAGER:CreateControl(PREFIX .. "Body", win, CT_CONTROL)
@@ -174,8 +190,32 @@ local function Make()
         rows[r].ult = MakeSlot(PREFIX .. r .. "_Ult", ultX, y)
         rows[r].ult.index, rows[r].ult.bar = ULT, BARS[r]
     end
-    -- the points on the two ultimates are 75% of the normal number size
-    for r = 1, 2 do rows[r].ult.number:SetFont("$(ANTIQUE_FONT)|" .. ULT_NUMBER_SIZE .. "|thick-outline") end
+    -- 1.0.35: each ultimate's cost sits on a dark strip across the bottom of its icon, so it
+    -- reads over bright art and never runs past the slot
+    local T = QOL.Theme
+    for r = 1, 2 do
+        local slot = rows[r].ult
+        local name = PREFIX .. r .. "_Ult"
+        -- made like the icon (same draw layer), one level above it and under the number
+        slot.plate = WINDOW_MANAGER:CreateControl(name .. "Plate", slot.control, CT_TEXTURE)
+        slot.plate:SetDrawLevel(4)
+        local pr, pg, pb = T.VOID:UnpackRGBA()
+        slot.plate:SetColor(pr, pg, pb, 0.8)
+        slot.number:SetFont("$(ANTIQUE_FONT)|" .. COST_SIZE .. "|thick-outline")
+        slot.number:ClearAnchors()
+        slot.number:SetAnchor(RIGHT, slot.plate, RIGHT, -3, 0)
+    end
+    -- your points once, centered between the two ultimates, with "points" under it
+    points = {}
+    points.value = WINDOW_MANAGER:CreateControl(PREFIX .. "Points", body, CT_LABEL)
+    points.value:SetFont("$(ANTIQUE_FONT)|" .. PTS_SIZE .. "|thick-outline")
+    points.value:SetAnchor(BOTTOM, body, TOPLEFT, ultX + SIZE + PTS_W / 2, SIZE + GAP / 2)
+    Paint(points.value, T.TEXT)
+    points.caption = WINDOW_MANAGER:CreateControl(PREFIX .. "PointsCaption", body, CT_LABEL)
+    points.caption:SetFont("$(ANTIQUE_FONT)|" .. PTS_CAPTION_SIZE .. "|soft-shadow-thick")
+    points.caption:SetAnchor(TOP, points.value, BOTTOM, 0, 0)
+    points.caption:SetText("points")
+    Paint(points.caption, T.SUB)
     rows[2].ult.key = KeyLabel(PREFIX .. "2_Ult", rows[2].ult, "ACTION_BUTTON_" .. ULT)
 
     -- 1.0.19: while it is unlocked, the shared "Unlocked: drag to move" frame (Theme.lua, T.Hud)
@@ -297,6 +337,20 @@ local function RefreshSkills(r, bar, active)
     end
 end
 
+-- 1.0.35: a ready ultimate gets a thicker frame, so ready shows by shape and not only by color.
+-- The icon, its dark back and the cost strip move in with the frame.
+local function SetFrameWidth(slot, width)
+    slot.back:ClearAnchors()
+    slot.back:SetAnchor(TOPLEFT, slot.control, TOPLEFT, width, width)
+    slot.back:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -width, -width)
+    slot.icon:ClearAnchors()
+    slot.icon:SetAnchor(TOPLEFT, slot.control, TOPLEFT, width + 1, width + 1)
+    slot.icon:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -width - 1, -width - 1)
+    slot.plate:ClearAnchors()
+    slot.plate:SetAnchor(TOPLEFT, slot.control, BOTTOMLEFT, width + 1, -width - 1 - PLATE_H)
+    slot.plate:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -width - 1, -width - 1)
+end
+
 local function RefreshUltimate(r, bar, active, power)
     local T = QOL.Theme
     local sv = QOL.SV()
@@ -308,22 +362,34 @@ local function RefreshUltimate(r, bar, active, power)
     local ready = used and cost > 0 and power >= cost
     local seen = Seen(slot)
     PaintOnce(seen, "frameColor", slot.frame, ready and T.GOOD or T.EDGE)
-    if used and sv.barUltPoints then
-        if seen.power ~= power or seen.cost ~= cost or seen.withCost ~= sv.barUltCost then
-            seen.power, seen.cost, seen.withCost = power, cost, sv.barUltCost
-            slot.number:SetText(sv.barUltCost and (power .. "/" .. cost) or tostring(power))
-        end
+    if seen.ready ~= ready then
+        seen.ready = ready
+        SetFrameWidth(slot, ready and READY_FRAME or FRAME)
+    end
+    -- the cost on this ultimate: only with "Ultimate points" and "Points and cost" both on
+    local showCost = used and cost > 0 and sv.barUltPoints and sv.barUltCost
+    if showCost then
+        TextOnce(seen, "cost", slot.number, tostring(cost))
         if ready then
             PaintOnce(seen, "numberColor", slot.number, T.GOOD)
-        elseif cost > 0 and power >= cost * 0.9 then
+        elseif power >= cost * 0.9 then
             PaintOnce(seen, "numberColor", slot.number, T.WARN)
         else
             PaintOnce(seen, "numberColor", slot.number, T.BAD)
         end
-        HideOnce(seen, "numberHidden", slot.number, false)
-    else
-        HideOnce(seen, "numberHidden", slot.number, true)
     end
+    HideOnce(seen, "numberHidden", slot.number, not showCost)
+    HideOnce(seen, "plateHidden", slot.plate, not showCost)
+    return used
+end
+
+-- Your ultimate points, once for both bars (it is the same number on both).
+local function RefreshPoints(power, anyUltimate)
+    local seen = Seen(points)
+    local show = QOL.SV().barUltPoints and anyUltimate
+    if show then TextOnce(seen, "power", points.value, tostring(power)) end
+    HideOnce(seen, "valueHidden", points.value, not show)
+    HideOnce(seen, "captionHidden", points.caption, not show)
 end
 
 local function RefreshQuickslot()
@@ -405,12 +471,14 @@ local function Refresh()
     local power = GetUnitPower("player", COMBAT_MECHANIC_FLAGS_ULTIMATE) or 0
     local current = GetActiveHotbarCategory()
     local activeRow = nil
+    local anyUltimate = false
     for r, bar in ipairs(BARS) do
         local active = bar == current
         if active then activeRow = r end
         RefreshSkills(r, bar, active)
-        RefreshUltimate(r, bar, active, power)
+        if RefreshUltimate(r, bar, active, power) then anyUltimate = true end
     end
+    RefreshPoints(power, anyUltimate)
     -- the arrow points at the bar you are on (none on a special bar, such as werewolf);
     -- 1.0.10: moved only when you change bars
     if activeRow ~= arrowRow then
@@ -446,7 +514,7 @@ function QOL.RefreshActionBars()
     end
     if not win then Make() end
     win:ClearAnchors()
-    win:SetAnchor(CENTER, GuiRoot, BOTTOM, sv.barX, sv.barY)
+    win:SetAnchor(CENTER, GuiRoot, BOTTOM, SavedCenterX(sv), sv.barY)
     win:SetScale((sv.barScale or 100) / 100)
     win:SetMovable(sv.barMove)
     win:SetMouseEnabled(sv.barMove)

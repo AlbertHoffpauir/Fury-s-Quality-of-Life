@@ -1,5 +1,32 @@
 # Fury's Quality of Life changelog
 
+## 1.0.36
+- **Fixed: the Lock worn gear buttons broke the Equipped screen.** With "Buttons on the inventory screen" on, the stats panel on the right of the inventory didn't show, and lock icons from other addons (like FCO ItemSaver) stuck to the gear slots, even empty ones. The buttons were made part of the game's own character window. They now sit on a small window of their own, in the same spot under your weapons, so the game's window is left as it was.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.35
+- **Fixed: ultimate numbers ran off the icon on Both bars.** With "Points and cost" on, "480/129" was wider than the ultimate's slot. Your points are the same on both bars, so they now show once, to the right of the two ultimates, and each ultimate shows only its own cost ("129") on a dark strip at the bottom of its icon, where it reads over bright art.
+- **Ready shows without colors:** a ready ultimate gets a frame twice as thick, besides turning green. The colors on the cost stay as an extra hint.
+- **Your bar stays where you put it:** it is a little wider on the right for the points, and its left edge doesn't move.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.34
+- **New switch: "Also bind group loot you could still trade"** (Bind for the Set Collection). Dungeon and trial drops bind when you pick them up, but for 2 hours you can still trade them to the group, and the game only puts them in your Set Collection after that. Bind for the Set Collection left them alone, so a new piece from a dungeon didn't go into your sticker book. With this switch on, the button and "Bind when looted" bind them right away. Group mates can't ask you for them after that.
+- **New setting starts turned off.** Nothing else changed.
+
+## 1.0.33
+- **Fixed: the heavy sack callout didn't come after you looted the sack.** 1.0.32 gave up too soon: searching a sack takes a moment, and the loot came in after it had stopped listening. Now it keeps listening until your crosshair lands on something else.
+- **/qol sackdebug** prints each step of the heavy sack callout in chat, to help track down a sack that isn't called out. Type it again to stop.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.32
+- **Heavy sack callout waits until you loot the sack:** it used to open the group chat box the moment your crosshair touched a Heavy Sack, so while you were still running up to it, your movement keys went into the chat box. Now nothing happens until you actually loot the sack. Then the box opens with "Heavy sack here" for you to send with Enter. Works with auto loot on or off.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.31
+- **Crisper text on light buttons:** the light violet buttons (Yes, Start, Send and the like) drew their dark text with a shadow under it, which made it look blurry. Their text now has no shadow, so it reads sharp. Dark buttons are unchanged.
+- **Nothing new to turn on.** No setting changed.
+
 ## 1.0.30
 - **Fixed:** an error when you hovered over a text box that has a hover tip.
 - **Nothing new to turn on.** No setting changed.
