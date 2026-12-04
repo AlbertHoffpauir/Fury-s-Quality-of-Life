@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 1.0.37
+- **Lighter action bar:** with the game's own bar hidden, the once-a-second check now switches off only the parts of the game's bar it found the first time, instead of searching all of them again. The quickslot count is read once per refresh instead of twice.
+- **Nothing new to turn on.** No setting changed.
+
 ## 1.0.36
 - **Fixed: the Lock worn gear buttons broke the Equipped screen.** With "Buttons on the inventory screen" on, the stats panel on the right of the inventory didn't show, and lock icons from other addons (like FCO ItemSaver) stuck to the gear slots, even empty ones. The buttons were made part of the game's own character window. They now sit on a small window of their own, in the same spot under your weapons, so the game's window is left as it was.
 - **Nothing new to turn on.** No setting changed.

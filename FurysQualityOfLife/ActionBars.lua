@@ -397,12 +397,13 @@ local function RefreshQuickslot()
     local index = GetCurrentQuickslot()
     local wheel = HOTBAR_CATEGORY_QUICKSLOT_WHEEL
     local used = index and IsSlotUsed(index, wheel)
-    local empty = used and (GetSlotItemCount(index, wheel) or 0) == 0
+    -- 1.0.37: the item count is asked for once per refresh (it was asked twice).
+    local count = used and GetSlotItemCount(index, wheel) or nil
+    local empty = used and (count or 0) == 0
     ShowIcon(quick, used and GetSlotTexture(index, wheel) or nil, true, empty)
     if used then
         local remain = GetSlotCooldownInfo(index, wheel)
         ShowTimer(quick, remain)
-        local count = GetSlotItemCount(index, wheel)
         local seen = Seen(quick)
         TextOnce(seen, "count", quick.number, count or "")
         HideOnce(seen, "numberHidden", quick.number, not count or count == 0)
@@ -456,6 +457,14 @@ local function HideGameBar(hide, quick)
         if now - mouseAt < MOUSE_EVERY_MS and now >= mouseAt then return end
     end
     mouseAt = GetFrameTimeMilliseconds()
+    -- 1.0.37: the once-a-second check only switches off the parts found the first time
+    -- (about 250 of them), without walking the whole game bar again to find them.
+    if quick and hide and next(gameMouse) then
+        for control, wasOn in pairs(gameMouse) do
+            if wasOn then control:SetMouseEnabled(false) end
+        end
+        return
+    end
     -- invisible parts still answer the mouse (and show their tips through ours)
     SetGameMouse(ZO_ActionBar1, hide)
     for _, button in ipairs(GameButtons()) do
