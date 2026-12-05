@@ -258,7 +258,7 @@ function QOL.InitSettings()
         Switch("barQuickslot", "Quickslot", "Shows your quickslot on the left, with how many are left and its cooldown. Starts turned off.", QOL.RefreshActionBars),
         Switch("barKeys", "Key labels", "Shows your keys under the bottom row, the quickslot and the ultimate. They follow your keybindings. Starts turned off.", QOL.RefreshActionBars),
         Switch("barUltPoints", "Ultimate points", "Shows your ultimate points once, to the right of the two ultimates. Starts turned off.", QOL.RefreshActionBars),
-        Switch("barUltCost", "Points and cost", "Only matters when Ultimate points is on. Shows each ultimate's cost on a dark strip at the bottom of its icon: green when you have enough for it, yellow at 90%, red below. A ready ultimate also gets a thicker frame, so it shows without the colors. Starts turned off.", QOL.RefreshActionBars),
+        Switch("barUltCost", "Points and cost", "Only matters when Ultimate points is on. Shows each ultimate's cost at the bottom right of its icon: green when you have enough for it, yellow at 90%, red below. A ready ultimate also gets a thicker frame, so it shows without the colors. Starts turned off.", QOL.RefreshActionBars),
         { type = "slider", name = "Action bar size", tooltip = "How big our action bar is, in percent.",
           min = 50, max = 200, step = 5,
           getFunc = function() return QOL.SV().barScale end,

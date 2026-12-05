@@ -28,7 +28,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "1.0.37"
+QOL.version = "1.0.39"
 
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.
@@ -289,7 +289,7 @@ local START_SECTIONS = {
     { box = "Both bars",
       lines = {
           "Our own action bar, in two rows: your front bar on top, your back bar under it, and a green arrow pointing at the bar you are on. Your quickslot sits on the left, and on the right both ultimates, front on top and back under it.",
-          "Every slot shows how long its effect has left. Your ultimate points can show once, to the right of the two ultimates, and each ultimate its cost: green when you have enough for it, yellow at 90%, red below. A ready ultimate gets a thicker frame. The bar you are not on is dimmed. Key labels and the quickslot each have their own switch. Move it and size it in the settings.",
+          "Every slot shows how long its effect has left. Your ultimate points can show once, to the right of the two ultimates, and each ultimate its cost: green when you have enough for it, yellow at 90%, red below. Each ultimate brightens from the bottom up as your points near its cost, the quickslot as its cooldown ends, and each flashes when it is ready; a ready ultimate also gets a thicker frame. The bar you are not on is dimmed. Key labels and the quickslot each have their own switch. Move it and size it in the settings.",
           "It only shows: your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first. \"Hide the game's action bar\" leaves only ours on screen.",
       } },
     { box = "Crux on skills",

@@ -5,9 +5,11 @@
 -- A movable two-row action bar: the front bar on top, the back bar under it, and an arrow
 -- pointing at the bar you are on. The quickslot sits on the left. On the right are both
 -- ultimates, the front one on top and the back one under it. 1.0.35: your ultimate points show
--- once, beside the two ultimates, and each ultimate can show its own cost on a dark strip; a
--- ready ultimate gets a thicker frame (not only a green one). Every slot shows how long its
--- effect has left.
+-- once, beside the two ultimates, and each ultimate can show its own cost; a ready ultimate
+-- gets a thicker frame (not only a green one). 1.0.38: each ultimate icon is shaded from the
+-- top and brightens from the bottom up as your points near its cost, like the game's own bar;
+-- 1.0.39: the quickslot does the same while its cooldown runs, and its count matches the cost.
+-- Every slot shows how long its effect has left.
 -- It only shows: your keys still fire the game's own buttons, so a back-bar skill or the
 -- back-bar ultimate needs a bar swap first (the game decides that, not addons). With "Hide the
 -- game's action bar" on, ours is the only one you see.
@@ -24,7 +26,10 @@ local GAP = 6
 local ARROW_W = 34
 local NUMBER_SIZE = 18                             -- quickslot count
 local COST_SIZE = 16                               -- the cost on each ultimate (1.0.35)
-local PLATE_H = 18                                 -- the dark strip under that cost
+local FILL_EDGE_H = 2                              -- 1.0.38: the bright line at the top of the fill
+local FLASH_MS = 1000                              -- 1.0.39: the flash when a slot fills up
+local FLASH_ALPHA = 0.6
+local QUICK_MIN_COOLDOWN_MS = 2000                 -- shorter quickslot cooldowns get no fill or flash
 local PTS_W = 50                                   -- the points column right of the ultimates
 local PTS_SIZE = 22                                -- your ultimate points
 local PTS_CAPTION_SIZE = 14
@@ -190,21 +195,40 @@ local function Make()
         rows[r].ult = MakeSlot(PREFIX .. r .. "_Ult", ultX, y)
         rows[r].ult.index, rows[r].ult.bar = ULT, BARS[r]
     end
-    -- 1.0.35: each ultimate's cost sits on a dark strip across the bottom of its icon, so it
-    -- reads over bright art and never runs past the slot
+    -- 1.0.38: no dark strip under the cost any more; the number's thick outline keeps it
+    -- readable over bright art. Instead each ultimate gets a fill shade, the way the game's own
+    -- keyboard bar shows it: a dark shade over the top of the icon, as tall as the share of
+    -- points you still need, with a bright line at its lower edge. Ready: no shade.
+    -- 1.0.39: the quickslot gets the same fill (it brightens as its cooldown ends) and its count
+    -- the same size and corner as the ultimate cost.
     local T = QOL.Theme
-    for r = 1, 2 do
-        local slot = rows[r].ult
-        local name = PREFIX .. r .. "_Ult"
+    local function MakeFill(slot, name)
         -- made like the icon (same draw layer), one level above it and under the number
-        slot.plate = WINDOW_MANAGER:CreateControl(name .. "Plate", slot.control, CT_TEXTURE)
-        slot.plate:SetDrawLevel(4)
+        slot.shade = WINDOW_MANAGER:CreateControl(name .. "Shade", slot.control, CT_TEXTURE)
+        slot.shade:SetDrawLevel(4)
         local pr, pg, pb = T.VOID:UnpackRGBA()
-        slot.plate:SetColor(pr, pg, pb, 0.8)
+        slot.shade:SetColor(pr, pg, pb, 0.7)
+        slot.shade:SetAnchor(TOPLEFT, slot.icon, TOPLEFT, 0, 0)
+        slot.shade:SetAnchor(TOPRIGHT, slot.icon, TOPRIGHT, 0, 0)
+        slot.shade:SetHidden(true)
+        slot.fillEdge = WINDOW_MANAGER:CreateControl(name .. "FillEdge", slot.control, CT_TEXTURE)
+        slot.fillEdge:SetDrawLevel(4)
+        slot.fillEdge:SetColor(1, 0.93, 0.8, 0.9)
+        slot.fillEdge:SetHeight(FILL_EDGE_H)
+        slot.fillEdge:SetHidden(true)
+        -- 1.0.39: a white flash over the icon for a second when it fills up (ready)
+        slot.flash = WINDOW_MANAGER:CreateControl(name .. "Flash", slot.control, CT_TEXTURE)
+        slot.flash:SetDrawLevel(4)
+        slot.flash:SetAnchorFill(slot.icon)
+        slot.flash:SetColor(1, 1, 1, FLASH_ALPHA)
+        slot.flash:SetHidden(true)
+        slot.inset = 3   -- the icon's inset in MakeSlot; SetFrameWidth changes it on ultimates
         slot.number:SetFont("$(ANTIQUE_FONT)|" .. COST_SIZE .. "|thick-outline")
         slot.number:ClearAnchors()
-        slot.number:SetAnchor(RIGHT, slot.plate, RIGHT, -3, 0)
+        slot.number:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -FRAME - 2, 0)
     end
+    for r = 1, 2 do MakeFill(rows[r].ult, PREFIX .. r .. "_Ult") end
+    MakeFill(quick, PREFIX .. "Quick")
     -- your points once, centered between the two ultimates, with "points" under it
     points = {}
     points.value = WINDOW_MANAGER:CreateControl(PREFIX .. "Points", body, CT_LABEL)
@@ -338,7 +362,7 @@ local function RefreshSkills(r, bar, active)
 end
 
 -- 1.0.35: a ready ultimate gets a thicker frame, so ready shows by shape and not only by color.
--- The icon, its dark back and the cost strip move in with the frame.
+-- The icon, its dark back and the fill shade move in with the frame.
 local function SetFrameWidth(slot, width)
     slot.back:ClearAnchors()
     slot.back:SetAnchor(TOPLEFT, slot.control, TOPLEFT, width, width)
@@ -346,9 +370,47 @@ local function SetFrameWidth(slot, width)
     slot.icon:ClearAnchors()
     slot.icon:SetAnchor(TOPLEFT, slot.control, TOPLEFT, width + 1, width + 1)
     slot.icon:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -width - 1, -width - 1)
-    slot.plate:ClearAnchors()
-    slot.plate:SetAnchor(TOPLEFT, slot.control, BOTTOMLEFT, width + 1, -width - 1 - PLATE_H)
-    slot.plate:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -width - 1, -width - 1)
+    slot.inset = width + 1
+    slot.seen.shadeH = nil   -- place the shade again for the new icon size
+end
+
+-- 1.0.38: the fill shade. `missing` is the share still to go (0 to 1): points still needed on
+-- an ultimate, cooldown left on the quickslot (1.0.39). Its height is that share of the icon in
+-- whole pixels (the game's own bar does the same: zo_floor(height * (1 - points / cost))).
+local function ShowFill(slot, seen, missing)
+    local iconH = SIZE - 2 * slot.inset
+    local height = 0
+    if missing > 0 then height = zo_floor(iconH * zo_min(missing, 1)) end
+    -- 1.0.39: it was filling and now it is full: flash for a second (not when the bar is built)
+    local filling = height > 0
+    if seen.filling and not filling then
+        slot.flashAt = GetFrameTimeMilliseconds()
+    end
+    seen.filling = filling
+    if slot.flashAt then
+        local age = GetFrameTimeMilliseconds() - slot.flashAt
+        if age >= 0 and age < FLASH_MS then
+            -- faded with the color's alpha (SetColor would undo a SetAlpha)
+            slot.flash:SetColor(1, 1, 1, FLASH_ALPHA * (1 - age / FLASH_MS))
+            slot.flash:SetHidden(false)
+        else
+            slot.flashAt = nil
+            slot.flash:SetHidden(true)
+        end
+    end
+    if seen.shadeH == height then return end
+    seen.shadeH = height
+    local show = height > 0
+    slot.shade:SetHidden(not show)
+    slot.fillEdge:SetHidden(not show)
+    if show then
+        slot.shade:SetHeight(height)
+        -- the line sits on the shade's lower edge and always inside the icon
+        local edgeY = zo_min(zo_max(height - 1, 0), iconH - FILL_EDGE_H)
+        slot.fillEdge:ClearAnchors()
+        slot.fillEdge:SetAnchor(TOPLEFT, slot.icon, TOPLEFT, 0, edgeY)
+        slot.fillEdge:SetAnchor(TOPRIGHT, slot.icon, TOPRIGHT, 0, edgeY)
+    end
 end
 
 local function RefreshUltimate(r, bar, active, power)
@@ -366,6 +428,7 @@ local function RefreshUltimate(r, bar, active, power)
         seen.ready = ready
         SetFrameWidth(slot, ready and READY_FRAME or FRAME)
     end
+    ShowFill(slot, seen, (used and cost > 0 and power < cost) and (1 - power / cost) or 0)
     -- the cost on this ultimate: only with "Ultimate points" and "Points and cost" both on
     local showCost = used and cost > 0 and sv.barUltPoints and sv.barUltCost
     if showCost then
@@ -379,7 +442,6 @@ local function RefreshUltimate(r, bar, active, power)
         end
     end
     HideOnce(seen, "numberHidden", slot.number, not showCost)
-    HideOnce(seen, "plateHidden", slot.plate, not showCost)
     return used
 end
 
@@ -401,16 +463,20 @@ local function RefreshQuickslot()
     local count = used and GetSlotItemCount(index, wheel) or nil
     local empty = used and (count or 0) == 0
     ShowIcon(quick, used and GetSlotTexture(index, wheel) or nil, true, empty)
+    local seen = Seen(quick)
     if used then
-        local remain = GetSlotCooldownInfo(index, wheel)
+        local remain, duration = GetSlotCooldownInfo(index, wheel)
         ShowTimer(quick, remain)
-        local seen = Seen(quick)
+        -- 1.0.39: shaded from the top while it cools down, brightening from the bottom up
+        local long = remain and duration and duration >= QUICK_MIN_COOLDOWN_MS
+        ShowFill(quick, seen, long and (remain / duration) or 0)
         TextOnce(seen, "count", quick.number, count or "")
         HideOnce(seen, "numberHidden", quick.number, not count or count == 0)
         PaintOnce(seen, "numberColor", quick.number, T.TEXT)
     else
         ShowTimer(quick, 0)
-        HideOnce(Seen(quick), "numberHidden", quick.number, true)
+        ShowFill(quick, seen, 0)
+        HideOnce(seen, "numberHidden", quick.number, true)
     end
 end
 

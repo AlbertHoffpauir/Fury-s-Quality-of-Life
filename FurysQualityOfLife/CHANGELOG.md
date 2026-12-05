@@ -1,5 +1,15 @@
 # Fury's Quality of Life changelog
 
+## 1.0.39
+- **Quickslot matches the ultimates:** its count is now the same size and in the same corner as the ultimate cost, so it no longer crowds the cooldown timer. While it cools down, it is shaded from the top and brightens from the bottom up, like the ultimates. The countdown stays in the middle.
+- **A flash when ready:** both ultimates and the quickslot flash for a second when they fill up and are ready to use.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.38
+- **Ultimates fill up like the game's own:** on Both bars, each ultimate is shaded from the top and brightens from the bottom up as your points near its cost. A thin bright line marks how far it has filled. When you can cast it, it is fully bright and gets its thick ready frame, as before. Each ultimate fills against its own cost.
+- **No more dark strip under the cost:** the strip made the bottom of the icon look shaded even at full points. The cost keeps its thick dark outline, so it still reads over bright art.
+- **Nothing new to turn on.** No setting changed.
+
 ## 1.0.37
 - **Lighter action bar:** with the game's own bar hidden, the once-a-second check now switches off only the parts of the game's bar it found the first time, instead of searching all of them again. The quickslot count is read once per refresh instead of twice.
 - **Nothing new to turn on.** No setting changed.
