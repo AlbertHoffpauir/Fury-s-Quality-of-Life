@@ -29,11 +29,11 @@ A [B]Select all[/B] button next to the big item slot puts every item of the list
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]First steps[/B][/COLOR][/FONT][/SIZE]
 [LIST=1]
 [*]Type [FONT="Courier New"][B]/qol[/B][/FONT] in chat. The first time on a new install, a short [B]Start here[/B] guide opens: every feature with its main switch, one step at a time. After that the main window opens: the features on the left in five groups (Combat, Gear and bags, Groups and dungeons, Upkeep, World and game), each marked On or Off, with an Overview first. Pick one and what it does comes first on the right, with its settings right under it.
-[*]Pick [B]Select all on the deconstruct screens[/B] on the left and turn on [B]Select all and Select none buttons[/B].
+[*]Pick [B]Deconstruct select all[/B] on the left and turn on [B]Select all and Select none buttons[/B].
 [*]Open a crafting station's Deconstruct tab and click [B]Select all[/B].
 [/LIST]
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Select all on the deconstruct screens[/B][/COLOR][/FONT][/SIZE]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Deconstruct select all[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I]One switch turns it on everywhere. It starts turned off.[/I][/COLOR]
 [QUOTE][LIST]
 [*][COLOR="#A08CFF"][B]Crafting stations:[/B][/COLOR]  The Deconstruct tab of blacksmithing, clothing, woodworking and jewelry stations.
@@ -113,7 +113,7 @@ The game's own combat log ([FONT="Courier New"][B]/encounterlog[/B][/FONT]) writ
 [*]The file grows fast, hundreds of MB over an evening of trials. Delete old logs now and then.
 [/LIST]
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]@names in the group window[/B][/COLOR][/FONT][/SIZE]
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Group @names[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I]Three switches. All start turned off.[/I][/COLOR]
 Shows @names instead of character names in the [B]group window[/B], the [B]leaderboards[/B] and the [B]Emperor list[/B]. Hover a name to see the character name.
 
