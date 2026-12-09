@@ -152,21 +152,6 @@ The Select all buttons are part of the keyboard and mouse interface. In gamepad 
 
 All free on ESOUI and in Minion.
 
-## Credits
-
-- Written by Furyous.
-- Settings page uses LibAddonMenu-2.0 by Seerah and sirinsidiator.
-- Works alongside FCO ItemSaver by Baertram and Item Saver by Randactyl: what they protect is left alone.
-- Ideas from these addons, with thanks to their authors (our code is written from scratch):
-  - [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) by KrykiZZ (Dungeon Finder A to Z)
-  - [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) by muh (combat log on autopilot)
-  - [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) by @Jarva and @Masteroshi430 (@names in groups)
-  - [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) by Rednas (chest callout)
-  - Who Pulled by @Duesentrieb (who pulled)
-  - [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) by Incanus, dack_janiels, nogetrandom and andy.s (both bars)
-  - [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) by @CyberOnEso, @Dekakaruk and loosej (armory style)
-  - [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) by ShinyBones (bind for the Set Collection)
-  - [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) by @code65536 (hidden game settings)
-- Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.
+## License
 
 License: free to use and share for noncommercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE). Selling it, or any other commercial use, needs a separate license from me: open an issue here on GitHub or send me a private message on ESOUI.
