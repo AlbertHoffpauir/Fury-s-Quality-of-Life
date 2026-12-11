@@ -1052,7 +1052,7 @@ NextStep = function()
             Later(GAP_MS)
             return
         end
-        if data:IsOnCooldown() then
+        if (data:GetCooldownAndDurationMs()) > 0 then   -- 2026.12.10.01: was data:IsOnCooldown(), which the game doesn't have
             table.insert(queue, 1, step)
             Later(1000)
             return

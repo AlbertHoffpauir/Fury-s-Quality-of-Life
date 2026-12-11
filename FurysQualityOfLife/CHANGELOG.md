@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.10.01
+- **Fix: Armory style UI error when loading a build** ("Armory.lua:1055: function expected instead of nil", seen with the Imgakin Monkey pet). The cooldown check before using each saved collectible asked the game a question it doesn't have. It now uses the game's real cooldown check, so the build's pet, mount and other collectibles go back on without the error.
+
 ## 2026.12.09.03
 - **Who pulled:** names other players too. 2026.12.09.02 named you on your pulls but said "couldn't tell" when someone else pulled, because the game doesn't send other players' hits to addons. Now, like the original Who Pulled, it takes the first damage report a group member shares through LibGroupCombatStats (optional; if you have it, Who pulled also shares your own damage numbers through it). Your own hits only count in the first moment of the fight, so your taunt on someone else's pull doesn't take the credit.
 
