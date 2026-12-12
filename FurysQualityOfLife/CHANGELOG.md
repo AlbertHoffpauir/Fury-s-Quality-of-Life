@@ -1,5 +1,46 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.11.08
+- Who Pulled listens only to fights that involve you, your pets or your group while it waits for a pull, not to every fight nearby. Same answers, less work.
+- Tidy, nothing changes in the game: removed one unused line.
+
+## 2026.12.11.07
+- **Chat windows look torn off your main chat:** the game's own chat tab on top, and your main chat's background color, faded and full opacity, and font size (Settings > Social). Change them and the windows follow the next time you hover them.
+- **Right-click a chat window's tab** for the game's own tab menu for that tab: Create New Tab, Options (pick its channels) and the rest.
+
+## 2026.12.11.06
+- **Chat windows:** a chat tab you make while playing now shows in the Window 1-3 lists at once. Before, it only showed after a reload.
+- **Chat windows:** the box now says to make the chat tabs first (right-click a tab of your chat > Create New Tab, then Options to tick its channels).
+
+## 2026.12.11.05
+- **Chat windows** (new box in Quality of Life settings, starts turned off): up to three extra windows, each showing one of your chat tabs, that you can move and resize. Keep, for example, Guild and Tells on screen next to your main chat.
+- Each window is a **copy** of its tab: it shows the channels you picked for that tab in the game's chat options. The tab stays in your main chat, and nothing in the main chat changes, so chat addons keep working and their formatting (colors, timestamps) shows in the windows too.
+- Item, achievement and name links work. You type in the main chat as usual.
+- **History:** the last 3 hours of lines (pick 0 to 24) come back after a reload or login, 500 lines at most per tab, kept for each account apart.
+- **Fade when idle** (on to begin with), **Lock windows**, **Reset window spots**.
+
+## 2026.12.11.04
+- `/qol fooddebug` says plainly whether it saw you eat the food for your current buff, and when Auto eat does nothing where you are (it's off, or set to Instances only and you're not in one). Before, it only said "nothing yet", which looked like it wasn't learning.
+
+## 2026.12.11.03
+- **Auto eat follows your food, it never picks one for you.** Before, with no food buff it ate the food this character ate last, so a character played as both tank and damage dealer could get the wrong food. Now: eat a food yourself, and when that buff gets low or runs out, the food that gives that same buff is eaten again. Eat a different food and it follows the new one.
+- **With no food buff, Auto eat reminds you to eat** (a chat line) instead of guessing: on arrival, then every few minutes, 3 times at most after each load screen. The No food warning follows the same 3-time limit.
+- **Instances only:** Auto eat forgets your food when you leave the dungeon or trial, so each run starts fresh. Food you ate just before going in still counts. **Everywhere:** it keeps your food until you eat something else.
+- If it never saw you eat the food behind your buff, or that food is gone from your bag, one chat line says so. It never switches to another food.
+- `/qol fooddebug` shows the buff Auto eat keeps up and with which food.
+
+## 2026.12.11.02
+- **Chat messages** (new box in Quality of Life settings): pick which chat lines Fury's addons print. **All my addons** sets All, Important only or None for every Fury addon at once; the line below it sets this addon on its own (Same as all addons, or its own pick). **Important notices as pop-ups** (starts off) also shows each important line as a small pop-up, even with chat set to None. Answers to a command you type or a button you click always show. Nothing changes until you pick: everything starts on All.
+- **Chat lines** drop-down in the Food, Auto repair, Auto charge weapons, Pets and companions away, Fishing, Queue alert, Who pulled, Armory style, Research reminder and Riding reminder boxes: Same as the addon, All, Important only or None, for that feature alone.
+- **Important:** out of food, repair kits, soul gems or gold, bag full while fishing, queue waiting, Who pulled, Armory refused, the reminders. **Minor:** receipts such as ate, repaired, charged, pets put away, bait swapped, queue accepted.
+- **Needs LibFury 2026.12.11.04.**
+
+## 2026.12.11.01
+- **Leads window: same list controls as every Fury addon:** Show, Zone and Types are Fury drop-downs that read **Show: Can still find** with an arrow and have a ticked box in front of the pick. Types takes several ticks (groups are marked "(group)", no longer by color alone). Show lists All first, then A to Z.
+- **Search box:** type part of a lead, zone, source or type to show only those leads.
+- **Sort arrows:** the headings show the same sort arrow as every Fury list.
+- **Needs LibFury 2026.12.11.01.**
+
 ## 2026.12.10.01
 - **Fix: Armory style UI error when loading a build** ("Armory.lua:1055: function expected instead of nil", seen with the Imgakin Monkey pet). The cooldown check before using each saved collectible asked the game a question it doesn't have. It now uses the game's real cooldown check, so the build's pet, mount and other collectibles go back on without the error.
 

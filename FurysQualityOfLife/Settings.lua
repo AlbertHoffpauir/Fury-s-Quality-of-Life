@@ -15,7 +15,7 @@ QOL.GROUPS = {
     { name = "Gear and bags", "Armory style", "Bind for the Set Collection", "Deconstruct select all", "Lock what I'm wearing", "Locked item confirmation", "Open all and Fillet all" },
     { name = "Groups and dungeons", "Chest and heavy sack callout", "Cloudrest bar swap", "Dungeon Finder A to Z", "Group @names", "Large group notification", "Leave group notification", "Pets and companions away", "Queue alert", "Stickerbook queue", "Travel to group leader" },
     { name = "Upkeep", "Auto charge weapons", "Auto repair", "Food", "Research reminder", "Riding reminder" },
-    { name = "World and game", "Close books", "Delete mail notification", "Fishing", "Friends notification", "Hidden game settings", "Leads", "Looting while sneaking", "Survey maps", "Wayshrine confirmation" },
+    { name = "World and game", "Chat windows", "Close books", "Delete mail notification", "Fishing", "Friends notification", "Hidden game settings", "Leads", "Looting while sneaking", "Survey maps", "Wayshrine confirmation" },
 }
 
 -- Puts the features under their group headings. What comes before the first feature stays on top;
@@ -112,6 +112,23 @@ function QOL.InitSettings()
         registerForDefaults = true,
     })
 
+    -- 2026.12.11.06: the Chat windows lists read your chat tabs again each time this page opens,
+    -- so a tab you just made shows without a reload.
+    CALLBACK_MANAGER:RegisterCallback("LAM-BeforePanelControlsCreated", function(opened)
+        if opened == panel then QOL.FillChatTabChoices() end
+    end)
+    CALLBACK_MANAGER:RegisterCallback("LAM-PanelOpened", function(opened)
+        if opened ~= panel then return end
+        QOL.FillChatTabChoices()
+        for slot = 1, 3 do
+            local drop = _G["FurysQualityOfLife_ChatWin" .. slot]   -- made with the page's controls
+            if drop then
+                drop:UpdateChoices()
+                drop:UpdateValue()
+            end
+        end
+    end)
+
     local names = QOL.QUALITY_NAMES
     local soundNames, soundKeys = {}, {}
     for index, choice in ipairs(QOL.ALERT_SOUNDS) do
@@ -180,6 +197,7 @@ function QOL.InitSettings()
             "When a fish bites and your bag has 5 free slots or fewer, a chat line and a short sound say so. Said once, and again only after the bag had room in between.", QOL.RefreshFishing),
         Switch("fishRare", "Rare fish callout",
             "When a rare fish (the kind the fishing achievements count) lands in your bag, its name flashes across the screen with the bite alert sound, and a chat line links it.", QOL.RefreshFishing),
+        QOL.Theme.ChatLines("fishing"),
 
         { type = "header", name = "Queue alert", state = On("queueAlert", "queueAccept") },
         Switch("queueAlert", "Alert when a queue is ready",
@@ -201,6 +219,7 @@ function QOL.InitSettings()
           setFunc = function(value) QOL.SV().queueAcceptDelay = value end,
           disabled = function() return not QOL.SV().queueAccept end,
           default = 3 },
+        QOL.Theme.ChatLines("queue"),
 
         { type = "header", name = "Lock what I'm wearing", state = On("lockButtons") },
         { type = "description",
@@ -329,6 +348,7 @@ function QOL.InitSettings()
             "Only matters when Who pulled is on. Also flashes the line across the screen, without a sound."),
         Switch("pullShare", "Put it in the group chat box",
             "Only matters when Who pulled is on. Also puts the line in the group chat box once the fight is over, for you to send with Enter or drop with Escape. It never opens the chat box while the group is fighting. Careful: in groups of strangers it can start arguments."),
+        QOL.Theme.ChatLines("whopulled"),
 
         { type = "header", name = "Both bars", state = On("barWidget") },
         { type = "description",
@@ -426,6 +446,7 @@ function QOL.InitSettings()
         { type = "button", name = "Show saved styles",
           tooltip = "Lists in your chat window what each armory build of this character keeps (also /qol styles).",
           func = function() QOL.ShowArmoryLooks() end },
+        QOL.Theme.ChatLines("armory"),
 
         { type = "header", name = "Bind for the Set Collection", state = On("bindOnLoot", "bindAtVendor") },
         { type = "description",
@@ -451,11 +472,11 @@ function QOL.InitSettings()
 
         { type = "header", name = "Food", state = On("foodEat", "foodWarn") },
         { type = "description", title = "What it does",
-          text = "Auto eat eats the same food again before its buff runs out. It finds the food in your bag that gives the buff you have, " ..
-                 "so there is nothing to set up. Addons can only use items outside combat, so it eats when the fight is over. " ..
+          text = "Auto eat keeps your food buff up. Eat a food yourself, and when that buff gets low it eats the same food again. " ..
+                 "It never picks a food for you: with no food buff, it reminds you to eat. Addons can only use items outside combat, so it eats when the fight is over. " ..
                  "It knows nearly every food and drink from the first bite, through the library LibFoodDrinkBuff." },
         Switch("foodEat", "Auto eat",
-            "When your food or drink buff has the minutes below or less left, the same food is eaten again from your bag. With no buff at all, it eats the food this character ate last. Never in combat or while dead. A chat line says what it ate, or that the food ran out. If another addon of yours eats food for you, turn that off so they don't conflict.", QOL.RefreshFood),
+            "When your food or drink buff has the minutes below or less left, or has run out, the food that gives that buff is eaten again from your bag. Eat a different food and it follows the new one. It never guesses: with no food buff, a chat line reminds you to eat, 3 times at most after each load screen. With Instances only, it forgets your food when you leave the dungeon or trial. Never in combat or while dead. A chat line says what it ate, or that the food ran out. If another addon of yours eats food for you, turn that off so they don't conflict.", QOL.RefreshFood),
         { type = "slider", name = "Eat again with this many minutes left",
           tooltip = "Auto eat eats again once the buff has this many minutes or less left. A bigger number means it is less likely to run out in a long fight.",
           min = 1, max = 30, step = 1,
@@ -464,13 +485,13 @@ function QOL.InitSettings()
           disabled = function() return not QOL.SV().foodEat end,
           default = 5 },
         { type = "dropdown", name = "Where to eat",
-          tooltip = "Instances: group dungeons, trials, arenas, the Endless Archive and battlegrounds. Everywhere: it keeps a food buff up wherever you are.",
+          tooltip = "Instances: group dungeons, trials, arenas, the Endless Archive and battlegrounds. Everywhere: it keeps a food buff up wherever you are, until you eat something else.",
           choices = { "Instances only", "Everywhere" }, choicesValues = { "instance", "always" },
           getFunc = function() return QOL.SV().foodWhere end,
           setFunc = function(value) QOL.SV().foodWhere = value end,
           disabled = function() return not QOL.SV().foodEat end,
           default = "instance" },
-        { type = "description", title = "Warning", text = "A short flash and a chat line when you arrive without food, and again every few minutes until you eat." },
+        { type = "description", title = "Warning", text = "A short flash and a chat line when you arrive without food, and again every few minutes until you eat: 3 times at most after each load screen." },
         Switch("foodWarn", "No food warning",
             "When you arrive in a group dungeon, trial, arena, the Endless Archive or a battleground without a food or drink buff, \"No food buff!\" flashes for a second with the sound below, and a chat line says so. With Auto eat on, it first gets a few seconds to eat.", QOL.RefreshFood),
         { type = "dropdown", name = "No food warning sound",
@@ -479,16 +500,17 @@ function QOL.InitSettings()
           getFunc = function() return QOL.SV().foodWarnSound end,
           setFunc = function(value) QOL.SV().foodWarnSound = value end,
           default = "NEW_NOTIFICATION" },
-        { type = "slider", name = "Warn again every this many minutes",
-          tooltip = "While you still have no food buff, the warning comes back this often until you eat or leave the place. Never in a fight or while dead: it waits until the fight is over. 0 warns only once, when you arrive.",
+        { type = "slider", name = "Remind again every this many minutes",
+          tooltip = "While you still have no food buff, the reminder comes back this often, 3 times at most after each load screen, until you eat. Never in a fight or while dead: it waits until the fight is over. 0 reminds only once, when you arrive. Used by the No food warning and by Auto eat's chat reminder.",
           min = 0, max = 15, step = 1,
           getFunc = function() return QOL.SV().foodWarnRepeat end,
           setFunc = function(value) QOL.SV().foodWarnRepeat = value end,
-          disabled = function() return not QOL.SV().foodWarn end,
+          disabled = function() return not QOL.SV().foodWarn and not QOL.SV().foodEat end,
           default = 3 },
         { type = "button", name = "Try the warning",
           tooltip = "Plays the sound and shows the flash once. Close the settings to see the flash on the game world.",
           func = function() QOL.NoFoodAlert() end },
+        QOL.Theme.ChatLines("food"),
 
         { type = "header", name = "Research reminder", state = On("researchRemind") },
         { type = "description",
@@ -505,6 +527,7 @@ function QOL.InitSettings()
         { type = "button", name = "Try it",
           tooltip = "Shows the reminder now with what this character has, even when nothing is due.",
           func = function() QOL.TryResearchReminder() end },
+        QOL.Theme.ChatLines("reminders", "Shared by the Research and Riding reminders."),
 
         { type = "header", name = "Riding reminder", state = On("ridingRemind") },
         { type = "description",
@@ -521,6 +544,7 @@ function QOL.InitSettings()
         { type = "button", name = "Try it",
           tooltip = "Shows the reminder now: lesson ready, the time until the next one, or all maxed.",
           func = function() QOL.TryRidingReminder() end },
+        QOL.Theme.ChatLines("reminders", "Shared by the Research and Riding reminders."),
 
         { type = "header", name = "Auto repair", state = On("repairKits", "repairMerchant", "repairWarn") },
         { type = "description", title = "What it does",
@@ -562,6 +586,7 @@ function QOL.InitSettings()
         { type = "button", name = "Try the warning",
           tooltip = "Plays the sound and shows the flash once. Close the settings to see the flash on the game world.",
           func = function() QOL.OutOfKitsAlert() end },
+        QOL.Theme.ChatLines("repair"),
 
         { type = "header", name = "Auto charge weapons", state = On("chargeWeapons", "chargeWarn") },
         { type = "description", title = "What it does",
@@ -599,6 +624,7 @@ function QOL.InitSettings()
         { type = "button", name = "Try the warning",
           tooltip = "Plays the sound and shows the flash once. Close the settings to see the flash on the game world.",
           func = function() QOL.OutOfGemsAlert() end },
+        QOL.Theme.ChatLines("charge"),
 
         { type = "header", name = "Pets and companions away", state = On("petsAway", "companionAway") },
         { type = "description", title = "What it does",
@@ -614,6 +640,7 @@ function QOL.InitSettings()
         Switch("petsArenas", "Arenas", "Put them away in Dragonstar, Maelstrom, Blackrose Prison and Vateshran Hollows.", QOL.RefreshPets),
         Switch("petsEndless", "Endless Archive", "Put them away in the Endless Archive.", QOL.RefreshPets),
         { type = "description", title = "When you leave", text = "When you leave for anywhere else, the pet and companion you had out when you arrived come back out (as soon as you are somewhere they are allowed, and not in combat). One you dismissed yourself stays away." },
+        QOL.Theme.ChatLines("pets"),
 
         -- 1.0.52: ideas from Bandits User Interface ("Automation"), our own code (Automation.lua).
         { type = "header", name = "Delete mail notification", state = On("mailNoAsk") },
@@ -803,6 +830,62 @@ function QOL.InitSettings()
           func = function() QOL.TrySurveyAlert() end },
         { type = "description", title = "Other addons", text = "If another addon of yours shows a survey list or marks survey nodes, turn that off so they don't conflict." },
 
+        -- 2026.12.11.05: Chat windows (ChatWindows.lua)
+        { type = "header", name = "Chat windows", state = On("chatWindows") },
+        { type = "description",
+          text = "Show chat tabs in their own windows that you can move and resize. Each window copies one of your chat tabs and shows the channels you picked for that tab in the game's chat options. The tab stays in your chat too, and nothing in your chat changes. " ..
+                 "Links work (items, names, achievements); you type in the main chat as usual. The windows take the look of your main chat (color, opacity, font size); right-click a window's tab for the game's own tab menu." },
+        { type = "description", title = "First make the tabs",
+          text = "A window can only copy a chat tab you already have. To make one: right-click a tab of your chat > Create New Tab, name it, then right-click it > Options and tick the channels it shows (for example only your guilds). Then pick it below. Later, right-click the window's tab for the same menu." },
+        Switch("chatWindows", "Show chat windows",
+            "Turns the chat windows on. Pick the tab for each window below.", QOL.RefreshChatWindows),
+        { type = "header", name = "What it shows", sub = true },
+        { type = "dropdown", name = "Window 1",
+          reference = "FurysQualityOfLife_ChatWin1",
+          tooltip = "The chat tab this window copies. None hides the window. Your chat tabs, A to Z. Make a tab first in your chat: right-click a tab > Create New Tab.",
+          choices = QOL.chatTabChoices, choicesValues = QOL.chatTabValues,
+          disabled = function() return not QOL.SV().chatWindows end,
+          getFunc = function() return QOL.SV().chatWinTabs[1] end,
+          setFunc = function(value) QOL.SV().chatWinTabs[1] = value; QOL.RefreshChatWindows() end, default = "" },
+        { type = "dropdown", name = "Window 2",
+          reference = "FurysQualityOfLife_ChatWin2",
+          tooltip = "The chat tab this window copies. None hides the window. Your chat tabs, A to Z. Make a tab first in your chat: right-click a tab > Create New Tab.",
+          choices = QOL.chatTabChoices, choicesValues = QOL.chatTabValues,
+          disabled = function() return not QOL.SV().chatWindows end,
+          getFunc = function() return QOL.SV().chatWinTabs[2] end,
+          setFunc = function(value) QOL.SV().chatWinTabs[2] = value; QOL.RefreshChatWindows() end, default = "" },
+        { type = "dropdown", name = "Window 3",
+          reference = "FurysQualityOfLife_ChatWin3",
+          tooltip = "The chat tab this window copies. None hides the window. Your chat tabs, A to Z. Make a tab first in your chat: right-click a tab > Create New Tab.",
+          choices = QOL.chatTabChoices, choicesValues = QOL.chatTabValues,
+          disabled = function() return not QOL.SV().chatWindows end,
+          getFunc = function() return QOL.SV().chatWinTabs[3] end,
+          setFunc = function(value) QOL.SV().chatWinTabs[3] = value; QOL.RefreshChatWindows() end, default = "" },
+        { type = "header", name = "When it shows", sub = true },
+        { type = "checkbox", name = "Fade when idle",
+          tooltip = "Like the game's chat: the background fades when the mouse is away, and lines fade after a while. Hover a window to bring them back. Off: always shown. On to begin with.",
+          disabled = function() return not QOL.SV().chatWindows end,
+          getFunc = function() return QOL.SV().chatWinFade end,
+          setFunc = function(value) QOL.SV().chatWinFade = value; QOL.RefreshChatWindows() end, default = true },
+        { type = "header", name = "History", sub = true },
+        { type = "slider", name = "Hours to keep",
+          tooltip = "Lines from this many hours back come back after a reload or login. Each window's tab keeps 500 lines at most, whatever the hours. 0 = no history. 3 to begin with.",
+          min = 0, max = 24, step = 1,
+          disabled = function() return not QOL.SV().chatWindows end,
+          getFunc = function() return QOL.SV().chatWinHours end,
+          setFunc = function(value) QOL.SetChatWinHours(value) end, default = 3 },
+        { type = "header", name = "Look", sub = true },
+        { type = "checkbox", name = "Lock windows",
+          tooltip = "Stops moving and resizing the chat windows. Starts turned off.",
+          disabled = function() return not QOL.SV().chatWindows end,
+          getFunc = function() return QOL.SV().chatWinLock end,
+          setFunc = function(value) QOL.SV().chatWinLock = value; QOL.RefreshChatWindows() end, default = false },
+        { type = "button", name = "Reset window spots",
+          tooltip = "Puts every chat window back in its starting spot and size, on the right of the screen.",
+          disabled = function() return not QOL.SV().chatWindows end,
+          func = function() QOL.ResetChatWindowSpots() end },
+        { type = "description", title = "Other addons", text = "If you have an addon that does this, turn it off so they don't conflict." },
+
         { type = "header", name = "Close books", state = On("booksClose") },
         { type = "description",
           text = "Books, notes and letters you open in the world close at once. You still learn them: lore books and skill-line books count the moment they open. Want to read one? Open the same book again within 10 seconds and it stays open. Books you read from the Lore Library or your bag are left alone." },
@@ -834,6 +917,7 @@ function QOL.InitSettings()
         { type = "description", title = "Other addons", text = "If any other addons have this turned on, turn it off there so only one of them does it." },
     }
     QOL.GameSettingsOptions(options)
+    for _, option in ipairs(QOL.Theme.ChatOptions()) do options[#options + 1] = option end   -- 2026.12.11: Chat messages box
     -- 1.0.48: every feature (a box with On/Off) and its first switch, for the Start here walkthrough.
     QOL.walkFeatures = {}
     local feature

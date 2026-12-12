@@ -299,7 +299,7 @@ local function OnSaved(_, result, buildIndex)
     end
     QOL.Msg(string.format("Saved your look with %s: %d collectibles%s%s%s.", BuildName(buildIndex), n,
         look.title and (look.title ~= "" and (", title " .. look.title) or ", no title") or "",
-        look.role and ", group role" or "", styles))
+        look.role and ", group role" or "", styles), "armory", "minor")
 end
 
 
@@ -943,9 +943,9 @@ local WATCH = QOL.name .. "ArmoryWatch"
 local function OnUseResult(_, result)
     if result == COLLECTIBLE_USAGE_BLOCK_REASON_NOT_BLOCKED then return end
     if lastDid then
-        QOL.Msg("Armory style: the game refused " .. lastDid .. ".")
+        QOL.Msg("Armory style: the game refused " .. lastDid .. ".", "armory", "imp")
     else
-        QOL.Msg("Armory style: the game refused a collectible, but Quality of Life had not asked for one yet. It came from the game's own Armory or another addon.")
+        QOL.Msg("Armory style: the game refused a collectible, but Quality of Life had not asked for one yet. It came from the game's own Armory or another addon.", "armory", "imp")
     end
 end
 
@@ -969,7 +969,7 @@ local function SetRandom(randomType)
     if GetRandomMountType(PLAYER) == randomType then return end
     local data = ZO_RandomMountCollectibleData:New(randomType)
     if randomType ~= RANDOM_MOUNT_TYPE_NONE and data:IsBlocked(PLAYER) then
-        QOL.Msg(string.format("Skipped the %s mount setting for this build: the game won't take it right now.", data:GetName()))
+        QOL.Msg(string.format("Skipped the %s mount setting for this build: the game won't take it right now.", data:GetName()), "armory", "minor")
         wantRandom = nil   -- don't try it again at the end
         return
     end
@@ -983,7 +983,7 @@ local function Finish()
     if wantRandom ~= nil then SetRandom(wantRandom) end
     wantRandom = nil
     if putBack > 0 then
-        QOL.Msg(string.format("Put back %d collectible%s for this build.", putBack, putBack == 1 and "" or "s"))
+        QOL.Msg(string.format("Put back %d collectible%s for this build.", putBack, putBack == 1 and "" or "s"), "armory", "minor")
     end
     putBack = 0
     -- keep listening a few seconds for a late refusal, then stop
@@ -1059,7 +1059,7 @@ NextStep = function()
         end
         if not data:IsUsable(PLAYER) then
             -- the game would refuse it ("You can't use this collectible."): skip it and say which
-            QOL.Msg(string.format("Skipped %s for this build: the game won't let you use it right now.", CollectibleWords(step.id)))
+            QOL.Msg(string.format("Skipped %s for this build: the game won't let you use it right now.", CollectibleWords(step.id)), "armory", "minor")
             Later(GAP_MS)
             return
         end
@@ -1089,7 +1089,7 @@ local function OnRestored(_, result, buildIndex)
     if not sv.armoryStyle then return end
     local look = Store()[buildIndex]
     if not look then
-        QOL.Msg(BuildName(buildIndex) .. " has no saved look yet. Save the build once to keep your look with it.")
+        QOL.Msg(BuildName(buildIndex) .. " has no saved look yet. Save the build once to keep your look with it.", "armory", "minor")
         return
     end
     queue, pending = {}, {}

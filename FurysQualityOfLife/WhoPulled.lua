@@ -117,7 +117,7 @@ local StartWatch
 local function Report(who)
     local sv = QOL.SV()
     local line = who and ("Pulled by " .. who) or "Pull: couldn't tell who"
-    QOL.Msg(line .. ".")
+    QOL.Msg(line .. ".", "whopulled", "imp")
     if sv.pullFlash then QOL.Alert(line, "NONE", 1800) end
     -- 1.0.10: kept until the fight is over (Rearm), so the chat box never opens mid-fight
     pendingShare = (sv.pullShare and who) and line or nil
@@ -137,12 +137,34 @@ local function Rearm()
 end
 
 local OnShared
+local OnCombat
+
+-- 2026.12.11.08 (release checks): combat events only from or at our side, never every event in
+-- the area. One filtered listener per side and unit type (filters can't say "or").
+local SIDES = {
+    { REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER },
+    { REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER_PET },
+    { REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_GROUP },
+    { REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER },
+    { REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER_PET },
+    { REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_GROUP },
+}
+local function ListenCombat(on)
+    for i, side in ipairs(SIDES) do
+        local name = COMBAT .. i
+        EVENT_MANAGER:UnregisterForEvent(name, EVENT_COMBAT_EVENT)
+        if on then
+            EVENT_MANAGER:RegisterForEvent(name, EVENT_COMBAT_EVENT, OnCombat)
+            EVENT_MANAGER:AddFilterForEvent(name, EVENT_COMBAT_EVENT, side[1], side[2], REGISTER_FILTER_IS_ERROR, false)
+        end
+    end
+end
 
 -- Stops watching for this pull.
 local function StopWatching()
     EVENT_MANAGER:UnregisterForUpdate(WATCH)
     EVENT_MANAGER:UnregisterForUpdate(GRACE)
-    EVENT_MANAGER:UnregisterForEvent(COMBAT, EVENT_COMBAT_EVENT)
+    ListenCombat(false)
     if lgcs then lgcs:UnregisterForEvent(LibGroupCombatStats.EVENT_GROUP_DPS_UPDATE, OnShared) end
 end
 
@@ -155,7 +177,7 @@ local function Decided(who)
 end
 
 -- 2026.12.09.02: the first event between our side and an enemy names the puller.
-local function OnCombat(_, result, isError, _, _, _, sourceName, sourceType, targetName, targetType)
+OnCombat = function(_, result, isError, _, _, _, sourceName, sourceType, targetName, targetType)
     if isError or not ENGAGE[result] then return end
     local fromUs, atUs = FRIEND[sourceType], FRIEND[targetType]
     if fromUs and not atUs and targetName ~= "" then
@@ -175,7 +197,7 @@ end
 -- No combat event named anyone in time: wait for a shared damage report, if the library is there.
 local function GraceOver()
     EVENT_MANAGER:UnregisterForUpdate(GRACE)
-    EVENT_MANAGER:UnregisterForEvent(COMBAT, EVENT_COMBAT_EVENT)
+    ListenCombat(false)
     if not LibGroupCombatStats then
         Decided(nil)
         return
@@ -206,7 +228,7 @@ StartWatch = function()
         EVENT_MANAGER:RegisterForUpdate(REARM, 500, Rearm)
     else
         -- combat events only while waiting for a pull
-        EVENT_MANAGER:RegisterForEvent(COMBAT, EVENT_COMBAT_EVENT, OnCombat)
+        ListenCombat(true)
         EVENT_MANAGER:RegisterForUpdate(WATCH, 100, Watch)
     end
 end

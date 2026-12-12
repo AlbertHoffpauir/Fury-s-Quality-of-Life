@@ -27,13 +27,14 @@
 --                  friend chat lines, looting while sneaking, close books, Open all and Fillet all
 --   Stickerbook.lua  Stickerbook queue: tick the dungeons with missing set pieces, quests or pledges (2026.12.08.11)
 --   CloudrestSwap.lua  Cloudrest bar swap: one swap during Voltaic Overload, then locked (2026.12.08.11)
+--   ChatWindows.lua  up to three extra windows, each a copy of one chat tab, with history (2026.12.11.05)
 
 FurysQualityOfLife = {}
 local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.10.01"
+QOL.version = "2026.12.11.08"
 
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.
@@ -233,6 +234,13 @@ local defaults = {
     -- 2026.12.08.23: Leads window (Leads.lua); the window's own picks are remembered as you make them
     leads = false, leadsShow = "find", leadsZone = "", leadsObvious = false, leadsLore = false, leadsOnce = false,
     leadsSort = "name", leadsSortUp = true,
+    -- 2026.12.11.05: Chat windows (ChatWindows.lua). Positions (chatWinSpots) and history
+    -- (chatHistory, per account and per tab) are made as they are needed.
+    chatWindows = false,       -- the main switch
+    chatWinTabs = { "", "", "" },   -- the chat tab each window copies ("" = none)
+    chatWinFade = true,        -- fade like the game's chat when the mouse is away
+    chatWinLock = false,       -- no moving or resizing
+    chatWinHours = 3,          -- hours of history to keep (0 = none); 500 lines at most per tab
 }
 
 local sv
@@ -241,8 +249,9 @@ function QOL.SV()
     return sv
 end
 
-function QOL.Msg(text)
-    QOL.Theme.Chat(text)
+-- 2026.12.11: feature and kind ("imp"/"minor") follow the Chat messages levels (LibFury); none = always.
+function QOL.Msg(text, feature, kind)
+    QOL.Theme.Chat(text, feature, kind)
 end
 local Say = QOL.Msg
 
@@ -397,11 +406,11 @@ local START_SECTIONS = {
       } },
     { box = "Food",
       lines = {
-          "Auto eat: when your food or drink buff has 5 minutes or less left (you pick how many), the same food is eaten again for you. With no buff at all, it eats the food this character ate last.",
-          "It finds the food in your bag that gives the buff you have, so there is nothing to set up. A chat line says what it ate, or that the food ran out. /qol fooddebug lists your food buff and what each food in your bag gives. Experience drinks such as Psijic Ambrosia are never counted as food: Auto eat leaves them alone.",
+          "Auto eat: eat a food yourself, and when its buff has 5 minutes or less left (you pick how many) or runs out, the same food is eaten again for you. Eat a different food and it follows that one. It never picks a food for you: with no food buff, it reminds you to eat, 3 times at most after each load screen.",
+          "With Instances only, it forgets your food when you leave the dungeon or trial, so each run starts fresh. A chat line says what it ate, or that the food ran out. /qol fooddebug lists your food buff, the one Auto eat keeps up, and what each food in your bag gives. Experience drinks such as Psijic Ambrosia are never counted as food: Auto eat leaves them alone.",
           "Addons can only use items outside combat, so it never eats in a fight or while dead: it eats as soon as the fight is over.",
           "\"Where\" picks group dungeons, trials, arenas, the Endless Archive and battlegrounds only, or everywhere.",
-          "No food warning: when you arrive in a dungeon, trial, arena, the Endless Archive or a battleground without a food or drink buff, \"No food buff!\" flashes for a second with a sound, and a chat line says so. It comes back every 3 minutes (you pick how often, or only once) until you eat or leave, never in a fight.",
+          "No food warning: when you arrive in a dungeon, trial, arena, the Endless Archive or a battleground without a food or drink buff, \"No food buff!\" flashes for a second with a sound, and a chat line says so. It comes back every 3 minutes (you pick how often, or only once), 3 times at most after each load screen, until you eat, never in a fight.",
           "It knows nearly every food and drink from the first bite, through the library LibFoodDrinkBuff.",
       } },
     { box = "Research reminder",
@@ -492,6 +501,15 @@ local START_SECTIONS = {
           "Also /qol openall, /qol fillet and keys you can bind. Addons can only use items outside combat.",
           "Auto fillet (its own switch): each fish is filleted as it lands in your bag, no button needed. It waits until you stop fishing and are out of combat.",
       } },
+    { box = "Chat windows",
+      lines = {
+          "Up to three extra windows, each showing one of your chat tabs, so you can keep, for example, Guild and Tells on screen next to your main chat. Pick the tab for each window in the settings; the window shows the channels you picked for that tab in the game's own chat options.",
+          "First make the tabs: a window can only copy a chat tab you already have. Right-click a tab of your chat > Create New Tab, name it, then right-click it > Options and tick the channels it shows. Then pick it in the settings.",
+          "Each window is a copy: the tab stays in your main chat too, and nothing in the main chat changes, so chat addons keep working. Item, achievement and name links work: click a name to whisper or invite. You type in the main chat as usual.",
+          "The windows look torn off your main chat: the same tab, background color, opacity and font size (Settings > Social). Right-click a window's tab for the game's own tab menu, for example Options to pick its channels.",
+          "Drag the tab on top to move a window, and an edge to resize it. \"Lock windows\" stops that. Like the game's chat, the background fades when the mouse is away and lines fade after a while; hover to bring them back, scroll with the mouse wheel.",
+          "History: the lines of the last 3 hours (you pick, up to 24, or 0 for none) come back after a reload or login, 500 lines at most per tab. They are kept for each account apart. Lines from before you turned this on were never copied.",
+      } },
     { box = "Overview", title = "If other addons do the same",
       lines = {
           "If any other addons have the same thing turned on, turn it off there so only one of them does it. Each feature's page says so where it matters.",
@@ -524,6 +542,7 @@ end
 -- 1.0.48: the first time on a new install, the Start here walkthrough opens instead (Walkthrough.lua).
 function QOL.ShowStart()
     if sv.walkthroughPending then QOL.ShowWalkthrough() return end
+    QOL.FillChatTabChoices()   -- 2026.12.11.06: a chat tab made since login shows in the Chat windows lists
     QOL.settingsWindow:Show()
 end
 
@@ -533,6 +552,7 @@ end
 
 function QOL.ToggleStart()
     if sv.walkthroughPending then QOL.ShowWalkthrough() return end
+    QOL.FillChatTabChoices()
     QOL.settingsWindow:Toggle()
 end
 
@@ -671,6 +691,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitStickerbook()
     QOL.InitCloudrestSwap()
     QOL.InitSurveys()
+    QOL.InitChatWindows()
     QOL.InitSettings()
 
     QOL.Theme.Slash(Slash, "/furyqol", "/qol")   -- 2026.12.08.01: /qol only when it is free

@@ -20,7 +20,7 @@ Small comforts for everyday play in The Elder Scrolls Online. Type `/qol` for it
 
 **Requires:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It is a separate download: search for it in Minion (Minion 3 does not install libraries for you) or get it from ESOUI. Without it, this addon will not load.
 
-**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.08.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff (Minion 3 does not install libraries for you). Without them, this addon will not load.
+**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.11.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff (Minion 3 does not install libraries for you). Without them, this addon will not load.
 
 **Optional:** [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) shows this addon's counts on its strip and a card in its window.
 
@@ -139,9 +139,9 @@ Gear that binds when equipped only goes into your Set Collection once it is boun
 
 ## Food
 
-**Auto eat:** when your food or drink buff has 5 minutes or less left (you pick 1 to 30), the same food is eaten again from your bag. With no buff at all, it eats the food this character ate last. It finds the food in your bag that gives the buff you have, like Wizard's Wardrobe does, so there is nothing to set up (`/qol fooddebug` lists your food buff and what each food in your bag gives). Addons can only use items outside combat, so it never eats in a fight or while dead: it eats as soon as the fight is over. A chat line says what it ate, or that the food ran out. Experience drinks such as Psijic Ambrosia are never counted as food: Auto eat leaves them alone. "Where to eat" picks instances only (group dungeons, trials, arenas, the Endless Archive and battlegrounds) or everywhere.
+**Auto eat:** when your food or drink buff has 5 minutes or less left (you pick 1 to 30), or has run out, the food that gives that buff is eaten again from your bag. Eat a different food and it follows the new one. It never picks a food for you: with no food buff, a chat line reminds you to eat, 3 times at most after each load screen. With "Instances only" it forgets your food when you leave the dungeon or trial, so each run starts fresh (`/qol fooddebug` lists your food buff, the one Auto eat keeps up, and what each food in your bag gives). Addons can only use items outside combat, so it never eats in a fight or while dead: it eats as soon as the fight is over. A chat line says what it ate, or that the food ran out. Experience drinks such as Psijic Ambrosia are never counted as food: Auto eat leaves them alone. "Where to eat" picks instances only (group dungeons, trials, arenas, the Endless Archive and battlegrounds) or everywhere.
 
-**No food warning:** when you arrive in one of those places without a food or drink buff, "No food buff!" flashes for a second with a sound, and a chat line says so. It comes back every 3 minutes (you pick 1 to 15, or 0 for only once) until you eat or leave, but never in a fight: then it waits until the fight is over.
+**No food warning:** when you arrive in one of those places without a food or drink buff, "No food buff!" flashes for a second with a sound, and a chat line says so. It comes back every 3 minutes (you pick 1 to 15, or 0 for only once), 3 times at most after each load screen, until you eat, but never in a fight: then it waits until the fight is over.
 
 It knows nearly every food and drink from the first bite, through LibFoodDrinkBuff. Each starts turned off. If another addon of yours eats food for you, turn that off so they don't conflict.
 
@@ -196,6 +196,10 @@ When you improve, retrait or enchant a locked item, the game makes you type CONF
 ## Looting while sneaking
 
 While you are hidden (crouched with the eye closed, or invisible), the game's own "Auto Loot Stolen" setting is turned on, so stolen items are looted the way the game auto loots. The moment you are seen or stand up, it is turned off again. It is also turned off at logout and when you turn this off, so it can never stay stuck on. The game's "Auto Loot" must be on for it to work. Taking stolen items can earn a bounty if someone sees you. If any other addons have this turned on, turn it off there so only one of them does it. Starts turned off.
+
+## Chat windows
+
+Up to three extra windows, each showing one of your chat tabs, so you can keep, for example, Guild and Tells on screen next to your main chat (Quality of Life settings > Chat windows, starts turned off). Pick the tab for each window; the window shows the channels you picked for that tab in the game's own chat options. A window can only copy a tab you already have: first make it in your chat (right-click a tab > Create New Tab, then right-click it > Options to tick its channels). Each window is a copy: the tab stays in your main chat too and nothing in the main chat changes, so chat addons keep working, and their look (colors, timestamps) comes along. Item, achievement and name links work; you type in the main chat as usual. The windows look torn off your main chat: the same tab, background color, opacity and font size; right-click a window's tab for the game's own tab menu (Options picks its channels). Drag the tab to move a window and an edge to resize it, or lock them. Like the game's chat, the background and lines fade when idle (a switch). **History:** lines from the last 3 hours (you pick, 0 to 24) come back after a reload or login, 500 lines at most per tab, kept for each account apart. If you have an addon that does this, turn it off so they don't conflict.
 
 ## Close books
 
