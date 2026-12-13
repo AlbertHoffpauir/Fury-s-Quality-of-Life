@@ -40,9 +40,9 @@ local function StepGear()
             W("selectAll", "Select all and Select none buttons on the deconstruct screens", true),
             W("lockButtons", "Lock what I'm wearing: buttons on the inventory screen", true),
             W("armoryStyle", "Save my look with armory builds"),
-            W("openAll", "Open all and Fillet all buttons on the inventory screen"),
+            W("openAll", "Open all button on the inventory screen"),
             W("lockedConfirm", "Locked items: type CONFIRM for me"),
-            { type = "description", text = "Bind for the Set Collection is a button, not a switch, and it asks before it binds anything: Quality of Life settings > Bind for the Set Collection (also /qol bind)." },
+            { type = "description", text = "Stickerbook bind is a button, not a switch, and it asks before it binds anything: Quality of Life settings > Stickerbook bind (also /qol bind)." },
         } }
 end
 
@@ -63,8 +63,8 @@ end
 
 local function StepCombat()
     local controls = {
-        W("barWidget", "Both bars: front and back bar on screen together"),
-        W("cruxCounter", "Crux on skills (Arcanist)"),
+        W("barWidget", "Skill bars: front and back bar on screen together"),
+        W("cruxCounter", "Crux counter (Arcanist)"),
     }
     local stack = CLASS_STACK[GetUnitClassId("player")]
     if stack then
@@ -110,7 +110,7 @@ local function StepUse()
             { type = "description", text = "1. /qol opens the main window. The features are on the left, in the same groups as this guide, each marked On or Off." },
             { type = "description", text = "2. Click a feature there: what it does comes first, all its settings right under it." },
             { type = "description", text = "3. Features with buttons put them where you would look: Select all on the deconstruct screen, the lock buttons under your weapons in the inventory." },
-            { type = "description", text = "4. Anything that sits on screen (Both bars, the stack tracker, the LOG marker) has its own Move switch on its page." },
+            { type = "description", text = "4. To place anything that sits on screen (skill bars, group frames, resource bars, the stack tracker and more), click Move my windows at the top of the settings: they all show at once, ready to drag. Esc when done." },
         } }
 end
 

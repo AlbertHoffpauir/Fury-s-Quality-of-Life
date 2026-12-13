@@ -1,5 +1,119 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.12.32
+- **New: Close motif books** (Quality of Life settings > Close motif books, starts turned off). When you learn a crafting motif from your bag, its book page closes at once and you are back in your bag. You still learn the motif. Other books from your bag still open.
+
+## 2026.12.12.31
+- **Fixed: Esc on Move my windows left the game windows' boxes up.** They now go away with the move screen, however you leave it. **Needs LibFury 2026.12.12.07.**
+
+## 2026.12.12.30
+- **Fixed: Done on Move my windows did nothing** (you stayed on the move screen). Done now ends it at once: everything locks and the settings open again. Typing /qol move a second time ends it too.
+- **Needs LibFury 2026.12.12.06.**
+
+## 2026.12.12.29
+- **Move my windows: every window you can move, on one screen.** All the game's own windows that its Edit HUD (Esc menu, Beta) moves show as boxes too: compass, quest tracker, target, buffs, synergy, alerts, announcements, loot history, subtitles and more. A drop saves through the game's own Edit HUD, so both always agree. Right-click a game box to put it back where the game had it.
+- **Game windows: shown / hidden** on the move banner shows or hides all the game's boxes, so the screen is less crowded. It remembers your pick.
+- The Game windows button that opened Edit HUD is gone (no longer needed).
+- **Needs LibFury 2026.12.12.04.**
+
+## 2026.12.12.28
+- **Move my windows: the game's trial pop-ups too.** The game's prompts (ready checks, votes, group invites, "Revive @name"), its revive bar and its death panel show as boxes while you move your windows. Drag one and the game's window goes there from then on. Reset places puts them back where the game had them.
+- **Move my windows: all your Fury addons at once.** Windows of your other Fury addons unlock on the same screen (Tank Tools' crosshair icon, meter, Battle Box and taunt list; Command Center's strip), so you can place everything against each other.
+- **Game windows** on the move banner opens the game's own Edit HUD for the game's other windows (compass, quest tracker, buffs and more).
+- **Needs LibFury 2026.12.12.03.**
+
+## 2026.12.12.27
+- **Group frames: who has horn, from the game itself.** The horn icon shows on every member whose max magicka and stamina are raised right now, which is what a horn does. The game sends this for every group member (your own row too), so it needs no other addon and no list of buffs. A member out of range doesn't get the horn, so no icon: handy to see who was too far away.
+
+## 2026.12.12.26
+- **Group frames: who has horn, from your group tools addon.** The horn icon no longer uses a list of its own. It shows when a group tools addon that tracks horns (optional) says a member got a horn buff, and stays for as long as that buff lasts. Without such an addon there is no horn icon.
+
+## 2026.12.12.25
+- **Group frames: who has horn.** A member who has a War Horn buff right now (War Horn, Aggressive Horn or Sturdy Horn) gets the horn icon at the top right of their row, so you know not to cast yours. It goes away when the buff ends. The hover tip says how many seconds are left.
+
+## 2026.12.12.24
+- **Resource bars 25% smaller:** the frame, bars, text and the progress bar are all three quarters of their old size. They keep their top left corner where you placed them.
+
+## 2026.12.12.23
+- **Group frames: max health.** The health number on each row is now the member's max health (like 46.8k); the percent shows how full it is. The hover tip still has the exact current and max.
+
+## 2026.12.12.22
+- **Group frames: leader star.** The group leader's row shows the game's own leader star at its top right, and the hover tip says "Group leader".
+
+## 2026.12.12.21
+- **Group frames: hover tip.** With the cursor up, hover a member's row to see their @name and character name, class and role, CP or level, exact health (like 32,514 / 46,800) and the zone they are in.
+
+## 2026.12.12.20
+- **Group frames: nothing cut off.** In a group of 5 or more the percent was cut ("10...") and long @names ran into the CP. Every row now has two lines, as a small group already had: the @name on top, CP, health points and percent under it. The companion frame too.
+
+## 2026.12.12.19
+- **Group frames and companions show health points:** each row shows the member's health in points (like 32.5k) beside the percent. The trial rows and the companion frame are a little wider to fit it.
+
+## 2026.12.12.18
+- **Renamed:** Bind for the Set Collection is now **Stickerbook bind**, and Dungeon Finder A to Z is now **Dungeon A to Z**. Same switches, same settings; only the names changed.
+
+## 2026.12.12.17
+- **Back to the game after a callout:** the chest and heavy sack callouts and Who Pulled put their line in your group chat box. Once you press Enter to send it, or Esc to drop it, the cursor goes away and you play on. It used to stay up until you moved the mouse or pressed Esc again.
+- **Side panel:** uses the same way back to the game. Needs LibFury 2026.12.12.01.
+
+## 2026.12.12.16
+- **Side panel:** after you pick an assistant, a companion, a role or the difficulty, the cursor goes away and you are back in the game (it stayed in cursor mode until you moved or pressed Esc).
+
+## 2026.12.12.15
+- **Chat windows:** they stay up with the Esc menu and the settings open too. They now follow your main chat: hidden only while it is minimized.
+
+## 2026.12.12.14
+- **Group frames, companions, resource bars, side panel:** they stay where you put them when they grow or shrink. The group frames you placed with 12 sample rows came back much lower with your one real row, because the place was kept by the middle of the window; it is kept by the top left corner now. Place the group frames and companions once more with Move my windows.
+
+## 2026.12.12.13
+- **Jump to links:** the top of Quality of Life settings has a "Jump to" row with the five groups (Combat, Gear and bags, Groups and dungeons, Upkeep, World and game). Click one and the page scrolls to that group. Each group heading has a **Back to top** link.
+
+## 2026.12.12.12
+- **Move my windows:** the group frames fill with 12 sample players (2 tanks, 2 healers, 8 damage, one of them dead) and the companions with 3 samples, so you place them at the size of a full trial.
+
+## 2026.12.12.11
+- **Clearer names for ten boxes:** Both bars is now **Skill bars**, Crux on skills **Crux counter**, Lock what I'm wearing **Armor lock**, Locked item confirmation **Auto confirm**, Open all and Fillet all **Containers**, Chest and heavy sack callout **Chest and heavy sack**, Pets and companions away **Dismiss pets and companions**, Delete mail notification **Mail notifications**, Looting while sneaking **Sneak auto loot**. Leave group notification and Large group notification are one box now, **Group notifications**. Your settings are the same.
+- **Fillet all moved to Fishing:** the Fillet all button and Auto fillet are in the Fishing box. Fillet all has its own switch now, so the Open all and Fillet all buttons on the inventory screen turn on and off one by one. If you had them on, both stay on.
+
+## 2026.12.12.10
+- **Move my windows:** Done now locks the windows and opens the settings again (it only made a sound), and Esc does too. The banner is wide enough for its text and the Done button.
+
+## 2026.12.12.09
+- **Move my windows** (new, top of Quality of Life settings, also /qol move): one button shows every Quality of Life window you have turned on (action bar, group frames, companions, resource bars, side panel, stack tracker, LOG marker, survey list) at once, unlocked, so you can place them against each other. Settings close and the mouse cursor is on right away. Click Done or press Esc: everything locks and the settings open again. **Reset places** puts them all back where they first were (asks first).
+- The eight separate "Move ..." switches are gone; any that was left on is off now.
+- **Chat windows:** they stay up behind other windows (inventory, map, settings) like the main chat, instead of going away when a menu opens.
+
+## 2026.12.12.08
+- **Group frames and side panel:** changing your role while you are not in a group now shows at once (it stayed on the old role).
+
+## 2026.12.12.07
+- **Side panel:** the Assistant and Companion menus and the "which assistant" lists in the settings are in A to Z order.
+
+## 2026.12.12.06
+- **Side panel:** 30% smaller.
+
+## 2026.12.12.05
+- **Side panel:** the "which banker, merchant ..." lists in the settings show only the assistants you own. With one or none of a kind, its list is greyed out.
+
+## 2026.12.12.04
+- **Group frames:** new switch "Show when not in a group" keeps them on screen all the time; solo, your own row shows.
+
+## 2026.12.12.03
+- **Side panel:** fixed a UI error when you turn it on (new in 2026.12.12.02).
+
+## 2026.12.12.02
+- **Side panel:** four buttons instead of seven. **Assistant** opens a menu of the kinds you own (banker, merchant, ragpicker, armorer, smuggler); pick one to summon it. **Companion** (new) opens a menu of the companions you own. Both show the one you have out, and picking it again sends it away. Which banker, merchant and so on comes is still picked in the settings.
+
+## 2026.12.12.01
+- **Group frames** (new box in Quality of Life settings, starts turned off): tanks, then healers, then damage, each row with the role icon, @name, CP and health. Up to 4 in one column, trials in two columns of 6. Fade out of range, death sound, a dead member's bar turns black with a skull and "Dead". Can hide the game's group frames.
+- **Group companions** (new box, starts turned off): every companion in your group with its owner's @name, level and health; solo, your own. Can hide the game's companion frame.
+- **Resource bars** (new box, starts turned off): class icon, name and champion points on top; health, magicka and stamina with current / max and percent; a thin bar to your next champion point. Can hide the game's resource bars.
+- **Side panel** (new box, starts turned off): buttons to summon your banker, merchant, ragpicker, armorer and smuggler (pick which one in the settings), set your group finder role, and switch normal or veteran.
+- All four only show on the game screen, never in menus, and each can be moved ("Move ..." in its box). Nothing of them runs while they are off.
+
+## 2026.12.11.09
+- **Who pulled** now works the way the original Who Pulled did. It starts only when you go into combat, and the first damage report a group member shares through LibGroupCombatStats names the puller, with their role and the boss if there is one. Your own report is held back a little so it doesn't always win. The wait is learned from your fights. This fixes "Pulled by you" printing over and over while a group was still gathering. New switches: skip it when a tank pulled, only boss fights, hide "couldn't tell".
+
 ## 2026.12.11.08
 - Who Pulled listens only to fights that involve you, your pets or your group while it waits for a pull, not to every fight nearby. Same answers, less work.
 - Tidy, nothing changes in the game: removed one unused line.

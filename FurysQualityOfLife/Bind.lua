@@ -1,4 +1,4 @@
--- Fury's Quality of Life - bind for the Set Collection
+-- Fury's Quality of Life - Stickerbook bind
 -- Idea from AutoBind by ShinyBones (credited in the settings, README and ESOUI page). Our own
 -- code.
 --

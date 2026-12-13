@@ -10,6 +10,7 @@
 --   Locked item confirmation        CONFIRM typed in for you when you improve, retrait or enchant a locked item
 --   Looting while sneaking          the game's Auto Loot Stolen is on only while you are hidden
 --   Close books                     books, notes and letters you find in the world close at once
+--   Close motif books               the book page of a crafting motif you learn closes at once
 --   Open all and Fillet all         two buttons on the inventory screen; Auto fillet (1.0.53)
 --
 -- Off means off: nothing is hooked or registered until a switch is first turned on. The game's
@@ -155,6 +156,47 @@ local function OnShowBook(_, _, _, _, _, bookId)
             SCENE_MANAGER:Hide("gamepad_loreReaderDefault")
         end
     end, 50)
+end
+
+------------------------------------------------------------------------------
+-- Close motif books (2026.12.12.32): learning a crafting motif from the bag opens its book page.
+-- The game also sends EVENT_STYLE_LEARNED for it. A book that opens within 2 seconds of that (in
+-- either order) is closed the way the game's own Exit key does it, back to the bag. Every other
+-- book from the bag stays open. Goes by the event, not the title, so any language works.
+------------------------------------------------------------------------------
+local MOTIF_WINDOW_MS = 2000
+local motifLearnedAt, motifBookAt = nil, nil
+local READER_SCENES = {
+    loreReaderDefault = true, gamepad_loreReaderDefault = true,
+    loreReaderCustomKeyboard = true, loreReaderCustomGamepad = true,
+}
+
+local function CloseMotifBook()
+    motifLearnedAt, motifBookAt = nil, nil
+    zo_callLater(function()
+        local scene = SCENE_MANAGER:GetCurrentScene()
+        if scene and READER_SCENES[scene:GetName()] then
+            SCENE_MANAGER:HideCurrentScene()
+        end
+    end, 50)
+end
+
+local function OnMotifStyleLearned()
+    local now = GetGameTimeMilliseconds()
+    if motifBookAt and now - motifBookAt <= MOTIF_WINDOW_MS then
+        CloseMotifBook()
+    else
+        motifLearnedAt = now
+    end
+end
+
+local function OnMotifBook()
+    local now = GetGameTimeMilliseconds()
+    if motifLearnedAt and now - motifLearnedAt <= MOTIF_WINDOW_MS then
+        CloseMotifBook()
+    else
+        motifBookAt = now
+    end
 end
 
 ------------------------------------------------------------------------------
@@ -390,7 +432,8 @@ local function OnBagChanged()
 end
 
 function QOL.RefreshOpenAllButtons()
-    local on = QOL.SV().openAll
+    local openOn, filletOn = QOL.SV().openAll, QOL.SV().filletButton   -- 2026.12.12.11: a switch each
+    local on = openOn or filletOn
     if not holder then
         if not on then return end
         Build()
@@ -405,6 +448,14 @@ function QOL.RefreshOpenAllButtons()
         end
         openButton:SetText(ButtonText("open"))
         filletButton:SetText(ButtonText("fillet"))
+        openButton:SetHidden(not openOn)
+        filletButton:SetHidden(not filletOn)
+        filletButton:ClearAnchors()
+        if openOn then
+            filletButton:SetAnchor(TOPLEFT, openButton, BOTTOMLEFT, 0, 6)
+        else
+            filletButton:SetAnchor(TOPLEFT, holder, TOPLEFT, 0, 0)
+        end
     elseif fragment.furyAdded then
         scene:RemoveFragment(fragment)
         fragment.furyAdded = false
@@ -456,6 +507,17 @@ function QOL.RefreshBooks()
     end
 end
 
+function QOL.RefreshMotifBooks()
+    motifLearnedAt, motifBookAt = nil, nil
+    if QOL.SV().motifBooksClose then
+        EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "MotifBook", EVENT_SHOW_BOOK, OnMotifBook)
+        EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "MotifStyle", EVENT_STYLE_LEARNED, OnMotifStyleLearned)
+    else
+        EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "MotifBook", EVENT_SHOW_BOOK)
+        EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "MotifStyle", EVENT_STYLE_LEARNED)
+    end
+end
+
 function QOL.RefreshStolenLoot()
     local name = EVENT_NAME .. "Stealth"
     if QOL.SV().stolenSneak then
@@ -481,6 +543,7 @@ function QOL.InitAutomation()
     QOL.RefreshChatLines()
     QOL.RefreshLeaderPrompt()
     QOL.RefreshBooks()
+    QOL.RefreshMotifBooks()
     QOL.RefreshStolenLoot()
     QOL.RefreshOpenAllButtons()
     QOL.RefreshAutoFillet()

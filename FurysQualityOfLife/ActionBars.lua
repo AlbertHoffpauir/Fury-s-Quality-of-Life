@@ -124,7 +124,7 @@ local function MakeSlot(name, x, y)
     slot.number:SetDrawLevel(5)
     slot.control:SetHandler("OnMouseEnter", function() ShowTip(slot) end)
     slot.control:SetHandler("OnMouseExit", HideTip)
-    -- the slots take the mouse for their tips, so while "Move the action bar" is on a drag
+    -- the slots take the mouse for their tips, so while you move your windows a drag
     -- that starts on a slot moves the whole bar
     slot.control:SetHandler("OnMouseDown", function(_, button)
         if button == MOUSE_BUTTON_INDEX_LEFT and QOL.SV().barMove then
@@ -247,7 +247,7 @@ local function Make()
     moveBox:SetAnchor(TOPLEFT, body, TOPLEFT, -4, -4)
     moveBox:SetAnchor(BOTTOMRIGHT, body, BOTTOMRIGHT, 4, 4)
     hud = QOL.Theme.Hud(PREFIX, moveBox)
-    QOL.Theme.Tip(win, "Fury's Quality of Life: both bars. Turn \"Move the action bar\" off in the settings when it is where you want it.")
+    QOL.Theme.Tip(win, "Fury's Quality of Life: both bars. Move them all with \"Move my windows\" at the top of the Quality of Life settings.")
     -- Only on the game screen (with or without the mouse cursor), never in menus.
     local fragment = ZO_HUDFadeSceneFragment:New(win)
     HUD_SCENE:AddFragment(fragment)

@@ -28,13 +28,17 @@
 --   Stickerbook.lua  Stickerbook queue: tick the dungeons with missing set pieces, quests or pledges (2026.12.08.11)
 --   CloudrestSwap.lua  Cloudrest bar swap: one swap during Voltaic Overload, then locked (2026.12.08.11)
 --   ChatWindows.lua  up to three extra windows, each a copy of one chat tab, with history (2026.12.11.05)
+--   HudPiece.lua   one movable piece on the game screen, shared by the next three (2026.12.12.01)
+--   GroupFrames.lua  group frames (tanks, healers, damage; trials in two columns) and group companions
+--   ResourceBars.lua your health, magicka and stamina with numbers and percent, name, CP and progress
+--   SidePanel.lua  side panel: assistant (by kind), companion, role, normal/veteran
 
 FurysQualityOfLife = {}
 local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.11.08"
+QOL.version = "2026.12.12.32"
 
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.
@@ -112,6 +116,10 @@ local defaults = {
     pullCallout = false,
     pullFlash = false,
     pullShare = false,         -- also put it in the group chat box
+    pullBossOnly = false,      -- 2026.12.11.09: only fights with a boss
+    pullSkipTank = false,      -- 2026.12.11.09: say nothing when a tank pulled
+    pullHideUnknown = false,   -- 2026.12.11.09: say nothing when it couldn't tell
+    -- pullGroupMs / pullSelfMs: learned report times, written by WhoPulled.lua
 
     -- Both bars (our own two-row action bar)
     barWidget = false,
@@ -124,6 +132,29 @@ local defaults = {
     barMove = false,
     barX = 0,
     barY = -110,
+
+    -- Group frames and group companions (2026.12.12.01)
+    groupFrames = false,
+    groupHideGame = false,     -- hide the game's group frames while you are in a group
+    groupAlways = false,       -- 2026.12.12.04: show your own row when you are not in a group
+    groupFade = false,         -- fade members out of support range
+    groupDeathSound = false,   -- a sound when a group member dies
+    groupMove = false,
+    groupCompanions = false,
+    companionHideGame = false, -- hide the game's own companion frame
+    companionMove = false,
+    -- groupX/groupY, companionX/companionY: saved places, none until moved
+
+    -- Resource bars (2026.12.12.01)
+    resBars = false,
+    resHideGame = false,       -- hide the game's health, magicka and stamina bars
+    resMove = false,
+    -- resX/resY: saved place, none until moved
+
+    -- Side panel (2026.12.12.01)
+    panelOn = false,
+    panelMove = false,
+    -- panelX/panelY: saved place; panel_banker ... panel_smuggler: the assistant picked (0 = first one I own)
 
     -- Crux on skills
     cruxCounter = false,       -- the crux count on skills that use crux
@@ -161,7 +192,7 @@ local defaults = {
     armorySortBy = "game",     -- game, name, made, saved, loaded, role
     armoryNames = false,       -- "Suggest a name" in the armory build settings dialog
 
-    -- Bind for the Set Collection
+    -- Stickerbook bind (was Bind for the Set Collection)
     bindOnLoot = false,        -- bind new pieces as they are looted
     bindAtVendor = false,      -- 2026.12.08.06: look through the bag when a vendor opens
     bindTradeable = false,     -- also bind group loot that can still be traded
@@ -214,7 +245,9 @@ local defaults = {
     lockedConfirm = false,     -- type CONFIRM for locked items
     stolenSneak = false,       -- take stolen items too while hidden
     booksClose = false,        -- close books found in the world at once
-    openAll = false,           -- Open all and Fillet all buttons on the inventory screen
+    motifBooksClose = false,   -- 2026.12.12.32: close the book page of a motif you learn
+    openAll = false,           -- Open all button on the inventory screen (Fillet all before 2026.12.12.11 too)
+    filletButton = false,      -- 2026.12.12.11: Fillet all button, its own switch in Fishing
     openAllSlots = 5,          -- stop at this many free bag slots
     autoFillet = false,        -- 1.0.53: fillet each fish as it lands
     researchRemind = false,    -- 1.0.54: empty research slots with traits left to learn
@@ -313,20 +346,26 @@ local START_SECTIONS = {
           "Bag warning: when a fish bites and your bag has 5 free slots or fewer, a chat line and a short sound say so. It is said once, and again only after the bag had room in between.",
           "Rare fish: when a rare fish (the kind the fishing achievements count) lands in your bag, its name flashes across the screen and a chat line links it.",
       } },
+    { box = "Fishing", title = "Fillet all and Auto fillet",
+      lines = {
+          "Fillet all: a button on the inventory screen, under your weapons, that fillets every fish in your bag, one after another. The number on it says how many fish you have. Press it again to stop. Also /qol fillet and a key you can bind.",
+          "Auto fillet (its own switch): each fish is filleted as it lands in your bag, no button needed. It waits until you stop fishing and are out of combat.",
+          "Both stop when your bag gets down to the free slots set in Containers, and skip locked fish.",
+      } },
     { box = "Queue alert",
       lines = {
           "When the dungeon finder, a battleground queue or any other group finder queue asks if you are ready, the same sound and flash as the bite alert tell you, for longer. You still accept it yourself, unless Accept the ready check is on.",
           "It has its own sound choice and a button to try it.",
           "Accept the ready check (its own switch): when the queue pops, it is accepted for you after a short wait (3 seconds unless you change it). Decline it in that time to stay out. It waits while you are in combat, and a chat line says when it accepted.",
       } },
-    { box = "Lock what I'm wearing",
+    { box = "Armor lock",
       lines = {
           "One click puts the game's own lock on every piece of gear the character has on, both weapon bars included. A locked item can't be deconstructed, sold, traded or destroyed, and Select all never picks it up.",
           "Unlock what I'm wearing takes the locks off again. Both are buttons in the settings, /qol lock and /qol unlock, and keys you can bind.",
           "Turn on \"Buttons on the inventory screen\" in the settings and both buttons also sit under your weapons on the left of the inventory screen.",
           "It locks what is worn at that moment. After you change gear, click it again.",
       } },
-    { box = "Dungeon Finder A to Z",
+    { box = "Dungeon A to Z",
       lines = {
           "Puts the normal and veteran dungeon lists of the Dungeon Finder in A to Z order, by the game's own names, so it works in every language. Random dungeon stays at the top.",
           "Its own switch shows dungeons that come with a DLC or chapter in gold.",
@@ -356,7 +395,7 @@ local START_SECTIONS = {
       lines = {
           "Shows @names instead of character names in the group window, the leaderboards and the Emperor list, one switch each. Hover a name to see the character name.",
       } },
-    { box = "Chest and heavy sack callout",
+    { box = "Chest and heavy sack",
       lines = {
           "Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send, or Escape to drop it. The box never opens in the middle of a fight.",
           "Chests: when you finish picking a chest in a group dungeon or trial, the box opens with \"Chest found (Advanced)\". Its own switch adds chests in delves and out in the world while you are in a group.",
@@ -365,23 +404,47 @@ local START_SECTIONS = {
       } },
     { box = "Who pulled",
       lines = {
-          "In group dungeons, trials and arenas, one line in your own chat window says which group member went into combat first. It names up to three; when more than three go into combat at the same moment, it says \"Group pull\" and how many instead. Nobody else sees it.",
-          "It can also flash on screen, or go in the group chat box once the fight is over, for you to send. The game doesn't tell addons what other players hit, so it is a good guess, not a referee.",
+          "In group dungeons, trials and arenas, when you go into combat, one line in your own chat window names who pulled and their role, and the boss if there is one. Nobody else sees it.",
+          "It goes by the first damage report a group member shares through LibGroupCombatStats (most trial players run an addon that uses it), so it is close, not a referee. Without that library it can't name anyone.",
+          "You can skip it when a tank pulled, keep it to boss fights, flash it on screen, or put it in the group chat box once the fight is over.",
       } },
-    { box = "Both bars",
+    { box = "Skill bars",
       lines = {
           "Our own action bar, in two rows: your front bar on top, your back bar under it, and a green arrow pointing at the bar you are on. Your quickslot sits on the left, and on the right both ultimates, front on top and back under it.",
-          "Every slot shows how long its effect has left. Your ultimate points can show once, to the right of the two ultimates, and each ultimate its cost: green when you have enough for it, yellow at 90%, red below. Each ultimate brightens from the bottom up as your points near its cost, the quickslot as its cooldown ends, and each flashes when it is ready; a ready ultimate also gets a thicker frame. The bar you are not on is dimmed. Key labels and the quickslot each have their own switch. Move it and size it in the settings.",
+          "Every slot shows how long its effect has left. Your ultimate points can show once, to the right of the two ultimates, and each ultimate its cost: green when you have enough for it, yellow at 90%, red below. Each ultimate brightens from the bottom up as your points near its cost, the quickslot as its cooldown ends, and each flashes when it is ready; a ready ultimate also gets a thicker frame. The bar you are not on is dimmed. Key labels and the quickslot each have their own switch. Size it in the settings; move it with Move my windows.",
           "It only shows: your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first. \"Hide the game's action bar\" leaves only ours on screen.",
       } },
-    { box = "Crux on skills",
+    { box = "Group frames",
       lines = {
-          "For Arcanists: puts the number of crux you have on every skill that uses crux, on the game's bar and on Both bars.",
+          "Our own group frames: one row per member, tanks first, then healers, then damage. Each row has the role icon in the role's color, the @name, CP (or level) and health in percent, and the bar fills in the role's color.",
+          "Up to 4 members they stand in one column; in a trial (5 to 12) in two columns of 6. With their own switches, a member out of support range fades, a death plays a sound, and the frames stay on screen when you are not in a group (your own row). A dead member's bar turns black, with a skull and \"Dead\".",
+          "\"Hide the game's group frames\" leaves only ours on screen while you are in a group. Move them with Move my windows in the settings (while you move them, 12 sample players and 3 sample companions fill the frames, like a full trial).",
+      } },
+    { box = "Group companions",
+      lines = {
+          "Every companion in your group, yours too, each with its owner's @name beside its name, its level and its health. Solo, your own companion. A downed companion's bar turns black, with a skull and \"Down\".",
+          "\"Hide the game's companion frame\" leaves only ours on screen. Move them with Move my windows in the settings.",
+      } },
+    { box = "Resource bars",
+      lines = {
+          "Your own frame: class icon, name and champion points in gold on top, then health, magicka and stamina (always in that order), each with current and max on the left and the percent on the right. Under them a thin bar shows how close your next champion point is (below level 50, your next level); hover it for the numbers.",
+          "\"Hide the game's resource bars\" leaves only ours on screen. Move them with Move my windows in the settings.",
+      } },
+    { box = "Side panel",
+      lines = {
+          "A small upright bar of four buttons on the game screen. Assistant: click it for a menu of the kinds you own (banker, merchant, ragpicker for deconstruction, armorer, smuggler) and pick one to summon it. Which banker, merchant and so on comes is picked in the settings, or else the first one you own.",
+          "Companion: click it for a menu of the companions you own. Both show the one you have out, and picking that one again sends it away.",
+          "Role shows your group finder role; click it to pick another. Difficulty shows normal or veteran; click to switch (when you are allowed to: solo, or as group leader, and not inside a dungeon).",
+          "The buttons need the mouse cursor (the game's show-cursor key). Every button has a hover tip. Move the bar with Move my windows in the settings.",
+      } },
+    { box = "Crux counter",
+      lines = {
+          "For Arcanists: puts the number of crux you have on every skill that uses crux, on the game's bar and on Skill bars.",
       } },
     { box = "Stack tracker",
       lines = {
           "A small row for each class stack you turn on: Arcanist crux, Sorcerer Bound Armaments, Dragonknight Molten Whip, Nightblade Grim Focus, Necromancer Flame Skull and Warden Fetcher Infection. Each row has a box per stack that lights up with the skill's icon, filling in from the bottom as it comes in, framed gold when they are all full.",
-          "A row shows while its skill is slotted on either bar. Its own switches add the time left (a number, a bar or both), a warning when it is about to run out (red, pulsing, a sound), a pulse or a sound when the stacks are full, and only in combat. Move it and size it in the settings.",
+          "A row shows while its skill is slotted on either bar. Its own switches add the time left (a number, a bar or both), a warning when it is about to run out (red, pulsing, a sound), a pulse or a sound when the stacks are full, and only in combat. Size it in the settings; move it with Move my windows.",
       } },
     { box = "Armory style",
       lines = {
@@ -393,7 +456,7 @@ local START_SECTIONS = {
           "\"Suggest build names\" adds \"Suggest a name\" to the armory's build settings window (where you rename a build). It fills in a short name from what the build holds: role (Tank, Heal or DPS), the classes its skills come from (Arc, DK, NB, Sorc, Plar, Den, Necro) and up to three gear sets by their common nicknames, for example \"Tank Arc/DK/NB Null/Spat/Slime\". Parts are dropped to fit the game's name limit, and you can still edit it.",
           "Builds you saved before turning it on have no look yet: save them once. \"Show saved styles\" in the settings lists what each build keeps.",
       } },
-    { box = "Bind for the Set Collection",
+    { box = "Stickerbook bind",
       lines = {
           "Gear that binds when equipped only goes into your Set Collection once it is bound. One click binds every such piece in your bag that you haven't collected yet, after a pop-up that says how many.",
           "Locked and stolen items are left alone, and so are items looted in a group that can still be traded, unless you turn on \"Also bind group loot you could still trade\". Of the same piece only one is bound, the lowest quality, and nothing better than the quality you pick (Epic at first).",
@@ -444,23 +507,23 @@ local START_SECTIONS = {
           "/qol chargedebug lists your weapons' charge, the soul gems in your bag and why it did or didn't charge.",
           "Out of soul gems warning: when a weapon needs a charge and you have no filled soul gems, or you arrive in one of those places with enchanted weapons and no filled soul gems at all, \"Out of soul gems!\" flashes for a second with a sound, and a chat line says so.",
       } },
-    { box = "Pets and companions away",
+    { box = "Dismiss pets and companions",
       lines = {
           "In trials (and, if you pick them, group dungeons, arenas and the Endless Archive), your vanity pet and your companion are put away when you arrive. One you summon after that stays out. Pet and companion each have their own switch.",
           "In a full group the game only hides your companion, and it pops back out when someone drops (for example goes link dead), then taunts or hits the wrong thing. This really dismisses it, hidden or not, so it can't pop back out. If you arrive during a fight, it waits until the fight is over. It can only put away your own companion, not other players'.",
           "When you leave for anywhere else, the pet and companion you had out when you arrived come back out (as soon as you are somewhere they are allowed, and not in combat). One you dismissed yourself stays away. A chat line says what was put away or brought back.",
       } },
-    { box = "Delete mail notification",
+    { box = "Mail notifications",
       lines = {
           "Deleting a mail with nothing attached happens at once, with no \"Delete this mail?\" box. Mail that still holds items or gold keeps the game's own warning; that one is never touched.",
       } },
-    { box = "Leave group notification",
+    { box = "Group notifications", title = "Leave group",
       lines = {
           "Leave group, from the group window or a menu, leaves at once without the \"Leave group?\" box.",
           "Leaving inside a dungeon, trial or battleground throws you out of it, so there the game still asks while \"Still ask inside dungeons, trials and battlegrounds\" is on (it is to begin with).",
           "There is also a Leave group key under Controls > Keybindings > Fury's Quality of Life, unbound until you set it.",
       } },
-    { box = "Large group notification",
+    { box = "Group notifications", title = "Large group",
       lines = {
           "Inviting a fifth player sends the invite at once, without the \"Large Group Conversion\" box that warns some dungeons only allow four.",
           "Its own switch hides the chat lines \"Your group is now a large group.\" and \"Your group is now a small group.\"",
@@ -479,12 +542,12 @@ local START_SECTIONS = {
           "At a wayshrine, picking a place on the map takes you there at once, without the \"Travel to ...?\" box.",
           "Travel from the map away from a wayshrine costs gold, so it still asks unless you turn on \"Also from the map anywhere\". With a travel cooldown, or not enough gold, the game's own box shows as always.",
       } },
-    { box = "Locked item confirmation",
+    { box = "Auto confirm",
       lines = {
           "When you improve, retrait or enchant a locked item, the game makes you type CONFIRM. This types the word in for you. You still press Accept yourself, so the lock still stops accidents.",
           "Keyboard interface only.",
       } },
-    { box = "Looting while sneaking",
+    { box = "Sneak auto loot",
       lines = {
           "While you are hidden (crouched with the eye closed, or invisible), the game's own \"Auto Loot Stolen\" setting is turned on, so stolen items are looted the way the game auto loots. The moment you are seen or stand up, it is turned off again. It is also turned off at logout and when you turn this off, so it can never stay stuck on. The game's \"Auto Loot\" must be on for it to work.",
           "Taking stolen items can earn a bounty if someone sees you.",
@@ -494,12 +557,16 @@ local START_SECTIONS = {
           "Books, notes and letters you open in the world close at once. You still learn them: lore books and skill-line books count the moment they open.",
           "Want to read one? Open the same book again within 10 seconds and it stays open. Books you read from the Lore Library or your bag are left alone.",
       } },
-    { box = "Open all and Fillet all",
+    { box = "Close motif books",
       lines = {
-          "Two buttons on the inventory screen, under your weapons (and under the lock buttons if those are on). Open all opens every container in your bag, one after another, and takes what is inside. Fillet all fillets every fish. The number on each button says how many are in your bag.",
-          "Press the button again to stop. They stop by themselves in combat, when your bag has 5 free slots or fewer (you pick the number), or when an item doesn't open. Locked items are skipped. One chat line at the end says what was done.",
-          "Also /qol openall, /qol fillet and keys you can bind. Addons can only use items outside combat.",
-          "Auto fillet (its own switch): each fish is filleted as it lands in your bag, no button needed. It waits until you stop fishing and are out of combat.",
+          "When you learn a crafting motif from your bag, its book page closes at once and you are back in your bag. You still learn the motif.",
+          "Every other book you read from your bag still opens, so you can read lore books when you want to.",
+      } },
+    { box = "Containers",
+      lines = {
+          "A button on the inventory screen, under your weapons (and under the lock buttons if those are on). Open all opens every container in your bag, one after another, and takes what is inside. The number on the button says how many are in your bag.",
+          "Press it again to stop. It stops by itself in combat, when your bag has 5 free slots or fewer (you pick the number), or when an item doesn't open. Locked items are skipped. One chat line at the end says what was done.",
+          "Also /qol openall and a key you can bind. Addons can only use items outside combat. Fillet all and Auto fillet are in the Fishing box.",
       } },
     { box = "Chat windows",
       lines = {
@@ -518,7 +585,7 @@ local START_SECTIONS = {
       lines = {
           "/qol opens or closes this window. /qol settings opens the game's settings page. /qol help lists the commands. /furyqol does the same if another addon uses /qol.",
           "/qol log turns the combat log on or off. /qol openall and /qol fillet open your containers and fillet your fish. /qol bind binds your uncollected set pieces (it asks first). /qol styles lists the look saved with each armory build. /qol armorycheck says why a build does or doesn't count as the one you have on.",
-          "Under Controls > Keybindings > Fury's Quality of Life you can give this window, Select all, Lock, Unlock, the combat log, Bind for the Set Collection, Open all, Fillet all and Leave group their own keys.",
+          "Under Controls > Keybindings > Fury's Quality of Life you can give this window, Select all, Lock, Unlock, the combat log, Stickerbook bind, Open all, Fillet all and Leave group their own keys.",
           "The Select all buttons are part of the keyboard and mouse interface. In gamepad mode they are not added.",
       } },
 }
@@ -543,6 +610,7 @@ end
 function QOL.ShowStart()
     if sv.walkthroughPending then QOL.ShowWalkthrough() return end
     QOL.FillChatTabChoices()   -- 2026.12.11.06: a chat tab made since login shows in the Chat windows lists
+    QOL.FillAssistantChoices() -- 2026.12.12.05: only the assistants you own
     QOL.settingsWindow:Show()
 end
 
@@ -553,6 +621,7 @@ end
 function QOL.ToggleStart()
     if sv.walkthroughPending then QOL.ShowWalkthrough() return end
     QOL.FillChatTabChoices()
+    QOL.FillAssistantChoices()
     QOL.settingsWindow:Toggle()
 end
 
@@ -594,6 +663,8 @@ local function Slash(args)
         QOL.ToggleStart()
     elseif cmd == "settings" or cmd == "options" then
         QOL.OpenSettings()
+    elseif cmd == "move" then
+        QOL.StartMoving()
     elseif cmd == "select" then
         QOL.SelectAllKey()
     elseif cmd == "lock" then
@@ -646,21 +717,30 @@ local function OnPlayerActivated()
     end
 end
 
+QOL.defaults = defaults   -- 2026.12.12.09: Reset places reads the first places
+
 local function OnAddOnLoaded(_, name)
     if name ~= QOL.name then return end
     EVENT_MANAGER:UnregisterForEvent(QOL.name, EVENT_ADD_ON_LOADED)
 
     sv = QOL.Theme.SavedVars("FurysQualityOfLife_SV")
+    -- 2026.12.12.11: Fillet all got its own switch; it starts the way the shared Open all switch was
+    if sv.filletButton == nil then sv.filletButton = sv.openAll == true end
     for key, value in pairs(defaults) do
         if sv[key] == nil then sv[key] = value end
     end
+    -- 2026.12.12.09: moving is one mode for all windows now (MoveMode.lua); nothing starts unlocked
+    for _, key in ipairs(QOL.MOVE_KEYS) do sv[key] = false end
+    QOL.RegisterMover()   -- 2026.12.12.28: joins the shared Move my windows screen (LibFury)
+    QOL.StartGameWindows()   -- 2026.12.12.28: the game's prompts, revive bar, death panel where you put them
+    QOL.AddGameWindowsButton()   -- 2026.12.12.29: Game windows shown/hidden on the move banner
 
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_SELECT_ALL", "Select all (deconstruct screens)")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GUIDE", "Open/close Quality of Life")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_LOCK", "Lock what I'm wearing")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_UNLOCK", "Unlock what I'm wearing")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_COMBAT_LOG", "Combat log on/off")
-    ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_BIND", "Bind set pieces for the Set Collection")
+    ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_BIND", "Stickerbook bind: bind set pieces")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_OPEN_ALL", "Open all containers")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_FILLET_ALL", "Fillet all fish")
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_LEAVE_GROUP", "Leave group")
@@ -692,6 +772,9 @@ local function OnAddOnLoaded(_, name)
     QOL.InitCloudrestSwap()
     QOL.InitSurveys()
     QOL.InitChatWindows()
+    QOL.InitGroupFrames()
+    QOL.InitResourceBars()
+    QOL.InitSidePanel()
     QOL.InitSettings()
 
     QOL.Theme.Slash(Slash, "/furyqol", "/qol")   -- 2026.12.08.01: /qol only when it is free

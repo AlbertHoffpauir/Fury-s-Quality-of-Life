@@ -50,8 +50,10 @@ local function CanFill()
     return IsUnitGrouped("player") and not CHAT_SYSTEM:IsTextEntryOpen()
 end
 
+-- 2026.12.12.17 (Albert: the cursor stayed up after the callout): once you send or drop it,
+-- the cursor goes away and you play on.
 local function Fill(text)
-    StartChatInput(text, CHAT_CHANNEL_PARTY)
+    QOL.Theme.ChatThenGame(text, CHAT_CHANNEL_PARTY)
 end
 
 ------------------------------------------------------------------------------

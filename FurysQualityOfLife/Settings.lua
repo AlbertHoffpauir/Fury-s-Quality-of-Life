@@ -11,11 +11,11 @@ QOL.walkSwitches = {}
 -- here guide. Inside a group the boxes are sorted A to Z by the shared code. A feature that is
 -- in no list lands in the last group.
 QOL.GROUPS = {
-    { name = "Combat", "Both bars", "Combat log", "Crux on skills", "Stack tracker", "Who pulled" },
-    { name = "Gear and bags", "Armory style", "Bind for the Set Collection", "Deconstruct select all", "Lock what I'm wearing", "Locked item confirmation", "Open all and Fillet all" },
-    { name = "Groups and dungeons", "Chest and heavy sack callout", "Cloudrest bar swap", "Dungeon Finder A to Z", "Group @names", "Large group notification", "Leave group notification", "Pets and companions away", "Queue alert", "Stickerbook queue", "Travel to group leader" },
+    { name = "Combat", "Combat log", "Crux counter", "Resource bars", "Skill bars", "Stack tracker", "Who pulled" },
+    { name = "Gear and bags", "Armor lock", "Armory style", "Auto confirm", "Containers", "Deconstruct select all", "Stickerbook bind" },
+    { name = "Groups and dungeons", "Chest and heavy sack", "Cloudrest bar swap", "Dismiss pets and companions", "Dungeon A to Z", "Group @names", "Group companions", "Group frames", "Group notifications", "Queue alert", "Stickerbook queue", "Travel to group leader" },
     { name = "Upkeep", "Auto charge weapons", "Auto repair", "Food", "Research reminder", "Riding reminder" },
-    { name = "World and game", "Chat windows", "Close books", "Delete mail notification", "Fishing", "Friends notification", "Hidden game settings", "Leads", "Looting while sneaking", "Survey maps", "Wayshrine confirmation" },
+    { name = "World and game", "Chat windows", "Close books", "Close motif books", "Fishing", "Friends notification", "Hidden game settings", "Leads", "Mail notifications", "Side panel", "Sneak auto loot", "Survey maps", "Wayshrine confirmation" },
 }
 
 -- Puts the features under their group headings. What comes before the first feature stays on top;
@@ -45,7 +45,8 @@ local function Grouped(options)
     end
     local out = top
     for index, group in ipairs(QOL.GROUPS) do
-        out[#out + 1] = { type = "header", name = group.name, group = true }
+        -- 2026.12.12.13: a name, so the Jump to links can scroll the page to it
+        out[#out + 1] = { type = "header", name = group.name, group = true, reference = "FurysQualityOfLife_Group" .. index }
         for _, part in ipairs(parts) do
             if (groupOf[part.name] or #QOL.GROUPS) == index then
                 for _, option in ipairs(part) do out[#out + 1] = option end
@@ -59,6 +60,61 @@ local function Grouped(options)
     return out
 end
 
+-- 2026.12.12.13: the "Jump to" row at the top of this page: one link per group. A click scrolls the
+-- page so that group's heading sits at the top. Each group heading gets a "Back to top" link.
+local function ScrollTo(control)
+    if panel and panel.container and control then ZO_Scroll_ScrollControlToTop(panel.container, control) end
+end
+
+local function TextLink(parent, text, tip, onClick)
+    local T = QOL.Theme
+    local link = WINDOW_MANAGER:CreateControl(nil, parent, CT_BUTTON)
+    link:SetFont(T.FONT_BODY)
+    link:SetText(text)
+    link:SetNormalFontColor(T.VIOLET:UnpackRGBA())
+    link:SetMouseOverFontColor(T.TEXT:UnpackRGBA())
+    link:SetClickSound("Click")
+    link:SetDimensions(link:GetLabelControl():GetTextDimensions())
+    link:SetHandler("OnClicked", onClick)
+    T.Tip(link, tip)
+    return link
+end
+
+local function JumpRow(control)
+    local T = QOL.Theme
+    local width = control:GetWidth()
+    if width < 100 then width = 510 end   -- LibAddonMenu's full-width row
+    local label = WINDOW_MANAGER:CreateControl(nil, control, CT_LABEL)
+    label:SetFont(T.FONT_BODY)
+    label:SetColor(T.SUB:UnpackRGBA())
+    label:SetText("Jump to:")
+    label:SetAnchor(TOPLEFT, control, TOPLEFT, 0, 4)
+    local x, y, gap = label:GetTextWidth() + 12, 4, 18
+    for index, group in ipairs(QOL.GROUPS) do
+        local link = TextLink(control, group.name,
+            "Scrolls this page to the " .. group.name .. " group.",
+            function() ScrollTo(_G["FurysQualityOfLife_Group" .. index]) end)
+        local w, h = link:GetDimensions()
+        if x + w > width and x > 0 then x, y = 0, y + h + 4 end
+        link:SetAnchor(TOPLEFT, control, TOPLEFT, x, y)
+        x = x + w + gap
+    end
+end
+
+local function BackToTopLinks()
+    for index = 1, #QOL.GROUPS do
+        local header = _G["FurysQualityOfLife_Group" .. index]
+        if header and not header.furyTop then
+            header.furyTop = TextLink(header, "Back to top", "Scrolls this page back to the top.",
+                function() ZO_Scroll_ResetToTop(panel.container) end)
+            header.furyTop:SetFont(QOL.Theme.FONT_SMALL)
+            header.furyTop:SetDimensions(header.furyTop:GetLabelControl():GetTextDimensions())
+            header.furyTop:SetNormalFontColor(QOL.Theme.SUB:UnpackRGBA())
+            header.furyTop:SetAnchor(BOTTOMRIGHT, header, BOTTOMRIGHT, 0, -2)
+        end
+    end
+end
+
 -- One on/off switch bound to a saved field.
 local function Switch(field, name, tooltip, refresh)
     local function Get() return QOL.SV()[field] end
@@ -70,6 +126,24 @@ local function Switch(field, name, tooltip, refresh)
     local option = { type = "checkbox", name = name, tooltip = tooltip, getFunc = Get, setFunc = Set, default = false }
     QOL.walkSwitches[field] = option   -- 1.0.49: the Start here guide shows some of these by field
     return option
+end
+
+-- 2026.12.12.01: the side panel's "which banker" (and so on) lists.
+function QOL.AssistantSetting(key, title)
+    local kind
+    for _, k in ipairs(QOL.ASSISTANTS) do
+        if k.key == key then kind = k end
+    end
+    local list = QOL.assistantChoices[kind.key]
+    local field = "panel_" .. key
+    return { type = "dropdown", name = title,
+        tooltip = "Which " .. zo_strlower(title) .. " the side panel's Assistant menu summons. Only the ones you own are listed; with one or none, there is nothing to pick.",
+        choices = list.names, choicesValues = list.values,
+        reference = "FurysQualityOfLife_Assist_" .. key,
+        disabled = function() return #list.values <= 2 end,
+        getFunc = function() return QOL.SV()[field] or 0 end,
+        setFunc = function(value) QOL.SV()[field] = value; QOL.RefreshSidePanel() end,
+        default = 0 }
 end
 
 local function GetSound() return QOL.SV().fishSound end
@@ -115,11 +189,26 @@ function QOL.InitSettings()
     -- 2026.12.11.06: the Chat windows lists read your chat tabs again each time this page opens,
     -- so a tab you just made shows without a reload.
     CALLBACK_MANAGER:RegisterCallback("LAM-BeforePanelControlsCreated", function(opened)
-        if opened == panel then QOL.FillChatTabChoices() end
+        if opened == panel then
+            QOL.FillChatTabChoices()
+            QOL.FillAssistantChoices()
+        end
+    end)
+    CALLBACK_MANAGER:RegisterCallback("LAM-PanelControlsCreated", function(created)
+        if created == panel then BackToTopLinks() end
     end)
     CALLBACK_MANAGER:RegisterCallback("LAM-PanelOpened", function(opened)
         if opened ~= panel then return end
         QOL.FillChatTabChoices()
+        QOL.FillAssistantChoices()
+        for _, kind in ipairs(QOL.ASSISTANTS) do
+            local drop = _G["FurysQualityOfLife_Assist_" .. kind.key]
+            if drop then
+                drop:UpdateChoices()
+                drop:UpdateValue()
+                drop:UpdateDisabled()
+            end
+        end
         for slot = 1, 3 do
             local drop = _G["FurysQualityOfLife_ChatWin" .. slot]   -- made with the page's controls
             if drop then
@@ -148,6 +237,13 @@ function QOL.InitSettings()
         { type = "button", name = "Open the main window", width = "half",
           tooltip = "Opens Quality of Life's main window (/qol): pick a feature on the left to see what it does, with its settings right under it. It changes the same settings as this page.",
           func = function() QOL.settingsWindow:Show() end },
+        { type = "button", name = "Move my windows", width = "half",
+          tooltip = "Closes the settings and shows every Quality of Life window you have turned on (action bar, group frames, companions, resource bars, side panel, stack tracker, LOG marker, survey list), unlocked, so you can place them against each other. The game's prompts (ready checks, votes, invites, revive), revive bar and death panel show as boxes you can drag too. So do the game's own windows from its Edit HUD (compass, quest tracker, buffs, synergy and more): a drop saves through the game's own Edit HUD, right-click puts one back. Windows of your other Fury addons (like Tank Tools) unlock with them. Game windows on the banner shows or hides the game's boxes. Click Done or press Esc when you are done: they lock where they are and these settings open again.\n(also /qol move)",
+          func = function() QOL.StartMoving() end },
+        { type = "button", name = "Reset places", width = "half",
+          tooltip = "Puts every Quality of Life window back where it first was, and the game's prompts, revive bar and death panel back where the game had them. Asks first.",
+          func = function() QOL.ResetPlaces() end },
+        { type = "custom", width = "full", minHeight = 30, createFunc = JumpRow },   -- 2026.12.12.13
 
         { type = "header", name = "Deconstruct select all", state = On("selectAll") },
         { type = "description",
@@ -180,7 +276,7 @@ function QOL.InitSettings()
           getFunc = GetQuality, setFunc = SetQuality,
           default = ITEM_FUNCTIONAL_QUALITY_ARCANE },
 
-        { type = "header", name = "Fishing", state = On("fishAlert", "fishBait", "fishBagWarn", "fishRare") },
+        { type = "header", name = "Fishing", state = On("fishAlert", "fishBait", "fishBagWarn", "fishRare", "filletButton", "autoFillet") },
         Switch("fishAlert", "Bite alert",
             "Plays a sound and flashes \"Fish on the line!\" across the screen the moment a fish bites. You still reel in yourself.", QOL.RefreshFishing),
         { type = "dropdown", name = "Bite alert sound",
@@ -197,6 +293,13 @@ function QOL.InitSettings()
             "When a fish bites and your bag has 5 free slots or fewer, a chat line and a short sound say so. Said once, and again only after the bag had room in between.", QOL.RefreshFishing),
         Switch("fishRare", "Rare fish callout",
             "When a rare fish (the kind the fishing achievements count) lands in your bag, its name flashes across the screen with the bite alert sound, and a chat line links it.", QOL.RefreshFishing),
+        Switch("filletButton", "Fillet all button",
+            "Shows Fillet all under your weapons, on the left of the inventory screen. The number on it says how many fish are in your bag. Press it again to stop.", QOL.RefreshOpenAllButtons),
+        Switch("autoFillet", "Auto fillet",
+            "Fillets each fish as it lands in your bag, no button needed. Waits until you stop fishing and are out of combat, and stops at the free bag slots set in Containers. Works with or without the button.", QOL.RefreshAutoFillet),
+        { type = "button", name = "Fillet all",
+          tooltip = "Fillets every fish in your bag now. Also /qol fillet, and a key you can bind.",
+          func = function() QOL.FilletAll() end },
         QOL.Theme.ChatLines("fishing"),
 
         { type = "header", name = "Queue alert", state = On("queueAlert", "queueAccept") },
@@ -221,7 +324,7 @@ function QOL.InitSettings()
           default = 3 },
         QOL.Theme.ChatLines("queue"),
 
-        { type = "header", name = "Lock what I'm wearing", state = On("lockButtons") },
+        { type = "header", name = "Armor lock", state = On("lockButtons") },
         { type = "description",
           text = "Puts the game's own lock on every piece of gear this character has on, both weapon bars included. A locked " ..
                  "item can't be deconstructed, sold, traded or destroyed, and Select all never picks it up. It locks what is " ..
@@ -235,7 +338,7 @@ function QOL.InitSettings()
           tooltip = "Takes the lock off every item this character has equipped right now. Also /qol unlock, and a key you can bind.",
           func = QOL.UnlockWorn },
 
-        { type = "header", name = "Dungeon Finder A to Z", state = On("dungeonSort", "dungeonDlcGold", "dungeonDaily") },
+        { type = "header", name = "Dungeon A to Z", state = On("dungeonSort", "dungeonDlcGold", "dungeonDaily") },
         Switch("dungeonSort", "Dungeons in A to Z order",
             "Puts the normal and veteran dungeon lists of the Dungeon Finder (Group menu) in A to Z order, by the game's own names, so it works in every game language. Random dungeon stays at the top. Off: the game's own order.", QOL.RefreshDungeons),
         Switch("dungeonDlcGold", "DLC dungeons in gold",
@@ -248,7 +351,7 @@ function QOL.InitSettings()
         { type = "description",
           text = "A Stickerbook queue drop-down beside the filter of the Dungeon Finder's dungeon list (Specific Dungeon). Pick one or more lists and the dungeons they cover get ticked: " ..
                  "missing set pieces (normal), missing monster helms (veteran), dungeon quests not done (normal or veteran), or today's pledges (normal or veteran). You press Join yourself. " ..
-                 "It reads the game's own Set Collection, finished quests, so new dungeons count without an update. Today's pledges come from the pledge calendar (see Mark today's pledges under Dungeon Finder A to Z)." },
+                 "It reads the game's own Set Collection, finished quests, so new dungeons count without an update. Today's pledges come from the pledge calendar (see Mark today's pledges under Dungeon A to Z)." },
         Switch("stickerQueue", "Stickerbook queue drop-down",
             "Shows the Stickerbook queue drop-down in the Dungeon Finder. Picking a list only ticks dungeons; it never joins the queue for you.", QOL.RefreshStickerbook),
         { type = "description", title = "Other addons", text = "If another addon of yours ticks dungeons in the Dungeon Finder, turn that off so they don't conflict." },
@@ -302,7 +405,6 @@ function QOL.InitSettings()
           default = "auto" },
         { type = "header", name = "Look", sub = true },
         Switch("logMarker", "LOG marker on screen", "Shows a small LOG marker on screen while the combat log records, however it was started: the whole box lights up with dark text.", QOL.RefreshCombatLog),
-        Switch("logMarkerMove", "Move the LOG marker", "Shows the marker and lets you drag it with the mouse. Turn this off again when it is where you want it.", QOL.RefreshCombatLog),
         { type = "header", name = "By hand", sub = true },
         { type = "checkbox", name = "Appear anonymous in combat logs",
           tooltip = "The game's own setting (Settings > Combat > Encounter log): on, other players' logs show you without your name. Changing it here changes it in the game's settings.",
@@ -318,7 +420,7 @@ function QOL.InitSettings()
         Switch("boardNames", "@names in the leaderboards", "The leaderboards (trials, arenas, Endless Archive, battlegrounds, Tales of Tribute, Cyrodiil) show @names.", QOL.RefreshGroupNames),
         Switch("emperorNames", "@names in the Emperor list", "The Alliance War Emperor list shows @names.", QOL.RefreshGroupNames),
 
-        { type = "header", name = "Chest and heavy sack callout", state = On("chestCallout", "sackCallout") },
+        { type = "header", name = "Chest and heavy sack", state = On("chestCallout", "sackCallout") },
         { type = "description",
           text = "Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send, or Escape to drop it. Only while you are in a group, never while you are already typing, and never in the middle of a fight." },
         Switch("chestCallout", "Chest callout",
@@ -340,23 +442,29 @@ function QOL.InitSettings()
 
         { type = "header", name = "Who pulled", state = On("pullCallout") },
         { type = "description",
-          text = "In group dungeons, trials and arenas: your own first hit, miss or debuff on an enemy names you. When someone else pulls, the first damage report a group member shares through LibGroupCombatStats (if you have it) names them. " ..
-                 "It is a good guess, not a referee." },
+          text = "In group dungeons, trials and arenas: when you go into combat, the first damage report a group member shares through LibGroupCombatStats names who pulled. " ..
+                 "Needs that library (most trial players run an addon that uses it); turning this on shares your own damage numbers through it too. Close, not a referee." },
         Switch("pullCallout", "Who pulled",
-            "When a fight starts, one line in your own chat window says who pulled. One name, or \"couldn't tell\" when the game gave nothing to go on. Nobody else sees it.", QOL.RefreshWhoPulled),
+            "When a fight starts, one line in your own chat window says who pulled, their role, and the boss if there is one. \"Couldn't tell\" when no report came in time. Nobody else sees it.", QOL.RefreshWhoPulled),
+        Switch("pullSkipTank", "Skip it when a tank pulled",
+            "Only matters when Who pulled is on. Says nothing when the puller picked the tank role, you included. Tanks are meant to pull."),
+        Switch("pullBossOnly", "Only boss fights",
+            "Only matters when Who pulled is on. Says nothing for trash packs, only when a boss is up."),
+        Switch("pullHideUnknown", "Hide \"couldn't tell\"",
+            "Only matters when Who pulled is on. Says nothing when no damage report came in time."),
         Switch("pullFlash", "Flash it on screen",
             "Only matters when Who pulled is on. Also flashes the line across the screen, without a sound."),
         Switch("pullShare", "Put it in the group chat box",
             "Only matters when Who pulled is on. Also puts the line in the group chat box once the fight is over, for you to send with Enter or drop with Escape. It never opens the chat box while the group is fighting. Careful: in groups of strangers it can start arguments."),
         QOL.Theme.ChatLines("whopulled"),
 
-        { type = "header", name = "Both bars", state = On("barWidget") },
+        { type = "header", name = "Skill bars", state = On("barWidget") },
         { type = "description",
           text = "Our own action bar in two rows: the front bar on top, the back bar under it, a green arrow at the bar you are on (the other bar is dimmed), the quickslot on the left and both ultimates on the right. " ..
                  "Every slot shows how long its effect has left. It only shows: your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first." },
-        Switch("barWidget", "Both bars", "Shows our two-row action bar on the game screen (never in menus).", QOL.RefreshActionBars),
+        Switch("barWidget", "Skill bars", "Shows our two-row action bar on the game screen (never in menus).", QOL.RefreshActionBars),
         Switch("barHideGame", "Hide the game's action bar",
-            "Only matters when Both bars is on. Hides the game's own action bar, so ours is the only one on screen. Your keys work the same. If you also turned on the game's Settings > Combat > Action Bar Back Row, you can turn that off.", QOL.RefreshActionBars),
+            "Only matters when Skill bars is on. Hides the game's own action bar, so ours is the only one on screen. Your keys work the same. If you also turned on the game's Settings > Combat > Action Bar Back Row, you can turn that off.", QOL.RefreshActionBars),
         { type = "header", name = "What it shows", sub = true },
         Switch("barQuickslot", "Quickslot", "Shows your quickslot on the left, with how many are left and its cooldown.", QOL.RefreshActionBars),
         Switch("barKeys", "Key labels", "Shows your keys under the bottom row, the quickslot and the ultimate. They follow your keybindings.", QOL.RefreshActionBars),
@@ -368,11 +476,45 @@ function QOL.InitSettings()
           getFunc = function() return QOL.SV().barScale end,
           setFunc = function(value) QOL.SV().barScale = value; QOL.RefreshActionBars() end,
           default = 100 },
-        Switch("barMove", "Move the action bar", "Lets you drag our action bar with the mouse (open the cursor first). Turn this off again when it is where you want it.", QOL.RefreshActionBars),
 
-        { type = "header", name = "Crux on skills", state = On("cruxCounter") },
-        Switch("cruxCounter", "Crux on skills",
-            "For Arcanists. Puts the number of crux you have (1 to 3) bottom right on every slotted skill that uses crux, such as Fatecarver and Remedy Cascade, on the game's action bar and on our Both bars. Green at 3.",
+        { type = "header", name = "Group frames", state = On("groupFrames") },
+        { type = "description",
+          text = "Our own group frames: tanks first, then healers, then damage, each row with the role icon, @name, CP and health (points and percent). Up to 4 in one column, trials in two columns of 6. A dead member's bar turns black, with a skull and \"Dead\"." },
+        Switch("groupFrames", "Group frames", "Shows our group frames on the game screen while you are in a group (never in menus).", QOL.RefreshGroupFrames),
+        Switch("groupHideGame", "Hide the game's group frames",
+            "Only matters when Group frames is on. Hides the game's own group frames while you are in a group, so ours are the only ones on screen.", QOL.RefreshGroupFrames),
+        { type = "header", name = "What it shows", sub = true },
+        Switch("groupAlways", "Show when not in a group", "Keeps the group frames on screen all the time: when you are not in a group, your own row shows (role, CP and health).", QOL.RefreshGroupFrames),
+        Switch("groupFade", "Fade members out of range", "A member out of support range (too far away for heals and buffs) fades out until they come back. Offline members always fade.", QOL.RefreshGroupFrames),
+        Switch("groupDeathSound", "Death sound", "Plays a sound when a group member dies. Not for yourself (the game shows that) and not for companions.", QOL.RefreshGroupFrames),
+
+        { type = "header", name = "Group companions", state = On("groupCompanions") },
+        Switch("groupCompanions", "Group companions",
+            "Shows every companion in your group (yours too), each with its owner's @name, its level and health. Solo, your own companion. A downed companion's bar turns black, with a skull and \"Down\".", QOL.RefreshGroupFrames),
+        Switch("companionHideGame", "Hide the game's companion frame",
+            "Only matters when Group companions is on. Hides the game's own frame for your companion, so ours is the only one on screen.", QOL.RefreshGroupFrames),
+
+        { type = "header", name = "Resource bars", state = On("resBars") },
+        { type = "description",
+          text = "Your own frame: class icon, name and champion points on top; health, magicka and stamina (always in that order) with current and max on the left and the percent on the right; your progress to the next champion point under them." },
+        Switch("resBars", "Resource bars", "Shows our resource bars on the game screen (never in menus).", QOL.RefreshResourceBars),
+        Switch("resHideGame", "Hide the game's resource bars",
+            "Only matters when Resource bars is on. Hides the game's own health, magicka and stamina bars, so ours are the only ones on screen.", QOL.RefreshResourceBars),
+
+        { type = "header", name = "Side panel", state = On("panelOn") },
+        { type = "description",
+          text = "Four buttons on the game screen: Assistant (a menu of the kinds you own: banker, merchant, ragpicker, armorer, smuggler), Companion (a menu of the companions you own), your group finder role, and normal or veteran. Picking the one that is out sends it away. The buttons need the mouse cursor." },
+        Switch("panelOn", "Side panel", "Shows the side panel on the game screen (never in menus).", QOL.RefreshSidePanel),
+        { type = "header", name = "Which assistant", sub = true },
+        QOL.AssistantSetting("armorer", "Armorer"),
+        QOL.AssistantSetting("banker", "Banker"),
+        QOL.AssistantSetting("merchant", "Merchant"),
+        QOL.AssistantSetting("ragpicker", "Ragpicker"),
+        QOL.AssistantSetting("smuggler", "Smuggler"),
+
+        { type = "header", name = "Crux counter", state = On("cruxCounter") },
+        Switch("cruxCounter", "Crux counter",
+            "For Arcanists. Puts the number of crux you have (1 to 3) bottom right on every slotted skill that uses crux, such as Fatecarver and Remedy Cascade, on the game's action bar and on our Skill bars. Green at 3.",
             function() QOL.RefreshCrux(); QOL.RefreshActionBars() end),
 
         { type = "header", name = "Stack tracker", state = On("stackCrux", "stackBA", "stackMW", "stackGF", "stackFS", "stackFI") },
@@ -415,8 +557,6 @@ function QOL.InitSettings()
           getFunc = function() return QOL.SV().stackScale end,
           setFunc = function(value) QOL.SV().stackScale = value; QOL.RefreshStacks() end,
           default = 100 },
-        Switch("stackMove", "Move the stack tracker",
-            "Only matters with a row turned on. Shows every row you turned on and lets you drag them with the mouse (open the cursor first). Turn this off again when it is where you want it.", QOL.RefreshStacks),
 
         { type = "header", name = "Armory style", state = On("armoryStyle", "armoryLoaded", "armoryShowLook", "armoryLock", "armorySort", "armoryNames") },
         { type = "description",
@@ -448,7 +588,7 @@ function QOL.InitSettings()
           func = function() QOL.ShowArmoryLooks() end },
         QOL.Theme.ChatLines("armory"),
 
-        { type = "header", name = "Bind for the Set Collection", state = On("bindOnLoot", "bindAtVendor") },
+        { type = "header", name = "Stickerbook bind", state = On("bindOnLoot", "bindAtVendor") },
         { type = "description",
           text = "Gear that binds when equipped only goes into your Set Collection once it is bound. This binds the pieces in your bag that you haven't collected yet. " ..
                  "Bound items can't be traded or sold to other players any more. Locked and stolen items are left alone, and so are items looted in a group that can still be traded, unless you turn on the switch for them below. " ..
@@ -626,7 +766,7 @@ function QOL.InitSettings()
           func = function() QOL.OutOfGemsAlert() end },
         QOL.Theme.ChatLines("charge"),
 
-        { type = "header", name = "Pets and companions away", state = On("petsAway", "companionAway") },
+        { type = "header", name = "Dismiss pets and companions", state = On("petsAway", "companionAway") },
         { type = "description", title = "What it does",
           text = "Puts your vanity pet and your companion away when you arrive in the places below. One you summon after that stays out. " ..
                  "In a full group the game only hides your companion, and it pops back out when someone drops (for example goes link dead), then taunts or hits the wrong thing. This really dismisses it, hidden or not, so it can't pop back out. It can only put away your own companion, not other players'. If you arrive during a fight, it waits until the fight is over." },
@@ -643,15 +783,15 @@ function QOL.InitSettings()
         QOL.Theme.ChatLines("pets"),
 
         -- 1.0.52: ideas from Bandits User Interface ("Automation"), our own code (Automation.lua).
-        { type = "header", name = "Delete mail notification", state = On("mailNoAsk") },
+        { type = "header", name = "Mail notifications", state = On("mailNoAsk") },
         { type = "description",
           text = "Deleting a mail with nothing attached happens at once, with no \"Delete this mail?\" box. Mail that still holds items or gold keeps the game's own warning." },
         Switch("mailNoAsk", "Delete empty mail without asking",
             "Deletes a mail with nothing attached at once, without the game's \"Delete this mail?\" box. Mail that still holds items or gold keeps the game's own warning.", QOL.RefreshPopups),
         { type = "description", title = "Other addons", text = "If any other addons have this turned on, turn it off there so only one of them does it." },
 
-        { type = "header", name = "Leave group notification", state = On("leaveNoAsk") },
-        { type = "description",
+        { type = "header", name = "Group notifications", state = On("leaveNoAsk", "largeNoAsk", "largeHideLine") },
+        { type = "description", title = "Leave group",
           text = "Leave group, from the group window or a menu, leaves at once without the \"Leave group?\" box. Leaving inside a dungeon, trial or battleground throws you out of it, so there it still asks while \"Still ask inside dungeons, trials and battlegrounds\" is on. " ..
                  "There is also a Leave group key under Controls > Keybindings > Fury's Quality of Life." },
         Switch("leaveNoAsk", "Leave group without asking",
@@ -661,10 +801,7 @@ function QOL.InitSettings()
             o.default = true
             o.disabled = function() return not QOL.SV().leaveNoAsk end
             return o end)(),
-        { type = "description", title = "Other addons", text = "If any other addons have this turned on, turn it off there so only one of them does it." },
-
-        { type = "header", name = "Large group notification", state = On("largeNoAsk", "largeHideLine") },
-        { type = "description",
+        { type = "description", title = "Large group",
           text = "Inviting a fifth player sends the invite at once, without the \"Large Group Conversion\" box. The chat lines \"Your group is now a large group.\" and \"...a small group.\" can be hidden too." },
         Switch("largeNoAsk", "Invite into a large group without asking",
             "Sends the invite at once, without the game's warning that some dungeons only allow groups of four.", QOL.RefreshPopups),
@@ -698,14 +835,14 @@ function QOL.InitSettings()
             return o end)(),
         { type = "description", title = "Other addons", text = "If any other addons have this turned on, turn it off there so only one of them does it." },
 
-        { type = "header", name = "Locked item confirmation", state = On("lockedConfirm") },
+        { type = "header", name = "Auto confirm", state = On("lockedConfirm") },
         { type = "description",
           text = "When you improve, retrait or enchant a locked item, the game makes you type CONFIRM. This types the word in for you. You still press Accept yourself. Keyboard interface only." },
         Switch("lockedConfirm", "Type CONFIRM for me",
             "Fills in CONFIRM in the game's box for locked items at the improvement, retrait and enchanting screens. You still press Accept.", QOL.RefreshPopups),
         { type = "description", title = "Other addons", text = "If any other addons have this turned on, turn it off there so only one of them does it." },
 
-        { type = "header", name = "Looting while sneaking", state = On("stolenSneak") },
+        { type = "header", name = "Sneak auto loot", state = On("stolenSneak") },
         { type = "description",
           text = "While you are hidden (crouched with the eye closed, or invisible), the game's own \"Auto Loot Stolen\" setting is turned on, so stolen items are looted the way the game auto loots. The moment you are seen or stand up, it is turned off again. It is also turned off at logout and when you turn this off, so it can never stay stuck on. The game's \"Auto Loot\" must be on for it to work. Taking stolen items can earn a bounty if someone sees you." },
         Switch("stolenSneak", "Take stolen items while hidden",
@@ -743,11 +880,6 @@ function QOL.InitSettings()
           tooltip = "Turns the list on. Bag only to begin with: the bank and your other characters are switches of their own below. Starts turned off.",
           getFunc = function() return QOL.SV().surveys end,
           setFunc = function(value) QOL.SV().surveys = value; QOL.SV().surveysShown = true; QOL.RefreshSurveys() end, default = false },
-        { type = "checkbox", name = "Move the list",
-          tooltip = "Drag the list where you want it, then turn this off so it stays put.",
-          disabled = function() return not QOL.SV().surveys end,
-          getFunc = function() return QOL.SV().surveysMove end,
-          setFunc = function(value) QOL.SV().surveysMove = value; QOL.RefreshSurveys() end, default = false },
         { type = "checkbox", name = "Also show it with the world map",
           tooltip = "Shows the list while the world map is open too, to plan the route.",
           disabled = function() return not QOL.SV().surveys end,
@@ -893,27 +1025,29 @@ function QOL.InitSettings()
             "Closes books, notes and letters you open in the world. Open the same one again within 10 seconds to read it.", QOL.RefreshBooks),
         { type = "description", title = "Other addons", text = "If any other addons have this turned on, turn it off there so only one of them does it." },
 
-        { type = "header", name = "Open all and Fillet all", state = On("openAll", "autoFillet") },
+        { type = "header", name = "Close motif books", state = On("motifBooksClose") },
         { type = "description",
-          text = "Two buttons on the inventory screen, under your weapons: Open all opens every container in your bag, one after another, and takes what is inside. Fillet all fillets every fish. Press again to stop. " ..
-                 "They stop by themselves in combat, when your bag is nearly full, or when an item doesn't open. Locked items are skipped. One chat line at the end says what was done. Also /qol openall, /qol fillet and keys you can bind. " ..
-                 "Auto fillet (its own switch) fillets each fish as it lands, without any button, once you stop fishing." },
-        Switch("openAll", "Open all and Fillet all buttons",
-            "Shows Open all and Fillet all under your weapons, on the left of the inventory screen. The number on each says how many are in your bag.", QOL.RefreshOpenAllButtons),
+          text = "When you learn a crafting motif from your bag, its book page closes at once and you are back in your bag. You still learn the motif. Every other book you read from your bag still opens, so you can read lore books when you want to." },
+        Switch("motifBooksClose", "Close motif books at once",
+            "Closes the book page that opens when you learn a crafting motif.", QOL.RefreshMotifBooks),
+        { type = "description", title = "Other addons", text = "If you have an addon that does this, turn it off so they don't conflict." },
+
+        { type = "header", name = "Containers", state = On("openAll") },
+        { type = "description",
+          text = "A button on the inventory screen, under your weapons: Open all opens every container in your bag, one after another, and takes what is inside. Press again to stop. " ..
+                 "It stops by itself in combat, when your bag is nearly full, or when an item doesn't open. Locked items are skipped. One chat line at the end says what was done. Also /qol openall and a key you can bind. " ..
+                 "Fillet all and Auto fillet are in the Fishing box." },
+        Switch("openAll", "Open all button",
+            "Shows Open all under your weapons, on the left of the inventory screen. The number on it says how many containers are in your bag.", QOL.RefreshOpenAllButtons),
         { type = "slider", name = "Stop when free bag slots drop to",
           tooltip = "Open all, Fillet all and Auto fillet stop when your bag has this many free slots or fewer, so loot always has room.",
           min = 0, max = 20, step = 1,
           getFunc = function() return QOL.SV().openAllSlots end,
           setFunc = function(value) QOL.SV().openAllSlots = value end,
           default = 5 },
-        Switch("autoFillet", "Auto fillet",
-            "Fillets each fish as it lands in your bag, no button needed. Waits until you stop fishing and are out of combat, and stops at the free bag slots below. Works with or without the buttons.", QOL.RefreshAutoFillet),
-        { type = "button", name = "Open all", width = "half",
+        { type = "button", name = "Open all",
           tooltip = "Opens every container in your bag now. Also /qol openall, and a key you can bind.",
           func = function() QOL.OpenAll() end },
-        { type = "button", name = "Fillet all", width = "half",
-          tooltip = "Fillets every fish in your bag now. Also /qol fillet, and a key you can bind.",
-          func = function() QOL.FilletAll() end },
         { type = "description", title = "Other addons", text = "If any other addons have this turned on, turn it off there so only one of them does it." },
     }
     QOL.GameSettingsOptions(options)

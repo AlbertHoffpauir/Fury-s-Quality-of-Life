@@ -10,6 +10,12 @@
 -- the main chat's background color, opacity and font size, read again each time you hover a window.
 -- Right-click the tab for the game's own tab menu (Create New Tab, Options...) for that tab.
 -- Off means off: nothing is made or registered until the switch is first turned on.
+-- 2026.12.12.09 (Albert: "make them stay in the background when other windows are opened like the
+-- main chat window does"): the windows no longer belong to the game screen only. Like the main
+-- chat they stay up behind menus (inventory, map, settings), and hide only while the main chat is
+-- minimized. 2026.12.12.15: they followed the game's "minimize the chat" scenes (the Esc menu is
+-- one), but Albert's main chat stays up there, so they now follow the main chat itself: hidden
+-- while it is minimized, back when it comes back.
 
 local QOL = FurysQualityOfLife
 
@@ -23,8 +29,10 @@ local LINE_FADE_BEGIN, LINE_FADE_TIME = 25, 2   -- the same as the game's chat
 local W, H = 420, 200
 
 local S                        -- QOL.SV()
-local wins = {}                -- [slot] = { top, frame, bg, tabButton, buffer, fade, fragment }
+local wins = {}                -- [slot] = { top, frame, bg, tabButton, buffer, fade, shown }
 local listening = false
+local tucked = false            -- the main chat is minimized
+local watching = false
 
 -- The drop-down lists in the settings: "None", then your chat tabs A to Z. Filled in place when
 -- you arrive in the world (the chat tabs are known by then), so the settings page sees them.
@@ -165,6 +173,9 @@ local function Make(slot)
     win.top = top
     top:SetClampedToScreen(true)
     top:SetMouseEnabled(true)
+    top:SetDrawTier(DT_LOW)            -- behind menus, like the main chat
+    top:SetDrawLayer(DL_BACKGROUND)
+    top:SetHidden(true)
     top:SetDimensionConstraints(200, 100, 1200, 900)
     top:SetHandler("OnResizeStop", function() Save(slot) end)
     top:SetHandler("OnMoveStop", function() Save(slot) end)
@@ -230,7 +241,6 @@ local function Make(slot)
     buffer:SetHandler("OnMouseExit", function() FadeOut(win) end)
     win.buffer = buffer
 
-    win.fragment = ZO_HUDFadeSceneFragment:New(top)
     Place(slot)
     return win
 end
@@ -249,15 +259,28 @@ local function ApplyLook(win)
     end
 end
 
+local function Apply(win)
+    win.top:SetHidden(not win.shown or tucked)
+end
+
+-- Hidden while the main chat is minimized, shown again when it comes back.
+local function Follow()
+    tucked = CHAT_SYSTEM:IsMinimized() == true
+    for _, win in pairs(wins) do Apply(win) end
+end
+
+local function Watch()
+    if watching then return end
+    watching = true
+    SecurePostHook(CHAT_SYSTEM, "Minimize", Follow)
+    SecurePostHook(CHAT_SYSTEM, "Maximize", Follow)
+    tucked = CHAT_SYSTEM:IsMinimized() == true
+end
+
 local function Show(win, on)
-    if on then
-        HUD_SCENE:AddFragment(win.fragment)
-        HUD_UI_SCENE:AddFragment(win.fragment)
-    else
-        HUD_SCENE:RemoveFragment(win.fragment)
-        HUD_UI_SCENE:RemoveFragment(win.fragment)
-        win.top:SetHidden(true)
-    end
+    if on then Watch() end
+    win.shown = on
+    Apply(win)
 end
 
 -- Fills a window with its tab's history.
