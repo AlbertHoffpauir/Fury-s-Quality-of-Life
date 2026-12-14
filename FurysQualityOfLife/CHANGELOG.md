@@ -1,5 +1,51 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.13.09
+- **Auto deconstruct pop-up names every item:** one row per item with its icon, its name in its quality color, its type and trait, and its set name. Hover a row for the game's item tooltip. Longer lists scroll.
+- **Untick to keep:** every row starts ticked. Untick any item to keep it this time; the button says how many will go (Deconstruct 7).
+- **Buttons are Not now and Deconstruct,** matching the text (it said Cancel before). Esc is Not now.
+
+## 2026.12.13.08
+- **Fix: Meticulous Disassembly check.** It is a passive Craft star, not one you slot, so auto refine and auto deconstruct now check that it has all its points (50). The blocked line says how many points it has. The check is now called "Only with Meticulous Disassembly maxed".
+
+## 2026.12.13.07
+- **The writ wait is always on:** a writ for that craft always goes first, so auto refine and auto deconstruct wait at the station until its items are made. The "Wait for my writ for that craft" switches are gone.
+
+## 2026.12.13.06
+- **Writs go first, then auto refine and auto deconstruct** (the writ check, on): when a crafting writ for that station still has items to make, they wait at the station and start once the items are made, by you or a writ crafter addon. Before, they skipped that visit. The check is renamed "Wait for my writ for that craft".
+- **Auto deconstruct leaves out crafted gear** (its own check, on): gear made by a player is never auto deconstructed, even when Select all is allowed to take it, so items made for a writ survive until you hand them in.
+- **New: Also deconstruct from my bank** (off): auto deconstruct looks in your bank (and ESO Plus bank) too.
+
+## 2026.12.13.05
+- **Renamed:** the "Deconstruct select all" box is now "Deconstruct".
+- **New: Auto deconstruct** (Quality of Life settings > Deconstruct, starts turned off). When you open a deconstruct screen that is ticked (a smithing station, an enchanting table or a deconstruction assistant), everything Select all would pick from your bag is deconstructed for you, a batch at a time, and a chat line says what went. Same leave-outs and locks as Select all.
+- A pop-up asks first, with the count and the item icons (you can turn that off). It has its own best quality, Fine (green) to begin with, and never goes above Select all's.
+- It waits unless Meticulous Disassembly is slotted, the craft's extraction passive is maxed, you have no writ for that craft and your bag has room. Each check can be turned off. When a check stops it, one "Auto deconstruct blocked" chat line says which.
+- When auto refine runs too, it goes first. Auto refine no longer starts at a deconstruction assistant.
+- If you have an addon that does this, turn it off so they don't conflict.
+
+## 2026.12.13.04
+- **New: Auto refine** (Quality of Life settings > Refine all, starts turned off). When you open a blacksmithing, clothing, woodworking or jewelry station, the raw materials of that craft are refined for you, a batch at a time, and a chat line says what was refined. Items you locked are left out.
+- It waits unless Meticulous Disassembly is slotted, the craft's extraction passive is maxed, you have no writ for that craft and your bag has room. Each check can be turned off. When a check stops it, one "Auto refine blocked" chat line says which.
+- **Leave out jewelry grains** (off): Terne, Iridium, Zircon and Chromium grains stay for you to refine by hand.
+- If you have an addon that does this, turn it off so they don't conflict.
+
+## 2026.12.13.03
+- **Refine all has its own box** (Quality of Life settings > Refine all), so it no longer gets lost among the deconstruct settings. It shows at all four smithing stations; the deconstruct screen ticks and Keep the slot filled no longer touch it. Your setting stays as it was.
+
+## 2026.12.13.02
+- **Review fixes (ESOUI addon check):** the addon icon is now a compressed texture (4 KB instead of 16 KB; it looks the same). Two needless fallbacks in reading skill slots are gone. Nothing changes in what the addon does.
+- **Needs LibFury 2026.12.12.08** (the current one). In Minion, update LibFury too.
+
+## 2026.12.13.01
+- **Deconstruct select all: more choices** (Quality of Life settings > Deconstruct select all). Everything new starts so that Select all works as before.
+- **Show the buttons at:** a tick for each screen (blacksmithing, clothing, woodworking, jewelry, enchanting, deconstruction assistant). All start ticked.
+- **New: Refine all** (starts turned off). A button on the Refine tab of the four smithing stations puts every raw material you have 10 or more of into the slot. You still press Refine.
+- **New: List what was selected in chat** (starts turned off). Chat lines with a link of each item that went into the slot.
+- **New: Also leave out** (each starts turned off): gear you can still trade with your group, bound, retraited, reconstructed, intricate and ornate gear.
+- **Best quality to pick up** is now three settings: armor and weapons, jewelry, glyphs. Jewelry and glyphs follow armor and weapons until you set them.
+- The settings and guide text no longer name other addons ("your item saver addon").
+
 ## 2026.12.12.32
 - **New: Close motif books** (Quality of Life settings > Close motif books, starts turned off). When you learn a crafting motif from your bag, its book page closes at once and you are back in your bag. You still learn the motif. Other books from your bag still open.
 

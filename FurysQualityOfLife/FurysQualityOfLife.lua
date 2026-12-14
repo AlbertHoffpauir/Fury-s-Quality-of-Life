@@ -38,7 +38,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.12.32"
+QOL.version = "2026.12.13.09"
 
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.
@@ -57,6 +57,43 @@ local defaults = {
     takeCrafted = false,       -- gear made by a player
     takeArmory = false,        -- gear saved in an Armory build
     maxQuality = ITEM_FUNCTIONAL_QUALITY_ARCANE,   -- nothing better than this is picked up
+    -- 2026.12.13.01: jewelry and glyphs have their own best quality once set (maxQualityJewelry,
+    -- maxQualityGlyphs); until then they follow maxQuality
+
+    -- 2026.12.13.01: the screens the buttons show on (all ticked, as before)
+    atBlacksmith = true,
+    atClothier = true,
+    atWoodworking = true,
+    atJewelry = true,
+    atEnchanting = true,
+    atAssistant = true,
+    refineAll = false,         -- Refine all button on the Refine tab of the four smithing stations
+    listSelected = false,      -- chat lines with a link of each item Select all put in the slot
+
+    -- 2026.12.13.04: auto refine at a smithing station the player opens, and its checks
+    autoRefine = false,
+    refineNeedMeticulous = true,   -- only with Meticulous Disassembly maxed
+    refineNeedExtraction = true,   -- only with the craft's extraction passive maxed
+    refineNeedRoom = true,         -- not with under 5 free bag slots (unless ESO Plus)
+    refineSkipGrains = false,      -- leave jewelry grains for the player
+
+    -- 2026.12.13.05: auto deconstruct at a deconstruct screen the player opens, and its checks
+    autoDecon = false,
+    deconAsk = true,               -- a pop-up asks first
+    autoDeconQuality = ITEM_FUNCTIONAL_QUALITY_MAGIC,   -- its own best quality, never above Select all's
+    deconNeedMeticulous = true,
+    deconNeedExtraction = true,
+    deconNeedRoom = true,
+    deconSkipCrafted = true,       -- 2026.12.13.06: crafted gear stays out, whatever Select all takes
+    deconBank = false,             -- 2026.12.13.06: also deconstruct from the bank
+
+    -- 2026.12.13.01: more kinds Select all leaves out (off = picked up, as before)
+    skipTradeable = false,     -- gear you can still trade with your group
+    skipBound = false,         -- bound gear
+    skipRetraited = false,     -- gear whose trait was changed
+    skipReconstructed = false, -- gear made at a reconstruction station
+    skipIntricate = false,     -- intricate trait
+    skipOrnate = false,        -- ornate trait
 
     -- Fishing
     fishAlert = false,         -- sound and flash when a fish bites
@@ -304,19 +341,33 @@ local START_SECTIONS = {
           "Each setting has a hover tip that says what it does. The search box above the list finds a feature by any word in its text, settings or tips.",
           "The gear at the top right opens the same settings in the game's own settings page (Settings > Addons > Fury's Quality of Life). A change in one shows in the other.",
       } },
-    { box = "Deconstruct select all",
+    { box = "Deconstruct",
       lines = {
           "Adds a Select all button next to the big item slot on every deconstruct screen: blacksmithing, clothing, woodworking and jewelry stations, enchanting tables (extracting glyphs) and the deconstruct-anything screen of Giladil the Ragpicker. One switch turns it on everywhere.",
           "One click puts every item in the list you are looking at into the slot. It only selects: nothing is deconstructed until you press the game's own Deconstruct key, and the game still asks you to confirm.",
           "The game takes up to 100 items at a time. If there are more, deconstruct and click Select all again.",
           "Select none, right under it, empties the slot again.",
+          "Pick the screens it shows on in the settings: each smithing station, enchanting tables and the deconstruction assistant.",
           "Keep the slot filled (its own switch): after Select all, each deconstruct is followed by the next batch, so a full bag is only a few presses of the Deconstruct key. It stops when the list is empty, when you click Select none or when you leave the station.",
       } },
-    { box = "Deconstruct select all", title = "What Select all leaves alone",
+    { box = "Deconstruct", title = "What Select all leaves alone",
       lines = {
-          "Always: items you locked in the game, and items FCO ItemSaver or Item Saver protect from deconstruction (if you use one of them).",
-          "Unless you allow it in the settings: gear that belongs to a set, set pieces you have not collected yet, gear with a trait this character can still research, gear made by a player, gear saved in an Armory build, and anything better than the quality you choose (Superior, blue, to begin with).",
+          "Always: items you locked in the game, and items your item saver addon protects from deconstruction (if you use one).",
+          "Unless you allow it in the settings: gear that belongs to a set, set pieces you have not collected yet, gear with a trait this character can still research, gear made by a player, gear saved in an Armory build, and anything better than the quality you choose (Superior, blue, to begin with; armor and weapons, jewelry and glyphs each have their own).",
+          "If you turn them on: gear you can still trade with your group, bound, retraited, reconstructed, intricate or ornate gear.",
           "After each click a chat line says how many items were selected and why the others were left out. You can still add any of them by hand.",
+      } },
+    { box = "Deconstruct", title = "Auto deconstruct",
+      lines = {
+          "Its own switch: when you open a deconstruct screen that is ticked, everything Select all would pick from your bag is deconstructed for you, and a chat line says what went.",
+          "A pop-up asks first, listing each item by name with its type, trait and set; untick any to keep them (you can turn the pop-up off). It has its own best quality, Fine (green) to begin with, and never goes above Select all's. Crafted gear is always left out (you can turn that off), so items made for a writ survive. Your bank too, if you turn that on.",
+          "It waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, your bag has room (each check can be turned off). A writ for that craft always goes first: it waits until the writ's items are made; when a check stops it, one chat line says which. If you have an addon that does this, turn it off so they don't conflict.",
+      } },
+    { box = "Refine all",
+      lines = {
+          "A Refine all button on the Refine tab of blacksmithing, clothing, woodworking and jewelry stations. One click puts every raw material you have 10 or more of into the slot, so one press of Refine does them all.",
+          "It only selects: nothing is refined until you press Refine yourself. Items you locked are left out. Select none, right under it, empties the slot again.",
+          "Auto refine (its own switch): when you open one of those stations, the raw materials of that craft are refined for you and a chat line says what. It waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, your bag has room (each check can be turned off). A writ for that craft always goes first: it waits until the writ's items are made; when a check stops it, one chat line says which. If you have an addon that does this, turn it off so they don't conflict.",
       } },
     { box = "Leads",
       lines = {
@@ -748,6 +799,10 @@ local function OnAddOnLoaded(_, name)
     ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_LEADS", "Open/close the Leads window")
 
     QOL.InitSelectAll()
+    QOL.RefreshAutoRefine()   -- 2026.12.13.04
+    QOL.RefreshAutoDecon()    -- 2026.12.13.05
+    -- 2026.12.13.07: the writ wait is always on (Albert), so its two switches are gone
+    QOL.SV().refineNoWrit, QOL.SV().deconNoWrit = nil, nil
     QOL.InitFishing()
     QOL.RefreshQueueAlert()
     QOL.RefreshQueueAccept()

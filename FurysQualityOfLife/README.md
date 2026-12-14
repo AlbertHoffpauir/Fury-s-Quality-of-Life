@@ -22,11 +22,11 @@ Small comforts for everyday play in The Elder Scrolls Online. Type `/qol` for it
 
 **Requires:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It is a separate download: search for it in Minion (Minion 3 does not install libraries for you) or get it from ESOUI. Without it, this addon will not load.
 
-**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.11.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff (Minion 3 does not install libraries for you). Without them, this addon will not load.
+**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.12.08 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff (Minion 3 does not install libraries for you). Without them, this addon will not load.
 
 **Optional:** [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) shows this addon's counts on its strip and a card in its window.
 
-## Deconstruct select all
+## Deconstruct
 
 Adds a **Select all** button next to the big item slot on every deconstruct screen:
 
@@ -34,7 +34,7 @@ Adds a **Select all** button next to the big item slot on every deconstruct scre
 - enchanting tables, when you extract glyphs
 - the deconstruct-anything screen of Giladil the Ragpicker
 
-One switch turns it on everywhere. One click puts every item of the list you are looking at into the slot. It only selects: nothing is deconstructed until you press the game's own Deconstruct key, and the game still asks you to confirm. The game takes up to 100 items at a time, so with more than that you deconstruct and click Select all again. **Select none**, right under it, empties the slot again.
+One switch turns it on everywhere; untick any screen in the settings to hide it there. One click puts every item of the list you are looking at into the slot. It only selects: nothing is deconstructed until you press the game's own Deconstruct key, and the game still asks you to confirm. The game takes up to 100 items at a time, so with more than that you deconstruct and click Select all again. **Select none**, right under it, empties the slot again.
 
 ### What Select all leaves alone
 
@@ -50,11 +50,30 @@ Until you allow it in the settings:
 - gear with a trait this character can still research
 - gear made by a player
 - gear saved in an Armory build
-- anything better than the quality you choose (it starts at Superior, blue)
+- anything better than the quality you choose (it starts at Superior, blue; armor and weapons, jewelry and glyphs can each have their own)
+
+If you turn them on (all start off):
+
+- gear you can still trade with your group
+- bound gear
+- retraited gear
+- reconstructed gear
+- intricate gear
+- ornate gear
 
 After each click a chat line says how many items were selected and why the others were left out. You can still add any of them by hand.
 
+**List what was selected in chat** (its own switch): after each click, chat lines with a link of every item that went in.
+
 **Keep the slot filled** (its own switch): after Select all, each deconstruct is followed by the next batch, so a full bag is only a few presses of the Deconstruct key. It stops when the list is empty, when you click Select none or when you leave the station.
+
+**Auto deconstruct** (its own switch, starts off): when you open a deconstruct screen that is ticked, everything Select all would pick from your bag is deconstructed for you, a batch at a time, and a chat line says what went. A pop-up asks first, listing each item by name with its type, trait and set; hover one for its tooltip and untick any you want to keep (you can turn the pop-up off). It has its own best quality, Fine (green) to begin with, and never goes above Select all's. Crafted gear is always left out (its own check), so items made for a writ survive. **Also deconstruct from my bank** (off) adds your bank. It waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, your bag has room (each check can be turned off). A writ for that craft always goes first: when it still has items to make, it waits for them; when a check stops it, one "Auto deconstruct blocked" line says which. If you have an addon that does this, turn it off so they don't conflict.
+
+## Refine all
+
+A **Refine all** button on the Refine tab of blacksmithing, clothing, woodworking and jewelry stations. One click puts every raw material you have 10 or more of into the slot, so one press of Refine does them all. It only selects: nothing is refined until you press Refine yourself. Items you locked are left out. **Select none**, right under it, empties the slot again.
+
+**Auto refine** (its own switch, starts off): when you open one of those stations, the raw materials of that craft are refined for you, a batch at a time, and a chat line says what was refined. It waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, your bag has room (each check can be turned off). A writ for that craft always goes first: when it still has items to make, it waits for them; when a check stops it, one "Auto refine blocked" line says which. **Leave out jewelry grains** keeps Terne, Iridium, Zircon and Chromium grains for you. If you have an addon that does this, turn it off so they don't conflict.
 
 ## Fishing
 

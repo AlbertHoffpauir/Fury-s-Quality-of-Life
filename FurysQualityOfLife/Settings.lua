@@ -12,7 +12,7 @@ QOL.walkSwitches = {}
 -- in no list lands in the last group.
 QOL.GROUPS = {
     { name = "Combat", "Combat log", "Crux counter", "Resource bars", "Skill bars", "Stack tracker", "Who pulled" },
-    { name = "Gear and bags", "Armor lock", "Armory style", "Auto confirm", "Containers", "Deconstruct select all", "Stickerbook bind" },
+    { name = "Gear and bags", "Armor lock", "Armory style", "Auto confirm", "Containers", "Deconstruct", "Refine all", "Stickerbook bind" },
     { name = "Groups and dungeons", "Chest and heavy sack", "Cloudrest bar swap", "Dismiss pets and companions", "Dungeon A to Z", "Group @names", "Group companions", "Group frames", "Group notifications", "Queue alert", "Stickerbook queue", "Travel to group leader" },
     { name = "Upkeep", "Auto charge weapons", "Auto repair", "Food", "Research reminder", "Riding reminder" },
     { name = "World and game", "Chat windows", "Close books", "Close motif books", "Fishing", "Friends notification", "Hidden game settings", "Leads", "Mail notifications", "Side panel", "Sneak auto loot", "Survey maps", "Wayshrine confirmation" },
@@ -155,6 +155,40 @@ local function SetQueueSound(value) QOL.SV().queueSound = value end
 local function GetQuality() return QOL.SV().maxQuality end
 local function SetQuality(value) QOL.SV().maxQuality = value end
 
+-- 2026.12.13.01: a screen tick for Select all; these start ticked (the buttons showed on every
+-- screen before), so unlike Switch their default is on.
+local function ScreenTick(field, name, tooltip)
+    return { type = "checkbox", name = name, tooltip = tooltip, default = true,
+        getFunc = function() return QOL.SV()[field] ~= false end,
+        setFunc = function(value) QOL.SV()[field] = value; QOL.RefreshSelectAll() end }
+end
+
+-- 2026.12.13.04: a check for auto refine; these start on (the careful choice), so their default is on.
+local function CheckOn(field, name, tooltip)
+    return { type = "checkbox", name = name, tooltip = tooltip, default = true,
+        disabled = function() return not QOL.SV().autoRefine end,
+        getFunc = function() return QOL.SV()[field] ~= false end,
+        setFunc = function(value) QOL.SV()[field] = value end }
+end
+
+-- 2026.12.13.05: the same for auto deconstruct
+local function DeconCheck(field, name, tooltip)
+    return { type = "checkbox", name = name, tooltip = tooltip, default = true,
+        disabled = function() return not QOL.SV().autoDecon end,
+        getFunc = function() return QOL.SV()[field] ~= false end,
+        setFunc = function(value) QOL.SV()[field] = value end }
+end
+
+-- 2026.12.13.01: best quality for jewelry and glyphs; until set they follow armor and weapons.
+local function QualityDrop(name, kind, field, tooltip, names)
+    return { type = "dropdown", name = name, tooltip = tooltip,
+        choices = { names[1] .. " (white)", names[2] .. " (green)", names[3] .. " (blue)", names[4] .. " (purple)", names[5] .. " (gold)" },
+        choicesValues = { 1, 2, 3, 4, 5 },
+        getFunc = function() return QOL.BestQuality(kind) end,
+        setFunc = function(value) QOL.SV()[field] = value end,
+        default = ITEM_FUNCTIONAL_QUALITY_ARCANE }
+end
+
 -- 1.0.21: "On" when any of these switches is on, "Off" when none is. Shown beside each box's name
 -- on this page and in the settings window's menu.
 local function On(...)
@@ -245,16 +279,27 @@ function QOL.InitSettings()
           func = function() QOL.ResetPlaces() end },
         { type = "custom", width = "full", minHeight = 30, createFunc = JumpRow },   -- 2026.12.12.13
 
-        { type = "header", name = "Deconstruct select all", state = On("selectAll") },
+        { type = "header", name = "Deconstruct", state = On("selectAll", "autoDecon") },
         { type = "description",
           text = "Adds a Select all button next to the big item slot on every deconstruct screen. One click puts every item of the list you are " ..
                  "looking at into the slot, up to the 100 the game takes at a time. It only selects: nothing is " ..
-                 "deconstructed until you press the Deconstruct key yourself. Items you locked, and items FCO ItemSaver " ..
-                 "or Item Saver protect, are never selected." },
+                 "deconstructed until you press the Deconstruct key yourself. Items you locked, and items your item saver " ..
+                 "addon protects, are never selected." },
         Switch("selectAll", "Select all and Select none buttons",
             "Shows the Select all button, and Select none under it, on every deconstruct screen: the Deconstruct tab of blacksmithing, clothing, woodworking and jewelry stations, the Extraction tab of enchanting tables, and the deconstruct-anything screen of Giladil the Ragpicker.", QOL.RefreshSelectAll),
         Switch("keepFilled", "Keep the slot filled",
             "After you click Select all, each deconstruct is followed by the next batch, so you only press the Deconstruct key until the list is empty. It stops when you click Select none or leave the station. The same items are left out as with Select all."),
+
+        { type = "description", title = "Show the buttons at",
+          text = "Untick a screen to hide Select all and Select none there; auto deconstruct also skips it. All start ticked." },
+        ScreenTick("atBlacksmith", "Blacksmithing", "Select all and Select none on the Deconstruct tab of blacksmithing stations."),
+        ScreenTick("atClothier", "Clothing", "Select all and Select none on the Deconstruct tab of clothing stations."),
+        ScreenTick("atWoodworking", "Woodworking", "Select all and Select none on the Deconstruct tab of woodworking stations."),
+        ScreenTick("atJewelry", "Jewelry", "Select all and Select none on the Deconstruct tab of jewelry stations."),
+        ScreenTick("atEnchanting", "Enchanting", "Select all and Select none on the Extraction tab of enchanting tables."),
+        ScreenTick("atAssistant", "Deconstruction assistant", "Select all and Select none on the deconstruct-anything screen of Giladil the Ragpicker."),
+        Switch("listSelected", "List what was selected in chat",
+            "After Select all, chat lines with a link of each item that went into the slot, so you can check them before you press the key."),
 
         { type = "description", title = "What Select all may pick up",
           text = "Plain gear and glyphs are always picked up. Each switch below adds one more kind of item. " ..
@@ -269,12 +314,95 @@ function QOL.InitSettings()
             "Off: gear made by a player is left out. On: it is picked up. Glyphs are not affected."),
         Switch("takeArmory", "Gear in an Armory build",
             "Off: gear saved in one of your Armory builds is left out. On: it is picked up (the game still warns you before it is deconstructed)."),
-        { type = "dropdown", name = "Best quality to pick up",
-          tooltip = "Items and glyphs better than this are left out. Starts at Superior (blue), so Epic and Legendary items are never selected until you raise it.",
+
+        { type = "description", title = "Also leave out",
+          text = "Each switch keeps one more kind of item out of the slot. All start off, so Select all works as before." },
+        Switch("skipTradeable", "Gear you can still trade with your group",
+            "On: bind-on-pickup gear that you can still trade to the group you looted it with is left out, so you can give it away first."),
+        Switch("skipBound", "Bound gear",
+            "On: gear bound to you (picked up or equipped) is left out."),
+        Switch("skipRetraited", "Retraited gear",
+            "On: gear whose trait was changed at a retrait station is left out."),
+        Switch("skipReconstructed", "Reconstructed gear",
+            "On: gear made at a reconstruction station is left out."),
+        Switch("skipIntricate", "Intricate gear",
+            "On: gear with the intricate trait is left out. Deconstructing it gives more crafting inspiration, so you may want to keep it for a character that is still leveling a craft."),
+        Switch("skipOrnate", "Ornate gear",
+            "On: gear with the ornate trait is left out. It sells to a merchant for more."),
+
+        { type = "description", title = "Best quality to pick up",
+          text = "Anything better is left out. Jewelry and glyphs follow armor and weapons until you set them." },
+        { type = "dropdown", name = "Armor and weapons",
+          tooltip = "Armor and weapons better than this are left out. Starts at Superior (blue), so Epic and Legendary items are never selected until you raise it. Jewelry and glyphs follow this until you set them below.",
           choices = { names[1] .. " (white)", names[2] .. " (green)", names[3] .. " (blue)", names[4] .. " (purple)", names[5] .. " (gold)" },
           choicesValues = { 1, 2, 3, 4, 5 },
           getFunc = GetQuality, setFunc = SetQuality,
           default = ITEM_FUNCTIONAL_QUALITY_ARCANE },
+        QualityDrop("Jewelry", "jewelry", "maxQualityJewelry",
+            "Rings and necklaces better than this are left out. Follows armor and weapons until you set it.", names),
+        QualityDrop("Glyphs", "glyph", "maxQualityGlyphs",
+            "Glyphs better than this are left out at the enchanting table and the deconstruction assistant. Follows armor and weapons until you set it.", names),
+
+        -- 2026.12.13.05: auto deconstruct
+        { type = "description", title = "Auto deconstruct",
+          text = "When you open a deconstruct screen ticked above, everything Select all would pick from your bag is deconstructed for you, " ..
+                 "a batch at a time, and a chat line says what went. Same leave-outs and locks as Select all. Deconstructing can't be undone, " ..
+                 "so the checks below start on. When a check stops it, one chat line says which. A writ for that craft always goes first: while it still has items to make, it waits at the station. " ..
+                 "If you have an addon that does this, turn it off so they don't conflict." },
+        Switch("autoDecon", "Deconstruct by itself when I open a station",
+            "Deconstructs at a station, enchanting table or deconstruction assistant you open yourself. Nothing happens anywhere else. Stops when you leave.", QOL.RefreshAutoDecon),
+        DeconCheck("deconAsk", "Ask me first with a pop-up",
+            "A pop-up lists every item by name, with its type, trait and set. Hover one for its tooltip, untick any you want to keep, then Deconstruct or Not now. Not now leaves everything as it is."),
+        { type = "dropdown", name = "Best quality for auto",
+          tooltip = "Auto deconstruct leaves out anything better than this, even when Select all's own quality is higher. Starts at Fine (green). It never goes above Select all's best quality.",
+          choices = { names[1] .. " (white)", names[2] .. " (green)", names[3] .. " (blue)", names[4] .. " (purple)", names[5] .. " (gold)" },
+          choicesValues = { 1, 2, 3, 4, 5 },
+          disabled = function() return not QOL.SV().autoDecon end,
+          getFunc = function() return QOL.SV().autoDeconQuality or ITEM_FUNCTIONAL_QUALITY_MAGIC end,
+          setFunc = function(value) QOL.SV().autoDeconQuality = value end,
+          default = ITEM_FUNCTIONAL_QUALITY_MAGIC },
+        DeconCheck("deconSkipCrafted", "Leave out gear crafted by a player",
+            "Crafted gear is never auto deconstructed, even when Select all is allowed to take it, so items made for a writ survive until you hand them in."),
+        { type = "checkbox", name = "Also deconstruct from my bank", default = false,
+          tooltip = "Off: only your bag. On: items in your bank (and ESO Plus bank) that pass the same checks are deconstructed too.",
+          disabled = function() return not QOL.SV().autoDecon end,
+          getFunc = function() return QOL.SV().deconBank end,
+          setFunc = function(value) QOL.SV().deconBank = value end },
+        DeconCheck("deconNeedMeticulous", "Only with Meticulous Disassembly maxed",
+            "Waits unless Meticulous Disassembly (Champion, Craft) has all its points, so you get the extra materials. Not checked at enchanting tables."),
+        DeconCheck("deconNeedExtraction", "Only with the extraction passive maxed",
+            "Waits unless that craft's extraction passive is at its last rank, for the best chance of improvement materials. Smithing stations only."),
+        DeconCheck("deconNeedRoom", "Only when my bag has room",
+            "Waits when your bag has fewer than 5 free slots. With ESO Plus materials go to the craft bag, so this check is skipped."),
+        QOL.Theme.ChatLines("decon", "Auto deconstruct's lines: what it deconstructed (minor) and why it was blocked (important)."),
+
+        -- 2026.12.13.03: Refine all has its own box (it got lost among the deconstruct settings)
+        { type = "header", name = "Refine all", state = On("refineAll", "autoRefine") },
+        { type = "description",
+          text = "Adds a Refine all button on the Refine tab of blacksmithing, clothing, woodworking and jewelry stations. " ..
+                 "One click puts every raw material you have 10 or more of into the slot, so one press of Refine does them all. " ..
+                 "Nothing is refined until you press Refine yourself. Items you locked are left out." },
+        Switch("refineAll", "Refine all and Select none buttons",
+            "Shows the Refine all button, and Select none under it, on the Refine tab of every smithing station.", QOL.RefreshSelectAll),
+
+        { type = "description", title = "Auto refine",
+          text = "When you open a blacksmithing, clothing, woodworking or jewelry station, the raw materials of that craft are refined for you, " ..
+                 "a batch at a time, and a chat line says what was refined. Items you locked are left out. When a check below stops it, one chat line says which. A writ for that craft always goes first: while it still has items to make, it waits at the station. " ..
+                 "If you have an addon that does this, turn it off so they don't conflict." },
+        Switch("autoRefine", "Refine by itself when I open a station",
+            "Refines the raw materials in your bag and craft bag when you open a smithing station yourself. Nothing happens anywhere else. Stops when you leave the station.", QOL.RefreshAutoRefine),
+        CheckOn("refineNeedMeticulous", "Only with Meticulous Disassembly maxed",
+            "Waits unless Meticulous Disassembly (Champion, Craft) has all its points, so you get the extra materials."),
+        CheckOn("refineNeedExtraction", "Only with the extraction passive maxed",
+            "Waits unless that craft's extraction passive (Metallurgy, Unraveling, Wood Graining or the jewelry one) is at its last rank."),
+        CheckOn("refineNeedRoom", "Only when my bag has room",
+            "Waits when your bag has fewer than 5 free slots. With ESO Plus refined materials go to the craft bag, so this check is skipped."),
+        { type = "checkbox", name = "Leave out jewelry grains", default = false,
+          tooltip = "Terne, Iridium, Zircon and Chromium grains (the coloured raw jewelry materials) are left for you to refine by hand.",
+          disabled = function() return not QOL.SV().autoRefine end,
+          getFunc = function() return QOL.SV().refineSkipGrains end,
+          setFunc = function(value) QOL.SV().refineSkipGrains = value end },
+        QOL.Theme.ChatLines("refine", "Auto refine's lines: what it refined (minor) and why it was blocked (important)."),
 
         { type = "header", name = "Fishing", state = On("fishAlert", "fishBait", "fishBagWarn", "fishRare", "filletButton", "autoFillet") },
         Switch("fishAlert", "Bite alert",

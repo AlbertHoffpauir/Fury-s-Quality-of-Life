@@ -155,7 +155,7 @@ local function IsWearing(buildIndex)
     for barNumber, bar in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
         for slot = ACTION_BAR_FIRST_NORMAL_SLOT_INDEX + 1, ACTION_BAR_ULTIMATE_SLOT_INDEX + 1 do
             local saved = GetArmoryBuildSlotBoundId(buildIndex, slot, bar) or 0
-            local now = GetSlotBoundId(slot, bar) or 0
+            local now = GetSlotBoundId(slot, bar)
             if not SameSkill(saved, now) then
                 local where = (barNumber == 1 and "front" or "back") .. " bar, slot " .. (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX)
                 if slot == ACTION_BAR_ULTIMATE_SLOT_INDEX + 1 then where = (barNumber == 1 and "front" or "back") .. " bar ultimate" end
