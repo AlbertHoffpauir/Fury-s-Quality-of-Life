@@ -246,7 +246,7 @@ local function MakeLoaded()
         loadedLabel:SetAnchor(TOPLEFT, window, TOPLEFT, 0, 38)
     end
     loadedLabel:SetMouseEnabled(true)
-    QOL.Theme.Tip(loadedLabel, "Fury's Quality of Life: the armory build you have on now, found by comparing your skills on both bars and your gear (the very same items) with each build. Champion points are not compared. UNK means none of your builds matches what you have on, for example after you changed a skill or a piece of gear by hand. Type /qol armorycheck to see what differs for each build.")
+    QOL.Theme.Tip(loadedLabel, "Fury's Quality of Life: the armory build you have on now, found by comparing your skills on both bars and your gear (the very same items) with each build. Champion points are not compared. UNK means none of your builds matches what you have on, for example after you changed a skill or a piece of gear by hand. Type /fqol armorycheck to see what differs for each build.")
 end
 
 local function OnArmoryShown(_, newState)

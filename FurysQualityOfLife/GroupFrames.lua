@@ -54,23 +54,25 @@ local groupPiece, companionPiece
 local memberRows, companionRows = {}, {}
 local rowOfTag = {}              -- unit tag -> the row showing it (members and companions)
 
--- 2026.12.12.27 (Albert: "the recipients of horn, so I know not to cast it"; "let them maintain
--- the list"): a horn icon on every member whose max magicka and stamina are raised right now,
--- which is what a horn does. The game itself tells every client this for each group member (the
--- same signal that makes your own bars grow), so it needs no list of buffs and no other addon.
+-- 2026.12.12.27 (Albert: "the recipients of horn, so I know not to cast it"): a horn icon on
+-- every member who has a horn buff right now.
+-- 2026.12.13.17 (Albert picked A2): it looks for the horn buffs themselves. Before, any raised max
+-- magicka or stamina lit it (sets, other buffs), so it showed with no horn up. Buff ids: War Horn
+-- 38564, Sturdy Horn 40221, Aggressive Horn 40224 (cast 38563/40220/40223), the same ids
+-- LibCombat and Hodor's Reflexes use.
 -- Idea from Bandits User Interface's group buff icons (credited on the ESOUI page).
 local HORN_ICON = "esoui/art/icons/ability_ava_003_a.dds"
 local HORN = NAME .. "Horn"
+local HORN_BUFFS = { [38564] = true, [40221] = true, [40224] = true }
 
-local function Raised(tag, stat, attribute, power)
-    local value = GetUnitAttributeVisualizerEffectInfo(tag, ATTRIBUTE_VISUAL_INCREASED_MAX_POWER, stat, attribute, power)
-    return value ~= nil and value > 0
-end
-
-local function HasHorn(tag)
-    if not tag then return false end
-    return Raised(tag, STAT_MAGICKA_MAX, ATTRIBUTE_MAGICKA, COMBAT_MECHANIC_FLAGS_MAGICKA)
-        or Raised(tag, STAT_STAMINA_MAX, ATTRIBUTE_STAMINA, COMBAT_MECHANIC_FLAGS_STAMINA)
+-- skip: a buff id that is fading right now (it may still be listed while the event runs)
+local function HasHorn(tag, skip)
+    if not tag or tag == "" then return false end
+    for i = 1, GetNumBuffs(tag) do
+        local abilityId = select(11, GetUnitBuffInfo(tag, i))
+        if HORN_BUFFS[abilityId] and abilityId ~= skip then return true end
+    end
+    return false
 end
 local listening = false
 local gameGroupHidden, gameCompanionHidden = false, false
@@ -198,7 +200,7 @@ function MemberTip(row)
     local zone = GetUnitZone(tag)
     if zone and zone ~= "" then lines[#lines + 1] = "Zone: " .. zo_strformat("<<1>>", zone) end
     if IsUnitGrouped("player") and IsUnitGroupLeader(tag) then lines[#lines + 1] = "Group leader." end
-    if HasHorn(tag) then lines[#lines + 1] = "Has horn right now (max magicka and stamina raised)." end
+    if HasHorn(tag) then lines[#lines + 1] = "Has horn right now." end
     if row.offline then lines[#lines + 1] = "Offline." end
     return table.concat(lines, "\n")
 end
@@ -506,13 +508,13 @@ local function OnPower(_, tag, _, _, _, _)
     if row and row.tag == tag then PaintHealth(row) end
 end
 
--- A raised-max-power effect came, changed or went on a unit: look again at that unit's row.
-local function OnVisual(_, tag, visualType)
-    if visualType ~= ATTRIBUTE_VISUAL_INCREASED_MAX_POWER then return end
+-- A horn buff came, was renewed or went on a unit: look again at that unit's row.
+local function OnHornEffect(_, changeType, _, _, tag, _, _, _, _, _, _, _, _, _, _, abilityId)
     if tag == "player" then tag = GetLocalPlayerGroupUnitTag() end
-    local row = tag and rowOfTag[tag]
+    if not tag or tag == "" then tag = "player" end
+    local row = rowOfTag[tag]
     if not row or row.tag ~= tag or not row.horn then return end
-    row.horn:SetHidden(not HasHorn(tag))
+    row.horn:SetHidden(not HasHorn(tag, changeType == EFFECT_RESULT_FADED and abilityId or nil))
 end
 
 local function OnDeath(_, tag, isDead)
@@ -579,11 +581,13 @@ local function Listen(on)
         E:RegisterForEvent(NAME, EVENT_GROUP_MEMBER_ROLE_CHANGED, LayoutLater)
         E:RegisterForEvent(NAME, EVENT_GROUP_UPDATE, LayoutLater)
         E:RegisterForEvent(NAME, EVENT_LEADER_UPDATE, LayoutLater)
-        for _, event in ipairs({ EVENT_UNIT_ATTRIBUTE_VISUAL_ADDED, EVENT_UNIT_ATTRIBUTE_VISUAL_UPDATED, EVENT_UNIT_ATTRIBUTE_VISUAL_REMOVED }) do
-            E:RegisterForEvent(HORN .. event, event, OnVisual)
-            E:AddFilterForEvent(HORN .. event, event, REGISTER_FILTER_UNIT_TAG_PREFIX, "group")
-            E:RegisterForEvent(HORN .. "P" .. event, event, OnVisual)
-            E:AddFilterForEvent(HORN .. "P" .. event, event, REGISTER_FILTER_UNIT_TAG, "player")
+        for id in pairs(HORN_BUFFS) do
+            E:RegisterForEvent(HORN .. id, EVENT_EFFECT_CHANGED, OnHornEffect)
+            E:AddFilterForEvent(HORN .. id, EVENT_EFFECT_CHANGED, REGISTER_FILTER_ABILITY_ID, id,
+                REGISTER_FILTER_UNIT_TAG_PREFIX, "group")
+            E:RegisterForEvent(HORN .. "P" .. id, EVENT_EFFECT_CHANGED, OnHornEffect)
+            E:AddFilterForEvent(HORN .. "P" .. id, EVENT_EFFECT_CHANGED, REGISTER_FILTER_ABILITY_ID, id,
+                REGISTER_FILTER_UNIT_TAG, "player")
         end
         E:RegisterForEvent(NAME, EVENT_GROUP_MEMBER_JOINED, LayoutLater)
         E:RegisterForEvent(NAME, EVENT_GROUP_MEMBER_LEFT, LayoutLater)
@@ -598,9 +602,9 @@ local function Listen(on)
         E:UnregisterForEvent(NAME .. "DeathP", EVENT_UNIT_DEATH_STATE_CHANGED)
         E:UnregisterForEvent(NAME .. "Death", EVENT_UNIT_DEATH_STATE_CHANGED)
         E:UnregisterForEvent(NAME .. "DeathC", EVENT_UNIT_DEATH_STATE_CHANGED)
-        for _, event in ipairs({ EVENT_UNIT_ATTRIBUTE_VISUAL_ADDED, EVENT_UNIT_ATTRIBUTE_VISUAL_UPDATED, EVENT_UNIT_ATTRIBUTE_VISUAL_REMOVED }) do
-            E:UnregisterForEvent(HORN .. event, event)
-            E:UnregisterForEvent(HORN .. "P" .. event, event)
+        for id in pairs(HORN_BUFFS) do
+            E:UnregisterForEvent(HORN .. id, EVENT_EFFECT_CHANGED)
+            E:UnregisterForEvent(HORN .. "P" .. id, EVENT_EFFECT_CHANGED)
         end
         for _, event in ipairs({ EVENT_GROUP_SUPPORT_RANGE_UPDATE, EVENT_GROUP_MEMBER_CONNECTED_STATUS,
             EVENT_LEVEL_UPDATE, EVENT_CHAMPION_POINT_UPDATE, EVENT_GROUP_MEMBER_ACCOUNT_NAME_UPDATED,

@@ -345,7 +345,7 @@ local function Make()
     spotRow:SetHidden(true)
     T.Tip(win, function()
         return S.surveysMove and "Fury's Quality of Life: drag to move. Click Done or press Esc when it is where you want it."
-            or "Fury's Quality of Life: zones with survey reports and treasure maps (kinds - surveys / maps). /qol surveys or your key hides it."
+            or "Fury's Quality of Life: zones with survey reports and treasure maps (kinds - surveys / maps). /fqol surveys or your key hides it."
     end)
     fragment = ZO_HUDFadeSceneFragment:New(win)
     ApplyMove()

@@ -254,10 +254,30 @@ local CONTAINER_TYPES = {
 
 local run   -- { kind, done, slot, count, startedAt, usedAt, readyAt, quiet }
 
+-- 2026.12.14.10: bonus containers opened as they land (idea from Kyzderp's Derps by Kyzeragon,
+-- credited on the ESOUI page only). By their English names, A to Z; each has its own tick (on).
+QOL.BONUS_CONTAINERS = {
+    { key = "bonusCrow",    name = "Crow-Touched Clockwork Coffer" },
+    { key = "bonusMirri",   name = "Mirri's Hidden Treasure Bag" },
+    { key = "bonusPelinal", name = "Pelinal's Boon Box" },
+    { key = "bonusToxin",   name = "Toxin Satchel" },
+    { key = "bonusGunny",   name = "Wet Gunny Sack" },
+    { key = "bonusBounty",  name = "Zenithar's Bounty" },
+    { key = "bonusParcel",  name = "Zenithar's Delightful Parcel" },
+}
+local BONUS_BY_NAME = {}
+for _, entry in ipairs(QOL.BONUS_CONTAINERS) do BONUS_BY_NAME[zo_strlower(entry.name)] = entry.key end
+
+local function IsBonus(slot)
+    local key = BONUS_BY_NAME[zo_strlower(zo_strformat("<<1>>", GetItemName(BAG_BACKPACK, slot)))]
+    return key ~= nil and QOL.SV()[key] ~= false
+end
+
 local function Wanted(kind, slot)
     if IsItemPlayerLocked(BAG_BACKPACK, slot) then return false end
     local itemType = GetItemType(BAG_BACKPACK, slot)
     if kind == "open" then return CONTAINER_TYPES[itemType] == true end
+    if kind == "bonus" then return CONTAINER_TYPES[itemType] == true and IsBonus(slot) end
     return itemType == ITEMTYPE_FISH
 end
 
@@ -277,21 +297,31 @@ end
 
 local function Words(kind, n)
     if kind == "open" then return n == 1 and "1 container" or n .. " containers" end
+    if kind == "bonus" then return n == 1 and "1 bonus container" or n .. " bonus containers" end
     return n == 1 and "1 fish" or n .. " fish"
 end
 
 local function Stop(reason)
     if not run then return end
     EVENT_MANAGER:UnregisterForUpdate(RUN_NAME)
-    local verb = run.kind == "open" and "Opened " or "Filleted "
+    local verb = run.kind == "fillet" and "Filleted " or "Opened "
     local text = verb .. Words(run.kind, run.done) .. "."
     if reason then text = text .. " Stopped: " .. reason end
-    -- Auto fillet stays quiet unless something stopped it
-    if not run.quiet or reason then QOL.Msg(text) end
-    if run.kind == "open" and run.done > 0 then QOL.BindAfterOpenAll() end
+    -- Auto fillet stays quiet unless something stopped it. 2026.12.13.19: that line follows the chat
+    -- levels (important); Open all and Fillet all are answers to a click and always show.
+    if run.kind == "bonus" then
+        -- 2026.12.14.10: bonus containers say what they opened as a normal line, a stop as important
+        if reason then QOL.Msg(text, "bonus", "imp") elseif run.done > 0 then QOL.Msg(text, "bonus", "minor") end
+    elseif not run.quiet then
+        QOL.Msg(text)
+    elseif reason then
+        QOL.Msg(text, "fillet", "imp")
+    end
+    if run.kind ~= "fillet" and run.done > 0 then QOL.BindAfterOpenAll() end
     run = nil
     QOL.RefreshOpenAllButtons()
     QOL.RefreshAutoFillet()
+    QOL.RefreshAutoBonus()
 end
 
 local function Step()
@@ -383,6 +413,53 @@ function QOL.RefreshAutoFillet()
         EVENT_MANAGER:UnregisterForEvent(AUTO_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE)
         EVENT_MANAGER:UnregisterForUpdate(AUTO_NAME)
     end
+end
+
+------------------------------------------------------------------------------
+-- Bonus containers (2026.12.14.10): one of the ticked containers landing in the bag is opened a
+-- second later, once you are out of combat and not talking to anyone or using a station, and only
+-- while the bag has more free slots than "Stop when free bag slots drop to". Registered only while
+-- the switch is on.
+------------------------------------------------------------------------------
+local BONUS_NAME = EVENT_NAME .. "AutoBonus"
+local bonusToldFull = false
+
+local function TryAutoBonus()
+    if run then return end   -- a run is going; the next check comes after it
+    if IsUnitInCombat("player") or IsUnitDead("player") or GetInteractionType() ~= INTERACTION_NONE then return end
+    EVENT_MANAGER:UnregisterForUpdate(BONUS_NAME)
+    if CountWanted("bonus") == 0 then return end
+    if GetNumBagFreeSlots(BAG_BACKPACK) <= QOL.SV().openAllSlots then
+        if not bonusToldFull then
+            bonusToldFull = true
+            QOL.Msg("Bonus containers wait: your bag is nearly full.", "bonus", "imp")
+        end
+        return
+    end
+    bonusToldFull = false
+    Start("bonus", true)
+end
+
+local function OnNewBonus(_, bagId, slot, _, _, _, stackCountChange)
+    if stackCountChange <= 0 or not CONTAINER_TYPES[GetItemType(bagId, slot)] or not IsBonus(slot) then return end
+    EVENT_MANAGER:UnregisterForUpdate(BONUS_NAME)
+    EVENT_MANAGER:RegisterForUpdate(BONUS_NAME, AUTO_WAIT_MS, TryAutoBonus)
+end
+
+function QOL.RefreshAutoBonus()
+    if QOL.SV().bonusOpen then
+        EVENT_MANAGER:RegisterForEvent(BONUS_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, OnNewBonus)
+        EVENT_MANAGER:AddFilterForEvent(BONUS_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_BAG_ID, BAG_BACKPACK)
+    else
+        EVENT_MANAGER:UnregisterForEvent(BONUS_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE)
+        EVENT_MANAGER:UnregisterForUpdate(BONUS_NAME)
+    end
+end
+
+-- "Open them now" (settings) and the bag check when the switch turns on
+function QOL.OpenBonusNow()
+    if CountWanted("bonus") == 0 then QOL.Msg("No bonus containers in your bag.") return end
+    Start("bonus")
 end
 
 -- The two buttons on the inventory screen, on a small window of their own like the lock buttons,
@@ -547,4 +624,5 @@ function QOL.InitAutomation()
     QOL.RefreshStolenLoot()
     QOL.RefreshOpenAllButtons()
     QOL.RefreshAutoFillet()
+    QOL.RefreshAutoBonus()   -- 2026.12.14.10
 end

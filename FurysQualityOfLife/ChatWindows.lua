@@ -4,8 +4,11 @@
 -- the main chat gets, already formatted by the game or by a chat addon) and adds the ones whose
 -- channel that tab shows. Nothing in the game's own chat is moved, hooked or changed, so the main
 -- chat and any chat addon keep working as they are.
--- History: each tab's lines are kept for the hours you pick (500 lines at most per tab, per account)
+-- History: each tab's lines are kept for the hours you pick (1,000 lines at most per tab, per account)
 -- and put back in the window after a reload or login.
+-- 2026.12.14.02 (Albert: "add a scroll bar and a jump to bottom button"): the game's own chat scroll bar
+-- (ChatWindows.xml, same art and sizes), with its jump to bottom arrow. Like the main chat, the tab turns
+-- gold when lines come in while you are scrolled up, and the bar hides when every line fits.
 -- 2026.12.11.07 (Albert: "look torn off the game's main window"): the game's own tab button on top,
 -- the main chat's background color, opacity and font size, read again each time you hover a window.
 -- Right-click the tab for the game's own tab menu (Create New Tab, Options...) for that tab.
@@ -21,11 +24,13 @@ local QOL = FurysQualityOfLife
 
 local NAME = QOL.name .. "ChatWin"
 local SLOTS = 3
-local MAX_LINES = 500          -- per tab: the window's buffer and the saved history
+local MAX_LINES = 1000         -- per tab: the window's buffer and the saved history (1000 = the most a chat box holds)
+local TRIM_SLACK = 50          -- saved history trims in steps of this many lines, not on every new line
 local PRIMARY = 1              -- the main chat (the only chat container the game keeps)
 local FADE_DELAY = 3000        -- the background fades this long after the mouse leaves
 local FADE_TIME = 350
 local LINE_FADE_BEGIN, LINE_FADE_TIME = 25, 2   -- the same as the game's chat
+local TAB_ALERT_COLOR = ZO_SECOND_CONTRAST_TEXT  -- the main chat's "new lines below" tab color
 local W, H = 420, 200
 
 local S                        -- QOL.SV()
@@ -98,7 +103,7 @@ local function Remember(tabName, text, r, g, b)
     if S.chatWinHours <= 0 then return end
     local list = History(tabName)
     list[#list + 1] = { t = GetTimeStamp(), m = text, r = zo_roundToNearest(r, 0.001), g = zo_roundToNearest(g, 0.001), b = zo_roundToNearest(b, 0.001) }
-    if #list > MAX_LINES then Trim(list) end
+    if #list > MAX_LINES + TRIM_SLACK then Trim(list) end
 end
 
 ------------------------------------------------------------------------------
@@ -164,6 +169,91 @@ local function TabMenu(win)
     if index then CHAT_SYSTEM.primaryContainer:ShowContextMenu(index) end
 end
 
+------------------------------------------------------------------------------
+-- Scroll bar (works like the main chat's: the bar runs 1 to the line count, the bottom is the top value)
+------------------------------------------------------------------------------
+local function ButtonState(button, disabled)
+    if disabled then return BSTATE_DISABLED, true end
+    local state = button:GetState()
+    if state == BSTATE_DISABLED or state == BSTATE_DISABLED_PRESSED then return BSTATE_NORMAL, false end
+    return state, false
+end
+
+local function IsScrolledUp(win)
+    local _, max = win.scroll:GetMinMax()
+    return win.scroll:GetValue() < max
+end
+
+local function UpdateScrollButtons(win)
+    local bar = win.scroll
+    local max = win.buffer:GetNumHistoryLines()
+    local value = zo_round(bar:GetValue())
+    local enabled = max > 1
+    if not enabled then
+        bar:SetMinMax(0, 1)
+        bar:SetValue(1)
+    end
+    bar:SetEnabled(enabled)
+    local downDisabled = not enabled or value == max
+    win.scrollUp:SetState(ButtonState(win.scrollUp, not enabled or value == 1))
+    win.scrollDown:SetState(ButtonState(win.scrollDown, downDisabled))
+    win.scrollEnd:SetState(ButtonState(win.scrollEnd, downDisabled))
+end
+
+local function SyncScroll(win)
+    local buffer = win.buffer
+    local max = buffer:GetNumHistoryLines()
+    win.scroll:SetMinMax(1, max)
+    win.scroll:SetValue(max - buffer:GetScrollPosition())
+    -- 2026.12.14.09: shown from 2 lines on. Counting "fits" by lines missed long lines that wrap onto
+    -- several rows (Albert's Tells window had no bar); the arrows grey out when there is nothing to scroll.
+    win.scroll:SetHidden(max < 2)
+    UpdateScrollButtons(win)
+end
+
+local function SetScroll(win, value)
+    local max = win.buffer:GetNumHistoryLines()
+    value = zo_clamp(value, 1, zo_max(max, 1))
+    win.scroll:SetValue(value)
+    win.buffer:SetScrollPosition(zo_max(max - value, 0))
+    UpdateScrollButtons(win)
+    if not IsScrolledUp(win) then ZO_TabButton_Text_RestoreDefaultColors(win.tabButton) end
+end
+
+local function ScrollToBottom(win)
+    SetScroll(win, win.buffer:GetNumHistoryLines())
+end
+
+-- Mouse wheel over the text or the bar: one line, Shift a page, Ctrl all the way.
+local function OnWheel(win, delta, ctrl, shift)
+    local buffer = win.buffer
+    if shift then delta = delta * buffer:GetNumVisibleLines() elseif ctrl then delta = delta * buffer:GetNumHistoryLines() end
+    SetScroll(win, win.scroll:GetValue() - delta)
+end
+
+local function MakeScrollbar(win, slot)
+    local bar = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. slot .. "Scrollbar", win.frame, "FurysQualityOfLife_ChatWinScrollbar")
+    bar:SetAnchor(TOPRIGHT, win.top, TOPRIGHT, -12, 26)
+    bar:SetAnchor(BOTTOMRIGHT, win.top, BOTTOMRIGHT, -12, -40)
+    bar:SetHandler("OnValueChanged", function(_, value, eventReason)
+        if eventReason == EVENT_REASON_HARDWARE then SetScroll(win, value) end
+    end)
+    bar:SetHandler("OnMouseWheel", function(_, delta, ctrl, _, shift) OnWheel(win, delta, ctrl, shift) end)
+    bar:SetHandler("OnMouseEnter", function() FadeIn(win) end)
+    bar:SetHandler("OnMouseExit", function() FadeOut(win) end)
+    win.scroll = bar
+    win.scrollUp = bar:GetNamedChild("ScrollUp")
+    win.scrollDown = bar:GetNamedChild("ScrollDown")
+    win.scrollEnd = bar:GetNamedChild("ScrollEnd")
+    win.scrollUp:SetHandler("OnMouseDown", function() SetScroll(win, bar:GetValue() - 1) end)
+    win.scrollDown:SetHandler("OnMouseDown", function() SetScroll(win, bar:GetValue() + 1) end)
+    win.scrollEnd:SetHandler("OnMouseDown", function() ScrollToBottom(win) end)
+    for _, button in ipairs({ win.scrollUp, win.scrollDown, win.scrollEnd }) do
+        button:SetHandler("OnMouseEnter", function() FadeIn(win) end)
+        button:SetHandler("OnMouseExit", function() FadeOut(win) end)
+    end
+end
+
 local function Make(slot)
     if wins[slot] then return wins[slot] end
     local T = QOL.Theme
@@ -177,7 +267,10 @@ local function Make(slot)
     top:SetDrawLayer(DL_BACKGROUND)
     top:SetHidden(true)
     top:SetDimensionConstraints(200, 100, 1200, 900)
-    top:SetHandler("OnResizeStop", function() Save(slot) end)
+    top:SetHandler("OnResizeStop", function()
+        Save(slot)
+        SyncScroll(win)
+    end)
     top:SetHandler("OnMoveStop", function() Save(slot) end)
     top:SetHandler("OnMouseEnter", function() FadeIn(win) end)
     top:SetHandler("OnMouseExit", function() FadeOut(win) end)
@@ -231,17 +324,15 @@ local function Make(slot)
     buffer:SetLinkEnabled(true)
     buffer:SetMaxHistoryLines(MAX_LINES)
     buffer:SetAnchor(TOPLEFT, top, TOPLEFT, 14, 8)
-    buffer:SetAnchor(BOTTOMRIGHT, top, BOTTOMRIGHT, -14, -10)
-    buffer:SetHandler("OnMouseWheel", function(_, delta, ctrl, alt, shift)
-        local lines = buffer:GetNumHistoryLines()
-        if shift then delta = delta * buffer:GetNumVisibleLines() elseif ctrl then delta = delta * lines end
-        buffer:SetScrollPosition(zo_clamp(buffer:GetScrollPosition() + delta, 0, lines))
-    end)
+    buffer:SetAnchor(BOTTOMRIGHT, top, BOTTOMRIGHT, -30, -10)   -- room for the scroll bar
+    buffer:SetHandler("OnMouseWheel", function(_, delta, ctrl, _, shift) OnWheel(win, delta, ctrl, shift) end)
     buffer:SetHandler("OnMouseEnter", function() FadeIn(win) end)
     buffer:SetHandler("OnMouseExit", function() FadeOut(win) end)
     win.buffer = buffer
+    MakeScrollbar(win, slot)
 
     Place(slot)
+    SyncScroll(win)
     return win
 end
 
@@ -281,6 +372,7 @@ local function Show(win, on)
     if on then Watch() end
     win.shown = on
     Apply(win)
+    if on then SyncScroll(win) end
 end
 
 -- Fills a window with its tab's history.
@@ -294,6 +386,8 @@ local function Fill(slot)
         Trim(list)
         for _, line in ipairs(list) do win.buffer:AddMessage(line.m, line.r, line.g, line.b) end
     end
+    ZO_TabButton_Text_RestoreDefaultColors(win.tabButton)
+    SyncScroll(win)
 end
 
 ------------------------------------------------------------------------------
@@ -314,7 +408,15 @@ local function OnLine(message, category, _, _, _, _, overrideColorDef)
                 done[tabName] = shows
                 if shows then Remember(tabName, message, r, g, b) end
             end
-            if shows then wins[slot].buffer:AddMessage(message, r, g, b) end
+            if shows then
+                local win = wins[slot]
+                win.buffer:AddMessage(message, r, g, b)
+                SyncScroll(win)
+                if IsScrolledUp(win) then
+                    ZO_TabButton_Text_SetTextColor(win.tabButton, TAB_ALERT_COLOR)
+                    ZO_TabButton_Text_AllowColorChanges(win.tabButton, false)
+                end
+            end
         end
     end
 end

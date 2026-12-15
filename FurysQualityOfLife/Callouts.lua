@@ -214,7 +214,7 @@ function QOL.SackDebug()
     local sv = QOL.SV()
     QOL.Msg("Sack debug on. Heavy sack callout is " .. (sv.sackCallout and "on" or "OFF") ..
         ", you are " .. (IsUnitGrouped("player") and "in a group" or "NOT in a group") ..
-        ", game language " .. tostring(GetCVar("Language.2")) .. ". Type /qol sackdebug again to stop.")
+        ", game language " .. tostring(GetCVar("Language.2")) .. ". Type /fqol sackdebug again to stop.")
 end
 
 -- A loading screen (new zone, new instance, a wayshrine): the sacks ahead are new ones.

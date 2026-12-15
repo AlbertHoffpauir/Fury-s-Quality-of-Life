@@ -1,5 +1,92 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.14.14
+- **Gear check: mythics.** A mythic takes a slot, so with one on, a single set one piece short (often the monster set) is normal and no longer shows. If more sets are short, all show, with a note.
+
+## 2026.12.14.13
+- **Gear check: every short set.** Sets now show when 2, 3 or 4 of 5 pieces are worn, and 1 of 2 for monster and arena weapon sets (a new tick, One monster piece is fine, turns that off). Before, only 4 of 5 showed.
+
+## 2026.12.14.12
+- **Gear check: armor weight line fixed.** The line read "queued as TanknStill in damage gear?". It now reads "...and you are queued as a tank. Still in damage gear?", and a single finding shows without a dash in front.
+
+## 2026.12.14.11
+- **Quickslot picker: two per line.** The boxes now sit two per line: 2 wide when they run up and down, 2 tall when they run side by side.
+
+## 2026.12.14.10
+- **Containers: open bonus containers as they land.** A new switch: Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty and Zenithar's Delightful Parcels open about a second after they land in your bag, out of combat, each with its own tick. Starts turned off.
+- **Gear check (new).** When you arrive in a group dungeon, trial or arena, a small pop-up lists empty gear slots, sets one piece short or over, and a missing mundus stone. Armor weight for my role is its own switch: heavy armor as Damage or Healer, too little heavy as Tank, or the wrong weight for your highest resource. Also when the queue pops, in chat. Starts turned off.
+- **Quest tracker in trials (new).** Hides the quest tracker in trials, and with its own switch in group dungeons and arenas. Starts turned off.
+- **Quickslot picker (new).** A clickable box for each slot of your quickslot wheel; click one to make it your quickslot. Starts turned off.
+- **Boss timer (new).** A small window counts down to when the overland bosses you saw die are back, with a warning before. Starts turned off.
+- **Companion rapport (new).** A chat line when your companion likes or dislikes something you did. Starts turned off.
+
+## 2026.12.14.09
+- **Fix: chat window scroll bar missing.** A window whose lines were long enough to wrap onto 2 or 3 rows could overflow without showing its scroll bar and jump to bottom arrow. The bar now shows whenever a window has 2 or more lines; the arrows grey out when there is nothing to scroll.
+
+## 2026.12.14.08
+- **Side panel: buttons A to Z.** The six buttons are now in A to Z order: Assistant, Companion, Difficulty, Emotes, Role, Tools.
+
+## 2026.12.14.07
+- **Skill bars: animated highlights.** Mark toggles that are on now plays the game's own gold swirl (animated) on a toggle that is on, in place of the still art. New switch, Animate a ready ultimate: a ready ultimate keeps its green frame and also plays the game's own ready-ultimate animation, a green glow that runs around its edge. Different color and motion, so toggles and ultimates never look alike. Starts turned off.
+
+## 2026.12.14.06
+- **Skill bars: skill styles.** A new switch, Skill styles, shows the icon of the style you equipped on each skill, the same one the game's Skills window shows. Starts turned off.
+- **Skill bars: toggles that are on stand out.** A new switch, Mark toggles that are on: a skill you toggle (like a banner or an aura) gets a thick gold frame with a soft glow and the game's own "toggled on" art while it is on. Starts turned off.
+- **Skill bars: Timer look.** A new drop-down under Look: Current (the look it always had, still the default), Bright (strong yellow on a small dark pill), Big (one size up) and Small corner (top left, so more of the icon shows).
+
+## 2026.12.14.05
+- **Side panel: an Emotes button.** A sixth button, under Tools. There are too many emotes for one menu, so it holds your favorites, A to Z, then All emotes, which opens the game's Emotes window. Right-click an emote there and pick Add to side panel favorites. Right-click a favorite in the menu to take it off. With no favorites yet, the menu starts with a tip on how to add one.
+
+## 2026.12.14.04
+- **Side panel: a Tools button.** A fifth button, under Companion. Click it for a menu of the tools you own from Collections > Tools (like the Antiquarian's Eye), A to Z with their pictures, and pick one to use it. New tools show up by themselves.
+
+## 2026.12.14.03
+- **Side panel: a clearer Companion icon.** With no companion out, the Companion button now shows two figures (the game's own companion icon from the quest journal) instead of a bag.
+
+## 2026.12.14.02
+- **Chat windows have a scroll bar:** the same one the main chat uses, with up and down arrows, a thumb you can drag, and the jump to bottom arrow under it. Like the main chat, the window's tab turns gold when new lines come in while you are scrolled up, and the bar hides when every line fits.
+
+## 2026.12.14.01
+- **Chat windows keep more history:** each window now holds 1,000 lines (was 500), the same as the main chat when a chat addon raises it, and Hours to keep goes up to 48 (was 24).
+
+## 2026.12.13.19
+- **Chat levels, clearer "Important":** Important now means you need to do something, or something broke.
+- Auto refine and auto deconstruct "didn't run" lines are still red, but they are minor when your own setting or choice stopped them (extraction or Meticulous Disassembly not maxed, station unticked, you chose Not now, you left). Too few bag slots and a station stuck for 30 seconds stay important.
+- Bind when looted and Bind when a vendor opens now follow the chat levels: "Bound" is minor, "Couldn't bind" is important. Binds you start yourself always say so, as before.
+- Auto fillet's "Stopped" line now follows the chat levels (important) instead of always showing.
+
+## 2026.12.13.18
+- **Slash commands have f names:** /fqol opens the main window (and /fqol help lists the rest). It is only set when no other addon already uses it. The old /qol still works. Chat lines, tips and the Start here guide now name /fqol.
+
+## 2026.12.13.17
+- **Fix: the horn icon on group frames shows only for a real horn.** It used to light up for anything that raised max magicka or stamina, so it could show with no horn up. Now it looks for the War Horn, Sturdy Horn and Aggressive Horn buffs themselves.
+
+## 2026.12.13.16
+- **Auto invite on the game's Group page:** a button at the top right says Auto invite: ON, OFF or FULL. Click it to turn Auto invite on or off; the gear next to it opens the Auto invite window. It shows only while Auto invite is turned on. Needs LibFury 2026.12.13.06.
+
+## 2026.12.13.15
+- **Fix: auto deconstruct and auto refine wait for crafting to stop.** Right after a writ's last item was made, the station was still busy, so auto deconstruct said "ran: nothing was deconstructed" and only worked on the next visit. Now they wait until crafting stops (up to 30 seconds) and then start.
+- **Fix: the extraction check covers enchanting.** At an enchanting table, "Only with the extraction passive maxed" now needs Runestone Extraction at 3 of 3. At a deconstruction assistant, each item is checked against its own craft's passive; the ones that aren't maxed are left out and counted in the chat line.
+- **Meticulous Disassembly is checked at enchanting tables too.**
+
+## 2026.12.13.14
+- **Fix: the writ wait never waits for a hand-in.** Auto refine and auto deconstruct waited until a writ was turned in, because the delivery step counted too. Now only a "craft this" step that isn't made yet holds them.
+- **Checks come first:** a failed check (Meticulous Disassembly, extraction passive, bag room) now says "didn't run" right away, instead of hiding behind the writ wait.
+- **The waiting line names the writ step** it waits for.
+- **New: /qol writcheck** lists each step of your crafting writs and which one auto refine and auto deconstruct wait for at the station you have open.
+
+## 2026.12.13.13
+- **Auto invite: your own code ad.** A new Code ad box: type the line Copy code ad puts in the chat box. {code} becomes your code, so changing the code never breaks it. Default puts the first line back, and a count shows its length (chat lines stop at 350). The window is a bit taller for it. Needs LibFury 2026.12.13.05.
+
+## 2026.12.13.12
+- **Auto refine and auto deconstruct always say how it went:** every station visit ends with a line per feature. Green "ran:" says what was done (or that there was nothing to do), yellow "waiting:" says what it waits for, red "didn't run:" says why (a check, Not now, a full bag, leaving before the writ was crafted, or a station unticked under Show the buttons at).
+- Stopping partway says how many batches went first. Items you untick in the pop-up are counted in the line.
+
+## 2026.12.13.11
+- **New: Auto invite** (Quality of Life settings > Auto invite, starts turned off). Invite by code in a small window: anyone who types your code in a chat you listen in, or whispers it to you, gets a group invite while you lead the group or are solo. Fill to: Dynamic group (keeps the group full), or IA, Group or Trial (fill to 2, 4 or 12, then off). Listen in: All, Public chat (say, yell, zone) and your guilds. Kick offline members opens the spot of anyone offline too long. Copy code ad puts a line in the chat box for you to send.
+- It starts turned off at every login and turns off when you leave the group. /fautoinvite or a key opens it; /fautoinvite on and /fautoinvite off turn it on and off. A Command Center tile shows ON, FULL or OFF.
+- It's the same Auto invite as Fury's Guild Toolset's tab (it lives in LibFury now): one setting and one listener for both, so nobody gets two invites. Needs LibFury 2026.12.13.04.
+
 ## 2026.12.13.09
 - **Auto deconstruct pop-up names every item:** one row per item with its icon, its name in its quality color, its type and trait, and its set name. Hover a row for the game's item tooltip. Longer lists scroll.
 - **Untick to keep:** every row starts ticked. Untick any item to keep it this time; the button says how many will go (Deconstruct 7).

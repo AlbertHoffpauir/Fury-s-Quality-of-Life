@@ -1,12 +1,13 @@
 -- Fury's Quality of Life - side panel (2026.12.12.01, one Assistant and one Companion button 2026.12.12.02,
--- load fix 2026.12.12.03)
+-- load fix 2026.12.12.03, Tools button 2026.12.14.04, Emotes button 2026.12.14.05, buttons A to Z 2026.12.14.08)
 -- Idea from Bandits User Interface by secretrob and Hoft (credited on the ESOUI page and in the
 -- README). Our own code.
 --
--- A small upright bar of four buttons on the game screen: Assistant (a menu of the kinds you own:
--- banker, merchant, ragpicker, armorer, smuggler), Companion (a menu of the companions you own),
--- your group finder role (click to pick another), and normal or veteran (click to switch, when
--- you are allowed to).
+-- A small upright bar of six buttons on the game screen, A to Z: Assistant (a menu of the kinds
+-- you own: banker, merchant, ragpicker, armorer, smuggler), Companion (a menu of the companions you
+-- own), Difficulty (normal or veteran; click to switch, when you are allowed to), Emotes (your
+-- favorite emotes), Role (your group finder role; click to pick another) and Tools (a menu of the
+-- tools you own from Collections > Tools).
 -- The buttons work with the mouse cursor out (the game's "show cursor" key, or any menu key).
 -- Nothing runs while it is off.
 
@@ -182,8 +183,160 @@ function ASSISTANT.Tip()
     return assistantTip() .. "\nWhich banker, merchant and so on: Quality of Life settings > Side panel."
 end
 
-local COMPANION = Picker(COLLECTIBLE_CATEGORY_TYPE_COMPANION, "Companion", "EsoUI/Art/Companion/Keyboard/companion_character_up.dds",
+-- 2026.12.14.03: the journal's companion icon (two figures) when none is out; the old one was the
+-- companion window's Character tab icon, a bag.
+local COMPANION = Picker(COLLECTIBLE_CATEGORY_TYPE_COMPANION, "Companion", "EsoUI/Art/Journal/journal_Quest_Companion.dds",
     "You don't have a companion yet.")
+
+-- Tools button (2026.12.14.04): the tools you own from the game's Collections > Tools page
+-- (Antiquarian's Eye and the like), A to Z with their own pictures. Pick one to use it; the game
+-- says why when one can't be used (cooldown, wrong place). Tools is a page of the collections
+-- book, not a collectible type, so the page is found through the Antiquarian's Eye, which is
+-- always on it (the page exists whether you own the Eye or not). New tools show up by themselves.
+local TOOLS_FALLBACK_ICON = "EsoUI/Art/Inventory/inventory_tabIcon_tool_up.dds"
+
+local function ToolsPage()
+    local index = GetCategoryInfoFromCollectibleId(GetAntiquityScryingToolCollectibleId())
+    if not index then return nil end
+    return ZO_COLLECTIBLE_DATA_MANAGER:GetCategoryDataByIndicies(index)
+end
+
+local function OwnedTools()
+    local list = {}
+    local page = ToolsPage()
+    if not page then return list end
+    for _, data in ipairs(page:GetAllCollectibleDataObjects({ ZO_CollectibleData.IsUnlocked })) do
+        list[#list + 1] = { id = data:GetId(), name = data:GetFormattedName(), icon = data:GetIcon() }
+    end
+    table.sort(list, function(a, b) return zo_strlower(a.name) < zo_strlower(b.name) end)   -- A to Z
+    return list
+end
+
+local function PaintTools(entry)
+    local page = ToolsPage()
+    local pressed = page and select(2, page:GetKeyboardIcons())   -- the bright (selected) one
+    entry.icon:SetTexture((pressed and pressed ~= "") and pressed or TOOLS_FALLBACK_ICON)
+    entry.control:SetAlpha(#OwnedTools() > 0 and 1 or DIM)
+end
+
+local function ToolsTip()
+    local text = Bold("Tools") .. "\nYour tools from Collections > Tools."
+    if #OwnedTools() == 0 then return text .. "\nYou don't own any tools yet." end
+    return text .. "\nClick to pick one to use."
+end
+
+local function ClickTools(_, control)
+    local list = OwnedTools()
+    if #list == 0 then return end
+    QOL.Theme.HideTip()
+    ClearMenu()
+    for _, item in ipairs(list) do
+        AddMenuItem(zo_iconTextFormat(item.icon, 24, 24, item.name), function()
+            UseCollectible(item.id, PLAYER)
+            BackToGame()
+        end)
+    end
+    ShowMenu(control)
+end
+
+-- Emotes button (2026.12.14.05): there are far too many emotes for one menu, so the menu holds
+-- only your favorites, A to Z, then "All emotes..." which opens the game's own Emotes window
+-- (Help > Emotes, every emote by category). Right-click an emote there for "Add to side panel
+-- favorites" (or "Remove ..."). Right-click a favorite in our menu to take it off.
+-- Favorites are saved by emote id (sv.emoteFavs), one list for all characters.
+local EMOTES_ICON = "EsoUI/Art/Help/help_tabIcon_emotes_down.dds"
+local emotesControl            -- the button, to know when the open menu is ours
+local emoteMenuLines = {}      -- menu line -> emote id, for right-click
+
+local function Favs()
+    local sv = QOL.SV()
+    sv.emoteFavs = sv.emoteFavs or {}
+    return sv.emoteFavs
+end
+
+local function EmoteName(emoteIndex)
+    local slash, _, _, displayName = GetEmoteInfo(emoteIndex)
+    if displayName and displayName ~= "" then return zo_strformat("<<1>>", displayName) end
+    return slash or ""
+end
+
+-- Favorites you can still use (an emote from a collectible you no longer have is left out).
+local function FavList()
+    local list = {}
+    for emoteId in pairs(Favs()) do
+        local index = GetEmoteIndex(emoteId)
+        if index then
+            local collectibleId = GetEmoteCollectibleId(index)
+            if not collectibleId or IsCollectibleUnlocked(collectibleId) then
+                list[#list + 1] = { id = emoteId, index = index, name = EmoteName(index) }
+            end
+        end
+    end
+    table.sort(list, function(a, b) return zo_strlower(a.name) < zo_strlower(b.name) end)   -- A to Z
+    return list
+end
+
+local function OpenEmotesWindow()
+    MAIN_MENU_KEYBOARD:ShowScene("helpEmotes")
+end
+
+local function PaintEmotes(entry)
+    entry.icon:SetTexture(EMOTES_ICON)
+end
+
+local function EmotesTip()
+    local text = Bold("Emotes")
+    local count = #FavList()
+    if count == 0 then
+        return text .. "\nNo favorites yet. Click, then All emotes, and right-click an emote to add it."
+    end
+    return text .. "\n" .. count .. (count == 1 and " favorite" or " favorites") .. ". Click to pick one.\nRight-click one in the menu to take it off."
+end
+
+local function ClickEmotes(_, control)
+    QOL.Theme.HideTip()
+    ClearMenu()
+    ZO_ClearTable(emoteMenuLines)
+    local list = FavList()
+    if #list == 0 then
+        AddMenuItem("Tip: right-click an emote in All emotes to add it here", OpenEmotesWindow)
+    end
+    for _, item in ipairs(list) do
+        emoteMenuLines[ZO_Menu.currentIndex] = item.id
+        AddMenuItem(item.name, function() PlayEmoteByIndex(item.index); BackToGame() end)
+    end
+    AddMenuItem("All emotes...", OpenEmotesWindow)
+    ShowMenu(control)
+end
+
+local function ToggleFav(emoteId)
+    local favs = Favs()
+    if favs[emoteId] then favs[emoteId] = nil else favs[emoteId] = true end
+end
+
+-- Hooks, set once the first time the panel turns on. They do nothing while the panel is off.
+local emoteHooked = false
+local function HookEmotes()
+    if emoteHooked then return end
+    emoteHooked = true
+    -- Our menu: right-click a favorite takes it off, then the menu opens again so you see it go.
+    SecurePostHook(_G, "ZO_Menu_ClickItem", function(control, button)
+        if button ~= MOUSE_BUTTON_INDEX_RIGHT or not emotesControl or ZO_Menu.owner ~= emotesControl then return end
+        local emoteId = emoteMenuLines[control.menuIndex]
+        if not emoteId then return end
+        Favs()[emoteId] = nil
+        zo_callLater(function() ClickEmotes(nil, emotesControl) end, 50)
+    end)
+    -- The game's Emotes window: one more line on its right-click menu.
+    SecurePostHook(_G, "ZO_PlayerEmoteEntry_OnMouseUp", function(control, button, upInside)
+        if button ~= MOUSE_BUTTON_INDEX_RIGHT or not upInside or not QOL.SV().panelOn then return end
+        local data = control and control.data
+        if not (data and data.emoteId) then return end
+        local label = Favs()[data.emoteId] and "Remove from side panel favorites" or "Add to side panel favorites"
+        AddMenuItem(label, function() ToggleFav(data.emoteId) end)
+        ShowMenu(control)
+    end)
+end
 
 -- Group finder role: the role's own icon; click for a short menu.
 local ROLES = { LFG_ROLE_TANK, LFG_ROLE_HEAL, LFG_ROLE_DPS }
@@ -258,17 +411,23 @@ end
 
 local function Make()
     piece = QOL.HudPiece(PREFIX, { x = "panelX", y = "panelY", move = "panelMove" }, { RIGHT, RIGHT, -18, -60 })
-    local count = 4
+    local count = 6
     piece.win:SetDimensions(SIZE + 2 * PAD, PAD * 2 + count * SIZE + (count - 1) * GAP)
     piece.DragFrom(piece.body)
     local assistant = MakeButton(1, function(...) ASSISTANT.Click(...) end, function() return ASSISTANT.Tip() end)
     assistant.paint = ASSISTANT.Paint
     local companion = MakeButton(2, COMPANION.Click, COMPANION.Tip)
     companion.paint = COMPANION.Paint
-    local role = MakeButton(3, ClickRole, RoleTip)
-    role.paint = PaintRole
-    local difficulty = MakeButton(4, ClickDifficulty, DifficultyTip)
+    -- 2026.12.14.08: buttons A to Z (Assistant, Companion, Difficulty, Emotes, Role, Tools)
+    local difficulty = MakeButton(3, ClickDifficulty, DifficultyTip)
     difficulty.paint = PaintDifficulty
+    local emotes = MakeButton(4, ClickEmotes, EmotesTip)
+    emotes.paint = PaintEmotes
+    emotesControl = emotes.control
+    local role = MakeButton(5, ClickRole, RoleTip)
+    role.paint = PaintRole
+    local tools = MakeButton(6, ClickTools, ToolsTip)
+    tools.paint = PaintTools
     -- a light back behind the buttons, so the bar reads as one piece
     local back = QOL.Theme.Rect(PREFIX .. "Back", piece.body, QOL.Theme.PANEL, DL_BACKGROUND, 0)
     back:SetAnchorFill(piece.body)
@@ -317,6 +476,7 @@ function QOL.RefreshSidePanel()
         return
     end
     if not piece then Make() end
+    HookEmotes()
     piece.Place()
     piece.body:SetMouseEnabled(piece.Moving())
     PaintAll()

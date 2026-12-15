@@ -246,7 +246,7 @@ function QOL.FishDebug()
     debugOn = not debugOn
     QOL.RefreshFishing()
     if debugOn then
-        QOL.Msg("Fishing check is on: every change in your bags and in your bait count is printed here. Catch a fish, then type /qol fishdebug again to turn it off.")
+        QOL.Msg("Fishing check is on: every change in your bags and in your bait count is printed here. Catch a fish, then type /fqol fishdebug again to turn it off.")
     else
         QOL.Msg("Fishing check is off.")
     end

@@ -26,6 +26,17 @@ local function Say(text, kind)
     QOL.Msg(text, "decon", kind)
 end
 
+-- 2026.12.13.12 (Albert: say if it ran and, if not, why): every visit ends with a colored line.
+-- Green = ran, yellow = waiting, red = didn't run (important, so chat levels and pop-ups apply).
+local function Ran(text) Say("|c5EE6A0" .. text .. "|r", "minor") end
+local function Waiting(text) Say("|cE8C66B" .. text .. "|r", "minor") end
+local function DidNot(text) Say("|cFF8A8A" .. text .. "|r", "imp") end
+-- 2026.12.13.19 (Albert: Important = you need to act or something broke): red too, but informational
+-- when it didn't run because of your own setting or choice (passive not maxed, Not now, you left)
+local function Skipped(text) Say("|cFF8A8A" .. text .. "|r", "minor") end
+local writWaitingDecon = false
+local refineOnWrit = false   -- auto refine, which goes first, was waiting for a writ
+
 local function QualityName(q)
     return QOL.QUALITY_NAMES[q] or tostring(q)
 end
@@ -35,22 +46,24 @@ local function BestFor(kind)
     return zo_min(cap, QOL.BestQuality(kind))
 end
 
--- nil when auto deconstruct may run here, else the reason for the "blocked" line
+-- nil when auto deconstruct may run here, else the reason for the "blocked" line (and true when the
+-- reason is bag room, the one that is important)
 local function BlockedBecause()
     local sv = QOL.SV()
     local C = QOL.CraftChecks
-    local enchanting = here.craft == CRAFTING_TYPE_ENCHANTING
-    if sv.deconNeedMeticulous and not enchanting then
+    -- 2026.12.13.15: enchanting tables are checked too (Meticulous Disassembly, Runestone Extraction);
+    -- at the assistant each item is checked against its own craft in Collect
+    if sv.deconNeedMeticulous then
         local why = C.MeticulousShort()
         if why then return why end
     end
-    if sv.deconNeedExtraction and here.craft and not enchanting then
+    if sv.deconNeedExtraction and here.craft then
         local maxed, why = C.ExtractionMaxed(here.craft)
         if not maxed then return why end
     end
     if sv.deconNeedRoom and not IsESOPlusSubscriber() then
         local free = GetNumBagFreeSlots(BAG_BACKPACK)
-        if free < C.FREE_SLOTS then return "only " .. free .. " free bag slots" end
+        if free < C.FREE_SLOTS then return "only " .. free .. " free bag slots", true end
     end
     return nil
 end
@@ -69,6 +82,7 @@ end
 local function Collect(left)
     local list = {}
     local skipCrafted = QOL.SV().deconSkipCrafted ~= false
+    local needExtraction = QOL.SV().deconNeedExtraction ~= false
     for _, bag in ipairs(Bags()) do
         for slot = 0, GetBagSize(bag) - 1 do
             if CanItemBeDeconstructed(bag, slot, here.craft)
@@ -78,6 +92,11 @@ local function Collect(left)
                 -- 2026.12.13.06: crafted gear stays out of auto deconstruct even when Select all takes it,
                 -- so items made for a writ are never deconstructed before they are handed in
                 if not reason and skipCrafted and IsItemLinkCrafted(GetItemLink(bag, slot)) then reason = "crafted" end
+                -- 2026.12.13.15: at the assistant, an item whose craft's extraction passive isn't maxed stays
+                if not reason and needExtraction and not here.craft then
+                    local c = QOL.CraftChecks.CraftOfItem(bag, slot)
+                    if c and not QOL.CraftChecks.ExtractionMaxed(c) then reason = "extraction" end
+                end
                 local quality = GetItemFunctionalQuality(bag, slot)
                 if not reason and quality > BestFor(QOL.ItemKind(bag, slot)) then reason = "quality" end
                 if reason then
@@ -103,13 +122,26 @@ local function CountText(counts)
     return items, table.concat(parts, ", ")
 end
 
+local function LeftSuffix(left)
+    local leftText = QOL.LeftOutText(left or {})
+    if leftText == "" then return "" end
+    return " Left out: " .. leftText .. "."
+end
+
 local function Report()
-    if not run or run.done == 0 then return end
+    if not run then return end
+    local kept = ""
+    if run.kept and run.kept > 0 then kept = " Kept " .. run.kept .. " you unticked." end
+    if run.done == 0 then
+        if run.busySince and not run.stopped then
+            Skipped("Auto deconstruct didn't run: you left while the station was still crafting.")
+            return
+        end
+        if not run.stopped then Ran("Auto deconstruct ran: nothing was deconstructed." .. kept .. LeftSuffix(run.left)) end
+        return
+    end
     local items, split = CountText(run.counts)
-    local text = "Auto deconstruct: " .. items .. " (" .. split .. ")."
-    local leftText = QOL.LeftOutText(run.left)
-    if leftText ~= "" then text = text .. " Left out: " .. leftText .. "." end
-    Say(text, "minor")
+    Ran("Auto deconstruct ran: " .. items .. " (" .. split .. ")." .. kept .. LeftSuffix(run.left))
 end
 
 local function Finish()
@@ -119,11 +151,21 @@ local function Finish()
 end
 
 -- One batch: as much as the game takes in one go. Returns true when a batch was sent.
+-- 2026.12.13.15: "busy" while crafting is still going (was false, which ended the run with
+-- "nothing was deconstructed" right after a writ finished).
 local function NextBatch()
-    if not here or not run or ZO_CraftingUtils_IsPerformingCraftProcess() then return false end
+    if not here or not run then return false end
+    if QOL.CraftChecks.CraftBusy() then return "busy" end
     if QOL.SV().deconNeedRoom and not IsESOPlusSubscriber()
         and GetNumBagFreeSlots(BAG_BACKPACK) < QOL.CraftChecks.FREE_SLOTS then
-        Say("Auto deconstruct stopped: only " .. GetNumBagFreeSlots(BAG_BACKPACK) .. " free bag slots.", "imp")
+        run.stopped = true
+        local free = GetNumBagFreeSlots(BAG_BACKPACK)
+        local b = run.batches or 0
+        if b == 0 then
+            DidNot("Auto deconstruct didn't run: only " .. free .. " free bag slots.")
+        else
+            DidNot("Auto deconstruct stopped after " .. b .. (b == 1 and " batch" or " batches") .. ": only " .. free .. " free bag slots.")
+        end
         return false
     end
     local list = Collect(nil)
@@ -143,24 +185,59 @@ local function NextBatch()
             break
         end
     end
-    if any then SendDeconstructMessage() end
+    if any then
+        SendDeconstructMessage()
+        run.batches = (run.batches or 0) + 1
+    end
     return any
+end
+
+-- 2026.12.13.15: one step at a time; a newer Schedule replaces an older one, so crafts from
+-- other addons can't start a second chain. While crafting is busy it tries again every half second.
+local tick = 0
+local Schedule
+local function Step()
+    if not run then return end
+    local C = QOL.CraftChecks
+    local r = NextBatch()
+    if r == "busy" then
+        local now = GetGameTimeMilliseconds()
+        run.busySince = run.busySince or now
+        if now - run.busySince < C.BUSY_GIVE_UP_MS then
+            Schedule(C.BUSY_RETRY_MS)
+            return
+        end
+        run.stopped = true
+        local b = run.batches or 0
+        if b == 0 then
+            DidNot("Auto deconstruct didn't run: the station was still crafting after 30 seconds. Open it again to try.")
+        else
+            DidNot("Auto deconstruct stopped after " .. b .. (b == 1 and " batch" or " batches") .. ": the station was still crafting after 30 seconds.")
+        end
+        Finish()
+        return
+    end
+    run.busySince = nil
+    if not r then Finish() end
+end
+Schedule = function(ms)
+    tick = tick + 1
+    local mine = tick
+    zo_callLater(function() if mine == tick then Step() end end, ms)
 end
 
 local function OnCraftCompleted()
     -- a moment for the bag to update before the next batch is collected
-    zo_callLater(function()
-        if not NextBatch() then Finish() end
-    end, 300)
+    Schedule(300)
 end
 
 -- `approved`: the keys of the items ticked in the pop-up (2026.12.13.09); nothing else is touched.
 -- nil when no pop-up was asked.
-local function Go(approved)
+local function Go(approved, kept)
     if not here then return end
-    run = { counts = {}, tried = {}, left = run and run.left or {}, done = 0, only = approved }
+    run = { counts = {}, tried = {}, left = run and run.left or {}, done = 0, only = approved, kept = kept, batches = 0 }
     EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_CRAFT_COMPLETED, OnCraftCompleted)
-    if not NextBatch() then Finish() end
+    Step()
 end
 
 ------------------------------------------------------------------------------
@@ -210,20 +287,31 @@ local function UpdateYes()
     pop.yes:SetEnabled(n > 0)
 end
 
-local function ClosePop(go)
+-- `left`: true when the station closed with the pop-up still open
+local function ClosePop(go, left)
     if not pop or pop.win:IsHidden() then return end
     ClearTooltip(ItemTooltip)
     pop.win:SetHidden(true)
     if go then
-        local approved = {}
+        local approved, kept = {}, 0
         for i, item in ipairs(pop.list) do
-            if ZO_CheckButton_IsChecked(pop.rows[i].check) then approved[KeyOf(item.bag, item.slot)] = true end
+            if ZO_CheckButton_IsChecked(pop.rows[i].check) then
+                approved[KeyOf(item.bag, item.slot)] = true
+            else
+                kept = kept + 1
+            end
         end
         pop.list = {}
-        Go(approved)
+        Go(approved, kept)
     else
+        local n = #pop.list
         pop.list = {}
         run = nil
+        if left then
+            Skipped("Auto deconstruct didn't run: you left before answering the pop-up.")
+        else
+            Skipped("Auto deconstruct didn't run: you chose Not now (" .. (n == 1 and "1 item" or (n .. " items")) .. " kept).")
+        end
     end
 end
 
@@ -358,7 +446,10 @@ local function Ask(list)
         for _, item in ipairs(list) do counts[item.quality] = (counts[item.quality] or 0) + 1 end
         local items, split = CountText(counts)
         QOL.Theme.Confirm("Auto deconstruct", "Deconstruct " .. items .. "? " .. split .. ".", "Deconstruct",
-            function() Go(nil) end, function() run = nil end, "danger")
+            function() Go(nil) end, function()
+                run = nil
+                Skipped("Auto deconstruct didn't run: you chose Not now (" .. items .. " kept).")
+            end, "danger")
         return
     end
     if not pop then BuildPop() end
@@ -409,19 +500,28 @@ local function Start()
     if not here then return end
     -- 2026.12.13.06: a writ for this station goes first; auto deconstruct starts once its items are made
     -- (not at a deconstruction assistant, where nothing is crafted)
-    if here.craft and QOL.CraftChecks.WhenWritDone("decon", here.craft, Start) then
-        local name = QOL.CraftChecks.CRAFT_NAMES[here.craft] or "enchanting"
-        Say("Auto deconstruct waiting: your " .. name .. " writ isn't crafted yet. It starts when it is.", "minor")
-        return
-    end
-    local reason = BlockedBecause()
+    -- 2026.12.13.14: the checks come first, then the writ wait (only "craft this" steps count)
+    local reason, room = BlockedBecause()
     if reason then
-        Say("Auto deconstruct blocked: " .. reason .. ".", "imp")
+        writWaitingDecon = false
+        local line = "Auto deconstruct didn't run: " .. reason .. "."
+        if room then DidNot(line) else Skipped(line) end
         return
     end
+    local step = here.craft and QOL.CraftChecks.HasWrit(here.craft)
+    if step and QOL.CraftChecks.WhenWritDone("decon", here.craft, Start) then
+        local name = QOL.CraftChecks.CRAFT_NAMES[here.craft] or "enchanting"
+        writWaitingDecon = true
+        Waiting("Auto deconstruct waiting: your " .. name .. " writ still needs \"" .. step .. "\". It starts once that's made.")
+        return
+    end
+    writWaitingDecon = false
     local left = {}
     local list = Collect(left)
-    if #list == 0 then return end
+    if #list == 0 then
+        Ran("Auto deconstruct ran: nothing to deconstruct." .. LeftSuffix(left))
+        return
+    end
     run = { counts = {}, tried = {}, left = left, done = 0 }
     if QOL.SV().deconAsk ~= false then
         Ask(list)
@@ -435,17 +535,24 @@ function QOL.AutoDeconAfterRefine()
     if waitingForRefine then zo_callLater(Start, 300) end
 end
 
-local function Ticked(craftType, assistant)
+-- nil at a station with nothing to deconstruct (alchemy, cooking...), else whether it is ticked
+local function StationTicked(craftType, assistant)
     local sv = QOL.SV()
     if assistant then return sv.atAssistant ~= false end
     if craftType == CRAFTING_TYPE_ENCHANTING then return sv.atEnchanting ~= false end
     local field = SMITHING[craftType]
-    return field ~= nil and sv[field] ~= false
+    if field == nil then return nil end
+    return sv[field] ~= false
 end
 
 local function OnStationOpened(_, craftType, _, craftMode)
     local assistant = ZO_Smithing_IsUniversalDeconstructionCraftingMode(craftMode)
-    if not Ticked(craftType, assistant) then return end
+    local ticked = StationTicked(craftType, assistant)
+    if ticked == nil then return end
+    if not ticked then
+        Skipped("Auto deconstruct didn't run: this station is unticked under Show the buttons at.")
+        return
+    end
     here = { craft = (not assistant) and craftType or nil }
     run = nil
     -- after the station's own screens are up, and after auto refine has started
@@ -453,6 +560,8 @@ local function OnStationOpened(_, craftType, _, craftMode)
         if not here then return end
         if QOL.AutoRefineBusy and QOL.AutoRefineBusy() then
             waitingForRefine = true
+            refineOnWrit = QOL.AutoRefineWritWaiting()
+            Waiting("Auto deconstruct waiting: auto refine goes first.")
         else
             Start()
         end
@@ -460,10 +569,19 @@ local function OnStationOpened(_, craftType, _, craftMode)
 end
 
 local function OnStationClosed()
-    if pop then ClosePop(false) end
+    if pop then ClosePop(false, true) end
+    if here and (waitingForRefine or writWaitingDecon) then
+        if writWaitingDecon or refineOnWrit then
+            Skipped("Auto deconstruct didn't run: you left before your writ was crafted.")
+        else
+            Skipped("Auto deconstruct didn't run: you left while auto refine was still going.")
+        end
+    end
+    writWaitingDecon, refineOnWrit = false, false
     here = nil
     waitingForRefine = false
     QOL.CraftChecks.StopWritWait("decon")
+    tick = tick + 1   -- drops any step still scheduled
     if run then Finish() end
 end
 

@@ -32,13 +32,20 @@
 --   GroupFrames.lua  group frames (tanks, healers, damage; trials in two columns) and group companions
 --   ResourceBars.lua your health, magicka and stamina with numbers and percent, name, CP and progress
 --   SidePanel.lua  side panel: assistant (by kind), companion, role, normal/veteran
+--   2026.12.14.14, ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only):
+--   QuestTracker.lua  hide the quest tracker in trials
+--   Rapport.lua    a chat line when your companion's rapport changes
+--   GearCheck.lua  gear check on arrival: empty slots, set pieces, mundus, armor weight for your role
+--   QuickPicker.lua  a clickable box for each slot of the quickslot wheel
+--   BossTimer.lua  overland boss respawn timers
+--   (bonus containers opened as they land: Automation.lua)
 
 FurysQualityOfLife = {}
 local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.13.09"
+QOL.version = "2026.12.14.14"
 
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.
@@ -165,6 +172,10 @@ local defaults = {
     barKeys = false,           -- key labels under the bottom row
     barUltPoints = false,      -- your ultimate points, once beside both ultimates
     barUltCost = false,        -- each ultimate's cost on it
+    barStyles = false,         -- 2026.12.14.06: the icon of the skill style you equipped
+    barToggles = false,        -- 2026.12.14.06: a gold frame on toggles that are on
+    barUltLoop = false,        -- 2026.12.14.07: the game's green loop on a ready ultimate
+    barTimerLook = "current",  -- 2026.12.14.06: Timer look (current, bright, big, corner)
     barScale = 100,
     barMove = false,
     barX = 0,
@@ -302,6 +313,8 @@ local defaults = {
     surveysAlertWhen = "last", surveysAlertScreen = false, surveysAlertSound = false,
     surveysSound = "NEW_NOTIFICATION", surveysX = 0, surveysY = -200,
     -- 2026.12.08.23: Leads window (Leads.lua); the window's own picks are remembered as you make them
+    -- 2026.12.13.10: Auto invite window (AutoInvite.lua; the settings themselves are LibFury's)
+    autoInvite = false,
     leads = false, leadsShow = "find", leadsZone = "", leadsObvious = false, leadsLore = false, leadsOnce = false,
     leadsSort = "name", leadsSortUp = true,
     -- 2026.12.11.05: Chat windows (ChatWindows.lua). Positions (chatWinSpots) and history
@@ -310,7 +323,37 @@ local defaults = {
     chatWinTabs = { "", "", "" },   -- the chat tab each window copies ("" = none)
     chatWinFade = true,        -- fade like the game's chat when the mouse is away
     chatWinLock = false,       -- no moving or resizing
-    chatWinHours = 3,          -- hours of history to keep (0 = none); 500 lines at most per tab
+    chatWinHours = 3,          -- hours of history to keep (0 = none); 1,000 lines at most per tab
+
+    -- 2026.12.14.14: ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only)
+    bonusOpen = false,         -- open bonus containers as they land (Containers box)
+    bonusCrow = true, bonusMirri = true, bonusPelinal = true, bonusToxin = true,
+    bonusGunny = true, bonusBounty = true, bonusParcel = true,   -- which ones (all ticked)
+    trackerHide = false,       -- hide the quest tracker in trials
+    trackerDungeons = false,   -- ...and in group dungeons and arenas
+    rapportLines = false,      -- a chat line when companion rapport changes
+    rapportTotal = true,       -- ...with the new total and level
+    gearCheck = false,         -- gear check on arriving in a group dungeon, trial or arena
+    gearOnQueue = true,        -- ...and when the queue pops (chat and a flash)
+    gearEmpty = true,          -- what it checks: empty slots
+    gearSets = true,           -- sets short or over
+    gearOneMonster = false,    -- one piece of a 2-piece set (monster) is fine
+    gearMundus = true,         -- no mundus stone
+    gearWeight = false,        -- armor weight for my role (its own option, Albert 2026-12-14)
+    gearPopup = true,          -- as a pop-up (unticked: chat lines)
+    quickPicker = false,       -- quickslot picker: a box for each slot of the wheel
+    quickDirection = "down",   -- "down" (up and down) or "across" (side by side)
+    quickSize = 40,
+    quickHideEmpty = true,     -- hide empty wheel slots
+    quickInstances = false,    -- only in group dungeons, trials and arenas
+    quickMove = false,
+    bossTimer = false,         -- overland boss respawn timer window
+    bossDelves = false,        -- delve and public dungeon bosses too
+    bossWarnSec = 30,          -- warn this many seconds before one is back (0 = no warning)
+    bossSound = "NEW_NOTIFICATION",
+    bossOnlyRunning = true,    -- only show the window while a timer runs
+    bossMove = false,
+    -- quickX/quickY, bossX/bossY: saved places, none until moved; bossTimes: the timers
 }
 
 local sv
@@ -361,23 +404,29 @@ local START_SECTIONS = {
       lines = {
           "Its own switch: when you open a deconstruct screen that is ticked, everything Select all would pick from your bag is deconstructed for you, and a chat line says what went.",
           "A pop-up asks first, listing each item by name with its type, trait and set; untick any to keep them (you can turn the pop-up off). It has its own best quality, Fine (green) to begin with, and never goes above Select all's. Crafted gear is always left out (you can turn that off), so items made for a writ survive. Your bank too, if you turn that on.",
-          "It waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, your bag has room (each check can be turned off). A writ for that craft always goes first: it waits until the writ's items are made; when a check stops it, one chat line says which. If you have an addon that does this, turn it off so they don't conflict.",
+          "It waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, your bag has room (each check can be turned off). A writ for that craft always goes first: it waits until the writ's items are made; when a check stops it, a chat line says which; every visit ends with a line saying whether it ran. If you have an addon that does this, turn it off so they don't conflict.",
       } },
     { box = "Refine all",
       lines = {
           "A Refine all button on the Refine tab of blacksmithing, clothing, woodworking and jewelry stations. One click puts every raw material you have 10 or more of into the slot, so one press of Refine does them all.",
           "It only selects: nothing is refined until you press Refine yourself. Items you locked are left out. Select none, right under it, empties the slot again.",
-          "Auto refine (its own switch): when you open one of those stations, the raw materials of that craft are refined for you and a chat line says what. It waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, your bag has room (each check can be turned off). A writ for that craft always goes first: it waits until the writ's items are made; when a check stops it, one chat line says which. If you have an addon that does this, turn it off so they don't conflict.",
+          "Auto refine (its own switch): when you open one of those stations, the raw materials of that craft are refined for you and a chat line says what. It waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, your bag has room (each check can be turned off). A writ for that craft always goes first: it waits until the writ's items are made; when a check stops it, a chat line says which; every visit ends with a line saying whether it ran. If you have an addon that does this, turn it off so they don't conflict.",
+      } },
+    { box = "Auto invite",
+      lines = {
+          "Invite by code: anyone who types your code in a chat you listen in (your guilds, and public chat if you tick it), or whispers it to you, gets a group invite while you lead the group or are solo.",
+          "Fill to says how far it goes: Dynamic group keeps the group full (it pauses while full and starts again when someone leaves), or IA, Group or Trial fill to 2, 4 or 12 and turn it off. Kick offline members opens the spot of anyone offline too long.",
+          "It starts turned off at every login and turns off when you leave the group. If you also use Fury's Guild Toolset, its Auto invite tab is the same thing: one setting for both. /fautoinvite or a key opens it.",
       } },
     { box = "Leads",
       lines = {
           "A window with every antiquity lead: zone, where to find the lead, codex entries still missing, times dug, type, and when the leads you hold run out. Show what you can still find, what you hold, never dug or missing lore; one zone or all; show only the types you pick; hide treasure, finished lore and one-time leads you already dug. Click a heading to sort.",
-          "/qol leads or a key opens it.",
+          "/fqol leads or a key opens it.",
       } },
     { box = "Survey maps",
       lines = {
           "A small list on screen of every zone you hold survey reports or treasure maps for (kinds of survey - survey reports / treasure maps), in your own line format. Your bag to begin with; the bank and your other characters are switches of their own.",
-          "At a survey spot: a node counter (of 6), how many reports for that spot are left, and an alert on your last one. /qol surveys or a key hides and shows it.",
+          "At a survey spot: a node counter (of 6), how many reports for that spot are left, and an alert on your last one. /fqol surveys or a key hides and shows it.",
           "Needs the game in English.",
       } },
     { box = "Fishing", title = "Bite alert",
@@ -399,7 +448,7 @@ local START_SECTIONS = {
       } },
     { box = "Fishing", title = "Fillet all and Auto fillet",
       lines = {
-          "Fillet all: a button on the inventory screen, under your weapons, that fillets every fish in your bag, one after another. The number on it says how many fish you have. Press it again to stop. Also /qol fillet and a key you can bind.",
+          "Fillet all: a button on the inventory screen, under your weapons, that fillets every fish in your bag, one after another. The number on it says how many fish you have. Press it again to stop. Also /fqol fillet and a key you can bind.",
           "Auto fillet (its own switch): each fish is filleted as it lands in your bag, no button needed. It waits until you stop fishing and are out of combat.",
           "Both stop when your bag gets down to the free slots set in Containers, and skip locked fish.",
       } },
@@ -412,7 +461,7 @@ local START_SECTIONS = {
     { box = "Armor lock",
       lines = {
           "One click puts the game's own lock on every piece of gear the character has on, both weapon bars included. A locked item can't be deconstructed, sold, traded or destroyed, and Select all never picks it up.",
-          "Unlock what I'm wearing takes the locks off again. Both are buttons in the settings, /qol lock and /qol unlock, and keys you can bind.",
+          "Unlock what I'm wearing takes the locks off again. Both are buttons in the settings, /fqol lock and /fqol unlock, and keys you can bind.",
           "Turn on \"Buttons on the inventory screen\" in the settings and both buttons also sit under your weapons on the left of the inventory screen.",
           "It locks what is worn at that moment. After you change gear, click it again.",
       } },
@@ -420,13 +469,13 @@ local START_SECTIONS = {
       lines = {
           "Puts the normal and veteran dungeon lists of the Dungeon Finder in A to Z order, by the game's own names, so it works in every language. Random dungeon stays at the top.",
           "Its own switch shows dungeons that come with a DLC or chapter in gold.",
-          "Another switch adds \"(daily)\" after today's three Undaunted pledges, so you can see them before you pick them up. /qol pledges says today's and tomorrow's in chat.",
+          "Another switch adds \"(daily)\" after today's three Undaunted pledges, so you can see them before you pick them up. /fqol pledges says today's and tomorrow's in chat.",
       } },
     { box = "Stickerbook queue",
       lines = {
           "Adds a Stickerbook queue drop-down beside the filter of the Dungeon Finder's dungeon list (Group menu > Dungeon Finder > Specific Dungeon). Pick one or more lists and the dungeons they cover get ticked. You press Join yourself.",
           "The lists: missing set pieces (normal), missing monster helms (veteran), dungeon quests not done (normal or veteran), and today's pledges, normal or veteran.",
-          "It reads the game's own Set Collection, finished quests, so new dungeons count without an update; today's pledges come from the pledge calendar. /qol stickerdebug shows what it finds for each dungeon.",
+          "It reads the game's own Set Collection, finished quests, so new dungeons count without an update; today's pledges come from the pledge calendar. /fqol stickerdebug shows what it finds for each dungeon.",
           "Only the group leader, or you alone, can pick dungeons.",
       } },
     { box = "Cloudrest bar swap",
@@ -439,7 +488,7 @@ local START_SECTIONS = {
           "The game's own combat log writes every hit, heal and buff to Documents\\Elder Scrolls Online\\live\\Logs\\Encounter.log, for combat log websites.",
           "Pick the places in the settings: group dungeons, trials, arenas, the Endless Archive, houses, battlegrounds, Cyrodiil, Imperial City. The log turns on when you arrive and off again when you leave. A log you started yourself is left alone.",
           "Group dungeons, trials and arenas each have a normal or veteran choice: both, veteran only, or normal only. \"When you arrive\" turns it on automatically or asks each time with a small pop-up.",
-          "A LOG marker on screen (its own switch) shows while it records. /qol log and a key turn it on or off by hand.",
+          "A LOG marker on screen (its own switch) shows while it records. /fqol log and a key turn it on or off by hand.",
           "The file grows fast, hundreds of MB over an evening of trials. Delete old logs now and then.",
       } },
     { box = "Group @names",
@@ -483,9 +532,12 @@ local START_SECTIONS = {
       } },
     { box = "Side panel",
       lines = {
-          "A small upright bar of four buttons on the game screen. Assistant: click it for a menu of the kinds you own (banker, merchant, ragpicker for deconstruction, armorer, smuggler) and pick one to summon it. Which banker, merchant and so on comes is picked in the settings, or else the first one you own.",
+          "A small upright bar of six buttons on the game screen, A to Z. Assistant: click it for a menu of the kinds you own (banker, merchant, ragpicker for deconstruction, armorer, smuggler) and pick one to summon it. Which banker, merchant and so on comes is picked in the settings, or else the first one you own.",
           "Companion: click it for a menu of the companions you own. Both show the one you have out, and picking that one again sends it away.",
-          "Role shows your group finder role; click it to pick another. Difficulty shows normal or veteran; click to switch (when you are allowed to: solo, or as group leader, and not inside a dungeon).",
+          "Difficulty shows normal or veteran; click to switch (when you are allowed to: solo, or as group leader, and not inside a dungeon).",
+          "Emotes: click it for your favorite emotes, A to Z, and All emotes, which opens the game's Emotes window. Right-click an emote there and pick Add to side panel favorites; right-click a favorite in the menu to take it off.",
+          "Role shows your group finder role; click it to pick another.",
+          "Tools: click it for a menu of the tools you own from Collections > Tools (like the Antiquarian's Eye), A to Z. Pick one to use it.",
           "The buttons need the mouse cursor (the game's show-cursor key). Every button has a hover tip. Move the bar with Move my windows in the settings.",
       } },
     { box = "Crux counter",
@@ -521,7 +573,7 @@ local START_SECTIONS = {
     { box = "Food",
       lines = {
           "Auto eat: eat a food yourself, and when its buff has 5 minutes or less left (you pick how many) or runs out, the same food is eaten again for you. Eat a different food and it follows that one. It never picks a food for you: with no food buff, it reminds you to eat, 3 times at most after each load screen.",
-          "With Instances only, it forgets your food when you leave the dungeon or trial, so each run starts fresh. A chat line says what it ate, or that the food ran out. /qol fooddebug lists your food buff, the one Auto eat keeps up, and what each food in your bag gives. Experience drinks such as Psijic Ambrosia are never counted as food: Auto eat leaves them alone.",
+          "With Instances only, it forgets your food when you leave the dungeon or trial, so each run starts fresh. A chat line says what it ate, or that the food ran out. /fqol fooddebug lists your food buff, the one Auto eat keeps up, and what each food in your bag gives. Experience drinks such as Psijic Ambrosia are never counted as food: Auto eat leaves them alone.",
           "Addons can only use items outside combat, so it never eats in a fight or while dead: it eats as soon as the fight is over.",
           "\"Where\" picks group dungeons, trials, arenas, the Endless Archive and battlegrounds only, or everywhere.",
           "No food warning: when you arrive in a dungeon, trial, arena, the Endless Archive or a battleground without a food or drink buff, \"No food buff!\" flashes for a second with a sound, and a chat line says so. It comes back every 3 minutes (you pick how often, or only once), 3 times at most after each load screen, until you eat, never in a fight.",
@@ -555,7 +607,7 @@ local START_SECTIONS = {
           "Ordinary filled soul gems go first: the smallest one that fills the weapon. \"Crown soul gems first\" uses Crown soul gems (from the Crown Store, crown crates and rewards) before the ordinary ones; otherwise they are used only when the ordinary ones are gone.",
           "It waits while you are in combat or dead, and charges as soon as the fight is over.",
           "\"Where\" picks group dungeons, trials, arenas, the Endless Archive and battlegrounds only (to begin with), or everywhere. Turning it on outside those places says so in chat.",
-          "/qol chargedebug lists your weapons' charge, the soul gems in your bag and why it did or didn't charge.",
+          "/fqol chargedebug lists your weapons' charge, the soul gems in your bag and why it did or didn't charge.",
           "Out of soul gems warning: when a weapon needs a charge and you have no filled soul gems, or you arrive in one of those places with enchanted weapons and no filled soul gems at all, \"Out of soul gems!\" flashes for a second with a sound, and a chat line says so.",
       } },
     { box = "Dismiss pets and companions",
@@ -617,7 +669,36 @@ local START_SECTIONS = {
       lines = {
           "A button on the inventory screen, under your weapons (and under the lock buttons if those are on). Open all opens every container in your bag, one after another, and takes what is inside. The number on the button says how many are in your bag.",
           "Press it again to stop. It stops by itself in combat, when your bag has 5 free slots or fewer (you pick the number), or when an item doesn't open. Locked items are skipped. One chat line at the end says what was done.",
-          "Also /qol openall and a key you can bind. Addons can only use items outside combat. Fillet all and Auto fillet are in the Fishing box.",
+          "Also /fqol openall and a key you can bind. Addons can only use items outside combat. Fillet all and Auto fillet are in the Fishing box.",
+      } },
+    { box = "Containers", title = "Bonus containers",
+      lines = {
+          "Open bonus containers as they land (its own switch): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty and Zenithar's Delightful Parcels are opened about a second after they land in your bag. Each has its own tick.",
+          "Only out of combat, when you are not talking to anyone or using a station, and while your bag has more free slots than \"Stop when free bag slots drop to\". Locked ones are skipped. A chat line says what was opened. Needs the game in English.",
+      } },
+    { box = "Boss timer",
+      lines = {
+          "A small window lists the overland bosses you saw die in the zone you are in and counts down to when each one is back, about 5 minutes after the kill. A flash and a sound warn you before one is back (30 seconds to begin with). A row drops off 2 minutes after its boss is back up.",
+          "A death is seen when the boss's health bar at the top of the screen hits zero; bosses without that bar aren't timed. Delve and public dungeon bosses with their own tick. Times are for the copy of the zone you were in, so after changing groups they may be off. Placed with Move my windows.",
+      } },
+    { box = "Companion rapport",
+      lines = {
+          "One chat line each time your companion likes or dislikes something you did, for example \"Mirri liked that: rapport up 45 (1,250, Friendly).\" The new total and level are their own tick.",
+      } },
+    { box = "Gear check",
+      lines = {
+          "When you arrive in a group dungeon, trial or arena, one small pop-up lists anything about your gear that looks wrong: an empty slot, a set one piece short (4 of 5) or over (6 of 5), no mundus stone. When nothing is wrong, you see nothing.",
+          "Armor weight for my role (its own tick, off to begin with): as Tank it warns when fewer than 4 of your 7 armor pieces are heavy; as Damage or Healer when 4 or more are heavy (still in tank gear?), and otherwise it wants most pieces medium when Stamina is your highest, light when Magicka is.",
+          "Also when the queue pops (its own tick): then in chat with a short flash, since the ready check is on screen. It waits for the end of a fight. Check now, or /fqol gearcheck, checks wherever you are. The mundus check needs the game in English.",
+      } },
+    { box = "Quest tracker in trials",
+      lines = {
+          "Hides the quest tracker (top right) while you are in a trial, and with its own tick in group dungeons and arenas too. It comes back the moment you leave. Your tracked quest stays the same.",
+      } },
+    { box = "Quickslot picker",
+      lines = {
+          "Small boxes on the game screen, one for each slot of your quickslot wheel, with the item's icon and count. The current one has a violet frame. Click a box to make it your quickslot. It only picks it: you still use it with your own key.",
+          "Up and down or side by side, size, empty slots hidden, and only in group dungeons, trials and arenas are in its settings. Clicking needs the mouse cursor. Placed with Move my windows.",
       } },
     { box = "Chat windows",
       lines = {
@@ -634,8 +715,8 @@ local START_SECTIONS = {
       } },
     { box = "Overview", title = "Commands and keys",
       lines = {
-          "/qol opens or closes this window. /qol settings opens the game's settings page. /qol help lists the commands. /furyqol does the same if another addon uses /qol.",
-          "/qol log turns the combat log on or off. /qol openall and /qol fillet open your containers and fillet your fish. /qol bind binds your uncollected set pieces (it asks first). /qol styles lists the look saved with each armory build. /qol armorycheck says why a build does or doesn't count as the one you have on.",
+          "/fqol opens or closes this window. /fqol settings opens the game's settings page. /fqol help lists the commands. /furyqol does the same if another addon uses /fqol.",
+          "/fqol log turns the combat log on or off. /fqol gearcheck checks your gear now. /fqol openall and /fqol fillet open your containers and fillet your fish. /fqol bind binds your uncollected set pieces (it asks first). /fqol styles lists the look saved with each armory build. /fqol armorycheck says why a build does or doesn't count as the one you have on.",
           "Under Controls > Keybindings > Fury's Quality of Life you can give this window, Select all, Lock, Unlock, the combat log, Stickerbook bind, Open all, Fillet all and Leave group their own keys.",
           "The Select all buttons are part of the keyboard and mouse interface. In gamepad mode they are not added.",
       } },
@@ -681,27 +762,30 @@ end
 ------------------------------------------------------------------------------
 local function Help()
     Say(QOL.title .. " v" .. QOL.version .. " commands:")
-    Say("/qol  open or close the main window (what each feature does, and its settings)")
-    Say("/qol start  the Start here guide: the first setup, one step at a time")
-    Say("/qol settings  open the settings in the game's Settings > Addons")
-    Say("/qol select  Select all on the deconstruct screen you have open")
-    Say("/qol lock  lock everything you are wearing")
-    Say("/qol unlock  unlock everything you are wearing")
-    Say("/qol log  turn the combat log on or off")
-    Say("/qol bind  bind your uncollected set pieces (asks first)")
-    Say("/qol binddebug  your bind switches, and why each set piece in your bag would or wouldn't be bound")
-    Say("/qol openall  open every container in your bag")
-    Say("/qol fillet  fillet every fish in your bag")
-    Say("/qol styles  the look saved with each armory build")
-    Say("/qol armorycheck  why each armory build does or doesn't match what you have on")
-    Say("/qol fooddebug  your food buff and what each food in your bag gives")
-    Say("/qol chargedebug  your weapons' charge, your soul gems and why Auto charge did or didn't charge")
-    Say("/qol sackdebug  show each step of the heavy sack callout in chat")
-    Say("/qol surveys  show or hide the Survey maps list")
-    Say("/qol leads  open or close the Leads window")
-    Say("/qol pledges  today's and tomorrow's Undaunted pledges")
-    Say("/qol stickerdebug  what the Stickerbook queue finds for each dungeon")
-    Say("/qol help  this list")
+    Say("/fqol  open or close the main window (what each feature does, and its settings)")
+    Say("/fqol start  the Start here guide: the first setup, one step at a time")
+    Say("/fqol settings  open the settings in the game's Settings > Addons")
+    Say("/fqol select  Select all on the deconstruct screen you have open")
+    Say("/fqol lock  lock everything you are wearing")
+    Say("/fqol unlock  unlock everything you are wearing")
+    Say("/fqol log  turn the combat log on or off")
+    Say("/fqol bind  bind your uncollected set pieces (asks first)")
+    Say("/fqol binddebug  your bind switches, and why each set piece in your bag would or wouldn't be bound")
+    Say("/fqol openall  open every container in your bag")
+    Say("/fqol fillet  fillet every fish in your bag")
+    Say("/fqol styles  the look saved with each armory build")
+    Say("/fqol armorycheck  why each armory build does or doesn't match what you have on")
+    Say("/fqol gearcheck  check your gear now: empty slots, set pieces, mundus, armor weight")
+    Say("/fqol fooddebug  your food buff and what each food in your bag gives")
+    Say("/fqol chargedebug  your weapons' charge, your soul gems and why Auto charge did or didn't charge")
+    Say("/fqol writcheck  each step of your crafting writs, and which one auto refine and auto deconstruct wait for")
+    Say("/fqol sackdebug  show each step of the heavy sack callout in chat")
+    Say("/fqol surveys  show or hide the Survey maps list")
+    Say("/fqol leads  open or close the Leads window")
+    Say("/fautoinvite  open or close the Auto invite window (/fautoinvite on, /fautoinvite off)")
+    Say("/fqol pledges  today's and tomorrow's Undaunted pledges")
+    Say("/fqol stickerdebug  what the Stickerbook queue finds for each dungeon")
+    Say("/fqol help  this list")
 end
 
 local function Slash(args)
@@ -738,18 +822,24 @@ local function Slash(args)
         QOL.ArmoryCheck()
     elseif cmd == "chargedebug" then
         QOL.ChargeDebug()
+    elseif cmd == "writcheck" then
+        QOL.WritCheck()
     elseif cmd == "fooddebug" then
         QOL.FoodDebug()
     elseif cmd == "sackdebug" then
         QOL.SackDebug()
     elseif cmd == "leads" then
         QOL.ToggleLeads()
+    elseif cmd == "autoinvite" then
+        QOL.ToggleAutoInvite()
     elseif cmd == "surveys" then
         QOL.ToggleSurveys()
     elseif cmd == "pledges" then
         QOL.PledgesChat()
     elseif cmd == "stickerdebug" then
         QOL.StickerbookDebug()
+    elseif cmd == "gearcheck" then
+        QOL.GearCheckNow()
     elseif cmd == "fishdebug" then
         QOL.FishDebug()
     else
@@ -763,7 +853,7 @@ end
 local function OnPlayerActivated()
     EVENT_MANAGER:UnregisterForEvent(QOL.name, EVENT_PLAYER_ACTIVATED)
     -- 1.0.48: on a new install the first /qol opens the Start here walkthrough.
-    if QOL.Theme.Welcome(sv, "welcomed", "Welcome! Everything starts turned off. Type /qol: a short Start here guide walks you through what it can do.") then
+    if QOL.Theme.Welcome(sv, "welcomed", "Welcome! Everything starts turned off. Type /fqol: a short Start here guide walks you through what it can do.") then
         sv.walkthroughPending = true
     end
 end
@@ -830,9 +920,18 @@ local function OnAddOnLoaded(_, name)
     QOL.InitGroupFrames()
     QOL.InitResourceBars()
     QOL.InitSidePanel()
+    -- 2026.12.13.11: a game that was only reloaded (not restarted) after the update has not read
+    -- AutoInvite.lua yet; skip it then instead of stopping here (settings below must still load).
+    if QOL.InitAutoInvite then QOL.InitAutoInvite() end   -- 2026.12.13.10
+    -- 2026.12.14.14: ideas from Kyzderp's Derps
+    QOL.InitQuestTracker()
+    QOL.InitRapport()
+    QOL.InitGearCheck()
+    QOL.InitQuickPicker()
+    QOL.InitBossTimer()
     QOL.InitSettings()
 
-    QOL.Theme.Slash(Slash, "/furyqol", "/qol")   -- 2026.12.08.01: /qol only when it is free
+    QOL.Theme.Slash(Slash, "/furyqol", "/fqol", "/qol")   -- 2026.12.08.01: /qol only when it is free
     EVENT_MANAGER:RegisterForEvent(QOL.name, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
 end
 

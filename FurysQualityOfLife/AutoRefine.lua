@@ -17,6 +17,10 @@ local EXTRACTION = {
     [CRAFTING_TYPE_JEWELRYCRAFTING] = { bonus = NON_COMBAT_BONUS_JEWELRYCRAFTING_EXTRACT_LEVEL, ability = 103645 },
 }
 local EXTRACTION_MAX = 4
+-- 2026.12.13.15: enchanting's extraction passive (Runestone Extraction) has 3 ranks
+local ENCHANT_EXTRACTION = { bonus = NON_COMBAT_BONUS_ENCHANTING_DECONSTRUCTION_UPGRADE, ability = 46769, max = 3 }
+local BUSY_RETRY_MS = 500
+local BUSY_GIVE_UP_MS = 30000
 
 local CRAFT_NAMES = {
     [CRAFTING_TYPE_BLACKSMITHING] = "blacksmithing",
@@ -30,10 +34,20 @@ local FREE_SLOTS = 5
 local craft = nil        -- the craft of the station open now, nil when none
 local refined = nil      -- what this visit refined: link -> count, in order
 local order = nil
+local batches, stopped = 0, false
 
 local function Say(text, kind)
     QOL.Msg(text, "refine", kind)
 end
+
+-- 2026.12.13.12 (Albert: say if it ran and, if not, why): every visit ends with a colored line.
+-- Green = ran, yellow = waiting, red = didn't run (important, so chat levels and pop-ups apply).
+local function Ran(text) Say("|c5EE6A0" .. text .. "|r", "minor") end
+local function Waiting(text) Say("|cE8C66B" .. text .. "|r", "minor") end
+local function DidNot(text) Say("|cFF8A8A" .. text .. "|r", "imp") end
+-- 2026.12.13.19 (Albert: Important = you need to act or something broke): red too, but informational
+-- when it didn't run because of your own setting or choice (passive not maxed, Not now, you left)
+local function Skipped(text) Say("|cFF8A8A" .. text .. "|r", "minor") end
 
 -- 2026.12.13.05: shared with auto deconstruct
 -- 2026.12.13.08 (Albert): Meticulous Disassembly is a passive Craft star, not a slottable one, so the
@@ -45,24 +59,57 @@ local function MeticulousShort()
     return zo_strformat("<<1>>", GetChampionSkillName(METICULOUS_DISASSEMBLY)) .. " is not maxed (" .. spent .. " of " .. most .. " points)"
 end
 
--- true while a crafting writ in the journal still has something to make at this craft's station
--- (2026.12.13.06: a finished "craft this" step no longer counts, so the wait ends once it is made)
+-- 2026.12.13.14 (Albert: never wait for a hand-in, writs are turned in elsewhere): only a "craft
+-- this" step counts. The delivery step that follows is tied to the same craft, so it kept the wait
+-- going until the writ was handed in.
+local CRAFT_STEPS = {
+    [QUEST_CONDITION_TYPE_CRAFT_ITEM] = true,
+    [QUEST_CONDITION_TYPE_CRAFT_RANDOM_WRIT_ITEM] = true,
+}
+
+-- What one writ step is: its text, whether it is done, its craft, and whether it holds the wait.
+local function WritStep(quest, condition, craftType)
+    local text, _, _, _, isComplete, _, _, conditionType = GetJournalQuestConditionInfo(quest, 1, condition, false)
+    local _, _, writCraft = GetQuestConditionMasterWritInfo(quest, 1, condition)
+    if not writCraft then
+        _, _, writCraft = GetQuestConditionItemInfo(quest, 1, condition)
+    end
+    local counts = not isComplete and CRAFT_STEPS[conditionType] == true and writCraft == craftType
+    return zo_strformat("<<1>>", text), isComplete, writCraft, conditionType, counts
+end
+
+-- The text of a "craft this" step for this craft that is not made yet, or nil when there is none.
 local function HasWrit(craftType)
     for quest = 1, GetNumJournalQuests() do
         if GetJournalQuestType(quest) == QUEST_TYPE_CRAFTING then
             for condition = 1, GetJournalQuestNumConditions(quest, 1) do
-                local _, _, _, isComplete = GetJournalQuestConditionValues(quest, 1, condition)
-                if not isComplete then
-                    local _, _, writCraft = GetQuestConditionMasterWritInfo(quest, 1, condition)
-                    if not writCraft then
-                        _, _, writCraft = GetQuestConditionItemInfo(quest, 1, condition)
-                    end
-                    if writCraft == craftType then return true end
-                end
+                local text, _, _, _, counts = WritStep(quest, condition, craftType)
+                if counts then return text end
             end
         end
     end
-    return false
+    return nil
+end
+
+-- /qol writcheck: every step of every crafting writ, and whether it holds auto refine and auto
+-- deconstruct at the station open now (or at no station).
+function QOL.WritCheck()
+    local here = GetCraftingInteractionType()
+    local any = false
+    for quest = 1, GetNumJournalQuests() do
+        if GetJournalQuestType(quest) == QUEST_TYPE_CRAFTING then
+            any = true
+            QOL.Msg(zo_strformat("<<1>>", GetJournalQuestName(quest)) .. ":")
+            for condition = 1, GetJournalQuestNumConditions(quest, 1) do
+                local text, isComplete, writCraft, conditionType, counts = WritStep(quest, condition, here)
+                local craftName = CRAFT_NAMES[writCraft] or (writCraft == CRAFTING_TYPE_ENCHANTING and "enchanting") or tostring(writCraft)
+                QOL.Msg("  " .. text .. " | " .. (isComplete and "done" or "not done") .. ", craft " .. craftName
+                    .. ", step type " .. tostring(conditionType) .. (CRAFT_STEPS[conditionType] and " (craft step)" or " (not a craft step)")
+                    .. (counts and " | WAITS here" or ""))
+            end
+        end
+    end
+    if not any then QOL.Msg("No crafting writs in your journal.") end
 end
 
 -- 2026.12.13.06 (Albert: wait for the writ, don't skip): `fn` runs once the writ items for this
@@ -104,12 +151,36 @@ local function StopWritWait(key)
 end
 
 local function ExtractionMaxed(craftType)
-    local extraction = EXTRACTION[craftType]
-    if not extraction or GetNonCombatBonus(extraction.bonus) >= EXTRACTION_MAX then return true end
+    local extraction, max = EXTRACTION[craftType], EXTRACTION_MAX
+    if craftType == CRAFTING_TYPE_ENCHANTING then extraction, max = ENCHANT_EXTRACTION, ENCHANT_EXTRACTION.max end
+    if not extraction or GetNonCombatBonus(extraction.bonus) >= max then return true end
     return false, zo_strformat("<<1>> (extraction) is not maxed", GetAbilityName(extraction.ability))
 end
 
+-- 2026.12.13.15: true while the game, or the crafting library a writ crafter uses, is still
+-- crafting. Starting then gets nothing done, so auto refine and deconstruct wait for it.
+local function CraftBusy()
+    if ZO_CraftingUtils_IsPerformingCraftProcess() then return true end
+    local llc = LibLazyCrafting
+    return type(llc) == "table" and type(llc.IsPerformingCraftProcess) == "function"
+        and llc:IsPerformingCraftProcess() == true
+end
+
+-- 2026.12.13.15: which craft deconstructs this item (the assistant takes all of them)
+local DECON_CRAFTS = { CRAFTING_TYPE_BLACKSMITHING, CRAFTING_TYPE_CLOTHIER, CRAFTING_TYPE_WOODWORKING,
+    CRAFTING_TYPE_JEWELRYCRAFTING, CRAFTING_TYPE_ENCHANTING }
+local function CraftOfItem(bag, slot)
+    for _, c in ipairs(DECON_CRAFTS) do
+        if CanItemBeDeconstructed(bag, slot, c) then return c end
+    end
+    return nil
+end
+
 QOL.CraftChecks = {
+    CraftBusy = CraftBusy,
+    CraftOfItem = CraftOfItem,
+    BUSY_RETRY_MS = BUSY_RETRY_MS,
+    BUSY_GIVE_UP_MS = BUSY_GIVE_UP_MS,
     MeticulousShort = MeticulousShort,
     HasWrit = HasWrit,
     WhenWritDone = WhenWritDone,
@@ -119,7 +190,8 @@ QOL.CraftChecks = {
     FREE_SLOTS = FREE_SLOTS,
 }
 
--- nil when auto refine may run here, else the reason for the "blocked" line
+-- nil when auto refine may run here, else the reason for the "blocked" line (and true when the
+-- reason is bag room, the one that is important)
 local function BlockedBecause(craftType)
     local sv = QOL.SV()
     if sv.refineNeedMeticulous then
@@ -133,7 +205,7 @@ local function BlockedBecause(craftType)
     if sv.refineNeedRoom and not IsESOPlusSubscriber() then
         local free = GetNumBagFreeSlots(BAG_BACKPACK)
         if free < FREE_SLOTS then
-            return "only " .. free .. " free bag slots"
+            return "only " .. free .. " free bag slots", true
         end
     end
     return nil
@@ -169,18 +241,30 @@ local function Collect()
 end
 
 local function Report()
-    if not order or #order == 0 then return end
+    if not order then return end
+    if #order == 0 then
+        if not stopped then Ran("Auto refine ran: nothing to refine (no raw material with 10 or more).") end
+        return
+    end
     local parts = {}
     for _, link in ipairs(order) do parts[#parts + 1] = link .. " x" .. refined[link] end
-    Say("Auto refine: " .. table.concat(parts, ", ") .. ".", "minor")
+    Ran("Auto refine ran: " .. table.concat(parts, ", ") .. ".")
 end
 
--- One batch: as much as the game takes in one go. Returns true when a batch was sent.
+-- One batch: as much as the game takes in one go. Returns true when a batch was sent,
+-- "busy" while crafting is still going (2026.12.13.15: was false, which ended the run).
 local function NextBatch()
-    if not craft or ZO_CraftingUtils_IsPerformingCraftProcess() then return false end
+    if not craft then return false end
+    if CraftBusy() then return "busy" end
     -- the bag can fill up between batches when refined materials land in it
     if QOL.SV().refineNeedRoom and not IsESOPlusSubscriber() and GetNumBagFreeSlots(BAG_BACKPACK) < FREE_SLOTS then
-        Say("Auto refine stopped: only " .. GetNumBagFreeSlots(BAG_BACKPACK) .. " free bag slots.", "imp")
+        stopped = true
+        local free = GetNumBagFreeSlots(BAG_BACKPACK)
+        if batches == 0 then
+            DidNot("Auto refine didn't run: only " .. free .. " free bag slots.")
+        else
+            DidNot("Auto refine stopped after " .. batches .. (batches == 1 and " batch" or " batches") .. ": only " .. free .. " free bag slots.")
+        end
         return false
     end
     local list, perTurn = Collect()
@@ -205,7 +289,10 @@ local function NextBatch()
             break
         end
     end
-    if any then SendDeconstructMessage() end
+    if any then
+        SendDeconstructMessage()
+        batches = batches + 1
+    end
     return any
 end
 
@@ -221,12 +308,44 @@ local writWaiting = false
 
 -- 2026.12.13.05: true while auto refine is working (or waiting for a writ) at this station
 function QOL.AutoRefineBusy() return refined ~= nil or writWaiting end
+function QOL.AutoRefineWritWaiting() return writWaiting end
+
+-- 2026.12.13.15: one step at a time; a newer Schedule replaces an older one, so crafts from
+-- other addons can't start a second chain. While crafting is busy it tries again every half second.
+local tick, busySince = 0, nil
+local Schedule
+local function Step()
+    if not refined then return end
+    local r = NextBatch()
+    if r == "busy" then
+        local now = GetGameTimeMilliseconds()
+        busySince = busySince or now
+        if now - busySince < BUSY_GIVE_UP_MS then
+            Schedule(BUSY_RETRY_MS)
+            return
+        end
+        stopped = true
+        if batches == 0 then
+            DidNot("Auto refine didn't run: the station was still crafting after 30 seconds. Open it again to try.")
+        else
+            DidNot("Auto refine stopped after " .. batches .. (batches == 1 and " batch" or " batches") .. ": the station was still crafting after 30 seconds.")
+        end
+        busySince = nil
+        Finish()
+        return
+    end
+    busySince = nil
+    if not r then Finish() end
+end
+Schedule = function(ms)
+    tick = tick + 1
+    local mine = tick
+    zo_callLater(function() if mine == tick then Step() end end, ms)
+end
 
 local function OnCraftCompleted()
     -- a moment for the bags to update before the next batch is collected
-    zo_callLater(function()
-        if not NextBatch() then Finish() end
-    end, 300)
+    Schedule(300)
 end
 
 local function OnStationOpened(_, craftType, _, craftMode)
@@ -234,35 +353,54 @@ local function OnStationOpened(_, craftType, _, craftMode)
     -- 2026.12.13.05: never at a deconstruction assistant
     if ZO_Smithing_IsUniversalDeconstructionCraftingMode(craftMode) then return end
     craft = craftType
+    -- 2026.12.13.14: the checks come first, so a failed one says so at once instead of hiding
+    -- behind the writ wait
+    local early, room = BlockedBecause(craftType)
+    if early then
+        local line = "Auto refine didn't run: " .. early .. "."
+        if room then DidNot(line) else Skipped(line) end
+        return
+    end
     local function Begin()
         writWaiting = false
         if not craft then return end
-        local reason = BlockedBecause(craft)
+        local reason, room = BlockedBecause(craft)
         if reason then
-            Say("Auto refine blocked: " .. reason .. ".", "imp")
+            local line = "Auto refine didn't run: " .. reason .. "."
+            if room then DidNot(line) else Skipped(line) end
             if QOL.AutoDeconAfterRefine then QOL.AutoDeconAfterRefine() end
             return
         end
         refined, order = {}, {}
+        batches, stopped = 0, false
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_CRAFT_COMPLETED, OnCraftCompleted)
+        busySince = nil
         -- after the station's own screens are up
-        zo_callLater(function()
-            if not NextBatch() then Finish() end
-        end, 500)
+        Schedule(500)
     end
     -- 2026.12.13.06: a writ for this craft goes first; auto refine starts once its items are made
-    if WhenWritDone("refine", craftType, Begin) then
+    local step = HasWrit(craftType)
+    if step and WhenWritDone("refine", craftType, Begin) then
         writWaiting = true
-        Say("Auto refine waiting: your " .. CRAFT_NAMES[craftType] .. " writ isn't crafted yet. It starts when it is.", "minor")
+        Waiting("Auto refine waiting: your " .. CRAFT_NAMES[craftType] .. " writ still needs \"" .. step .. "\". It starts once that's made.")
         return
     end
     Begin()
 end
 
 local function OnStationClosed()
+    if writWaiting and craft then
+        Skipped("Auto refine didn't run: you left before your " .. CRAFT_NAMES[craft] .. " writ was crafted.")
+    end
     craft = nil
     writWaiting = false
     StopWritWait("refine")
+    tick = tick + 1   -- drops any step still scheduled
+    if refined and busySince and batches == 0 then
+        stopped = true
+        Skipped("Auto refine didn't run: you left while the station was still crafting.")
+    end
+    busySince = nil
     if refined then Finish() end
 end
 

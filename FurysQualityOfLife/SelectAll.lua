@@ -28,7 +28,7 @@ local GLYPH_TYPES = {
 
 -- Why an item is left out, in the order the chat line lists them.
 local REASONS = { "locked", "saver", "uncollected", "set", "research", "crafted", "armory",
-    "tradeable", "bound", "retraited", "reconstructed", "intricate", "ornate", "quality" }
+    "tradeable", "bound", "retraited", "reconstructed", "intricate", "ornate", "extraction", "quality" }
 
 local JEWELRY_SLOTS = {
     [EQUIP_TYPE_NECK] = true,
@@ -63,6 +63,7 @@ local function ReasonText(reason, n)
     if reason == "reconstructed" then return n .. " reconstructed" end
     if reason == "intricate" then return n .. " intricate" end
     if reason == "ornate" then return n .. " ornate" end
+    if reason == "extraction" then return n .. " whose craft's extraction passive isn't maxed" end
     return n .. " better than your best quality"
 end
 
@@ -356,7 +357,7 @@ local function TipText()
     end
     return "Puts every item of this list into the slot, up to " .. MAX_ITEM_SLOTS_PER_DECONSTRUCTION
         .. " at a time. Nothing is deconstructed until you press the Deconstruct key yourself.\n\nLeaves out: "
-        .. table.concat(skips, ", ") .. "." .. KeepText() .. "\n\nChange this with /qol settings."
+        .. table.concat(skips, ", ") .. "." .. KeepText() .. "\n\nChange this with /fqol settings."
 end
 
 local REFINE_TIP = "Puts every raw material you have enough of (10 or more) into the slot, so one press of Refine does them all. " ..
