@@ -10,6 +10,10 @@
 -- (inventory, map...) only locks them.
 -- The old saved fields (barMove, groupMove...) still drive each window; they are only ever on while
 -- this mode runs, and are turned off at every load.
+-- 2026.12.14.16 (Albert: Esc hid only the game boxes, took the cursor and left his own windows
+-- unlocked): one Esc (or the cursor key) now ends the whole screen and opens the settings again.
+-- 2026.12.14.17: it also opens with the cursor every time. Both fixes are in LibFury
+-- 2026.12.14.03, which this build needs.
 
 local QOL = FurysQualityOfLife
 

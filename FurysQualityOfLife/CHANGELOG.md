@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.14.17
+- **Move my windows opens with the cursor.** Opened from the settings, it could come up on the plain game screen with no pointer, no banner and no game boxes. It now opens with the cursor every time. Needs LibFury 2026.12.14.03.
+
+## 2026.12.14.16
+- **Move my windows: one Esc ends it.** Esc, or the cursor key, now locks every window at once (yours and the game's), gives the cursor back and opens the settings again, the same as Done. Before, Esc could hide only the game boxes, take the cursor away and leave your own windows unlocked. Needs LibFury 2026.12.14.02.
+
 ## 2026.12.14.14
 - **Gear check: mythics.** A mythic takes a slot, so with one on, a single set one piece short (often the monster set) is normal and no longer shows. If more sets are short, all show, with a note.
 
