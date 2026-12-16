@@ -91,6 +91,7 @@ local function Label(name, parent, size)
 end
 
 local MemberTip   -- defined below
+local MemberMenu  -- defined below
 
 local function MakeRow(name, parent, piece, withIcon)
     local T = QOL.Theme
@@ -101,6 +102,15 @@ local function MakeRow(name, parent, piece, withIcon)
     -- 2026.12.12.21 (Albert: "more information when I hover over their names"): member rows
     -- take the mouse for their tip; clicks still only drag while you move your windows.
     if withIcon then QOL.Theme.Tip(row.control, function() return MemberTip(row) end) end
+    -- 2026.12.14.18 (Albert: "right clicking a name should give you the standard group member
+    -- options"): right-click opens the game's own group member menu (see MemberMenu).
+    if withIcon then
+        row.control:SetHandler("OnMouseUp", function(control, button, upInside)
+            if button == MOUSE_BUTTON_INDEX_RIGHT and upInside and not piece.Moving() then
+                MemberMenu(row, control)
+            end
+        end, "FuryMenu")
+    end
     if withIcon then
         row.icon = WINDOW_MANAGER:CreateControl(name .. "Role", row.control, CT_TEXTURE)
         row.icon:SetDimensions(20, 20)
@@ -203,6 +213,60 @@ function MemberTip(row)
     if HasHorn(tag) then lines[#lines + 1] = "Has horn right now." end
     if row.offline then lines[#lines + 1] = "Offline." end
     return table.concat(lines, "\n")
+end
+
+-- The right-click menu: the same items, in the same order, with the same game dialogs as the
+-- game's own Group window (ZO_GroupList_Keyboard:GroupListRow_OnMouseUp in the game's
+-- ingame/group/keyboard/zo_grouplist_keyboard.lua). Only the row data is read from the unit tag.
+function MemberMenu(row, control)
+    local tag = row.tag
+    if not tag or not IsUnitGrouped("player") then return end
+    QOL.Theme.HideTip()
+    local data = {
+        unitTag = tag,
+        displayName = GetUnitDisplayName(tag),
+        characterName = GetUnitName(tag),
+        isPlayer = AreUnitsEqual(tag, "player"),
+        online = IsUnitOnline(tag),
+    }
+    local playerIsLeader = IsUnitGroupLeader("player")
+    ClearMenu()
+    if data.isPlayer then
+        AddMenuItem(GetString(SI_GROUP_LIST_MENU_LEAVE_GROUP), function() ZO_Dialogs_ShowDialog("GROUP_LEAVE_DIALOG") end)
+    elseif data.online then
+        if IsChatSystemAvailableForCurrentPlatform() then
+            AddMenuItem(GetString(SI_SOCIAL_LIST_PANEL_WHISPER), function() StartChatInput("", CHAT_CHANNEL_WHISPER, data.characterName) end)
+        end
+        AddMenuItem(GetString(SI_SOCIAL_MENU_VISIT_HOUSE), function() JumpToHouse(data.displayName) end)
+        if not ZO_IsTributeLocked() then
+            AddMenuItem(GetString(SI_SOCIAL_MENU_TRIBUTE_INVITE), function() InviteToTributeByDisplayName(data.displayName) end)
+        end
+        AddMenuItem(GetString(SI_SOCIAL_MENU_JUMP_TO_PLAYER), function() JumpToGroupMember(data.characterName) end)
+    end
+    if not data.isPlayer and not IsFriend(data.displayName) and not IsIgnored(data.displayName) then
+        AddMenuItem(GetString(SI_SOCIAL_MENU_ADD_FRIEND), function() ZO_Dialogs_ShowDialog("REQUEST_FRIEND", { name = data.displayName }) end)
+    end
+    if IsGroupModificationAvailable() then
+        local needsVote = DoesGroupModificationRequireVote()
+        if playerIsLeader and not needsVote then
+            if data.isPlayer then
+                AddMenuItem(GetString(SI_GROUP_LIST_MENU_DISBAND_GROUP), function() ZO_Dialogs_ShowDialog("GROUP_DISBAND_DIALOG") end)
+            else
+                AddMenuItem(GetString(SI_GROUP_LIST_MENU_KICK_FROM_GROUP), function() GroupKick(data.unitTag) end)
+            end
+        end
+        if needsVote and not data.isPlayer then
+            AddMenuItem(GetString(SI_GROUP_LIST_MENU_VOTE_KICK_FROM_GROUP), function()
+                BeginGroupElection(GROUP_ELECTION_TYPE_KICK_MEMBER, ZO_GROUP_ELECTION_DESCRIPTORS.NONE, data.unitTag)
+            end)
+        end
+    end
+    if playerIsLeader and not data.isPlayer and data.online then
+        AddMenuItem(GetString(SI_GROUP_LIST_MENU_PROMOTE_TO_LEADER), function()
+            ZO_Dialogs_ShowDialog("GROUP_PROMOTE_LEADER", data, { mainTextParams = { data.characterName, data.displayName } })
+        end)
+    end
+    ShowMenu(control)
 end
 
 local function LevelText(tag)

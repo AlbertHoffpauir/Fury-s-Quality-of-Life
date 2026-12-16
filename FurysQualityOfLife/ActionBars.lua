@@ -10,6 +10,7 @@
 -- top and brightens from the bottom up as your points near its cost, like the game's own bar;
 -- 1.0.39: the quickslot does the same while its cooldown runs, and its count matches the cost.
 -- Every slot shows how long its effect has left.
+-- 2026.12.14.19: werewolf form and other special bars show in the top row while they are up.
 -- 2026.12.14.07: toggles that are on play the game's gold swirl, a ready ultimate its green loop.
 -- 2026.12.14.06: skill styles (the icon of the style you equipped, like the game's Skills window),
 -- toggles that are on get a gold frame with a glow and the game's own gold swirl (.07), and a
@@ -420,7 +421,7 @@ local function StyleIcon(abilityId)
     local icon = styleIcons[abilityId]
     if icon == nil then
         icon = false
-        local data = SKILLS_DATA_MANAGER and SKILLS_DATA_MANAGER:GetProgressionDataByAbilityId(abilityId)
+        local data = SKILLS_DATA_MANAGER:GetProgressionDataByAbilityId(abilityId)
         if data and data.GetProgressionId then
             local collectibleId = GetActiveProgressionSkillAbilityFxOverrideCollectibleId(data:GetProgressionId())
             if collectibleId and collectibleId ~= 0 then
@@ -662,22 +663,51 @@ local function HideGameBar(hide, quick)
 end
 
 local arrowRow = false          -- the row the arrow points at (false: not placed yet)
+local specialShown = false      -- 2026.12.14.19: a special bar (werewolf...) is in the top row
 
 local function Refresh()
     if not body or body:IsHidden() then return end
     local sv = QOL.SV()
-    local power = GetUnitPower("player", COMBAT_MECHANIC_FLAGS_ULTIMATE) or 0
+    local power = GetUnitPower("player", COMBAT_MECHANIC_FLAGS_ULTIMATE)
     local current = GetActiveHotbarCategory()
     local activeRow = nil
     local anyUltimate = false
+    -- 2026.12.14.19: a special bar the game swaps in (werewolf form, Volendrung and other
+    -- temporary weapon bars, the wisp in Lucent Citadel) shows in the top row while it is up, and the back row hides; when
+    -- it ends, both rows come back. Before, both rows stayed on your normal skills, dimmed.
+    -- Any bar that is not your front or back bar counts (Lucent Citadel's wisp form too), as long
+    -- as it holds a skill, so an empty bar the game switches to never blanks the top row.
+    local special = current ~= HOTBAR_CATEGORY_PRIMARY and current ~= HOTBAR_CATEGORY_BACKUP
+    if special then
+        special = false
+        for index = FIRST, ULT do
+            if IsSlotUsed(index, current) then
+                special = true
+                break
+            end
+        end
+    end
+    if special ~= specialShown then
+        specialShown = special
+        for i = 1, 5 do rows[2][i].control:SetHidden(special) end
+        rows[2].ult.control:SetHidden(special)
+    end
     for r, bar in ipairs(BARS) do
-        local active = bar == current
-        if active then activeRow = r end
-        RefreshSkills(r, bar, active)
-        if RefreshUltimate(r, bar, active, power) then anyUltimate = true end
+        if special then
+            if r == 1 then bar = current end
+        end
+        if not (special and r == 2) then
+            local active = bar == current
+            if active then activeRow = r end
+            -- hover tips follow the bar a row shows
+            for i = 1, 5 do rows[r][i].bar = bar end
+            rows[r].ult.bar = bar
+            RefreshSkills(r, bar, active)
+            if RefreshUltimate(r, bar, active, power) then anyUltimate = true end
+        end
     end
     RefreshPoints(power, anyUltimate)
-    -- the arrow points at the bar you are on (none on a special bar, such as werewolf);
+    -- the arrow points at the bar you are on (a special bar is in the top row);
     -- 1.0.10: moved only when you change bars
     if activeRow ~= arrowRow then
         arrowRow = activeRow

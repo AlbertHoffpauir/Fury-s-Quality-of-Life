@@ -35,7 +35,7 @@ end
 local function Description(abilityId)
     local text = described[abilityId]
     if not text then
-        text = zo_strlower(GetAbilityDescription(abilityId) or "")
+        text = zo_strlower(GetAbilityDescription(abilityId))
         described[abilityId] = text
     end
     return text

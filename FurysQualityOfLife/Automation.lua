@@ -36,44 +36,56 @@ local function InInstance()
     return IsActiveWorldBattleground() or IsActiveWorldGroupOwnable()
 end
 
+-- 2026.12.15 (ESOUI checker): named local functions, then a table of one-line fields (the
+-- checker reads multi-line `DIALOG_NAME = function(` fields as globals).
+local function SkipDeleteMail(data)
+    if not QOL.SV().mailNoAsk or not (data and data.confirmationCallback) then return false end
+    data.confirmationCallback(data.mailId)
+    return true
+end
+
+local function SkipGroupLeave()
+    local sv = QOL.SV()
+    if not sv.leaveNoAsk then return false end
+    if sv.leaveAskInstance and InInstance() then return false end
+    GroupLeave()
+    return true
+end
+
+local function SkipLargeGroupInvite(data)
+    if not QOL.SV().largeNoAsk or type(data) ~= "string" then return false end
+    GroupInviteByName(data)
+    ZO_Alert(ALERT, nil, zo_strformat(GetString("SI_GROUPINVITERESPONSE", GROUP_INVITE_RESPONSE_INVITED), ZO_FormatUserFacingDisplayName(data)))
+    return true
+end
+
+local function SkipFastTravel(data)
+    if not QOL.SV().wayshrineNoAsk or not (data and data.nodeIndex) then return false end
+    PlaySound(SOUNDS.MAP_WAYSHRINE_TELEPORT)
+    FastTravelToNode(data.nodeIndex)
+    SCENE_MANAGER:ShowBaseScene()
+    return true
+end
+
+-- From the map away from a wayshrine: only when it costs plain gold you have (no cooldown);
+-- otherwise the game's own box shows and explains.
+local function SkipRecall(data)
+    local sv = QOL.SV()
+    if not (sv.wayshrineNoAsk and sv.wayshrineRecall) or not (data and data.nodeIndex) then return false end
+    if GetRecallCooldown() ~= 0 then return false end
+    local cost = GetRecallCost(data.nodeIndex)
+    if cost > GetCurrencyAmount(GetRecallCurrency(data.nodeIndex), CURRENCY_LOCATION_CHARACTER) then return false end
+    FastTravelToNode(data.nodeIndex)
+    SCENE_MANAGER:ShowBaseScene()
+    return true
+end
+
 local SKIP = {
-    DELETE_MAIL = function(data)
-        if not QOL.SV().mailNoAsk or not (data and data.confirmationCallback) then return false end
-        data.confirmationCallback(data.mailId)
-        return true
-    end,
-    GROUP_LEAVE_DIALOG = function()
-        local sv = QOL.SV()
-        if not sv.leaveNoAsk then return false end
-        if sv.leaveAskInstance and InInstance() then return false end
-        GroupLeave()
-        return true
-    end,
-    LARGE_GROUP_INVITE_WARNING = function(data)
-        if not QOL.SV().largeNoAsk or type(data) ~= "string" then return false end
-        GroupInviteByName(data)
-        ZO_Alert(ALERT, nil, zo_strformat(GetString("SI_GROUPINVITERESPONSE", GROUP_INVITE_RESPONSE_INVITED), ZO_FormatUserFacingDisplayName(data)))
-        return true
-    end,
-    FAST_TRAVEL_CONFIRM = function(data)
-        if not QOL.SV().wayshrineNoAsk or not (data and data.nodeIndex) then return false end
-        PlaySound(SOUNDS.MAP_WAYSHRINE_TELEPORT)
-        FastTravelToNode(data.nodeIndex)
-        SCENE_MANAGER:ShowBaseScene()
-        return true
-    end,
-    -- From the map away from a wayshrine: only when it costs plain gold you have (no cooldown);
-    -- otherwise the game's own box shows and explains.
-    RECALL_CONFIRM = function(data)
-        local sv = QOL.SV()
-        if not (sv.wayshrineNoAsk and sv.wayshrineRecall) or not (data and data.nodeIndex) then return false end
-        if GetRecallCooldown() ~= 0 then return false end
-        local cost = GetRecallCost(data.nodeIndex)
-        if cost > GetCurrencyAmount(GetRecallCurrency(data.nodeIndex), CURRENCY_LOCATION_CHARACTER) then return false end
-        FastTravelToNode(data.nodeIndex)
-        SCENE_MANAGER:ShowBaseScene()
-        return true
-    end,
+    DELETE_MAIL = SkipDeleteMail,
+    FAST_TRAVEL_CONFIRM = SkipFastTravel,
+    GROUP_LEAVE_DIALOG = SkipGroupLeave,
+    LARGE_GROUP_INVITE_WARNING = SkipLargeGroupInvite,
+    RECALL_CONFIRM = SkipRecall,
 }
 
 -- Locked items: after the game shows its "type CONFIRM" box, the word is typed in. You still

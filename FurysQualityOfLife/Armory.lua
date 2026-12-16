@@ -9,7 +9,8 @@
 -- skill styles on the skills slotted on both bars.
 -- Loading that build puts them back one at a time: each waits until the game confirms it, and
 -- nothing is changed while you are in combat. A pet or mount you can't use where you are (a
--- house, Cyrodiil) goes back when you next arrive where you can.
+-- house, Cyrodiil) goes back when you next arrive where you can. A build saved where the game
+-- hides your pet still keeps that pet.
 -- A chat line says what was saved or put back. With their own switches, the armory screen
 -- (keyboard) shows icons of what the open build keeps, and a lock so it can't be saved over.
 -- The title is saved by its name, so unlocking a new title can't shift it.
@@ -56,7 +57,7 @@ end
 local function TitleName()
     local index = GetCurrentTitleIndex()
     if index == nil or index == 0 then return "" end
-    return GetTitle(index) or ""
+    return GetTitle(index)
 end
 
 local function SelectTitleByName(name)
@@ -86,7 +87,7 @@ local function SkillStyles()
                 local skillData = skillType and SKILLS_DATA_MANAGER:GetSkillDataByIndices(skillType, lineIndex, skillIndex)
                 local progressionId = skillData and skillData.progressionId
                 if progressionId and GetNumProgressionSkillAbilityFxOverrides(progressionId) > 0 then
-                    styles[progressionId] = GetActiveProgressionSkillAbilityFxOverrideCollectibleId(progressionId) or 0
+                    styles[progressionId] = GetActiveProgressionSkillAbilityFxOverrideCollectibleId(progressionId)
                 end
             end
         end
@@ -94,16 +95,40 @@ local function SkillStyles()
     return styles
 end
 
-local function Snapshot()
+-- 2026.12.14.21: in a house (and Cyrodiil/Imperial City) the game hides your non-combat pet,
+-- and GetActiveCollectibleByType then answers "no pet". The pet still counts as active: the
+-- game's Collections window shows its check mark from IsActive (collectibletile_keyboard.lua).
+-- So when the quick read says none, ask each owned pet (or mount) the same way.
+local function ActiveHidden(kindType)
+    for _, data in ZO_COLLECTIBLE_DATA_MANAGER:CollectibleIterator({ function(d)
+        return d:IsCategoryType(kindType) and d:IsUnlocked() and d:IsActive(PLAYER)
+    end }) do
+        return data:GetId()
+    end
+    return 0
+end
+
+local function Snapshot(buildIndex)
     local sv = QOL.SV()
     local look = { collectibles = {}, randomMount = GetRandomMountType(PLAYER) }
     for _, kind in ipairs(KINDS) do
-        look.collectibles[kind.type] = GetActiveCollectibleByType(kind.type, PLAYER) or 0
+        look.collectibles[kind.type] = GetActiveCollectibleByType(kind.type, PLAYER)
+    end
+    local kept = nil
+    for _, kindType in ipairs({ COLLECTIBLE_CATEGORY_TYPE_VANITY_PET, COLLECTIBLE_CATEGORY_TYPE_MOUNT }) do
+        if look.collectibles[kindType] == 0 then
+            local id = ActiveHidden(kindType)
+            if id ~= 0 then
+                look.collectibles[kindType] = id
+                kept = kept or {}
+                kept[#kept + 1] = ZO_CachedStrFormat(SI_COLLECTIBLE_NAME_FORMATTER, GetCollectibleName(id))
+            end
+        end
     end
     if sv.armoryTitle then look.title = TitleName() end
     if sv.armoryRole then look.role = GetSelectedLFGRole() end
     if sv.armorySkillStyles then look.styles = SkillStyles() end
-    return look
+    return look, kept
 end
 
 local function BuildName(buildIndex)
@@ -137,7 +162,14 @@ local function SameSkill(a, b)
     if a == b then return true end
     if a ~= 0 and GetAbilityIdForCraftedAbilityId(a) == b then return true end
     if b ~= 0 and GetAbilityIdForCraftedAbilityId(b) == a then return true end
-    return false
+    -- 2026.12.14.22: some skills report another id while they change form (the Arcanist's
+    -- Fatecarver with Crux up): the build has one id, the bar another, same skill and morph.
+    -- The same skill data (skill + morph) or the very same skill name counts as the same skill.
+    if a == 0 or b == 0 then return false end
+    local pa = SKILLS_DATA_MANAGER:GetProgressionDataByAbilityId(a)
+    if pa and pa == SKILLS_DATA_MANAGER:GetProgressionDataByAbilityId(b) then return true end
+    local name = GetAbilityName(a)
+    return name ~= nil and name ~= "" and name == GetAbilityName(b)
 end
 
 -- The two ring slots count as one pair: the same two rings swapped still match.
@@ -154,7 +186,7 @@ end
 local function IsWearing(buildIndex)
     for barNumber, bar in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
         for slot = ACTION_BAR_FIRST_NORMAL_SLOT_INDEX + 1, ACTION_BAR_ULTIMATE_SLOT_INDEX + 1 do
-            local saved = GetArmoryBuildSlotBoundId(buildIndex, slot, bar) or 0
+            local saved = GetArmoryBuildSlotBoundId(buildIndex, slot, bar)
             local now = GetSlotBoundId(slot, bar)
             if not SameSkill(saved, now) then
                 local where = (barNumber == 1 and "front" or "back") .. " bar, slot " .. (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX)
@@ -282,7 +314,7 @@ local function OnSaved(_, result, buildIndex)
     Remember(buildIndex)
     RefreshLoaded()
     if not QOL.SV().armoryStyle then return end
-    local look = Snapshot()
+    local look, kept = Snapshot(buildIndex)
     Store()[buildIndex] = look
     RefreshEntries()
     local n = 0
@@ -300,6 +332,10 @@ local function OnSaved(_, result, buildIndex)
     QOL.Msg(string.format("Saved your look with %s: %d collectibles%s%s%s.", BuildName(buildIndex), n,
         look.title and (look.title ~= "" and (", title " .. look.title) or ", no title") or "",
         look.role and ", group role" or "", styles), "armory", "minor")
+    if kept then
+        QOL.Msg(string.format("The game hides %s here, but it is still out, so this build keeps it.",
+            table.concat(kept, " and ")), "armory", "minor")
+    end
 end
 
 
@@ -741,7 +777,7 @@ end
 local function ClassShort(classId)
     if CLASS_SHORT[classId] then return CLASS_SHORT[classId] end
     -- a class added after this was written: the first letters of its name
-    local name = zo_strformat("<<1>>", GetClassName(GENDER_MALE, classId) or "")
+    local name = zo_strformat("<<1>>", GetClassName(GENDER_MALE, classId))
     if name == "" then return nil end
     return string.sub(name, 1, 4)
 end
@@ -931,9 +967,11 @@ end
 
 local function IsDone(step)
     if step.style then
-        return (GetActiveProgressionSkillAbilityFxOverrideCollectibleId(step.style) or 0) == step.id
+        return (GetActiveProgressionSkillAbilityFxOverrideCollectibleId(step.style)) == step.id
     end
-    return (GetActiveCollectibleByType(step.type, PLAYER) or 0) == step.id
+    -- 2026.12.14.21: a pet the game hides (house) still counts as out: using it again would put it away
+    if step.id ~= 0 and IsCollectibleActive(step.id, PLAYER) then return true end
+    return (GetActiveCollectibleByType(step.type, PLAYER)) == step.id
 end
 
 -- What we asked the game for last, so a refusal can say what it was.
@@ -1021,7 +1059,7 @@ NextStep = function()
     if step.style and step.id == 0 then
         -- no style on this skill: using the style that is on takes it off, as the game's own
         -- skill style window does
-        local data = Data(GetActiveProgressionSkillAbilityFxOverrideCollectibleId(step.style) or 0)
+        local data = Data(GetActiveProgressionSkillAbilityFxOverrideCollectibleId(step.style))
         if not data or data:IsBlocked(PLAYER) or not data:IsUsable(PLAYER) then
             Later(GAP_MS)
             return
@@ -1031,7 +1069,7 @@ NextStep = function()
     elseif step.id == 0 and (step.type == COLLECTIBLE_CATEGORY_TYPE_VANITY_PET or step.type == COLLECTIBLE_CATEGORY_TYPE_MOUNT) then
         -- pets and mounts have no "default" to go back to: the game refuses that. A pet is put
         -- away by using the one that is out, as the Collections window does. A mount stays.
-        local data = Data(GetActiveCollectibleByType(step.type, PLAYER) or 0)
+        local data = Data(GetActiveCollectibleByType(step.type, PLAYER))
         if step.type == COLLECTIBLE_CATEGORY_TYPE_MOUNT or not data or data:IsBlocked(PLAYER) or not data:IsUsable(PLAYER) then
             Later(GAP_MS)
             return

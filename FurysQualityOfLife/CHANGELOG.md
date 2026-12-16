@@ -1,5 +1,20 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.15.01
+- **Review fixes (ESOUI addon check):** small code tidy-ups the ESOUI checker asks for (no needless fallbacks after game calls, no checks for game parts that always exist, slash commands and long table fields set up the standard way). Nothing changes in what the addon does.
+
+## 2026.12.14.22
+- **Fix: Armory "Current build" reads Arcanist builds right.** Builds with Fatecarver (or any skill that changes form while it is up) showed UNK: with Crux up the game reports Fatecarver under another id than the one the build keeps, so the bars never matched. The same skill and morph now counts as the same skill.
+
+## 2026.12.14.21
+- **Fix: Armory style keeps your pet when you save in a house.** The game hides your non-combat pet in houses (and Cyrodiil and Imperial City), and saving a build there saved "no pet". Quality of Life now asks the game which pet still counts as out, the same check the Collections window uses for its check mark, so the build keeps it. A chat line says so. Loading a build there no longer puts away a hidden pet that is already the right one.
+
+## 2026.12.14.19
+- **Fix: Skill bars show your werewolf skills.** In werewolf form (and with Volendrung, Lucent Citadel's wisp form or any other bar the game swaps in) the game swaps in a bar of its own. Skill bars kept showing your normal skills, dimmed. Now that bar shows in the top row with the arrow while it is up, the back row steps aside, and both rows come back when it ends.
+
+## 2026.12.14.18
+- **Group frames: right-click a name.** Right-click a row for the game's own group member menu, the same as in the Group window: whisper, visit house, Tales of Tribute invite, travel to player, add friend, kick (or vote to kick), promote to leader, and on your own row leave or disband.
+
 ## 2026.12.14.17
 - **Move my windows opens with the cursor.** Opened from the settings, it could come up on the plain game screen with no pointer, no banner and no game boxes. It now opens with the cursor every time. Needs LibFury 2026.12.14.03.
 
