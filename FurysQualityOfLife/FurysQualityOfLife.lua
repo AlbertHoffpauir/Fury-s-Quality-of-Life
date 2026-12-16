@@ -45,7 +45,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.15.01"
+QOL.version = "2026.12.16.01"
 
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.
@@ -437,7 +437,7 @@ local START_SECTIONS = {
     { box = "Fishing", title = "The right bait",
       lines = {
           "When you look at a fishing hole, the bait that fits its water is chosen for you: Crawlers or Fish Roe for foul water, Insect Parts or Shad for rivers, Guts or Minnow for lakes, Worms or Chub for salt water. If you carry both baits for that water, the one you have the most of is used.",
-          "With neither in the bag, Simple Bait is used if you have any. A chat line says what was chosen.",
+          "With neither in the bag, Simple Bait is used if you have any. The New Life Festival holes take any bait, so Simple Bait is used there if you have any. A chat line says what was chosen.",
           "The bait is chosen once each time you look at a hole. If you then pick another bait by hand, yours stays until you look away.",
           "The water is read from the English name of the fishing hole, so this part needs the game in English.",
       } },

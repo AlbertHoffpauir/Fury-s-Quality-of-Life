@@ -20,6 +20,9 @@ local WATERS = {
     { id = "river", name = "River", holes = { "river" }, baits = { "insect parts", "shad" } },
     { id = "lake", name = "Lake", holes = { "lake" }, baits = { "guts", "minnow" } },
     { id = "salt", name = "Salt", holes = { "saltwater", "salt water", "ocean" }, baits = { "worms", "chub" } },
+    -- 2026.12.16.01: the New Life Festival holes in Shadowfen take any bait, so the cheapest one
+    -- is used and the good bait is saved. Without Simple Bait, the bait stays as it is.
+    { id = "newlife", name = "New Life", holes = { "new life" }, baits = { "simple bait" }, anyBait = true },
 }
 local ANY_WATER_BAIT = "simple bait"
 
@@ -83,6 +86,7 @@ local function ChooseBait(holeName)
     end
     local index, name, count, isSimple = BestBait(water)
     if not index then
+        if water.anyBait then return end   -- any bait works there: leave yours
         TellOnce("none:" .. water.id, "No bait for " .. zo_strlower(water.name) .. " water in your bag.")
         return
     end

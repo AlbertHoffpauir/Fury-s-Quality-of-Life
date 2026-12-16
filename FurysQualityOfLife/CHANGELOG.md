@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.16.01
+- **Fix: The right bait at New Life Festival fishing holes.** Quality of Life did not know these holes and left your bait alone. They take any bait, so Simple Bait is now used there, which saves your good bait for the other holes. Without Simple Bait your bait stays as it is.
+
 ## 2026.12.15.01
 - **Review fixes (ESOUI addon check):** small code tidy-ups the ESOUI checker asks for (no needless fallbacks after game calls, no checks for game parts that always exist, slash commands and long table fields set up the standard way). Nothing changes in what the addon does.
 
