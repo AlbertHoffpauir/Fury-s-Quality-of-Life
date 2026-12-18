@@ -13,7 +13,7 @@
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Quality of Life[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]Small comforts for everyday play. Turn on only what you want.[/I][/COLOR][/SIZE][/CENTER]
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
 
 [B]Tired of clicking forty items into the deconstruct slot one by one, or of staring at a bobber?[/B] This addon collects small comforts like that. Each one is a switch on the settings page, and you turn on only the ones you want.
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]Guided setup: Start here[/B][/COLOR][/SIZE]
@@ -38,7 +38,7 @@ A [B]Select all[/B] button next to the big item slot puts every item of the list
 [B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode.
 
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.14.03 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff (Minion 3 does not install libraries for you). Without them, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.17.02 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff (Minion 3 does not install libraries for you). Without them, this addon will not load.
 [B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), a library by votan, Sharlikran and Dack. LibFury needs it, so every Fury addon does too. In Minion, search for LibAsync (Minion 3 does not install libraries for you). Without it, this addon will not load.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]First steps[/B][/COLOR][/FONT][/SIZE]
@@ -85,8 +85,7 @@ A [B]Select all[/B] button next to the big item slot puts every item of the list
 [*]Bound gear.
 [*]Retraited gear.
 [*]Reconstructed gear.
-[*]Intricate gear (more crafting inspiration if you keep it for leveling).
-[*]Ornate gear (sells to a merchant for more).
+[*]Gear with a trait you tick in [B]Traits to keep[/B] (pick as many as you like: Ornate, Nirnhoned, Intricate or any other; nothing is ticked to begin with).
 [/LIST]
 [COLOR="#A08CFF"][B]Auto deconstruct (its own switch, starts turned off)[/B][/COLOR]
 [LIST]
@@ -234,6 +233,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Armory style[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
 [LIST]
+[*][B]Moving to [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Fury's Armory[/URL]:[/B] with Fury's Armory on, Armory style runs there instead, with your settings and saved looks brought over by themselves. Quality of Life keeps its own copy as it was.
 [*]The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving a build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet. Your title, group finder role and the skill styles on your slotted skills have their own switches.
 [*]Loading the build puts them back one at a time, waiting until the game confirms each one, and never in combat. A pet or mount you can't use where you are (a house, Cyrodiil) goes back when you next arrive where you can. A build saved where the game hides your pet still keeps that pet.
 [*]The title is saved by its name, so unlocking a new title can't change it. A chat line says what was saved or put back, and [FONT="Courier New"][B]/fqol styles[/B][/FONT] lists what each build keeps.
@@ -398,7 +398,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 [COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
 [LIST]
 [*]A button on the inventory screen, under your weapons: Open all opens every container in your bag, one after another, and takes what is inside. The number on it says how many are in your bag.
-[*]Press again to stop. It stops by itself in combat, when your bag has 5 free slots or fewer (you pick the number), or when an item doesn't open. Locked items are skipped. One chat line at the end says what was done.
+[*]Press again to stop. It stops by itself in combat, or when your bag has 5 free slots or fewer (you pick the number). Locked items are skipped. An item that won't open is skipped after a few seconds, and the last chat line names it. Runeboxes for collectibles you already own are left alone and not counted. One chat line at the end says what was done.
 [*]Also [FONT="Courier New"][B]/fqol openall[/B][/FONT] and a key you can bind. Fillet all and Auto fillet are in Fishing.
 [*][B]Open bonus containers as they land[/B] (its own switch): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty and Zenithar's Delightful Parcels open about a second after they land in your bag, out of combat, each with its own tick. Needs the game in English.
 [*]If any other addons have this turned on, turn it off there so only one of them does it.
@@ -442,6 +442,15 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 [COLOR="#B4B0D8"][I]Starts turned off.[/I][/COLOR]
 [LIST]
 [*]When a Tamriel Tomes challenge (weekly or seasonal) is done, its Tome Points are claimed at once, so the "claim your reward" prompt doesn't stay on screen. Anything left to claim when you log in is claimed too. One chat line says what was claimed, for example "Claimed 2 Tome challenges: 300 Tome Points."
+[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Skip the first dialog[/B][/COLOR][/FONT][/SIZE]
+[COLOR="#B4B0D8"][I]Each switch starts turned off.[/I][/COLOR]
+[LIST]
+[*]Talking to a banker, merchant, stable master and so on opens what they offer at once, without their greeting. One switch per service: Armory, Bank, Deconstruct, Fence, Launder, Merchant, Stables. Assistants count too.
+[*]Hold Shift as you start talking to see the full dialog. Someone with a quest for you always shows the dialog.
+[*]When a person offers more than one service you switched on, Bank comes first, then Merchant, Fence, Launder, Armory, Deconstruct and Stables.
+[*]If you have an addon that does this, turn it off so they don't conflict.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Auto invite[/B][/COLOR][/FONT][/SIZE]
@@ -522,11 +531,12 @@ More small comforts, each with its own switch that starts turned off. Ideas are 
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]
+[*][URL="https://www.esoui.com/downloads/info5106.html"][B]Fury's Account Sync[/B][/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
+[*][URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"][B]Fury's Armory[/B][/URL]: more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
+[*][URL="https://www.esoui.com/downloads/info5078.html"][B]Fury's Character Tracker[/B][/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 [*][URL="https://www.esoui.com/downloads/info5131.html"][B]Fury's Command Center[/B][/URL]: a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
 [*][URL="https://www.esoui.com/downloads/info5063.html"][B]Fury's Guild Toolset[/B][/URL]: an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
-[*][URL="https://www.esoui.com/downloads/info5078.html"][B]Fury's Character Tracker[/B][/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 [*][URL="https://www.esoui.com/downloads/info5099.html"][B]Fury's Inventory Ledger[/B][/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
-[*][URL="https://www.esoui.com/downloads/info5106.html"][B]Fury's Account Sync[/B][/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
 [*][URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"][B]Fury's Tank Tools[/B][/URL]: for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, a page with your mitigation against the caps, and a full breakdown of every fight you can save.
 [/LIST]
 All free here on ESOUI and in Minion.
@@ -535,4 +545,4 @@ All free here on ESOUI and in Minion.
 Bug reports and ideas are welcome in the comments.
 Source code: [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life"]GitHub[/URL]
 
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [COLOR="#A08CFF"][B]Quality of Life[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
