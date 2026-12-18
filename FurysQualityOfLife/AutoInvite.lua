@@ -102,5 +102,5 @@ function QOL.InitAutoInvite()
         open = function() if not (built and SCENE_MANAGER:IsShowing(SCENE)) then QOL.ToggleAutoInvite() end end,
     })
     QOL.Theme.Slash(Slash, "/fautoinvite")
-    ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_AUTO_INVITE", "Quality of Life - Open/close Auto invite")
+    ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_AUTO_INVITE", "Open/close Auto invite")
 end
