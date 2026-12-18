@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.17.07
+- **Keys in Controls:** this addon's keys now sit under one **Fury's Addons** header in Controls > Keybindings, together with the other Fury addons' keys, each named with its addon first (for example "Quality of Life - ..."). Keys you already set stay set.
+
 ## 2026.12.17.06
 - **New: Skip the first dialog.** Quality of Life settings > Skip the first dialog. Talking to a banker, merchant and so on opens what they offer at once, without their greeting. One switch per service: Armory, Bank, Deconstruct, Fence, Launder, Merchant, Stables. Assistants count too. All start turned off. Hold Shift as you start talking to see the full dialog. Someone with a quest for you always shows the dialog.
 
