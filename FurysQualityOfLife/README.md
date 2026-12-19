@@ -9,24 +9,37 @@
 - Settings page uses **LibAddonMenu-2.0** by Seerah and sirinsidiator.
 - Works alongside **FCO ItemSaver** by Baertram and **Item Saver** by Randactyl: what they protect is left alone. Neither is needed.
 - The addons below are great, and Quality of Life owes them its ideas. I ran many of them side by side, and with settings spread over that many places, keeping them all set up and updated got out of hand. Load screens were getting long with that many addons, too. So I made Quality of Life: one addon to load, manage and update in place of several, with settings shared by every account on the PC, plus a few tweaks I wanted. Thanks to their authors. The code here is written from scratch. Some of them do much more than the piece taken here, so keep them if you use the rest.
-- The addons: [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) by KrykiZZ (Dungeon A to Z), [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) by muh (combat log), [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) by @Jarva and @Masteroshi430 (@names in groups), [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) by Rednas (chest callout), **Who Pulled** by @Duesentrieb (who pulled), [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) by Incanus, dack_janiels, nogetrandom and andy.s (both bars, crux on skills, and skill styles and toggles on the bar), [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html) by Darianopolis and barny (stack tracker), [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) by @CyberOnEso, @Dekakaruk and loosej (armory style, saved-look icons and build lock), [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) by ShinyBones (Stickerbook bind), [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) by @code65536 (hidden game settings), [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html) by @code65536 (Tome challenges), [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html) by ahmetertem and sinnereso (Refine all, auto deconstruct, a tick per screen, more kinds to leave out and best quality per kind in Select all), [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html) by Klingo and Masteroshi430 (the checks auto refine and auto deconstruct make before they start), [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html) by secretrob and Hoft (group frames and their horn icon, group companions, the look of the quickslot picker, moving the game's prompts, resource bars, side panel, accept the ready check; delete mail, leave group, large group, travel to leader, friends, wayshrine and locked item notifications, looting while sneaking, close books, open all and fillet all, and the "(daily)" tag on today's pledges), [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html) by STUDLETON, ownedbynico and JN_Slevin (auto eat, auto repair with kits and at merchants), [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html) by XanDDemoX and Baertram (auto charge weapons), [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html) by tim99, votan and Antisenil (Stickerbook queue), [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html) by andy.s and Immortalized007 (Cloudrest bar swap), [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html) by bulton-fr (survey maps), [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html) by Kyzeragon (bonus containers, gear check, quest tracker in trials, quickslot picker, boss timer, companion rapport), and **LeadList** by Irhak (leads).
+- The addons: [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) by KrykiZZ (Dungeon A to Z), [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) by muh (combat log), [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) by @Jarva and @Masteroshi430 (@names in groups), [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) by Rednas (chest callout), **Who Pulled** by @Duesentrieb (who pulled), [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) by Incanus, dack_janiels, nogetrandom and andy.s (both bars, crux on skills, and skill styles and toggles on the bar), [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html) by Darianopolis and barny (stack tracker), [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) by @CyberOnEso, @Dekakaruk and loosej (armory style, saved-look icons and build lock), [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) by ShinyBones (Stickerbook bind), [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) by @code65536 (hidden game settings), [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html) by @code65536 (Tome challenges), [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html) by ahmetertem and sinnereso (Refine all, auto deconstruct, a tick per screen, more kinds to leave out and best quality per kind in Select all), [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html) by Klingo and Masteroshi430 (the checks auto refine and auto deconstruct make before they start), [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html) by secretrob and Hoft (group frames and their horn icon, group companions, the look of the quickslot picker, moving the game's prompts, resource bars, side panel, accept the ready check; delete mail, leave group, large group, travel to leader, friends, wayshrine and locked item notifications, looting while sneaking, close books, open all and fillet all, and the "(daily)" tag on today's pledges), [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html) by STUDLETON, ownedbynico and JN_Slevin (auto eat, auto repair with kits and at merchants), [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html) by XanDDemoX and Baertram (auto charge weapons), [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html) by tim99, votan and Antisenil (Stickerbook queue), [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html) by andy.s and Immortalized007 (Cloudrest bar swap), [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html) by bulton-fr (survey maps), [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html) by Kyzeragon (bonus containers, gear check, quest tracker in trials, quickslot picker, companion rapport), **LeadList** by Irhak (leads), and **WritWorthy** by ziggr (the event writ list in Destroy event writs).
 - The food features use **LibFoodDrinkBuff** by Scootworks and Baertram (required since 1.0.40).
 - Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.
 - License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.
 
 *Small comforts for everyday play. Turn on only what you want.*  
-FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Tools](https://www.esoui.com/downloads/info5134-FurysTankTools.html)  
+FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)  
 
 **Tired of clicking forty items into the deconstruct slot one by one, or of staring at a bobber?** This addon collects small comforts like that. Each one is a switch on the settings page, and you turn on only the ones you want.  
 
-### Guided setup: Start here
-You don't need to read this whole page to get going. On a new install, the Start here guide opens the first time you type /fqol and takes you through setup in 8 short steps, one at a time. You can go Back, Next or Skip at any point.  
+### Your first five minutes
 
-- The switches in the guide are the real ones. What you set there is set.
-- Nothing turns on by itself. A few switches are tagged (suggested) as a good first setup, but each one is your own click.
-- The steps: the features in five small groups (Gear and bags, Groups and dungeons, Combat, Upkeep, World and game), then four things worth knowing.
+1. Install the addon and its four libraries (see **Requires** below), then start the game.
+2. Type `/fqol` in chat and press Enter. The first time, the **Start here** guide opens.
+3. Follow the guide, one step at a time. Each step has the real switches in it. Turn on a few things you like.
+4. In the guide, click **Move my windows** and drag anything you turned on (skill bars, group frames and so on) where you like it. Click **Done** or press Esc.
+5. Later, type `/fqol` again. The main window opens with every feature and all its choices.
+
+### Guided setup: Start here
+
+You don't need to read this whole page to get going. Start here is a short tour, one step at a time. Each step shows a few features with their real switches, so you can turn them on as you read. What you set in the guide is really set.
+
+- It opens by itself the first time you type `/fqol`.
+- You can go **Back**, **Next** or **Skip** at any time.
+- Nothing turns on by itself. Some switches are tagged **(suggested)** as a good first try, but each one stays off until you click it.
+- Rest your mouse on a switch to see what it does.
+- Buttons in the guide let you try things as you read: **Move my windows** and **Open the main window**.
 - The last step lists which features you turned on.
-- Already using it? Click **Start here** in the main window's title bar, or type `/fqol start`.
+- Want it again? Click **Start here** in the main window's title bar, or type `/fqol start`.
+
+The steps: welcome, gear and bags, groups and dungeons, windows on your screen (skill bars, group frames, resource bars, stack tracker, quickslot picker), combat, upkeep, placing things on screen, fishing, surveys and leads, fewer pop-ups and clicks (with Skip the first dialog), around the world (rapport, chat windows, Loot history, side panel), how to use the main window, and a last check of what is on.
 
 ### Headline comfort: Select all when you deconstruct
 A **Select all** button next to the big item slot puts every item of the list you are looking at into the slot with one click. It leaves your locked, set and researchable items alone, and it only selects: you still press Deconstruct yourself.  
@@ -36,19 +49,20 @@ A **Select all** button next to the big item slot puts every item of the list yo
 - **Careful to begin with.**  Set items, gear you can still research, crafted gear, Armory gear and anything better than Superior (blue) are left out until you allow them.
 - **Locks are respected.**  Items you locked in the game are never selected. Neither are items FCO ItemSaver or Item Saver protect, if you use one of them.
 
-**Placing windows: Move my windows.** At the top of the settings (or `/fqol move`): every Quality of Life window you have turned on shows at once, unlocked, so you can place them against each other. The group frames show 12 sample players and the companions 3 samples, like a full trial. The game's prompts (ready checks, votes, group invites, revive), its revive bar and its death panel, which pop up at the bottom in trials, show as boxes you can drag too. Windows of your other Fury addons (Tank Tools, Command Center's strip) unlock with them. So do all the game's own windows its Edit HUD (Esc menu) moves: compass, quest tracker, buffs, synergy, alerts, announcements and more. A drop saves through the game's own Edit HUD, so both always agree; right-click a game box to put it back. **Game windows** on the banner shows or hides the game's boxes. Done or Esc locks them and opens the settings again. **Reset places** puts them back where they first were.  
+**Placing windows: Move my windows.** At the top of the settings (or `/fqol move`): every Quality of Life window you have turned on shows at once, unlocked, so you can place them against each other. The group frames show 12 sample players and the companions 3 samples, like a full trial. The game's prompts (ready checks, votes, group invites, revive), its revive bar and its death panel, which pop up at the bottom in trials, show as boxes you can drag too. Windows of your other Fury addons (Tank Toolset, Command Center's strip) unlock with them. So do all the game's own windows its Edit HUD (Esc menu) moves: compass, quest tracker, buffs, synergy, alerts, announcements and more. A drop saves through the game's own Edit HUD, so both always agree; right-click a game box to put it back. **Game windows** on the banner shows or hides the game's boxes. Done or Esc locks them and opens the settings again. **Reset places** puts them back where they first were.  
 
 **Keyboard and mouse:** made for the keyboard and mouse interface. It is not built or tested for gamepad mode.  
 
 **Requires:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.  
-**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.17.02 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff (Minion 3 does not install libraries for you). Without them, this addon will not load.  
+**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.18.02 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff (Minion 3 does not install libraries for you). Without them, this addon will not load.  
 **Also requires:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), a library by votan, Sharlikran and Dack. LibFury needs it, so every Fury addon does too. In Minion, search for LibAsync (Minion 3 does not install libraries for you). Without it, this addon will not load.  
 
 ## First steps
 
 1. Type `/fqol` in chat. The first time on a new install, a short **Start here** guide opens: every feature with its main switch, one step at a time. After that the main window opens: the features on the left in five groups (Combat, Gear and bags, Groups and dungeons, Upkeep, World and game), each marked On or Off, with an Overview first. Pick one and what it does comes first on the right, with its settings right under it.
-2. Pick **Deconstruct** on the left and turn on **Select all and Select none buttons**.
-3. Open a crafting station's Deconstruct tab and click **Select all**.
+2. Too many features to scroll? **Jump to**, under the search box, moves the list to a group. **Back to top**, on each group heading, moves it back up.
+3. Pick **Deconstruct** on the left and turn on **Select all and Select none buttons**.
+4. Open a crafting station's Deconstruct tab and click **Select all**.
 
 ## Deconstruct
 
@@ -241,7 +255,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 
 *Starts turned off.*  
 
-- **Moving to [Fury's Armory](https://www.esoui.com/downloads/info5236-FurysArmory.html):** with Fury's Armory on, Armory style runs there instead, with your settings and saved looks brought over by themselves. Quality of Life keeps its own copy as it was.
+- **Moving to [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html):** with Fury's Armory Toolset on, Armory style runs there instead, with your settings and saved looks brought over by themselves. Quality of Life keeps its own copy as it was.
 - The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving a build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet. Your title, group finder role and the skill styles on your slotted skills have their own switches.
 - Loading the build puts them back one at a time, waiting until the game confirms each one, and never in combat. A pet or mount you can't use where you are (a house, Cyrodiil) goes back when you next arrive where you can. A build saved where the game hides your pet still keeps that pet.
 - The title is saved by its name, so unlocking a new title can't change it. A chat line says what was saved or put back, and `/fqol styles` lists what each build keeps.
@@ -330,7 +344,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 
 - **Leave group:** Leave group, from the group window or a menu, leaves at once without the "Leave group?" box.
 - Leaving inside a dungeon, trial or battleground throws you out of it, so there it still asks while "Still ask inside dungeons, trials and battlegrounds" is on (it is to begin with).
-- A Leave group key under Controls > Keybindings > Fury's Quality of Life, unbound until you set it.
+- A Leave group key under Controls > Fury's Addons > Fury's Quality of Life, unbound until you set it.
 - **Large group:** inviting a fifth player sends the invite at once, without the "Large Group Conversion" box.
 - Its own switch hides the chat lines "Your group is now a large group." and "...a small group."
 - If any other addons have this turned on, turn it off there so only one of them does it.
@@ -411,6 +425,15 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - **Open bonus containers as they land** (its own switch): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty and Zenithar's Delightful Parcels open about a second after they land in your bag, out of combat, each with its own tick. Needs the game in English.
 - If any other addons have this turned on, turn it off there so only one of them does it.
 
+## Destroy event writs
+
+*Starts turned off.*  
+
+- Turn on **Quality of Life settings > Destroy event writs**. A third button shows on the inventory screen, under Open all and Fillet all, with how many event writs are in your bag.
+- One press destroys every event writ in your bag: the charity writs from Deep Winter, the Imperial event, New Life and the Witches Festival. There is no pop-up, so look before you press.
+- Locked items are left alone, and so is your bank. One chat line at the end says how many went.
+- Also **Destroy event writs now** in the settings and `/fqol destroywrits`.
+
 ## Gear check
 
 *Starts turned off.*  
@@ -431,13 +454,6 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 
 - Small boxes on the game screen, one for each slot of your quickslot wheel, with the item's icon and count. Click a box to make it your quickslot. It only picks it: you still use it with your own key.
 - Two per line: up and down (2 wide) or side by side (2 tall). Size, empty slots hidden, only in group dungeons, trials and arenas. Movable.
-
-## Boss timer
-
-*Starts turned off.*  
-
-- A small window counts down to when the overland bosses you saw die are back, about 5 minutes after the kill, with a flash and a sound before one is back.
-- A death is seen when the boss's health bar at the top of the screen hits zero. Delve and public dungeon bosses with their own switch. Movable.
 
 ## Companion rapport
 
@@ -475,6 +491,17 @@ Invite by code, in a small window. Anyone who types your code in a chat you list
 - The window remembers your picks. Click a heading to sort; hover a row for its details. A lead that gives an item, such as a mythic, shows the game's own tooltip for it. `/fqol leads` or a key opens it.
 - Everything comes from the game, so it works in any language.
 
+## Loot history
+
+*Starts turned off.*  
+
+- **Fury's Loot History:** a small window that lists what you get, like a chat tab. Newest at the bottom, the mouse wheel scrolls back, and item names are links (hover for the tooltip).
+- **What it shows:** items you get (bag, craft bag and quest items) and gold and other currencies, both on to begin with. **What group members loot** adds what the people in your group loot, with their @name (off to begin with).
+- **When it shows:** always (behind menus, like the chat), or only out in the world.
+- **Hide the game's own loot list:** turns off the game's loot list on the right of the screen. This is the game's own setting (Settings > Gameplay > Items > Loot History), so it stays off even with this addon off. Untick to bring it back.
+- **Look:** lines to keep (200 to begin with), text size, the time on each line, background darkness, lock the window, and Reset window spot.
+- If you have an addon that does this, turn it off so they don't conflict.
+
 ## Survey maps
 
 *Starts turned off.*  
@@ -491,8 +518,8 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 
 ## Settings, commands and keys
 
-**Main window:** `/fqol` or its key. The features are listed on the left in five groups (Combat, Gear and bags, Groups and dungeons, Upkeep, World and game), each marked On or Off; pick one and what it does comes first, with its settings right under it. A search box finds a feature by any word in its text, settings or tips. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
-**Key:** Controls > Keybindings > Fury's Quality of Life has keys for the main window, Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish and Leave group. They start unbound.  
+**Main window:** `/fqol` or its key. The features are listed on the left in five groups (Combat, Gear and bags, Groups and dungeons, Upkeep, World and game), each marked On or Off; pick one and what it does comes first, with its settings right under it. A search box finds a feature by any word in its text, settings or tips. **Jump to**, under the search box, moves the list to a group, and **Back to top** on each group heading moves it back up. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
+**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish and Leave group. They start unbound.  
 
 - `/fqol` open or close the main window
 - `/fqol start` the Start here guide (also the Start here button in the main window's title bar)
@@ -502,6 +529,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 - `/fqol log` turn the combat log on or off
 - `/fqol bind` bind your uncollected set pieces (asks first)
 - `/fqol openall` and `/fqol fillet` open every container or fillet every fish in your bag
+- `/fqol destroywrits` destroy every event writ in your bag (no pop-up)
 - `/fqol styles` list the look saved with each armory build
 - `/fqol surveys` show or hide the Survey maps list
 - `/fqol leads` open or close the Leads window
@@ -538,12 +566,12 @@ More small comforts, each with its own switch that starts turned off. Ideas are 
 ## More from Fury
 
 - [**Fury's Account Sync**](https://www.esoui.com/downloads/info5106.html): make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
-- [**Fury's Armory**](https://www.esoui.com/downloads/info5236-FurysArmory.html): more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
+- [**Fury's Armory Toolset**](https://www.esoui.com/downloads/info5236-FurysArmory.html): more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
 - [**Fury's Character Tracker**](https://www.esoui.com/downloads/info5078.html): every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 - [**Fury's Command Center**](https://www.esoui.com/downloads/info5131.html): a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
 - [**Fury's Guild Toolset**](https://www.esoui.com/downloads/info5063.html): an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
 - [**Fury's Inventory Ledger**](https://www.esoui.com/downloads/info5099.html): every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
-- [**Fury's Tank Tools**](https://www.esoui.com/downloads/info5134-FurysTankTools.html): for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, a page with your mitigation against the caps, and a full breakdown of every fight you can save.
+- [**Fury's Tank Toolset**](https://www.esoui.com/downloads/info5134-FurysTankTools.html): for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, a page with your mitigation against the caps, and a full breakdown of every fight you can save.
 
 All free here on ESOUI and in Minion.  
 
@@ -552,7 +580,7 @@ All free here on ESOUI and in Minion.
 Bug reports and ideas are welcome in the comments.  
 Source code: [GitHub](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life)  
 
-FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Tools](https://www.esoui.com/downloads/info5134-FurysTankTools.html)
+FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)
 
 ## License
 
