@@ -38,7 +38,7 @@ local gameHidden = false
 
 local function Label(name, parent, size, align)
     local label = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
-    label:SetFont("$(ANTIQUE_FONT)|" .. size .. "|soft-shadow-thick")
+    label:SetFont(QOL.Theme.Font("$(ANTIQUE_FONT)|" .. size .. "|soft-shadow-thick"))
     label:SetDrawLevel(5)
     if align then label:SetHorizontalAlignment(align) end
     QOL.Theme.Paint(label, WHITE)

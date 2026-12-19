@@ -54,14 +54,14 @@ local function MakeBox(slot)
     icon:SetAnchor(BOTTOMRIGHT, button, BOTTOMRIGHT, -3, -3)
     icon:SetDrawLevel(3)
     local count = WINDOW_MANAGER:CreateControl(name .. "Count", button, CT_LABEL)
-    count:SetFont("$(ANTIQUE_FONT)|16|thick-outline")
+    count:SetFont(QOL.Theme.Font("$(ANTIQUE_FONT)|16|thick-outline"))
     count:SetAnchor(BOTTOMRIGHT, button, BOTTOMRIGHT, -2, 1)
     count:SetDrawLevel(5)
     T.Paint(count, T.TEXT)
     local box = { slot = slot, control = button, frame = frame, icon = icon, count = count }
     button:SetHandler("OnMouseEnter", function(self)
         T.Paint(frame, T.VIOLET)
-        local tip = "|c5CC2FF" .. zo_strformat("<<1>>", GetSlotName(slot, WHEEL)) .. "|r"
+        local tip = "|c" .. QOL.Theme.HEX.BLUE .. zo_strformat("<<1>>", GetSlotName(slot, WHEEL)) .. "|r"
         local n = nil
         if GetSlotType(slot, WHEEL) == ACTION_TYPE_ITEM then n = GetSlotItemCount(slot, WHEEL) end
         if n then tip = tip .. "\n" .. ZO_CommaDelimitNumber(n) .. GetString(FURYSQUALITYOFLIFE_IN_YOUR_BAG) end

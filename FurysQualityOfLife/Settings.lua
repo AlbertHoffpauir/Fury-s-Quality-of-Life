@@ -226,7 +226,7 @@ function QOL.InitSettings()
     panel = LAM:RegisterAddonPanel("FurysQualityOfLife_Settings", {
         type = "panel",
         name = QOL.title,
-        displayName = "|cA08CFF" .. QOL.title .. "|r",
+        displayName = "|c" .. QOL.Theme.HEX.VIOLET .. QOL.title .. "|r",
         author = "Furyous",
         version = QOL.version,
         registerForRefresh = true,
@@ -1478,6 +1478,7 @@ function QOL.InitSettings()
     }
     QOL.GameSettingsOptions(options)
     for _, option in ipairs(QOL.Theme.ChatOptions()) do options[#options + 1] = option end   -- 2026.12.11: Chat messages box
+    for _, option in ipairs(QOL.Theme.ThemeOptions()) do options[#options + 1] = option end   -- 2026.12.19.05: Theme box
     -- 1.0.48: every feature (a box with On/Off) and its first switch, for the Start here walkthrough.
     QOL.walkFeatures = {}
     local feature

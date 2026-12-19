@@ -27,7 +27,7 @@ local buttons = {}
 local listening = false
 
 local function Bold(text)
-    return "|c5CC2FF" .. text .. "|r"
+    return "|c" .. QOL.Theme.HEX.BLUE .. text .. "|r"
 end
 
 ------------------------------------------------------------------------------

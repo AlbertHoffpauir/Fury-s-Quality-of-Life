@@ -229,7 +229,14 @@ local function Filters()
     }
 end
 
+-- 2026.12.19.05: the ESO theme's fonts and colors for the parts written in Leads.xml
+local ROW_STYLES = { Lead = { "FONT_BODY", false }, Zone = { "FONT_BODY", "SUB" }, Where = { "FONT_BODY", "TEXT" },
+    Lore = { "FONT_BODY", "TEXT" }, Dug = { "FONT_BODY", "TEXT" }, Type = { "FONT_BODY", "SUB" }, Expires = { "FONT_BODY", "TEXT" } }
+local WINDOW_STYLES = { ObviousLabel = { "FONT_BODY", "SUB" }, LoreLabel = { "FONT_BODY", "SUB" },
+    OnceLabel = { "FONT_BODY", "SUB" }, Footer = { "FONT_SMALL", "MUTED" } }
+
 local function SetupRow(row, lead)
+    if not row.furyStyled then row.furyStyled = true; QOL.Theme.Restyle(row, ROW_STYLES) end
     local name = row:GetNamedChild("Lead")
     name:SetText(lead.name)
     name:SetColor(GetInterfaceColor(INTERFACE_COLOR_TYPE_ANTIQUITY_QUALITY_COLORS, lead.quality))
@@ -370,6 +377,7 @@ local function MakeHeads()
     for _, col in ipairs(COLUMNS) do
         local b = WINDOW_MANAGER:CreateControlFromVirtual(parent:GetName() .. col.key, parent, "FurysQualityOfLifeLeadHead")
         b:SetWidth(col.w)
+        if T.ESO then b:SetFont(T.FONT_BOLD) end
         b:SetAnchor(LEFT, parent, LEFT, col.x, 0)
         b:SetHorizontalAlignment(col.right and TEXT_ALIGN_RIGHT or TEXT_ALIGN_LEFT)
         b:SetHandler("OnClicked", function() QOL.SortLeads(col.key) end)
@@ -437,7 +445,8 @@ function QOL.LeadRowEnter(row)
         ItemTooltip:SetLink(link)
         local tip = LeadTip(lead)
         ItemTooltip:AddVerticalPadding(12)
-        ItemTooltip:AddLine(GetString(FURYSQUALITYOFLIFE_LEAD_2) .. tip.title, "ZoFontGameBold", 0.63, 0.55, 1, TOPLEFT, MODIFY_TEXT_TYPE_NONE, TEXT_ALIGN_CENTER, true)
+        local vr, vg, vb = QOL.Theme.VIOLET:UnpackRGB()   -- 2026.12.19.05: the theme's accent
+        ItemTooltip:AddLine(GetString(FURYSQUALITYOFLIFE_LEAD_2) .. tip.title, "ZoFontGameBold", vr, vg, vb, TOPLEFT, MODIFY_TEXT_TYPE_NONE, TEXT_ALIGN_CENTER, true)
         for line in tip.text:gmatch("[^\n]+") do
             ItemTooltip:AddLine(line, "ZoFontGame", 0.93, 0.92, 0.97, TOPLEFT, MODIFY_TEXT_TYPE_NONE, TEXT_ALIGN_CENTER, true)
         end
@@ -522,6 +531,7 @@ local function Build()
     T.Tip(win:GetNamedChild("Lore"), GetString(FURYSQUALITYOFLIFE_HIDES_LEADS_WHOSE_CODEX_IS_COMPLETE))
     T.Tip(win:GetNamedChild("Once"), GetString(FURYSQUALITYOFLIFE_HIDES_LEADS_THAT_CAN_T_DROP))
     T.SkinAll(win)
+    T.Restyle(win, WINDOW_STYLES)
 
     fragment = ZO_SimpleSceneFragment:New(win)
     fragment:RegisterCallback("StateChange", function(_, newState)

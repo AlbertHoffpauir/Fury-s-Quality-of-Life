@@ -28,12 +28,12 @@ end
 
 -- 2026.12.13.12 (Albert: say if it ran and, if not, why): every visit ends with a colored line.
 -- Green = ran, yellow = waiting, red = didn't run (important, so chat levels and pop-ups apply).
-local function Ran(text) Say("|c5EE6A0" .. text .. "|r", "minor") end
-local function Waiting(text) Say("|cE8C66B" .. text .. "|r", "minor") end
-local function DidNot(text) Say("|cFF8A8A" .. text .. "|r", "imp") end
+local function Ran(text) Say("|c" .. QOL.Theme.HEX.GOOD .. text .. "|r", "minor") end
+local function Waiting(text) Say("|c" .. QOL.Theme.HEX.WARN .. text .. "|r", "minor") end
+local function DidNot(text) Say("|c" .. QOL.Theme.HEX.BAD .. text .. "|r", "imp") end
 -- 2026.12.13.19 (Albert: Important = you need to act or something broke): red too, but informational
 -- when it didn't run because of your own setting or choice (passive not maxed, Not now, you left)
-local function Skipped(text) Say("|cFF8A8A" .. text .. "|r", "minor") end
+local function Skipped(text) Say("|c" .. QOL.Theme.HEX.BAD .. text .. "|r", "minor") end
 local writWaitingDecon = false
 local refineOnWrit = false   -- auto refine, which goes first, was waiting for a writ
 

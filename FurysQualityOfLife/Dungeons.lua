@@ -10,7 +10,7 @@
 
 local QOL = FurysQualityOfLife
 
-local GOLD = "|cF2C94C"
+local GOLD = "|c" .. QOL.Theme.HEX.GOLD
 local DAILY = "|c66B2FF"   -- light blue; the word "(daily)" carries it, not the color
 local ACTIVITY_TYPES = { LFG_ACTIVITY_DUNGEON, LFG_ACTIVITY_MASTER_DUNGEON }
 

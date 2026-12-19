@@ -158,7 +158,7 @@ local function Make()
 
     -- Title: drag it to move the window.
     local title = WINDOW_MANAGER:CreateControl(NAME .. "Title", top, CT_LABEL)
-    title:SetFont("$(ANTIQUE_FONT)|14|soft-shadow-thin")
+    title:SetFont(QOL.Theme.Font("$(ANTIQUE_FONT)|14|soft-shadow-thin"))
     title:SetColor(T.SUB:UnpackRGBA())
     title:SetText("Fury's Loot History")
     title:SetAnchor(TOPLEFT, top, TOPLEFT, 12, 6)
@@ -180,7 +180,7 @@ local function Make()
     win.title = title
 
     local clear = WINDOW_MANAGER:CreateControl(NAME .. "Clear", top, CT_LABEL)
-    clear:SetFont("$(ANTIQUE_FONT)|13|soft-shadow-thin")
+    clear:SetFont(QOL.Theme.Font("$(ANTIQUE_FONT)|13|soft-shadow-thin"))
     clear:SetColor(T.MUTED:UnpackRGBA())
     clear:SetText(GetString(FURYSQUALITYOFLIFE_CLEAR))
     clear:SetAnchor(TOPRIGHT, top, TOPRIGHT, -14, 6)
@@ -241,9 +241,10 @@ end
 
 local function ApplyLook()
     win.top:SetResizeHandleSize(S.lootHistLock and 0 or 8)
-    win.bg:SetCenterColor(0.06, 0.055, 0.12, S.lootHistAlpha / 100)
-    win.bg:SetEdgeColor(0.06, 0.055, 0.12, S.lootHistAlpha / 100)
-    win.buffer:SetFont(string.format("$(ANTIQUE_FONT)|%d|soft-shadow-thin", S.lootHistFont))
+    local r, g, b = QOL.Theme.PANEL:UnpackRGB()   -- 2026.12.19.05: the theme's panel color
+    win.bg:SetCenterColor(r, g, b, S.lootHistAlpha / 100)
+    win.bg:SetEdgeColor(r, g, b, S.lootHistAlpha / 100)
+    win.buffer:SetFont(QOL.Theme.Font(string.format("$(ANTIQUE_FONT)|%d|soft-shadow-thin", S.lootHistFont)))
 end
 
 -- "Always": up all the time, behind menus. "Out in the world": only on the game screen.

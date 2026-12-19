@@ -46,7 +46,7 @@ local ROLE_FILL = {
     [LFG_ROLE_HEAL] = { ZO_ColorDef:New("7FD8A8"), ZO_ColorDef:New("2F7F55") },
     [LFG_ROLE_DPS]  = { ZO_ColorDef:New("E89A6A"), ZO_ColorDef:New("8C4320") },
 }
-local NO_ROLE_FILL = { ZO_ColorDef:New("A08CFF"), ZO_ColorDef:New("4A3D99") }
+local NO_ROLE_FILL = { QOL.Theme.VIOLET, QOL.Theme.EDGE }   -- 2026.12.19.05: the theme's accent
 local COMPANION_FILL = { ZO_ColorDef:New("7FD8A8"), ZO_ColorDef:New("3F9A6C") }
 local BLACK = ZO_ColorDef:New("000000")
 
@@ -82,7 +82,7 @@ local gameGroupHidden, gameCompanionHidden = false, false
 ------------------------------------------------------------------------------
 local function Label(name, parent, size)
     local label = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
-    label:SetFont("$(ANTIQUE_FONT)|" .. size .. "|soft-shadow-thick")
+    label:SetFont(QOL.Theme.Font("$(ANTIQUE_FONT)|" .. size .. "|soft-shadow-thick"))
     label:SetDrawLevel(5)
     label:SetMaxLineCount(1)
     label:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
@@ -150,7 +150,7 @@ local function MakeRow(name, parent, piece, withIcon)
     end
     row.name = Label(name .. "Name", row.bar, 16)
     row.info = Label(name .. "Info", row.bar, 14)
-    QOL.Theme.Paint(row.info, ZO_ColorDef:New("D9D2FF"))
+    QOL.Theme.Paint(row.info, QOL.Theme.SUB)
     return row
 end
 

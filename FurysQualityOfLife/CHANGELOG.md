@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.03
+- **New: Theme box.** Pick "Fury's theme" or the "ESO theme" (the game's own look) for all Fury addons at once, or for Quality of Life alone. Its windows, bars, alerts and chat lines follow it after a reload of the UI. Needs LibFury 2026.12.19.05.
+
 ## 2026.12.19.02
 - **Leads window:** where each lead drops is now shown in your game language too. General words (treasure maps, safeboxes, bosses, nodes) are translated; place, boss and item names use the game's own name where known, otherwise English. English is unchanged.
 
