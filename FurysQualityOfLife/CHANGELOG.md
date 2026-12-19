@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.01
+- **New: German, French, Spanish, Russian, Japanese and Chinese.** The addon is ready for other languages: it shows its texts in the language your game client uses. Every text moved into lang/en.lua, with one file per language next to it. These are first translations, using the game's own terms where possible; better wording is welcome. English is unchanged.
+- Still in English: what the addon puts in the group chat box (chest, heavy sack and who pulled lines), the check and debug commands (/fqol binddebug, chargedebug, fooddebug, writcheck and the like), the names Suggest build names makes, and where each lead drops (Leads window).
+- Needs a full game restart (not just /reloadui) the first time, because new files were added. Needs LibFury 2026.12.19.04 or newer.
+
 ## 2026.12.18.09
 - **Tidy-up for the ESOUI code check.** A few lines rewritten so the ESOUI checker passes them (no behavior change).
 

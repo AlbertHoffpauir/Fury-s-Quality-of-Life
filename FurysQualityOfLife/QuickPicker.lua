@@ -64,8 +64,8 @@ local function MakeBox(slot)
         local tip = "|c5CC2FF" .. zo_strformat("<<1>>", GetSlotName(slot, WHEEL)) .. "|r"
         local n = nil
         if GetSlotType(slot, WHEEL) == ACTION_TYPE_ITEM then n = GetSlotItemCount(slot, WHEEL) end
-        if n then tip = tip .. "\n" .. ZO_CommaDelimitNumber(n) .. " in your bag" end
-        tip = tip .. "\nClick to make it your quickslot."
+        if n then tip = tip .. "\n" .. ZO_CommaDelimitNumber(n) .. GetString(FURYSQUALITYOFLIFE_IN_YOUR_BAG) end
+        tip = tip .. GetString(FURYSQUALITYOFLIFE_CLICK_TO_MAKE_IT_YOUR_QUICKSLOT)
         T.ShowTip(self, tip)
     end)
     button:SetHandler("OnMouseExit", function()
