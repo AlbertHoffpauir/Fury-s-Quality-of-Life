@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.12
+- Run summary is now called **Run Scorecard** (Albert's pick) in all 7 languages: settings box, window title, key name, chat lines. The score card is written "scorecard" everywhere.
+- Manifest description shortened to stay under ESOUI's 301-byte line limit.
+
 ## 2026.12.19.11
 - **New: Run summary** (Albert's ask, like DDO's end-of-dungeon report). At the end of a dungeon, trial, arena or other instance, a score card: completion time, fight time, kills, deaths for each person and where they died, damage and healing for each person with their share of the group (averaged over fight time), a section for every boss fight (each wipe its own attempt) with each person's boss damage, your share of the boss's health and the deaths in it, and your own numbers (damage done, biggest hit, critical hits, damage taken and hits blocked, time dead, experience). Trials add the score and vitality left. Groupmates' damage and healing come from LibGroupCombatStats (optional; they need an addon that shares through it); your own numbers always show. Settings box "Run summary" in Combat: switch, Show it (pop up when the run ends, or only when opened), Runs to keep (1 to 20). /fqol lastrun, a key in Controls, Copy (text with tabs for Ctrl+C). /fqol rundebug shows the run in progress.
 

@@ -2116,32 +2116,32 @@ ZO_CreateStringId("FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF", "Click: turn 
 ZO_CreateStringId("FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE", "House lights: shows only in a house where you can change the lights. The switch is up and bright when every light is on, down and dim when some are off. Click it to turn them all on, or all off when they already are. Hover over it for how many are on.") -- Start here guide line and settings description (Side panel box) | long, wraps | side panel House lights button
 
 -- 2026.12.19.11: Run summary (RunSummary.lua)
-ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_RUN_SUMMARY", "Open/close Run Summary") -- Controls > key name | ~40 chars | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SUMMARY", "Run summary") -- feature name in left list, guide box, settings header | ~25 chars, one line | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SUMMARY_TITLE", "Run Summary") -- window title | one line, ~25 chars | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_DESC", "At the end of a dungeon, trial, arena or other instance, a score card: completion time, kills, deaths for each person and where they died, damage and healing for each person with their share of the group, a section for every boss fight (each wipe its own attempt), and your own numbers. Groupmates' damage and healing show only when they run an addon that shares them through LibGroupCombatStats; your own numbers always show.") -- settings box description | long, wraps | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SWITCH", "Keep run summaries") -- settings checkbox label | ~45 chars | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SWITCH_TIP", "Records each run in an instance and keeps its score card. Nothing runs outside instances.") -- hover tip | long, wraps | run summary
+ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_RUN_SUMMARY", "Open/close Run Scorecard") -- Controls > key name | ~40 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SUMMARY", "Run scorecard") -- feature name in left list, guide box, settings header | ~25 chars, one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SUMMARY_TITLE", "Run Scorecard") -- window title | one line, ~25 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_DESC", "At the end of a dungeon, trial, arena or other instance, a scorecard: completion time, kills, deaths for each person and where they died, damage and healing for each person with their share of the group, a section for every boss fight (each wipe its own attempt), and your own numbers. Groupmates' damage and healing show only when they run an addon that shares them through LibGroupCombatStats; your own numbers always show.") -- settings box description | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SWITCH", "Keep run scorecards") -- settings checkbox label | ~45 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SWITCH_TIP", "Records each run in an instance and keeps its scorecard. Nothing runs outside instances.") -- hover tip | long, wraps | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHOW", "Show it") -- settings dropdown label | ~30 chars | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHOW_TIP", "Pop up the score card when a run ends, or only when you open it with /fqol lastrun or the key in Controls.") -- hover tip | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHOW_TIP", "Pop up the scorecard when a run ends, or only when you open it with /fqol lastrun or the key in Controls.") -- hover tip | long, wraps | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHOW_END", "Pop up when the run ends") -- dropdown choice | ~30 chars | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHOW_OPEN", "Only when I open it") -- dropdown choice | ~30 chars | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_KEEP", "Runs to keep") -- settings slider label | ~30 chars | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_KEEP_TIP", "How many past runs the Run drop-down keeps. The oldest goes first.") -- hover tip | long, wraps | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_OPEN_NOW", "Open the last run") -- settings button | ~25 chars | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_OPEN_TIP", "Opens the Run Summary window on your last run. Also /fqol lastrun or a key in Controls.") -- hover tip | long, wraps | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_GUIDE_2", "Open it any time with /fqol lastrun or a key in Controls. Copy shows the whole score card as text with tabs, ready for Ctrl+C.") -- Start here guide line | long, wraps | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_HELP", "/fqol lastrun: open the Run Summary window on your last run.") -- chat help line | one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_OPEN_TIP", "Opens the Run Scorecard window on your last run. Also /fqol lastrun or a key in Controls.") -- hover tip | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_GUIDE_2", "Open it any time with /fqol lastrun or a key in Controls. Copy shows the whole scorecard as text with tabs, ready for Ctrl+C.") -- Start here guide line | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_HELP", "/fqol lastrun: open the Run Scorecard window on your last run.") -- chat help line | one line | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_NONE", "No run kept yet. Finish a fight in a dungeon, trial or other instance first.") -- chat line | one line | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_OFF", "Run summary is turned off. Turn it on in Quality of Life settings > Run summary.") -- chat line | one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_OFF", "Run scorecard is turned off. Turn it on in Quality of Life settings > Run scorecard.") -- chat line | one line | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_RUN_PREFIX", "Run: ") -- dropdown button prefix, before the run's name | short | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_PICK_TIP", "Pick a past run.") -- hover tip | one line | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_KEPT", "<<1>> of <<2>> kept") -- small note next to the dropdown | short | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_COPY", "Copy") -- button | short | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_COPY_TIP", "Shows the whole score card as text with tabs, already selected: press Ctrl+C, then paste it where you like.") -- hover tip | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_COPY_TIP", "Shows the whole scorecard as text with tabs, already selected: press Ctrl+C, then paste it where you like.") -- hover tip | long, wraps | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BACK", "Back") -- button | short | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BACK_TIP", "Back to the score card.") -- hover tip | one line | run summary
-ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_WHOLE_RUN", "Score Card: whole run") -- column heading | ~30 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BACK_TIP", "Back to the scorecard.") -- hover tip | one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_WHOLE_RUN", "Scorecard: whole run") -- column heading | ~30 chars | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BOSS_FIGHTS", "Boss Fights") -- column heading | ~30 chars | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_COMPLETION_TIME", "Completion time: <<1>>") -- top strip | short | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_FIGHT_TIME", "Fight time: <<1>>") -- top strip | short | run summary

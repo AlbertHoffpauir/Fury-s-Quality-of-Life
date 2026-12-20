@@ -1,4 +1,4 @@
--- Fury's Quality of Life - Run summary (2026.12.19.10, Albert's ask 2026-12-20, like DDO's
+-- Fury's Quality of Life - Run Scorecard (2026.12.19.11, Albert's ask 2026-12-20, like DDO's
 -- end-of-dungeon Experience Report). Our own code.
 --
 -- A run is your time in one instance (dungeon, trial, arena, Infinite Archive, any instance but a
@@ -880,11 +880,11 @@ end
 -- /fqol rundebug: what the run in progress has so far.
 function QOL.RunSummaryDebug()
     if not run then
-        QOL.Msg("Run summary: no run in progress (inside an instance: " .. tostring(InInstance()) .. ").")
+        QOL.Msg("Run Scorecard: no run in progress (inside an instance: " .. tostring(InInstance()) .. ").")
         return
     end
     local people, bosses = 0, #run.bosses
     for _ in pairs(run.people) do people = people + 1 end
-    QOL.Msg(string.format("Run summary: %s, fight %d s, %d people with damage, %d boss fights, my damage %d, LibGroupCombatStats %s, in fight %s.",
+    QOL.Msg(string.format("Run Scorecard: %s, fight %d s, %d people with damage, %d boss fights, my damage %d, LibGroupCombatStats %s, in fight %s.",
         run.zone, zo_floor(run.fightMs / 1000), people, bosses, run.me.dmg, tostring(lgcs ~= nil), tostring(fight ~= nil)))
 end
