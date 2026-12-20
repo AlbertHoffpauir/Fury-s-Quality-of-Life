@@ -126,6 +126,18 @@ local function QuestsDone()
     return done
 end
 
+-- 2026.12.20.01: for the Group finder window's Stickerbook mark. Sets(): every Set Collection
+-- category by name with its missing pieces; Missing(place, sets): the entry for a dungeon by its
+-- name as the group finder shows it ("Fungal Grotto II" files under "Fungal Grotto").
+function QOL.StickerbookSets()
+    return SetsByCategory()
+end
+
+function QOL.StickerbookMissing(place, sets)
+    local name = Key(place)
+    return sets[name] or sets[(string.gsub(name, " i+$", ""))]
+end
+
 ------------------------------------------------------------------------------
 -- The lists in the drop-down
 ------------------------------------------------------------------------------

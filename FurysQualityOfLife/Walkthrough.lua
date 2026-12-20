@@ -76,6 +76,7 @@ local function StepGroups()
             W("largeNoAsk", GetString(FURYSQUALITYOFLIFE_INVITE_INTO_A_LARGE_GROUP_WITHOUT)),
             W("leaderNoPrompt", GetString(FURYSQUALITYOFLIFE_NO_TRAVEL_TO_GROUP_LEADER_PROMPT)),
             W("trackerHide", GetString(FURYSQUALITYOFLIFE_HIDE_THE_QUEST_TRACKER_IN_TRIALS)),
+            W("gf", GetString(FURYSQUALITYOFLIFE_GF_WALK)),
             W("stickerQueue", GetString(FURYSQUALITYOFLIFE_STICKERBOOK_QUEUE_DROP_DOWN)),
             W("cloudrestSwap", GetString(FURYSQUALITYOFLIFE_CLOUDREST_LOCK_THE_BAR_SWAP_DURING)),
             Text(GetString(FURYSQUALITYOFLIFE_AUTO_INVITE_INVITE_ANYONE_WHO_TYPES)),

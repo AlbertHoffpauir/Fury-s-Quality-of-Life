@@ -46,6 +46,15 @@
             <Action name="FURYSQUALITYOFLIFE_RUN_SUMMARY">
                 <Down>FurysQualityOfLife.ToggleRunSummary()</Down>
             </Action>
+            <Action name="FURYSQUALITYOFLIFE_GF_TOGGLE">
+                <Down>FurysQualityOfLife.ToggleGroupFinder()</Down>
+            </Action>
+            <Action name="FURYSQUALITYOFLIFE_GF_NEXT">
+                <Down>FurysQualityOfLife.GroupFinderNextCategory()</Down>
+            </Action>
+            <Action name="FURYSQUALITYOFLIFE_GF_DIFFICULTY">
+                <Down>FurysQualityOfLife.GroupFinderDifficulty()</Down>
+            </Action>
         </Category>
     </Layer>
 </Bindings>

@@ -293,6 +293,12 @@ function QOL.GearCheckNow()
     Show(Findings(), false, false)
 end
 
+-- 2026.12.20.01: the Group finder window, after you join a group you applied to: waits out a fight,
+-- says nothing when all is fine.
+function QOL.GearCheckOnJoin()
+    Check(false)
+end
+
 function QOL.InitGearCheck()
     QOL.RefreshGearCheck()
 end

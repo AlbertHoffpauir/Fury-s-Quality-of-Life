@@ -46,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.19.25"
+QOL.version = "2026.12.20.02"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -351,6 +351,26 @@ local defaults = {
     lootHistTime = true,       -- time on each line
     lootHistAlpha = 70,        -- background, percent
     lootHistLock = false,      -- no moving or resizing
+    -- 2026.12.20.01: Group finder window (GroupFinder.lua). Its place (gfSpot), category (gfCategory),
+    -- and lists (gfSkipCat, gfWatchList, gfHidden, gfBlacklist) are made as they are needed.
+    -- gfWordList / gfWhisperText stay nil until edited (nil = the text in your game's language).
+    gf = false,                -- the main switch
+    gfShown = true,            -- the show/hide key
+    gfVet = true,              -- Veteran (false = Normal) in Dungeons, Trials, Arenas
+    gfAllRoles = true,         -- listings for every role, not only yours
+    gfHideCP = false,          -- hide groups your CP is too low for
+    gfWords = true,            -- word filter
+    gfMarks = true,            -- pledge and Stickerbook marks in Dungeons
+    gfTipName = true,          -- place name in the hover tip
+    gfHideInstance = false,    -- hide inside dungeons and trials
+    gfWatch = true,            -- watch list alerts
+    gfWatchBoss = false,       -- also alert on any last boss group
+    gfGearCheck = false,       -- Gear check after joining a group you applied to
+    gfVetButton = true,        -- the Normal / Veteran icon
+    gfBlink = false,           -- blink last boss groups
+    gfGrow = true,             -- grow away from the screen edge it sits on
+    gfLock = false,            -- no moving
+    gfRows = 15,               -- most rows shown
 
     -- 2026.12.14.14: ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only)
     bonusOpen = false,         -- open bonus containers as they land (Containers box)
@@ -551,6 +571,12 @@ local START_SECTIONS = {
           GetString(FURYSQUALITYOFLIFE_OUR_OWN_GROUP_FRAMES_ONE_ROW),
           GetString(FURYSQUALITYOFLIFE_UP_TO_4_MEMBERS_THEY_STAND),
           GetString(FURYSQUALITYOFLIFE_HIDE_THE_GAME_S_GROUP_FRAMES),
+      } },
+    { box = GetString(FURYSQUALITYOFLIFE_GF_BOX),   -- 2026.12.20.01
+      lines = {
+          GetString(FURYSQUALITYOFLIFE_GF_DESC),
+          GetString(FURYSQUALITYOFLIFE_GF_GUIDE_2),
+          GetString(FURYSQUALITYOFLIFE_GF_GUIDE_3),
       } },
     { box = GetString(FURYSQUALITYOFLIFE_GROUP_COMPANIONS),
       lines = {
@@ -989,6 +1015,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitSurveys()
     QOL.InitChatWindows()
     QOL.InitLootHistory()   -- 2026.12.17.13
+    QOL.InitGroupFinder()   -- 2026.12.20.01
     QOL.InitGroupFrames()
     QOL.InitResourceBars()
     QOL.InitSidePanel()

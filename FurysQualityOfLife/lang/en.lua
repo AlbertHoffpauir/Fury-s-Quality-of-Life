@@ -2174,3 +2174,87 @@ ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BOSS_LEFT", "Boss health left: <<1>>")
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_DEATHS_IN_FIGHT", "Deaths: <<1>>") -- boss line; <<1>> = names with counts | short | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BOSS_NOTE", "Boss damage counts damage to the boss only, for players whose meter shares it.") -- note | wraps | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_NOTE", "With the Side panel turned on, a light switch button also shows on it in these houses: click it to turn every light on, or all off when they already are.") -- House lights settings description and Start here guide line | long, wraps | side panel House lights button
+-- 2026.12.20.01: Group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BOX", "Group finder") -- settings box name | ~30 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_DESC", "A small window on your screen that lists group finder groups as they post, so you can join without opening the group finder. Double-click a group to apply, right-click it for more.") -- settings description | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_GUIDE_2", "The top row: the category (click for the list), Normal or Veteran (click to flip), your role (click to change it), and how many groups were found. The tank, healer and damage icons head the count columns; a full role is greyed.") -- main window guide line | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_GUIDE_3", "Green is your own group, yellow is a group you applied to. Right-click a group to whisper the leader, watch that place (a sound and a note when a new group posts), hide it, or blacklist the leader.") -- main window guide line | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WALK", "Group finder window: groups as they post, on your screen") -- Start here guide switch | ~60 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_SWITCH", "Show the group finder window") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_SWITCH_TIP", "Puts the group finder window on your screen. Drag its top row to move it.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_CATEGORIES_NOTE", "Categories in the window's list (and for the next category key):") -- settings description | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_CATEGORY_TICK_TIP", "Untick a category you never look for, so the list and the key skip it.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_ALL_ROLES", "Show groups for every role") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_ALL_ROLES_TIP", "Lists groups even when they don't need your role, like the game's own Group Finder does with its role filter off. This also changes that filter in the game's Group Finder.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_HIDE_CP", "Hide groups my CP is too low for") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_HIDE_CP_TIP", "Off: those groups show with a CP mark. On: they don't show at all.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WORDS", "Hide groups with these words") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WORDS_TIP", "Hides a group when its title or description has any word from the list below.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WORD_LIST", "Words to hide") -- settings edit box label | ~30 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WORD_LIST_TIP", "Words or phrases, split by commas. Case doesn't matter, and short words only match whole words.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WORDS_DEFAULT", "WTS, carry, selling") -- default word list, comma separated; keep WTS as is | short | group finder word filter
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LAST_BOSS_WORDS", "last boss, lastboss, lb, final boss") -- words that mean a last boss group, comma separated; matched in titles | short | group finder blink/watch
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_MARKS", "Pledge and Stickerbook marks in Dungeons") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_MARKS_TIP", "In Dungeons, marks today's Undaunted pledges and dungeons that still have set pieces missing from your Set Collection (helms too on Veteran).") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_TIP_NAME", "Place name in the hover tip") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_TIP_NAME_TIP", "Hover a group to see its full place name and difficulty on top.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_HIDDEN_LIST", "Hidden places") -- settings drop-down label | ~30 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_HIDDEN_LIST_TIP", "Places you hid with right-click > Hide all groups for a place. Pick one and press Remove to see its groups again.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_ALWAYS_HIDDEN", "The window also stays away while you host a group finder listing, in battlegrounds, and below level 10 (the group finder opens at level 10).") -- settings description | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_HIDE_INSTANCE", "Hide inside dungeons and trials") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_HIDE_INSTANCE_TIP", "Keeps your screen clear while you run one.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_ALERTS_AND_JOINING", "Alerts and joining") -- settings sub-header | ~40 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WATCH", "Alert me when a watched place posts a group") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WATCH_TIP", "Right-click a group and pick Watch to add its place. A new group there plays the Queue alert sound and shows a note under the window: click it to apply. Only the category shown in the window is searched.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WATCH_LIST", "Watched places") -- settings drop-down label | ~30 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WATCH_LIST_TIP", "Pick one and press Remove to stop watching it.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WATCH_BOSS", "Also alert me on any last boss group") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WATCH_BOSS_TIP", "A group whose title or description says last boss (or LB) alerts too, wherever it is.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WHISPER_TEXT", "Whisper text") -- settings edit box label | ~30 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WHISPER_TEXT_TIP", "What right-click > Whisper puts in your chat box, ready to send. {role} = your role, {cp} = your CP, {short} = the place's short code, {title} = the group's title.") -- settings tooltip; keep {role} {cp} {short} {title} as they are | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WHISPER_DEFAULT", "{role}, {cp} CP, for {short}") -- default whisper; keep {role} {cp} {short} | short | group finder whisper
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_GEAR_CHECK", "Run Gear check when I join") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_GEAR_CHECK_TIP", "After you join a group you applied to, Gear check looks over your gear and speaks up only when something looks wrong. Uses the Gear check box's settings.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_VET_BUTTON", "Normal / Veteran icon") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_VET_BUTTON_TIP", "In Dungeons, Trials and Arenas, the window's second icon shows Normal or Veteran: click it to flip.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BLINK", "Blink last boss groups") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BLINK_TIP", "A group whose title or description says last boss (or LB) fades in and out in violet.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_GROW", "Grow away from the screen edge it sits on") -- settings checkbox | ~45 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_GROW_TIP", "Near the bottom of the screen, new rows push the window up; near the right edge, a wider row pushes it left. Takes effect the next time you move it.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_ROWS", "Most groups shown") -- settings slider label | ~30 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_ROWS_TIP", "The window never gets taller than this many rows. The number in the top row still counts them all.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LOCK_TIP", "Stops dragging the window by its top row.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_RESET_SPOT_TIP", "Puts the window back in its starting spot, near the top left of the screen.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BLACKLIST_HEAD", "Blacklist") -- settings sub-header | ~40 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BLACKLIST_LIST", "Blacklisted leaders") -- settings drop-down label | ~30 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BLACKLIST_LIST_TIP", "Pick one and press Remove to see their groups again.") -- settings tooltip | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BLACKLIST_NOTE", "Add a leader by right-clicking their group. People on your game ignore list are hidden too.") -- settings description | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_KEYS", "Keys") -- settings description title | ~30 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_KEYS_NOTE", "In the game's Controls: show or hide the window, next category, and Normal or Veteran. /fgroupfinder shows or hides it too.") -- settings description | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LIST_EMPTY", "(none)") -- drop-down entry when a list is empty | short | group finder settings lists
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_REMOVE", "Remove") -- settings button, half width | ~15 chars | group finder settings lists
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_REMOVE_TIP", "Takes the picked name off the list.") -- settings tooltip | short | group finder settings lists
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_HEAD_TIP", "Drag here to move the window.") -- window top row hover tip | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_HEAD_TIP_LOCKED", "The window is locked (Quality of Life settings > Group finder).") -- window top row hover tip | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_CATEGORY_TIP", "<<1>>: click to pick another category.") -- window icon hover tip; <<1>> = category name | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_DIFFICULTY_TIP", "<<1>>: click to flip.") -- window icon hover tip; <<1>> = Normal or Veteran | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_ROLE_TIP", "Your role: <<1>>. Click to change it.") -- window icon hover tip; <<1>> = role name | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_ROLE_LOCKED", "It can't be changed right now.") -- window icon hover tip line | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_FOUND_TIP", "Groups found: <<1>>") -- window hover tip; <<1>> = number | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_NEEDS_CP", "Needs <<1>> CP") -- hover tip line; <<1>> = number | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_PLEDGE_TODAY", "Today's pledge") -- hover tip line | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_STICKER_MISSING", "Set pieces still missing from your Set Collection") -- hover tip line | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_YOUR_GROUP", "Your group") -- hover tip line | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_APPLIED", "You applied to this group.") -- hover tip line | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_ROW_HINT", "Double-click to apply, right-click for more.") -- hover tip line | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WHISPER", "Whisper <<1>>") -- right-click menu; <<1>> = @name | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_WATCH_PLACE", "Watch <<1>>") -- right-click menu; <<1>> = place | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_UNWATCH", "Stop watching <<1>>") -- right-click menu; <<1>> = place | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_HIDE_LISTING", "Hide this group (until reload)") -- right-click menu | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_HIDE_PLACE", "Hide all groups for <<1>>") -- right-click menu; <<1>> = place | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BLACKLIST", "Blacklist <<1>>") -- right-click menu; <<1>> = @name | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_TOAST", "Watched: <<1>>") -- watch pop-up under the window; <<1>> = [code] title | short | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_TOAST_TIP", "Click to apply. Right-click to close.") -- hover tip | short | group finder window
+ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_TOGGLE", "Show or hide the group finder window") -- Controls > key name | ~40 chars | group finder window
+ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_NEXT", "Group finder window: next category") -- Controls > key name | ~40 chars | group finder window
+ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_DIFFICULTY", "Group finder window: Normal or Veteran") -- Controls > key name | ~40 chars | group finder window
