@@ -1,5 +1,14 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.22
+- Run Scorecard fixes from Albert's first real run (Wayrest Sewers I):
+  - A boss fight where combat drops for a moment with nobody dead (a pull from range, a phase change) stays one attempt. Before, it showed a fake "wipe" plus a second attempt.
+  - A killed boss counted as a wipe with "0% left" when its last health update came after combat ended. Kill or wipe is now decided when the fight is put away.
+  - A boss already killed (its bar can stay up) no longer gets attached to the next trash fight as a fake extra attempt.
+  - Monsters killed counted 0: monsters die with a different combat result than the one it listened for. Now counts both.
+  - Shared damage and healing show as k with one decimal (5k, 16.8k). Other players' meters send whole thousands, so "5,000" and "1,000" looked exact when they weren't.
+- Runs already kept keep their old numbers; the fixes apply to new runs.
+
 ## 2026.12.19.21
 - **Run Scorecard window is resizable** (Albert's ask): drag any edge or corner. The two columns widen with the window, and its size and place are remembered.
 

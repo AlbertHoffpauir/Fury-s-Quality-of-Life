@@ -90,7 +90,8 @@ local function CheckBosses()
     if not fight then return end
     for i = 1, BOSS_TAGS do
         local tag = "boss" .. i
-        if DoesUnitExist(tag) then
+        -- a boss already killed (its bar can stay up) is not part of the next fight
+        if DoesUnitExist(tag) and not IsUnitDead(tag) and GetUnitPower(tag, COMBAT_MECHANIC_FLAGS_HEALTH) > 0 then
             local raw = GetUnitName(tag)
             if raw ~= "" and not fight.bossRaw[raw] then
                 local name = zo_strformat(SI_UNIT_NAME, raw)
@@ -170,7 +171,7 @@ local function KeyFromCharacter(name)
     return plain
 end
 
-local function OnKillingBlow(_, _, _, _, _, _, sourceName, sourceType, _, targetType)
+local function OnKill(_, _, _, _, _, _, sourceName, sourceType, _, targetType)
     if FRIENDLY[targetType] then return end
     local key
     if sourceType == COMBAT_UNIT_TYPE_PLAYER or sourceType == COMBAT_UNIT_TYPE_PLAYER_PET then
@@ -302,18 +303,40 @@ local function CloseFight()
         p.hpsMs = p.hpsMs + ms
     end
     if not f.bossNames[1] then return end
+    -- decided now, not when combat dropped: the boss's last health update can come a moment later
+    local killed = f.bossLow == 0 or not AnyBossAlive()
     local name = table.concat(f.bossNames, " & ")
+    local last = run.bosses[#run.bosses]
+    if last and last.name == name and not last.killed and not next(last.deaths) then
+        -- combat dropped for a moment (a pull, a phase change) with nobody dead: the same attempt goes on
+        last.pms = last.pms or {}
+        for key in pairs(last.people) do last.pms[key] = last.pms[key] or last.ms end
+        for key, entry in pairs(f.dps) do
+            local before, beforeMs = last.people[key] or 0, last.pms[key] or 0
+            last.people[key] = zo_round((before * beforeMs + (entry.bossDps or entry.dps) * ms) / (beforeMs + ms))
+            last.pms[key] = beforeMs + ms
+        end
+        for key, n in pairs(f.deaths) do last.deaths[key] = (last.deaths[key] or 0) + n end
+        last.ms = last.ms + ms
+        last.killed = killed
+        last.left = zo_min(last.left or 100, f.bossLow)
+        last.myBossDmg = (last.myBossDmg or 0) + f.myBossDmg
+        last.bossMax = zo_max(last.bossMax or 0, f.bossMax)
+        last.share = last.bossMax > 0 and zo_min(100, zo_round(last.myBossDmg * 100 / last.bossMax)) or nil
+        return
+    end
     local attempt = 1
     for _, b in ipairs(run.bosses) do
         if b.name == name then attempt = attempt + 1 end
     end
-    local people = {}
+    local people, pms = {}, {}
     for key, entry in pairs(f.dps) do
         people[key] = zo_round(entry.bossDps or entry.dps)
+        pms[key] = ms
     end
     run.bosses[#run.bosses + 1] = {
-        name = name, attempt = attempt, ms = ms, killed = f.killed, left = f.bossLow,
-        people = people, deaths = f.deaths,
+        name = name, attempt = attempt, ms = ms, killed = killed, left = f.bossLow,
+        people = people, pms = pms, deaths = f.deaths, myBossDmg = f.myBossDmg, bossMax = f.bossMax,
         share = f.bossMax > 0 and zo_min(100, zo_round(f.myBossDmg * 100 / f.bossMax)) or nil,
     }
 end
@@ -332,7 +355,6 @@ local function OnCombatState(_, inCombat)
     end
     if not fight then return end
     fight.ended = Now()
-    fight.killed = fight.bossNames[1] ~= nil and (fight.bossLow == 0 or not AnyBossAlive())
     EVENT_MANAGER:RegisterForUpdate(NAME .. "Settle", SETTLE_MS, CloseFight)
 end
 
@@ -348,7 +370,7 @@ local ShowRun
 local function ListenRun(on)
     if on == runListening then return end
     runListening = on
-    local deaths, solo, kills = NAME .. "Dead", NAME .. "DeadMe", NAME .. "Kill"
+    local deaths, solo, kills, killsXp = NAME .. "Dead", NAME .. "DeadMe", NAME .. "Kill", NAME .. "KillXp"
     if on then
         EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_COMBAT_STATE, OnCombatState)
         EVENT_MANAGER:RegisterForEvent(NAME, EVENT_BOSSES_CHANGED, OnBossesChanged)
@@ -358,8 +380,11 @@ local function ListenRun(on)
         EVENT_MANAGER:AddFilterForEvent(deaths, EVENT_UNIT_DEATH_STATE_CHANGED, REGISTER_FILTER_UNIT_TAG_PREFIX, "group")
         EVENT_MANAGER:RegisterForEvent(solo, EVENT_UNIT_DEATH_STATE_CHANGED, OnDeathState)
         EVENT_MANAGER:AddFilterForEvent(solo, EVENT_UNIT_DEATH_STATE_CHANGED, REGISTER_FILTER_UNIT_TAG, "player")
-        EVENT_MANAGER:RegisterForEvent(kills, EVENT_COMBAT_EVENT, OnKillingBlow)
-        EVENT_MANAGER:AddFilterForEvent(kills, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, ACTION_RESULT_KILLING_BLOW)
+        -- a monster dying shows as DIED or DIED_XP, with its killer as the source
+        EVENT_MANAGER:RegisterForEvent(kills, EVENT_COMBAT_EVENT, OnKill)
+        EVENT_MANAGER:AddFilterForEvent(kills, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, ACTION_RESULT_DIED)
+        EVENT_MANAGER:RegisterForEvent(killsXp, EVENT_COMBAT_EVENT, OnKill)
+        EVENT_MANAGER:AddFilterForEvent(killsXp, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, ACTION_RESULT_DIED_XP)
     else
         EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_PLAYER_COMBAT_STATE)
         EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_BOSSES_CHANGED)
@@ -368,6 +393,7 @@ local function ListenRun(on)
         EVENT_MANAGER:UnregisterForEvent(deaths, EVENT_UNIT_DEATH_STATE_CHANGED)
         EVENT_MANAGER:UnregisterForEvent(solo, EVENT_UNIT_DEATH_STATE_CHANGED)
         EVENT_MANAGER:UnregisterForEvent(kills, EVENT_COMBAT_EVENT)
+        EVENT_MANAGER:UnregisterForEvent(killsXp, EVENT_COMBAT_EVENT)
     end
     ListenShared(on)
 end
@@ -452,6 +478,14 @@ local function Paint(key, text) return Hex(key) .. text .. "|r" end
 
 local function Clock(ms) return ZO_FormatTimeMilliseconds(ms or 0, TIME_FORMAT_STYLE_COLONS, TIME_FORMAT_PRECISION_SECONDS) end
 local function Pct(n) return tostring(zo_round(n)) .. "%" end
+-- Shared damage and healing: other players' meters send whole thousands, so show k with one decimal
+local function K(n)
+    n = n or 0
+    if n < 1000 then return tostring(zo_round(n)) end
+    local k = zo_round(n / 100) / 10
+    if k >= 1000 then return QOL.Theme.Short(n) end
+    return (k == zo_floor(k) and tostring(zo_floor(k)) or tostring(k)) .. "k"
+end
 
 local function Who(key)
     local T = QOL.Theme
@@ -524,7 +558,7 @@ local function Build(r)
     if dps[1] then
         Add(left, { S_(FURYSQUALITYOFLIFE_RUN_GROUP_DAMAGE) })
         for _, e in ipairs(dps) do
-            Add(left, { Who(e.key), zo_strformat(S_(FURYSQUALITYOFLIFE_RUN_DPS), QOL.Theme.Short(e.value)),
+            Add(left, { Who(e.key), zo_strformat(S_(FURYSQUALITYOFLIFE_RUN_DPS), K(e.value)),
                         dpsTotal > 0 and Pct(e.value * 100 / dpsTotal) or "" }, "sub")
         end
         for key in pairs(r.members or {}) do
@@ -539,7 +573,7 @@ local function Build(r)
     if hps[1] then
         Add(left, { S_(FURYSQUALITYOFLIFE_RUN_GROUP_HEALING) })
         for _, e in ipairs(hps) do
-            Add(left, { Who(e.key), zo_strformat(S_(FURYSQUALITYOFLIFE_RUN_HPS), QOL.Theme.Short(e.value)),
+            Add(left, { Who(e.key), zo_strformat(S_(FURYSQUALITYOFLIFE_RUN_HPS), K(e.value)),
                         hpsTotal > 0 and Pct(e.value * 100 / hpsTotal) or "" }, "sub")
         end
         Blank(left)
@@ -580,7 +614,7 @@ local function Build(r)
         end
         table.sort(keys, function(a, c) return b.people[a] > b.people[c] end)
         for _, key in ipairs(keys) do
-            Add(right, { Who(key), QOL.Theme.Short(b.people[key]), total > 0 and Pct(b.people[key] * 100 / total) or "" }, "sub")
+            Add(right, { Who(key), K(b.people[key]), total > 0 and Pct(b.people[key] * 100 / total) or "" }, "sub")
         end
         if b.killed and b.share then
             Add(right, { zo_strformat(S_(FURYSQUALITYOFLIFE_RUN_BOSS_SHARE), Pct(b.share)) }, "sub")
