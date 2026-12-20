@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.20.05
+- Group finder: Listing tools, a small strip left of the game's Create panel (Group finder window settings, on with the window). Pick your last listing or a saved one, then Fill in (puts it in the game's form) or Repost (posts it at once). Save keeps what is in the form under its title; Delete removes a saved one. Title color and Description color color the whole text; Clear colors takes them off.
+- Every listing you post or change is kept as your last listing. New key in Controls: repost your last listing.
+- Group finder window: the hover tip shows the full text of each achievement a group asks for.
+- Command Center (optional): a "Watched groups open" tile lights when the window shows a group for a watched place that still needs your role.
+
 ## 2026.12.20.04
 - Group finder window: a soft shade behind the window, so the text reads over any background.
 - Group finder window: the top row's icons really take clicks now. Drag the window by the empty part of the top row (right of the groups-found number).

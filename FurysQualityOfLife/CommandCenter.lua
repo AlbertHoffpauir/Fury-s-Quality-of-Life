@@ -83,6 +83,26 @@ CC:RegisterTile({
     open = function() QOL.OpenSettings() end,
 })
 
+-- 2026.12.20.05: groups in the Group finder window for a watched place that still need your role.
+CC:RegisterTile({
+    id = "FurysQualityOfLife.groupFinder",
+    addon = ADDON,
+    name = GetString(FURYSQUALITYOFLIFE_GF_CC_NAME),
+    glyph = "EsoUI/Art/LFG/LFG_indexIcon_groupFinder_up.dds",
+    order = 30,
+    count = function()
+        local n = QOL.GroupFinderWatchedOpen()
+        return n, "good"
+    end,
+    line = function()
+        local n, lines = QOL.GroupFinderWatchedOpen()
+        if n == 0 then return GetString(FURYSQUALITYOFLIFE_GF_CC_NONE) end
+        return table.concat(lines, "; ")
+    end,
+    tip = GetString(FURYSQUALITYOFLIFE_GF_CC_TIP),
+    open = function() QOL.OpenSettings() end,
+})
+
 -- 2026.12.13.10: the Auto invite tile (ON / FULL / OFF). LibFury registers it once, for whichever
 -- Fury addon that shows Auto invite asks first (this one or Fury's Guild Toolset).
 LibFury.Invite:Tile(CC, ADDON)

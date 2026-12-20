@@ -2230,7 +2230,7 @@ ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BLACKLIST_LIST", "Blacklisted leaders")
 ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BLACKLIST_LIST_TIP", "Pick one and press Remove to see their groups again.") -- settings tooltip | long, wraps | group finder window
 ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_BLACKLIST_NOTE", "Add a leader by right-clicking their group. People on your game ignore list are hidden too.") -- settings description | long, wraps | group finder window
 ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_KEYS", "Keys") -- settings description title | ~30 chars | group finder window
-ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_KEYS_NOTE", "In the game's Controls: show or hide the window, next category, and Normal or Veteran. /fgroupfinder shows or hides it too.") -- settings description | long, wraps | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_KEYS_NOTE", "In the game's Controls: show or hide the window, next category, Normal or Veteran, and repost your last listing. /fgroupfinder shows or hides the window too.") -- settings description | long, wraps | group finder window
 ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LIST_EMPTY", "(none)") -- drop-down entry when a list is empty | short | group finder settings lists
 ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_REMOVE", "Remove") -- settings button, half width | ~15 chars | group finder settings lists
 ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_REMOVE_TIP", "Takes the picked name off the list.") -- settings tooltip | short | group finder settings lists
@@ -2258,3 +2258,32 @@ ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_TOAST_TIP", "Click to apply. Right-clic
 ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_TOGGLE", "Show or hide the group finder window") -- Controls > key name | ~40 chars | group finder window
 ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_NEXT", "Group finder window: next category") -- Controls > key name | ~40 chars | group finder window
 ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_DIFFICULTY", "Group finder window: Normal or Veteran") -- Controls > key name | ~40 chars | group finder window
+
+-- 2026.12.20.05: Group finder listing tools, Repost key, Command Center tile
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_TITLE", "Listing tools") -- strip title | short | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_NO_LAST", "No listing kept yet. Post a listing once and it is kept for you.") -- error alert | one line | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_HOSTING", "You already have a listing up. Remove it first.") -- error alert | one line | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_SAVED", "Saved listing: <<1>>") -- chat line; <<1>> = listing title | one line | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_DELETE", "Delete") -- button | ~12 chars | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_DELETE_ASK", "Delete the saved listing <<1>>?") -- confirm text; <<1>> = listing title | one line | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_LAST", "Last listing") -- drop-down entry | short | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_NONE", "(no saved listings)") -- drop-down entry when empty | short | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_PICK_TIP", "Your last listing and the listings you saved, A-Z.") -- hover tip | short | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_FILL", "Fill in") -- button | ~14 chars | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_FILL_TIP", "Fills the game's form with the picked listing. Change what you like, then post it.") -- hover tip | long, wraps | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_REPOST", "Repost") -- button | ~14 chars | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_REPOST_TIP", "Posts the picked listing at once.") -- hover tip | short | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_SAVE", "Save") -- button | ~12 chars | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_SAVE_TIP", "Saves what is in the game's form, under its title.") -- hover tip | short | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_DELETE_TIP", "Deletes the picked saved listing.") -- hover tip | short | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_TITLE_COLOR", "Title color") -- button | ~18 chars | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_DESC_COLOR", "Description color") -- button | ~18 chars | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_COLOR_TIP", "Pick one color for the whole text in the game's form. Your last color is remembered.") -- hover tip | short | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_CLEAR_COLOR", "Clear colors") -- button | ~18 chars | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_CLEAR_COLOR_TIP", "Takes the colors off the title and the description.") -- hover tip | short | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_TOOLS", "Listing tools beside the game's Create panel") -- settings checkbox | ~50 chars | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_TOOLS_TIP", "A small strip left of the group finder's Create panel: your last listing and saved listings, Fill in, Repost, and title and description colors.") -- settings tooltip | long, wraps | group finder listing tools
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_CC_NAME", "Watched groups open") -- Command Center tile name | ~25 chars | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_CC_NONE", "No watched group needs your role right now.") -- Command Center tile line | one line | group finder window
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_CC_TIP", "Lights when the group finder window shows a group for a watched place that still needs your role. Click to open the settings.") -- Command Center tile tooltip | long, wraps | group finder window
+ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_REPOST", "Group finder: repost your last listing") -- Controls > key name | ~40 chars | group finder listing tools

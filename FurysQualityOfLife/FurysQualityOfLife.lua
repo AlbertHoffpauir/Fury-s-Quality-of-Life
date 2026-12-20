@@ -46,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.20.04"
+QOL.version = "2026.12.20.05"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -368,6 +368,7 @@ local defaults = {
     gfGearCheck = false,       -- Gear check after joining a group you applied to
     gfVetButton = true,        -- the Normal / Veteran icon
     gfBlink = false,           -- blink last boss groups
+    gfTools = true,            -- Listing tools strip beside the game's Create panel (only while gf is on)
     gfGrow = true,             -- grow away from the screen edge it sits on
     gfLock = false,            -- no moving
     gfRows = 15,               -- most rows shown

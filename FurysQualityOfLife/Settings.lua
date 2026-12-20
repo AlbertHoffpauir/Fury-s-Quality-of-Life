@@ -1369,6 +1369,7 @@ function QOL.InitSettings()
           setFunc = function(value) QOL.SetGroupFinderWhisper(value) end,
           default = GetString(FURYSQUALITYOFLIFE_GF_WHISPER_DEFAULT) },
         GFCheck("gfGearCheck", GetString(FURYSQUALITYOFLIFE_GF_GEAR_CHECK), GetString(FURYSQUALITYOFLIFE_GF_GEAR_CHECK_TIP), false),
+        GFCheck("gfTools", GetString(FURYSQUALITYOFLIFE_GF_TOOLS), GetString(FURYSQUALITYOFLIFE_GF_TOOLS_TIP), true),
         { type = "header", name = GetString(FURYSQUALITYOFLIFE_LOOK), sub = true },
         GFCheck("gfVetButton", GetString(FURYSQUALITYOFLIFE_GF_VET_BUTTON), GetString(FURYSQUALITYOFLIFE_GF_VET_BUTTON_TIP), true, QOL.RefreshGroupFinder),
         GFCheck("gfBlink", GetString(FURYSQUALITYOFLIFE_GF_BLINK), GetString(FURYSQUALITYOFLIFE_GF_BLINK_TIP), false, QOL.RefreshGroupFinder),

@@ -353,6 +353,13 @@ local function ShowRoleMenu()
     ShowMenu(win.role)
 end
 
+-- Achievement links in a listing's text: |H1:achievement:id:...|h|h
+local function Achievements(text)
+    local links = {}
+    for link in string.gmatch(text, "|H%d:achievement:[^|]*|h[^|]*|h") do links[#links + 1] = link end
+    return links
+end
+
 local function RowTip(d)
     local lines = {}
     if S.gfTipName and d.place ~= "" then
@@ -362,6 +369,14 @@ local function RowTip(d)
     end
     lines[#lines + 1] = QOL.Theme.SUB:Colorize(string.format("%s \194\183 %s", d.leader, zo_strformat(SI_UNIT_NAME, d.char)))
     if d.desc ~= "" then lines[#lines + 1] = d.desc end
+    -- 2026.12.20.04: what each linked achievement asks for, in full
+    for _, link in ipairs(Achievements(d.title .. " " .. d.desc)) do
+        local id = GetAchievementIdFromLink(link)
+        if id and id ~= 0 then
+            local name, description = GetAchievementInfo(id)
+            lines[#lines + 1] = string.format("%s %s", QOL.Theme.VIOLET:Colorize(zo_strformat("<<1>>:", name)), zo_strformat("<<1>>", description))
+        end
+    end
     if d.needsCP > 0 then
         local cp = Text(FURYSQUALITYOFLIFE_GF_NEEDS_CP, d.needsCP)
         lines[#lines + 1] = d.lowCP and QOL.Theme.WARN:Colorize(cp) or cp
@@ -378,13 +393,6 @@ local function RowTip(d)
         lines[#lines + 1] = QOL.Theme.MUTED:Colorize(GetString(FURYSQUALITYOFLIFE_GF_ROW_HINT))
     end
     return { title = d.title, text = table.concat(lines, "\n") }
-end
-
--- Achievement links in a listing's text: |H1:achievement:id:...|h|h
-local function Achievements(text)
-    local links = {}
-    for link in string.gmatch(text, "|H%d:achievement:[^|]*|h[^|]*|h") do links[#links + 1] = link end
-    return links
 end
 
 local function RowMenu(row)
@@ -908,11 +916,329 @@ local function Update()
     end
 end
 
+------------------------------------------------------------------------------
+-- Listing tools (2026.12.20.04): a strip that floats beside the game's own Create / Edit panel of
+-- the Group Finder (left of it, nothing put inside the game's window). Saved listings with
+-- "Last listing" first, Fill in, Repost, Save, Delete, and color buttons for the title and the
+-- description. Every listing you post is kept as the last listing; the Repost key posts it again.
+------------------------------------------------------------------------------
+local DRAFT = GROUP_FINDER_GROUP_LISTING_USER_TYPE_GROUP_LISTING_DRAFT
+local CREATED = GROUP_FINDER_GROUP_LISTING_USER_TYPE_CREATED_GROUP_LISTING
+local LAST = "\1last"     -- the drop-down id of "Last listing"
+local tools               -- the strip, made the first time the game's Create panel opens
+local toolsPick = LAST
+
+local function Panel()
+    return GROUP_FINDER_KEYBOARD.createGroupListingContent
+end
+
+local function Chosen(count, get)
+    for i = 1, count do
+        local _, isSet = get(i)
+        if isSet then return i end
+    end
+    return nil
+end
+
+-- Everything a listing holds, read from one of the game's listing slots.
+local function Snap(userType)
+    local snap = {
+        category = GetGroupFinderUserTypeGroupListingCategory(userType),
+        size = GetGroupFinderUserTypeGroupListingGroupSize(userType),
+        title = GetGroupFinderUserTypeGroupListingTitle(userType),
+        desc = GetGroupFinderUserTypeGroupListingDescription(userType),
+        playstyle = GetGroupFinderUserTypeGroupListingPlaystyle(userType),
+        champion = DoesGroupFinderUserTypeGroupListingRequireChampion(userType),
+        cp = GetGroupFinderCreateGroupListingChampionPoints(userType),
+        voip = DoesGroupFinderUserTypeGroupListingRequireVOIP(userType),
+        needsCode = DoesGroupFinderUserTypeGroupListingRequireInviteCode(userType),
+        code = GetGroupFinderUserTypeGroupListingInviteCode(userType),
+        auto = DoesGroupFinderUserTypeGroupListingAutoAcceptRequests(userType),
+        enforce = DoesGroupFinderUserTypeGroupListingEnforceRoles(userType),
+        roles = {},
+    }
+    snap.primary = Chosen(GetGroupFinderUserTypeGroupListingNumPrimaryOptions(userType), function(i)
+        return GetGroupFinderUserTypeGroupListingPrimaryOptionByIndex(userType, i)
+    end)
+    snap.secondary = Chosen(GetGroupFinderUserTypeGroupListingNumSecondaryOptions(userType), function(i)
+        return GetGroupFinderUserTypeGroupListingSecondaryOptionByIndex(userType, i)
+    end)
+    for _, role in ipairs(ROLES) do
+        snap.roles[role] = GetGroupFinderUserTypeGroupListingDesiredRoleCount(userType, role)
+    end
+    return snap
+end
+
+-- Puts a kept listing into one of the game's listing slots (the draft, or the edit copy).
+local function Put(snap, userType)
+    if GetGroupFinderUserTypeGroupListingCategory(userType) ~= snap.category then
+        SetGroupFinderUserTypeGroupListingCategory(userType, snap.category)
+    end
+    UpdateGroupFinderUserTypeGroupListingOptions(userType)
+    if snap.primary then SetGroupFinderUserTypeGroupListingPrimaryOption(userType, snap.primary) end
+    UpdateGroupFinderUserTypeGroupListingOptions(userType)
+    if snap.secondary then SetGroupFinderUserTypeGroupListingSecondaryOption(userType, snap.secondary) end
+    SetGroupFinderUserTypeGroupListingGroupSize(userType, snap.size)
+    UpdateGroupFinderUserTypeGroupListingOptions(userType)
+    SetGroupFinderUserTypeGroupListingTitle(userType, snap.title)
+    SetGroupFinderUserTypeGroupListingDescription(userType, snap.desc)
+    SetGroupFinderUserTypeGroupListingPlaystyle(userType, snap.playstyle)
+    SetGroupFinderUserTypeGroupListingRequiresChampion(userType, snap.champion)
+    SetGroupFinderUserTypeGroupListingChampionPoints(userType, snap.cp)
+    SetGroupFinderUserTypeGroupListingRequiresVOIP(userType, snap.voip)
+    SetGroupFinderUserTypeGroupListingRequiresInviteCode(userType, snap.needsCode)
+    if snap.needsCode then SetGroupFinderUserTypeGroupListingInviteCode(userType, snap.code) end
+    SetGroupFinderUserTypeGroupListingAutoAcceptRequests(userType, snap.auto)
+    SetGroupFinderUserTypeGroupListingEnforceRoles(userType, snap.enforce)
+    local total = GetGroupFinderUserTypeGroupListingNumRoles(userType)
+    local used = 0
+    for _, role in ipairs(ROLES) do
+        local count = zo_min(snap.roles[role] or 0, total - used)
+        SetGroupFinderUserTypeGroupListingRoleCount(userType, role, count)
+        used = used + count
+    end
+    SetGroupFinderUserTypeGroupListingRoleCount(userType, LFG_ROLE_INVALID, total - used)
+end
+
+local function Picked()
+    if toolsPick == LAST then return S.gfLastListing end
+    return S.gfSaved[toolsPick]
+end
+
+local function Hosting()
+    return HasGroupListingForUserType(CREATED)
+end
+
+-- The slot the game's Create / Edit panel shows (the edit copy while you host).
+local function FormSlot()
+    return Panel().userTypeData:GetInternalUserType()
+end
+
+local function RefreshForm()
+    local panel = Panel()
+    if panel:GetFragment():IsShowing() then
+        panel:UpdateUserType()
+        panel:Refresh()
+    end
+end
+
+local PaintTools  -- below
+
+local function FillIn()
+    local snap = Picked()
+    if not snap then return end
+    Put(snap, FormSlot())
+    RefreshForm()
+end
+
+-- Posts a kept listing at once (the strip's Repost, and the Repost key).
+local function Repost(snap)
+    if not snap then
+        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.GENERAL_ALERT_ERROR, GetString(FURYSQUALITYOFLIFE_GF_LT_NO_LAST))
+        return
+    end
+    if Hosting() then
+        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.GENERAL_ALERT_ERROR, GetString(FURYSQUALITYOFLIFE_GF_LT_HOSTING))
+        return
+    end
+    Put(snap, DRAFT)
+    RefreshForm()
+    RequestCreateGroupListing()
+end
+
+local function SaveForm()
+    local snap = Snap(FormSlot())
+    if snap.title == "" then return end
+    S.gfSaved[snap.title] = snap
+    toolsPick = snap.title
+    PaintTools()
+    QOL.Msg(Text(FURYSQUALITYOFLIFE_GF_LT_SAVED, snap.title))
+end
+
+local function DeletePicked()
+    if toolsPick == LAST or not S.gfSaved[toolsPick] then return end
+    local name = toolsPick
+    QOL.Theme.Confirm(GetString(FURYSQUALITYOFLIFE_GF_LT_DELETE), Text(FURYSQUALITYOFLIFE_GF_LT_DELETE_ASK, name), GetString(FURYSQUALITYOFLIFE_GF_LT_DELETE), function()
+        S.gfSaved[name] = nil
+        toolsPick = LAST
+        PaintTools()
+    end)
+end
+
+-- Title / description color: the whole text in one color (any old color code is taken off first).
+local function Plain(text)
+    text = string.gsub(text, "|c%x%x%x%x%x%x", "")
+    return (string.gsub(text, "|r", ""))
+end
+
+local function ColorText(which)
+    local slot = FormSlot()
+    local get = which == "title" and GetGroupFinderUserTypeGroupListingTitle or GetGroupFinderUserTypeGroupListingDescription
+    local set = which == "title" and SetGroupFinderUserTypeGroupListingTitle or SetGroupFinderUserTypeGroupListingDescription
+    local text = Plain(get(slot))
+    if text == "" then return end
+    local start = ZO_ColorDef:New(S.gfColors[which] or "ECEAF8")
+    SYSTEMS:GetObject("colorPicker"):Show(function(r, g, b)
+        local hex = ZO_ColorDef:New(r, g, b):ToHex()
+        S.gfColors[which] = hex
+        set(slot, string.format("|c%s%s|r", hex, Plain(get(slot))))
+        RefreshForm()
+    end, start:UnpackRGB())
+end
+
+local function ClearColor(which)
+    local slot = FormSlot()
+    local get = which == "title" and GetGroupFinderUserTypeGroupListingTitle or GetGroupFinderUserTypeGroupListingDescription
+    local set = which == "title" and SetGroupFinderUserTypeGroupListingTitle or SetGroupFinderUserTypeGroupListingDescription
+    set(slot, Plain(get(slot)))
+    RefreshForm()
+end
+
+PaintTools = function()
+    if not tools then return end
+    local choices = {}
+    if S.gfLastListing then
+        choices[#choices + 1] = { id = LAST, label = GetString(FURYSQUALITYOFLIFE_GF_LT_LAST) }
+    end
+    local names = {}
+    for name in pairs(S.gfSaved) do names[#names + 1] = name end
+    table.sort(names, function(a, b) return zo_strlower(Plain(a)) < zo_strlower(Plain(b)) end)
+    for _, name in ipairs(names) do choices[#choices + 1] = { id = name, label = Plain(name) } end
+    if toolsPick ~= LAST and not S.gfSaved[toolsPick] then toolsPick = LAST end
+    if #choices == 0 then
+        choices[1] = { id = LAST, label = GetString(FURYSQUALITYOFLIFE_GF_LT_NONE) }
+    end
+    QOL.Theme.SetDrop(tools.drop, { choices = choices, value = toolsPick, allId = false, min = 200,
+        tip = GetString(FURYSQUALITYOFLIFE_GF_LT_PICK_TIP),
+        onPick = function(id)
+            toolsPick = id
+            PaintTools()
+        end })
+    tools.drop:SetWidth(200)
+    local has = Picked() ~= nil
+    tools.fill:SetEnabled(has)
+    tools.repost:SetEnabled(has and not Hosting())
+    tools.delete:SetEnabled(toolsPick ~= LAST and S.gfSaved[toolsPick] ~= nil)
+end
+
+local function MakeTools()
+    if tools then return end
+    local T = QOL.Theme
+    local name = NAME .. "Tools"
+    local top = WINDOW_MANAGER:CreateTopLevelWindow(name)
+    top:SetDrawTier(DT_LOW)
+    top:SetDrawLayer(DL_OVERLAY)
+    top:SetMouseEnabled(true)
+    top:SetHidden(true)
+    top:SetDimensions(224, 300)
+    local bg = WINDOW_MANAGER:CreateControl(name .. "Bg", top, CT_BACKDROP)
+    bg:SetAnchorFill(top)
+    bg:SetEdgeTexture("EsoUI/Art/ChatWindow/chat_BG_edge.dds", 256, 256, 32)
+    bg:SetCenterTexture("EsoUI/Art/ChatWindow/chat_BG_center.dds")
+    bg:SetInsets(32, 32, -32, -32)
+    local r, g, b = T.PANEL:UnpackRGB()
+    bg:SetCenterColor(r, g, b, 0.85)
+    bg:SetEdgeColor(r, g, b, 0.85)
+    tools = { top = top }
+    local title = WINDOW_MANAGER:CreateControl(name .. "Title", top, CT_LABEL)
+    title:SetFont(T.Font("$(ANTIQUE_FONT)|16|soft-shadow-thin"))
+    title:SetColor(T.VIOLET:UnpackRGBA())
+    title:SetText(GetString(FURYSQUALITYOFLIFE_GF_LT_TITLE))
+    title:SetAnchor(TOPLEFT, top, TOPLEFT, 12, 10)
+    local y = 36
+    local function Place(control, h)
+        control:SetAnchor(TOPLEFT, top, TOPLEFT, 12, y)
+        control:SetWidth(200)
+        y = y + (h or 30)
+    end
+    tools.drop = T.DropDown(name .. "Pick", top)
+    Place(tools.drop, 34)
+    tools.fill = T.Button(name .. "Fill", top, GetString(FURYSQUALITYOFLIFE_GF_LT_FILL), FillIn, GetString(FURYSQUALITYOFLIFE_GF_LT_FILL_TIP))
+    Place(tools.fill)
+    tools.repost = T.Button(name .. "Repost", top, GetString(FURYSQUALITYOFLIFE_GF_LT_REPOST), function() Repost(Picked()) end, GetString(FURYSQUALITYOFLIFE_GF_LT_REPOST_TIP))
+    Place(tools.repost)
+    tools.save = T.Button(name .. "Save", top, GetString(FURYSQUALITYOFLIFE_GF_LT_SAVE), SaveForm, GetString(FURYSQUALITYOFLIFE_GF_LT_SAVE_TIP))
+    Place(tools.save)
+    tools.delete = T.Button(name .. "Delete", top, GetString(FURYSQUALITYOFLIFE_GF_LT_DELETE), DeletePicked, GetString(FURYSQUALITYOFLIFE_GF_LT_DELETE_TIP))
+    Place(tools.delete, 40)
+    tools.titleColor = T.Button(name .. "TitleColor", top, GetString(FURYSQUALITYOFLIFE_GF_LT_TITLE_COLOR), function() ColorText("title") end, GetString(FURYSQUALITYOFLIFE_GF_LT_COLOR_TIP))
+    Place(tools.titleColor)
+    tools.descColor = T.Button(name .. "DescColor", top, GetString(FURYSQUALITYOFLIFE_GF_LT_DESC_COLOR), function() ColorText("desc") end, GetString(FURYSQUALITYOFLIFE_GF_LT_COLOR_TIP))
+    Place(tools.descColor)
+    tools.clear = T.Button(name .. "Clear", top, GetString(FURYSQUALITYOFLIFE_GF_LT_CLEAR_COLOR), function()
+        ClearColor("title")
+        ClearColor("desc")
+    end, GetString(FURYSQUALITYOFLIFE_GF_LT_CLEAR_COLOR_TIP))
+    Place(tools.clear)
+    top:SetHeight(y + 8)
+end
+
+local function OnCreatePanel(_, newState)
+    if newState == SCENE_FRAGMENT_SHOWING then
+        if not S.gfTools then return end
+        MakeTools()
+        tools.top:ClearAnchors()
+        tools.top:SetAnchor(TOPRIGHT, Panel().control, TOPLEFT, -24, 0)
+        PaintTools()
+        tools.top:SetHidden(false)
+    elseif newState == SCENE_FRAGMENT_HIDING and tools then
+        tools.top:SetHidden(true)
+    end
+end
+
+-- Every listing you post (or change) is kept as the last listing.
+local function OnListingMade(_, result)
+    if result == GROUP_FINDER_ACTION_RESULT_SUCCESS then
+        S.gfLastListing = Snap(CREATED)
+    end
+    PaintTools()
+end
+
+local toolsOn = false
+local function ToolsWatch(on)
+    if on == toolsOn then return end
+    toolsOn = on
+    local fragment = Panel():GetFragment()
+    if on then
+        fragment:RegisterCallback("StateChange", OnCreatePanel)
+        EVENT_MANAGER:RegisterForEvent(NAME .. "Made", EVENT_GROUP_FINDER_CREATE_GROUP_LISTING_RESULT, OnListingMade)
+        EVENT_MANAGER:RegisterForEvent(NAME .. "Edited", EVENT_GROUP_FINDER_UPDATE_GROUP_LISTING_RESULT, OnListingMade)
+    else
+        fragment:UnregisterCallback("StateChange", OnCreatePanel)
+        EVENT_MANAGER:UnregisterForEvent(NAME .. "Made", EVENT_GROUP_FINDER_CREATE_GROUP_LISTING_RESULT)
+        EVENT_MANAGER:UnregisterForEvent(NAME .. "Edited", EVENT_GROUP_FINDER_UPDATE_GROUP_LISTING_RESULT)
+        if tools then tools.top:SetHidden(true) end
+    end
+end
+
+-- Key: post the last listing again.
+function QOL.GroupFinderRepost()
+    if not S.gf then return end
+    Repost(S.gfLastListing)
+end
+
+-- Command Center tile: groups in the window for a watched place that still need your role.
+function QOL.GroupFinderWatchedOpen()
+    if not S or not S.gf or not active then return 0, {} end
+    local mine = GetSelectedLFGRole()
+    local lines = {}
+    for _, d in ipairs(rows) do
+        local r = d.roles[mine]
+        if d.place ~= "" and S.gfWatchList[d.place] and r and r.have < r.want and not d.joined then
+            local line = d.title
+            if d.short ~= "" then line = string.format("[%s] %s", d.short, d.title) end
+            lines[#lines + 1] = line
+        end
+    end
+    return #lines, lines
+end
+
 -- Events that change whether the window may show. Registered while the switch is on.
 local watching = false
 local function WatchState(on)
     if on == watching then return end
     watching = on
+    ToolsWatch(on)
     local function Again() Update() end
     local events = {
         EVENT_PLAYER_ACTIVATED, EVENT_GROUP_FINDER_CREATE_GROUP_LISTING_RESULT,
@@ -1032,6 +1358,8 @@ function QOL.InitGroupFinder()
     S.gfWatchList = S.gfWatchList or {}
     S.gfHidden = S.gfHidden or {}
     S.gfBlacklist = S.gfBlacklist or {}
+    S.gfSaved = S.gfSaved or {}
+    S.gfColors = S.gfColors or {}
     S.gfCategory = S.gfCategory or GROUP_FINDER_CATEGORY_TRIAL
     QOL.Theme.Slash(QOL.ToggleGroupFinder, "/fgroupfinder")
     if S.gf then QOL.RefreshGroupFinder() end
