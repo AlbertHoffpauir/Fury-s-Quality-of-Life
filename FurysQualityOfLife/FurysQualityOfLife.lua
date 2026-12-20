@@ -45,7 +45,14 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.19.04"
+QOL.version = "2026.12.19.05"
+
+-- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
+-- capital letter, so it stays as it is there.
+function QOL.Lower(text)
+    if GetCVar("language.2") == "de" then return text end
+    return zo_strlower(text)
+end
 
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.

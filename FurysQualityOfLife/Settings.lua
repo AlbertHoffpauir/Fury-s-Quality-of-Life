@@ -150,7 +150,7 @@ function QOL.AssistantSetting(key, title)
     local list = QOL.assistantChoices[kind.key]
     local field = "panel_" .. key
     return { type = "dropdown", name = title,
-        tooltip = GetString(FURYSQUALITYOFLIFE_WHICH) .. zo_strlower(title) .. GetString(FURYSQUALITYOFLIFE_THE_SIDE_PANEL_S_ASSISTANT_MENU),
+        tooltip = GetString(FURYSQUALITYOFLIFE_WHICH) .. QOL.Lower(title) .. GetString(FURYSQUALITYOFLIFE_THE_SIDE_PANEL_S_ASSISTANT_MENU),
         choices = list.names, choicesValues = list.values,
         reference = "FurysQualityOfLife_Assist_" .. key,
         disabled = function() return #list.values <= 2 end,

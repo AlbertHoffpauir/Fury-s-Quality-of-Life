@@ -96,11 +96,11 @@ local function ChooseBait(holeName)
     end
     local index, name, count, isSimple = BestBait(water)
     if not index then
-        TellOnce("none:" .. water.id, GetString(FURYSQUALITYOFLIFE_NO_BAIT_FOR) .. zo_strlower(water.name) .. GetString(FURYSQUALITYOFLIFE_WATER_IN_YOUR_BAG))
+        TellOnce("none:" .. water.id, GetString(FURYSQUALITYOFLIFE_NO_BAIT_FOR) .. QOL.Lower(water.name) .. GetString(FURYSQUALITYOFLIFE_WATER_IN_YOUR_BAG))
         return
     end
     if isSimple then
-        TellOnce("simple:" .. water.id, GetString(FURYSQUALITYOFLIFE_NO) .. zo_strlower(water.name) .. GetString(FURYSQUALITYOFLIFE_BAIT_IN_YOUR_BAG_SO_SIMPLE))
+        TellOnce("simple:" .. water.id, GetString(FURYSQUALITYOFLIFE_NO) .. QOL.Lower(water.name) .. GetString(FURYSQUALITYOFLIFE_BAIT_IN_YOUR_BAG_SO_SIMPLE))
     end
     if GetFishingLure() ~= index then
         SetFishingLure(index)

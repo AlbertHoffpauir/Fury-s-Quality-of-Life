@@ -270,9 +270,9 @@ ZO_CreateStringId("FURYSQUALITYOFLIFE_I_DON_T_KNOW_THE_WATER", "I don't know the
 ZO_CreateStringId("FURYSQUALITYOFLIFE_BAIT_SET_TO", "\": bait set to ") -- fragment: after hole name, before bait name (chat line) | no limit | fishing bait
 ZO_CreateStringId("FURYSQUALITYOFLIFE_WHICH_WORKS_IN_ANY_WATER", ", which works in any water (") -- fragment: after Simple Bait name, before count .. left). | no limit | fishing bait
 ZO_CreateStringId("FURYSQUALITYOFLIFE_LEFT", " left).") -- fragment: ( count .. this, end of chat line | no limit | fishing bait count
-ZO_CreateStringId("FURYSQUALITYOFLIFE_NO_BAIT_FOR", "No bait for ") -- fragment: this .. lowercased water name .. water in your bag. | no limit | fishing bait
+ZO_CreateStringId("FURYSQUALITYOFLIFE_NO_BAIT_FOR", "No bait for ") -- fragment: this .. water name (lowercased, German keeps capitals) .. water in your bag. | no limit | fishing bait
 ZO_CreateStringId("FURYSQUALITYOFLIFE_WATER_IN_YOUR_BAG", " water in your bag.") -- fragment: end of No bait for .. water name .. this | no limit | fishing bait
-ZO_CreateStringId("FURYSQUALITYOFLIFE_NO", "No ") -- fragment: this .. lowercased water name .. bait in your bag, so Simple Bait is used | no limit | fishing
+ZO_CreateStringId("FURYSQUALITYOFLIFE_NO", "No ") -- fragment: this .. water name (lowercased, German keeps capitals) .. bait in your bag, so Simple Bait is used | no limit | fishing
 ZO_CreateStringId("FURYSQUALITYOFLIFE_BAIT_IN_YOUR_BAG_SO_SIMPLE", " bait in your bag, so Simple Bait is used.") -- fragment: end of No .. water name .. this | no limit | fishing bait
 ZO_CreateStringId("FURYSQUALITYOFLIFE_WATER_BAIT_SET_TO", " water: bait set to ") -- fragment: water name .. this .. bait name .. ( count left). | no limit | fishing bait
 ZO_CreateStringId("FURYSQUALITYOFLIFE_FISH_ON_THE_LINE", "Fish on the line!") -- center screen alert | short, one line | fishing bite alert
@@ -835,7 +835,7 @@ ZO_CreateStringId("FURYSQUALITYOFLIFE_SCROLLS_THIS_PAGE_TO_THE", "Scrolls this p
 ZO_CreateStringId("FURYSQUALITYOFLIFE_GROUP_2", " group.") -- fragment: end of the link tooltip, after X .. section name | short | settings page navigation
 ZO_CreateStringId("FURYSQUALITYOFLIFE_BACK_TO_TOP", "Back to top") -- small text link on each settings section header | tight, ~12 chars | settings page navigation
 ZO_CreateStringId("FURYSQUALITYOFLIFE_SCROLLS_THIS_PAGE_BACK_TO_THE", "Scrolls this page back to the top.") -- tooltip of the Back to top link | long, wraps | settings page navigation
-ZO_CreateStringId("FURYSQUALITYOFLIFE_WHICH", "Which ") -- fragment: tooltip joined as X .. lowercased assistant kind .. Y | long, wraps | side panel assistants
+ZO_CreateStringId("FURYSQUALITYOFLIFE_WHICH", "Which ") -- fragment: tooltip joined as X .. assistant kind (lowercased, German keeps capitals) .. Y | long, wraps | side panel assistants
 ZO_CreateStringId("FURYSQUALITYOFLIFE_THE_SIDE_PANEL_S_ASSISTANT_MENU", " the side panel's Assistant menu summons. Only the ones you own are listed; with one or none, there is nothing to pick.") -- fragment: end of that dropdown tooltip, after X .. kind | long, wraps | side panel assistant summoning
 ZO_CreateStringId("FURYSQUALITYOFLIFE_WHITE", " (white)") -- fragment: appended to the game quality name in a dropdown choice | short, ~10 chars | item quality white
 ZO_CreateStringId("FURYSQUALITYOFLIFE_GREEN", " (green)") -- fragment: appended to the game quality name in a dropdown choice | short, ~10 chars | item quality green
