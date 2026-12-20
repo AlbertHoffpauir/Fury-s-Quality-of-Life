@@ -206,7 +206,8 @@ local function DebugLine(id, numStates)
         GetPlacedHousingFurnitureCurrentObjectStateIndex(id), tostring(onState) .. "/" .. tostring(offState), dataId))
 end
 
-function QOL.HouseLightsDebug()
+-- 2026.12.19.20: /fqol lightsdebug <words> lists only furnishings whose name holds those words.
+function QOL.HouseLightsDebug(filter)
     if GetCurrentZoneHouseId() == 0 then
         QOL.Msg(GetString(SI_HOUSINGREQUESTRESULT28))
         return
@@ -215,6 +216,9 @@ function QOL.HouseLightsDebug()
     local id = GetNextPlacedHousingFurnitureId(nil)
     while id do
         local numStates = GetPlacedHousingFurnitureNumObjectStates(id)
+        if filter and filter ~= "" and not string.find(zo_strlower(GetPlacedHousingFurnitureInfo(id)), filter, 1, true) then
+            numStates = 0
+        end
         if numStates > 2 then many[#many + 1] = id
         elseif numStates == 2 then two[#two + 1] = id end
         id = GetNextPlacedHousingFurnitureId(id)

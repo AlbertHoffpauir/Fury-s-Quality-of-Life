@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.20
+- /fqol lightsdebug can take part of a name (for example /fqol lightsdebug altar) to list only those furnishings.
+
 ## 2026.12.19.19
 - **House lights:** Dueling Mats are recognized by their game id instead of the English name, so they work in every language.
 

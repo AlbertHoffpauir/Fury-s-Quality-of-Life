@@ -46,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.19.19"
+QOL.version = "2026.12.19.20"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -874,6 +874,8 @@ local function Slash(args)
         QOL.HouseLightsOff()
     elseif cmd == "lightsdebug" then
         QOL.HouseLightsDebug()
+    elseif string.sub(cmd, 1, 12) == "lightsdebug " then
+        QOL.HouseLightsDebug(string.sub(cmd, 13))   -- only furnishings whose name has these words
     elseif cmd == "bind" then
         QOL.BindForCollection()
     elseif cmd == "binddebug" then
