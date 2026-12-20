@@ -4,8 +4,9 @@
 --
 -- How it knows "on": a furnishing with more than one state names each state (the same names the
 -- game shows when you preview it). A state named like the game's own "On" is on, one named like
--- "Off" is off. Furnishings whose states have other names (music boxes, banners with colors...)
--- are left alone. Needs the owner's or a decorator's rights; the game's own words say why when not.
+-- "Off" is off. A furnishing with exactly two states and other names (Lit/Extinguished, Turned
+-- Up/Turned Down) is on in its first state. Furnishings with three or more states (music boxes,
+-- banners with colors...) are left alone unless they name an On/Off state. Needs the owner's or a decorator's rights; the game's own words say why when not.
 -- Nothing runs until you press a button, a key or type the command.
 
 local QOL = FurysQualityOfLife
@@ -50,6 +51,10 @@ local function StateFor(furnitureId, want)
     if numStates == 2 then
         if onIndex and not offIndex then offIndex = 1 - onIndex end
         if offIndex and not onIndex then onIndex = 1 - offIndex end
+        -- 2026.12.19.14: most lights name their states otherwise (Lit/Extinguished, Turned Up/
+        -- Turned Down). Albert's lightsdebug showed the lit state is always state 0, so with two
+        -- states and no On/Off names, state 0 is on and state 1 is off (in every language).
+        if not onIndex then onIndex, offIndex = 0, 1 end
     end
     if want then return onIndex end
     return offIndex

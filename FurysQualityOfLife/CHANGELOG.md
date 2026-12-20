@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.14
+- **House lights fix:** lights whose states are named something other than On and Off (Lit/Extinguished, Turned Up/Turned Down) were skipped, so the switch said 0 of 0. Any furnishing with two states now counts, with its first state as on, in every language.
+
 ## 2026.12.19.13
 - **House lights** settings and guide now say that, with the Side panel turned on, a light switch button shows on it in houses where you can change the lights.
 
