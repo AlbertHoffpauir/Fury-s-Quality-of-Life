@@ -101,6 +101,30 @@ local function Step()
     Finish()
 end
 
+-- 2026.12.19.10: for the side panel button. True in a house where you may change the lights.
+function QOL.CanChangeHouseLights()
+    if GetCurrentZoneHouseId() == 0 then return false end
+    return IsOwnerOfCurrentHouse() or HasAnyEditingPermissionsForCurrentHouse()
+end
+
+-- How many on/off furnishings here are on, and how many there are.
+function QOL.HouseLightsCount()
+    local on, total = 0, 0
+    if GetCurrentZoneHouseId() == 0 then return 0, 0 end
+    local id = GetNextPlacedHousingFurnitureId(nil)
+    while id do
+        if GetPlacedHousingFurnitureNumObjectStates(id) > 1 then
+            local onState = StateFor(id, true)
+            if onState then
+                total = total + 1
+                if GetPlacedHousingFurnitureCurrentObjectStateIndex(id) == onState then on = on + 1 end
+            end
+        end
+        id = GetNextPlacedHousingFurnitureId(id)
+    end
+    return on, total
+end
+
 -- want = true turns everything on, false turns everything off.
 function QOL.HouseLights(want)
     if run then return end   -- already busy

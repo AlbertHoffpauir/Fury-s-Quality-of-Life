@@ -2103,3 +2103,7 @@ SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED, "<<1>> 个无法更改：<
 SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2, "具有其他状态的装饰品（如音乐盒或彩色旗帜）不会被改动。它们逐个切换，所以大住宅需要几秒钟。", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT, "/fqol lights  打开你所在住宅内的所有灯光（/fqol lightsoff：全部关闭）", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTSDEBUG_EACH_ON_OFF, "/fqol lightsdebug  此处每个有状态的装饰品、其状态名称及当前状态", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON, "<<2>> 个中 <<1>> 个已打开", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON, "点击：全部打开。", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF, "点击：全部关闭。", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE, "住宅灯光：只在你可以更改灯光的住宅中显示。所有灯光都打开时开关朝上并发亮，有灯光关闭时朝下并变暗。点击可全部打开，若已全部打开则全部关闭。鼠标悬停可查看打开了多少个。", 1)

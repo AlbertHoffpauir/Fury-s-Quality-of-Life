@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.10
+- **House lights button on the side panel.** In a house where you can change the lights, a light switch button shows between Emotes and Role. Lever up and bright: every light is on. Lever down and dim: some are off. Click it to turn them all on, or all off when they already are. Hover for how many are on. Elsewhere it hides and the other buttons close up.
+
 ## 2026.12.19.09
 - **Texts cleaned up for translators.** Sentences that were built from several pieces are now one whole text each (with whole singular and plural versions), and names the game already has (gear slots, settings pages, qualities, weekdays and more) now come from the game itself, so every language shows the game's own word. Fewer texts to load. English reads exactly as before.
 

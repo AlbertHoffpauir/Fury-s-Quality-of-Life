@@ -3,6 +3,8 @@
 -- Idea from Bandits User Interface by secretrob and Hoft (credited on the ESOUI page and in the
 -- README). Our own code.
 --
+-- 2026.12.19.10: a seventh, House lights, between Emotes and Role, only in a house where you may
+-- change the lights.
 -- A small upright bar of six buttons on the game screen, A to Z: Assistant (a menu of the kinds
 -- you own: banker, merchant, ragpicker, armorer, smuggler), Companion (a menu of the companions you
 -- own), Difficulty (normal or veteran; click to switch, when you are allowed to), Emotes (your
@@ -37,8 +39,7 @@ local function MakeButton(index, onClick, tip)
     local T = QOL.Theme
     local name = PREFIX .. "Button" .. index
     local button = WINDOW_MANAGER:CreateControl(name, piece.body, CT_BUTTON)
-    button:SetDimensions(SIZE, SIZE)
-    button:SetAnchor(TOP, piece.body, TOP, 0, PAD + (index - 1) * (SIZE + GAP))
+    button:SetDimensions(SIZE, SIZE)   -- placed by Layout (2026.12.19.10: a button can be hidden)
     local frame = T.Rect(name .. "Frame", button, T.EDGE, DL_BACKGROUND, 1)
     frame:SetAnchorFill(button)
     local back = T.Rect(name .. "Back", button, T.PANEL, DL_BACKGROUND, 2)
@@ -339,6 +340,42 @@ local function HookEmotes()
     end)
 end
 
+-- House lights (2026.12.19.10, Albert's ask): only in a house where you may change the lights.
+-- A light switch: lever up and bright when every light is on, lever down and dim when any is off.
+-- Click: all on, or all off when they already are (HouseLights.lua does the work).
+local SWITCH_ON = "FurysQualityOfLife/Art/LightSwitchOn.dds"
+local SWITCH_OFF = "FurysQualityOfLife/Art/LightSwitchOff.dds"
+
+local function AllOn()
+    local on, total = QOL.HouseLightsCount()
+    return total > 0 and on == total, on, total
+end
+
+local function PaintHouse(entry)
+    local T = QOL.Theme
+    if AllOn() then
+        entry.icon:SetTexture(SWITCH_ON)
+        entry.icon:SetColor(T.VIOLET:UnpackRGBA())
+    else
+        entry.icon:SetTexture(SWITCH_OFF)
+        entry.icon:SetColor(T.MUTED:UnpackRGBA())
+    end
+end
+
+local function HouseTip()
+    local all, on, total = AllOn()
+    local text = Bold(GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS)) .. "\n" .. zo_strformat(GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON), on, total)
+    if total == 0 then return text end
+    if all then return text .. "\n" .. GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF) end
+    return text .. "\n" .. GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON)
+end
+
+local function ClickHouse()
+    QOL.Theme.HideTip()
+    QOL.HouseLights(not AllOn())
+    BackToGame()
+end
+
 -- Group finder role: the role's own icon; click for a short menu.
 local ROLES = { LFG_ROLE_TANK, LFG_ROLE_HEAL, LFG_ROLE_DPS }
 
@@ -406,14 +443,39 @@ end
 ------------------------------------------------------------------------------
 -- The panel
 ------------------------------------------------------------------------------
+-- 2026.12.19.10: the shown buttons stack from the top with no gaps; the bar fits them.
+local function Layout()
+    local shown = 0
+    for _, entry in ipairs(buttons) do
+        local show = not entry.shown or entry.shown()
+        entry.control:SetHidden(not show)
+        if show then
+            entry.control:ClearAnchors()
+            entry.control:SetAnchor(TOP, piece.body, TOP, 0, PAD + shown * (SIZE + GAP))
+            shown = shown + 1
+        end
+    end
+    piece.win:SetDimensions(SIZE + 2 * PAD, PAD * 2 + shown * SIZE + (shown - 1) * GAP)
+end
+
 local function PaintAll()
-    for _, entry in ipairs(buttons) do entry.paint(entry) end
+    Layout()
+    for _, entry in ipairs(buttons) do
+        if not entry.control:IsHidden() then entry.paint(entry) end
+    end
+end
+
+-- Many lights change at once during a run: paint once they settle.
+local function PaintSoon()
+    EVENT_MANAGER:UnregisterForUpdate(NAME .. "Soon")
+    EVENT_MANAGER:RegisterForUpdate(NAME .. "Soon", 300, function()
+        EVENT_MANAGER:UnregisterForUpdate(NAME .. "Soon")
+        PaintAll()
+    end)
 end
 
 local function Make()
     piece = QOL.HudPiece(PREFIX, { x = "panelX", y = "panelY", move = "panelMove" }, { RIGHT, RIGHT, -18, -60 })
-    local count = 6
-    piece.win:SetDimensions(SIZE + 2 * PAD, PAD * 2 + count * SIZE + (count - 1) * GAP)
     piece.DragFrom(piece.body)
     local assistant = MakeButton(1, function(...) ASSISTANT.Click(...) end, function() return ASSISTANT.Tip() end)
     assistant.paint = ASSISTANT.Paint
@@ -425,9 +487,13 @@ local function Make()
     local emotes = MakeButton(4, ClickEmotes, EmotesTip)
     emotes.paint = PaintEmotes
     emotesControl = emotes.control
-    local role = MakeButton(5, ClickRole, RoleTip)
+    -- 2026.12.19.10: House lights, only in a house where you may change the lights
+    local house = MakeButton(5, ClickHouse, HouseTip)
+    house.paint = PaintHouse
+    house.shown = QOL.CanChangeHouseLights
+    local role = MakeButton(6, ClickRole, RoleTip)
     role.paint = PaintRole
-    local tools = MakeButton(6, ClickTools, ToolsTip)
+    local tools = MakeButton(7, ClickTools, ToolsTip)
     tools.paint = PaintTools
     -- a light back behind the buttons, so the bar reads as one piece
     local back = QOL.Theme.Rect(PREFIX .. "Back", piece.body, QOL.Theme.PANEL, DL_BACKGROUND, 0)
@@ -459,10 +525,17 @@ local function Listen(on)
         E:RegisterForEvent(NAME, EVENT_PLAYER_ACTIVATED, PaintAll)
         E:RegisterForEvent(NAME, EVENT_ACTIVE_COMPANION_STATE_CHANGED, PaintAll)
         ZO_ACTIVITY_FINDER_ROOT_MANAGER:RegisterCallback("OnActivityFinderStatusUpdate", PaintAll)
+        -- 2026.12.19.10: House lights
+        E:RegisterForEvent(NAME, EVENT_HOUSING_FURNITURE_STATE_CHANGED, PaintSoon)
+        E:RegisterForEvent(NAME, EVENT_HOUSING_FURNITURE_PLACED, PaintSoon)
+        E:RegisterForEvent(NAME, EVENT_HOUSING_FURNITURE_REMOVED, PaintSoon)
+        E:RegisterForEvent(NAME, EVENT_HOUSING_PLAYER_INFO_CHANGED, PaintSoon)
     else
         for _, event in ipairs({ EVENT_COLLECTIBLE_UPDATED, EVENT_VETERAN_DIFFICULTY_CHANGED,
             EVENT_GROUP_VETERAN_DIFFICULTY_CHANGED, EVENT_GROUP_MEMBER_ROLE_CHANGED, EVENT_GROUP_UPDATE,
-            EVENT_LEADER_UPDATE, EVENT_PLAYER_ACTIVATED, EVENT_ACTIVE_COMPANION_STATE_CHANGED }) do
+            EVENT_LEADER_UPDATE, EVENT_PLAYER_ACTIVATED, EVENT_ACTIVE_COMPANION_STATE_CHANGED,
+            EVENT_HOUSING_FURNITURE_STATE_CHANGED, EVENT_HOUSING_FURNITURE_PLACED,
+            EVENT_HOUSING_FURNITURE_REMOVED, EVENT_HOUSING_PLAYER_INFO_CHANGED }) do
             E:UnregisterForEvent(NAME, event)
         end
         ZO_ACTIVITY_FINDER_ROOT_MANAGER:UnregisterCallback("OnActivityFinderStatusUpdate", PaintAll)

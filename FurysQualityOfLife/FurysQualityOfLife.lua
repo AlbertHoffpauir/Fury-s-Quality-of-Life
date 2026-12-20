@@ -45,7 +45,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.19.09"
+QOL.version = "2026.12.19.10"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -556,6 +556,7 @@ local START_SECTIONS = {
           GetString(FURYSQUALITYOFLIFE_COMPANION_CLICK_IT_FOR_A_MENU),
           GetString(FURYSQUALITYOFLIFE_DIFFICULTY_SHOWS_NORMAL_OR_VETERAN_CLICK),
           GetString(FURYSQUALITYOFLIFE_EMOTES_CLICK_IT_FOR_YOUR_FAVORITE),
+          GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE),
           GetString(FURYSQUALITYOFLIFE_ROLE_SHOWS_YOUR_GROUP_FINDER_ROLE),
           GetString(FURYSQUALITYOFLIFE_TOOLS_CLICK_IT_FOR_A_MENU),
           GetString(FURYSQUALITYOFLIFE_THE_BUTTONS_NEED_THE_MOUSE_CURSOR),

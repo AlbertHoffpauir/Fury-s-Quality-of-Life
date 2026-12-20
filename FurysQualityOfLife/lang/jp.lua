@@ -2103,3 +2103,7 @@ SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED, "<<1>>個は変更でき�
 SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2, "オルゴールや色の変わる旗など、別の状態を持つ家具はそのままです。1つずつ切り替えるので、大きな家では数秒かかります。", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT, "/fqol lights  今いる家の照明をすべてオン（/fqol lightsoff：すべてオフ）", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTSDEBUG_EACH_ON_OFF, "/fqol lightsdebug  ここにある状態を持つ家具と、その状態名と現在の状態", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON, "<<2>>個中<<1>>個がオン", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON, "クリック：すべてオン。", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF, "クリック：すべてオフ。", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE, "家の照明：照明を変更できる家でだけ表示されます。すべての照明がオンのときはスイッチが上で明るく、オフのものがあるときは下で暗くなります。クリックですべてオンに、すでにすべてオンならすべてオフにします。マウスを乗せると、いくつオンかが分かります。", 1)

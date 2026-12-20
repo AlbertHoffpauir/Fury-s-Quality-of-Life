@@ -2103,3 +2103,7 @@ SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED, "<<1>> n'ont pas pu être 
 SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2, "Les meubles à autres états, comme les boîtes à musique ou les bannières de couleur, ne sont pas touchés. Ils changent un par un : une grande maison prend quelques secondes.", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT, "/fqol lights  allumer chaque lumière de la maison où vous êtes (/fqol lightsoff : tout éteindre)", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTSDEBUG_EACH_ON_OFF, "/fqol lightsdebug  chaque meuble ici qui a des états, le nom de ses états et celui en cours", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON, "<<1>> sur <<2>> allumé(s)", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON, "Clic : tout allumer.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF, "Clic : tout éteindre.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE, "Lumières de la maison : n'apparaît que dans une maison où vous pouvez changer les lumières. L'interrupteur est en haut et clair quand toutes les lumières sont allumées, en bas et sombre quand certaines sont éteintes. Cliquez pour tout allumer, ou tout éteindre si tout est déjà allumé. Survolez-le pour voir combien sont allumées.", 1)

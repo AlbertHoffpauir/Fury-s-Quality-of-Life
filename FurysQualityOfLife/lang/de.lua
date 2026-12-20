@@ -2103,3 +2103,7 @@ SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED, "<<1>> ließen sich nicht 
 SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2, "Einrichtung mit anderen Zuständen, etwa Spieluhren oder Banner mit Farben, bleibt unberührt. Sie werden einzeln geschaltet, ein großes Haus dauert also ein paar Sekunden.", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT, "/fqol lights  jedes Licht im Haus einschalten, in dem du bist (/fqol lightsoff: alle aus)", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTSDEBUG_EACH_ON_OFF, "/fqol lightsdebug  jede Einrichtung hier mit Zuständen, ihre Zustandsnamen und welcher gerade gilt", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON, "<<1>> von <<2>> an", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON, "Klick: alle einschalten.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF, "Klick: alle ausschalten.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE, "Lichter im Haus: erscheint nur in einem Haus, in dem du die Lichter ändern darfst. Der Schalter ist oben und hell, wenn jedes Licht an ist, unten und matt, wenn welche aus sind. Klicke, um alle einzuschalten, oder alle aus, wenn sie schon an sind. Fahre mit der Maus darüber, um zu sehen, wie viele an sind.", 1)

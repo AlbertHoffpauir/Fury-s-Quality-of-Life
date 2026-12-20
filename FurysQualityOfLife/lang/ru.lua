@@ -2103,3 +2103,7 @@ SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED, "Не удалось из�
 SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2, "Предметы обстановки с другими состояниями, например музыкальные шкатулки или цветные знамёна, не трогаются. Они переключаются по одному, поэтому большой дом занимает несколько секунд.", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT, "/fqol lights  включить весь свет в доме, где вы находитесь (/fqol lightsoff: всё выключить)", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTSDEBUG_EACH_ON_OFF, "/fqol lightsdebug  каждый предмет обстановки здесь с состояниями, названия состояний и текущее", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON, "Включено: <<1>> из <<2>>", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON, "Щелчок: включить всё.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF, "Щелчок: выключить всё.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE, "Свет в доме: появляется только в доме, где вы можете менять свет. Выключатель вверху и яркий, когда весь свет включён, внизу и тусклый, когда что-то выключено. Щёлкните, чтобы включить всё, или выключить всё, если всё уже включено. Наведите курсор, чтобы увидеть, сколько включено.", 1)

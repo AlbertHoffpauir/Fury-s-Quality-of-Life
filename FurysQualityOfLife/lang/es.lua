@@ -2103,3 +2103,7 @@ SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED, "No se pudieron cambiar <<
 SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2, "El mobiliario con otros estados, como cajas de música o estandartes de colores, no se toca. Cambian uno a uno, así que una casa grande tarda unos segundos.", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT, "/fqol lights  encender cada luz de la casa en la que estás (/fqol lightsoff: apagar todo)", 1)
 SafeAddString(FURYSQUALITYOFLIFE_FQOL_LIGHTSDEBUG_EACH_ON_OFF, "/fqol lightsdebug  cada mobiliario de aquí con estados, los nombres de sus estados y cuál tiene ahora", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON, "<<1>> de <<2>> encendido(s)", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON, "Clic: encender todo.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF, "Clic: apagar todo.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE, "Luces de la casa: solo aparece en una casa donde puedes cambiar las luces. El interruptor está arriba y brillante cuando todas las luces están encendidas, abajo y apagado cuando alguna está apagada. Haz clic para encenderlas todas, o apagarlas todas si ya lo están. Pasa el ratón por encima para ver cuántas están encendidas.", 1)
