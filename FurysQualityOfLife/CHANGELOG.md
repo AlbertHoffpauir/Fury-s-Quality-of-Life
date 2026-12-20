@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.17
+- **House lights fix:** lights with one off state and several on stages of the same name (Null Arca, Replica: Inactive, Active, Active) now turn on and off. Furnishings whose stages differ, like weather (Kynareth's Icon of Storm Control), time of day (Sacred Hourglass of Alkosh) or Dueling Mat ranges, are left alone.
+
 ## 2026.12.19.16
 - /fqol lightsdebug lists furnishings with three or more states first (all of them), so a light with several stages can be checked in a big house.
 
