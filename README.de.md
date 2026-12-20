@@ -19,7 +19,7 @@ Hol es dir auf [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLi
 - Die Einstellungsseite nutzt **LibAddonMenu-2.0** von Seerah und sirinsidiator.
 - Funktioniert zusammen mit **FCO ItemSaver** von Baertram und **Item Saver** von Randactyl: Was sie schützen, bleibt unberührt. Keines davon wird benötigt.
 - Die Addons unten sind großartig, und Quality of Life verdankt ihnen seine Ideen. Ich habe viele davon nebeneinander benutzt, und mit Einstellungen an so vielen Orten wurde es zu viel, sie alle eingerichtet und aktuell zu halten. Mit so vielen Addons wurden auch die Ladebildschirme lang. Deshalb habe ich Quality of Life gemacht: ein Addon zum Laden, Verwalten und Aktualisieren statt mehrerer, mit Einstellungen, die alle Accounts auf dem PC teilen, dazu ein paar Anpassungen, die ich wollte. Danke an ihre Autoren. Der Code hier ist von Grund auf neu geschrieben. Manche davon können viel mehr als das Stück, das hier übernommen wurde, also behalte sie, wenn du den Rest nutzt.
-- Die Addons: [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) von KrykiZZ (Verliese von A bis Z), [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) von muh (Kampfprotokoll), [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) von @Jarva und @Masteroshi430 (@Namen in Gruppen), [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) von Rednas (Truhen-Ansage), **Who Pulled** von @Duesentrieb (Wer hat gepullt), [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) von Incanus, dack_janiels, nogetrandom und andy.s (beide Leisten, Crux auf Fertigkeiten sowie Fertigkeitsstile und Umschalter auf der Leiste), [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html) von Darianopolis und barny (Stapelanzeige), [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) von @CyberOnEso, @Dekakaruk und loosej (Arsenal-Stil, Symbole für gespeichertes Aussehen und Build-Sperre), [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) von ShinyBones (Stickerbuch binden), [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) von @code65536 (versteckte Spieleinstellungen), [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html) von @code65536 (Tome-Herausforderungen), [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html) von ahmetertem und sinnereso (Alle veredeln, Auto-Verwerten, ein Haken pro Bildschirm, mehr Arten zum Auslassen und höchste Qualität pro Art bei Alles auswählen), [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html) von Klingo und Masteroshi430 (die Prüfungen, die Auto-Veredeln und Auto-Verwerten vor dem Start machen), [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html) von secretrob und Hoft (Gruppenrahmen und ihr Horn-Symbol, Gruppenbegleiter, das Aussehen der Schnellzugriffsauswahl, Verschieben der Abfragen des Spiels, Ressourcenleisten, Seitenleiste, Bereitschaftsabfrage annehmen; Post löschen, Gruppe verlassen, große Gruppe, zum Anführer reisen, Meldungen zu Freunden, Wegschreinen und gesperrten Gegenständen, Plündern beim Schleichen, Bücher schließen, Alle öffnen und Alle filetieren sowie der Zusatz „(täglich)“ bei den heutigen Gelöbnissen), [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html) von STUDLETON, ownedbynico und JN_Slevin (Auto-Essen, Auto-Reparatur mit Sets und bei Händlern), [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html) von XanDDemoX und Baertram (Waffen automatisch aufladen), [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html) von tim99, votan und Antisenil (Stickerbuch-Warteschlange), [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html) von andy.s und Immortalized007 (Wolkenruh-Leistenwechsel), [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html) von bulton-fr (Fundberichte), [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html) von Kyzeragon (Bonus-Behälter, Ausrüstungsprüfung, Questverfolgung in Prüfungen, Schnellzugriffsauswahl, Zuneigung der Begleiter), **LeadList** von Irhak (Spuren) und **WritWorthy** von ziggr (die Liste der Event-Schriebe bei Event-Schriebe zerstören).
+- Die Addons: [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) von KrykiZZ (Verliese von A bis Z), [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) von muh (Kampfprotokoll), [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) von @Jarva und @Masteroshi430 (@Namen in Gruppen), [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) von Rednas (Truhen-Ansage), **Who Pulled** von @Duesentrieb (Wer hat gepullt), [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) von Incanus, dack_janiels, nogetrandom und andy.s (beide Leisten, Crux auf Fertigkeiten sowie Fertigkeitsstile und Umschalter auf der Leiste), [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html) von Darianopolis und barny (Stapelanzeige), [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) von @CyberOnEso, @Dekakaruk und loosej (Arsenal-Stil, Symbole für gespeichertes Aussehen und Build-Sperre), [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) von ShinyBones (Stickerbuch binden), [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) von @code65536 (versteckte Spieleinstellungen), [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html) von @code65536 (Tome-Herausforderungen), [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html) von ahmetertem und sinnereso (Alle veredeln, Auto-Verwerten, ein Haken pro Bildschirm, mehr Arten zum Auslassen und höchste Qualität pro Art bei Alles auswählen), [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html) von Klingo und Masteroshi430 (die Prüfungen, die Auto-Veredeln und Auto-Verwerten vor dem Start machen), [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html) von secretrob und Hoft (Gruppenrahmen und ihr Horn-Symbol, Gruppenbegleiter, das Aussehen der Schnellzugriffsauswahl, Verschieben der Abfragen des Spiels, Ressourcenleisten, Seitenleiste, Bereitschaftsabfrage annehmen; Post löschen, Gruppe verlassen, große Gruppe, zum Anführer reisen, Meldungen zu Freunden, Wegschreinen und gesperrten Gegenständen, Plündern beim Schleichen, Bücher schließen, Alle öffnen und Alle filetieren sowie der Zusatz „(täglich)“ bei den heutigen Gelöbnissen), [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html) von STUDLETON, ownedbynico und JN_Slevin (Auto-Essen, Auto-Reparatur mit Sets und bei Händlern), [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html) von XanDDemoX und Baertram (Waffen automatisch aufladen), [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html) von tim99, votan und Antisenil (Stickerbuch-Warteschlange), [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html) von andy.s und Immortalized007 (Wolkenruh-Leistenwechsel), [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html) von bulton-fr (Gutachten), [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html) von Kyzeragon (Bonus-Behälter, Ausrüstungsprüfung, Questverfolgung in Prüfungen, Schnellzugriffsauswahl, Zuneigung der Begleiter), **LeadList** von Irhak (Spuren) und **WritWorthy** von ziggr (die Liste der Event-Schriebe bei Event-Schriebe zerstören).
 - Die Essensfunktionen nutzen **LibFoodDrinkBuff** von Scootworks und Baertram (erforderlich seit 1.0.40).
 - Details zur Spiel-API aus dem ESOUI-Wiki und dem ESO-UI-Quellcode von ZeniMax.
 - Lizenz: PolyForm Noncommercial 1.0.0. Frei zu nutzen und weiterzugeben; für den Verkauf ist eine eigene Lizenz des Autors nötig.
@@ -34,7 +34,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 1. Installiere das Addon und seine vier Bibliotheken (siehe **Benötigt** unten) und starte dann das Spiel.
 2. Gib `/fqol` im Chat ein und drücke Enter. Beim ersten Mal öffnet sich die Anleitung **Hier starten**.
 3. Folge der Anleitung Schritt für Schritt. Jeder Schritt enthält die echten Schalter. Schalte ein paar Dinge ein, die dir gefallen.
-4. Klicke in der Anleitung auf **Meine Fenster verschieben** und ziehe alles, was du eingeschaltet hast (Fertigkeitenleisten, Gruppenrahmen und so weiter), dorthin, wo du es haben willst. Klicke **Fertig** oder drücke Esc.
+4. Klicke in der Anleitung auf **Meine Fenster verschieben** und ziehe alles, was du eingeschaltet hast (Fertigkeitsleisten, Gruppenrahmen und so weiter), dorthin, wo du es haben willst. Klicke **Fertig** oder drücke Esc.
 5. Gib später wieder `/fqol` ein. Das Hauptfenster öffnet sich mit jeder Funktion und allen ihren Optionen.
 
 ### Geführte Einrichtung: Hier starten
@@ -49,7 +49,7 @@ Du musst nicht diese ganze Seite lesen, um loszulegen. Hier starten ist eine kur
 - Der letzte Schritt listet auf, welche Funktionen du eingeschaltet hast.
 - Noch einmal? Klicke **Hier starten** in der Titelleiste des Hauptfensters oder gib `/fqol start` ein.
 
-Die Schritte: Willkommen, Ausrüstung und Inventar, Gruppen und Verliese, Fenster auf deinem Bildschirm (Fertigkeitenleisten, Gruppenrahmen, Ressourcenleisten, Stapelanzeige, Schnellzugriffsauswahl), Kampf, Instandhaltung, Dinge auf dem Bildschirm platzieren, Angeln, Fundberichte und Spuren, weniger Fenster und Klicks (mit Ersten Dialog überspringen), unterwegs in der Welt (Zuneigung, Chatfenster, Beuteverlauf, Seitenleiste), wie man das Hauptfenster benutzt, und eine letzte Prüfung, was eingeschaltet ist.
+Die Schritte: Willkommen, Ausrüstung und Inventar, Gruppen und Verliese, Fenster auf deinem Bildschirm (Fertigkeitsleisten, Gruppenrahmen, Ressourcenleisten, Stapelanzeige, Schnellzugriffsauswahl), Kampf, Instandhaltung, Dinge auf dem Bildschirm platzieren, Angeln, Gutachten und Hinweise, weniger Fenster und Klicks (mit Ersten Dialog überspringen), unterwegs in der Welt (Zuneigung, Chatfenster, Beuteverlauf, Seitenleiste), wie man das Hauptfenster benutzt, und eine letzte Prüfung, was eingeschaltet ist.
 
 ### Die wichtigste Annehmlichkeit: Alles auswählen beim Verwerten
 Ein Knopf **Alles auswählen** neben dem großen Gegenstandsplatz legt mit einem Klick jeden Gegenstand der Liste, die du gerade ansiehst, in den Platz. Er lässt deine gesperrten Gegenstände, Set-Gegenstände und erforschbaren Gegenstände in Ruhe, und er wählt nur aus: Verwerten drückst du weiterhin selbst.  
@@ -216,7 +216,7 @@ Addons können nicht von selbst im Chat schreiben, daher füllen diese nur das G
 *Startet ausgeschaltet.*  
 Wenn du in Gruppenverliesen, Prüfungen und Arenen in den Kampf gehst, nennt eine Zeile in deinem eigenen Chatfenster, wer gepullt hat, mit seiner Rolle und dem Boss, falls es einen gibt. Es richtet sich nach dem ersten Schadensbericht, den ein Gruppenmitglied über LibGroupCombatStats teilt (optionale Bibliothek; die meisten Prüfungsspieler nutzen ein Addon, das sie verwendet, und wenn du dies einschaltest, teilst du darüber auch deine eigenen Schadenszahlen). Kommt kein Bericht rechtzeitig, sagt es, dass es unklar ist. Niemand sonst sieht es. Schalter: Weglassen, wenn ein Tank gepullt hat, Nur Bosskämpfe, „Unklar“ ausblenden. Es kann auch auf dem Bildschirm aufblitzen oder nach dem Kampf ins Gruppenchat-Feld gehen, damit du es sendest. Berichte kommen etwa alle zwei Sekunden, es ist also eine gute Annäherung, kein Schiedsrichter.  
 
-## Fertigkeitenleisten
+## Fertigkeitsleisten
 
 *Startet ausgeschaltet.*  
 
@@ -251,7 +251,7 @@ Eine kleine aufrechte Leiste mit sechs Knöpfen auf dem Spielbildschirm, von A b
 ## Crux-Zähler
 
 *Startet ausgeschaltet.*  
-Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerüsteten Fertigkeit, die Crux verwendet, etwa Fatecarver und Remedy Cascade, auf der Aktionsleiste des Spiels und auf Fertigkeitenleisten. Grün bei 3.  
+Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerüsteten Fertigkeit, die Crux verwendet, etwa Fatecarver und Remedy Cascade, auf der Aktionsleiste des Spiels und auf Fertigkeitsleisten. Grün bei 3.  
 
 ## Stapelanzeige
 
@@ -298,7 +298,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 
 *Startet ausgeschaltet.*  
 
-- Wenn ein Ausrüstungsteil, das du trägst, auf 25 % Haltbarkeit fällt (du wählst 1 bis 99), wird es mit einem Reparaturset aus deinem Inventar repariert: von den gewöhnlichen Sets das günstigste, das es wieder auf 100 % bringt. Eine Chatzeile sagt, was repariert wurde und wie viele Sets übrig sind.
+- Wenn ein Ausrüstungsteil, das du trägst, auf 25 % Haltbarkeit fällt (du wählst 1 bis 99), wird es mit einem Reparaturset aus deinem Inventar repariert: von den gewöhnlichen Sets das günstigste, das es wieder auf 100 % bringt. Eine Chatzeile sagt, was repariert wurde und wie viele Reparatursets übrig sind.
 - Ein Kronen-Reparaturset (aus dem Kronen-Shop) repariert alles, was du trägst, auf einmal. „Kronen-Reparatursets zuerst“ benutzt sie vor den gewöhnlichen Sets; sonst werden sie nur benutzt, wenn die gewöhnlichen Sets aufgebraucht sind. Gruppen-Reparatursets werden nie benutzt.
 - Es wartet, solange du im Kampf oder tot bist. „Wo repariert wird“: Nur Instanzen oder Überall.
 - **Auch Ausrüstung im Inventar** (eigener Schalter): Beschädigte Ausrüstung in deinem Inventar, etwa Ausrüstung, die du abgelegt hast, wird ebenfalls mit gewöhnlichen Sets repariert. Ein Kronen-Reparaturset repariert nur, was du trägst.
@@ -359,11 +359,11 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Ein eigener Schalter blendet die Chatzeilen „Your group is now a large group.“ und „...a small group.“ aus.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
-## Zum Gruppenleiter reisen
+## Zum Gruppenanführer reisen
 
 *Startet ausgeschaltet.*  
 
-- Wenn du einer Gruppe beitrittst, deren Leiter woanders ist, wird die Abfrage „Zum Gruppenleiter reisen?“ ausgeblendet. Gruppen aus der Gruppensuche nutzen den eigenen Sprung des Spiels und bleiben unberührt. Du kannst weiterhin aus dem Gruppenfenster reisen.
+- Wenn du einer Gruppe beitrittst, deren Leiter woanders ist, wird die Abfrage „Zum Gruppenanführer reisen?“ ausgeblendet. Gruppen aus der Gruppensuche nutzen den eigenen Sprung des Spiels und bleiben unberührt. Du kannst weiterhin aus dem Gruppenfenster reisen.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
 ## Freunde-Benachrichtigung
@@ -440,7 +440,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 *Startet ausgeschaltet.*  
 
 - Schalte **Quality of Life-Einstellungen > Event-Schriebe zerstören** ein. Eine dritte Schaltfläche erscheint im Inventarbildschirm, unter Alle öffnen und Alle filetieren, mit der Anzahl der Event-Schriebe in deinem Inventar.
-- Ein Druck zerstört jeden Event-Schrieb in deinem Inventar: die Wohltätigkeitsschriebe von Tiefwinter, dem Kaiserlichen Event, Neues Leben und dem Hexenfest. Es gibt kein Fenster, also sieh nach, bevor du drückst.
+- Ein Druck zerstört jeden Event-Schrieb in deinem Inventar: die Wohltätigkeitsschriebe von Tiefwinter, dem Kaiserlichen Event, dem Neujahrsfest und dem Hexenfest. Es gibt kein Fenster, also sieh nach, bevor du drückst.
 - Gesperrte Gegenstände bleiben unberührt, und ebenso deine Bank. Eine Chatzeile am Ende sagt, wie viele weg sind.
 - Auch **Event-Schriebe jetzt zerstören** in den Einstellungen und `/fqol destroywrits`.
 
@@ -512,13 +512,13 @@ Einladen per Code, in einem kleinen Fenster. Jeder, der deinen Code in einem Cha
 - **Aussehen:** Zeilen, die behalten werden (zu Beginn 200), Textgröße, die Uhrzeit auf jeder Zeile, Hintergrunddunkelheit, Fenster sperren und Fensterposition zurücksetzen.
 - Wenn du ein Addon hast, das das macht, schalte es aus, damit sie sich nicht in die Quere kommen.
 
-## Fundberichte
+## Gutachten-Karten
 
 *Startet ausgeschaltet.*  
 
-- Eine kleine Liste auf dem Bildschirm mit jeder Zone, für die du Fundberichte oder Schatzkarten hast: Arten von Fundberichten - Fundberichte / Schatzkarten, in deinem eigenen Zeilenformat.
+- Eine kleine Liste auf dem Bildschirm mit jeder Zone, für die du Gutachten oder Schatzkarten hast: Arten von Gutachten - Gutachten / Schatzkarten, in deinem eigenen Zeilenformat.
 - Zu Beginn dein Inventar. Die Bank und deine anderen Charaktere sind eigene Schalter, und jede Zone sagt dann, wo sie sind (andere Charaktere erscheinen, nachdem du sie einmal mit diesem Schalter an gespielt hast).
-- Die Zone, in der du bist, zuerst, zwei Sortierungen, Filter für Fundberichte und Karten, auch mit der Weltkarte gezeigt, verschieben und sperren, `/fqol surveys` und eine Taste.
+- Die Zone, in der du bist, zuerst, zwei Sortierungen, Filter für Gutachten und Karten, auch mit der Weltkarte gezeigt, verschieben und sperren, `/fqol surveys` und eine Taste.
 - An einer Fundstelle: ein Knotenzähler (von 6), wie viele Berichte für diese Stelle übrig sind, und eine Warnung bei deinem letzten (auf dem Bildschirm und/oder als Ton, beim ersten oder letzten Knoten).
 - Braucht das Spiel auf Englisch.
 
@@ -541,7 +541,7 @@ Ein paar der eigenen Einstellungen des Spiels, die seine Menüs nicht zeigen: di
 - `/fqol openall` und `/fqol fillet` öffnen jeden Behälter oder filetieren jeden Fisch in deinem Inventar
 - `/fqol destroywrits` zerstört jeden Event-Schrieb in deinem Inventar (kein Fenster)
 - `/fqol styles` listet das Aussehen auf, das mit jedem Arsenal-Build gespeichert ist
-- `/fqol surveys` zeigt oder verbirgt die Liste der Fundberichte
+- `/fqol surveys` zeigt oder verbirgt die Liste der Gutachten
 - `/fqol leads` öffnet oder schließt das Fenster Hinweise
 - `/fautoinvite` öffnet oder schließt das Fenster Auto-Einladung (`/fautoinvite on`, `/fautoinvite off`)
 - `/fqol pledges` die heutigen und morgigen Gelöbnisse der Unerschrockenen
