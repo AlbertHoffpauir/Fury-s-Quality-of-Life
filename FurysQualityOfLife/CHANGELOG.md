@@ -4,13 +4,13 @@
 - Fixed a game error when previewing a house ("Attempt to access a private function 'OpenMarket'"). The pop-up skips (Delete mail, Leave group, Large group, Wayshrine, Locked item) wrapped the game's own dialog function, which made protected game dialogs fail. They now watch it with a secure hook instead, so the game's dialogs run untouched. A skipped box opens and closes in the same frame, so you may hear its click.
 
 ## 2026.12.19.24
-- Run Scorecard (Albert's rule): a boss fight doesn't stop until everyone is dead. A new attempt starts only after a wipe (the whole group dead at once; offline members don't count). Some deaths, combat dropping, or the boss vanishing for a phase all stay in the same attempt. "Wipe" shows only on a real wipe.
+- Run Scorecard: a boss fight doesn't stop until everyone is dead. A new attempt starts only after a wipe (the whole group dead at once; offline members don't count). Some deaths, combat dropping, or the boss vanishing for a phase all stay in the same attempt. "Wipe" shows only on a real wipe.
 
 ## 2026.12.19.23
 - Run Scorecard: a boss counts as killed only when the game reports its death (or its bar shows it dead). Bosses that vanish for a phase, like Varaine Pellingare during her bats, stay one attempt instead of a fake kill plus a second attempt.
 
 ## 2026.12.19.22
-- Run Scorecard fixes from Albert's first real run (Wayrest Sewers I):
+- Run Scorecard fixes from the first real run (Wayrest Sewers I):
   - A boss fight where combat drops for a moment with nobody dead (a pull from range, a phase change) stays one attempt. Before, it showed a fake "wipe" plus a second attempt.
   - A killed boss counted as a wipe with "0% left" when its last health update came after combat ended. Kill or wipe is now decided when the fight is put away.
   - A boss already killed (its bar can stay up) no longer gets attached to the next trash fight as a fake extra attempt.
@@ -19,7 +19,7 @@
 - Runs already kept keep their old numbers; the fixes apply to new runs.
 
 ## 2026.12.19.21
-- **Run Scorecard window is resizable** (Albert's ask): drag any edge or corner. The two columns widen with the window, and its size and place are remembered.
+- **Run Scorecard window is resizable**: drag any edge or corner. The two columns widen with the window, and its size and place are remembered.
 
 ## 2026.12.19.20
 - /fqol lightsdebug can take part of a name (for example /fqol lightsdebug altar) to list only those furnishings.
@@ -28,7 +28,7 @@
 - **House lights:** Dueling Mats are recognized by their game id instead of the English name, so they work in every language.
 
 ## 2026.12.19.18
-- **House lights** (Albert's picks): Dueling Mats go to All Ranges when turned on and Inactive when turned off. Furnishings with other different stages, like Sacred Hourglass of Alkosh and Kynareth's Icon of Storm Control, go back to their first stage either way, so the house keeps its own time of day and weather. /fqol lightsdebug also shows each furnishing's id.
+- **House lights:** Dueling Mats go to All Ranges when turned on and Inactive when turned off. Furnishings with other different stages, like Sacred Hourglass of Alkosh and Kynareth's Icon of Storm Control, go back to their first stage either way, so the house keeps its own time of day and weather. /fqol lightsdebug also shows each furnishing's id.
 
 ## 2026.12.19.17
 - **House lights fix:** lights with one off state and several on stages of the same name (Null Arca, Replica: Inactive, Active, Active) now turn on and off. Furnishings whose stages differ, like weather (Kynareth's Icon of Storm Control), time of day (Sacred Hourglass of Alkosh) or Dueling Mat ranges, are left alone.
@@ -46,11 +46,11 @@
 - **House lights** settings and guide now say that, with the Side panel turned on, a light switch button shows on it in houses where you can change the lights.
 
 ## 2026.12.19.12
-- Run summary is now called **Run Scorecard** (Albert's pick) in all 7 languages: settings box, window title, key name, chat lines. The score card is written "scorecard" everywhere.
+- Run summary is now called **Run Scorecard** in all 7 languages: settings box, window title, key name, chat lines. The score card is written "scorecard" everywhere.
 - Manifest description shortened to stay under ESOUI's 301-byte line limit.
 
 ## 2026.12.19.11
-- **New: Run summary** (Albert's ask, like DDO's end-of-dungeon report). At the end of a dungeon, trial, arena or other instance, a score card: completion time, fight time, kills, deaths for each person and where they died, damage and healing for each person with their share of the group (averaged over fight time), a section for every boss fight (each wipe its own attempt) with each person's boss damage, your share of the boss's health and the deaths in it, and your own numbers (damage done, biggest hit, critical hits, damage taken and hits blocked, time dead, experience). Trials add the score and vitality left. Groupmates' damage and healing come from LibGroupCombatStats (optional; they need an addon that shares through it); your own numbers always show. Settings box "Run summary" in Combat: switch, Show it (pop up when the run ends, or only when opened), Runs to keep (1 to 20). /fqol lastrun, a key in Controls, Copy (text with tabs for Ctrl+C). /fqol rundebug shows the run in progress.
+- **New: Run summary.** At the end of a dungeon, trial, arena or other instance, a score card: completion time, fight time, kills, deaths for each person and where they died, damage and healing for each person with their share of the group (averaged over fight time), a section for every boss fight (each wipe its own attempt) with each person's boss damage, your share of the boss's health and the deaths in it, and your own numbers (damage done, biggest hit, critical hits, damage taken and hits blocked, time dead, experience). Trials add the score and vitality left. Groupmates' damage and healing come from LibGroupCombatStats (optional; they need an addon that shares through it); your own numbers always show. Settings box "Run summary" in Combat: switch, Show it (pop up when the run ends, or only when opened), Runs to keep (1 to 20). /fqol lastrun, a key in Controls, Copy (text with tabs for Ctrl+C). /fqol rundebug shows the run in progress.
 
 ## 2026.12.19.10
 - **House lights button on the side panel.** In a house where you can change the lights, a light switch button shows between Emotes and Role. Lever up and bright: every light is on. Lever down and dim: some are off. Click it to turn them all on, or all off when they already are. Hover for how many are on. Elsewhere it hides and the other buttons close up.

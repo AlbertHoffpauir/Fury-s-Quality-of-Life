@@ -64,7 +64,7 @@ Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ra
 **Teclado y ratón:** hecho para la interfaz de teclado y ratón. No está hecho ni probado para el modo mando.  
 
 **Requiere:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Instálala aparte, desde el enlace o buscando LibAddonMenu en Minion. Sin ella, este addon no carga.  
-**También requiere:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.18.02 o más reciente), la biblioteca compartida de todos los addons de Fury: su aspecto, ventanas emergentes y páginas de ajustes; y [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) de Scootworks y Baertram (versión 19 o más reciente), para que las funciones de comida conozcan todas las comidas y bebidas. En Minion, busca LibFury y LibFoodDrinkBuff. Sin ellas, este addon no carga.  
+**También requiere:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.01 o más reciente), la biblioteca compartida de todos los addons de Fury: su aspecto, ventanas emergentes y páginas de ajustes; y [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) de Scootworks y Baertram (versión 19 o más reciente), para que las funciones de comida conozcan todas las comidas y bebidas. En Minion, busca LibFury y LibFoodDrinkBuff. Sin ellas, este addon no carga.  
 **También requiere:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), una biblioteca de votan, Sharlikran y Dack. LibFury la necesita, así que todos los addons de Fury también. En Minion, busca LibAsync. Sin ella, este addon no carga.  
 
 ## Primeros pasos
@@ -215,6 +215,18 @@ Los addons no pueden enviar mensajes de chat por sí mismos, así que estos solo
 
 *Empieza desactivado.*  
 En mazmorras de grupo, pruebas y arenas, cuando entras en combate, una línea en tu propia ventana de chat dice quién inició el combate, con su rol y el jefe si lo hay. Se basa en el primer informe de daño que comparte un miembro del grupo mediante LibGroupCombatStats (biblioteca opcional; la mayoría de los jugadores de pruebas usan un addon que la usa, y activar esto también comparte tus propias cifras de daño a través de ella). Cuando no llega ningún informe a tiempo, dice que no se pudo saber. Nadie más lo ve. Interruptores: Omitirlo cuando lo inició un tanque, Solo combates de jefe, Ocultar "no se pudo saber". También puede mostrarse en pantalla, o ir al cuadro del chat de grupo cuando termina el combate, para que lo envíes. Los informes llegan más o menos cada dos segundos, así que es aproximado, no un árbitro.  
+
+## Tarjeta de puntuación de partida
+
+*Empieza desactivado.*  
+Al terminar una mazmorra, prueba, arena u otra instancia, una tarjeta de puntuación de la partida: tiempo total, tiempo de combate, enemigos abatidos, muertes de cada persona y dónde, daño y curación de cada persona con su parte del grupo, una sección por cada combate contra jefe y tus propias cifras (golpe más alto, críticos, daño recibido y bloqueado).  
+
+- **Combates contra jefes:** cada jefe tiene su sección. Un combate solo termina en wipe cuando todo el grupo muere a la vez; algunas muertes, un combate que se corta un momento o un jefe que desaparece durante una fase siguen siendo un intento. Cada wipe es su propio intento.
+- **Cifras del grupo:** el daño y la curación de los demás solo aparecen si usan un addon que los comparte con LibGroupCombatStats (biblioteca opcional). Tus propias cifras aparecen siempre.
+- **Mostrarlo:** al terminar la partida, o solo cuando lo abras. `/fqol lastrun` o su tecla abre la ventana con tu última partida en cualquier momento. La lista **Partida** elige una más antigua; **Partidas a guardar** fija cuántas se guardan.
+- **Copiar** muestra toda la tarjeta como texto con tabulaciones, ya seleccionado: pulsa Ctrl+C y pégalo donde quieras.
+- La ventana cambia de tamaño desde cualquier borde o esquina y recuerda su tamaño y lugar.
+- Fuera de las instancias no se ejecuta nada.
 
 ## Barras de habilidades
 
@@ -522,6 +534,17 @@ Invitar por código, en una pequeña ventana. Cualquiera que escriba tu código 
 - En un punto de prospección: un contador de nodos (de 6), cuántos informes quedan para ese punto y un aviso en el último (en pantalla y/o un sonido, en el primer o el último nodo).
 - Necesita el juego en inglés.
 
+## Luces de la casa
+
+*Dos botones y dos teclas. Nada se ejecuta hasta que pulses uno.*  
+Una pulsación enciende cada luz y cualquier otro mobiliario de encendido/apagado de la casa en la que estás: lámparas, velas, braseros, faroles y demás. La otra los apaga todos. Funciona en tus casas y donde eres decorador.  
+
+- Las luces con varias fases (como la Null Arca) pasan a su primera fase encendida, y de nuevo a apagada. Una alfombra de duelo pasa a todos los alcances al encender e inactiva al apagar.
+- El mobiliario con otros estados, como cajas de música, estandartes de colores, el clima o la hora del día, se deja como está, para que la casa conserve su aspecto.
+- Cambian de uno en uno, así que una casa grande tarda unos segundos. Una línea de chat dice cuántos cambiaron y por qué alguno no.
+- **Interruptor en el panel lateral:** con el panel lateral activado, aparece un botón interruptor en las casas donde puedes cambiar las luces. Palanca arriba y brillante: todas encendidas; abajo y apagada: algunas están apagadas. Haz clic para encenderlas todas, o apagarlas todas si ya lo están. Pasa el ratón por encima para ver cuántas están encendidas.
+- `/fqol lights` y `/fqol lightsoff` hacen lo mismo. `/fqol lightsdebug` lista cada mobiliario de aquí que tiene estados, con sus nombres.
+
 ## Ajustes ocultos del juego
 
 Algunos ajustes propios del juego que sus menús no muestran: el límite de fotogramas (tiene pleno efecto tras cerrar sesión hasta la selección de personaje), saltar los logotipos al inicio, los mapas de textura de detalle y el idioma del juego (pregunta antes y luego recarga la interfaz). El juego los guarda para cada personaje y se quedan como los dejes incluso sin este addon. Nada cambia hasta que tú lo cambies.  
@@ -540,6 +563,8 @@ Algunos ajustes propios del juego que sus menús no muestran: el límite de foto
 - `/fqol bind` ligar tus piezas de conjunto sin coleccionar (pregunta antes)
 - `/fqol openall` y `/fqol fillet` abrir todos los recipientes o filetear todos los peces de tu bolsa
 - `/fqol destroywrits` destruir todos los encargos de evento de tu bolsa (sin ventana emergente)
+- `/fqol lights` y `/fqol lightsoff` encender o apagar todas las luces de la casa
+- `/fqol lastrun` abrir o cerrar la Tarjeta de puntuación de partida con tu última partida
 - `/fqol styles` listar el aspecto guardado con cada arquetipo de armería
 - `/fqol surveys` mostrar u ocultar la lista de Mapas de prospección
 - `/fqol leads` abrir o cerrar la ventana de Pistas

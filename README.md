@@ -6,7 +6,7 @@
 
 ## Downloads
 
-Get it from [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLife.html) or Minion: search for "Fury's Quality of Life". The same files are in [`FurysQualityOfLife/`](FurysQualityOfLife/) here, and as [FurysQualityOfLife-2026.12.18.09.zip](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/raw/main/downloads/FurysQualityOfLife-2026.12.18.09.zip).
+Get it from [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLife.html) or Minion: search for "Fury's Quality of Life". The same files are in [`FurysQualityOfLife/`](FurysQualityOfLife/) here, and as [FurysQualityOfLife-2026.12.19.25.zip](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/raw/main/downloads/FurysQualityOfLife-2026.12.19.25.zip).
 
 
 
@@ -62,7 +62,7 @@ A **Select all** button next to the big item slot puts every item of the list yo
 **Keyboard and mouse:** made for the keyboard and mouse interface. It is not built or tested for gamepad mode.  
 
 **Requires:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.  
-**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.18.02 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff. Without them, this addon will not load.  
+**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff. Without them, this addon will not load.  
 **Also requires:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), a library by votan, Sharlikran and Dack. LibFury needs it, so every Fury addon does too. In Minion, search for LibAsync. Without it, this addon will not load.  
 
 ## First steps
@@ -214,6 +214,18 @@ Addons can't send chat by themselves, so these only fill the group chat box: pre
 *Starts turned off.*  
 In group dungeons, trials and arenas, when you go into combat, one line in your own chat window names who pulled, with their role and the boss if there is one. It goes by the first damage report a group member shares through LibGroupCombatStats (optional library; most trial players run an addon that uses it, and turning this on shares your own damage numbers through it too). When no report comes in time, it says it couldn't tell. Nobody else sees it. Switches: skip it when a tank pulled, only boss fights, hide "couldn't tell". It can also flash on screen, or go in the group chat box once the fight is over, for you to send. Reports come about every two seconds, so it is close, not a referee.  
 
+## Run Scorecard
+
+*Starts turned off.*  
+At the end of a dungeon, trial, arena or other instance, a scorecard for the run: completion time, fight time, kills, deaths for each person and where they died, damage and healing for each person with their share of the group, a section for every boss fight, and your own numbers (biggest hit, crits, damage taken and blocked).  
+
+- **Boss fights:** each boss gets its own section. A fight only ends in a wipe when the whole group is dead at once; a few deaths, combat dropping for a moment, or a boss vanishing for a phase stay one attempt. Each wipe is its own attempt.
+- **Groupmates' numbers:** their damage and healing show only when they run an addon that shares them through LibGroupCombatStats (optional library; most trial players have one). Your own numbers always show.
+- **Show it:** pop up when the run ends, or only when you open it. `/fqol lastrun` or its key opens the window on your last run any time. The **Run** drop-down picks an older one; **Runs to keep** sets how many are kept.
+- **Copy** shows the whole scorecard as text with tabs, already selected: press Ctrl+C and paste it where you like.
+- The window can be resized from any edge or corner, and it remembers its size and place.
+- Nothing runs outside instances.
+
 ## Skill bars
 
 *Starts turned off.*  
@@ -244,7 +256,7 @@ Your own frame: class icon, name and champion points in gold on top, then health
 ## Side panel
 
 *Starts turned off.*  
-A small upright bar of six buttons on the game screen, A to Z. Assistant: click it for a menu of the kinds you own (banker, merchant, ragpicker for deconstruction, armorer, smuggler) and pick one to summon it; which banker, merchant and so on is picked in the settings, else the first one you own. Companion: click it for a menu of the companions you own. Each shows the one you have out, and picking that one again sends it away. Difficulty: shows normal or veteran; click to switch, when the game lets you (solo or as group leader, not inside a dungeon). Emotes: click it for your favorite emotes, A to Z, and All emotes, which opens the game's Emotes window; right-click an emote there and pick Add to side panel favorites, and right-click a favorite in the menu to take it off. Role: shows your group finder role; click it to pick another. Tools: click it for a menu of the tools you own from Collections > Tools (like the Antiquarian's Eye), A to Z; pick one to use it. The buttons need the mouse cursor. Every button has a hover tip. Movable.  
+A small upright bar of six buttons on the game screen, A to Z (seven in a house where you can change the lights). Assistant: click it for a menu of the kinds you own (banker, merchant, ragpicker for deconstruction, armorer, smuggler) and pick one to summon it; which banker, merchant and so on is picked in the settings, else the first one you own. Companion: click it for a menu of the companions you own. Each shows the one you have out, and picking that one again sends it away. Difficulty: shows normal or veteran; click to switch, when the game lets you (solo or as group leader, not inside a dungeon). Emotes: click it for your favorite emotes, A to Z, and All emotes, which opens the game's Emotes window; right-click an emote there and pick Add to side panel favorites, and right-click a favorite in the menu to take it off. House lights: only in a house where you can change the lights, a light switch that turns them all on or all off (see House lights). Role: shows your group finder role; click it to pick another. Tools: click it for a menu of the tools you own from Collections > Tools (like the Antiquarian's Eye), A to Z; pick one to use it. The buttons need the mouse cursor. Every button has a hover tip. Movable.  
 
 ## Crux counter
 
@@ -520,6 +532,17 @@ Invite by code, in a small window. Anyone who types your code in a chat you list
 - At a survey spot: a node counter (of 6), how many reports for that spot are left, and an alert on your last one (on screen and/or a sound, on the first or the last node).
 - Needs the game in English.
 
+## House lights
+
+*Two buttons and two keys. Nothing runs until you press one.*  
+One press turns on every light and other on/off furnishing in the house you are in: lamps, candles, braziers, lanterns and the like. The other turns them all off. Works in your own houses and where you are a decorator.  
+
+- Lights with several stages (like the Null Arca) go to their first lit stage, and back to off. A Dueling Mat goes to All Ranges when turned on and Inactive when turned off.
+- Furnishings with other kinds of states, like music boxes, colored banners, weather (Kynareth's Icon of Storm Control) or time of day (Sacred Hourglass of Alkosh), are left alone, so the house keeps its own look.
+- They change one at a time, so a big house takes a few seconds. A chat line says how many changed, and why any could not.
+- **Light switch on the side panel:** with the Side panel turned on, a light switch button shows on it in houses where you can change the lights. Lever up and bright when every light is on, down and dim when some are off. Click it to turn them all on, or all off when they already are. Hover over it for how many are on.
+- `/fqol lights` and `/fqol lightsoff` do the same. `/fqol lightsdebug` lists each furnishing here that has states, with its state names (add part of a name to list only those, like `/fqol lightsdebug altar`).
+
 ## Hidden game settings
 
 A few of the game's own settings that its menus don't show: the frame rate limit (takes full effect after logging out to character select), skipping the logos at start-up, detail texture maps and the game language (asks first, then reloads the UI). They are saved by the game for every character and stay as you set them even without this addon. Nothing changes until you change it.  
@@ -527,7 +550,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 ## Settings, commands and keys
 
 **Main window:** `/fqol` or its key. The features are listed on the left in five groups (Combat, Gear and bags, Groups and dungeons, Upkeep, World and game), each marked On or Off; pick one and what it does comes first, with its settings right under it. A search box finds a feature by any word in its text, settings or tips. **Jump to**, under the search box, moves the list to a group, and **Back to top** on each group heading moves it back up. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
-**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish and Leave group. They start unbound.  
+**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights and Open/close Run Scorecard. They start unbound.  
 
 - `/fqol` open or close the main window
 - `/fqol start` the Start here guide (also the Start here button in the main window's title bar)
@@ -538,6 +561,9 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 - `/fqol bind` bind your uncollected set pieces (asks first)
 - `/fqol openall` and `/fqol fillet` open every container or fillet every fish in your bag
 - `/fqol destroywrits` destroy every event writ in your bag (no pop-up)
+- `/fqol lights` and `/fqol lightsoff` turn every light in the house you are in on or off
+- `/fqol lightsdebug` list each furnishing here that has states, with its state names
+- `/fqol lastrun` open or close the Run Scorecard window on your last run
 - `/fqol styles` list the look saved with each armory build
 - `/fqol surveys` show or hide the Survey maps list
 - `/fqol leads` open or close the Leads window

@@ -64,7 +64,7 @@ Un bouton **Tout sélectionner** à côté du grand emplacement d'objet place en
 **Clavier et souris :** conçu pour l'interface clavier et souris. Il n'est ni conçu ni testé pour le mode manette.  
 
 **Nécessite :** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Installez-la séparément, depuis le lien ou en cherchant LibAddonMenu dans Minion. Sans elle, cet addon ne se charge pas.  
-**Nécessite aussi :** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.18.02 ou plus récente), la bibliothèque partagée de tous les addons de Fury : leur apparence, leurs fenêtres et leurs pages de paramètres ; et [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) de Scootworks et Baertram (version 19 ou plus récente), pour que les fonctions de nourriture connaissent chaque nourriture et boisson. Dans Minion, cherchez LibFury et LibFoodDrinkBuff. Sans elles, cet addon ne se charge pas.  
+**Nécessite aussi :** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.01 ou plus récente), la bibliothèque partagée de tous les addons de Fury : leur apparence, leurs fenêtres et leurs pages de paramètres ; et [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) de Scootworks et Baertram (version 19 ou plus récente), pour que les fonctions de nourriture connaissent chaque nourriture et boisson. Dans Minion, cherchez LibFury et LibFoodDrinkBuff. Sans elles, cet addon ne se charge pas.  
 **Nécessite aussi :** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), une bibliothèque de votan, Sharlikran et Dack. LibFury en a besoin, donc chaque addon de Fury aussi. Dans Minion, cherchez LibAsync. Sans elle, cet addon ne se charge pas.  
 
 ## Premiers pas
@@ -215,6 +215,18 @@ Les addons ne peuvent pas envoyer de message par eux-mêmes, donc ceux-ci ne fon
 
 *Désactivé au départ.*  
 Dans les donjons de groupe, les épreuves et les arènes, quand vous entrez en combat, une ligne dans votre propre fenêtre de discussion nomme qui a engagé, avec son rôle et le boss s'il y en a un. Elle se base sur le premier rapport de dégâts qu'un membre du groupe partage via LibGroupCombatStats (bibliothèque optionnelle ; la plupart des joueurs d'épreuves ont un addon qui l'utilise, et activer ceci partage aussi vos propres chiffres de dégâts via elle). Quand aucun rapport n'arrive à temps, elle dit qu'il est impossible de le dire. Personne d'autre ne la voit. Interrupteurs : l'ignorer quand c'est un tank qui a engagé, seulement les combats de boss, masquer « impossible à dire ». Elle peut aussi s'afficher à l'écran, ou aller dans la zone de discussion de groupe une fois le combat fini, pour que vous l'envoyiez. Les rapports arrivent environ toutes les deux secondes, c'est donc approximatif, pas un arbitre.  
+
+## Carte de score de partie
+
+*Désactivé au départ.*  
+À la fin d'un donjon, d'une épreuve, d'une arène ou d'une autre instance, une carte de score de la partie : temps total, temps de combat, ennemis tués, morts de chacun et où, dégâts et soins de chacun avec sa part du groupe, une section pour chaque combat de boss, et vos propres chiffres (plus gros coup, critiques, dégâts subis et bloqués).  
+
+- **Combats de boss :** chaque boss a sa section. Un combat ne finit en wipe que quand tout le groupe est mort en même temps ; quelques morts, un combat qui s'arrête un instant ou un boss qui disparaît pendant une phase restent une seule tentative. Chaque wipe est sa propre tentative.
+- **Chiffres du groupe :** les dégâts et soins des autres ne s'affichent que s'ils utilisent un addon qui les partage via LibGroupCombatStats (bibliothèque facultative). Vos propres chiffres s'affichent toujours.
+- **L'afficher :** à la fin de la partie, ou seulement quand vous l'ouvrez. `/fqol lastrun` ou sa touche ouvre la fenêtre sur votre dernière partie à tout moment. La liste **Partie** choisit une plus ancienne ; **Parties à garder** fixe combien sont gardées.
+- **Copier** affiche toute la carte en texte avec tabulations, déjà sélectionné : Ctrl+C, puis collez où vous voulez.
+- La fenêtre se redimensionne par chaque bord ou coin et retient sa taille et sa place.
+- Rien ne tourne hors des instances.
 
 ## Barres de compétences
 
@@ -522,6 +534,17 @@ Invitation par code, dans une petite fenêtre. Quiconque tape votre code dans un
 - À un lieu de repérage : un compteur de nœuds (sur 6), combien de rapports il reste pour ce lieu, et une alerte sur votre dernier (à l'écran et/ou un son, au premier ou au dernier nœud).
 - Nécessite le jeu en anglais.
 
+## Lumières de la maison
+
+*Deux boutons et deux touches. Rien ne tourne tant que vous n'en appuyez pas un.*  
+Un appui allume chaque lumière et tout autre mobilier allumé/éteint de la maison où vous êtes : lampes, bougies, braseros, lanternes et autres. L'autre les éteint tous. Fonctionne dans vos maisons et là où vous êtes décorateur.  
+
+- Les lumières à plusieurs étapes (comme la Null Arca) passent à leur première étape allumée, puis de nouveau à éteint. Un tapis de duel passe à toutes les portées à l'allumage et à inactif à l'extinction.
+- Le mobilier à d'autres états, comme les boîtes à musique, les bannières colorées, la météo ou l'heure du jour, reste tel quel, pour que la maison garde son aspect.
+- Ils changent un par un, une grande maison prend donc quelques secondes. Une ligne de discussion dit combien ont changé, et pourquoi certains non.
+- **Interrupteur sur le panneau latéral :** avec le panneau latéral activé, un bouton interrupteur s'affiche dans les maisons où vous pouvez changer les lumières. Levier en haut et clair : tout est allumé ; en bas et terne : certaines sont éteintes. Cliquez pour tout allumer, ou tout éteindre si tout est déjà allumé. Survolez-le pour voir combien sont allumées.
+- `/fqol lights` et `/fqol lightsoff` font de même. `/fqol lightsdebug` liste chaque mobilier ici qui a des états, avec leurs noms.
+
 ## Paramètres cachés du jeu
 
 Quelques paramètres du jeu lui-même que ses menus n'affichent pas : la limite d'images par seconde (prend pleinement effet après une déconnexion vers la sélection de personnage), passer les logos au démarrage, les textures de détail et la langue du jeu (demande d'abord, puis recharge l'interface). Ils sont enregistrés par le jeu pour chaque personnage et restent comme vous les avez réglés même sans cet addon. Rien ne change tant que vous ne le changez pas.  
@@ -540,6 +563,8 @@ Quelques paramètres du jeu lui-même que ses menus n'affichent pas : la limite 
 - `/fqol bind` lier vos pièces d'ensemble non collectées (demande d'abord)
 - `/fqol openall` et `/fqol fillet` ouvrir chaque conteneur ou fileter chaque poisson de votre sac
 - `/fqol destroywrits` détruire chaque commande d'événement de votre sac (sans fenêtre de confirmation)
+- `/fqol lights` et `/fqol lightsoff` allumer ou éteindre toutes les lumières de la maison
+- `/fqol lastrun` ouvrir ou fermer la Carte de score de partie sur votre dernière partie
 - `/fqol styles` lister l'apparence enregistrée avec chaque archétype d'armurerie
 - `/fqol surveys` afficher ou masquer la liste Cartes de repérage
 - `/fqol leads` ouvrir ou fermer la fenêtre Pistes

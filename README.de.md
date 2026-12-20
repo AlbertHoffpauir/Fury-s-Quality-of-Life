@@ -64,7 +64,7 @@ Ein Knopf **Alles auswählen** neben dem großen Gegenstandsplatz legt mit einem
 **Tastatur und Maus:** gemacht für die Tastatur- und Maus-Oberfläche. Es ist nicht für den Gamepad-Modus gebaut oder getestet.  
 
 **Benötigt:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Installiere es separat, über den Link oder indem du in Minion nach LibAddonMenu suchst. Ohne es lädt dieses Addon nicht.  
-**Benötigt außerdem:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.18.02 oder neuer), die gemeinsame Bibliothek aller Fury-Addons: ihr Aussehen, ihre Fenster und Einstellungsseiten; und [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) von Scootworks und Baertram (Version 19 oder neuer), damit die Essensfunktionen jedes Essen und Getränk kennen. Suche in Minion nach LibFury und LibFoodDrinkBuff. Ohne sie lädt dieses Addon nicht.  
+**Benötigt außerdem:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.01 oder neuer), die gemeinsame Bibliothek aller Fury-Addons: ihr Aussehen, ihre Fenster und Einstellungsseiten; und [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) von Scootworks und Baertram (Version 19 oder neuer), damit die Essensfunktionen jedes Essen und Getränk kennen. Suche in Minion nach LibFury und LibFoodDrinkBuff. Ohne sie lädt dieses Addon nicht.  
 **Benötigt außerdem:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), eine Bibliothek von votan, Sharlikran und Dack. LibFury braucht sie, also auch jedes Fury-Addon. Suche in Minion nach LibAsync. Ohne sie lädt dieses Addon nicht.  
 
 ## Erste Schritte
@@ -215,6 +215,18 @@ Addons können nicht von selbst im Chat schreiben, daher füllen diese nur das G
 
 *Startet ausgeschaltet.*  
 Wenn du in Gruppenverliesen, Prüfungen und Arenen in den Kampf gehst, nennt eine Zeile in deinem eigenen Chatfenster, wer gepullt hat, mit seiner Rolle und dem Boss, falls es einen gibt. Es richtet sich nach dem ersten Schadensbericht, den ein Gruppenmitglied über LibGroupCombatStats teilt (optionale Bibliothek; die meisten Prüfungsspieler nutzen ein Addon, das sie verwendet, und wenn du dies einschaltest, teilst du darüber auch deine eigenen Schadenszahlen). Kommt kein Bericht rechtzeitig, sagt es, dass es unklar ist. Niemand sonst sieht es. Schalter: Weglassen, wenn ein Tank gepullt hat, Nur Bosskämpfe, „Unklar“ ausblenden. Es kann auch auf dem Bildschirm aufblitzen oder nach dem Kampf ins Gruppenchat-Feld gehen, damit du es sendest. Berichte kommen etwa alle zwei Sekunden, es ist also eine gute Annäherung, kein Schiedsrichter.  
+
+## Lauf-Punktekarte
+
+*Startet ausgeschaltet.*  
+Am Ende eines Verlieses, einer Prüfung, einer Arena oder einer anderen Instanz eine Punktekarte für den Lauf: Abschlusszeit, Kampfzeit, Kills, Tode jeder Person und wo sie starben, Schaden und Heilung jeder Person mit ihrem Anteil an der Gruppe, ein Abschnitt für jeden Bosskampf und deine eigenen Werte (größter Treffer, kritische Treffer, erlittener und geblockter Schaden).  
+
+- **Bosskämpfe:** Jeder Boss bekommt einen eigenen Abschnitt. Ein Kampf endet erst als Wipe, wenn die ganze Gruppe gleichzeitig tot ist; einzelne Tode, kurz endender Kampf oder ein Boss, der für eine Phase verschwindet, bleiben ein Versuch. Jeder Wipe ist ein eigener Versuch.
+- **Werte der Gruppe:** Schaden und Heilung der anderen erscheinen nur, wenn sie ein Addon nutzen, das sie über LibGroupCombatStats teilt (optionale Bibliothek). Deine eigenen Werte erscheinen immer.
+- **Anzeigen:** am Ende des Laufs einblenden oder nur, wenn du sie öffnest. `/fqol lastrun` oder die Taste öffnet das Fenster jederzeit mit deinem letzten Lauf. Im Drop-down **Lauf** wählst du einen älteren; **Behaltene Läufe** legt fest, wie viele bleiben.
+- **Kopieren** zeigt die ganze Punktekarte als Text mit Tabs, schon markiert: Strg+C drücken und einfügen, wo du willst.
+- Das Fenster lässt sich an jeder Kante und Ecke ziehen und merkt sich Größe und Platz.
+- Außerhalb von Instanzen läuft nichts.
 
 ## Fertigkeitsleisten
 
@@ -522,6 +534,17 @@ Einladen per Code, in einem kleinen Fenster. Jeder, der deinen Code in einem Cha
 - An einer Fundstelle: ein Knotenzähler (von 6), wie viele Fundberichte für diese Stelle übrig sind, und eine Warnung bei deinem letzten (auf dem Bildschirm und/oder als Ton, beim ersten oder letzten Knoten).
 - Braucht das Spiel auf Englisch.
 
+## Lichter im Haus
+
+*Zwei Schaltflächen und zwei Tasten. Nichts läuft, bis du eine drückst.*  
+Ein Druck schaltet jedes Licht und jedes andere Einrichtungsstück mit An/Aus im Haus, in dem du bist, ein: Lampen, Kerzen, Kohlebecken, Laternen und Ähnliches. Der andere schaltet alle wieder aus. Funktioniert in deinen eigenen Häusern und dort, wo du Dekorateur bist.  
+
+- Lichter mit mehreren Stufen (wie die Null Arca) gehen auf ihre erste leuchtende Stufe und wieder aus. Eine Duellmatte geht beim Einschalten auf alle Reichweiten und beim Ausschalten auf inaktiv.
+- Einrichtungsstücke mit anderen Zuständen, wie Spieluhren, farbige Banner, Wetter oder Tageszeit, bleiben unberührt, damit das Haus sein Aussehen behält.
+- Sie wechseln eins nach dem anderen, ein großes Haus dauert also ein paar Sekunden. Eine Chatzeile sagt, wie viele umgeschaltet wurden und warum welche nicht.
+- **Lichtschalter in der Seitenleiste:** Ist die Seitenleiste an, zeigt sie in Häusern, in denen du die Lichter ändern darfst, einen Lichtschalter. Hebel oben und hell: alle Lichter sind an; unten und matt: einige sind aus. Klick schaltet alle ein, oder alle aus, wenn sie schon an sind. Beim Darüberfahren steht, wie viele an sind.
+- `/fqol lights` und `/fqol lightsoff` tun dasselbe. `/fqol lightsdebug` listet jedes Einrichtungsstück hier mit Zuständen und deren Namen.
+
 ## Versteckte Spieleinstellungen
 
 Ein paar der eigenen Einstellungen des Spiels, die seine Menüs nicht zeigen: die Bildratenbegrenzung (wirkt voll nach dem Ausloggen zur Charakterauswahl), das Überspringen der Logos beim Start, Detail-Texturkarten und die Spielsprache (fragt zuerst, dann wird die Oberfläche neu geladen). Sie werden vom Spiel für jeden Charakter gespeichert und bleiben, wie du sie gesetzt hast, auch ohne dieses Addon. Nichts ändert sich, bis du es änderst.  
@@ -540,6 +563,8 @@ Ein paar der eigenen Einstellungen des Spiels, die seine Menüs nicht zeigen: di
 - `/fqol bind` bindet deine nicht gesammelten Setteile (fragt zuerst)
 - `/fqol openall` und `/fqol fillet` öffnen jeden Behälter oder filetieren jeden Fisch in deinem Inventar
 - `/fqol destroywrits` zerstört jeden Event-Schrieb in deinem Inventar (kein Fenster)
+- `/fqol lights` und `/fqol lightsoff` alle Lichter im Haus ein- oder ausschalten
+- `/fqol lastrun` das Fenster der Lauf-Punktekarte mit deinem letzten Lauf öffnen oder schließen
 - `/fqol styles` listet das Aussehen auf, das mit jeder Arsenal-Zusammenstellung gespeichert ist
 - `/fqol surveys` zeigt oder verbirgt die Liste der Fundberichte
 - `/fqol leads` öffnet oder schließt das Spuren-Fenster

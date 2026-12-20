@@ -29,17 +29,18 @@
 [B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode.
 
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.19.09 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff. Without them, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.20.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff. Without them, this addon will not load.
 [B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), a library by votan, Sharlikran and Dack. LibFury needs it, so every Fury addon does too. In Minion, search for LibAsync. Without it, this addon will not load.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What's in it[/B][/COLOR][/FONT][/SIZE]
-[COLOR="#B4B0D8"][I]50 features in five groups, the same groups as the main window. Each one starts turned off.[/I][/COLOR]
+[COLOR="#B4B0D8"][I]52 features in five groups, the same groups as the main window. Each one starts turned off.[/I][/COLOR]
 [COLOR="#A08CFF"][B]Combat[/B][/COLOR]
 [LIST]
 [*][B]Combat log:[/B] turns the game's combat log on in the places you pick, for combat log websites.
 [*][B]Crux counter:[/B] your Arcanist crux count on every skill that uses it.
 [*][B]Quickslot picker:[/B] small boxes for your quickslot wheel; click one to make it your quickslot.
 [*][B]Resource bars:[/B] your own health, magicka and stamina frame.
+[*][B]Run Scorecard:[/B] at the end of a dungeon, trial or arena, a scorecard: time, kills, deaths, everyone's damage and healing, and every boss fight.
 [*][B]Skill bars:[/B] both skill bars on screen at once, with skill styles and toggle marks.
 [*][B]Stack tracker:[/B] a small row for each class stack you pick.
 [*][B]Who pulled:[/B] one chat line naming who started the fight in dungeons, trials and arenas.
@@ -93,10 +94,11 @@
 [*][B]Fishing:[/B] bite alert, the right bait, rare fish callout, and fillet all.
 [*][B]Friends notification:[/B] hides the friend logged on and off lines.
 [*][B]Hidden game settings:[/B] a few game settings its menus don't show.
+[*][B]House lights:[/B] one press turns every light in your house on, or all off. Also a light switch on the side panel.
 [*][B]Leads:[/B] every antiquity lead in one window.
 [*][B]Loot history:[/B] a small window that lists what you and your group loot, like a chat tab, with item links. Can hide the game's own loot list.
 [*][B]Mail notifications:[/B] deletes empty mail without the extra box.
-[*][B]Side panel:[/B] a small bar of six buttons: assistants, companions and more.
+[*][B]Side panel:[/B] a small bar of buttons: assistants, companions, emotes, a light switch in your house and more.
 [*][B]Skip the first dialog:[/B] bankers, merchants and others open at once, without the greeting.
 [*][B]Sneak auto loot:[/B] auto loots stolen items while you are hidden.
 [*][B]Survey maps:[/B] a list of zones you hold survey reports or treasure maps for.

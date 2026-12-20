@@ -64,7 +64,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 **键盘和鼠标：** 为键盘和鼠标界面而做。没有为手柄模式制作或测试。  
 
 **需要：** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。请单独安装，可从链接下载，或在 Minion 中搜索 LibAddonMenu。没有它，本插件不会加载。  
-**还需要：** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.18.02 或更新），所有 Fury 插件共用的库：它们的外观、弹窗和设置页面；以及 Scootworks 和 Baertram 的 [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)（版本 19 或更新），这样食物功能才能识别每种食物和饮品。在 Minion 中搜索 LibFury 和 LibFoodDrinkBuff。没有它们，本插件不会加载。  
+**还需要：** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.20.01 或更新），所有 Fury 插件共用的库：它们的外观、弹窗和设置页面；以及 Scootworks 和 Baertram 的 [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)（版本 19 或更新），这样食物功能才能识别每种食物和饮品。在 Minion 中搜索 LibFury 和 LibFoodDrinkBuff。没有它们，本插件不会加载。  
 **还需要：** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新），由 votan、Sharlikran 和 Dack 制作的库。LibFury 需要它，所以每个 Fury 插件也都需要。在 Minion 中搜索 LibAsync。没有它，本插件不会加载。  
 
 ## 第一步
@@ -215,6 +215,18 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 *开始时是关闭的。*  
 在队伍地下城、试炼和竞技场中，当你进入战斗时，你自己的聊天窗口中会有一行说明是谁拉的怪，以及他们的职责和首领（如果有的话）。它根据队员通过 LibGroupCombatStats（可选库；大多数试炼玩家都运行使用它的插件，开启此功能也会通过它分享你自己的伤害数字）分享的第一份伤害报告来判断。如果没有及时收到报告，它会说无法判断。其他人看不到。开关：坦克拉怪时跳过、仅限首领战、隐藏"无法判断"。它也可以在屏幕上闪现，或在战斗结束后放进队伍聊天框，由你发送。报告大约每两秒一次，所以结果很接近，但不是裁判。  
+
+## 副本成绩卡
+
+*默认关闭。*  
+在地下城、试炼、竞技场或其他副本结束时，显示这次通关的成绩卡：完成时间、战斗时间、击杀数、每个人的死亡次数和地点、每个人的伤害和治疗及其在队伍中的占比、每场首领战的单独部分，以及你自己的数据（最高一击、暴击、承受和格挡的伤害）。  
+
+- **首领战：** 每个首领有自己的部分。只有全队同时死亡才算团灭；有人死亡、战斗短暂中断或首领在某个阶段消失，都仍算同一次尝试。每次团灭算一次单独的尝试。
+- **队友数据：** 只有队友使用通过 LibGroupCombatStats 共享数据的插件时，才显示他们的伤害和治疗（可选库）。你自己的数据总会显示。
+- **显示方式：** 通关结束时弹出，或仅在你打开时。`/fqol lastrun` 或按键可随时打开最近一次通关。**通关** 下拉菜单可选更早的记录；**保留的通关次数** 决定保留多少。
+- **复制** 会把整张成绩卡显示为带制表符的文本并已选中：按 Ctrl+C，然后粘贴到任意位置。
+- 窗口可从任意边或角调整大小，并会记住大小和位置。
+- 副本外不会运行任何内容。
 
 ## 技能栏
 
@@ -522,6 +534,17 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 - 在调查点：一个采集点计数器（共 6 个）、该地点还剩多少份报告，以及在你最后一份时的提醒（屏幕上和/或声音，在第一个或最后一个采集点）。
 - 需要英文游戏客户端。
 
+## 住宅灯光
+
+*两个按钮和两个按键。按下之前不会运行。*  
+按一下即可打开你所在住宅中的每盏灯和其他可开关的家具：灯、蜡烛、火盆、灯笼等。另一个则把它们全部关闭。可在你自己的住宅以及你有装饰权限的住宅中使用。  
+
+- 有多个阶段的灯（如 Null Arca）会切到第一个点亮阶段，再切回关闭。决斗垫打开时为所有范围，关闭时为未激活。
+- 其他状态的家具，如音乐盒、彩色旗帜、天气或时间，会保持不变，让住宅保留原样。
+- 它们逐个切换，所以大住宅需要几秒钟。聊天中会显示切换了多少个，以及哪些无法切换的原因。
+- **侧边栏的灯光开关：** 侧边栏打开时，在你能更改灯光的住宅里会显示一个灯光开关按钮。拨杆在上且明亮：全部亮着；在下且暗淡：有些关着。点击即可全部打开，若已全部亮着则全部关闭。鼠标悬停可查看亮着的数量。
+- `/fqol lights` 和 `/fqol lightsoff` 效果相同。`/fqol lightsdebug` 列出这里每个有状态的家具及其状态名称。
+
 ## 隐藏的游戏设置
 
 几项游戏自己的、菜单中不显示的设置：帧率上限（登出到角色选择界面后完全生效）、跳过启动时的标志、细节纹理贴图和游戏语言（会先询问，然后重新加载界面）。它们由游戏为每个角色保存，即使没有本插件也会保持你的设置。在你更改之前不会有任何改变。  
@@ -540,6 +563,8 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 - `/fqol bind` 绑定你尚未收集的套装部件（会先询问）
 - `/fqol openall` 和 `/fqol fillet` 打开背包中的每个容器，或为背包中的每条鱼切片
 - `/fqol destroywrits` 摧毁背包中的每一份活动委托（没有弹窗）
+- `/fqol lights` 和 `/fqol lightsoff` 打开或关闭住宅内所有灯光
+- `/fqol lastrun` 打开或关闭最近一次通关的副本成绩卡
 - `/fqol styles` 列出每个军械库方案保存的外观
 - `/fqol surveys` 显示或隐藏调查地图列表
 - `/fqol leads` 打开或关闭线索窗口
