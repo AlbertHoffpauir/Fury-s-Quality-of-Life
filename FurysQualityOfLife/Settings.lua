@@ -13,7 +13,7 @@ QOL.walkSwitches = {}
 QOL.GROUPS = {
     { name = GetString(FURYSQUALITYOFLIFE_COMBAT), GetString(FURYSQUALITYOFLIFE_COMBAT_LOG), GetString(FURYSQUALITYOFLIFE_CRUX_COUNTER), GetString(FURYSQUALITYOFLIFE_QUICKSLOT_PICKER), GetString(FURYSQUALITYOFLIFE_RESOURCE_BARS), GetString(FURYSQUALITYOFLIFE_RUN_SUMMARY), GetString(FURYSQUALITYOFLIFE_SKILL_BARS), GetString(FURYSQUALITYOFLIFE_STACK_TRACKER), GetString(FURYSQUALITYOFLIFE_WHO_PULLED) },
     { name = GetString(FURYSQUALITYOFLIFE_GEAR_AND_BAGS), GetString(FURYSQUALITYOFLIFE_ARMOR_LOCK), GetString(FURYSQUALITYOFLIFE_ARMORY_STYLE), GetString(FURYSQUALITYOFLIFE_AUTO_CONFIRM), GetString(FURYSQUALITYOFLIFE_CONTAINERS_2), GetString(FURYSQUALITYOFLIFE_DECONSTRUCT_2), GetString(FURYSQUALITYOFLIFE_GEAR_CHECK), GetString(FURYSQUALITYOFLIFE_REFINE_ALL), GetString(FURYSQUALITYOFLIFE_STICKERBOOK_BIND) },
-    { name = GetString(FURYSQUALITYOFLIFE_GROUPS_AND_DUNGEONS), GetString(FURYSQUALITYOFLIFE_AUTO_INVITE), GetString(FURYSQUALITYOFLIFE_CHEST_AND_HEAVY_SACK), GetString(FURYSQUALITYOFLIFE_CLOUDREST_BAR_SWAP), GetString(FURYSQUALITYOFLIFE_DISMISS_PETS_AND_COMPANIONS), GetString(FURYSQUALITYOFLIFE_DUNGEON_A_TO_Z), GetString(FURYSQUALITYOFLIFE_GROUP_NAMES), GetString(FURYSQUALITYOFLIFE_GROUP_COMPANIONS), GetString(FURYSQUALITYOFLIFE_GROUP_FRAMES), GetString(FURYSQUALITYOFLIFE_GROUP_NOTIFICATIONS), GetString(FURYSQUALITYOFLIFE_QUEUE_ALERT), GetString(FURYSQUALITYOFLIFE_QUEST_TRACKER_IN_TRIALS), GetString(FURYSQUALITYOFLIFE_STICKERBOOK_QUEUE), GetString(FURYSQUALITYOFLIFE_TRAVEL_TO_GROUP_LEADER) },
+    { name = GetString(FURYSQUALITYOFLIFE_GROUPS_AND_DUNGEONS), GetString(FURYSQUALITYOFLIFE_AUTO_INVITE), GetString(FURYSQUALITYOFLIFE_CHEST_AND_HEAVY_SACK), GetString(FURYSQUALITYOFLIFE_CLOUDREST_BAR_SWAP), GetString(FURYSQUALITYOFLIFE_DISMISS_PETS_AND_COMPANIONS), GetString(FURYSQUALITYOFLIFE_DUNGEON_A_TO_Z), GetString(FURYSQUALITYOFLIFE_GF_BOX), GetString(FURYSQUALITYOFLIFE_GROUP_NAMES), GetString(FURYSQUALITYOFLIFE_GROUP_COMPANIONS), GetString(FURYSQUALITYOFLIFE_GROUP_FRAMES), GetString(FURYSQUALITYOFLIFE_GROUP_NOTIFICATIONS), GetString(FURYSQUALITYOFLIFE_QUEUE_ALERT), GetString(FURYSQUALITYOFLIFE_QUEST_TRACKER_IN_TRIALS), GetString(FURYSQUALITYOFLIFE_STICKERBOOK_QUEUE), GetString(FURYSQUALITYOFLIFE_TRAVEL_TO_GROUP_LEADER) },
     { name = GetString(FURYSQUALITYOFLIFE_UPKEEP), GetString(FURYSQUALITYOFLIFE_AUTO_CHARGE_WEAPONS), GetString(FURYSQUALITYOFLIFE_AUTO_REPAIR), GetString(FURYSQUALITYOFLIFE_FOOD), GetString(FURYSQUALITYOFLIFE_RESEARCH_REMINDER), GetString(FURYSQUALITYOFLIFE_RIDING_REMINDER) },
     { name = GetString(FURYSQUALITYOFLIFE_WORLD_AND_GAME), GetString(FURYSQUALITYOFLIFE_CHAT_WINDOWS), GetString(FURYSQUALITYOFLIFE_CLOSE_BOOKS), GetString(FURYSQUALITYOFLIFE_CLOSE_MOTIF_BOOKS), GetString(FURYSQUALITYOFLIFE_COMPANION_RAPPORT), GetString(FURYSQUALITYOFLIFE_FISHING), GetString(FURYSQUALITYOFLIFE_FRIENDS_NOTIFICATION), GetString(FURYSQUALITYOFLIFE_HIDDEN_GAME_SETTINGS), GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS), GetString(FURYSQUALITYOFLIFE_LEADS), GetString(FURYSQUALITYOFLIFE_MAIL_NOTIFICATIONS), GetString(FURYSQUALITYOFLIFE_SIDE_PANEL), GetString(FURYSQUALITYOFLIFE_SKIP_THE_FIRST_DIALOG), GetString(FURYSQUALITYOFLIFE_SNEAK_AUTO_LOOT), GetString(FURYSQUALITYOFLIFE_SURVEY_MAPS), GetString(FURYSQUALITYOFLIFE_TOME_CHALLENGES), GetString(FURYSQUALITYOFLIFE_WAYSHRINE_CONFIRMATION) },
 }
@@ -227,6 +227,71 @@ local function Boxes(options)
     return QOL.Theme.Boxes(options)
 end
 
+-- 2026.12.20.01: the Group finder window's lists kept by right-click (watched places, hidden places,
+-- blacklist): a drop-down of the names and a Remove button. The choices table is filled again each
+-- time the page opens and after each Remove.
+QOL.gfListFills = {}
+local function GFList(field, title, tip)
+    local choices, chosen = {}, nil
+    local ref = "FurysQualityOfLife_GF_" .. field
+    local function Fill()
+        ZO_ClearNumericallyIndexedTable(choices)
+        local sv = QOL.SV()
+        if sv[field] then
+            for _, name in ipairs(QOL.GroupFinderListChoices(field)) do choices[#choices + 1] = name end
+        end
+        if #choices == 0 then choices[1] = GetString(FURYSQUALITYOFLIFE_GF_LIST_EMPTY) end
+        chosen = choices[1]
+        local drop = _G[ref]
+        if drop then
+            drop:UpdateChoices(choices)
+            drop:UpdateValue()
+        end
+    end
+    QOL.gfListFills[#QOL.gfListFills + 1] = Fill
+    Fill()
+    local list = {}
+    list.drop = { type = "dropdown", name = title, tooltip = tip, choices = choices, reference = ref, width = "half",
+        disabled = function() return not QOL.SV().gf end,
+        getFunc = function() return chosen end,
+        setFunc = function(value) chosen = value end }
+    list.button = { type = "button", name = GetString(FURYSQUALITYOFLIFE_GF_REMOVE), width = "half",
+        tooltip = GetString(FURYSQUALITYOFLIFE_GF_REMOVE_TIP),
+        disabled = function()
+            local sv = QOL.SV()
+            return not sv.gf or not sv[field] or not sv[field][chosen]
+        end,
+        func = function()
+            QOL.SV()[field][chosen] = nil
+            Fill()
+            QOL.GroupFinderResearch()
+        end }
+    return list
+end
+
+-- One tick per group finder category: which ones the window's drop-down and key go through.
+local function GFCategoryTicks()
+    local out = {}
+    for _, c in ipairs(QOL.GroupFinderCategoryChoices()) do
+        out[#out + 1] = { type = "checkbox", name = c.name, default = true,
+            tooltip = GetString(FURYSQUALITYOFLIFE_GF_CATEGORY_TICK_TIP),
+            disabled = function() return not QOL.SV().gf end,
+            getFunc = function() return not QOL.SV().gfSkipCat[c.id] end,
+            setFunc = function(value) QOL.SV().gfSkipCat[c.id] = (not value) or nil end }
+    end
+    return out
+end
+
+local function GFCheck(field, name, tip, default, refresh)
+    return { type = "checkbox", name = name, tooltip = tip, default = default,
+        disabled = function() return not QOL.SV().gf end,
+        getFunc = function() return QOL.SV()[field] end,
+        setFunc = function(value)
+            QOL.SV()[field] = value
+            if refresh then refresh() end
+        end }
+end
+
 function QOL.InitSettings()
     local LAM = LibAddonMenu2
 
@@ -253,6 +318,7 @@ function QOL.InitSettings()
     end)
     CALLBACK_MANAGER:RegisterCallback("LAM-PanelOpened", function(opened)
         if opened ~= panel then return end
+        for _, fill in ipairs(QOL.gfListFills) do fill() end
         QOL.FillChatTabChoices()
         QOL.FillAssistantChoices()
         for _, kind in ipairs(QOL.ASSISTANTS) do
@@ -281,6 +347,10 @@ function QOL.InitSettings()
     for index, choice in ipairs(QOL.STACK_SOUNDS) do
         stackSoundKeys[index], stackSoundNames[index] = choice[1], choice[2]
     end
+    QOL.gfListFills = {}
+    local gfHidden = GFList("gfHidden", GetString(FURYSQUALITYOFLIFE_GF_HIDDEN_LIST), GetString(FURYSQUALITYOFLIFE_GF_HIDDEN_LIST_TIP))
+    local gfWatched = GFList("gfWatchList", GetString(FURYSQUALITYOFLIFE_GF_WATCH_LIST), GetString(FURYSQUALITYOFLIFE_GF_WATCH_LIST_TIP))
+    local gfBlack = GFList("gfBlacklist", GetString(FURYSQUALITYOFLIFE_GF_BLACKLIST_LIST), GetString(FURYSQUALITYOFLIFE_GF_BLACKLIST_LIST_TIP))
     local options = {
         { type = "description",
           text = GetString(FURYSQUALITYOFLIFE_SMALL_COMFORTS_FOR_EVERYDAY_PLAY_FQOL_OPENS) },
@@ -1263,6 +1333,63 @@ function QOL.InitSettings()
           func = function() QOL.ResetLootHistSpot() end },
         { type = "description", title = GetString(FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
+        -- 2026.12.20.01: Group finder window (GroupFinder.lua)
+        { type = "header", name = GetString(FURYSQUALITYOFLIFE_GF_BOX), state = On("gf") },
+        { type = "description", text = GetString(FURYSQUALITYOFLIFE_GF_DESC) },
+        Switch("gf", GetString(FURYSQUALITYOFLIFE_GF_SWITCH), GetString(FURYSQUALITYOFLIFE_GF_SWITCH_TIP), function()
+            QOL.SV().gfShown = true
+            QOL.RefreshGroupFinder()
+        end),
+        { type = "header", name = GetString(FURYSQUALITYOFLIFE_WHAT_IT_SHOWS), sub = true },
+        { type = "description", text = GetString(FURYSQUALITYOFLIFE_GF_CATEGORIES_NOTE) },
+        { gfCategoryTicks = true },
+        GFCheck("gfAllRoles", GetString(FURYSQUALITYOFLIFE_GF_ALL_ROLES), GetString(FURYSQUALITYOFLIFE_GF_ALL_ROLES_TIP), true, QOL.GroupFinderResearch),
+        GFCheck("gfHideCP", GetString(FURYSQUALITYOFLIFE_GF_HIDE_CP), GetString(FURYSQUALITYOFLIFE_GF_HIDE_CP_TIP), false, QOL.GroupFinderResearch),
+        GFCheck("gfWords", GetString(FURYSQUALITYOFLIFE_GF_WORDS), GetString(FURYSQUALITYOFLIFE_GF_WORDS_TIP), true, QOL.GroupFinderResearch),
+        { type = "editbox", name = GetString(FURYSQUALITYOFLIFE_GF_WORD_LIST),
+          tooltip = GetString(FURYSQUALITYOFLIFE_GF_WORD_LIST_TIP),
+          disabled = function() return not QOL.SV().gf or not QOL.SV().gfWords end,
+          getFunc = function() return QOL.GroupFinderWords() end,
+          setFunc = function(value) QOL.SetGroupFinderWords(value) end,
+          default = GetString(FURYSQUALITYOFLIFE_GF_WORDS_DEFAULT) },
+        GFCheck("gfMarks", GetString(FURYSQUALITYOFLIFE_GF_MARKS), GetString(FURYSQUALITYOFLIFE_GF_MARKS_TIP), true, QOL.GroupFinderResearch),
+        GFCheck("gfTipName", GetString(FURYSQUALITYOFLIFE_GF_TIP_NAME), GetString(FURYSQUALITYOFLIFE_GF_TIP_NAME_TIP), true),
+        gfHidden.drop, gfHidden.button,
+        { type = "header", name = GetString(FURYSQUALITYOFLIFE_WHEN_IT_SHOWS), sub = true },
+        GFCheck("gfHideInstance", GetString(FURYSQUALITYOFLIFE_GF_HIDE_INSTANCE), GetString(FURYSQUALITYOFLIFE_GF_HIDE_INSTANCE_TIP), false, QOL.RefreshGroupFinder),
+        { type = "description", text = GetString(FURYSQUALITYOFLIFE_GF_ALWAYS_HIDDEN) },
+        { type = "header", name = GetString(FURYSQUALITYOFLIFE_GF_ALERTS_AND_JOINING), sub = true },
+        GFCheck("gfWatch", GetString(FURYSQUALITYOFLIFE_GF_WATCH), GetString(FURYSQUALITYOFLIFE_GF_WATCH_TIP), true),
+        gfWatched.drop, gfWatched.button,
+        GFCheck("gfWatchBoss", GetString(FURYSQUALITYOFLIFE_GF_WATCH_BOSS), GetString(FURYSQUALITYOFLIFE_GF_WATCH_BOSS_TIP), false),
+        { type = "editbox", name = GetString(FURYSQUALITYOFLIFE_GF_WHISPER_TEXT),
+          tooltip = GetString(FURYSQUALITYOFLIFE_GF_WHISPER_TEXT_TIP),
+          disabled = function() return not QOL.SV().gf end,
+          getFunc = function() return QOL.GroupFinderWhisper() end,
+          setFunc = function(value) QOL.SetGroupFinderWhisper(value) end,
+          default = GetString(FURYSQUALITYOFLIFE_GF_WHISPER_DEFAULT) },
+        GFCheck("gfGearCheck", GetString(FURYSQUALITYOFLIFE_GF_GEAR_CHECK), GetString(FURYSQUALITYOFLIFE_GF_GEAR_CHECK_TIP), false),
+        { type = "header", name = GetString(FURYSQUALITYOFLIFE_LOOK), sub = true },
+        GFCheck("gfVetButton", GetString(FURYSQUALITYOFLIFE_GF_VET_BUTTON), GetString(FURYSQUALITYOFLIFE_GF_VET_BUTTON_TIP), true, QOL.RefreshGroupFinder),
+        GFCheck("gfBlink", GetString(FURYSQUALITYOFLIFE_GF_BLINK), GetString(FURYSQUALITYOFLIFE_GF_BLINK_TIP), false, QOL.RefreshGroupFinder),
+        GFCheck("gfGrow", GetString(FURYSQUALITYOFLIFE_GF_GROW), GetString(FURYSQUALITYOFLIFE_GF_GROW_TIP), true),
+        { type = "slider", name = GetString(FURYSQUALITYOFLIFE_GF_ROWS),
+          tooltip = GetString(FURYSQUALITYOFLIFE_GF_ROWS_TIP),
+          min = 3, max = 30, step = 1,
+          disabled = function() return not QOL.SV().gf end,
+          getFunc = function() return QOL.SV().gfRows end,
+          setFunc = function(value) QOL.SV().gfRows = value; QOL.RefreshGroupFinder() end, default = 15 },
+        GFCheck("gfLock", GetString(FURYSQUALITYOFLIFE_LOCK_THE_WINDOW), GetString(FURYSQUALITYOFLIFE_GF_LOCK_TIP), false),
+        { type = "button", name = GetString(FURYSQUALITYOFLIFE_RESET_WINDOW_SPOT),
+          tooltip = GetString(FURYSQUALITYOFLIFE_GF_RESET_SPOT_TIP),
+          disabled = function() return not QOL.SV().gf end,
+          func = function() QOL.ResetGroupFinderSpot() end },
+        { type = "header", name = GetString(FURYSQUALITYOFLIFE_GF_BLACKLIST_HEAD), sub = true },
+        gfBlack.drop, gfBlack.button,
+        { type = "description", text = GetString(FURYSQUALITYOFLIFE_GF_BLACKLIST_NOTE) },
+        { type = "description", title = GetString(FURYSQUALITYOFLIFE_GF_KEYS), text = GetString(FURYSQUALITYOFLIFE_GF_KEYS_NOTE) },
+        { type = "description", title = GetString(FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
+
         { type = "header", name = GetString(FURYSQUALITYOFLIFE_CLOSE_BOOKS), state = On("booksClose") },
         { type = "description",
           text = GetString(FURYSQUALITYOFLIFE_BOOKS_NOTES_AND_LETTERS_YOU_OPEN_2) },
@@ -1480,6 +1607,13 @@ function QOL.InitSettings()
             end
         elseif option.type == "checkbox" and feature and not feature.switch then
             feature.switch = option
+        end
+    end
+    for index, option in ipairs(options) do   -- 2026.12.20.01: the Group finder category ticks
+        if option.gfCategoryTicks then
+            table.remove(options, index)
+            for k, tick in ipairs(GFCategoryTicks()) do table.insert(options, index + k - 1, tick) end
+            break
         end
     end
     options = Boxes(Grouped(options))   -- 1.0.49: in five groups

@@ -1,5 +1,16 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.20.01
+- New: Group finder window (Groups and dungeons). A tiny window on your screen that lists group finder groups as they post, so you can join without opening the group finder. Idea from GroupFinder+ by @Atharti; our own code on the game's own search.
+  - Top row: the category (click for the list, A-Z, each with its icon), Normal or Veteran (click to flip), your role (click to change it), groups found, and the tank, healer and damage icons heading the count columns. Full roles are greyed.
+  - Rows: short code, title and role counts. Green = your group, yellow = applied, CP = your CP is too low. Today's pledge and Stickerbook marks in Dungeons. Optional violet blink on last boss groups.
+  - Double-click to apply (the game's own apply dialog; auto-accept groups join at once). Right-click: apply, whisper the leader (your own whisper text), achievement links, watch or stop watching the place, hide this group, hide all groups for the place, blacklist the leader. Your game ignore list is hidden too.
+  - Watch list: a new group for a watched place (or any last boss group, if picked) plays the Queue alert sound and shows a note under the window; click it to apply.
+  - Word filter (WTS, carry, selling by default), hide groups your CP is too low for, show groups for every role, Gear check after joining, grow away from the screen edge, most rows shown.
+  - Hidden while you host a listing, in battlegrounds, below level 10, and (if picked) inside dungeons and trials. The search pauses while the game's Group Finder is open.
+  - Keys: show or hide the window, next category, Normal or Veteran. /fgroupfinder.
+- Needs a full game restart (new file).
+
 ## 2026.12.19.25
 - Fixed a game error when previewing a house ("Attempt to access a private function 'OpenMarket'"). The pop-up skips (Delete mail, Leave group, Large group, Wayshrine, Locked item) wrapped the game's own dialog function, which made protected game dialogs fail. They now watch it with a secure hook instead, so the game's dialogs run untouched. A skipped box opens and closes in the same frame, so you may hear its click.
 
