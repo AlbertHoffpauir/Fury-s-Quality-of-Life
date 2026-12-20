@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.25
+- Fixed a game error when previewing a house ("Attempt to access a private function 'OpenMarket'"). The pop-up skips (Delete mail, Leave group, Large group, Wayshrine, Locked item) wrapped the game's own dialog function, which made protected game dialogs fail. They now watch it with a secure hook instead, so the game's dialogs run untouched. A skipped box opens and closes in the same frame, so you may hear its click.
+
 ## 2026.12.19.24
 - Run Scorecard (Albert's rule): a boss fight doesn't stop until everyone is dead. A new attempt starts only after a wipe (the whole group dead at once; offline members don't count). Some deaths, combat dropping, or the boss vanishing for a phase all stay in the same attempt. "Wipe" shows only on a real wipe.
 

@@ -22,7 +22,7 @@ local QOL = FurysQualityOfLife
 local EVENT_NAME = QOL.name .. "Automation"
 
 ------------------------------------------------------------------------------
--- Pop-ups skipped: one shared hook on the game's dialog function, made the first time any of
+-- Pop-ups skipped: one shared secure post-hook on the game's dialog function, made the first time any of
 -- these switches is turned on. Each entry answers true when it handled the dialog itself.
 ------------------------------------------------------------------------------
 local LOCKED_DIALOGS = {
@@ -100,17 +100,27 @@ local function FillConfirm(name)
     end
 end
 
+-- 2026.12.19.25: a SECURE post-hook. The old ZO_PreHook/ZO_PostHook replaced the game's
+-- ZO_Dialogs_ShowDialog with addon code, so every game dialog ran "untrusted" and protected
+-- calls inside them failed (house preview: "private function 'OpenMarket'"). Now the game's
+-- function stays its own: after a box we skip has opened, we do the action and close it again
+-- in the same frame (no choice callback), so it is never drawn.
+local function OnDialogShown(name, data)
+    if LOCKED_DIALOGS[name] then
+        FillConfirm(name)
+        return
+    end
+    local skip = SKIP[name]
+    if skip and ZO_Dialogs_FindDialog(name) and skip(data) == true then
+        ZO_Dialogs_ReleaseDialog(name, true)
+    end
+end
+
 local dialogHooked = false
 local function HookDialogs()
     if dialogHooked then return end
     dialogHooked = true
-    ZO_PreHook("ZO_Dialogs_ShowDialog", function(name, data)
-        local skip = SKIP[name]
-        return skip ~= nil and skip(data) == true
-    end)
-    ZO_PostHook("ZO_Dialogs_ShowDialog", function(name)
-        if LOCKED_DIALOGS[name] then FillConfirm(name) end
-    end)
+    SecurePostHook(_G, "ZO_Dialogs_ShowDialog", OnDialogShown)
 end
 
 ------------------------------------------------------------------------------
