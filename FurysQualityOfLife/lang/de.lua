@@ -2166,3 +2166,4 @@ SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_SHARE, "Dein Anteil an seinem Leben: <
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_LEFT, "Verbleibendes Bossleben: <<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_DEATHS_IN_FIGHT, "Tode: <<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_NOTE, "Bossschaden zählt nur den Schaden am Boss, bei Spielern, deren Messer ihn teilt.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_NOTE, "Wenn die Seitenleiste eingeschaltet ist, erscheint in diesen Häusern auch ein Lichtschalter-Knopf darauf: Klicke ihn, um jedes Licht einzuschalten, oder alle aus, wenn sie schon an sind.", 1)

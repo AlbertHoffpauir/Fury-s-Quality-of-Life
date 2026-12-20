@@ -2166,3 +2166,4 @@ SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_SHARE, "Tu parte de su salud: <<1>>", 
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_LEFT, "Salud restante del jefe: <<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_DEATHS_IN_FIGHT, "Muertes: <<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_NOTE, "El daño al jefe cuenta solo el daño al jefe, de los jugadores cuyo medidor lo comparte.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_NOTE, "Con el panel lateral activado, en estas casas también aparece en él un botón de interruptor: haz clic para encender todas las luces, o apagarlas todas si ya lo están.", 1)

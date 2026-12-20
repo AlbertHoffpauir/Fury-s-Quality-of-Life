@@ -2166,3 +2166,4 @@ SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_SHARE, "Votre part de sa vie : <<1>>",
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_LEFT, "Vie restante du boss : <<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_DEATHS_IN_FIGHT, "Morts : <<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_NOTE, "Les dégâts de boss ne comptent que les dégâts sur le boss, pour les joueurs dont le compteur les partage.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_NOTE, "Avec le panneau latéral activé, un bouton interrupteur y apparaît aussi dans ces maisons : cliquez dessus pour tout allumer, ou tout éteindre si tout est déjà allumé.", 1)

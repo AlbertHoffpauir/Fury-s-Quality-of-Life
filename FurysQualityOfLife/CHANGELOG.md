@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.13
+- **House lights** settings and guide now say that, with the Side panel turned on, a light switch button shows on it in houses where you can change the lights.
+
 ## 2026.12.19.12
 - Run summary is now called **Run Scorecard** (Albert's pick) in all 7 languages: settings box, window title, key name, chat lines. The score card is written "scorecard" everywhere.
 - Manifest description shortened to stay under ESOUI's 301-byte line limit.

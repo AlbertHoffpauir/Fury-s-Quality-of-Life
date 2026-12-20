@@ -1348,6 +1348,7 @@ function QOL.InitSettings()
         -- 2026.12.19.08: Albert's ask (HouseLights.lua); buttons only, nothing runs until pressed
         { type = "header", name = GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS) },
         { type = "description", text = GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_DESC) },
+        { type = "description", text = GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_NOTE) },   -- 2026.12.19.13
         { type = "button", name = GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_ON_NOW),
           tooltip = GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_ON_TIP),
           func = function() QOL.HouseLightsOn() end },

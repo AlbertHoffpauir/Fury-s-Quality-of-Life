@@ -2166,3 +2166,4 @@ SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_SHARE, "你打掉的首领生命：<<1
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_LEFT, "首领剩余生命：<<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_DEATHS_IN_FIGHT, "死亡：<<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_NOTE, "首领伤害只计算对首领造成的伤害，仅限其统计插件共享数据的玩家。", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_NOTE, "侧边栏开启时，在这些住宅中侧边栏上还会显示一个电灯开关按钮：点击可打开所有灯光，若已全部打开则全部关闭。", 1)

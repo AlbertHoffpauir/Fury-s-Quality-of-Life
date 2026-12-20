@@ -2166,3 +2166,4 @@ SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_SHARE, "ボスHPへのあなたの割�
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_LEFT, "ボスの残りHP：<<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_DEATHS_IN_FIGHT, "死亡：<<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_NOTE, "ボスダメージはボスへのダメージのみで、メーターが共有しているプレイヤーの分です。", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_NOTE, "サイドパネルがオンなら、これらの家ではパネルに照明スイッチのボタンも表示されます。クリックですべての照明をオンに、すでにすべてオンならすべてオフにします。", 1)

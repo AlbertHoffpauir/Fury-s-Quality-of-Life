@@ -2173,3 +2173,4 @@ ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BOSS_SHARE", "Your share of its health
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BOSS_LEFT", "Boss health left: <<1>>") -- boss line | short | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_DEATHS_IN_FIGHT", "Deaths: <<1>>") -- boss line; <<1>> = names with counts | short | run summary
 ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BOSS_NOTE", "Boss damage counts damage to the boss only, for players whose meter shares it.") -- note | wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_NOTE", "With the Side panel turned on, a light switch button also shows on it in these houses: click it to turn every light on, or all off when they already are.") -- House lights settings description and Start here guide line | long, wraps | side panel House lights button

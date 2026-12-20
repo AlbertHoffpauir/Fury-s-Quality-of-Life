@@ -2166,3 +2166,4 @@ SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_SHARE, "Ваша доля его зд�
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_LEFT, "Осталось здоровья босса: <<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_DEATHS_IN_FIGHT, "Смерти: <<1>>", 1)
 SafeAddString(FURYSQUALITYOFLIFE_RUN_BOSS_NOTE, "Урон по боссу учитывает только урон по боссу у игроков, чей счётчик им делится.", 1)
+SafeAddString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_NOTE, "Если боковая панель включена, в этих домах на ней также появляется кнопка-выключатель: щёлкните, чтобы включить весь свет, или выключить всё, если всё уже включено.", 1)
