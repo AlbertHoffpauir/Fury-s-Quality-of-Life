@@ -170,33 +170,44 @@ end
 function QOL.HouseLightsOn() QOL.HouseLights(true) end
 function QOL.HouseLightsOff() QOL.HouseLights(false) end
 
--- /fqol lightsdebug: every furnishing here with more than one state, its state names and which
--- one it is in now, so a furnishing that was skipped can be looked at.
+-- /fqol lightsdebug: every furnishing here with more than one state, its state names, which one
+-- it is in now and the on/off states House lights picked, so a furnishing that misbehaves can be
+-- looked at. 2026.12.19.16: furnishings with three or more states come first and all show; two-state
+-- ones fill up to 30 lines.
+local function DebugLine(id, numStates)
+    local names = {}
+    for state = 0, numStates - 1 do
+        names[#names + 1] = state .. "=" .. GetPlacedFurniturePreviewVariationDisplayName(id, state + 1)
+    end
+    local onState, offState = States(id)
+    QOL.Msg(zo_strformat("<<t:1>>: <<2>> [<<3>>] = <<4>> -> <<5>>",
+        GetPlacedHousingFurnitureInfo(id), table.concat(names, ", "),
+        GetNumPlacedFurniturePreviewVariations(id),
+        GetPlacedHousingFurnitureCurrentObjectStateIndex(id), tostring(onState) .. "/" .. tostring(offState)))
+end
+
 function QOL.HouseLightsDebug()
     if GetCurrentZoneHouseId() == 0 then
         QOL.Msg(GetString(SI_HOUSINGREQUESTRESULT28))
         return
     end
-    local shown, total = 0, 0
+    local many, two = {}, {}
     local id = GetNextPlacedHousingFurnitureId(nil)
     while id do
         local numStates = GetPlacedHousingFurnitureNumObjectStates(id)
-        if numStates > 1 then
-            total = total + 1
-            if shown < 30 then
-                shown = shown + 1
-                local names = {}
-                for state = 0, numStates - 1 do
-                    names[#names + 1] = state .. "=" .. GetPlacedFurniturePreviewVariationDisplayName(id, state + 1)
-                end
-                local onState, offState = States(id)
-                QOL.Msg(zo_strformat("<<t:1>>: <<2>> [<<3>>] = <<4>> -> <<5>>",
-                    GetPlacedHousingFurnitureInfo(id), table.concat(names, ", "),
-                    GetNumPlacedFurniturePreviewVariations(id),
-                    GetPlacedHousingFurnitureCurrentObjectStateIndex(id), tostring(onState) .. "/" .. tostring(offState)))
-            end
-        end
+        if numStates > 2 then many[#many + 1] = id
+        elseif numStates == 2 then two[#two + 1] = id end
         id = GetNextPlacedHousingFurnitureId(id)
     end
-    QOL.Msg(zo_strformat("<<1>> / <<2>>", shown, total))
+    local shown = 0
+    for _, furnitureId in ipairs(many) do
+        DebugLine(furnitureId, GetPlacedHousingFurnitureNumObjectStates(furnitureId))
+        shown = shown + 1
+    end
+    for _, furnitureId in ipairs(two) do
+        if shown >= 30 then break end
+        DebugLine(furnitureId, 2)
+        shown = shown + 1
+    end
+    QOL.Msg(zo_strformat("<<1>> / <<2>>", shown, #many + #two))
 end

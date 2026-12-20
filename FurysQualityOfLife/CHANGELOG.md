@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.16
+- /fqol lightsdebug lists furnishings with three or more states first (all of them), so a light with several stages can be checked in a big house.
+
 ## 2026.12.19.15
 - **House lights fix:** lights with several on stages and one Off (like Null Arca, Replica) turned off but not back on. Now any stage that isn't Off counts as on, and turning on picks the first on stage. A light already on at any stage is left as it is.
 
