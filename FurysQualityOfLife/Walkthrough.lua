@@ -93,7 +93,7 @@ local function StepScreen()
     }
     local stack = CLASS_STACK[GetUnitClassId("player")]
     if stack then
-        controls[#controls + 1] = W(stack[1], GetString(FURYSQUALITYOFLIFE_STACK_TRACKER_2) .. stack[2] .. GetString(FURYSQUALITYOFLIFE_THE_ROW_FOR_THIS_CHARACTER_S))
+        controls[#controls + 1] = W(stack[1], zo_strformat(GetString(FURYSQUALITYOFLIFE_STACK_TRACKER_THE_ROW_FOR_THIS_CLASS), stack[2]))
     end
     controls[#controls + 1] = W("quickPicker", GetString(FURYSQUALITYOFLIFE_QUICKSLOT_PICKER_CLICK_A_BOX_TO))
     controls[#controls + 1] = Text(GetString(FURYSQUALITYOFLIFE_EACH_ONE_REPLACES_OR_ADDS_A))
@@ -181,7 +181,7 @@ local function StepFewerClicks()
             W("skipMerchant", GetString(FURYSQUALITYOFLIFE_MERCHANT)),
             W("skipStable", GetString(FURYSQUALITYOFLIFE_STABLEMASTER)),
             W("skipFence", GetString(FURYSQUALITYOFLIFE_FENCE)),
-            W("skipLaunder", GetString(FURYSQUALITYOFLIFE_LAUNDER)),
+            W("skipLaunder", GetString(SI_ITEM_ACTION_LAUNDER)),
             W("skipDecon", GetString(FURYSQUALITYOFLIFE_DECONSTRUCT_ASSISTANT)),
         } }
 end

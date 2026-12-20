@@ -107,7 +107,7 @@ local function Picker(categoryType, title, noneIcon, noneText)
         local out = picker.Out()
         local text = Bold(title)
         if out ~= 0 then
-            text = text .. GetString(FURYSQUALITYOFLIFE_OUT_NOW) .. zo_strformat("<<1>>", GetCollectibleName(out)) .. "."
+            text = text .. zo_strformat(GetString(FURYSQUALITYOFLIFE_OUT_NOW_NAME), GetCollectibleName(out))
         else
             text = text .. GetString(FURYSQUALITYOFLIFE_NONE_OUT)
         end
@@ -122,7 +122,7 @@ local function Picker(categoryType, title, noneIcon, noneText)
         ClearMenu()
         for _, item in ipairs(list) do
             local label = zo_iconTextFormat(GetCollectibleIcon(item.id), 24, 24, item.name)
-            if item.id == out then label = label .. GetString(FURYSQUALITYOFLIFE_SEND_AWAY) end
+            if item.id == out then label = zo_strformat(GetString(FURYSQUALITYOFLIFE_NAME_SEND_AWAY), label) end
             AddMenuItem(label, function() UseCollectible(item.id, PLAYER); BackToGame() end)
         end
         ShowMenu(control)
@@ -172,7 +172,7 @@ function ASSISTANT.Click(_, control)
     ClearMenu()
     for _, line in ipairs(lines) do
         local label = zo_iconTextFormat(GetCollectibleIcon(line.id), 24, 24, line.name)
-        if line.id == out then label = label .. GetString(FURYSQUALITYOFLIFE_SEND_AWAY) end
+        if line.id == out then label = zo_strformat(GetString(FURYSQUALITYOFLIFE_NAME_SEND_AWAY), label) end
         AddMenuItem(label, function() UseCollectible(line.id, PLAYER); BackToGame() end)
     end
     ShowMenu(control)
@@ -185,7 +185,7 @@ end
 
 -- 2026.12.14.03: the journal's companion icon (two figures) when none is out; the old one was the
 -- companion window's Character tab icon, a bag.
-local COMPANION = Picker(COLLECTIBLE_CATEGORY_TYPE_COMPANION, GetString(FURYSQUALITYOFLIFE_COMPANION), "EsoUI/Art/Journal/journal_Quest_Companion.dds",
+local COMPANION = Picker(COLLECTIBLE_CATEGORY_TYPE_COMPANION, GetString(SI_COLLECTIBLECATEGORYTYPE27), "EsoUI/Art/Journal/journal_Quest_Companion.dds",
     GetString(FURYSQUALITYOFLIFE_YOU_DON_T_HAVE_A_COMPANION))
 
 -- Tools button (2026.12.14.04): the tools you own from the game's Collections > Tools page
@@ -220,9 +220,9 @@ local function PaintTools(entry)
 end
 
 local function ToolsTip()
-    local text = Bold(GetString(FURYSQUALITYOFLIFE_TOOLS)) .. GetString(FURYSQUALITYOFLIFE_YOUR_TOOLS_FROM_COLLECTIONS_TOOLS)
-    if #OwnedTools() == 0 then return text .. GetString(FURYSQUALITYOFLIFE_YOU_DON_T_OWN_ANY_TOOLS) end
-    return text .. GetString(FURYSQUALITYOFLIFE_CLICK_TO_PICK_ONE_TO_USE)
+    local text = Bold(GetString(SI_HOTBARCATEGORY14))
+    if #OwnedTools() == 0 then return text .. GetString(FURYSQUALITYOFLIFE_YOUR_TOOLS_FROM_COLLECTIONS_NONE_YET) end
+    return text .. GetString(FURYSQUALITYOFLIFE_YOUR_TOOLS_FROM_COLLECTIONS_CLICK_TO_PICK)
 end
 
 local function ClickTools(_, control)
@@ -285,12 +285,13 @@ local function PaintEmotes(entry)
 end
 
 local function EmotesTip()
-    local text = Bold(GetString(FURYSQUALITYOFLIFE_EMOTES))
+    local text = Bold(GetString(SI_HOTBARCATEGORY11))
     local count = #FavList()
     if count == 0 then
         return text .. GetString(FURYSQUALITYOFLIFE_NO_FAVORITES_YET_CLICK_THEN_ALL)
     end
-    return text .. "\n" .. count .. (count == 1 and (GetString(FURYSQUALITYOFLIFE_FAVORITE)) or GetString(FURYSQUALITYOFLIFE_FAVORITES)) .. GetString(FURYSQUALITYOFLIFE_CLICK_TO_PICK_ONE_RIGHT_CLICK)
+    if count == 1 then return text .. GetString(FURYSQUALITYOFLIFE_N1_FAVORITE_CLICK_TO_PICK_ONE) end
+    return text .. zo_strformat(GetString(FURYSQUALITYOFLIFE_N_FAVORITES_CLICK_TO_PICK_ONE), tostring(count))
 end
 
 local function ClickEmotes(_, control)
@@ -348,7 +349,7 @@ local function PaintRole(entry)
 end
 
 local function RoleTip()
-    local text = Bold(GetString(FURYSQUALITYOFLIFE_GROUP_FINDER_ROLE_2)) .. GetString(FURYSQUALITYOFLIFE_NOW) .. GetString("SI_LFGROLE", GetSelectedLFGRole()) .. GetString(FURYSQUALITYOFLIFE_CLICK_TO_PICK_ANOTHER)
+    local text = Bold(GetString(FURYSQUALITYOFLIFE_GROUP_FINDER_ROLE_2)) .. zo_strformat(GetString(FURYSQUALITYOFLIFE_NOW_ROLE_CLICK_TO_PICK_ANOTHER), GetString("SI_LFGROLE", GetSelectedLFGRole()))
     if not CanUpdateSelectedLFGRole() then text = text .. GetString(FURYSQUALITYOFLIFE_IT_CAN_T_BE_CHANGED_RIGHT) end
     return text
 end
@@ -384,9 +385,9 @@ local function PaintDifficulty(entry)
 end
 
 local function DifficultyTip()
-    local now = IsVeteran() and (GetString(FURYSQUALITYOFLIFE_VETERAN)) or GetString(FURYSQUALITYOFLIFE_NORMAL)
-    local other = IsVeteran() and (GetString(FURYSQUALITYOFLIFE_NORMAL)) or GetString(FURYSQUALITYOFLIFE_VETERAN)
-    local text = Bold(GetString(FURYSQUALITYOFLIFE_DUNGEON_DIFFICULTY)) .. GetString(FURYSQUALITYOFLIFE_NOW) .. now .. GetString(FURYSQUALITYOFLIFE_CLICK_FOR) .. other .. "."
+    local now = IsVeteran() and (GetString(SI_DUNGEONDIFFICULTY2)) or GetString(SI_DUNGEONDIFFICULTY1)
+    local other = IsVeteran() and (GetString(SI_DUNGEONDIFFICULTY1)) or GetString(SI_DUNGEONDIFFICULTY2)
+    local text = Bold(GetString(FURYSQUALITYOFLIFE_DUNGEON_DIFFICULTY)) .. zo_strformat(GetString(FURYSQUALITYOFLIFE_NOW_DIFFICULTY_CLICK_FOR_OTHER), now, other)
     if not CanUnitGainChampionPoints("player") then
         text = text .. GetString(FURYSQUALITYOFLIFE_VETERAN_NEEDS_LEVEL_50)
     elseif not CanPlayerChangeGroupDifficulty() then

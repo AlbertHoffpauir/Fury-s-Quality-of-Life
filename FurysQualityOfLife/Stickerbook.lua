@@ -130,25 +130,25 @@ end
 -- The lists in the drop-down
 ------------------------------------------------------------------------------
 local LISTS = {
-    { name = GetString(FURYSQUALITYOFLIFE_MISSING_SET_PIECES_NORMAL), activity = NORMAL, what = GetString(FURYSQUALITYOFLIFE_MISSING_SET_PIECES),
+    { name = GetString(FURYSQUALITYOFLIFE_MISSING_SET_PIECES_NORMAL), activity = NORMAL,
       wants = function(location, data)
           local entry = SetsFor(location, data)
           return entry and entry.normal > 0
       end },
-    { name = GetString(FURYSQUALITYOFLIFE_MISSING_MONSTER_HELMS_VETERAN), activity = VETERAN, what = GetString(FURYSQUALITYOFLIFE_MISSING_MONSTER_HELMS),
+    { name = GetString(FURYSQUALITYOFLIFE_MISSING_MONSTER_HELMS_VETERAN), activity = VETERAN,
       wants = function(location, data)
           local entry = SetsFor(location, data)
           return entry and entry.helms > 0
       end },
-    { name = GetString(FURYSQUALITYOFLIFE_DUNGEON_QUESTS_NOT_DONE_NORMAL), activity = NORMAL, what = GetString(FURYSQUALITYOFLIFE_A_DUNGEON_QUEST_NOT_DONE),
+    { name = GetString(FURYSQUALITYOFLIFE_DUNGEON_QUESTS_NOT_DONE_NORMAL), activity = NORMAL,
       wants = function(location, data) return not data.quests.Has(location) end },
     -- 2026.12.08.18: per character, like the normal list. Veteran "Conqueror" achievements were
     -- tried in .14-.17, but achievements are shared by the whole account (Albert's pick).
-    { name = GetString(FURYSQUALITYOFLIFE_DUNGEON_QUESTS_NOT_DONE_VETERAN), activity = VETERAN, what = GetString(FURYSQUALITYOFLIFE_A_DUNGEON_QUEST_NOT_DONE),
+    { name = GetString(FURYSQUALITYOFLIFE_DUNGEON_QUESTS_NOT_DONE_VETERAN), activity = VETERAN,
       wants = function(location, data) return not data.quests.Has(location) end },
-    { name = GetString(FURYSQUALITYOFLIFE_TODAY_S_PLEDGES_NORMAL), activity = NORMAL, what = GetString(FURYSQUALITYOFLIFE_TODAY_S_PLEDGE),
+    { name = GetString(FURYSQUALITYOFLIFE_TODAY_S_PLEDGES_NORMAL), activity = NORMAL,
       wants = function(location, data) return data.HasPledge(location) end },
-    { name = GetString(FURYSQUALITYOFLIFE_TODAY_S_PLEDGES_VETERAN), activity = VETERAN, what = GetString(FURYSQUALITYOFLIFE_TODAY_S_PLEDGE),
+    { name = GetString(FURYSQUALITYOFLIFE_TODAY_S_PLEDGES_VETERAN), activity = VETERAN,
       wants = function(location, data) return data.HasPledge(location) end },
 }
 
@@ -237,7 +237,7 @@ local function MakeBox()
     combo:SetFont("ZoFontWinT1")
     combo:SetSpacing(4)
     -- The game's multi-pick drop-down: stays open, each click ticks or unticks one list.
-    combo:EnableMultiSelect(LABEL .. GetString(FURYSQUALITYOFLIFE_TEXT_2), LABEL)
+    combo:EnableMultiSelect(GetString(FURYSQUALITYOFLIFE_STICKERBOOK_QUEUE_N_LISTS), LABEL)
     local function Picked()
         local lists = {}
         for _, item in ipairs(combo:GetSelectedItemData()) do lists[#lists + 1] = item.list end

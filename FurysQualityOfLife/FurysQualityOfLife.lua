@@ -45,7 +45,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.19.07"
+QOL.version = "2026.12.19.08"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -792,7 +792,7 @@ end
 -- Slash commands
 ------------------------------------------------------------------------------
 local function Help()
-    Say(QOL.title .. " v" .. QOL.version .. GetString(FURYSQUALITYOFLIFE_COMMANDS))
+    Say(zo_strformat(GetString(FURYSQUALITYOFLIFE_TITLE_VERSION_COMMANDS), QOL.title, QOL.version))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_OPEN_OR_CLOSE_THE_MAIN))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_START_THE_START_HERE_GUIDE))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_SETTINGS_OPEN_THE_SETTINGS_IN))
@@ -852,7 +852,7 @@ local function Slash(args)
         QOL.BindDebug()
     elseif (cmd == "styles" or cmd == "armorycheck") and QOL.ArmoryMoved() then
         -- 2026.12.16.05: Armory style runs in Fury's Armory Toolset while that is on
-        QOL.Msg(GetString(FURYSQUALITYOFLIFE_ARMORY_STYLE_HAS_MOVED_TO_FURY) .. cmd .. ".")
+        QOL.Msg(zo_strformat(GetString(FURYSQUALITYOFLIFE_ARMORY_STYLE_HAS_MOVED_TYPE_FARMORY), cmd))
     elseif cmd == "styles" then
         QOL.ShowArmoryLooks()
     elseif cmd == "armorycheck" then
