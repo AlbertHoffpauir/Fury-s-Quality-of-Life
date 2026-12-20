@@ -123,6 +123,15 @@ local function OnBossHealth(_, unitTag, _, _, value, max)
     if pct < fight.bossLow then fight.bossLow = pct end
 end
 
+-- A boss bar still up with its boss dead (a kill when the death message didn't reach us).
+local function AnyBossDead()
+    for i = 1, BOSS_TAGS do
+        local tag = "boss" .. i
+        if DoesUnitExist(tag) and IsUnitDead(tag) then return true end
+    end
+    return false
+end
+
 local function AnyBossAlive()
     for i = 1, BOSS_TAGS do
         local tag = "boss" .. i
@@ -171,8 +180,11 @@ local function KeyFromCharacter(name)
     return plain
 end
 
-local function OnKill(_, _, _, _, _, _, sourceName, sourceType, _, targetType)
+local function OnKill(_, _, _, _, _, _, sourceName, sourceType, targetName, targetType)
     if FRIENDLY[targetType] then return end
+    -- the game's own death message for a boss: the only sure sign of a kill (bosses like
+    -- Varaine Pellingare vanish for a phase, which must not count as dead)
+    if fight and fight.bossNames[1] and IsBoss(targetName) then fight.bossDied = true end
     local key
     if sourceType == COMBAT_UNIT_TYPE_PLAYER or sourceType == COMBAT_UNIT_TYPE_PLAYER_PET then
         key = MyKey()
@@ -303,8 +315,8 @@ local function CloseFight()
         p.hpsMs = p.hpsMs + ms
     end
     if not f.bossNames[1] then return end
-    -- decided now, not when combat dropped: the boss's last health update can come a moment later
-    local killed = f.bossLow == 0 or not AnyBossAlive()
+    -- decided now, not when combat dropped: the death message can come a moment later
+    local killed = f.bossDied or (AnyBossDead() and not AnyBossAlive())
     local name = table.concat(f.bossNames, " & ")
     local last = run.bosses[#run.bosses]
     if last and last.name == name and not last.killed and not next(last.deaths) then

@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.23
+- Run Scorecard: a boss counts as killed only when the game reports its death (or its bar shows it dead). Bosses that vanish for a phase, like Varaine Pellingare during her bats, stay one attempt instead of a fake kill plus a second attempt.
+
 ## 2026.12.19.22
 - Run Scorecard fixes from Albert's first real run (Wayrest Sewers I):
   - A boss fight where combat drops for a moment with nobody dead (a pull from range, a phase change) stays one attempt. Before, it showed a fake "wipe" plus a second attempt.
