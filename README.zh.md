@@ -19,7 +19,7 @@
 - 设置页面使用 Seerah 和 sirinsidiator 的 **LibAddonMenu-2.0**。
 - 可与 Baertram 的 **FCO ItemSaver** 和 Randactyl 的 **Item Saver** 一起使用：它们保护的物品不会被动。两者都不是必需的。
 - 下面这些插件都很出色，Quality of Life 的想法来自它们。我曾同时运行其中很多个，设置分散在那么多地方，要把它们都设置好并保持更新变得难以应付。插件那么多，加载画面也越来越长。于是我做了 Quality of Life：用一个插件代替好几个来加载、管理和更新，设置由这台电脑上的所有账号共用，另外加了一些我想要的调整。感谢它们的作者。这里的代码是从头编写的。其中一些插件的功能远不止这里借用的部分，如果你还在用其他功能，请继续保留它们。
-- 这些插件：KrykiZZ 的 [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html)（地下城 A 到 Z），muh 的 [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html)（战斗日志），@Jarva 和 @Masteroshi430 的 [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html)（队伍中的 @名称），Rednas 的 [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html)（宝箱播报），@Duesentrieb 的 **Who Pulled**（谁拉的怪），Incanus、dack_janiels、nogetrandom 和 andy.s 的 [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html)（两条技能栏、技能上的 crux，以及技能栏上的技能样式和开关类技能），Darianopolis 和 barny 的 [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html)（层数追踪），@CyberOnEso、@Dekakaruk 和 loosej 的 [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html)（军械库风格、已保存外观图标和方案锁），ShinyBones 的 [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html)（贴纸簿绑定），@code65536 的 [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html)（隐藏的游戏设置），@code65536 的 [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html)（Tome 挑战），ahmetertem 和 sinnereso 的 [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html)（全部精炼、自动分解、每个界面一个勾选框、更多可排除的类别，以及全选中按类别设置的最高品质），Klingo 和 Masteroshi430 的 [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html)（自动精炼和自动分解开始前进行的检查），secretrob 和 Hoft 的 [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html)（队伍框体及其号角图标、队伍伙伴、快捷栏选择器的外观、移动游戏的提示框、资源条、侧边栏、接受准备完毕确认；删除邮件、离开队伍、大型队伍、传送至队长、好友、路点神龛和锁定物品通知、潜行时拾取、关闭书籍、全部打开和全部切片，以及今天誓约上的"（每日）"标记），STUDLETON、ownedbynico 和 JN_Slevin 的 [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html)（自动进食、用工具包和在商人处自动修理），XanDDemoX 和 Baertram 的 [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html)（自动为武器充能），tim99、votan 和 Antisenil 的 [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html)（贴纸簿排队），andy.s 和 Immortalized007 的 [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html)（Cloudrest 换栏），bulton-fr 的 [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html)（调查地图），Kyzeragon 的 [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html)（奖励容器、装备检查、试炼中的任务追踪、快捷栏选择器、伙伴默契），Irhak 的 **LeadList**（线索），以及 ziggr 的 **WritWorthy**（摧毁活动委托中的活动委托列表）。
+- 这些插件：KrykiZZ 的 [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html)（地下城 A 到 Z），muh 的 [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html)（战斗日志），@Jarva 和 @Masteroshi430 的 [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html)（队伍中的 @名称），Rednas 的 [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html)（宝箱播报），@Duesentrieb 的 **Who Pulled**（谁拉的怪），Incanus、dack_janiels、nogetrandom 和 andy.s 的 [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html)（两条技能栏、技能上的 crux，以及技能栏上的技能样式和开关类技能），Darianopolis 和 barny 的 [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html)（层数追踪），@CyberOnEso、@Dekakaruk 和 loosej 的 [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html)（军械库风格、已保存外观图标和方案锁），ShinyBones 的 [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html)（贴纸簿绑定），@code65536 的 [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html)（隐藏的游戏设置），@code65536 的 [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html)（Tome 挑战），ahmetertem 和 sinnereso 的 [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html)（全部精炼、自动分解、每个界面一个勾选框、更多可排除的类别，以及全选中按类别设置的最高品质），Klingo 和 Masteroshi430 的 [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html)（自动精炼和自动分解开始前进行的检查），secretrob 和 Hoft 的 [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html)（队伍框体及其号角图标、队伍伙伴、快捷栏选择器的外观、移动游戏的提示框、资源条、侧边栏、接受准备完毕确认；删除邮件、离开队伍、大型队伍、传送至队长、好友、路点神龛和锁定物品通知、潜行时拾取、关闭书籍、全部打开和全部切片，以及今天誓约上的"（每日）"标记），STUDLETON、ownedbynico 和 JN_Slevin 的 [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html)（自动进食、用工具包和在商人处自动修理），XanDDemoX 和 Baertram 的 [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html)（自动为武器充能），tim99、votan 和 Antisenil 的 [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html)（贴纸簿排队），andy.s 和 Immortalized007 的 [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html)（Cloudrest 换栏），bulton-fr 的 [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html)（调查地图），Kyzeragon 的 [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html)（奖励容器、装备检查、试炼中的任务追踪、快捷栏选择器、伙伴默契），Irhak 的 **LeadList**（线索），ziggr 的 **WritWorthy**（摧毁活动委托中的活动委托列表），以及 @Atharti 的 **GroupFinder+**（队伍查找器窗口）。
 - 食物功能使用 Scootworks 和 Baertram 的 **LibFoodDrinkBuff**（自 1.0.40 起为必需）。
 - 游戏 API 的细节来自 ESOUI wiki 和 ZeniMax 的 ESO UI 源代码。
 - 许可证：PolyForm Noncommercial 1.0.0。可免费使用和分享；出售需要另外取得作者的许可。
@@ -64,7 +64,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 **键盘和鼠标：** 为键盘和鼠标界面而做。没有为手柄模式制作或测试。  
 
 **需要：** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。请单独安装，可从链接下载，或在 Minion 中搜索 LibAddonMenu。没有它，本插件不会加载。  
-**还需要：** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.20.01 或更新），所有 Fury 插件共用的库：它们的外观、弹窗和设置页面；以及 Scootworks 和 Baertram 的 [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)（版本 19 或更新），这样食物功能才能识别每种食物和饮品。在 Minion 中搜索 LibFury 和 LibFoodDrinkBuff。没有它们，本插件不会加载。  
+**还需要：** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.20.02 或更新），所有 Fury 插件共用的库：它们的外观、弹窗和设置页面；以及 Scootworks 和 Baertram 的 [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)（版本 19 或更新），这样食物功能才能识别每种食物和饮品。在 Minion 中搜索 LibFury 和 LibFoodDrinkBuff。没有它们，本插件不会加载。  
 **还需要：** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新），由 votan、Sharlikran 和 Dack 制作的库。LibFury 需要它，所以每个 Fury 插件也都需要。在 Minion 中搜索 LibAsync。没有它，本插件不会加载。  
 
 ## 第一步
@@ -215,6 +215,15 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 *开始时是关闭的。*  
 在队伍地下城、试炼和竞技场中，当你进入战斗时，你自己的聊天窗口中会有一行说明是谁拉的怪，以及他们的职责和首领（如果有的话）。它根据队员通过 LibGroupCombatStats（可选库；大多数试炼玩家都运行使用它的插件，开启此功能也会通过它分享你自己的伤害数字）分享的第一份伤害报告来判断。如果没有及时收到报告，它会说无法判断。其他人看不到。开关：坦克拉怪时跳过、仅限首领战、隐藏"无法判断"。它也可以在屏幕上闪现，或在战斗结束后放进队伍聊天框，由你发送。报告大约每两秒一次，所以结果很接近，但不是裁判。  
+
+## 队伍查找器
+
+*默认关闭。*  
+屏幕上的小窗口，实时列出队伍查找器中发布的队伍，无需打开队伍查找器即可加入。双击队伍即可申请，右键查看更多操作。
+
+- 顶行：类别（点击打开列表）、普通或老兵（点击切换）、你的职责（点击更改）以及找到的队伍数量。坦克、治疗和伤害图标是人数列的列头；已满的职责显示为灰色。
+- 绿色是你自己的队伍，黄色是你已申请的队伍。右键点击队伍可以悄悄话队长、关注该地点（有新队伍发布时发出声音并提示）、隐藏它或将队长加入黑名单。
+- 在游戏的“控制”中：显示或隐藏窗口、下一个类别、普通或老兵。/fgroupfinder 也可以显示或隐藏它。
 
 ## 副本成绩卡
 
@@ -565,6 +574,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 - `/fqol destroywrits` 摧毁背包中的每一份活动委托（没有弹窗）
 - `/fqol lights` 和 `/fqol lightsoff` 打开或关闭住宅内所有灯光
 - `/fqol lastrun` 打开或关闭最近一次通关的副本成绩卡
+- `/fgroupfinder` 显示或隐藏队伍查找器窗口
 - `/fqol styles` 列出每个军械库方案保存的外观
 - `/fqol surveys` 显示或隐藏调查地图列表
 - `/fqol leads` 打开或关闭线索窗口
