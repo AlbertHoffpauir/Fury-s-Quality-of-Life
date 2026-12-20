@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.19
+- **House lights:** Dueling Mats are recognized by their game id instead of the English name, so they work in every language.
+
 ## 2026.12.19.18
 - **House lights** (Albert's picks): Dueling Mats go to All Ranges when turned on and Inactive when turned off. Furnishings with other different stages, like Sacred Hourglass of Alkosh and Kynareth's Icon of Storm Control, go back to their first stage either way, so the house keeps its own time of day and weather. /fqol lightsdebug also shows each furnishing's id.
 

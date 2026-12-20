@@ -39,12 +39,11 @@ end
 -- The on and off state indexes (0-based, as the game counts states); off is nil when the
 -- furnishing has no plain off state. "On" counts as any state that isn't off, so a light with
 -- several on stages (dim, bright...) counts as on in each of them.
--- Dueling Mat, by its furniture data id (the same in every language). DUELING_MAT_IDS is filled
--- from Albert's /fqol lightsdebug; until then the English name stands in.
-local DUELING_MAT_IDS = {}
+-- Dueling Mat, by its furniture data id (the same in every language; from Albert's lightsdebug).
+local DUELING_MAT_IDS = { [10589] = true }
 local function IsDuelingMat(furnitureId)
-    local name, _, dataId = GetPlacedHousingFurnitureInfo(furnitureId)
-    return DUELING_MAT_IDS[dataId] or zo_strlower(name) == "dueling mat"
+    local _, _, dataId = GetPlacedHousingFurnitureInfo(furnitureId)
+    return DUELING_MAT_IDS[dataId] == true
 end
 
 local function States(furnitureId)
