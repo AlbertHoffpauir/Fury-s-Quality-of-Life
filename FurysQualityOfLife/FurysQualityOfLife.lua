@@ -45,7 +45,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.19.08"
+QOL.version = "2026.12.19.09"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -702,6 +702,11 @@ local START_SECTIONS = {
           GetString(FURYSQUALITYOFLIFE_A_BUTTON_ON_THE_INVENTORY_SCREEN_2),
           GetString(FURYSQUALITYOFLIFE_NO_POP_UP_ASKS_FIRST_AND),
       } },
+    { box = GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS),
+      lines = {
+          GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_DESC),
+          GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2),
+      } },
     { box = GetString(FURYSQUALITYOFLIFE_COMPANION_RAPPORT),
       lines = {
           GetString(FURYSQUALITYOFLIFE_ONE_CHAT_LINE_EACH_TIME_YOUR),
@@ -805,6 +810,8 @@ local function Help()
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_OPENALL_OPEN_EVERY_CONTAINER_IN))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_FILLET_FILLET_EVERY_FISH_IN))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_DESTROYWRITS_DESTROY_EVERY_EVENT_WRIT))
+    Say(GetString(FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT))
+    Say(GetString(FURYSQUALITYOFLIFE_FQOL_LIGHTSDEBUG_EACH_ON_OFF))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_STYLES_THE_LOOK_SAVED_WITH))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_ARMORYCHECK_WHY_EACH_ARMORY_BUILD))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_GEARCHECK_CHECK_YOUR_GEAR_NOW))
@@ -846,6 +853,12 @@ local function Slash(args)
         QOL.FilletAll()
     elseif cmd == "destroywrits" then
         QOL.DestroyEventWrits()
+    elseif cmd == "lights" then
+        QOL.HouseLightsOn()
+    elseif cmd == "lightsoff" then
+        QOL.HouseLightsOff()
+    elseif cmd == "lightsdebug" then
+        QOL.HouseLightsDebug()
     elseif cmd == "bind" then
         QOL.BindForCollection()
     elseif cmd == "binddebug" then

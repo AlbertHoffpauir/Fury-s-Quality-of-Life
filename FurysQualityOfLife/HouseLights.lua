@@ -1,0 +1,154 @@
+-- Fury's Quality of Life - House lights (2026.12.20.01, Albert's ask)
+-- Turns every light and other on/off furnishing in the house you are in on (or off), one at a
+-- time, paced so the server keeps up. Our own code.
+--
+-- How it knows "on": a furnishing with more than one state names each state (the same names the
+-- game shows when you preview it). A state named like the game's own "On" is on, one named like
+-- "Off" is off. Furnishings whose states have other names (music boxes, banners with colors...)
+-- are left alone. Needs the owner's or a decorator's rights; the game's own words say why when not.
+-- Nothing runs until you press a button, a key or type the command.
+
+local QOL = FurysQualityOfLife
+
+local NAME = QOL.name .. "HouseLights"
+local STEP_MS = 200   -- one change per step
+local run             -- { list = {ids}, index, want, done, failed, firstError }
+
+local function Same(a, b)
+    return a ~= "" and zo_strlower(a) == zo_strlower(b)
+end
+
+local ON_WORDS, OFF_WORDS
+local function Words()
+    if not ON_WORDS then
+        ON_WORDS  = { GetString(SI_CHECK_BUTTON_ON),  GetString(SI_FURNITUREPATHSTATE1), "On" }
+        OFF_WORDS = { GetString(SI_CHECK_BUTTON_OFF), GetString(SI_FURNITUREPATHSTATE0), "Off" }
+    end
+    return ON_WORDS, OFF_WORDS
+end
+
+local function IsWord(name, words)
+    for _, word in ipairs(words) do
+        if Same(name, word) then return true end
+    end
+    return false
+end
+
+-- The state index (0-based, as the game counts states) that means on (want = true) or off;
+-- nil when the furnishing has no plain on/off states.
+local function StateFor(furnitureId, want)
+    local numStates = GetPlacedHousingFurnitureNumObjectStates(furnitureId)
+    if numStates < 2 then return nil end
+    local onWords, offWords = Words()
+    local onIndex, offIndex
+    for state = 0, numStates - 1 do
+        local name = GetPlacedFurniturePreviewVariationDisplayName(furnitureId, state + 1)
+        if IsWord(name, onWords) then onIndex = state
+        elseif IsWord(name, offWords) then offIndex = state end
+    end
+    -- two states and only one of them named: the other one is its opposite
+    if numStates == 2 then
+        if onIndex and not offIndex then offIndex = 1 - onIndex end
+        if offIndex and not onIndex then onIndex = 1 - offIndex end
+    end
+    if want then return onIndex end
+    return offIndex
+end
+
+local function Finish()
+    EVENT_MANAGER:UnregisterForUpdate(NAME)
+    local r = run
+    run = nil
+    local text
+    if r.want then
+        text = zo_strformat(GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_ON), r.done)
+    else
+        text = zo_strformat(GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_OFF), r.done)
+    end
+    if r.failed > 0 then
+        text = text .. " " .. zo_strformat(GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED), r.failed, r.firstError)
+    end
+    QOL.Msg(text)
+end
+
+local function Step()
+    if not run then return end
+    if GetCurrentZoneHouseId() == 0 then Finish() return end   -- left the house
+    while run.index <= #run.list do
+        local furnitureId = run.list[run.index]
+        local state = StateFor(furnitureId, run.want)
+        if state and state ~= GetPlacedHousingFurnitureCurrentObjectStateIndex(furnitureId) then
+            local result = HousingEditorRequestChangeState(furnitureId, state)
+            if result == HOUSING_REQUEST_RESULT_REQUEST_IN_PROGRESS then
+                return   -- the last one hasn't settled yet: try this one again next step
+            end
+            run.index = run.index + 1
+            if result == HOUSING_REQUEST_RESULT_SUCCESS then
+                run.done = run.done + 1
+            else
+                run.failed = run.failed + 1
+                if run.failed == 1 then run.firstError = GetString("SI_HOUSINGREQUESTRESULT", result) end
+                -- no rights here: every other one would say the same
+                if result == HOUSING_REQUEST_RESULT_PERMISSION_FAILED then
+                    run.failed = run.failed + (#run.list - run.index + 1)
+                    run.index = #run.list + 1
+                end
+            end
+            return   -- one change per step
+        end
+        run.index = run.index + 1
+    end
+    Finish()
+end
+
+-- want = true turns everything on, false turns everything off.
+function QOL.HouseLights(want)
+    if run then return end   -- already busy
+    if GetCurrentZoneHouseId() == 0 then
+        QOL.Msg(GetString(SI_HOUSINGREQUESTRESULT28))   -- the game's "You are not in a house."
+        return
+    end
+    local list = {}
+    local id = GetNextPlacedHousingFurnitureId(nil)
+    while id do
+        if GetPlacedHousingFurnitureNumObjectStates(id) > 1 then list[#list + 1] = id end
+        id = GetNextPlacedHousingFurnitureId(id)
+    end
+    run = { list = list, index = 1, want = want ~= false, done = 0, failed = 0, firstError = "" }
+    EVENT_MANAGER:RegisterForUpdate(NAME, STEP_MS, Step)
+    Step()
+end
+
+function QOL.HouseLightsOn() QOL.HouseLights(true) end
+function QOL.HouseLightsOff() QOL.HouseLights(false) end
+
+-- /fqol lightsdebug: every furnishing here with more than one state, its state names and which
+-- one it is in now, so a furnishing that was skipped can be looked at.
+function QOL.HouseLightsDebug()
+    if GetCurrentZoneHouseId() == 0 then
+        QOL.Msg(GetString(SI_HOUSINGREQUESTRESULT28))
+        return
+    end
+    local shown, total = 0, 0
+    local id = GetNextPlacedHousingFurnitureId(nil)
+    while id do
+        local numStates = GetPlacedHousingFurnitureNumObjectStates(id)
+        if numStates > 1 then
+            total = total + 1
+            if shown < 30 then
+                shown = shown + 1
+                local names = {}
+                for state = 0, numStates - 1 do
+                    names[#names + 1] = state .. "=" .. GetPlacedFurniturePreviewVariationDisplayName(id, state + 1)
+                end
+                local onState = StateFor(id, true)
+                QOL.Msg(zo_strformat("<<t:1>>: <<2>> [<<3>>] = <<4>> -> <<5>>",
+                    GetPlacedHousingFurnitureInfo(id), table.concat(names, ", "),
+                    GetNumPlacedFurniturePreviewVariations(id),
+                    GetPlacedHousingFurnitureCurrentObjectStateIndex(id), tostring(onState)))
+            end
+        end
+        id = GetNextPlacedHousingFurnitureId(id)
+    end
+    QOL.Msg(zo_strformat("<<1>> / <<2>>", shown, total))
+end

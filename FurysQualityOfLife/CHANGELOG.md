@@ -1,7 +1,10 @@
 # Fury's Quality of Life changelog
 
-## 2026.12.19.08
+## 2026.12.19.09
 - **Texts cleaned up for translators.** Sentences that were built from several pieces are now one whole text each (with whole singular and plural versions), and names the game already has (gear slots, settings pages, qualities, weekdays and more) now come from the game itself, so every language shows the game's own word. Fewer texts to load. English reads exactly as before.
+
+## 2026.12.19.08
+- **New: House lights.** One press turns on every light and other on/off furnishing in the house you are in (or turns them all off). Settings box "House lights" in World and game, two keys in Controls, /fqol lights and /fqol lightsoff. Works in your own houses and where you are a decorator. Furnishings with other kinds of states (music boxes, colored banners) are left alone. /fqol lightsdebug lists every furnishing with states.
 
 ## 2026.12.19.07
 - **Translations use the game's own words.** German, French, Spanish, Russian, Japanese and Chinese texts now use the exact terms the game's client shows for its menus, windows, items, stats and qualities (for example German "Fundbericht", Spanish "gremio"). English is unchanged.
