@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.15
+- **House lights fix:** lights with several on stages and one Off (like Null Arca, Replica) turned off but not back on. Now any stage that isn't Off counts as on, and turning on picks the first on stage. A light already on at any stage is left as it is.
+
 ## 2026.12.19.14
 - **House lights fix:** lights whose states are named something other than On and Off (Lit/Extinguished, Turned Up/Turned Down) were skipped, so the switch said 0 of 0. Any furnishing with two states now counts, with its first state as on, in every language.
 
