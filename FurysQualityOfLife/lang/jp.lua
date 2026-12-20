@@ -2280,3 +2280,6 @@ SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NAME, "監視中の募集あり", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NONE, "今は監視中の募集であなたのロールを求めるものはありません。", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_TIP, "監視中の場所の募集が、まだあなたのロールを求めてグループ検索ウィンドウに出ると点灯します。クリックで設定を開きます。", 1)
 SafeAddString(SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_REPOST, "グループ検索：前回の募集を再募集", 1)
+
+-- 2026.12.20.06: Listing tools color fix
+SafeAddString(FURYSQUALITYOFLIFE_GF_LT_NO_TEXT, "先にゲームのフォームに文章を入力してから色を選んでください。", 1)

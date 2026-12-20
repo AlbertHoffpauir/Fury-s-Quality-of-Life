@@ -2280,3 +2280,6 @@ SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NAME, "Beobachtete Gruppen offen", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NONE, "Gerade sucht keine beobachtete Gruppe deine Rolle.", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_TIP, "Leuchtet, wenn das Gruppensuche-Fenster eine Gruppe für einen beobachteten Ort zeigt, die noch deine Rolle sucht. Klicken öffnet die Einstellungen.", 1)
 SafeAddString(SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_REPOST, "Gruppensuche: letzten Eintrag neu einstellen", 1)
+
+-- 2026.12.20.06: Listing tools color fix
+SafeAddString(FURYSQUALITYOFLIFE_GF_LT_NO_TEXT, "Gib zuerst den Text im Formular des Spiels ein und wähle dann seine Farbe.", 1)

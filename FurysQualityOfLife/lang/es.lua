@@ -2280,3 +2280,6 @@ SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NAME, "Grupos vigilados abiertos", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NONE, "Ahora ningún grupo vigilado necesita tu rol.", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_TIP, "Se enciende cuando la ventana del buscador de grupo muestra un grupo de un lugar vigilado que aún necesita tu rol. Haz clic para abrir los ajustes.", 1)
 SafeAddString(SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_REPOST, "Buscador de grupo: volver a publicar el último anuncio", 1)
+
+-- 2026.12.20.06: Listing tools color fix
+SafeAddString(FURYSQUALITYOFLIFE_GF_LT_NO_TEXT, "Escribe primero el texto en el formulario del juego y luego elige su color.", 1)

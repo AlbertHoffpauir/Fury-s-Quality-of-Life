@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.20.06
+- Group finder Listing tools: Title color and Description color now open the color picker (they only clicked). They color what is typed in the game's form; with nothing typed yet, a note says to type the text first.
+
 ## 2026.12.20.05
 - Group finder: Listing tools, a small strip left of the game's Create panel (Group finder window settings, on with the window). Pick your last listing or a saved one, then Fill in (puts it in the game's form) or Repost (posts it at once). Save keeps what is in the form under its title; Delete removes a saved one. Title color and Description color color the whole text; Clear colors takes them off.
 - Every listing you post or change is kept as your last listing. New key in Controls: repost your last listing.

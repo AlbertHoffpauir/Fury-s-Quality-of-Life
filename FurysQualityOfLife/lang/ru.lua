@@ -2280,3 +2280,6 @@ SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NAME, "Открытые отслежив�
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NONE, "Сейчас ни одной отслеживаемой группе не нужна ваша роль.", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_TIP, "Загорается, когда окно поиска групп показывает группу для отслеживаемого места, которой ещё нужна ваша роль. Щёлкните, чтобы открыть настройки.", 1)
 SafeAddString(SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_REPOST, "Поиск групп: снова разместить последнее объявление", 1)
+
+-- 2026.12.20.06: Listing tools color fix
+SafeAddString(FURYSQUALITYOFLIFE_GF_LT_NO_TEXT, "Сначала введите текст в форме игры, затем выберите его цвет.", 1)

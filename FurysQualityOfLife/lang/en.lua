@@ -2287,3 +2287,6 @@ ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_CC_NAME", "Watched groups open") -- Com
 ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_CC_NONE", "No watched group needs your role right now.") -- Command Center tile line | one line | group finder window
 ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_CC_TIP", "Lights when the group finder window shows a group for a watched place that still needs your role. Click to open the settings.") -- Command Center tile tooltip | long, wraps | group finder window
 ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_REPOST", "Group finder: repost your last listing") -- Controls > key name | ~40 chars | group finder listing tools
+
+-- 2026.12.20.06: Listing tools color fix
+ZO_CreateStringId("FURYSQUALITYOFLIFE_GF_LT_NO_TEXT", "Type the text in the game's form first, then pick its color.") -- error alert | one line | group finder listing tools

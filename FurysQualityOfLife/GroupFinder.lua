@@ -1071,27 +1071,31 @@ local function Plain(text)
     return (string.gsub(text, "|r", ""))
 end
 
+-- 2026.12.20.06: colors go through the game's own edit boxes (SetText fires their OnTextChanged,
+-- so the game stores the text itself), and an empty box says so instead of doing nothing.
+local function FormEdit(which)
+    local panel = Panel()
+    if which == "title" then return panel.groupTitleEditControl end
+    return panel.descriptionEditControl
+end
+
 local function ColorText(which)
-    local slot = FormSlot()
-    local get = which == "title" and GetGroupFinderUserTypeGroupListingTitle or GetGroupFinderUserTypeGroupListingDescription
-    local set = which == "title" and SetGroupFinderUserTypeGroupListingTitle or SetGroupFinderUserTypeGroupListingDescription
-    local text = Plain(get(slot))
-    if text == "" then return end
+    local edit = FormEdit(which)
+    if Plain(edit:GetText()) == "" then
+        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.GENERAL_ALERT_ERROR, GetString(FURYSQUALITYOFLIFE_GF_LT_NO_TEXT))
+        return
+    end
     local start = ZO_ColorDef:New(S.gfColors[which] or "ECEAF8")
     SYSTEMS:GetObject("colorPicker"):Show(function(r, g, b)
         local hex = ZO_ColorDef:New(r, g, b):ToHex()
         S.gfColors[which] = hex
-        set(slot, string.format("|c%s%s|r", hex, Plain(get(slot))))
-        RefreshForm()
+        edit:SetText(string.format("|c%s%s|r", hex, Plain(edit:GetText())))
     end, start:UnpackRGB())
 end
 
 local function ClearColor(which)
-    local slot = FormSlot()
-    local get = which == "title" and GetGroupFinderUserTypeGroupListingTitle or GetGroupFinderUserTypeGroupListingDescription
-    local set = which == "title" and SetGroupFinderUserTypeGroupListingTitle or SetGroupFinderUserTypeGroupListingDescription
-    set(slot, Plain(get(slot)))
-    RefreshForm()
+    local edit = FormEdit(which)
+    edit:SetText(Plain(edit:GetText()))
 end
 
 PaintTools = function()

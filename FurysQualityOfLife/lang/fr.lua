@@ -2280,3 +2280,6 @@ SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NAME, "Groupes surveillés ouverts", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NONE, "Aucun groupe surveillé ne cherche votre rôle pour l'instant.", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_TIP, "S'allume quand la fenêtre de recherche de groupe montre un groupe pour un lieu surveillé qui cherche encore votre rôle. Cliquez pour ouvrir les réglages.", 1)
 SafeAddString(SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_REPOST, "Recherche de groupe : republier la dernière annonce", 1)
+
+-- 2026.12.20.06: Listing tools color fix
+SafeAddString(FURYSQUALITYOFLIFE_GF_LT_NO_TEXT, "Saisissez d'abord le texte dans le formulaire du jeu, puis choisissez sa couleur.", 1)

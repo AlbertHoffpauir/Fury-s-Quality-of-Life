@@ -2280,3 +2280,6 @@ SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NAME, "关注的队伍有空位", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_NONE, "目前没有关注的队伍需要你的职责。", 1)
 SafeAddString(FURYSQUALITYOFLIFE_GF_CC_TIP, "当队伍查找器窗口显示关注地点的队伍且仍需要你的职责时亮起。点击打开设置。", 1)
 SafeAddString(SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_REPOST, "队伍查找器：重新发布上一条招募", 1)
+
+-- 2026.12.20.06: Listing tools color fix
+SafeAddString(FURYSQUALITYOFLIFE_GF_LT_NO_TEXT, "请先在游戏表单中输入文字，再选择颜色。", 1)
