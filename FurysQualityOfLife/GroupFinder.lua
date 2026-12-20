@@ -963,6 +963,9 @@ local function Snap(userType)
     snap.secondary = Chosen(GetGroupFinderUserTypeGroupListingNumSecondaryOptions(userType), function(i)
         return GetGroupFinderUserTypeGroupListingSecondaryOptionByIndex(userType, i)
     end)
+    -- 2026.12.20.07: the picked place (a trial, a dungeon) by its name too: indexes can move.
+    local _, secondaryName = GetGroupFinderUserTypeGroupListingOptionsSelectionText(userType)
+    snap.secondaryName = secondaryName
     for _, role in ipairs(ROLES) do
         snap.roles[role] = GetGroupFinderUserTypeGroupListingDesiredRoleCount(userType, role)
     end
@@ -977,9 +980,20 @@ local function Put(snap, userType)
     UpdateGroupFinderUserTypeGroupListingOptions(userType)
     if snap.primary then SetGroupFinderUserTypeGroupListingPrimaryOption(userType, snap.primary) end
     UpdateGroupFinderUserTypeGroupListingOptions(userType)
-    if snap.secondary then SetGroupFinderUserTypeGroupListingSecondaryOption(userType, snap.secondary) end
     SetGroupFinderUserTypeGroupListingGroupSize(userType, snap.size)
     UpdateGroupFinderUserTypeGroupListingOptions(userType)
+    -- 2026.12.20.07: the place goes in last; setting the size and updating the options put it
+    -- back to "Any Trial". Matched by name first, then by the kept index.
+    local secondary = snap.secondary
+    if snap.secondaryName and snap.secondaryName ~= "" then
+        for i = 1, GetGroupFinderUserTypeGroupListingNumSecondaryOptions(userType) do
+            if GetGroupFinderUserTypeGroupListingSecondaryOptionByIndex(userType, i) == snap.secondaryName then
+                secondary = i
+                break
+            end
+        end
+    end
+    if secondary then SetGroupFinderUserTypeGroupListingSecondaryOption(userType, secondary) end
     SetGroupFinderUserTypeGroupListingTitle(userType, snap.title)
     SetGroupFinderUserTypeGroupListingDescription(userType, snap.desc)
     SetGroupFinderUserTypeGroupListingPlaystyle(userType, snap.playstyle)

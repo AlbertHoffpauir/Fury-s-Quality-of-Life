@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.20.07
+- Group finder Listing tools: Repost and Fill in keep the trial or dungeon you picked (they fell back to "Any Trial"). The place is now kept by name too; post a listing once more so your last listing carries it.
+
 ## 2026.12.20.06
 - Group finder Listing tools: Title color and Description color now open the color picker (they only clicked). They color what is typed in the game's form; with nothing typed yet, a note says to type the text first.
 
