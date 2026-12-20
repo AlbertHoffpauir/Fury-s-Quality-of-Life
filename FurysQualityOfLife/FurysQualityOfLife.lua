@@ -12,6 +12,7 @@
 --   GroupNames.lua @names in the group window and leaderboards
 --   Callouts.lua   chest and heavy sack callouts in the group chat box (you press Enter)
 --   WhoPulled.lua  who pulled, in your own chat window
+--   RunSummary.lua  score card at the end of a dungeon, trial or other instance
 --   ActionBars.lua our own two-row action bar: both bars, both ultimates, timers
 --   Crux.lua       the crux count on skills that use crux
 --   Stacks.lua     stack tracker: crux, Bound Armaments, Molten Whip, Grim Focus, Flame Skull, Fetcher Infection
@@ -45,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.19.10"
+QOL.version = "2026.12.19.11"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -171,6 +172,12 @@ local defaults = {
     pullSkipTank = false,      -- 2026.12.11.09: say nothing when a tank pulled
     pullHideUnknown = false,   -- 2026.12.11.09: say nothing when it couldn't tell
     -- pullGroupMs / pullSelfMs: learned report times, written by WhoPulled.lua
+
+    -- 2026.12.19.11: Run summary (RunSummary.lua). runs (kept score cards, newest first) and
+    -- runNow (the run in progress) are made as they are needed.
+    runSummary = false,
+    runShow = "end",          -- "end": pop up when a run ends, "open": only when opened
+    runKeep = 10,              -- runs kept
 
     -- Both bars (our own two-row action bar)
     barWidget = false,
@@ -527,6 +534,11 @@ local START_SECTIONS = {
           GetString(FURYSQUALITYOFLIFE_IT_GOES_BY_THE_FIRST_DAMAGE),
           GetString(FURYSQUALITYOFLIFE_YOU_CAN_SKIP_IT_WHEN_A),
       } },
+    { box = GetString(FURYSQUALITYOFLIFE_RUN_SUMMARY),
+      lines = {
+          GetString(FURYSQUALITYOFLIFE_RUN_DESC),
+          GetString(FURYSQUALITYOFLIFE_RUN_GUIDE_2),
+      } },
     { box = GetString(FURYSQUALITYOFLIFE_SKILL_BARS),
       lines = {
           GetString(FURYSQUALITYOFLIFE_OUR_OWN_ACTION_BAR_IN_TWO),
@@ -822,6 +834,7 @@ local function Help()
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_SACKDEBUG_SHOW_EACH_STEP_OF))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_SURVEYS_SHOW_OR_HIDE_THE))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_LEADS_OPEN_OR_CLOSE_THE))
+    Say(GetString(FURYSQUALITYOFLIFE_RUN_HELP))
     Say(GetString(FURYSQUALITYOFLIFE_FAUTOINVITE_OPEN_OR_CLOSE_THE_AUTO))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_PLEDGES_TODAY_S_AND_TOMORROW))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_STICKERDEBUG_WHAT_THE_STICKERBOOK_QUEUE))
@@ -879,6 +892,10 @@ local function Slash(args)
         QOL.FoodDebug()
     elseif cmd == "sackdebug" then
         QOL.SackDebug()
+    elseif cmd == "lastrun" then
+        QOL.ToggleRunSummary()
+    elseif cmd == "rundebug" then
+        QOL.RunSummaryDebug()
     elseif cmd == "leads" then
         QOL.ToggleLeads()
     elseif cmd == "autoinvite" then
@@ -952,6 +969,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitGroupNames()
     QOL.InitCallouts()
     QOL.InitWhoPulled()
+    QOL.InitRunSummary()   -- 2026.12.19.11
     QOL.InitActionBars()
     QOL.InitCrux()
     QOL.InitStacks()

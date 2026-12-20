@@ -43,6 +43,9 @@
             <Action name="FURYSQUALITYOFLIFE_GUIDE">
                 <Down>FurysQualityOfLife.ToggleStart()</Down>
             </Action>
+            <Action name="FURYSQUALITYOFLIFE_RUN_SUMMARY">
+                <Down>FurysQualityOfLife.ToggleRunSummary()</Down>
+            </Action>
         </Category>
     </Layer>
 </Bindings>

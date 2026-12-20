@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.11
+- **New: Run summary** (Albert's ask, like DDO's end-of-dungeon report). At the end of a dungeon, trial, arena or other instance, a score card: completion time, fight time, kills, deaths for each person and where they died, damage and healing for each person with their share of the group (averaged over fight time), a section for every boss fight (each wipe its own attempt) with each person's boss damage, your share of the boss's health and the deaths in it, and your own numbers (damage done, biggest hit, critical hits, damage taken and hits blocked, time dead, experience). Trials add the score and vitality left. Groupmates' damage and healing come from LibGroupCombatStats (optional; they need an addon that shares through it); your own numbers always show. Settings box "Run summary" in Combat: switch, Show it (pop up when the run ends, or only when opened), Runs to keep (1 to 20). /fqol lastrun, a key in Controls, Copy (text with tabs for Ctrl+C). /fqol rundebug shows the run in progress.
+
 ## 2026.12.19.10
 - **House lights button on the side panel.** In a house where you can change the lights, a light switch button shows between Emotes and Role. Lever up and bright: every light is on. Lever down and dim: some are off. Click it to turn them all on, or all off when they already are. Hover for how many are on. Elsewhere it hides and the other buttons close up.
 

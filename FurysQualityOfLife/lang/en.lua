@@ -2114,3 +2114,62 @@ ZO_CreateStringId("FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON", "<<1>> of <<2>> o
 ZO_CreateStringId("FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON", "Click: turn them all on.") -- side panel House lights hover tip line | short | house lights
 ZO_CreateStringId("FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF", "Click: turn them all off.") -- side panel House lights hover tip line | short | house lights
 ZO_CreateStringId("FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE", "House lights: shows only in a house where you can change the lights. The switch is up and bright when every light is on, down and dim when some are off. Click it to turn them all on, or all off when they already are. Hover over it for how many are on.") -- Start here guide line and settings description (Side panel box) | long, wraps | side panel House lights button
+
+-- 2026.12.19.11: Run summary (RunSummary.lua)
+ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFE_RUN_SUMMARY", "Open/close Run Summary") -- Controls > key name | ~40 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SUMMARY", "Run summary") -- feature name in left list, guide box, settings header | ~25 chars, one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SUMMARY_TITLE", "Run Summary") -- window title | one line, ~25 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_DESC", "At the end of a dungeon, trial, arena or other instance, a score card: completion time, kills, deaths for each person and where they died, damage and healing for each person with their share of the group, a section for every boss fight (each wipe its own attempt), and your own numbers. Groupmates' damage and healing show only when they run an addon that shares them through LibGroupCombatStats; your own numbers always show.") -- settings box description | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SWITCH", "Keep run summaries") -- settings checkbox label | ~45 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SWITCH_TIP", "Records each run in an instance and keeps its score card. Nothing runs outside instances.") -- hover tip | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHOW", "Show it") -- settings dropdown label | ~30 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHOW_TIP", "Pop up the score card when a run ends, or only when you open it with /fqol lastrun or the key in Controls.") -- hover tip | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHOW_END", "Pop up when the run ends") -- dropdown choice | ~30 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHOW_OPEN", "Only when I open it") -- dropdown choice | ~30 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_KEEP", "Runs to keep") -- settings slider label | ~30 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_KEEP_TIP", "How many past runs the Run drop-down keeps. The oldest goes first.") -- hover tip | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_OPEN_NOW", "Open the last run") -- settings button | ~25 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_OPEN_TIP", "Opens the Run Summary window on your last run. Also /fqol lastrun or a key in Controls.") -- hover tip | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_GUIDE_2", "Open it any time with /fqol lastrun or a key in Controls. Copy shows the whole score card as text with tabs, ready for Ctrl+C.") -- Start here guide line | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_HELP", "/fqol lastrun: open the Run Summary window on your last run.") -- chat help line | one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_NONE", "No run kept yet. Finish a fight in a dungeon, trial or other instance first.") -- chat line | one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_OFF", "Run summary is turned off. Turn it on in Quality of Life settings > Run summary.") -- chat line | one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_RUN_PREFIX", "Run: ") -- dropdown button prefix, before the run's name | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_PICK_TIP", "Pick a past run.") -- hover tip | one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_KEPT", "<<1>> of <<2>> kept") -- small note next to the dropdown | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_COPY", "Copy") -- button | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_COPY_TIP", "Shows the whole score card as text with tabs, already selected: press Ctrl+C, then paste it where you like.") -- hover tip | long, wraps | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BACK", "Back") -- button | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BACK_TIP", "Back to the score card.") -- hover tip | one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_WHOLE_RUN", "Score Card: whole run") -- column heading | ~30 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BOSS_FIGHTS", "Boss Fights") -- column heading | ~30 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_COMPLETION_TIME", "Completion time: <<1>>") -- top strip | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_FIGHT_TIME", "Fight time: <<1>>") -- top strip | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_DEATHS", "Deaths: <<1>>") -- top strip and score card line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHARING", "Sharing damage: <<1>> of <<2>>") -- top strip | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SCORE", "Score: <<1>>") -- top strip, trials | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_VITALITY", "Vitality left: <<1>>/<<2>>") -- top strip, trials | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_KILLS", "Monsters killed: <<1>>") -- score card line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_FLAWLESS", "No deaths. Flawless.") -- score card line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BETWEEN_BOSSES", "between bosses") -- where someone died, when no boss was up | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_GROUP_DAMAGE", "Group damage (average over fight time)") -- score card heading | ~45 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_GROUP_HEALING", "Group healing (average over fight time)") -- score card heading | ~45 chars | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_DPS", "<<1>> DPS") -- damage per second value | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_HPS", "<<1>> HPS") -- healing per second value | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_NOT_SHARING", "not sharing") -- in place of a number | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_SHARE_NOTE", "Shares count only the players who share.") -- note | one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_YOUR_NUMBERS", "Your numbers") -- score card heading | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_DAMAGE_DONE", "Damage done: <<1>>") -- score card line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BIGGEST_HIT", "Biggest hit: <<1>> (<<2>>)") -- score card line; <<2>> = skill name | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_CRITS", "Critical hits: <<1>>") -- score card line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_TAKEN", "Damage taken: <<1>>, hits blocked: <<2>>") -- score card line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_TIME_DEAD", "Time dead: <<1>>") -- score card line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_XP", "Experience: <<1>>") -- score card line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_CP", "Champion points earned: <<1>>") -- score card line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_NO_BOSSES", "No boss fights in this run.") -- note | one line | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_ATTEMPT", "attempt <<1>>") -- boss heading part | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_WIPE", "wipe") -- boss heading part: the group died | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BOSS_SHARE", "Your share of its health: <<1>>") -- boss line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BOSS_LEFT", "Boss health left: <<1>>") -- boss line | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_DEATHS_IN_FIGHT", "Deaths: <<1>>") -- boss line; <<1>> = names with counts | short | run summary
+ZO_CreateStringId("FURYSQUALITYOFLIFE_RUN_BOSS_NOTE", "Boss damage counts damage to the boss only, for players whose meter shares it.") -- note | wraps | run summary

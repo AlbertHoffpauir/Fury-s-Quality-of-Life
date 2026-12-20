@@ -11,7 +11,7 @@ QOL.walkSwitches = {}
 -- here guide. Inside a group the boxes are sorted A to Z by the shared code. A feature that is
 -- in no list lands in the last group.
 QOL.GROUPS = {
-    { name = GetString(FURYSQUALITYOFLIFE_COMBAT), GetString(FURYSQUALITYOFLIFE_COMBAT_LOG), GetString(FURYSQUALITYOFLIFE_CRUX_COUNTER), GetString(FURYSQUALITYOFLIFE_QUICKSLOT_PICKER), GetString(FURYSQUALITYOFLIFE_RESOURCE_BARS), GetString(FURYSQUALITYOFLIFE_SKILL_BARS), GetString(FURYSQUALITYOFLIFE_STACK_TRACKER), GetString(FURYSQUALITYOFLIFE_WHO_PULLED) },
+    { name = GetString(FURYSQUALITYOFLIFE_COMBAT), GetString(FURYSQUALITYOFLIFE_COMBAT_LOG), GetString(FURYSQUALITYOFLIFE_CRUX_COUNTER), GetString(FURYSQUALITYOFLIFE_QUICKSLOT_PICKER), GetString(FURYSQUALITYOFLIFE_RESOURCE_BARS), GetString(FURYSQUALITYOFLIFE_RUN_SUMMARY), GetString(FURYSQUALITYOFLIFE_SKILL_BARS), GetString(FURYSQUALITYOFLIFE_STACK_TRACKER), GetString(FURYSQUALITYOFLIFE_WHO_PULLED) },
     { name = GetString(FURYSQUALITYOFLIFE_GEAR_AND_BAGS), GetString(FURYSQUALITYOFLIFE_ARMOR_LOCK), GetString(FURYSQUALITYOFLIFE_ARMORY_STYLE), GetString(FURYSQUALITYOFLIFE_AUTO_CONFIRM), GetString(FURYSQUALITYOFLIFE_CONTAINERS_2), GetString(FURYSQUALITYOFLIFE_DECONSTRUCT_2), GetString(FURYSQUALITYOFLIFE_GEAR_CHECK), GetString(FURYSQUALITYOFLIFE_REFINE_ALL), GetString(FURYSQUALITYOFLIFE_STICKERBOOK_BIND) },
     { name = GetString(FURYSQUALITYOFLIFE_GROUPS_AND_DUNGEONS), GetString(FURYSQUALITYOFLIFE_AUTO_INVITE), GetString(FURYSQUALITYOFLIFE_CHEST_AND_HEAVY_SACK), GetString(FURYSQUALITYOFLIFE_CLOUDREST_BAR_SWAP), GetString(FURYSQUALITYOFLIFE_DISMISS_PETS_AND_COMPANIONS), GetString(FURYSQUALITYOFLIFE_DUNGEON_A_TO_Z), GetString(FURYSQUALITYOFLIFE_GROUP_NAMES), GetString(FURYSQUALITYOFLIFE_GROUP_COMPANIONS), GetString(FURYSQUALITYOFLIFE_GROUP_FRAMES), GetString(FURYSQUALITYOFLIFE_GROUP_NOTIFICATIONS), GetString(FURYSQUALITYOFLIFE_QUEUE_ALERT), GetString(FURYSQUALITYOFLIFE_QUEST_TRACKER_IN_TRIALS), GetString(FURYSQUALITYOFLIFE_STICKERBOOK_QUEUE), GetString(FURYSQUALITYOFLIFE_TRAVEL_TO_GROUP_LEADER) },
     { name = GetString(FURYSQUALITYOFLIFE_UPKEEP), GetString(FURYSQUALITYOFLIFE_AUTO_CHARGE_WEAPONS), GetString(FURYSQUALITYOFLIFE_AUTO_REPAIR), GetString(FURYSQUALITYOFLIFE_FOOD), GetString(FURYSQUALITYOFLIFE_RESEARCH_REMINDER), GetString(FURYSQUALITYOFLIFE_RIDING_REMINDER) },
@@ -599,6 +599,27 @@ function QOL.InitSettings()
         Switch("pullShare", GetString(FURYSQUALITYOFLIFE_PUT_IT_IN_THE_GROUP_CHAT),
             GetString(FURYSQUALITYOFLIFE_ONLY_MATTERS_WHEN_WHO_PULLED_IS_5)),
         QOL.Theme.ChatLines("whopulled"),
+
+        -- 2026.12.19.11: Run summary (RunSummary.lua), Albert's ask 2026-12-20
+        { type = "header", name = GetString(FURYSQUALITYOFLIFE_RUN_SUMMARY), state = On("runSummary") },
+        { type = "description", text = GetString(FURYSQUALITYOFLIFE_RUN_DESC) },
+        Switch("runSummary", GetString(FURYSQUALITYOFLIFE_RUN_SWITCH), GetString(FURYSQUALITYOFLIFE_RUN_SWITCH_TIP), QOL.RefreshRunSummary),
+        { type = "dropdown", name = GetString(FURYSQUALITYOFLIFE_RUN_SHOW), tooltip = GetString(FURYSQUALITYOFLIFE_RUN_SHOW_TIP),
+          choices = { GetString(FURYSQUALITYOFLIFE_RUN_SHOW_END), GetString(FURYSQUALITYOFLIFE_RUN_SHOW_OPEN) },
+          choicesValues = { "end", "open" },
+          disabled = function() return not QOL.SV().runSummary end,
+          getFunc = function() return QOL.SV().runShow end,
+          setFunc = function(value) QOL.SV().runShow = value end,
+          default = "end" },
+        { type = "slider", name = GetString(FURYSQUALITYOFLIFE_RUN_KEEP), tooltip = GetString(FURYSQUALITYOFLIFE_RUN_KEEP_TIP),
+          min = 1, max = 20, step = 1,
+          disabled = function() return not QOL.SV().runSummary end,
+          getFunc = function() return QOL.SV().runKeep end,
+          setFunc = function(value) QOL.SV().runKeep = value; QOL.TrimRuns() end,
+          default = 10 },
+        { type = "button", name = GetString(FURYSQUALITYOFLIFE_RUN_OPEN_NOW), tooltip = GetString(FURYSQUALITYOFLIFE_RUN_OPEN_TIP),
+          disabled = function() return not QOL.SV().runSummary end,
+          func = function() QOL.ToggleRunSummary() end },
 
         { type = "header", name = GetString(FURYSQUALITYOFLIFE_SKILL_BARS), state = On("barWidget") },
         { type = "description",
