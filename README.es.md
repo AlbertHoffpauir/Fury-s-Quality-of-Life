@@ -19,7 +19,7 @@ Consíguelo en [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLi
 - La página de ajustes usa **LibAddonMenu-2.0** de Seerah y sirinsidiator.
 - Funciona junto con **FCO ItemSaver** de Baertram e **Item Saver** de Randactyl: lo que ellos protegen no se toca. Ninguno de los dos es necesario.
 - Los addons de abajo son geniales, y Quality of Life les debe sus ideas. Usé muchos de ellos a la vez, y con los ajustes repartidos en tantos sitios, mantenerlos todos configurados y actualizados se me fue de las manos. Las pantallas de carga también se alargaban con tantos addons. Así que hice Quality of Life: un solo addon que cargar, gestionar y actualizar en lugar de varios, con ajustes compartidos por todas las cuentas del PC, más algunos retoques que quería. Gracias a sus autores. El código de aquí está escrito desde cero. Algunos de ellos hacen mucho más que la parte tomada aquí, así que consérvalos si usas el resto.
-- Los addons: [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) de KrykiZZ (Mazmorras de la A a la Z), [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) de muh (registro de combate), [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) de @Jarva y @Masteroshi430 (@nombres en grupos), [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) de Rednas (aviso de cofre), **Who Pulled** de @Duesentrieb (quién inició), [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) de Incanus, dack_janiels, nogetrandom y andy.s (ambas barras, crux en las habilidades, y estilos de habilidad y habilidades conmutables en la barra), [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html) de Darianopolis y barny (contador de acumulaciones), [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) de @CyberOnEso, @Dekakaruk y loosej (estilo de armería, iconos del aspecto guardado y bloqueo de configuración), [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) de ShinyBones (ligar para Stickerbook), [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) de @code65536 (ajustes ocultos del juego), [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html) de @code65536 (desafíos del Tomo), [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html) de ahmetertem y sinnereso (Refinar todo, desmontaje automático, una casilla por pantalla, más tipos que dejar fuera y mejor calidad por tipo en Seleccionar todo), [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html) de Klingo y Masteroshi430 (las comprobaciones que hacen el refinado y el desmontaje automáticos antes de empezar), [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html) de secretrob y Hoft (marcos de grupo y su icono de cuerno, compañeros del grupo, el aspecto del selector de acceso rápido, mover los avisos del juego, barras de recursos, panel lateral, aceptar la comprobación de preparación; avisos de borrar correo, salir del grupo, grupo grande, viajar al líder, amigos, santuario y objeto bloqueado, saquear en sigilo, cerrar libros, abrir todo y filetear todo, y la etiqueta "(diaria)" en las promesas de hoy), [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html) de STUDLETON, ownedbynico y JN_Slevin (comer automáticamente, reparación automática con kits y en mercaderes), [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html) de XanDDemoX y Baertram (recarga automática de armas), [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html) de tim99, votan y Antisenil (Cola de Stickerbook), [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html) de andy.s e Immortalized007 (cambio de barra en Cloudrest), [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html) de bulton-fr (mapas de prospección), [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html) de Kyzeragon (contenedores de bonificación, revisión de equipo, rastreador de misiones en pruebas, selector de acceso rápido, afinidad de compañero), **LeadList** de Irhak (pistas) y **WritWorthy** de ziggr (la lista de encargos de evento en Destruir encargos de evento).
+- Los addons: [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) de KrykiZZ (Mazmorras de la A a la Z), [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) de muh (registro de combate), [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) de @Jarva y @Masteroshi430 (@nombres en grupos), [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) de Rednas (aviso de cofre), **Who Pulled** de @Duesentrieb (quién inició), [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) de Incanus, dack_janiels, nogetrandom y andy.s (ambas barras, crux en las habilidades, y estilos de habilidad y habilidades conmutables en la barra), [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html) de Darianopolis y barny (contador de acumulaciones), [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) de @CyberOnEso, @Dekakaruk y loosej (estilo de armería, iconos del aspecto guardado y bloqueo de arquetipo), [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) de ShinyBones (ligar para Stickerbook), [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) de @code65536 (ajustes ocultos del juego), [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html) de @code65536 (desafíos del Tomo), [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html) de ahmetertem y sinnereso (Refinar todo, desmantelamiento automático, una casilla por pantalla, más tipos que dejar fuera y mejor calidad por tipo en Seleccionar todo), [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html) de Klingo y Masteroshi430 (las comprobaciones que hacen el refinado y el desmantelamiento automáticos antes de empezar), [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html) de secretrob y Hoft (marcos de grupo y su icono de cuerno, compañeros del grupo, el aspecto del selector de acceso rápido, mover los avisos del juego, barras de recursos, panel lateral, aceptar la comprobación de estado; avisos de borrar correo, abandonar grupo, grupo grande, viajar al líder, amigos, ermita y objeto bloqueado, saquear en sigilo, cerrar libros, abrir todo y filetear todo, y la etiqueta "(diaria)" en las promesas de hoy), [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html) de STUDLETON, ownedbynico y JN_Slevin (comer automáticamente, reparación automática con kits y en mercaderes), [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html) de XanDDemoX y Baertram (recarga automática de armas), [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html) de tim99, votan y Antisenil (Cola de Stickerbook), [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html) de andy.s e Immortalized007 (cambio de barra en Cloudrest), [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html) de bulton-fr (mapas de prospección), [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html) de Kyzeragon (recipientes de bonificación, revisión de equipo, rastreador de misiones en pruebas, selector de acceso rápido, relación de compañero), **LeadList** de Irhak (pistas) y **WritWorthy** de ziggr (la lista de encargos de evento en Destruir encargos de evento).
 - Las funciones de comida usan **LibFoodDrinkBuff** de Scootworks y Baertram (obligatoria desde la 1.0.40).
 - Detalles de la API del juego tomados de la wiki de ESOUI y del código fuente de la interfaz de ESO de ZeniMax.
 - Licencia: PolyForm Noncommercial 1.0.0. Libre para usar y compartir; venderlo requiere una licencia aparte del autor.
@@ -27,7 +27,7 @@ Consíguelo en [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLi
 *Pequeñas comodidades para el juego de cada día. Activa solo lo que quieras.*  
 FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)  
 
-**¿Cansado de meter cuarenta objetos uno a uno en la ranura de desmontaje, o de mirar fijamente un corcho?** Este addon reúne pequeñas comodidades así. Cada una es un interruptor en la página de ajustes, y activas solo las que quieras.  
+**¿Cansado de meter cuarenta objetos uno a uno en la ranura de desmantelamiento, o de mirar fijamente un corcho?** Este addon reúne pequeñas comodidades así. Cada una es un interruptor en la página de ajustes, y activas solo las que quieras.  
 
 ### Tus primeros cinco minutos
 
@@ -49,17 +49,17 @@ No necesitas leer toda esta página para empezar. Empieza aquí es un recorrido 
 - El último paso lista qué funciones has activado.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título de la ventana principal, o escribe `/fqol start`.
 
-Los pasos: bienvenida, equipo y bolsas, grupos y mazmorras, ventanas en tu pantalla (barras de habilidades, marcos de grupo, barras de recursos, contador de acumulaciones, selector de acceso rápido), combate, mantenimiento, colocar cosas en pantalla, pesca, prospecciones y pistas, menos ventanas emergentes y clics (con Saltar el primer diálogo), por el mundo (afinidad, ventanas de chat, Historial de botín, panel lateral), cómo usar la ventana principal, y un último repaso de lo que está activado.
+Los pasos: bienvenida, equipo y bolsas, grupos y mazmorras, ventanas en tu pantalla (barras de habilidades, marcos de grupo, barras de recursos, contador de acumulaciones, selector de acceso rápido), combate, mantenimiento, colocar cosas en pantalla, pesca, prospecciones y pistas, menos ventanas emergentes y clics (con Saltar el primer diálogo), por el mundo (relación, ventanas de chat, Historial de botín, panel lateral), cómo usar la ventana principal, y un último repaso de lo que está activado.
 
-### La comodidad estrella: Seleccionar todo al desmontar
-Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ranura, con un clic, todos los objetos de la lista que estás viendo. No toca tus objetos bloqueados, de conjunto ni investigables, y solo selecciona: sigues pulsando Desmontar tú mismo.  
+### La comodidad estrella: Seleccionar todo al desmantelar
+Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ranura, con un clic, todos los objetos de la lista que estás viendo. No toca tus objetos bloqueados, de conjunto ni investigables, y solo selecciona: sigues pulsando Desmantelar tú mismo.  
 
 - **Todo empieza desactivado.**  El addon no hace nada hasta que activas una función.
-- **Solo selecciona.**  No se desmonta nada hasta que pulsas la propia tecla Desmontar del juego, y el juego sigue pidiéndote que confirmes.
+- **Solo selecciona.**  No se desmantela nada hasta que pulsas la propia tecla Desmantelar del juego, y el juego sigue pidiéndote que confirmes.
 - **Prudente al principio.**  Los objetos de conjunto, el equipo que aún puedes investigar, el equipo fabricado, el equipo de la armería y todo lo que sea mejor que Superior (azul) se dejan fuera hasta que lo permitas.
 - **Se respetan los bloqueos.**  Los objetos que bloqueaste en el juego nunca se seleccionan. Tampoco los que protegen FCO ItemSaver o Item Saver, si usas uno de ellos.
 
-**Colocar ventanas: Mover mis ventanas.** Arriba en los ajustes (o `/fqol move`): todas las ventanas de Quality of Life que hayas activado se muestran a la vez, desbloqueadas, para que puedas colocarlas unas respecto a otras. Los marcos de grupo muestran 12 jugadores de ejemplo y los compañeros 3 de ejemplo, como en una prueba completa. Los avisos del juego (comprobaciones de preparación, votaciones, invitaciones de grupo, revivir), su barra de revivir y su panel de muerte, que salen abajo en las pruebas, se muestran como recuadros que también puedes arrastrar. Las ventanas de tus otros addons de Fury (Tank Toolset, la tira de Command Center) se desbloquean con ellas. Y también todas las ventanas propias del juego que mueve su Editar HUD (menú Esc): brújula, rastreador de misiones, beneficios, sinergia, alertas, anuncios y más. Al soltar se guarda mediante el propio Editar HUD del juego, así que ambos siempre coinciden; haz clic derecho en un recuadro del juego para devolverlo a su sitio. **Ventanas del juego** en el banner muestra u oculta los recuadros del juego. Hecho o Esc las bloquea y vuelve a abrir los ajustes. **Restablecer posiciones** las devuelve adonde estaban al principio.  
+**Colocar ventanas: Mover mis ventanas.** Arriba en los ajustes (o `/fqol move`): todas las ventanas de Quality of Life que hayas activado se muestran a la vez, desbloqueadas, para que puedas colocarlas unas respecto a otras. Los marcos de grupo muestran 12 jugadores de ejemplo y los compañeros 3 de ejemplo, como en una prueba completa. Los avisos del juego (comprobaciones de estado, votaciones, invitaciones de grupo, revivir), su barra de revivir y su panel de muerte, que salen abajo en las pruebas, se muestran como recuadros que también puedes arrastrar. Las ventanas de tus otros addons de Fury (Tank Toolset, la tira de Command Center) se desbloquean con ellas. Y también todas las ventanas propias del juego que mueve su Editar HUD (menú Esc): brújula, rastreador de misiones, ventajas, sinergia, alertas, anuncios y más. Al soltar se guarda mediante el propio Editar HUD del juego, así que ambos siempre coinciden; haz clic derecho en un recuadro del juego para devolverlo a su sitio. **Ventanas del juego** en el banner muestra u oculta los recuadros del juego. Hecho o Esc las bloquea y vuelve a abrir los ajustes. **Restablecer posiciones** las devuelve adonde estaban al principio.  
 
 **Teclado y ratón:** hecho para la interfaz de teclado y ratón. No está hecho ni probado para el modo mando.  
 
@@ -71,30 +71,30 @@ Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ra
 
 1. Escribe `/fqol` en el chat. La primera vez en una instalación nueva se abre una guía corta **Empieza aquí**: cada función con su interruptor principal, paso a paso. Después se abre la ventana principal: las funciones a la izquierda en cinco grupos (Combate, Equipo y bolsas, Grupos y mazmorras, Mantenimiento, Mundo y juego), cada una marcada como activada o desactivada, con un Resumen primero. Elige una y a la derecha aparece primero lo que hace, con sus ajustes justo debajo.
 2. ¿Demasiadas funciones para desplazarte? **Ir a**, bajo el cuadro de búsqueda, lleva la lista a un grupo. **Volver arriba**, en el encabezado de cada grupo, la devuelve arriba.
-3. Elige **Desmontar** a la izquierda y activa **Botones Seleccionar todo y Deseleccionar todo**.
-4. Abre la pestaña Desmontar de una estación de artesanía y haz clic en **Seleccionar todo**.
+3. Elige **Desmantelar** a la izquierda y activa **Botones Seleccionar todo y Deseleccionar todo**.
+4. Abre la pestaña Desmantelar de una estación de artesanía y haz clic en **Seleccionar todo**.
 
-## Desmontar
+## Desmantelar
 
 *Un interruptor lo activa en todas partes. Empieza desactivado. Desmarca cualquier pantalla en los ajustes para ocultarlo allí.*  
 
-- **Estaciones de artesanía:**  La pestaña Desmontar de las estaciones de herrería, sastrería, carpintería y joyería.
+- **Estaciones de artesanía:**  La pestaña Desmantelar de las estaciones de herrería, sastrería, carpintería y joyería.
 - **Mesas de encantamiento:**  La pestaña Extracción, para los glifos.
-- **Asistente para desmontar:**  La pantalla de desmontar cualquier cosa de Giladil the Ragpicker.
+- **Ayudante para desmantelar:**  La pantalla de desmantelar cualquier cosa de Giladil the Ragpicker.
 
 - Un clic selecciona todos los objetos de la lista que hay en pantalla. Cuentan la pestaña en la que estás e "Incluir objetos del banco", así que tú eliges la lista y el botón llena la ranura.
-- El juego admite hasta 100 objetos a la vez. Si hay más, desmonta y vuelve a hacer clic en Seleccionar todo.
+- El juego admite hasta 100 objetos a la vez. Si hay más, desmantela y vuelve a hacer clic en Seleccionar todo.
 - Tras cada clic, una línea de chat dice cuántos objetos se seleccionaron y por qué se dejaron fuera los demás, por ejemplo: Seleccionados 31 objetos. Omitidos 6: 4 objetos de conjunto, 2 con un rasgo por investigar.
 - **Deseleccionar todo**, justo debajo, vuelve a vaciar la ranura. Puedes seguir añadiendo o quitando cualquier objeto a mano.
 - **Listar en el chat lo seleccionado** (su propio interruptor, empieza desactivado): líneas de chat con un enlace de cada objeto que entró.
-- **Mantener la ranura llena** (su propio interruptor, empieza desactivado): tras Seleccionar todo, a cada desmontaje le sigue la siguiente tanda, así que una bolsa llena son solo unas pocas pulsaciones de la tecla Desmontar. Se detiene cuando la lista está vacía, cuando haces clic en Deseleccionar todo o cuando sales de la estación.
+- **Mantener la ranura llena** (su propio interruptor, empieza desactivado): tras Seleccionar todo, a cada desmantelamiento le sigue la siguiente tanda, así que una bolsa llena son solo unas pocas pulsaciones de la tecla Desmantelar. Se detiene cuando la lista está vacía, cuando haces clic en Deseleccionar todo o cuando sales de la estación.
 
 ## Lo que Seleccionar todo no toca
 
 **Siempre**
 
 - Los objetos que bloqueaste en el juego.
-- Los objetos que FCO ItemSaver o Item Saver protegen del desmontaje.
+- Los objetos que FCO ItemSaver o Item Saver protegen del desmantelamiento.
 
 **Hasta que lo permitas en los ajustes**
 
@@ -102,7 +102,7 @@ Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ra
 - **Piezas de conjunto que aún no has coleccionado:** se dejan fuera aunque se permitan los objetos de conjunto, para que puedas ligarlas primero.
 - **Equipo con un rasgo que aún puedes investigar** con este personaje.
 - **Equipo fabricado:** equipo hecho por un jugador. Los glifos no se ven afectados.
-- **Equipo de una configuración de armería.**
+- **Equipo de un arquetipo de armería.**
 - **Mejor calidad que seleccionar:** los objetos mejores que esta se dejan fuera. Empieza en Superior (azul). Armaduras y armas, joyería y glifos tienen cada uno la suya; joyería y glifos siguen a armaduras y armas hasta que los ajustes.
 
 **Si los activas (cada uno empieza desactivado)**
@@ -113,11 +113,11 @@ Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ra
 - Equipo reconstruido.
 - Equipo con un rasgo que marques en **Rasgos que conservar** (elige tantos como quieras: Ornamentado, Nirnpulido, Intrincado o cualquier otro; al principio no hay nada marcado).
 
-**Desmontaje automático (su propio interruptor, empieza desactivado)**
+**Desmantelamiento automático (su propio interruptor, empieza desactivado)**
 
-- Cuando abres una pantalla de desmontaje que está marcada, todo lo que Seleccionar todo cogería de tu bolsa se desmonta por ti, una tanda cada vez, y una línea de chat dice qué se fue.
-- Primero pregunta una ventana emergente que lista cada objeto por su nombre con su tipo, rasgo y conjunto. Pasa el ratón sobre uno para ver su descripción, desmarca los que quieras conservar (puedes desactivar la ventana emergente). Tiene su propia mejor calidad, Buena (verde) al principio, y nunca pasa de la de Seleccionar todo.
-- El equipo fabricado siempre se deja fuera (su propia comprobación), así que los objetos hechos para un encargo sobreviven. **Desmontar también desde mi banco** (desactivado) añade tu banco.
+- Cuando abres una pantalla de desmantelamiento que está marcada, todo lo que Seleccionar todo cogería de tu bolsa se desmantela por ti, una tanda cada vez, y una línea de chat dice qué se fue.
+- Primero pregunta una ventana emergente que lista cada objeto por su nombre con su tipo, rasgo y conjunto. Pasa el ratón sobre uno para ver su descripción, desmarca los que quieras conservar (puedes desactivar la ventana emergente). Tiene su propia mejor calidad, Bueno (verde) al principio, y nunca pasa de la de Seleccionar todo.
+- El equipo fabricado siempre se deja fuera (su propia comprobación), así que los objetos hechos para un encargo sobreviven. **Desmantelar también desde mi banco** (desactivado) añade tu banco.
 - Espera salvo que Meticulous Disassembly esté al máximo, la pasiva de extracción de la artesanía esté al máximo y tu bolsa tenga sitio. Cada comprobación se puede desactivar. Un encargo de esa artesanía siempre va primero: mientras le queden objetos por hacer, espera en la estación hasta que estén hechos. Cuando una comprobación lo detiene, una línea de chat roja de "no se ejecutó" dice cuál. Cada visita termina con una línea que dice si se ejecutó.
 
 ## Refinar todo
@@ -140,7 +140,7 @@ Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ra
 - **Advertencia de bolsa casi llena:**  Cuando pica un pez y a tu bolsa le quedan 5 huecos libres o menos, una línea de chat y un sonido corto te lo dicen.
 - **Aviso de pez raro:**  Cuando un pez raro (de los que cuentan los logros de pesca) llega a tu bolsa, su nombre destella en la pantalla y una línea de chat lo enlaza.
 - **Botón Filetear todo:**  Un botón en la pantalla de inventario, bajo tus armas, que filetea todos los peces de tu bolsa. Púlsalo otra vez para parar. También `/fqol fillet` y una tecla que puedes asignar.
-- **Fileteado automático:**  Cada pez se filetea al llegar a tu bolsa, sin botón, en cuanto dejas de pescar y estás fuera de combate. Ambos se detienen en los huecos libres de bolsa ajustados en Contenedores.
+- **Fileteado automático:**  Cada pez se filetea al llegar a tu bolsa, sin botón, en cuanto dejas de pescar y estás fuera de combate. Ambos se detienen en los huecos libres de bolsa ajustados en Recipientes.
 
 - **Agua turbia:** Crawlers o Fish Roe. **Ríos:** Insect Parts o Shad. **Lagos:** Guts o Minnow. **Agua salada:** Worms o Chub.
 - Sin ninguno de los dos cebos en la bolsa, se usa Simple Bait si tienes. Una línea de chat dice qué se eligió.
@@ -150,13 +150,13 @@ Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ra
 ## Alerta de cola
 
 *Un interruptor. Empieza desactivado.*  
-Cuando el buscador de mazmorras, una cola de campo de batalla u otra cola del buscador de grupos pregunta si estás listo, un sonido y **¡Tu cola está lista!** en la pantalla te avisan, para que no te lo pierdas mientras miras a otro lado. Sigues aceptándola tú mismo, salvo que esté activado Aceptar la comprobación de preparación por mí. Tiene su propia elección de sonido y un botón para probarlo.  
+Cuando el buscador de mazmorras, una cola de campo de batalla u otra cola del buscador de grupo pregunta si estás listo, un sonido y **¡Tu cola está lista!** en la pantalla te avisan, para que no te lo pierdas mientras miras a otro lado. Sigues aceptándola tú mismo, salvo que esté activado Aceptar la comprobación de estado por mí. Tiene su propia elección de sonido y un botón para probarlo.  
 
-**Aceptar la comprobación de preparación por mí** (su propio interruptor): cuando salta la cola, se acepta por ti tras una breve espera, 3 segundos salvo que lo cambies (de 0 a 10). Recházala en ese tiempo para quedarte fuera. Espera mientras estás en combate, y una línea de chat dice cuándo aceptó. Funciona con o sin la alerta. Empieza desactivado. Si algún otro addon tiene activada una aceptación automática, desactívala allí para que solo uno de ellos acepte.  
+**Aceptar la comprobación de estado por mí** (su propio interruptor): cuando salta la cola, se acepta por ti tras una breve espera, 3 segundos salvo que lo cambies (de 0 a 10). Recházala en ese tiempo para quedarte fuera. Espera mientras estás en combate, y una línea de chat dice cuándo aceptó. Funciona con o sin la alerta. Empieza desactivado. Si algún otro addon tiene activada una aceptación automática, desactívala allí para que solo uno de ellos acepte.  
 
 ## Bloqueo de armadura
 
-- **Bloquear lo que llevo puesto** pone el propio bloqueo del juego en cada pieza de equipo que lleva el personaje, incluidas ambas barras de armas. Un objeto bloqueado no se puede desmontar, vender, intercambiar ni destruir, y Seleccionar todo nunca lo coge.
+- **Bloquear lo que llevo puesto** pone el propio bloqueo del juego en cada pieza de equipo que lleva el personaje, incluidas ambas barras de armas. Un objeto bloqueado no se puede desmantelar, vender, intercambiar ni destruir, y Seleccionar todo nunca lo coge.
 - **Desbloquear lo que llevo puesto** vuelve a quitar los bloqueos.
 - Ambos son botones en los ajustes, `/fqol lock` y `/fqol unlock`, y teclas que puedes asignar.
 - Activa **Botones en la pantalla de inventario** y ambos aparecen también bajo tus armas, a la izquierda de la pantalla de inventario. Empieza desactivado.
@@ -188,7 +188,7 @@ Cuando el buscador de mazmorras, una cola de campo de batalla u otra cola del bu
 ## Registro de combate
 
 *Un interruptor por lugar. Todos empiezan desactivados.*  
-El propio registro de combate del juego (`/encounterlog`) escribe cada golpe, curación y beneficio de un combate en Documents\Elder Scrolls Online\live\Logs\Encounter.log, para las webs de registros de combate. Elige los lugares: mazmorras de grupo, pruebas, arenas, el Endless Archive, casas, campos de batalla, Cyrodiil, la Ciudad Imperial. El registro se activa cuando llegas y se vuelve a desactivar cuando te vas.  
+El propio registro de combate del juego (`/encounterlog`) escribe cada golpe, curación y ventaja de un combate en Documents\Elder Scrolls Online\live\Logs\Encounter.log, para las webs de registros de combate. Elige los lugares: mazmorras de grupo, pruebas, arenas, el Archivo Infinito, casas, campos de batalla, Cyrodiil, la Ciudad Imperial. El registro se activa cuando llegas y se vuelve a desactivar cuando te vas.  
 
 - Solo se desactiva un registro que inició este addon. Un registro que iniciaste tú mismo no se toca.
 - **Normal o veterano:** las mazmorras de grupo, las pruebas y las arenas tienen cada una su propia elección: ambos, Solo veterano o Solo normal.
@@ -221,17 +221,17 @@ En mazmorras de grupo, pruebas y arenas, cuando entras en combate, una línea en
 *Empieza desactivado.*  
 
 - Nuestra propia barra de acciones en dos filas: tu barra principal arriba, tu barra secundaria debajo, y una flecha verde en la barra en la que estás.
-- Tu acceso rápido a la izquierda, y ambas definitivas a la derecha, la principal arriba y la secundaria debajo.
-- Cada ranura muestra cuánto le queda a su efecto. Tus puntos de definitiva pueden mostrarse una vez, a la derecha de las dos definitivas, y cada definitiva su coste: verde cuando tienes suficiente, amarillo al 90 %, rojo por debajo. Una definitiva lista recibe un marco más grueso.
-- Con sus propios interruptores, las habilidades muestran el icono del estilo de habilidad que equipaste, y una habilidad conmutable que está activa (como un estandarte o un aura) recibe un marco dorado grueso con brillo y el remolino dorado animado del juego. Una definitiva lista también puede reproducir la propia animación verde de definitiva lista del juego. Aspecto del temporizador elige cómo se muestra el tiempo restante: Actual, Llamativo, Grande o Esquina pequeña.
+- Tu acceso rápido a la izquierda, y ambas habilidades máximas a la derecha, la principal arriba y la secundaria debajo.
+- Cada ranura muestra cuánto le queda a su efecto. Tus puntos de máxima pueden mostrarse una vez, a la derecha de las dos habilidades máximas, y cada habilidad máxima su coste: verde cuando tienes suficiente, amarillo al 90 %, rojo por debajo. Una habilidad máxima lista recibe un marco más grueso.
+- Con sus propios interruptores, las habilidades muestran el icono del estilo de habilidad que equipaste, y una habilidad conmutable que está activa (como un estandarte o un aura) recibe un marco dorado grueso con brillo y el remolino dorado animado del juego. Una habilidad máxima lista también puede reproducir la propia animación verde de habilidad máxima lista del juego. Aspecto del temporizador elige cómo se muestra el tiempo restante: Actual, Llamativo, Grande o Esquina pequeña.
 - En forma de hombre lobo (o con Volendrung, la forma de fuego fatuo de Lucent Citadel o cualquier otra barra que el juego ponga en su lugar) esa barra se muestra en la fila de arriba mientras dura.
-- La barra en la que no estás se atenúa, definitiva incluida. Etiquetas de teclas, el acceso rápido y los puntos con coste tienen cada uno su propio interruptor. Ajusta su tamaño en los ajustes, muévela con **Mover mis ventanas** y oculta la propia barra de acciones del juego si quieres.
-- Solo muestra: tus teclas siguen activando los botones propios del juego, así que una habilidad de la barra secundaria o la definitiva de la barra secundaria necesita antes un cambio de barra.
+- La barra en la que no estás se atenúa, habilidad máxima incluida. Etiquetas de teclas, el acceso rápido y los puntos con coste tienen cada uno su propio interruptor. Ajusta su tamaño en los ajustes, muévela con **Mover mis ventanas** y oculta la propia barra de acciones del juego si quieres.
+- Solo muestra: tus teclas siguen activando los botones propios del juego, así que una habilidad de la barra secundaria o la habilidad máxima de la barra secundaria necesita antes un cambio de barra.
 
 ## Marcos de grupo
 
 *Empieza desactivado.*  
-Nuestros propios marcos de grupo: una fila por miembro, primero los tanques, luego los sanadores, luego el daño. Cada fila tiene el icono del rol en el color del rol (así nunca depende solo del color), el @nombre, los PC (o el nivel), la salud máxima (como 46.8k) y el porcentaje, y la barra se llena en el color del rol. Hasta 4 miembros caben en una columna; en una prueba (de 5 a 12), dos columnas de 6. Con sus propios interruptores, un miembro fuera del alcance de apoyo se desvanece, una muerte reproduce un sonido, y los marcos se quedan en pantalla cuando no estás en un grupo (tu propia fila). La barra de un miembro muerto se vuelve negra, con una calavera y "Muerto". La fila del líder del grupo tiene una estrella, y un miembro que tiene ahora mismo un beneficio de cuerno (War Horn, Sturdy Horn o Aggressive Horn) muestra el icono del cuerno, así ves también quién estaba fuera de alcance. Pasa el ratón sobre una fila para ver su nombre de personaje, clase, rol, salud exacta y zona. Haz clic derecho en una fila para el propio menú de miembro de grupo del juego (susurrar, viajar al jugador, añadir amigo, expulsar, ascender a líder y el resto, igual que en la ventana de Grupo). "Ocultar los marcos de grupo del juego" deja solo los nuestros en pantalla mientras estás en un grupo. Movible.  
+Nuestros propios marcos de grupo: una fila por miembro, primero los tanques, luego los sanadores, luego el daño. Cada fila tiene el icono del rol en el color del rol (así nunca depende solo del color), el @nombre, los PC (o el nivel), la salud máxima (como 46.8k) y el porcentaje, y la barra se llena en el color del rol. Hasta 4 miembros caben en una columna; en una prueba (de 5 a 12), dos columnas de 6. Con sus propios interruptores, un miembro fuera del alcance de apoyo se desvanece, una muerte reproduce un sonido, y los marcos se quedan en pantalla cuando no estás en un grupo (tu propia fila). La barra de un miembro muerto se vuelve negra, con una calavera y "Muerto". La fila del líder del grupo tiene una estrella, y un miembro que tiene ahora mismo una ventaja de cuerno (War Horn, Sturdy Horn o Aggressive Horn) muestra el icono del cuerno, así ves también quién estaba fuera de alcance. Pasa el ratón sobre una fila para ver su nombre de personaje, clase, rol, salud exacta y zona. Haz clic derecho en una fila para el propio menú de miembro de grupo del juego (susurrar, viajar al jugador, añadir amigo, expulsar, ascender a líder y el resto, igual que en la ventana de Grupo). "Ocultar los marcos de grupo del juego" deja solo los nuestros en pantalla mientras estás en un grupo. Movible.  
 
 ## Compañeros del grupo
 
@@ -246,7 +246,7 @@ Tu propio marco: icono de clase, nombre y puntos de campeón en dorado arriba, l
 ## Panel lateral
 
 *Empieza desactivado.*  
-Una pequeña barra vertical de seis botones en la pantalla de juego, de la A a la Z. Asistente: haz clic para un menú con los tipos que tienes (banquero, mercader, trapero para desmontar, armero, contrabandista) y elige uno para invocarlo; qué banquero, mercader, etc. se elige en los ajustes, si no, el primero que tengas. Compañero: haz clic para un menú con los compañeros que tienes. Cada uno muestra el que tienes fuera, y elegir ese mismo otra vez lo retira. Dificultad: muestra normal o veterano; haz clic para cambiar, cuando el juego te deja (en solitario o como líder del grupo, no dentro de una mazmorra). Emotes: haz clic para tus emotes favoritos, de la A a la Z, y Todos los emotes, que abre la ventana de Emotes del juego; haz clic derecho en un emote allí y elige Añadir a los favoritos del panel lateral, y haz clic derecho en un favorito del menú para quitarlo. Rol: muestra tu rol del buscador de grupos; haz clic para elegir otro. Herramientas: haz clic para un menú de las herramientas que tienes en Colecciones > Herramientas (como el Antiquarian's Eye), de la A a la Z; elige una para usarla. Los botones necesitan el cursor del ratón. Cada botón tiene una descripción al pasar el ratón. Movible.  
+Una pequeña barra vertical de seis botones en la pantalla de juego, de la A a la Z. Ayudante: haz clic para un menú con los tipos que tienes (banquero, mercader, trapero para desmantelar, armero, contrabandista) y elige uno para invocarlo; qué banquero, mercader, etc. se elige en los ajustes, si no, el primero que tengas. Compañero: haz clic para un menú con los compañeros que tienes. Cada uno muestra el que tienes fuera, y elegir ese mismo otra vez lo retira. Dificultad: muestra normal o veterano; haz clic para cambiar, cuando el juego te deja (en solitario o como líder del grupo, no dentro de una mazmorra). Gestos: haz clic para tus gestos favoritos, de la A a la Z, y Todos los gestos, que abre la ventana de Gestos del juego; haz clic derecho en un gesto allí y elige Añadir a los favoritos del panel lateral, y haz clic derecho en un favorito del menú para quitarlo. Rol: muestra tu rol del buscador de grupo; haz clic para elegir otro. Herramientas: haz clic para un menú de las herramientas que tienes en Colecciones > Herramientas (como el Antiquarian's Eye), de la A a la Z; elige una para usarla. Los botones necesitan el cursor del ratón. Cada botón tiene una descripción al pasar el ratón. Movible.  
 
 ## Contador de crux
 
@@ -266,21 +266,21 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 *Empieza desactivado.*  
 
 - **Se traslada a [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html):** con Fury's Armory Toolset activado, Estilo de armería funciona allí en su lugar, con tus ajustes y aspectos guardados traspasados solos. Quality of Life conserva su propia copia tal como estaba.
-- La armería del juego guarda tu equipo, habilidades y puntos de campeón, pero no tu aspecto. Con esto activado, guardar una configuración también guarda lo que tienes fuera: disfraz, sombrero, peinado, piel, polimorfo, marcas, adornos, personalidad, montura y mascota. Tu título, tu rol del buscador de grupos y los estilos de habilidad de tus habilidades equipadas tienen sus propios interruptores.
-- Cargar la configuración los vuelve a poner uno a uno, esperando a que el juego confirme cada uno, y nunca en combate. Una mascota o montura que no puedes usar donde estás (una casa, Cyrodiil) vuelve cuando llegues a un sitio donde puedas. Una configuración guardada donde el juego oculta tu mascota sigue conservando esa mascota.
-- El título se guarda por su nombre, así que desbloquear un título nuevo no puede cambiarlo. Una línea de chat dice qué se guardó o se volvió a poner, y `/fqol styles` lista lo que conserva cada configuración.
-- Con su propio interruptor, unos iconos pequeños a la derecha del encabezado de la configuración abierta en la pantalla de armería muestran lo que conserva esa configuración (pasa el ratón sobre uno para ver su nombre y el título guardado).
-- Con su propio interruptor, un candado junto a la flecha de la configuración abierta impide que se sobrescriba por accidente (Guardar aparece en gris); cargar sigue funcionando.
-- Con su propio interruptor, "Ordenar:" arriba a la derecha de la pantalla de armería lista tus configuraciones en el orden del juego, por nombre, primer guardado, último guardado, última carga o rol de grupo. Solo cambia el orden de la lista; el juego no guarda fechas de las configuraciones, así que los tiempos cuentan desde el primer guardado o carga con esto activado.
-- Con su propio interruptor, "Sugerir un nombre" en la ventana de ajustes de configuración de la armería rellena un nombre corto a partir del rol de la configuración (Tank, Heal, DPS), las clases de las que vienen sus habilidades (Arc, DK, NB, Sorc, Plar, Den, Necro) y hasta tres conjuntos de equipo por sus apodos habituales, por ejemplo "Tank Arc/DK/NB Null/Spat/Slime", recortado para caber en el límite de nombre del juego.
-- Su propio interruptor muestra "Configuración actual:" con el icono y el nombre de la configuración arriba en la pantalla de armería (modo teclado): la configuración cuyas habilidades de ambas barras y cuyo equipo coinciden con lo que llevas ahora, o UNK cuando ninguna coincide.
+- La armería del juego guarda tu equipo, habilidades y puntos de campeón, pero no tu aspecto. Con esto activado, guardar un arquetipo también guarda lo que tienes fuera: indumentaria, cubrecabezas, peinado, piel, polimorfo, marcas, adornos, personalidad, montura y mascota. Tu título, tu rol del buscador de grupo y los estilos de habilidad de tus habilidades equipadas tienen sus propios interruptores.
+- Cargar el arquetipo los vuelve a poner uno a uno, esperando a que el juego confirme cada uno, y nunca en combate. Una mascota o montura que no puedes usar donde estás (una casa, Cyrodiil) vuelve cuando llegues a un sitio donde puedas. Un arquetipo guardado donde el juego oculta tu mascota sigue conservando esa mascota.
+- El título se guarda por su nombre, así que desbloquear un título nuevo no puede cambiarlo. Una línea de chat dice qué se guardó o se volvió a poner, y `/fqol styles` lista lo que conserva cada arquetipo.
+- Con su propio interruptor, unos iconos pequeños a la derecha del encabezado del arquetipo abierto en la pantalla de armería muestran lo que conserva ese arquetipo (pasa el ratón sobre uno para ver su nombre y el título guardado).
+- Con su propio interruptor, un candado junto a la flecha del arquetipo abierto impide que se sobrescriba por accidente (Guardar aparece en gris); cargar sigue funcionando.
+- Con su propio interruptor, "Ordenar:" arriba a la derecha de la pantalla de armería lista tus arquetipos en el orden del juego, por nombre, primer guardado, último guardado, última carga o rol de grupo. Solo cambia el orden de la lista; el juego no guarda fechas de los arquetipos, así que los tiempos cuentan desde el primer guardado o carga con esto activado.
+- Con su propio interruptor, "Sugerir un nombre" en la ventana de ajustes de arquetipo de la armería rellena un nombre corto a partir del rol del arquetipo (Tank, Heal, DPS), las clases de las que vienen sus habilidades (Arc, DK, NB, Sorc, Plar, Den, Necro) y hasta tres conjuntos de equipo por sus apodos habituales, por ejemplo "Tank Arc/DK/NB Null/Spat/Slime", recortado para caber en el límite de nombre del juego.
+- Su propio interruptor muestra "Arquetipo actual:" con el icono y el nombre del arquetipo arriba en la pantalla de armería (modo teclado): el arquetipo cuyas habilidades de ambas barras y cuyo equipo coinciden con lo que llevas ahora, o UNK cuando ninguno coincide.
 
 ## Ligar para Stickerbook
 
 *Empieza desactivado.*  
 
 - El equipo que se liga al equiparlo solo entra en tu Colección de conjuntos una vez ligado. Un clic (botón de los ajustes, tecla o `/fqol bind`) liga cada pieza así de tu bolsa que aún no has coleccionado, tras una ventana emergente que dice cuántas.
-- Los objetos bloqueados y robados no se tocan, y tampoco los objetos saqueados en grupo que aún se pueden intercambiar, salvo que actives "Ligar también el botín de grupo que aún podrías intercambiar" (empieza desactivado). Solo se liga la calidad más baja de cada pieza, y nada mejor que Épica salvo que lo cambies.
+- Los objetos bloqueados y robados no se tocan, y tampoco los objetos saqueados en grupo que aún se pueden intercambiar, salvo que actives "Ligar también el botín de grupo que aún podrías intercambiar" (empieza desactivado). Solo se liga la calidad más baja de cada pieza, y nada mejor que Épico salvo que lo cambies.
 - Los objetos ligados ya no se pueden intercambiar ni vender a otros jugadores. "Ligar al saquear" lo hace a medida que llegan piezas nuevas a tu bolsa, sin preguntar, y revisa la bolsa una vez más tras Abrir todo. "Ligar al abrir un vendedor" revisa la bolsa cada vez que abres un mercader, así que también se ligan las piezas que ya están en tu bolsa. Ambos empiezan desactivados.
 
 ## Comida
@@ -289,7 +289,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 - **Comer automáticamente:** cuando a tu beneficio de comida o bebida le quedan 5 minutos o menos (eliges de 1 a 30), o se ha agotado, la comida que da ese beneficio se vuelve a comer desde tu bolsa. Come otra comida y sigue a la nueva. Nunca elige una comida por ti: sin beneficio de comida, una línea de chat te recuerda comer, como mucho 3 veces tras cada pantalla de carga. Con "Solo instancias" olvida tu comida cuando sales de la mazmorra o la prueba, así que cada partida empieza de cero. `/fqol fooddebug` lista tu beneficio de comida, el que mantiene Comer automáticamente y lo que da cada comida de tu bolsa.
 - Los addons solo pueden usar objetos fuera de combate, así que nunca come en un combate ni estando muerto: come en cuanto termina el combate. Una línea de chat dice qué comió, o que se acabó la comida. Las bebidas de experiencia como Psijic Ambrosia nunca cuentan como comida: Comer automáticamente no las toca.
-- "Dónde comer": solo instancias (mazmorras de grupo, pruebas, arenas, el Endless Archive y campos de batalla) o en todas partes.
+- "Dónde comer": solo instancias (mazmorras de grupo, pruebas, arenas, el Archivo Infinito y campos de batalla) o en todas partes.
 - **Aviso de falta de comida** (su propio interruptor): cuando llegas a uno de esos lugares sin beneficio de comida ni de bebida, **¡Sin beneficio de comida!** destella un segundo con un sonido, y una línea de chat te lo dice. Vuelve cada 3 minutos (eliges de 1 a 15, o 0 para solo una vez), como mucho 3 veces tras cada pantalla de carga, hasta que comas, pero nunca en un combate.
 - Conoce casi todas las comidas y bebidas desde el primer bocado, gracias a [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html).
 - Si otro de tus addons come por ti, desactívalo para que no entren en conflicto.
@@ -311,10 +311,10 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 *Empieza desactivado.*  
 
 - Cuando un arma encantada que llevas puesta, en la barra principal o en la secundaria, baja al 20 % de carga (eliges de 1 a 99), se carga con una gema de alma llena de tu bolsa: de las gemas de alma llenas normales, la más pequeña que la llena. Una línea de chat dice qué se cargó y cuántas gemas de alma quedan.
-- **Primero las gemas de alma de Coronas** (su propio interruptor): las gemas de alma de Coronas (de la Tienda de Coronas, cajas de coronas y recompensas) se usan antes que las normales. Desactivado, solo se usan cuando se acaban las normales.
+- **Primero las gemas de alma de Coronas** (su propio interruptor): las gemas de alma de Coronas (de la Tienda de coronas, cajas de coronas y recompensas) se usan antes que las normales. Desactivado, solo se usan cuando se acaban las normales.
 - Espera mientras estás en combate o muerto, y carga en cuanto termina la pelea. "Dónde cargar": Solo instancias (al principio) o En todas partes.
 - `/fqol chargedebug` lista la carga de tus armas y tus gemas de alma, y dice por qué cargó o no.
-- `/fqol writcheck` lista cada paso de tus encargos de artesanía y a cuál esperan el refinado automático y el desmontaje automático.
+- `/fqol writcheck` lista cada paso de tus encargos de artesanía y a cuál esperan el refinado automático y el desmantelamiento automático.
 - **Aviso de falta de gemas de alma** (su propio interruptor): cuando un arma necesita carga y no tienes gemas de alma llenas, o llegas a una instancia con armas encantadas y ninguna, **¡Sin gemas de alma!** parpadea un segundo con un sonido, y una línea de chat lo dice.
 - Si otro de tus addons carga armas, desactiva eso para que no entren en conflicto.
 
@@ -352,9 +352,9 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 *Empieza desactivado.*  
 
-- **Salir del grupo:** Salir del grupo, desde la ventana de grupo o un menú, sale al instante sin el cuadro "¿Salir del grupo?".
+- **Abandonar grupo:** Abandonar grupo, desde la ventana de grupo o un menú, sale al instante sin el cuadro "¿Seguro que quieres abandonar el grupo?".
 - Salir dentro de una mazmorra, prueba o campo de batalla te expulsa de ella, así que allí sigue preguntando mientras "Seguir preguntando en mazmorras, pruebas y campos de batalla" esté activado (lo está al principio).
-- Una tecla Salir del grupo en Controles > Fury's Addons > Fury's Quality of Life, sin asignar hasta que la fijes.
+- Una tecla Abandonar grupo en Controles > Fury's Addons > Fury's Quality of Life, sin asignar hasta que la fijes.
 - **Grupo grande:** invitar a un quinto jugador envía la invitación al instante, sin el cuadro "Conversión a grupo grande".
 - Su propio interruptor oculta las líneas de chat "Tu grupo es ahora un grupo grande." y "...un grupo pequeño.".
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
@@ -363,7 +363,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 *Empieza desactivado.*  
 
-- Cuando te unes a un grupo cuyo líder está en otro sitio, se oculta el aviso "¿Viajar hasta el líder del grupo?". Los grupos del buscador de grupos usan el salto propio del juego y no se tocan. Puedes seguir viajando desde la ventana de grupo.
+- Cuando te unes a un grupo cuyo líder está en otro sitio, se oculta el aviso "¿Viajar hasta el líder del grupo?". Los grupos del buscador de grupo usan el salto propio del juego y no se tocan. Puedes seguir viajando desde la ventana de grupo.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
 ## Aviso de amigos
@@ -373,12 +373,12 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Oculta las líneas de chat que dicen que un amigo se ha conectado o desconectado. Tu lista de amigos sigue mostrando quién está en línea.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
-## Confirmación de santuario
+## Confirmación de ermita
 
 *Empieza desactivado.*  
 
-- En un santuario, elegir un lugar en el mapa te lleva allí al instante, sin el cuadro "¿Viajar a ...?".
-- Viajar desde el mapa lejos de un santuario cuesta oro, así que sigue preguntando salvo que actives "También desde el mapa en cualquier sitio". Con un tiempo de espera de viaje, o sin oro suficiente, el cuadro propio del juego se muestra como siempre.
+- En una ermita, elegir un lugar en el mapa te lleva allí al instante, sin el cuadro "¿Viajar a ...?".
+- Viajar desde el mapa lejos de una ermita cuesta oro, así que sigue preguntando salvo que actives "También desde el mapa en cualquier sitio". Con un tiempo de espera de viaje, o sin oro suficiente, el cuadro propio del juego se muestra como siempre.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
 ## Confirmación automática
@@ -399,7 +399,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 *Empieza desactivado.*  
 
-- Hasta tres ventanas extra, cada una muestra una de tus pestañas de chat, que puedes mover y cambiar de tamaño. Mantén, por ejemplo, Hermandad y Susurros en pantalla junto a tu chat principal.
+- Hasta tres ventanas extra, cada una muestra una de tus pestañas de chat, que puedes mover y cambiar de tamaño. Mantén, por ejemplo, Gremio y Susurros en pantalla junto a tu chat principal.
 - Elige la pestaña de cada ventana. La ventana muestra los canales que elegiste para esa pestaña en las opciones de chat propias del juego.
 - **Primero crea las pestañas:** una ventana solo puede copiar una pestaña de chat que ya tengas. Clic derecho en una pestaña de tu chat > Crear pestaña nueva, ponle nombre, luego clic derecho en ella > Opciones y marca los canales que muestra.
 - Cada ventana es una copia: la pestaña se queda también en tu chat principal y nada cambia en el chat principal, así que los addons de chat siguen funcionando, y su aspecto (colores, marcas de hora) se mantiene.
@@ -413,8 +413,8 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 *Empieza desactivado.*  
 
-- Los libros, notas y cartas que abres por el mundo se cierran al instante. Los sigues aprendiendo: los libros de saber y los libros de líneas de habilidades cuentan en cuanto se abren.
-- Abre el mismo libro otra vez en 10 segundos y se queda abierto. Los libros que lees desde la Biblioteca del saber o tu bolsa no se tocan.
+- Los libros, notas y cartas que abres por el mundo se cierran al instante. Los sigues aprendiendo: los libros de historia y los libros de líneas de habilidades cuentan en cuanto se abren.
+- Abre el mismo libro otra vez en 10 segundos y se queda abierto. Los libros que lees desde la Biblioteca de historia o tu bolsa no se tocan.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
 ## Cerrar libros de motivos
@@ -422,17 +422,17 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 *Empieza desactivado.*  
 
 - Cuando aprendes un motivo de artesanía desde tu bolsa, la página de su libro se cierra al instante y vuelves a tu bolsa. Sigues aprendiendo el motivo.
-- Todos los demás libros que lees desde tu bolsa se siguen abriendo, así que puedes leer libros de saber cuando quieras.
+- Todos los demás libros que lees desde tu bolsa se siguen abriendo, así que puedes leer libros de historia cuando quieras.
 - Si tienes un addon que hace esto, desactívalo para que no entren en conflicto.
 
-## Contenedores
+## Recipientes
 
 *Empieza desactivado.*  
 
-- Un botón en la pantalla de inventario, bajo tus armas: Abrir todo abre cada contenedor de tu bolsa, uno tras otro, y coge lo que hay dentro. El número que lleva dice cuántos hay en tu bolsa.
+- Un botón en la pantalla de inventario, bajo tus armas: Abrir todo abre cada recipiente de tu bolsa, uno tras otro, y coge lo que hay dentro. El número que lleva dice cuántos hay en tu bolsa.
 - Pulsa otra vez para parar. Se para solo en combate, o cuando a tu bolsa le quedan 5 ranuras libres o menos (eliges el número). Los objetos bloqueados se saltan. Un objeto que no se abre se salta tras unos segundos, y la última línea de chat lo nombra. Las cajas de runas de coleccionables que ya tienes no se tocan ni se cuentan. Una línea de chat al final dice qué se hizo.
 - También `/fqol openall` y una tecla que puedes asignar. Filetear todo y Fileteado automático están en Pesca.
-- **Abrir contenedores de bonificación al llegar** (su propio interruptor): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty y Zenithar's Delightful Parcels se abren aproximadamente un segundo después de llegar a tu bolsa, fuera de combate, cada uno con su propia casilla. Necesita el juego en inglés.
+- **Abrir recipientes de bonificación al llegar** (su propio interruptor): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty y Zenithar's Delightful Parcels se abren aproximadamente un segundo después de llegar a tu bolsa, fuera de combate, cada uno con su propia casilla. Necesita el juego en inglés.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
 ## Destruir encargos de evento
@@ -465,11 +465,11 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Pequeñas casillas en la pantalla de juego, una por cada ranura de tu rueda de acceso rápido, con el icono del objeto y su cantidad. Haz clic en una casilla para que sea tu acceso rápido. Solo lo elige: lo sigues usando con tu propia tecla.
 - Dos por línea: de arriba abajo (2 de ancho) o una al lado de otra (2 de alto). Tamaño, ranuras vacías ocultas, solo en mazmorras de grupo, pruebas y arenas. Se puede mover.
 
-## Afinidad de compañero
+## Relación de compañero
 
 *Empieza desactivado.*  
 
-- Una línea de chat cada vez que a tu compañero le gusta o le disgusta algo que hiciste: "A Mirri le gustó eso: afinidad +45 (1.250, Amistoso)."
+- Una línea de chat cada vez que a tu compañero le gusta o le disgusta algo que hiciste: "A Mirri le ha gustado: relación +45 (1.250, Amistoso)."
 
 ## Desafíos de Tomo
 
@@ -481,14 +481,14 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 *Cada interruptor empieza desactivado.*  
 
-- Hablar con un banquero, mercader, mozo de cuadra, etc. abre al instante lo que ofrecen, sin su saludo. Un interruptor por servicio: Armería, Banco, Desmontar, Perista, Blanquear, Mercader, Establos. Los asistentes también cuentan.
+- Hablar con un banquero, mercader, mozo de cuadra, etc. abre al instante lo que ofrecen, sin su saludo. Un interruptor por servicio: Armería, Banco, Desmantelar, Perista, Blanquear, Mercader, Establos. Los ayudantes también cuentan.
 - Mantén pulsado Shift al empezar a hablar para ver el diálogo completo. Alguien que tiene una misión para ti siempre muestra el diálogo.
-- Cuando alguien ofrece más de un servicio que activaste, Banco va primero, luego Mercader, Perista, Blanquear, Armería, Desmontar y Establos.
+- Cuando alguien ofrece más de un servicio que activaste, Banco va primero, luego Mercader, Perista, Blanquear, Armería, Desmantelar y Establos.
 - Si tienes un addon que hace esto, desactívalo para que no entren en conflicto.
 
 ## Invitación automática
 
-Invitar por código, en una pequeña ventana. Cualquiera que escriba tu código en un chat que escuchas (tus hermandades, y el chat público si lo marcas), o te lo susurre, recibe una invitación de grupo mientras lideras el grupo o vas solo. Llenar hasta indica hasta dónde llega: Grupo dinámico mantiene el grupo lleno, o IA, Grupo o Prueba llenan hasta 2, 4 o 12 y lo desactivan. Expulsar miembros desconectados libera el puesto de quien lleve demasiado tiempo desconectado. Empieza desactivado en cada inicio de sesión y se desactiva cuando sales del grupo. Si también usas Fury's Guild Toolset, su pestaña Auto invite es lo mismo: un ajuste para ambos. `/fautoinvite` o una tecla la abre.  
+Invitar por código, en una pequeña ventana. Cualquiera que escriba tu código en un chat que escuchas (tus gremios, y el chat público si lo marcas), o te lo susurre, recibe una invitación de grupo mientras lideras el grupo o vas solo. Llenar hasta indica hasta dónde llega: Grupo dinámico mantiene el grupo lleno, o IA, Grupo o Prueba llenan hasta 2, 4 o 12 y lo desactivan. Expulsar miembros desconectados libera el puesto de quien lleve demasiado tiempo desconectado. Empieza desactivado en cada inicio de sesión y se desactiva cuando sales del grupo. Si también usas Fury's Guild Toolset, su pestaña Auto invite es lo mismo: un ajuste para ambos. `/fautoinvite` o una tecla la abre.  
 
 ## Pistas
 
@@ -506,9 +506,9 @@ Invitar por código, en una pequeña ventana. Cualquiera que escriba tu código 
 *Empieza desactivado.*  
 
 - **Fury's Loot History:** una pequeña ventana que lista lo que consigues, como una pestaña de chat. Lo más nuevo abajo, la rueda del ratón desplaza hacia atrás y los nombres de los objetos son enlaces (pasa el ratón para ver la descripción emergente).
-- **Qué muestra:** los objetos que consigues (bolsa, bolsa de artesanía y objetos de misión) y el oro y otras monedas, ambos activados al principio. **Lo que saquean los miembros del grupo** añade lo que saquean las personas de tu grupo, con su @name (desactivado al principio).
+- **Qué muestra:** los objetos que consigues (bolsa, arcón de artesanía y objetos de misión) y el oro y otras monedas, ambos activados al principio. **Lo que saquean los miembros del grupo** añade lo que saquean las personas de tu grupo, con su @name (desactivado al principio).
 - **Cuándo se muestra:** siempre (detrás de los menús, como el chat), o solo por el mundo.
-- **Ocultar la lista de botín del propio juego:** desactiva la lista de botín del juego a la derecha de la pantalla. Es el ajuste del propio juego (Ajustes > Jugabilidad > Objetos > Historial de botín), así que sigue desactivada incluso con este addon desactivado. Desmárcalo para recuperarla.
+- **Ocultar la lista de botín del propio juego:** desactiva la lista de botín del juego a la derecha de la pantalla. Es el ajuste del propio juego (Ajustes > Mecánicas de juego > Objetos > Historial de botín), así que sigue desactivada incluso con este addon desactivado. Desmárcalo para recuperarla.
 - **Aspecto:** líneas que conservar (200 al principio), tamaño del texto, la hora en cada línea, oscuridad del fondo, bloquear la ventana y Restablecer posición de la ventana.
 - Si tienes un addon que hace esto, desactívalo para que no entren en conflicto.
 
@@ -529,31 +529,31 @@ Algunos ajustes propios del juego que sus menús no muestran: el límite de foto
 ## Ajustes, comandos y teclas
 
 **Ventana principal:** `/fqol` o su tecla. Las funciones se listan a la izquierda en cinco grupos (Combate, Equipo y bolsas, Grupos y mazmorras, Mantenimiento, Mundo y juego), cada una marcada como Activada o Desactivada; elige una y aparece primero lo que hace, con sus ajustes justo debajo. Un cuadro de búsqueda encuentra una función por cualquier palabra de su texto, ajustes o consejos. **Ir a**, bajo el cuadro de búsqueda, mueve la lista a un grupo, y **Volver arriba** en el encabezado de cada grupo la vuelve a subir. **Página de ajustes:** el engranaje arriba a la derecha de la ventana, o `/fqol settings`, abre los mismos ajustes en Ajustes > Complementos > Fury's Quality of Life. Un cambio en uno se ve en el otro. Arriba de esa página, los enlaces **Ir a** te llevan directamente a un grupo, y el encabezado de cada grupo tiene un enlace **Volver arriba**.  
-**Tecla:** pulsa Esc, haz clic en **Controles** y luego en **Fury's Addons**. En **Fury's Quality of Life** hay teclas para la ventana principal, Seleccionar todo, Bloquear lo que llevo puesto, Desbloquear lo que llevo puesto, Registro de combate sí/no, Ligar piezas de conjunto, Abrir todos los contenedores, Filetear todos los peces y Salir del grupo. Empiezan sin asignar.  
+**Tecla:** pulsa Esc, haz clic en **Controles** y luego en **Fury's Addons**. En **Fury's Quality of Life** hay teclas para la ventana principal, Seleccionar todo (desmantelamiento), Bloquear lo que llevo puesto, Desbloquear lo que llevo puesto, Registro de combate sí/no, Ligar piezas de conjunto, Abrir todos los recipientes, Filetear todos los peces y Abandonar grupo. Empiezan sin asignar.  
 
 - `/fqol` abrir o cerrar la ventana principal
 - `/fqol start` la guía Empieza aquí (también el botón Empieza aquí de la barra de título de la ventana principal)
 - `/fqol settings` los ajustes en Ajustes > Complementos del juego
-- `/fqol select` Seleccionar todo en la pantalla de desmontaje que tengas abierta
+- `/fqol select` Seleccionar todo en la pantalla de desmantelamiento que tengas abierta
 - `/fqol lock` y `/fqol unlock` bloquear o desbloquear todo lo que llevas puesto
 - `/fqol log` activar o desactivar el registro de combate
 - `/fqol bind` ligar tus piezas de conjunto sin coleccionar (pregunta antes)
-- `/fqol openall` y `/fqol fillet` abrir todos los contenedores o filetear todos los peces de tu bolsa
+- `/fqol openall` y `/fqol fillet` abrir todos los recipientes o filetear todos los peces de tu bolsa
 - `/fqol destroywrits` destruir todos los encargos de evento de tu bolsa (sin ventana emergente)
-- `/fqol styles` listar el aspecto guardado con cada configuración de armería
+- `/fqol styles` listar el aspecto guardado con cada arquetipo de armería
 - `/fqol surveys` mostrar u ocultar la lista de Mapas de prospección
 - `/fqol leads` abrir o cerrar la ventana de Pistas
 - `/fautoinvite` abrir o cerrar la ventana de Invitación automática (`/fautoinvite on`, `/fautoinvite off`)
 - `/fqol pledges` las promesas de los Intrépidos de hoy y de mañana
 - `/fqol stickerdebug` listar lo que encuentra la Cola de Stickerbook para cada mazmorra
-- `/fqol armorycheck` decir por qué cada configuración de armería coincide o no con lo que llevas
+- `/fqol armorycheck` decir por qué cada arquetipo de armería coincide o no con lo que llevas
 - `/fqol help` listar los comandos
 - `/furyqol` hace lo mismo, por si otro addon usa /fqol
 
 ## Preguntas
 
-**¿Puede desmontar algo por sí solo?**  
-Seleccionar todo no puede. Solo llena la ranura: tú pulsas Desmontar, y el juego te pide confirmar cuando hay más de un objeto en la ranura. El Desmontaje automático sí puede, pero solo si lo activas (empieza desactivado), y una ventana emergente lista antes cada objeto salvo que también desactives eso.  
+**¿Puede desmantelar algo por sí solo?**  
+Seleccionar todo no puede. Solo llena la ranura: tú pulsas Desmantelar, y el juego te pide confirmar cuando hay más de un objeto en la ranura. El Desmantelamiento automático sí puede, pero solo si lo activas (empieza desactivado), y una ventana emergente lista antes cada objeto salvo que también desactives eso.  
 
 **¿Por qué se dejó fuera un objeto?**  
 La línea de chat tras cada clic dice por qué. La descripción emergente del botón lista lo que se deja fuera con tus ajustes actuales.  
@@ -562,7 +562,7 @@ La línea de chat tras cada clic dice por qué. La descripción emergente del bo
 No. Te avisa de que hay un pez en el anzuelo; tú pulsas tu tecla de interactuar.  
 
 **¿Necesito FCO ItemSaver?**  
-No. Si lo usas, lo que protege del desmontaje no se toca. Sin él, el bloqueo de objetos propio del juego hace el trabajo.  
+No. Si lo usas, lo que protege del desmantelamiento no se toca. Sin él, el bloqueo de objetos propio del juego hace el trabajo.  
 
 **¿Escribe en el chat por mí?**  
 No. Los addons no pueden. Los avisos de cofre, saco pesado y quién inició solo llenan el cuadro del chat de grupo; tú pulsas Intro.  
@@ -575,8 +575,8 @@ Más pequeñas comodidades, cada una con su propio interruptor que empieza desac
 
 ## Más de Fury
 
-- [**Fury's Account Sync**](https://www.esoui.com/downloads/info5106.html): iguala tus otras cuentas de este PC con la principal: ajustes, teclas, ajustes de addons y configuraciones.
-- [**Fury's Armory Toolset**](https://www.esoui.com/downloads/info5236-FurysArmory.html): más configuraciones que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista de pasos.
+- [**Fury's Account Sync**](https://www.esoui.com/downloads/info5106.html): iguala tus otras cuentas de este PC con la principal: ajustes, teclas, ajustes de addons y arquetipos.
+- [**Fury's Armory Toolset**](https://www.esoui.com/downloads/info5236-FurysArmory.html): más arquetipos que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista de pasos.
 - [**Fury's Character Tracker**](https://www.esoui.com/downloads/info5078.html): todos tus personajes en un tablero: líneas de habilidades, artesanía, investigación, encargos diarios, monedero y equipo.
 - [**Fury's Command Center**](https://www.esoui.com/downloads/info5131.html): una pequeña barra con recuentos en vivo de todos tus addons de Fury (solicitudes, alertas del banco, encargos, espacio en la bolsa y más), y una ventana con una tarjeta para cada uno.
 - [**Fury's Guild Toolset**](https://www.esoui.com/downloads/info5063.html): el kit del oficial: alertas del banco, informes de miembros e inactividad, totales semanales del comerciante, rifas, inscripciones a eventos y reclutamiento.

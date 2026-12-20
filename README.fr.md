@@ -19,7 +19,7 @@ Obtenez-le sur [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLi
 - La page de paramètres utilise **LibAddonMenu-2.0** de Seerah et sirinsidiator.
 - Fonctionne avec **FCO ItemSaver** de Baertram et **Item Saver** de Randactyl : ce qu'ils protègent n'est pas touché. Aucun des deux n'est nécessaire.
 - Les addons ci-dessous sont excellents, et Quality of Life leur doit ses idées. J'en utilisais beaucoup côte à côte, et avec des paramètres répartis à autant d'endroits, les garder tous réglés et à jour devenait ingérable. Les écrans de chargement s'allongeaient aussi avec autant d'addons. J'ai donc créé Quality of Life : un seul addon à charger, gérer et mettre à jour au lieu de plusieurs, avec des paramètres partagés par tous les comptes du PC, plus quelques ajustements que je voulais. Merci à leurs auteurs. Le code ici est écrit de zéro. Certains font bien plus que la partie reprise ici, alors gardez-les si vous utilisez le reste.
-- Les addons : [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) de KrykiZZ (Donjons de A à Z), [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) de muh (journal de combat), [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) de @Jarva et @Masteroshi430 (@noms dans les groupes), [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) de Rednas (annonce de coffre), **Who Pulled** de @Duesentrieb (qui a engagé), [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) d'Incanus, dack_janiels, nogetrandom et andy.s (les deux barres, les crux sur les compétences, et les styles de compétence et compétences activables sur la barre), [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html) de Darianopolis et barny (suivi des cumuls), [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) de @CyberOnEso, @Dekakaruk et loosej (style d'armurerie, icônes des apparences enregistrées et verrou de build), [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) de ShinyBones (liaison Stickerbook), [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) de @code65536 (paramètres cachés du jeu), [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html) de @code65536 (défis des Tomes), [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html) d'ahmetertem et sinnereso (Tout raffiner, déconstruction auto, une case à cocher par écran, plus de types à laisser de côté et meilleure qualité par type dans Tout sélectionner), [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html) de Klingo et Masteroshi430 (les vérifications que font le raffinage auto et la déconstruction auto avant de démarrer), [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html) de secretrob et Hoft (cadres de groupe et leur icône de cor, compagnons du groupe, l'aspect du sélecteur d'accès rapide, le déplacement des demandes du jeu, barres de ressources, panneau latéral, accepter la vérification de préparation ; suppression du courrier, quitter le groupe, grand groupe, voyager vers le chef, notifications d'amis, d'oratoires et d'objets verrouillés, ramassage en étant furtif, fermer les livres, Tout ouvrir et Tout fileter, et la mention « (quotidien) » sur les engagements du jour), [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html) de STUDLETON, ownedbynico et JN_Slevin (repas auto, réparation auto avec des nécessaires et chez les marchands), [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html) de XanDDemoX et Baertram (recharge auto des armes), [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html) de tim99, votan et Antisenil (file Stickerbook), [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html) d'andy.s et Immortalized007 (changement de barre à Cloudrest), [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html) de bulton-fr (cartes de repérage), [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html) de Kyzeragon (conteneurs bonus, vérification de l'équipement, suivi de quêtes dans les épreuves, sélecteur d'accès rapide, affinité du compagnon), **LeadList** d'Irhak (pistes), et **WritWorthy** de ziggr (la liste des commandes d'événement dans Détruire les commandes d'événement).
+- Les addons : [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) de KrykiZZ (Donjons de A à Z), [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) de muh (journal de combat), [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) de @Jarva et @Masteroshi430 (@noms dans les groupes), [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) de Rednas (annonce de coffre), **Who Pulled** de @Duesentrieb (qui a engagé), [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) d'Incanus, dack_janiels, nogetrandom et andy.s (les deux barres, les crux sur les compétences, et les styles de compétence et compétences activables sur la barre), [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html) de Darianopolis et barny (suivi des cumuls), [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) de @CyberOnEso, @Dekakaruk et loosej (style d'armurerie, icônes des apparences enregistrées et verrou d'archétype), [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) de ShinyBones (liaison Stickerbook), [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) de @code65536 (paramètres cachés du jeu), [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html) de @code65536 (défis des Tomes), [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html) d'ahmetertem et sinnereso (Tout raffiner, déconstruction auto, une case à cocher par écran, plus de types à laisser de côté et meilleure qualité par type dans Tout sélectionner), [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html) de Klingo et Masteroshi430 (les vérifications que font le raffinage auto et la déconstruction auto avant de démarrer), [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html) de secretrob et Hoft (cadres de groupe et leur icône de cor, compagnons du groupe, l'aspect du sélecteur de raccourcis, le déplacement des demandes du jeu, barres de ressources, panneau latéral, accepter la vérification de statut ; suppression du courrier, quitter le groupe, grand groupe, voyager vers le chef, notifications d'amis, d'oratoires et d'objets verrouillés, ramassage en étant furtif, fermer les livres, Tout ouvrir et Tout fileter, et la mention « (quotidien) » sur les engagements du jour), [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html) de STUDLETON, ownedbynico et JN_Slevin (repas auto, réparation auto avec des nécessaires et chez les marchands), [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html) de XanDDemoX et Baertram (recharge auto des armes), [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html) de tim99, votan et Antisenil (file Stickerbook), [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html) d'andy.s et Immortalized007 (changement de barre à Cloudrest), [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html) de bulton-fr (cartes de repérage), [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html) de Kyzeragon (conteneurs bonus, vérification de l'équipement, suivi de quêtes dans les épreuves, sélecteur de raccourcis, relation du compagnon), **LeadList** d'Irhak (pistes), et **WritWorthy** de ziggr (la liste des commandes d'événement dans Détruire les commandes d'événement).
 - Les fonctions de nourriture utilisent **LibFoodDrinkBuff** de Scootworks et Baertram (requise depuis la 1.0.40).
 - Détails de l'API du jeu tirés du wiki ESOUI et du code source de l'interface d'ESO de ZeniMax.
 - Licence : PolyForm Noncommercial 1.0.0. Libre d'utilisation et de partage ; la vente nécessite une licence séparée de l'auteur.
@@ -49,17 +49,17 @@ Pas besoin de lire toute cette page pour démarrer. Commencer ici est une courte
 - La dernière étape liste les fonctions que vous avez activées.
 - Vous le voulez de nouveau ? Cliquez sur **Commencer ici** dans la barre de titre de la fenêtre principale, ou tapez `/fqol start`.
 
-Les étapes : bienvenue, équipement et sacs, groupes et donjons, fenêtres à l'écran (barres de compétences, cadres de groupe, barres de ressources, suivi des cumuls, sélecteur d'accès rapide), combat, entretien, placement des éléments à l'écran, pêche, repérages et pistes, moins de fenêtres et de clics (avec Passer le premier dialogue), à travers le monde (affinité, fenêtres de discussion, historique du butin, panneau latéral), comment utiliser la fenêtre principale, et une dernière vérification de ce qui est activé.
+Les étapes : bienvenue, équipement et sacs, groupes et donjons, fenêtres à l'écran (barres de compétences, cadres de groupe, barres de ressources, suivi des cumuls, sélecteur de raccourcis), combat, entretien, placement des éléments à l'écran, pêche, repérages et pistes, moins de fenêtres et de clics (avec Passer le premier dialogue), à travers le monde (relation, fenêtres de discussion, historique du butin, panneau latéral), comment utiliser la fenêtre principale, et une dernière vérification de ce qui est activé.
 
 ### Le confort phare : Tout sélectionner quand vous déconstruisez
-Un bouton **Tout sélectionner** à côté du grand emplacement d'objet place en un clic chaque objet de la liste que vous regardez dans l'emplacement. Il laisse de côté vos objets verrouillés, d'ensemble et à rechercher, et il ne fait que sélectionner : c'est toujours vous qui appuyez sur Déconstruire.  
+Un bouton **Tout sélectionner** à côté du grand emplacement d'objet place en un clic chaque objet de la liste que vous regardez dans l'emplacement. Il laisse de côté vos objets verrouillés, d'ensemble et à rechercher, et il ne fait que sélectionner : c'est toujours vous qui appuyez sur Démonter.  
 
 - **Tout est désactivé au départ.**  L'addon ne fait rien tant que vous n'activez pas une fonction.
-- **Il ne fait que sélectionner.**  Rien n'est déconstruit tant que vous n'appuyez pas sur la touche Déconstruire du jeu, et le jeu vous demande toujours de confirmer.
+- **Il ne fait que sélectionner.**  Rien n'est déconstruit tant que vous n'appuyez pas sur la touche Démonter du jeu, et le jeu vous demande toujours de confirmer.
 - **Prudent au départ.**  Les objets d'ensemble, l'équipement que vous pouvez encore rechercher, l'équipement fabriqué, l'équipement de l'armurerie et tout ce qui est meilleur que Supérieur (bleu) sont laissés de côté tant que vous ne les autorisez pas.
 - **Les verrous sont respectés.**  Les objets que vous avez verrouillés dans le jeu ne sont jamais sélectionnés. Ni les objets que protège FCO ItemSaver ou Item Saver, si vous utilisez l'un d'eux.
 
-**Placer les fenêtres : Déplacer mes fenêtres.** En haut des paramètres (ou `/fqol move`) : chaque fenêtre de Quality of Life que vous avez activée s'affiche en même temps, déverrouillée, pour que vous puissiez les placer les unes par rapport aux autres. Les cadres de groupe montrent 12 joueurs d'exemple et les compagnons 3 exemples, comme une épreuve complète. Les demandes du jeu (vérifications de préparation, votes, invitations de groupe, réanimation), sa barre de réanimation et son panneau de mort, qui apparaissent en bas dans les épreuves, s'affichent sous forme de cadres que vous pouvez aussi faire glisser. Les fenêtres de vos autres addons de Fury (Tank Toolset, la bande de Command Center) se déverrouillent avec elles. De même que toutes les fenêtres du jeu que déplace son mode Modifier l'ATH (menu Échap) : boussole, suivi de quêtes, bonus, synergie, alertes, annonces et plus. Un dépôt est enregistré via le mode Modifier l'ATH du jeu, les deux sont donc toujours d'accord ; clic droit sur un cadre du jeu pour le remettre en place. **Fenêtres du jeu** sur la bannière affiche ou masque les cadres du jeu. Terminé ou Échap les verrouille et rouvre les paramètres. **Réinitialiser les positions** les remet là où elles étaient au départ.  
+**Placer les fenêtres : Déplacer mes fenêtres.** En haut des paramètres (ou `/fqol move`) : chaque fenêtre de Quality of Life que vous avez activée s'affiche en même temps, déverrouillée, pour que vous puissiez les placer les unes par rapport aux autres. Les cadres de groupe montrent 12 joueurs d'exemple et les compagnons 3 exemples, comme une épreuve complète. Les demandes du jeu (vérifications de statut, votes, invitations de groupe, réanimation), sa barre de réanimation et son panneau de mort, qui apparaissent en bas dans les épreuves, s'affichent sous forme de cadres que vous pouvez aussi faire glisser. Les fenêtres de vos autres addons de Fury (Tank Toolset, la bande de Command Center) se déverrouillent avec elles. De même que toutes les fenêtres du jeu que déplace son mode Modifier l'ATH (menu Échap) : boussole, suivi de quêtes, bonus, synergie, alertes, annonces et plus. Un dépôt est enregistré via le mode Modifier l'ATH du jeu, les deux sont donc toujours d'accord ; clic droit sur un cadre du jeu pour le remettre en place. **Fenêtres du jeu** sur la bannière affiche ou masque les cadres du jeu. Terminé ou Échap les verrouille et rouvre les paramètres. **Réinitialiser les positions** les remet là où elles étaient au départ.  
 
 **Clavier et souris :** conçu pour l'interface clavier et souris. Il n'est ni conçu ni testé pour le mode manette.  
 
@@ -72,13 +72,13 @@ Un bouton **Tout sélectionner** à côté du grand emplacement d'objet place en
 1. Tapez `/fqol` dans la discussion. La première fois sur une nouvelle installation, un court guide **Commencer ici** s'ouvre : chaque fonction avec son interrupteur principal, étape par étape. Ensuite, c'est la fenêtre principale qui s'ouvre : les fonctions à gauche en cinq groupes (Combat, Équipement et sacs, Groupes et donjons, Entretien, Monde et jeu), chacune marquée Activé ou Désactivé, avec un aperçu en premier. Choisissez-en une : ce qu'elle fait apparaît d'abord à droite, avec ses paramètres juste en dessous.
 2. Trop de fonctions à faire défiler ? **Aller à**, sous le champ de recherche, amène la liste à un groupe. **Retour en haut**, sur chaque titre de groupe, la fait remonter.
 3. Choisissez **Déconstruire** à gauche et activez **Boutons Tout sélectionner et Ne rien sélectionner**.
-4. Ouvrez l'onglet Déconstruire d'un atelier d'artisanat et cliquez sur **Tout sélectionner**.
+4. Ouvrez l'onglet Démontage d'un atelier d'artisanat et cliquez sur **Tout sélectionner**.
 
 ## Déconstruire
 
 *Un seul interrupteur l'active partout. Il est désactivé au départ. Décochez un écran dans les paramètres pour l'y masquer.*  
 
-- **Ateliers d'artisanat :**  L'onglet Déconstruire des ateliers de forge, de couture, de travail du bois et de joaillerie.
+- **Ateliers d'artisanat :**  L'onglet Démontage des ateliers de forge, de couture, de travail du bois et de joaillerie.
 - **Tables d'enchantement :**  L'onglet Extraction, pour les glyphes.
 - **Assistant de déconstruction :**  L'écran de déconstruction universelle de Giladil le Chiffonnier.
 
@@ -87,7 +87,7 @@ Un bouton **Tout sélectionner** à côté du grand emplacement d'objet place en
 - Après chaque clic, une ligne de discussion dit combien d'objets ont été sélectionnés et pourquoi les autres ont été laissés de côté, par exemple : 31 objets sélectionnés. 6 laissés de côté : 4 objets d'ensemble, 2 avec un trait à rechercher.
 - **Ne rien sélectionner**, juste en dessous, vide de nouveau l'emplacement. Vous pouvez toujours ajouter ou retirer n'importe quel objet à la main.
 - **Lister la sélection dans la discussion** (son propre interrupteur, désactivé au départ) : des lignes de discussion avec le lien de chaque objet ajouté.
-- **Garder l'emplacement rempli** (son propre interrupteur, désactivé au départ) : après Tout sélectionner, chaque déconstruction est suivie du lot suivant, si bien qu'un sac plein ne demande que quelques appuis sur la touche Déconstruire. Il s'arrête quand la liste est vide, quand vous cliquez sur Ne rien sélectionner ou quand vous quittez l'atelier.
+- **Garder l'emplacement rempli** (son propre interrupteur, désactivé au départ) : après Tout sélectionner, chaque déconstruction est suivie du lot suivant, si bien qu'un sac plein ne demande que quelques appuis sur la touche Démonter. Il s'arrête quand la liste est vide, quand vous cliquez sur Ne rien sélectionner ou quand vous quittez l'atelier.
 
 ## Ce que Tout sélectionner laisse de côté
 
@@ -102,7 +102,7 @@ Un bouton **Tout sélectionner** à côté du grand emplacement d'objet place en
 - **Pièces d'ensemble pas encore collectionnées :** gardées à l'écart même quand les objets d'ensemble sont autorisés, pour que vous puissiez d'abord les lier.
 - **Équipement avec un trait encore à rechercher** sur ce personnage.
 - **Équipement fabriqué :** l'équipement créé par un joueur. Les glyphes ne sont pas concernés.
-- **Équipement dans un build d'armurerie.**
+- **Équipement dans un archétype d'armurerie.**
 - **Meilleure qualité à sélectionner :** les objets meilleurs que celle-ci sont laissés de côté. Elle commence à Supérieur (bleu). Les armures et armes, les bijoux et les glyphes ont chacun la leur ; les bijoux et les glyphes suivent les armures et armes tant que vous ne les réglez pas.
 
 **Si vous les activez (chacun est désactivé au départ)**
@@ -150,9 +150,9 @@ Un bouton **Tout sélectionner** à côté du grand emplacement d'objet place en
 ## Alerte de file
 
 *Un interrupteur. Désactivé au départ.*  
-Quand la recherche de donjon, une file de champ de bataille ou une autre file de recherche de groupe vous demande si vous êtes prêt, un son et **Votre file d'attente est prête !** à l'écran vous préviennent, pour que vous ne la manquiez pas en regardant ailleurs. C'est toujours vous qui acceptez, sauf si Accepter la vérification de préparation est activé. Elle a son propre choix de son et un bouton pour l'essayer.  
+Quand la recherche de donjon, une file de champ de bataille ou une autre file de recherche de groupe vous demande si vous êtes prêt, un son et **Votre file d'attente est prête !** à l'écran vous préviennent, pour que vous ne la manquiez pas en regardant ailleurs. C'est toujours vous qui acceptez, sauf si Accepter la vérification de statut est activé. Elle a son propre choix de son et un bouton pour l'essayer.  
 
-**Accepter la vérification de préparation** (son propre interrupteur) : quand la file est prête, elle est acceptée pour vous après une courte attente, 3 secondes sauf si vous changez cela (0 à 10). Refusez-la pendant ce temps pour rester dehors. Elle attend pendant que vous êtes en combat, et une ligne de discussion dit quand elle a été acceptée. Fonctionne avec ou sans l'alerte. Désactivé au départ. Si d'autres addons ont une acceptation automatique activée, désactivez-la chez eux pour qu'un seul accepte.  
+**Accepter la vérification de statut** (son propre interrupteur) : quand la file est prête, elle est acceptée pour vous après une courte attente, 3 secondes sauf si vous changez cela (0 à 10). Refusez-la pendant ce temps pour rester dehors. Elle attend pendant que vous êtes en combat, et une ligne de discussion dit quand elle a été acceptée. Fonctionne avec ou sans l'alerte. Désactivé au départ. Si d'autres addons ont une acceptation automatique activée, désactivez-la chez eux pour qu'un seul accepte.  
 
 ## Verrou d'armure
 
@@ -188,7 +188,7 @@ Quand la recherche de donjon, une file de champ de bataille ou une autre file de
 ## Journal de combat
 
 *Un interrupteur par lieu. Tous sont désactivés au départ.*  
-Le journal de combat du jeu (`/encounterlog`) écrit chaque coup, soin et bonus d'un combat dans Documents\Elder Scrolls Online\live\Logs\Encounter.log, pour les sites de journaux de combat. Choisissez les lieux : donjons de groupe, épreuves, arènes, les Archives infinies, maisons, champs de bataille, Cyrodiil, la Cité impériale. Le journal s'active quand vous arrivez et se désactive quand vous partez.  
+Le journal de combat du jeu (`/encounterlog`) écrit chaque coup, soin et bonus d'un combat dans Documents\Elder Scrolls Online\live\Logs\Encounter.log, pour les sites de journaux de combat. Choisissez les lieux : donjons de groupe, épreuves, arènes, l'Archive infinie, maisons, champs de bataille, Cyrodiil, la Cité impériale. Le journal s'active quand vous arrivez et se désactive quand vous partez.  
 
 - Seul un journal lancé par cet addon est désactivé. Un journal que vous avez lancé vous-même n'est pas touché.
 - **Normal ou vétéran :** les donjons de groupe, les épreuves et les arènes ont chacun leur propre choix : les deux, vétéran seulement, ou normal seulement.
@@ -221,17 +221,17 @@ Dans les donjons de groupe, les épreuves et les arènes, quand vous entrez en c
 *Désactivé au départ.*  
 
 - Notre propre barre d'action sur deux rangées : votre barre principale en haut, votre barre secondaire en dessous, et une flèche verte sur la barre où vous êtes.
-- Votre accès rapide à gauche, et les deux ultimes à droite, celui de la barre principale en haut et celui de la secondaire en dessous.
+- Votre raccourci à gauche, et les deux ultimes à droite, celui de la barre principale en haut et celui de la secondaire en dessous.
 - Chaque emplacement montre le temps restant de son effet. Vos points d'ultime peuvent s'afficher une fois, à droite des deux ultimes, et chaque ultime son coût : vert quand vous en avez assez, jaune à 90 %, rouge en dessous. Un ultime prêt reçoit un cadre plus épais.
 - Avec leurs propres interrupteurs, les compétences montrent l'icône du style de compétence que vous avez équipé, et une compétence activable qui est active (comme une bannière ou une aura) reçoit un épais cadre doré avec une lueur et le tourbillon doré animé du jeu. Un ultime prêt peut aussi jouer l'animation verte d'ultime prêt du jeu. Aspect du minuteur choisit comment s'affiche le temps restant : Actuel, Vif, Grand ou Petit coin.
 - En forme de loup-garou (ou avec Volendrung, la forme de feu follet de la Citadelle lucente ou toute autre barre que le jeu substitue), cette barre s'affiche dans la rangée du haut tant qu'elle est active.
-- La barre où vous n'êtes pas est assombrie, ultime compris. Les noms des touches, l'accès rapide et les points avec le coût ont chacun leur propre interrupteur. Réglez sa taille dans les paramètres, déplacez-la avec **Déplacer mes fenêtres**, et masquez la barre d'action du jeu si vous le souhaitez.
+- La barre où vous n'êtes pas est assombrie, ultime compris. Les noms des touches, le raccourci et les points avec le coût ont chacun leur propre interrupteur. Réglez sa taille dans les paramètres, déplacez-la avec **Déplacer mes fenêtres**, et masquez la barre de compétences du jeu si vous le souhaitez.
 - Elle ne fait qu'afficher : vos touches déclenchent toujours les boutons du jeu, donc une compétence ou l'ultime de la barre secondaire demande d'abord un changement de barre.
 
 ## Cadres de groupe
 
 *Désactivé au départ.*  
-Nos propres cadres de groupe : une rangée par membre, les tanks d'abord, puis les soigneurs, puis les DPS. Chaque rangée a l'icône de rôle dans la couleur du rôle (pour ne jamais dépendre de la seule couleur), le @nom, les CP (ou le niveau), la santé max (comme 46.8k) et le pourcentage, et la barre se remplit dans la couleur du rôle. Jusqu'à 4 membres tiennent sur une colonne ; dans une épreuve (5 à 12), sur deux colonnes de 6. Avec leurs propres interrupteurs, un membre hors de portée de soutien s'estompe, une mort joue un son, et les cadres restent à l'écran quand vous n'êtes pas en groupe (votre propre rangée). La barre d'un membre mort devient noire, avec un crâne et « Mort ». La rangée du chef de groupe a une étoile, et un membre qui a en ce moment un bonus de cor (War Horn, Sturdy Horn ou Aggressive Horn) affiche l'icône de cor, pour que vous voyiez aussi qui était hors de portée. Survolez une rangée pour son nom de personnage, sa classe, son rôle, sa santé exacte et sa zone. Clic droit sur une rangée pour le menu de membre de groupe du jeu (chuchoter, voyager vers le joueur, ajouter en ami, exclure, promouvoir chef et le reste, comme dans la fenêtre de groupe). « Masquer les cadres de groupe du jeu » ne laisse que les nôtres à l'écran quand vous êtes en groupe. Déplaçable.  
+Nos propres cadres de groupe : une rangée par membre, les tanks d'abord, puis les soigneurs, puis les DPS. Chaque rangée a l'icône de rôle dans la couleur du rôle (pour ne jamais dépendre de la seule couleur), le @nom, les PC (ou le niveau), la santé max (comme 46.8k) et le pourcentage, et la barre se remplit dans la couleur du rôle. Jusqu'à 4 membres tiennent sur une colonne ; dans une épreuve (5 à 12), sur deux colonnes de 6. Avec leurs propres interrupteurs, un membre hors de portée de soutien s'estompe, une mort joue un son, et les cadres restent à l'écran quand vous n'êtes pas en groupe (votre propre rangée). La barre d'un membre mort devient noire, avec un crâne et « Mort ». La rangée du chef de groupe a une étoile, et un membre qui a en ce moment un bonus de cor (War Horn, Sturdy Horn ou Aggressive Horn) affiche l'icône de cor, pour que vous voyiez aussi qui était hors de portée. Survolez une rangée pour son nom de personnage, sa classe, son rôle, sa santé exacte et sa zone. Clic droit sur une rangée pour le menu de membre de groupe du jeu (chuchoter, voyager vers le joueur, ajouter en ami, renvoyer, promouvoir chef et le reste, comme dans la fenêtre de groupe). « Masquer les cadres de groupe du jeu » ne laisse que les nôtres à l'écran quand vous êtes en groupe. Déplaçable.  
 
 ## Compagnons du groupe
 
@@ -251,7 +251,7 @@ Une petite barre verticale de six boutons sur l'écran de jeu, de A à Z. Assist
 ## Compteur de crux
 
 *Désactivé au départ.*  
-Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite de chaque compétence placée qui utilise les crux, comme Fatecarver et Remedy Cascade, sur la barre d'action du jeu et sur Barres de compétences. Vert à 3.  
+Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite de chaque compétence placée qui utilise les crux, comme Fatecarver et Remedy Cascade, sur la barre de compétences du jeu et sur Barres de compétences. Vert à 3.  
 
 ## Suivi des cumuls
 
@@ -266,14 +266,14 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 *Désactivé au départ.*  
 
 - **Déménage dans [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) :** avec Fury's Armory Toolset activé, Style d'armurerie tourne là-bas à la place, avec vos paramètres et apparences enregistrées repris automatiquement. Quality of Life garde sa propre copie telle qu'elle était.
-- L'armurerie du jeu enregistre votre équipement, vos compétences et vos points de champion, mais pas votre apparence. Avec ceci activé, enregistrer un build enregistre aussi ce que vous avez sorti : costume, chapeau, coiffure, peau, métamorphose, marques, ornements, personnalité, monture et familier. Votre titre, votre rôle de recherche de groupe et les styles de compétence de vos compétences placées ont leurs propres interrupteurs.
-- Charger le build les remet un par un, en attendant que le jeu confirme chacun, et jamais en combat. Un familier ou une monture que vous ne pouvez pas utiliser là où vous êtes (une maison, Cyrodiil) revient quand vous arrivez ensuite là où c'est possible. Un build enregistré là où le jeu cache votre familier garde quand même ce familier.
-- Le titre est enregistré par son nom, donc débloquer un nouveau titre ne peut pas le changer. Une ligne de discussion dit ce qui a été enregistré ou remis, et `/fqol styles` liste ce que garde chaque build.
-- Avec son propre interrupteur, de petites icônes à droite de l'en-tête du build ouvert sur l'écran d'armurerie montrent ce que garde ce build (survolez-en une pour son nom et le titre enregistré).
-- Avec son propre interrupteur, un verrou à côté de la flèche du build ouvert empêche d'écraser ce build par accident (Enregistrer est grisé) ; le chargement fonctionne toujours.
-- Avec son propre interrupteur, « Tri : » en haut à droite de l'écran d'armurerie liste vos builds dans l'ordre du jeu, par nom, premier enregistrement, dernier enregistrement, dernier chargement ou rôle de groupe. Seul l'ordre de la liste change ; le jeu ne garde aucune date pour les builds, les durées comptent donc à partir du premier enregistrement ou chargement avec ceci activé.
-- Avec son propre interrupteur, « Suggérer un nom » dans la fenêtre des paramètres de build de l'armurerie remplit un nom court à partir du rôle du build (Tank, Heal, DPS), des classes d'où viennent ses compétences (Arc, DK, NB, Sorc, Plar, Den, Necro) et jusqu'à trois ensembles d'équipement par leurs surnoms courants, par exemple « Tank Arc/DK/NB Null/Spat/Slime », raccourci pour tenir dans la limite de nom du jeu.
-- Son propre interrupteur affiche « Build actuel : » avec l'icône et le nom du build en haut de l'écran d'armurerie (mode clavier) : le build dont les compétences des deux barres et l'équipement correspondent à ce que vous portez maintenant, ou UNK si aucun ne correspond.
+- L'armurerie du jeu enregistre votre équipement, vos compétences et vos points de champion, mais pas votre apparence. Avec ceci activé, enregistrer un archétype enregistre aussi ce que vous avez sorti : déguisement, chapeau, coiffure, peau, polymorphe, marques, ornements, personnalité, monture et familier. Votre titre, votre rôle de recherche de groupe et les styles de compétence de vos compétences placées ont leurs propres interrupteurs.
+- Charger l'archétype les remet un par un, en attendant que le jeu confirme chacun, et jamais en combat. Un familier ou une monture que vous ne pouvez pas utiliser là où vous êtes (une maison, Cyrodiil) revient quand vous arrivez ensuite là où c'est possible. Un archétype enregistré là où le jeu cache votre familier garde quand même ce familier.
+- Le titre est enregistré par son nom, donc débloquer un nouveau titre ne peut pas le changer. Une ligne de discussion dit ce qui a été enregistré ou remis, et `/fqol styles` liste ce que garde chaque archétype.
+- Avec son propre interrupteur, de petites icônes à droite de l'en-tête de l'archétype ouvert sur l'écran d'armurerie montrent ce que garde cet archétype (survolez-en une pour son nom et le titre enregistré).
+- Avec son propre interrupteur, un verrou à côté de la flèche de l'archétype ouvert empêche d'écraser cet archétype par accident (Enregistrer est grisé) ; le chargement fonctionne toujours.
+- Avec son propre interrupteur, « Tri : » en haut à droite de l'écran d'armurerie liste vos archétypes dans l'ordre du jeu, par nom, premier enregistrement, dernier enregistrement, dernier chargement ou rôle de groupe. Seul l'ordre de la liste change ; le jeu ne garde aucune date pour les archétypes, les durées comptent donc à partir du premier enregistrement ou chargement avec ceci activé.
+- Avec son propre interrupteur, « Suggérer un nom » dans la fenêtre des réglages d'archétype de l'armurerie remplit un nom court à partir du rôle de l'archétype (Tank, Heal, DPS), des classes d'où viennent ses compétences (Arc, DK, NB, Sorc, Plar, Den, Necro) et jusqu'à trois ensembles d'équipement par leurs surnoms courants, par exemple « Tank Arc/DK/NB Null/Spat/Slime », raccourci pour tenir dans la limite de nom du jeu.
+- Son propre interrupteur affiche « Archétype actuel : » avec l'icône et le nom de l'archétype en haut de l'écran d'armurerie (mode clavier) : l'archétype dont les compétences des deux barres et l'équipement correspondent à ce que vous portez maintenant, ou UNK si aucun ne correspond.
 
 ## Liaison Stickerbook
 
@@ -289,7 +289,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 
 - **Repas auto :** quand votre bonus de nourriture ou de boisson a 5 minutes ou moins restantes (vous choisissez de 1 à 30), ou a expiré, la nourriture qui donne ce bonus est de nouveau mangée depuis votre sac. Mangez une autre nourriture et il suit la nouvelle. Il ne choisit jamais une nourriture pour vous : sans bonus de nourriture, une ligne de discussion vous rappelle de manger, 3 fois au plus après chaque écran de chargement. Avec « Instances seulement », il oublie votre nourriture quand vous quittez le donjon ou l'épreuve, pour que chaque sortie reparte de zéro. `/fqol fooddebug` liste votre bonus de nourriture, celui que Repas auto maintient, et ce que donne chaque nourriture de votre sac.
 - Les addons ne peuvent utiliser des objets qu'hors combat, il ne mange donc jamais pendant un combat ni quand vous êtes mort : il mange dès que le combat est fini. Une ligne de discussion dit ce qu'il a mangé, ou que la nourriture est épuisée. Les boissons d'expérience comme l'ambroisie psijique ne comptent jamais comme nourriture : Repas auto ne les touche pas.
-- « Où manger » : instances seulement (donjons de groupe, épreuves, arènes, les Archives infinies et champs de bataille) ou partout.
+- « Où manger » : instances seulement (donjons de groupe, épreuves, arènes, l'Archive infinie et champs de bataille) ou partout.
 - **Avertissement sans nourriture** (son propre interrupteur) : quand vous arrivez dans l'un de ces lieux sans bonus de nourriture ou de boisson, **Aucun bonus de nourriture !** s'affiche une seconde avec un son, et une ligne de discussion le dit. Cela revient toutes les 3 minutes (vous choisissez de 1 à 15, ou 0 pour une seule fois), 3 fois au plus après chaque écran de chargement, jusqu'à ce que vous mangiez, mais jamais pendant un combat.
 - Il connaît presque chaque nourriture et boisson dès la première bouchée, grâce à [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html).
 - Si un autre de vos addons mange pour vous, désactivez cela pour éviter les conflits.
@@ -413,8 +413,8 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 
 *Désactivé au départ.*  
 
-- Les livres, notes et lettres que vous ouvrez dans le monde se ferment aussitôt. Vous les apprenez quand même : les livres de lore et les livres de lignes de compétences comptent dès qu'ils s'ouvrent.
-- Rouvrez le même livre dans les 10 secondes et il reste ouvert. Les livres lus depuis la bibliothèque de lore ou votre sac ne sont pas touchés.
+- Les livres, notes et lettres que vous ouvrez dans le monde se ferment aussitôt. Vous les apprenez quand même : les livres de savoir et les livres de lignes de compétences comptent dès qu'ils s'ouvrent.
+- Rouvrez le même livre dans les 10 secondes et il reste ouvert. Les livres lus depuis la Bibliothèque du savoir ou votre sac ne sont pas touchés.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
 ## Fermer les livres de style
@@ -422,7 +422,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 *Désactivé au départ.*  
 
 - Quand vous apprenez un style d'artisanat depuis votre sac, la page de son livre se ferme aussitôt et vous revenez dans votre sac. Vous apprenez quand même le style.
-- Tous les autres livres que vous lisez depuis votre sac s'ouvrent toujours, pour que vous puissiez lire les livres de lore quand vous le voulez.
+- Tous les autres livres que vous lisez depuis votre sac s'ouvrent toujours, pour que vous puissiez lire les livres de savoir quand vous le voulez.
 - Si vous avez un addon qui fait cela, désactivez-le pour éviter les conflits.
 
 ## Conteneurs
@@ -449,7 +449,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 *Désactivé au départ.*  
 
 - Quand vous arrivez dans un donjon de groupe, une épreuve ou une arène, une petite fenêtre liste tout ce qui semble anormal dans votre équipement : un emplacement vide, un ensemble à qui il manque des pièces pour son bonus (2 à 4 sur 5, ou 1 sur 2 sauf si vous cochez Une seule pièce de monstre est acceptable ; avec un mythique porté, un ensemble à qui il manque une pièce est normal) ou qui en a trop (6 sur 5), aucune pierre de Mundus. Quand rien ne cloche, vous ne voyez rien.
-- **Poids d'armure pour mon rôle** (son propre interrupteur) : en tank, il avertit quand moins de 4 de vos 7 pièces d'armure sont lourdes ; en dégâts ou soigneur, quand 4 ou plus sont lourdes, et sinon il veut la plupart des pièces moyennes quand la Vigueur est votre attribut le plus haut, légères quand c'est la Magie.
+- **Poids d'armure pour mon rôle** (son propre interrupteur) : en tank, il avertit quand moins de 4 de vos 7 pièces d'armure sont lourdes ; en dégâts ou soigneur, quand 4 ou plus sont lourdes, et sinon il veut la plupart des pièces moyennes quand la Vigueur est votre caractéristique la plus haute, légères quand c'est la Magie.
 - Aussi quand la file d'attente se déclenche, dans la discussion avec un bref clignotement. Il attend la fin d'un combat. `/fqol gearcheck` vérifie où que vous soyez. La vérification du Mundus nécessite le jeu en anglais.
 
 ## Suivi de quête en épreuve
@@ -462,14 +462,14 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 
 *Désactivé au départ.*  
 
-- De petites cases sur l'écran de jeu, une pour chaque emplacement de votre roue d'accès rapide, avec l'icône et le nombre de l'objet. Cliquez sur une case pour en faire votre accès rapide. Il ne fait que le choisir : vous l'utilisez toujours avec votre propre touche.
+- De petites cases sur l'écran de jeu, une pour chaque emplacement de votre roue des raccourcis, avec l'icône et le nombre de l'objet. Cliquez sur une case pour en faire votre raccourci. Il ne fait que le choisir : vous l'utilisez toujours avec votre propre touche.
 - Deux par ligne : de haut en bas (2 de large) ou côte à côte (2 de haut). Taille, emplacements vides masqués, seulement dans les donjons de groupe, les épreuves et les arènes. Déplaçable.
 
 ## Affinité du compagnon
 
 *Désactivé au départ.*  
 
-- Une ligne de discussion chaque fois que votre compagnon aime ou n'aime pas quelque chose que vous avez fait : « Mirri a aimé ça : affinité +45 (1 250, Amical). »
+- Une ligne de discussion chaque fois que votre compagnon aime ou n'aime pas quelque chose que vous avez fait : « Mirri a apprécié : relation +45 (1 250, Amical). »
 
 ## Défis des Tomes
 
@@ -481,22 +481,22 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 
 *Chaque interrupteur est désactivé au départ.*  
 
-- Parler à un banquier, un marchand, un maître d'écurie, etc. ouvre aussitôt ce qu'il propose, sans sa salutation. Un interrupteur par service : Armurerie, Banque, Déconstruire, Receleur, Blanchir, Marchand, Écuries. Les assistants comptent aussi.
+- Parler à un banquier, un marchand, un maître d'écurie, etc. ouvre aussitôt ce qu'il propose, sans sa salutation. Un interrupteur par service : Armure, Banque, Démontage, Receleur, Blanchiment, Marchand, Écuries. Les assistants comptent aussi.
 - Maintenez Shift en commençant à parler pour voir le dialogue complet. Quelqu'un qui a une quête pour vous affiche toujours le dialogue.
-- Quand une personne propose plus d'un service que vous avez activé, Banque passe en premier, puis Marchand, Receleur, Blanchir, Armurerie, Déconstruire et Écuries.
+- Quand une personne propose plus d'un service que vous avez activé, Banque passe en premier, puis Marchand, Receleur, Blanchiment, Armure, Démontage et Écuries.
 - Si vous avez un addon qui fait cela, désactivez-le pour éviter les conflits.
 
 ## Invitation auto
 
-Invitation par code, dans une petite fenêtre. Quiconque tape votre code dans une discussion que vous écoutez (vos guildes, et la discussion publique si vous la cochez), ou vous le chuchote, reçoit une invitation de groupe tant que vous menez le groupe ou êtes seul. Remplir jusqu'à indique jusqu'où cela va : Groupe dynamique garde le groupe complet, ou IA, Groupe ou Épreuve remplissent jusqu'à 2, 4 ou 12 puis la désactivent. Exclure les membres hors ligne libère la place de quiconque est hors ligne depuis trop longtemps. Elle est désactivée à chaque connexion et se désactive quand vous quittez le groupe. Si vous utilisez aussi Fury's Guild Toolset, son onglet Invitation auto est la même chose : un seul réglage pour les deux. `/fautoinvite` ou une touche l'ouvre.  
+Invitation par code, dans une petite fenêtre. Quiconque tape votre code dans une discussion que vous écoutez (vos guildes, et la discussion publique si vous la cochez), ou vous le chuchote, reçoit une invitation de groupe tant que vous menez le groupe ou êtes seul. Remplir jusqu'à indique jusqu'où cela va : Groupe dynamique garde le groupe complet, ou IA, Groupe ou Épreuve remplissent jusqu'à 2, 4 ou 12 puis la désactivent. Renvoyer les membres hors ligne libère la place de quiconque est hors ligne depuis trop longtemps. Elle est désactivée à chaque connexion et se désactive quand vous quittez le groupe. Si vous utilisez aussi Fury's Guild Toolset, son onglet Invitation auto est la même chose : un seul réglage pour les deux. `/fautoinvite` ou une touche l'ouvre.  
 
 ## Pistes
 
 *Désactivé au départ.*  
 
-- Une fenêtre avec chaque piste d'antiquité : zone, entrées du codex encore manquantes, nombre de fouilles, type, et quand les pistes que vous détenez expirent.
-- Affichez ce que vous pouvez encore trouver, les pistes que vous détenez, jamais fouillées, le lore manquant ou tout ; une zone, la zone où vous êtes, ou toutes ; cochez les types que vous voulez voir (aucun coché les affiche tous), ou tout un groupe en haut : Cartes anciennes, Ameublement, Éclairage, Apparences, Styles, Montures, Mythiques, Familiers, Trésors.
-- **Masquer les trésors** masque chaque piste Trésors (les meubles et les chapitres de style restent), **Masquer le lore terminé** masque les pistes dont le codex est complet, et **Masquer les pistes uniques déjà fouillées** masque ce qui ne peut plus tomber.
+- Une fenêtre avec chaque piste d'antiquité : zone, entrées du codex encore manquantes, nombre d'excavations, type, et quand les pistes que vous détenez expirent.
+- Affichez ce que vous pouvez encore trouver, les pistes que vous détenez, jamais excavées, le savoir manquant ou tout ; une zone, la zone où vous êtes, ou toutes ; cochez les types que vous voulez voir (aucun coché les affiche tous), ou tout un groupe en haut : Cartes anciennes, Ameublement, Éclairage, Apparences, Styles, Montures, Mythiques, Familiers, Trésors.
+- **Masquer les trésors** masque chaque piste Trésors (les meubles et les chapitres de style restent), **Masquer le savoir terminé** masque les pistes dont le codex est complet, et **Masquer les pistes uniques déjà excavées** masque ce qui ne peut plus tomber.
 - **Où trouver la piste :** où chaque piste tombe, d'après les [pages Antiquities by Zone de l'UESP](https://en.uesp.net/wiki/Online:Antiquities_by_Zone) (CC BY-SA 2.5 ; la liste de LeadSources.lua est partagée sous la même licence). Texte en anglais.
 - La fenêtre se souvient de vos choix. Cliquez sur un en-tête pour trier ; survolez une ligne pour ses détails. Une piste qui donne un objet, comme un mythique, affiche l'infobulle du jeu pour celui-ci. `/fqol leads` ou une touche l'ouvre.
 - Tout vient du jeu, donc cela fonctionne dans toutes les langues.
@@ -508,7 +508,7 @@ Invitation par code, dans une petite fenêtre. Quiconque tape votre code dans un
 - **Fury's Loot History :** une petite fenêtre qui liste ce que vous obtenez, comme un onglet de discussion. Le plus récent en bas, la molette de la souris remonte, et les noms d'objets sont des liens (survolez pour l'infobulle).
 - **Ce qu'elle affiche :** les objets que vous obtenez (sac, sac d'artisanat et objets de quête) et l'or et les autres monnaies, les deux activés au départ. **Ce que ramassent les membres du groupe** ajoute ce que ramassent les personnes de votre groupe, avec leur @nom (désactivé au départ).
 - **Quand il s'affiche :** toujours (derrière les menus, comme la discussion), ou seulement dans le monde.
-- **Masquer la liste de butin du jeu :** désactive la liste de butin du jeu à droite de l'écran. C'est un paramètre du jeu lui-même (Paramètres > Gameplay > Objets > Historique du butin), donc il reste désactivé même sans cet addon. Décochez pour la rétablir.
+- **Masquer la liste de butin du jeu :** désactive la liste de butin du jeu à droite de l'écran. C'est un paramètre du jeu lui-même (Réglages > Gameplay > Objets > Historique de butin), donc il reste désactivé même sans cet addon. Décochez pour la rétablir.
 - **Apparence :** lignes à garder (200 au départ), taille du texte, l'heure sur chaque ligne, opacité du fond, verrouiller la fenêtre, et Réinitialiser la position de la fenêtre.
 - Si vous avez un addon qui fait cela, désactivez-le pour éviter les conflits.
 
@@ -528,32 +528,32 @@ Quelques paramètres du jeu lui-même que ses menus n'affichent pas : la limite 
 
 ## Paramètres, commandes et touches
 
-**Fenêtre principale :** `/fqol` ou sa touche. Les fonctions sont listées à gauche en cinq groupes (Combat, Équipement et sacs, Groupes et donjons, Entretien, Monde et jeu), chacune marquée Activé ou Désactivé ; choisissez-en une et ce qu'elle fait vient en premier, avec ses paramètres juste en dessous. Un champ de recherche trouve une fonction par n'importe quel mot de son texte, de ses paramètres ou de ses infobulles. **Aller à**, sous le champ de recherche, déplace la liste vers un groupe, et **Retour en haut** sur chaque en-tête de groupe la remonte. **Page de paramètres :** l'engrenage en haut à droite de la fenêtre, ou `/fqol settings`, ouvre les mêmes paramètres dans Paramètres > Extensions > Fury's Quality of Life. Un changement dans l'un apparaît dans l'autre. En haut de cette page, les liens **Aller à** vous mènent directement à un groupe, et chaque en-tête de groupe a un lien **Retour en haut**.  
+**Fenêtre principale :** `/fqol` ou sa touche. Les fonctions sont listées à gauche en cinq groupes (Combat, Équipement et sacs, Groupes et donjons, Entretien, Monde et jeu), chacune marquée Activé ou Désactivé ; choisissez-en une et ce qu'elle fait vient en premier, avec ses paramètres juste en dessous. Un champ de recherche trouve une fonction par n'importe quel mot de son texte, de ses paramètres ou de ses infobulles. **Aller à**, sous le champ de recherche, déplace la liste vers un groupe, et **Retour en haut** sur chaque en-tête de groupe la remonte. **Page de paramètres :** l'engrenage en haut à droite de la fenêtre, ou `/fqol settings`, ouvre les mêmes paramètres dans Réglages > Extensions > Fury's Quality of Life. Un changement dans l'un apparaît dans l'autre. En haut de cette page, les liens **Aller à** vous mènent directement à un groupe, et chaque en-tête de groupe a un lien **Retour en haut**.  
 **Touche :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Quality of Life**, il y a des touches pour la fenêtre principale, Tout sélectionner, Verrouiller ce que je porte, Déverrouiller ce que je porte, Journal de combat activé/désactivé, Lier les pièces d'ensemble, Ouvrir tous les conteneurs, Fileter tous les poissons et Quitter le groupe. Elles démarrent sans touche.  
 
 - `/fqol` ouvrir ou fermer la fenêtre principale
 - `/fqol start` le guide Commencer ici (aussi le bouton Commencer ici dans la barre de titre de la fenêtre principale)
-- `/fqol settings` les paramètres dans Paramètres > Extensions du jeu
+- `/fqol settings` les paramètres dans Réglages > Extensions du jeu
 - `/fqol select` Tout sélectionner sur l'écran de déconstruction ouvert
 - `/fqol lock` et `/fqol unlock` verrouiller ou déverrouiller tout ce que vous portez
 - `/fqol log` activer ou désactiver le journal de combat
 - `/fqol bind` lier vos pièces d'ensemble non collectées (demande d'abord)
 - `/fqol openall` et `/fqol fillet` ouvrir chaque conteneur ou fileter chaque poisson de votre sac
 - `/fqol destroywrits` détruire chaque commande d'événement de votre sac (sans fenêtre de confirmation)
-- `/fqol styles` lister l'apparence enregistrée avec chaque build d'armurerie
+- `/fqol styles` lister l'apparence enregistrée avec chaque archétype d'armurerie
 - `/fqol surveys` afficher ou masquer la liste Cartes de repérage
 - `/fqol leads` ouvrir ou fermer la fenêtre Pistes
 - `/fautoinvite` ouvrir ou fermer la fenêtre Invitation auto (`/fautoinvite on`, `/fautoinvite off`)
 - `/fqol pledges` les engagements des Indomptables d'aujourd'hui et de demain
 - `/fqol stickerdebug` lister ce que File Stickerbook trouve pour chaque donjon
-- `/fqol armorycheck` dire pourquoi chaque build d'armurerie correspond ou non à ce que vous portez
+- `/fqol armorycheck` dire pourquoi chaque archétype d'armurerie correspond ou non à ce que vous portez
 - `/fqol help` lister les commandes
 - `/furyqol` fait la même chose, au cas où un autre addon utilise /fqol
 
 ## Questions
 
 **Peut-il déconstruire quelque chose tout seul ?**  
-Tout sélectionner ne le peut pas. Il ne fait que remplir l'emplacement : vous appuyez sur Déconstruire, et le jeu vous demande de confirmer quand il y a plus d'un objet dans l'emplacement. Déconstruction auto le peut, mais seulement si vous l'activez (elle est désactivée au départ), et une fenêtre liste d'abord chaque objet, sauf si vous désactivez cela aussi.  
+Tout sélectionner ne le peut pas. Il ne fait que remplir l'emplacement : vous appuyez sur Démonter, et le jeu vous demande de confirmer quand il y a plus d'un objet dans l'emplacement. Déconstruction auto le peut, mais seulement si vous l'activez (elle est désactivée au départ), et une fenêtre liste d'abord chaque objet, sauf si vous désactivez cela aussi.  
 
 **Pourquoi un objet a-t-il été laissé de côté ?**  
 La ligne de discussion après chaque clic dit pourquoi. L'infobulle du bouton liste ce qui est laissé de côté avec vos paramètres actuels.  
@@ -575,8 +575,8 @@ D'autres petits conforts, chacun avec son propre interrupteur désactivé au dé
 
 ## Plus de Fury
 
-- [**Fury's Account Sync**](https://www.esoui.com/downloads/info5106.html) : alignez vos autres comptes sur ce PC sur votre compte principal : paramètres, raccourcis, paramètres d'addons et builds.
-- [**Fury's Armory Toolset**](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus de builds que l'armurerie n'a d'emplacements : des variantes illimitées de compétences, barres, attributs, équipement et points de champion, chargées avec une liste de contrôle étape par étape.
+- [**Fury's Account Sync**](https://www.esoui.com/downloads/info5106.html) : alignez vos autres comptes sur ce PC sur votre compte principal : réglages, raccourcis, réglages des addons et archétypes.
+- [**Fury's Armory Toolset**](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus d'archétypes que l'armurerie n'a d'emplacements : des variantes illimitées de compétences, barres, caractéristiques, équipement et points de champion, chargées avec une liste de contrôle étape par étape.
 - [**Fury's Character Tracker**](https://www.esoui.com/downloads/info5078.html) : tous vos personnages sur un seul tableau : lignes de compétences, artisanat, recherche, commandes quotidiennes, bourse et équipement.
 - [**Fury's Command Center**](https://www.esoui.com/downloads/info5131.html) : une petite barre de compteurs en direct de tous vos addons Fury (candidatures, alertes de banque, commandes, place dans le sac et plus), et une fenêtre avec une carte pour chacun.
 - [**Fury's Guild Toolset**](https://www.esoui.com/downloads/info5063.html) : la boîte à outils de l'officier : alertes de banque, rapports de membres et d'inactivité, totaux hebdomadaires du marchand, tombolas, inscriptions aux événements et recrutement.
