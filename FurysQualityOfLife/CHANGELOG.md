@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.20.02
+- Smoother translations of sentences joined from older pieces (German, French, Spanish, Russian, Japanese, Chinese). English unchanged.
+
 ## 2026.12.20.01
 - New: Group finder window (Groups and dungeons). A tiny window on your screen that lists group finder groups as they post, so you can join without opening the group finder. Idea from GroupFinder+ by @Atharti; our own code on the game's own search.
   - Top row: the category (click for the list, A-Z, each with its icon), Normal or Veteran (click to flip), your role (click to change it), groups found, and the tank, healer and damage icons heading the count columns. Full roles are greyed.
