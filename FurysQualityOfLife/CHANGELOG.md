@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.21
+- **Run Scorecard window is resizable** (Albert's ask): drag any edge or corner. The two columns widen with the window, and its size and place are remembered.
+
 ## 2026.12.19.20
 - /fqol lightsdebug can take part of a name (for example /fqol lightsdebug altar) to list only those furnishings.
 

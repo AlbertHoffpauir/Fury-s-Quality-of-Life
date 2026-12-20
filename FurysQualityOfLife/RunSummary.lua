@@ -669,6 +669,23 @@ end
 
 local Fill
 
+local MIN_W, MIN_H, MAX_W, MAX_H = 640, 420, 2400, 1600
+
+-- The two columns share the window's width (each label wraps to its column).
+local function LayoutColumns()
+    local colW = zo_floor((win.top:GetWidth() - 32 - 40) / 2)
+    win.left:SetWidth(colW)
+    win.right:SetWidth(colW)
+    win.rightHead:ClearAnchors()
+    win.rightHead:SetAnchor(TOPLEFT, win.scroll:GetNamedChild("ScrollChild"), TOPLEFT, colW + 36, 0)
+end
+
+local function SavePlace()
+    local top = win.top
+    S.runWinW, S.runWinH = zo_round(top:GetWidth()), zo_round(top:GetHeight())
+    S.runWinX, S.runWinY = zo_round(top:GetLeft()), zo_round(top:GetTop())
+end
+
 local function SetCopyMode(on)
     copyMode = on
     win.scroll:SetHidden(on)
@@ -689,11 +706,23 @@ local function Make()
     win = {}
     local top = WINDOW_MANAGER:CreateTopLevelWindow(NAME)
     win.top = top
-    top:SetDimensions(W, H)
-    top:SetAnchor(CENTER, GuiRoot, CENTER, 0, 0)
+    -- Resizable (Albert 2026-12-20): drag any edge or corner; size and place are remembered.
+    top:SetDimensionConstraints(MIN_W, MIN_H, MAX_W, MAX_H)
+    top:SetDimensions(S.runWinW or W, S.runWinH or H)
+    if S.runWinX then
+        top:SetAnchor(TOPLEFT, GuiRoot, TOPLEFT, S.runWinX, S.runWinY)
+    else
+        top:SetAnchor(CENTER, GuiRoot, CENTER, 0, 0)
+    end
     top:SetMouseEnabled(true)
     top:SetMovable(true)
     top:SetClampedToScreen(true)
+    top:SetResizeHandleSize(8)
+    top:SetHandler("OnMoveStop", SavePlace)
+    top:SetHandler("OnResizeStop", function()
+        SavePlace()
+        LayoutColumns()
+    end)
     top:SetHidden(true)
     WINDOW_MANAGER:CreateControl(NAME .. "Bg", top, CT_BACKDROP):SetAnchorFill(top)
     local title = Label(NAME .. "Title", top, T.FONT_TITLE, T.TEXT)
@@ -722,19 +751,16 @@ local function Make()
     scroll:SetAnchor(BOTTOMRIGHT, top, BOTTOMRIGHT, -16, -16)
     win.scroll = scroll
     local child = scroll:GetNamedChild("ScrollChild")
-    local colW = zo_floor((W - 32 - 40) / 2)
     win.leftHead = Label(NAME .. "LeftHead", child, T.FONT_SECTION, T.BLUE)
     win.leftHead:SetAnchor(TOPLEFT, child, TOPLEFT, 4, 0)
     win.leftHead:SetText(GetString(FURYSQUALITYOFLIFE_RUN_WHOLE_RUN))
     win.left = Label(NAME .. "Left", child, T.FONT_BODY, T.TEXT)
-    win.left:SetWidth(colW)
     win.left:SetAnchor(TOPLEFT, win.leftHead, BOTTOMLEFT, 0, 8)
     win.rightHead = Label(NAME .. "RightHead", child, T.FONT_SECTION, T.BLUE)
-    win.rightHead:SetAnchor(TOPLEFT, child, TOPLEFT, colW + 36, 0)
     win.rightHead:SetText(GetString(FURYSQUALITYOFLIFE_RUN_BOSS_FIGHTS))
     win.right = Label(NAME .. "Right", child, T.FONT_BODY, T.TEXT)
-    win.right:SetWidth(colW)
     win.right:SetAnchor(TOPLEFT, win.rightHead, BOTTOMLEFT, 0, 8)
+    LayoutColumns()
 
     local boxBg = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "BoxBg", top, "ZO_MultiLineEditBackdrop_Keyboard")
     boxBg:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 140)
