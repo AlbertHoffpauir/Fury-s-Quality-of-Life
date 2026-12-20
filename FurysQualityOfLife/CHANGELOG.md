@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.24
+- Run Scorecard (Albert's rule): a boss fight doesn't stop until everyone is dead. A new attempt starts only after a wipe (the whole group dead at once; offline members don't count). Some deaths, combat dropping, or the boss vanishing for a phase all stay in the same attempt. "Wipe" shows only on a real wipe.
+
 ## 2026.12.19.23
 - Run Scorecard: a boss counts as killed only when the game reports its death (or its bar shows it dead). Bosses that vanish for a phase, like Varaine Pellingare during her bats, stay one attempt instead of a fake kill plus a second attempt.
 

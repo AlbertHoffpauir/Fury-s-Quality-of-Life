@@ -196,6 +196,16 @@ local function OnKill(_, _, _, _, _, _, sourceName, sourceType, targetName, targ
     run.kills[key] = (run.kills[key] or 0) + 1
 end
 
+-- Everyone in the group dead at once (offline members don't count): a wipe.
+local function AllDead()
+    if not IsUnitGrouped("player") then return IsUnitDead("player") end
+    for i = 1, GetGroupSize() do
+        local tag = GetGroupUnitTagByIndex(i)
+        if tag and IsUnitOnline(tag) and not IsUnitDead(tag) then return false end
+    end
+    return true
+end
+
 local deadSince
 local function OnDeathState(_, unitTag, isDead)
     if not run then return end
@@ -208,7 +218,10 @@ local function OnDeathState(_, unitTag, isDead)
         local where = (fight and fight.bossNames[1]) and table.concat(fight.bossNames, " & ") or ""
         run.deathAt[key] = run.deathAt[key] or {}
         run.deathAt[key][where] = (run.deathAt[key][where] or 0) + 1
-        if fight then fight.deaths[key] = (fight.deaths[key] or 0) + 1 end
+        if fight then
+            fight.deaths[key] = (fight.deaths[key] or 0) + 1
+            if AllDead() then fight.wiped = true end
+        end
         if mine then deadSince = Now() end
     elseif mine and deadSince then
         run.me.deadMs = run.me.deadMs + (Now() - deadSince)
@@ -319,8 +332,9 @@ local function CloseFight()
     local killed = f.bossDied or (AnyBossDead() and not AnyBossAlive())
     local name = table.concat(f.bossNames, " & ")
     local last = run.bosses[#run.bosses]
-    if last and last.name == name and not last.killed and not next(last.deaths) then
-        -- combat dropped for a moment (a pull, a phase change) with nobody dead: the same attempt goes on
+    if last and last.name == name and not last.killed and not last.wiped then
+        -- Albert: a boss fight doesn't stop until everyone is dead. Combat dropping (a pull from range,
+        -- a boss vanishing for a phase) or some deaths without a wipe: the same attempt goes on
         last.pms = last.pms or {}
         for key in pairs(last.people) do last.pms[key] = last.pms[key] or last.ms end
         for key, entry in pairs(f.dps) do
@@ -331,6 +345,7 @@ local function CloseFight()
         for key, n in pairs(f.deaths) do last.deaths[key] = (last.deaths[key] or 0) + n end
         last.ms = last.ms + ms
         last.killed = killed
+        last.wiped = f.wiped
         last.left = zo_min(last.left or 100, f.bossLow)
         last.myBossDmg = (last.myBossDmg or 0) + f.myBossDmg
         last.bossMax = zo_max(last.bossMax or 0, f.bossMax)
@@ -347,7 +362,7 @@ local function CloseFight()
         pms[key] = ms
     end
     run.bosses[#run.bosses + 1] = {
-        name = name, attempt = attempt, ms = ms, killed = killed, left = f.bossLow,
+        name = name, attempt = attempt, ms = ms, killed = killed, wiped = f.wiped, left = f.bossLow,
         people = people, pms = pms, deaths = f.deaths, myBossDmg = f.myBossDmg, bossMax = f.bossMax,
         share = f.bossMax > 0 and zo_min(100, zo_round(f.myBossDmg * 100 / f.bossMax)) or nil,
     }
@@ -616,7 +631,7 @@ local function Build(r)
             if other.name == b.name then tries = tries + 1 end
         end
         if tries > 1 then head[#head + 1] = zo_strformat(S_(FURYSQUALITYOFLIFE_RUN_ATTEMPT), b.attempt) end
-        if not b.killed then head[#head + 1] = S_(FURYSQUALITYOFLIFE_RUN_WIPE) end
+        if b.wiped or (b.wiped == nil and not b.killed) then head[#head + 1] = S_(FURYSQUALITYOFLIFE_RUN_WIPE) end
         head[#head + 1] = Clock(b.ms)
         Add(right, head, "boss")
         local total, keys = 0, {}
