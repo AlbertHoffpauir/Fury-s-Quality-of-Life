@@ -296,6 +296,7 @@ local function Icon(parent, texture, size)
     icon:SetDimensions(size or ICON, size or ICON)
     icon:SetTexture(texture)
     icon:SetMouseEnabled(true)
+    icon:SetDrawLevel(2)
     return icon
 end
 
@@ -494,32 +495,32 @@ local function Make()
     local top = WINDOW_MANAGER:CreateTopLevelWindow(NAME)
     win.top = top
     top:SetClampedToScreen(true)
-    top:SetMouseEnabled(true)
+    -- 2026.12.20.04: the window and the top row take no mouse; only the drag grip (below) and the
+    -- icons do, side by side, so nothing sits under an icon to catch its clicks.
+    top:SetMouseEnabled(false)
     top:SetDrawTier(DT_LOW)
     top:SetDrawLayer(DL_BACKGROUND)
     top:SetHidden(true)
     top:SetDimensions(200, ROW_H + 4)
     top:SetHandler("OnMoveStop", SaveSpot)
 
+    -- Shade behind the whole window so the text reads over any ground; the soft edge sits
+    -- mostly outside the text.
+    local bg = WINDOW_MANAGER:CreateControl(NAME .. "Bg", top, CT_BACKDROP)
+    bg:SetAnchor(TOPLEFT, top, TOPLEFT, -18, -14)
+    bg:SetAnchor(BOTTOMRIGHT, top, BOTTOMRIGHT, 18, 14)
+    bg:SetEdgeTexture("EsoUI/Art/ChatWindow/chat_BG_edge.dds", 256, 256, 32)
+    bg:SetCenterTexture("EsoUI/Art/ChatWindow/chat_BG_center.dds")
+    bg:SetInsets(32, 32, -32, -32)
+    bg:SetDrawLayer(DL_BACKGROUND)
+    win.bg = bg
+
     -- Top row: category, Normal/Veteran, your role, groups found ... role column heads.
     local head = WINDOW_MANAGER:CreateControl(NAME .. "Head", top, CT_CONTROL)
     head:SetHeight(ROW_H + 2)
     head:SetAnchor(TOPLEFT, top, TOPLEFT, 0, 0)
     head:SetAnchor(TOPRIGHT, top, TOPRIGHT, 0, 0)
-    head:SetMouseEnabled(true)
-    head:SetHandler("OnMouseDown", function(_, button)
-        if button == MOUSE_BUTTON_INDEX_LEFT and not S.gfLock then
-            top:SetMovable(true)
-            top:StartMoving()
-        end
-    end)
-    head:SetHandler("OnMouseUp", function()
-        top:StopMovingOrResizing()
-        top:SetMovable(false)
-    end)
-    T.Tip(head, function()
-        return S.gfLock and GetString(FURYSQUALITYOFLIFE_GF_HEAD_TIP_LOCKED) or GetString(FURYSQUALITYOFLIFE_GF_HEAD_TIP)
-    end)
+    head:SetMouseEnabled(false)
     win.head = head
 
     local cat = Icon(head, CATEGORY_FALLBACK)
@@ -567,6 +568,27 @@ local function Make()
     T.Tip(found, function() return Text(FURYSQUALITYOFLIFE_GF_FOUND_TIP, #rows) end)
     found:SetMouseEnabled(true)
     win.found = found
+
+    -- The drag grip: the empty part of the top row, from the groups-found number to the right edge
+    -- (the role column heads there take no mouse).
+    local grip = WINDOW_MANAGER:CreateControl(NAME .. "Grip", head, CT_CONTROL)
+    grip:SetAnchor(TOPLEFT, found, TOPRIGHT, 4, 0)
+    grip:SetAnchor(BOTTOMRIGHT, head, BOTTOMRIGHT, 0, 0)
+    grip:SetMouseEnabled(true)
+    grip:SetHandler("OnMouseDown", function(_, button)
+        if button == MOUSE_BUTTON_INDEX_LEFT and not S.gfLock then
+            top:SetMovable(true)
+            top:StartMoving()
+        end
+    end)
+    grip:SetHandler("OnMouseUp", function()
+        top:StopMovingOrResizing()
+        top:SetMovable(false)
+    end)
+    T.Tip(grip, function()
+        return S.gfLock and GetString(FURYSQUALITYOFLIFE_GF_HEAD_TIP_LOCKED) or GetString(FURYSQUALITYOFLIFE_GF_HEAD_TIP)
+    end)
+    win.grip = grip
 
     -- Role column heads, right-aligned over the count columns.
     win.heads = {}

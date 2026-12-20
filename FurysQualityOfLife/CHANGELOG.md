@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.20.04
+- Group finder window: a soft shade behind the window, so the text reads over any background.
+- Group finder window: the top row's icons really take clicks now. Drag the window by the empty part of the top row (right of the groups-found number).
+- Run Scorecard: the game now hands over only damage combat events (one filter per damage result), instead of the addon checking every combat event.
+
 ## 2026.12.20.03
 - Group finder window: the top row's icons (category, Normal/Veteran, role) can be clicked again; the drag area sat on top of them. The empty box next to the category icon is now the game's own drop-down arrow.
 

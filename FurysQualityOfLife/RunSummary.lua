@@ -147,7 +147,7 @@ end
 -- Your own numbers (combat events, only while a fight is on)
 ------------------------------------------------------------------------------
 local function OnOutgoing(_, result, _, abilityName, _, _, _, _, targetName, targetType, hitValue)
-    if not fight or not DAMAGE[result] or hitValue <= 0 or FRIENDLY[targetType] then return end
+    if not fight or hitValue <= 0 or FRIENDLY[targetType] then return end
     local me = run.me
     me.dmg = me.dmg + hitValue
     me.hits = me.hits + 1
@@ -161,7 +161,7 @@ local function OnOutgoing(_, result, _, abilityName, _, _, _, _, targetName, tar
 end
 
 local function OnIncoming(_, result, _, _, _, _, _, sourceType, _, _, hitValue)
-    if not fight or not DAMAGE[result] or FRIENDLY[sourceType] then return end
+    if not fight or FRIENDLY[sourceType] then return end
     local me = run.me
     me.taken = me.taken + hitValue
     me.takenHits = me.takenHits + 1
@@ -278,20 +278,28 @@ end
 local function ListenFight(on)
     if on == fightListening then return end
     fightListening = on
-    local out, pet, inc, boss = NAME .. "Out", NAME .. "Pet", NAME .. "In", NAME .. "BossHp"
+    -- 2026.12.20.04: one registration per damage result, so the game filters by result
+    -- (REGISTER_FILTER_COMBAT_RESULT) instead of our Lua looking at every combat event.
+    local boss = NAME .. "BossHp"
+    for result in pairs(DAMAGE) do
+        local out, pet, inc = NAME .. "Out" .. result, NAME .. "Pet" .. result, NAME .. "In" .. result
+        if on then
+            EVENT_MANAGER:RegisterForEvent(out, EVENT_COMBAT_EVENT, OnOutgoing)
+            EVENT_MANAGER:AddFilterForEvent(out, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result, REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER, REGISTER_FILTER_IS_ERROR, false)
+            EVENT_MANAGER:RegisterForEvent(pet, EVENT_COMBAT_EVENT, OnOutgoing)
+            EVENT_MANAGER:AddFilterForEvent(pet, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result, REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER_PET, REGISTER_FILTER_IS_ERROR, false)
+            EVENT_MANAGER:RegisterForEvent(inc, EVENT_COMBAT_EVENT, OnIncoming)
+            EVENT_MANAGER:AddFilterForEvent(inc, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result, REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER, REGISTER_FILTER_IS_ERROR, false)
+        else
+            EVENT_MANAGER:UnregisterForEvent(out, EVENT_COMBAT_EVENT)
+            EVENT_MANAGER:UnregisterForEvent(pet, EVENT_COMBAT_EVENT)
+            EVENT_MANAGER:UnregisterForEvent(inc, EVENT_COMBAT_EVENT)
+        end
+    end
     if on then
-        EVENT_MANAGER:RegisterForEvent(out, EVENT_COMBAT_EVENT, OnOutgoing)
-        EVENT_MANAGER:AddFilterForEvent(out, EVENT_COMBAT_EVENT, REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER, REGISTER_FILTER_IS_ERROR, false)
-        EVENT_MANAGER:RegisterForEvent(pet, EVENT_COMBAT_EVENT, OnOutgoing)
-        EVENT_MANAGER:AddFilterForEvent(pet, EVENT_COMBAT_EVENT, REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER_PET, REGISTER_FILTER_IS_ERROR, false)
-        EVENT_MANAGER:RegisterForEvent(inc, EVENT_COMBAT_EVENT, OnIncoming)
-        EVENT_MANAGER:AddFilterForEvent(inc, EVENT_COMBAT_EVENT, REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER, REGISTER_FILTER_IS_ERROR, false)
         EVENT_MANAGER:RegisterForEvent(boss, EVENT_POWER_UPDATE, OnBossHealth)
         EVENT_MANAGER:AddFilterForEvent(boss, EVENT_POWER_UPDATE, REGISTER_FILTER_UNIT_TAG_PREFIX, "boss", REGISTER_FILTER_POWER_TYPE, COMBAT_MECHANIC_FLAGS_HEALTH)
     else
-        EVENT_MANAGER:UnregisterForEvent(out, EVENT_COMBAT_EVENT)
-        EVENT_MANAGER:UnregisterForEvent(pet, EVENT_COMBAT_EVENT)
-        EVENT_MANAGER:UnregisterForEvent(inc, EVENT_COMBAT_EVENT)
         EVENT_MANAGER:UnregisterForEvent(boss, EVENT_POWER_UPDATE)
     end
 end
