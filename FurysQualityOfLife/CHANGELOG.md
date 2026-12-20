@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.20.03
+- Group finder window: the top row's icons (category, Normal/Veteran, role) can be clicked again; the drag area sat on top of them. The empty box next to the category icon is now the game's own drop-down arrow.
+
 ## 2026.12.20.02
 - Smoother translations of sentences joined from older pieces (German, French, Spanish, Russian, Japanese, Chinese). English unchanged.
 

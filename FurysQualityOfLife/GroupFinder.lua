@@ -296,7 +296,6 @@ local function Icon(parent, texture, size)
     icon:SetDimensions(size or ICON, size or ICON)
     icon:SetTexture(texture)
     icon:SetMouseEnabled(true)
-    icon:SetDrawLevel(2)   -- over the top row's drag area
     return icon
 end
 
@@ -523,7 +522,7 @@ local function Make()
     end)
     win.head = head
 
-    local cat = Icon(top, CATEGORY_FALLBACK)
+    local cat = Icon(head, CATEGORY_FALLBACK)
     cat:SetAnchor(LEFT, head, LEFT, 2, 0)
     cat:SetHandler("OnMouseUp", function(_, button, upInside)
         if upInside and button == MOUSE_BUTTON_INDEX_LEFT then ShowCategoryMenu() end
@@ -531,18 +530,16 @@ local function Make()
     T.Tip(cat, function() return Text(FURYSQUALITYOFLIFE_GF_CATEGORY_TIP, CategoryName(S.gfCategory)) end)
     Hover(cat)
     win.cat = cat
-    local arrow = Label(top, "8A86B0")
-    arrow:SetText("\226\150\188")   -- ▼
-    arrow:SetFont(T.Font("$(BOLD_FONT)|10|soft-shadow-thin"))
+    -- 2026.12.20.03: a texture, not a text arrow (Prose Antique has no ▼: it drew an empty box).
+    local arrow = Icon(head, "EsoUI/Art/Miscellaneous/list_sortDown.dds", 12)
     arrow:SetAnchor(LEFT, cat, RIGHT, 0, 1)
-    arrow:SetMouseEnabled(true)
-    arrow:SetDrawLevel(2)
     arrow:SetHandler("OnMouseUp", function(_, button, upInside)
         if upInside and button == MOUSE_BUTTON_INDEX_LEFT then ShowCategoryMenu() end
     end)
+    T.Tip(arrow, function() return Text(FURYSQUALITYOFLIFE_GF_CATEGORY_TIP, CategoryName(S.gfCategory)) end)
     win.arrow = arrow
 
-    local vet = Icon(top, NORMAL_ICON)
+    local vet = Icon(head, NORMAL_ICON)
     vet:SetAnchor(LEFT, arrow, RIGHT, 4, -1)
     vet:SetHandler("OnMouseUp", function(_, button, upInside)
         if upInside and button == MOUSE_BUTTON_INDEX_LEFT then QOL.GroupFinderDifficulty() end
@@ -553,7 +550,7 @@ local function Make()
     Hover(vet)
     win.vet = vet
 
-    local role = Icon(top, ROLE_ICON[LFG_ROLE_DPS])
+    local role = Icon(head, ROLE_ICON[LFG_ROLE_DPS])
     role:SetHandler("OnMouseUp", function(_, button, upInside)
         if upInside and button == MOUSE_BUTTON_INDEX_LEFT then ShowRoleMenu() end
     end)
@@ -565,11 +562,10 @@ local function Make()
     Hover(role)
     win.role = role
 
-    local found = Label(top, "B4B0D8")
+    local found = Label(head, "B4B0D8")
     found:SetAnchor(LEFT, role, RIGHT, 5, 0)
     T.Tip(found, function() return Text(FURYSQUALITYOFLIFE_GF_FOUND_TIP, #rows) end)
     found:SetMouseEnabled(true)
-    found:SetDrawLevel(2)
     win.found = found
 
     -- Role column heads, right-aligned over the count columns.
@@ -577,7 +573,7 @@ local function Make()
     local previous
     for i = #ROLES, 1, -1 do
         local r = ROLES[i]
-        local icon = Icon(top, ROLE_ICON[r], ICON - 2)
+        local icon = Icon(head, ROLE_ICON[r], ICON - 2)
         icon:SetMouseEnabled(false)
         if previous then
             icon:SetAnchor(RIGHT, previous, LEFT, -6, 0)
