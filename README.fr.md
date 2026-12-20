@@ -223,7 +223,8 @@ Une petite fenêtre à l'écran qui liste les groupes de la recherche de groupe 
 
 - La ligne du haut : la catégorie (cliquez pour la liste), Normal ou Vétéran (cliquez pour basculer), votre rôle (cliquez pour le changer) et le nombre de groupes trouvés. Les icônes tank, soins et dégâts coiffent les colonnes de comptes ; un rôle complet est grisé.
 - Vert pour votre propre groupe, jaune pour un groupe auquel vous avez postulé. Clic droit sur un groupe pour chuchoter au chef, surveiller ce lieu (un son et un avis quand un nouveau groupe paraît), le masquer ou mettre le chef sur liste noire.
-- Dans les Commandes du jeu : afficher ou masquer la fenêtre, catégorie suivante, et Normal ou Vétéran. /fgroupfinder l'affiche ou la masque aussi.
+- **Outils d'annonce**: Une petite bande à gauche du panneau Créer de la recherche de groupe : votre dernière annonce et vos annonces enregistrées, Remplir, Republier, et les couleurs du titre et de la description. Remplit le formulaire du jeu avec l'annonce choisie. Modifiez ce que vous voulez, puis publiez-la.
+- Dans les Commandes du jeu : afficher ou masquer la fenêtre, catégorie suivante, Normal ou Vétéran, et republier la dernière annonce. /fgroupfinder affiche ou masque aussi la fenêtre.
 
 ## Carte de score de partie
 

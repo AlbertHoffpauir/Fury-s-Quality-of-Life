@@ -223,7 +223,8 @@ Una ventana pequeña en tu pantalla que muestra los grupos del buscador de grupo
 
 - La fila superior: la categoría (clic para la lista), Normal o Veteranía (clic para cambiar), tu rol (clic para cambiarlo) y cuántos grupos se encontraron. Los iconos de tanque, sanación y daño encabezan las columnas de recuento; un rol completo sale en gris.
 - Verde es tu propio grupo, amarillo un grupo al que solicitaste unirte. Clic derecho en un grupo para susurrar al líder, vigilar ese lugar (un sonido y un aviso cuando se publica un grupo nuevo), ocultarlo o poner al líder en la lista negra.
-- En los Controles del juego: mostrar u ocultar la ventana, categoría siguiente, y Normal o Veteranía. /fgroupfinder también la muestra u oculta.
+- **Herramientas de anuncio**: Una pequeña franja a la izquierda del panel Crear del buscador de grupo: tu último anuncio y los anuncios guardados, Rellenar, Volver a publicar y los colores del título y la descripción. Rellena el formulario del juego con el anuncio elegido. Cambia lo que quieras y luego publícalo.
+- En los Controles del juego: mostrar u ocultar la ventana, categoría siguiente, Normal o Veteranía, y volver a publicar el último anuncio. /fgroupfinder también muestra u oculta la ventana.
 
 ## Tarjeta de puntuación de partida
 

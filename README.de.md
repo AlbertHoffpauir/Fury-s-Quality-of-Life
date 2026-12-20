@@ -223,7 +223,8 @@ Ein kleines Fenster auf deinem Bildschirm, das Gruppen aus der Gruppensuche aufl
 
 - Die obere Zeile: die Kategorie (Klick für die Liste), Normal oder Veteranen (Klick zum Umschalten), deine Rolle (Klick zum Ändern) und wie viele Gruppen gefunden wurden. Die Symbole für Verteidigung, Heilung und Schaden stehen über den Zählspalten; eine volle Rolle ist ausgegraut.
 - Grün ist deine eigene Gruppe, gelb eine Gruppe, bei der du dich beworben hast. Rechtsklick auf eine Gruppe, um den Anführer anzuflüstern, den Ort zu beobachten (ein Ton und ein Hinweis, wenn eine neue Gruppe erscheint), ihn auszublenden oder den Anführer auf die schwarze Liste zu setzen.
-- In der Steuerung des Spiels: Fenster zeigen oder verbergen, nächste Kategorie und Normal oder Veteranen. /fgroupfinder zeigt oder verbirgt es ebenfalls.
+- **Eintrag-Werkzeuge**: Eine kleine Leiste links vom Erstellen-Bereich der Gruppensuche: dein letzter Eintrag und gespeicherte Einträge, Eintragen, Neu einstellen sowie Titel- und Beschreibungsfarben. Füllt das Formular des Spiels mit dem gewählten Eintrag. Ändere, was du willst, und stelle ihn dann ein.
+- In der Steuerung des Spiels: Fenster zeigen oder verbergen, nächste Kategorie, Normal oder Veteranen und letzten Eintrag neu einstellen. /fgroupfinder zeigt oder verbirgt das Fenster ebenfalls.
 
 ## Lauf-Punktekarte
 

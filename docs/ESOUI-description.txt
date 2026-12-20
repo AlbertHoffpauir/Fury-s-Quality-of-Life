@@ -68,7 +68,7 @@
 [*][B]Dungeon A to Z:[/B] the Dungeon Finder lists in A to Z order.
 [*][B]Group @names:[/B] @names instead of character names in the group window, leaderboards and Emperor list.
 [*][B]Group companions:[/B] every companion in your group with its owner's @name.
-[*][B]Group finder window:[/B] a small window that lists group finder groups as they post. Double-click to apply; watch a place for a sound when a group posts.
+[*][B]Group finder window:[/B] a small window that lists group finder groups as they post. Double-click to apply; watch a place for a sound when a group posts. Listing tools beside the game's Create panel fill in, save or repost your listings, with one key to repost.
 [*][B]Group frames:[/B] your own group frames, tanks first, with roles and health.
 [*][B]Group notifications:[/B] leave a group or go to a large group without the extra box.
 [*][B]Queue alert:[/B] a sound and a banner when your queue pops. Optional auto accept.

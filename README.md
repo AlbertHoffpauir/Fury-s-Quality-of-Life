@@ -6,7 +6,7 @@
 
 ## Downloads
 
-Get it from [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLife.html) or Minion: search for "Fury's Quality of Life". The same files are in [`FurysQualityOfLife/`](FurysQualityOfLife/) here, and as [FurysQualityOfLife-2026.12.20.03.zip](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/raw/main/downloads/FurysQualityOfLife-2026.12.20.03.zip).
+Get it from [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLife.html) or Minion: search for "Fury's Quality of Life". The same files are in [`FurysQualityOfLife/`](FurysQualityOfLife/) here, and as [FurysQualityOfLife-2026.12.20.07.zip](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/raw/main/downloads/FurysQualityOfLife-2026.12.20.07.zip).
 
 
 
@@ -221,7 +221,8 @@ A small window on your screen that lists group finder groups as they post, so yo
 
 - The top row: the category (click for the list), Normal or Veteran (click to flip), your role (click to change it), and how many groups were found. The tank, healer and damage icons head the count columns; a full role is greyed.
 - Green is your own group, yellow is a group you applied to. Right-click a group to whisper the leader, watch that place (a sound and a note when a new group posts), hide it, or blacklist the leader.
-- In the game's Controls: show or hide the window, next category, and Normal or Veteran. /fgroupfinder shows or hides it too.
+- **Listing tools**: A small strip left of the group finder's Create panel: your last listing and saved listings, Fill in, Repost, and title and description colors. Fills the game's form with the picked listing. Change what you like, then post it.
+- In the game's Controls: show or hide the window, next category, Normal or Veteran, and repost your last listing. /fgroupfinder shows or hides the window too.
 
 ## Run Scorecard
 
@@ -559,7 +560,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 ## Settings, commands and keys
 
 **Main window:** `/fqol` or its key. The features are listed on the left in five groups (Combat, Gear and bags, Groups and dungeons, Upkeep, World and game), each marked On or Off; pick one and what it does comes first, with its settings right under it. A search box finds a feature by any word in its text, settings or tips. **Jump to**, under the search box, moves the list to a group, and **Back to top** on each group heading moves it back up. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
-**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the three group finder window keys (show or hide it, next category, Normal or Veteran). They start unbound.  
+**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the group finder keys (show or hide the window, next category, Normal or Veteran, repost your last listing). They start unbound.  
 
 - `/fqol` open or close the main window
 - `/fqol start` the Start here guide (also the Start here button in the main window's title bar)
