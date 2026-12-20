@@ -64,8 +64,8 @@
 **Клавиатура и мышь:** аддон сделан для интерфейса клавиатуры и мыши. Для режима геймпада он не создавался и не проверялся.  
 
 **Что нужно:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (версия 43 или новее). Установите её отдельно, по ссылке или найдя LibAddonMenu в Minion. Без неё этот аддон не загрузится.  
-**Также нужны:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.18.02 или новее), общая библиотека всех аддонов Fury: их оформление, всплывающие окна и страницы настроек; и [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) от Scootworks и Baertram (версия 19 или новее), чтобы функции еды знали всю еду и напитки. В Minion найдите LibFury и LibFoodDrinkBuff (Minion 3 не устанавливает библиотеки сам). Без них этот аддон не загрузится.  
-**Также нужна:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 или новее), библиотека от votan, Sharlikran и Dack. Она нужна LibFury, а значит, и каждому аддону Fury. В Minion найдите LibAsync (Minion 3 не устанавливает библиотеки сам). Без неё этот аддон не загрузится.  
+**Также нужны:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.18.02 или новее), общая библиотека всех аддонов Fury: их оформление, всплывающие окна и страницы настроек; и [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) от Scootworks и Baertram (версия 19 или новее), чтобы функции еды знали всю еду и напитки. В Minion найдите LibFury и LibFoodDrinkBuff. Без них этот аддон не загрузится.  
+**Также нужна:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 или новее), библиотека от votan, Sharlikran и Dack. Она нужна LibFury, а значит, и каждому аддону Fury. В Minion найдите LibAsync. Без неё этот аддон не загрузится.  
 
 ## Первые шаги
 

@@ -64,8 +64,8 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 **キーボードとマウス:** キーボードとマウスのインターフェース用に作られています。ゲームパッドモード向けには作られておらず、テストもしていません。  
 
 **必要なもの:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（バージョン43以降）。リンクから、または Minion で LibAddonMenu を検索して、別途インストールしてください。これがないと、このアドオンは読み込まれません。  
-**ほかに必要なもの:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.18.02以降）。すべての Fury アドオンが共有するライブラリで、見た目、ポップアップ、設定ページが入っています。そして Scootworks と Baertram による [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)（バージョン19以降）。これで料理の機能がすべての料理と飲み物を把握できます。Minion で LibFury と LibFoodDrinkBuff を検索してください（Minion 3 はライブラリを自動でインストールしません）。これらがないと、このアドオンは読み込まれません。  
-**ほかに必要なもの:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6以降）、votan、Sharlikran、Dack によるライブラリ。LibFury が必要とするので、すべての Fury アドオンにも必要です。Minion で LibAsync を検索してください（Minion 3 はライブラリを自動でインストールしません）。これがないと、このアドオンは読み込まれません。  
+**ほかに必要なもの:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.18.02以降）。すべての Fury アドオンが共有するライブラリで、見た目、ポップアップ、設定ページが入っています。そして Scootworks と Baertram による [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)（バージョン19以降）。これで料理の機能がすべての料理と飲み物を把握できます。Minion で LibFury と LibFoodDrinkBuff を検索してください。これらがないと、このアドオンは読み込まれません。  
+**ほかに必要なもの:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6以降）、votan、Sharlikran、Dack によるライブラリ。LibFury が必要とするので、すべての Fury アドオンにも必要です。Minion で LibAsync を検索してください。これがないと、このアドオンは読み込まれません。  
 
 ## 最初のステップ
 

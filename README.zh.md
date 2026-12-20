@@ -64,8 +64,8 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 **键盘和鼠标：** 为键盘和鼠标界面而做。没有为手柄模式制作或测试。  
 
 **需要：** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。请单独安装，可从链接下载，或在 Minion 中搜索 LibAddonMenu。没有它，本插件不会加载。  
-**还需要：** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.18.02 或更新），所有 Fury 插件共用的库：它们的外观、弹窗和设置页面；以及 Scootworks 和 Baertram 的 [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)（版本 19 或更新），这样食物功能才能识别每种食物和饮品。在 Minion 中搜索 LibFury 和 LibFoodDrinkBuff（Minion 3 不会替你安装库）。没有它们，本插件不会加载。  
-**还需要：** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新），由 votan、Sharlikran 和 Dack 制作的库。LibFury 需要它，所以每个 Fury 插件也都需要。在 Minion 中搜索 LibAsync（Minion 3 不会替你安装库）。没有它，本插件不会加载。  
+**还需要：** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.18.02 或更新），所有 Fury 插件共用的库：它们的外观、弹窗和设置页面；以及 Scootworks 和 Baertram 的 [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html)（版本 19 或更新），这样食物功能才能识别每种食物和饮品。在 Minion 中搜索 LibFury 和 LibFoodDrinkBuff。没有它们，本插件不会加载。  
+**还需要：** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6 或更新），由 votan、Sharlikran 和 Dack 制作的库。LibFury 需要它，所以每个 Fury 插件也都需要。在 Minion 中搜索 LibAsync。没有它，本插件不会加载。  
 
 ## 第一步
 

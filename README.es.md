@@ -64,8 +64,8 @@ Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ra
 **Teclado y ratón:** hecho para la interfaz de teclado y ratón. No está hecho ni probado para el modo mando.  
 
 **Requiere:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Instálala aparte, desde el enlace o buscando LibAddonMenu en Minion. Sin ella, este addon no carga.  
-**También requiere:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.18.02 o más reciente), la biblioteca compartida de todos los addons de Fury: su aspecto, ventanas emergentes y páginas de ajustes; y [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) de Scootworks y Baertram (versión 19 o más reciente), para que las funciones de comida conozcan todas las comidas y bebidas. En Minion, busca LibFury y LibFoodDrinkBuff (Minion 3 no instala bibliotecas por ti). Sin ellas, este addon no carga.  
-**También requiere:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), una biblioteca de votan, Sharlikran y Dack. LibFury la necesita, así que todos los addons de Fury también. En Minion, busca LibAsync (Minion 3 no instala bibliotecas por ti). Sin ella, este addon no carga.  
+**También requiere:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.18.02 o más reciente), la biblioteca compartida de todos los addons de Fury: su aspecto, ventanas emergentes y páginas de ajustes; y [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) de Scootworks y Baertram (versión 19 o más reciente), para que las funciones de comida conozcan todas las comidas y bebidas. En Minion, busca LibFury y LibFoodDrinkBuff. Sin ellas, este addon no carga.  
+**También requiere:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), una biblioteca de votan, Sharlikran y Dack. LibFury la necesita, así que todos los addons de Fury también. En Minion, busca LibAsync. Sin ella, este addon no carga.  
 
 ## Primeros pasos
 
