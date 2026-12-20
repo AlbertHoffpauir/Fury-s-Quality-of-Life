@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.19.18
+- **House lights** (Albert's picks): Dueling Mats go to All Ranges when turned on and Inactive when turned off. Furnishings with other different stages, like Sacred Hourglass of Alkosh and Kynareth's Icon of Storm Control, go back to their first stage either way, so the house keeps its own time of day and weather. /fqol lightsdebug also shows each furnishing's id.
+
 ## 2026.12.19.17
 - **House lights fix:** lights with one off state and several on stages of the same name (Null Arca, Replica: Inactive, Active, Active) now turn on and off. Furnishings whose stages differ, like weather (Kynareth's Icon of Storm Control), time of day (Sacred Hourglass of Alkosh) or Dueling Mat ranges, are left alone.
 

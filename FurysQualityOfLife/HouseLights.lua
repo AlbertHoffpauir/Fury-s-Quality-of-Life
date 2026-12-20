@@ -5,9 +5,9 @@
 -- How it knows "on": a furnishing with more than one state names each state (the same names the
 -- game shows when you preview it). A state named like the game's own "On" is on, one named like
 -- "Off" is off. A furnishing with exactly two states and other names (Lit/Extinguished, Turned
--- Up/Turned Down) is on in its first state. A furnishing with three or more states is switched only
--- when all but one share a name (Inactive, Active, Active): the odd one is off. The rest (weather,
--- time of day, music boxes, banners with colors...) are left alone. Needs the owner's or a decorator's rights; the game's own words say why when not.
+-- Up/Turned Down) is on in its first state. With three or more states: when all but one share a
+-- name (Inactive, Active, Active) the odd one is off; a Dueling Mat is on at All Ranges and off at
+-- Inactive; anything else (weather, time of day) goes back to its first state either way. Needs the owner's or a decorator's rights; the game's own words say why when not.
 -- Nothing runs until you press a button, a key or type the command.
 
 local QOL = FurysQualityOfLife
@@ -39,6 +39,14 @@ end
 -- The on and off state indexes (0-based, as the game counts states); off is nil when the
 -- furnishing has no plain off state. "On" counts as any state that isn't off, so a light with
 -- several on stages (dim, bright...) counts as on in each of them.
+-- Dueling Mat, by its furniture data id (the same in every language). DUELING_MAT_IDS is filled
+-- from Albert's /fqol lightsdebug; until then the English name stands in.
+local DUELING_MAT_IDS = {}
+local function IsDuelingMat(furnitureId)
+    local name, _, dataId = GetPlacedHousingFurnitureInfo(furnitureId)
+    return DUELING_MAT_IDS[dataId] or zo_strlower(name) == "dueling mat"
+end
+
 local function States(furnitureId)
     local numStates = GetPlacedHousingFurnitureNumObjectStates(furnitureId)
     if numStates < 2 then return nil, nil end
@@ -53,10 +61,8 @@ local function States(furnitureId)
         if IsWord(names[1], onWords) or IsWord(names[0], offWords) then return 1, 0 end
         return 0, 1
     end
-    -- 2026.12.19.17: three or more states. Only a light with one off state and several on stages
-    -- that all share one name counts (Null Arca, Replica: Inactive, Active, Active). Things whose
-    -- stages differ (weather, time of day, dueling ranges) are left alone. No words needed, so it
-    -- works in every language.
+    -- 2026.12.19.17: three or more states. A light with one off state and several on stages that
+    -- all share one name (Null Arca, Replica: Inactive, Active, Active): the odd one is off.
     for off = 0, numStates - 1 do
         local onName, same = nil, true
         for state = 0, numStates - 1 do
@@ -69,7 +75,12 @@ local function States(furnitureId)
             return (off == 0) and 1 or 0, off
         end
     end
-    return nil, nil
+    -- 2026.12.19.18 (Albert's picks): stages that all differ. Dueling Mat: on = All Ranges (0),
+    -- off = Inactive (last). Everything else (Sacred Hourglass of Alkosh, Kynareth's Icon of Storm
+    -- Control): back to its first state for both on and off, so the house keeps its own weather
+    -- and time of day.
+    if IsDuelingMat(furnitureId) then return 0, numStates - 1 end
+    return 0, 0
 end
 
 -- The state to change to for want (true = on), or nil when it is already there or has no on/off.
@@ -77,7 +88,10 @@ local function Target(furnitureId, want)
     local onIndex, offIndex = States(furnitureId)
     if not offIndex then return nil end
     local current = GetPlacedHousingFurnitureCurrentObjectStateIndex(furnitureId)
-    if want then
+    if onIndex == offIndex then
+        -- one state for both (weather, time of day): only put it back there
+        if current ~= onIndex then return onIndex end
+    elseif want then
         if current == offIndex then return onIndex end
     elseif current ~= offIndex then
         return offIndex
@@ -144,8 +158,8 @@ function QOL.HouseLightsCount()
     local id = GetNextPlacedHousingFurnitureId(nil)
     while id do
         if GetPlacedHousingFurnitureNumObjectStates(id) > 1 then
-            local _, offState = States(id)
-            if offState then
+            local onState, offState = States(id)
+            if offState and onState ~= offState then
                 total = total + 1
                 if GetPlacedHousingFurnitureCurrentObjectStateIndex(id) ~= offState then on = on + 1 end
             end
@@ -186,10 +200,11 @@ local function DebugLine(id, numStates)
         names[#names + 1] = state .. "=" .. GetPlacedFurniturePreviewVariationDisplayName(id, state + 1)
     end
     local onState, offState = States(id)
-    QOL.Msg(zo_strformat("<<t:1>>: <<2>> [<<3>>] = <<4>> -> <<5>>",
-        GetPlacedHousingFurnitureInfo(id), table.concat(names, ", "),
+    local itemName, _, dataId = GetPlacedHousingFurnitureInfo(id)
+    QOL.Msg(zo_strformat("<<t:1>> (<<6>>): <<2>> [<<3>>] = <<4>> -> <<5>>",
+        itemName, table.concat(names, ", "),
         GetNumPlacedFurniturePreviewVariations(id),
-        GetPlacedHousingFurnitureCurrentObjectStateIndex(id), tostring(onState) .. "/" .. tostring(offState)))
+        GetPlacedHousingFurnitureCurrentObjectStateIndex(id), tostring(onState) .. "/" .. tostring(offState), dataId))
 end
 
 function QOL.HouseLightsDebug()
