@@ -27,7 +27,7 @@
 - Лицензия: PolyForm Noncommercial 1.0.0. Можно свободно использовать и распространять; для продажи нужна отдельная лицензия от автора.
 
 *Небольшие удобства для повседневной игры. Включайте только то, что вам нужно.*  
-АДДОНЫ FURY   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)  
+АДДОНЫ FURY   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Toolset](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Toolset](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)  
 
 **Надоело перетаскивать сорок предметов в ячейку разбора по одному или смотреть на поплавок?** Этот аддон собирает такие небольшие удобства. Каждое из них включается переключателем на странице настроек, и вы включаете только те, что вам нужны.  
 
@@ -363,7 +363,7 @@
 
 - Через несколько секунд после входа в игру сообщает, если у этого персонажа есть свободная ячейка исследования и ещё остались неизученные особенности в этом ремесле (кузнечное дело, портняжное дело, столярное дело, ювелирное дело). Ремесло, в котором изучены все особенности, никогда не упоминается. Когда исследование завершается во время игры, сообщает, какое именно и что теперь свободно.
 - Каждое напоминание показывается в небольшом всплывающем окне с кнопкой OK («Показывать во всплывающем окне», изначально включено) или строкой в чате, если отметка снята. Никогда во время боя: оно ждёт окончания боя. При входе оба напоминания используют одно окно. «Проверить» показывает его сразу.
-- В Fury's Character Tracker есть свои оповещения об исследованиях и верховой езде для всех ваших персонажей. Если включены оба, вы получите два напоминания.
+- В Fury's Character Toolset есть свои оповещения об исследованиях и верховой езде для всех ваших персонажей. Если включены оба, вы получите два напоминания.
 
 ## Напоминание о верховой езде
 
@@ -636,10 +636,10 @@
 
 - [**Fury's Account Sync**](https://www.esoui.com/downloads/info5106.html): приведите другие учётные записи на этом ПК в соответствие с основной: настройки, клавиши, настройки аддонов и сборки.
 - [**Fury's Armory Toolset**](https://www.esoui.com/downloads/info5236-FurysArmory.html): больше сборок, чем ячеек в Вооружении: неограниченные варианты навыков, панелей, характеристик, снаряжения и очков героя, загружаемые по пошаговому списку.
-- [**Fury's Character Tracker**](https://www.esoui.com/downloads/info5078.html): все персонажи на одной доске: ветки навыков, ремесло, исследования, ежедневные заказы, кошелёк и снаряжение.
+- [**Fury's Character Toolset**](https://www.esoui.com/downloads/info5078.html): все персонажи на одной доске: ветки навыков, ремесло, исследования, ежедневные заказы, кошелёк и снаряжение.
 - [**Fury's Command Center**](https://www.esoui.com/downloads/info5131.html): маленькая панель живых счётчиков из всех ваших аддонов Fury (заявки, предупреждения банка, заказы, место в сумке и другое) и одно окно с карточкой для каждого.
 - [**Fury's Guild Toolset**](https://www.esoui.com/downloads/info5063.html): набор офицера: предупреждения банка, отчёты об участниках и неактивности, недельные итоги торговца, розыгрыши, записи на события и набор.
-- [**Fury's Inventory Ledger**](https://www.esoui.com/downloads/info5099.html): каждый ваш предмет в одном списке, по всем персонажам, банку и домам, с экспортом в Excel.
+- [**Fury's Inventory Toolset**](https://www.esoui.com/downloads/info5099.html): каждый ваш предмет в одном списке, по всем персонажам, банку и домам, с экспортом в Excel.
 - [**Fury's Tank Toolset**](https://www.esoui.com/downloads/info5134-FurysTankTools.html): для танков: предупреждение, когда цель не спровоцирована, список провокаций с таймерами, измеритель, страница со смягчением урона против пределов и полный разбор каждого боя, который можно сохранить.
 
 Все бесплатно здесь на ESOUI и в Minion.  
@@ -649,7 +649,7 @@
 Сообщения об ошибках и идеи приветствуются в комментариях.  
 Исходный код: [GitHub](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life)  
 
-FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)
+FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Toolset](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Toolset](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)
 
 ## Что есть в этом репозитории
 

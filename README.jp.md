@@ -27,7 +27,7 @@
 - ライセンス: PolyForm Noncommercial 1.0.0。無料で使用・共有できます。販売には作者からの別のライセンスが必要です。
 
 *毎日のプレイのための小さな快適さ。欲しいものだけをオンに。*  
-FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)  
+FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Toolset](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Toolset](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)  
 
 **40個のアイテムを1つずつ解体枠にクリックで入れたり、浮きをじっと見つめたりするのに疲れていませんか？** このアドオンは、そうした小さな快適さを集めたものです。どれも設定ページのスイッチ1つで、欲しいものだけをオンにします。  
 
@@ -363,7 +363,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 - ログインの数秒後、このキャラクターに空いている研究枠があり、その工芸（鍛冶、仕立て、木工、宝飾）でまだ覚える特性が残っているときに知らせます。特性をすべて覚えた工芸は表示されません。プレイ中に研究が終わると、どれが終わって今どこが空いているかを知らせます。
 - それぞれ OK ボタン付きの小さなポップアップで表示されます（「画面にポップアップで表示」、最初はオン）。チェックを外すとチャットの1行になります。戦闘中は表示せず、戦闘が終わるまで待ちます。ログイン時は両方で1つのポップアップを使います。「試す」で今すぐ表示します。
-- Fury's Character Tracker には全キャラクター向けの研究と乗馬訓練の通知があります。両方オンにすると、お知らせが2回届きます。
+- Fury's Character Toolset には全キャラクター向けの研究と乗馬訓練の通知があります。両方オンにすると、お知らせが2回届きます。
 
 ## 騎乗訓練のお知らせ
 
@@ -636,10 +636,10 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 - [**Fury's Account Sync**](https://www.esoui.com/downloads/info5106.html): このPCのほかのアカウントをメインアカウントに合わせます: 設定、キー割り当て、アドオンの設定、ビルド。
 - [**Fury's Armory Toolset**](https://www.esoui.com/downloads/info5236-FurysArmory.html): 武装の枠より多くのビルドを: スキル、バー、能力値、装備、チャンピオンポイントのバリエーションを無制限に保存し、ステップごとのチェックリストで読み込みます。
-- [**Fury's Character Tracker**](https://www.esoui.com/downloads/info5078.html): 全キャラクターを1枚のボードに: スキルライン、クラフト、研究、デイリー依頼、所持金、装備。
+- [**Fury's Character Toolset**](https://www.esoui.com/downloads/info5078.html): 全キャラクターを1枚のボードに: スキルライン、クラフト、研究、デイリー依頼、所持金、装備。
 - [**Fury's Command Center**](https://www.esoui.com/downloads/info5131.html): すべての Fury アドオンのライブカウント（応募、銀行の警告、依頼、バッグの空きなど）を並べた小さなバーと、アドオンごとのカードが入ったウィンドウ1つ。
 - [**Fury's Guild Toolset**](https://www.esoui.com/downloads/info5063.html): オフィサーのための道具箱: 銀行の警告、メンバーと非アクティブのレポート、トレーダーの週間合計、くじ引き、イベント参加登録、募集。
-- [**Fury's Inventory Ledger**](https://www.esoui.com/downloads/info5099.html): 持っているすべてのアイテムを1つのリストに。全キャラクター、銀行、家をまたいで、Excel への書き出し付き。
+- [**Fury's Inventory Toolset**](https://www.esoui.com/downloads/info5099.html): 持っているすべてのアイテムを1つのリストに。全キャラクター、銀行、家をまたいで、Excel への書き出し付き。
 - [**Fury's Tank Toolset**](https://www.esoui.com/downloads/info5134-FurysTankTools.html): タンク向け: ターゲットが挑発されていないときの警告、タイマー付きの挑発リスト、メーター、上限に対するダメージ軽減のページ、保存できる戦闘ごとの詳しい内訳。
 
 すべて ESOUI と Minion で無料です。  
@@ -649,7 +649,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 不具合の報告とアイデアはコメントで歓迎します。  
 ソースコード: [GitHub](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life)  
 
-FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)
+FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Toolset](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Toolset](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)
 
 ## このリポジトリの内容
 

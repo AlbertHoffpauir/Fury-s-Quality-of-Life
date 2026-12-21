@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.12
+- The research and riding reminders name Fury's Character Toolset (its new name; it was Fury's Character Tracker).
+
 ## 2026.12.21.11
 - Big numbers use the grouping mark of your game language (12,345 in English, 12.345 in German).
 

@@ -27,7 +27,7 @@ Hol es dir auf [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLi
 - Lizenz: PolyForm Noncommercial 1.0.0. Frei zu nutzen und weiterzugeben; für den Verkauf ist eine eigene Lizenz des Autors nötig.
 
 *Kleine Annehmlichkeiten für das tägliche Spiel. Schalte nur ein, was du willst.*  
-FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)  
+FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Toolset](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Toolset](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)  
 
 **Keine Lust mehr, vierzig Gegenstände einzeln in den Verwertungsplatz zu klicken oder auf einen Schwimmer zu starren?** Dieses Addon sammelt kleine Annehmlichkeiten wie diese. Jede ist ein Schalter auf der Einstellungsseite, und du schaltest nur die ein, die du willst.  
 
@@ -363,7 +363,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 
 - Ein paar Sekunden nach dem Einloggen sagt es dir, wenn dieser Charakter einen leeren Analyseplatz hat und in diesem Handwerk noch Eigenschaften zu lernen hat (Schmiedekunst, Schneiderei, Schreinerei, Schmuckhandwerk). Ein Handwerk mit allen gelernten Eigenschaften wird nie genannt. Wenn während des Spielens eine Analyse fertig wird, sagt es, welche, und was jetzt leer ist.
 - Jede erscheint als kleines Fenster mit einer OK-Schaltfläche („Als Fenster auf dem Bildschirm zeigen“, zu Beginn an) oder als Chatzeile, wenn der Haken fehlt. Nie während eines Kampfes: Es wartet, bis der Kampf vorbei ist. Beim Einloggen teilen sich beide ein Fenster. Testen zeigt es sofort.
-- Fury's Character Tracker hat eigene Analyse- und Reitwarnungen für alle deine Charaktere. Wenn beide an sind, bekommst du zwei Erinnerungen.
+- Fury's Character Toolset hat eigene Analyse- und Reitwarnungen für alle deine Charaktere. Wenn beide an sind, bekommst du zwei Erinnerungen.
 
 ## Reiterinnerung
 
@@ -636,10 +636,10 @@ Weitere kleine Annehmlichkeiten, jede mit eigenem Schalter, der ausgeschaltet st
 
 - [**Fury's Account Sync**](https://www.esoui.com/downloads/info5106.html): Bring deine anderen Accounts auf diesem PC auf den Stand deines Hauptaccounts: Einstellungen, Tastenbelegung, Addon-Einstellungen und Builds.
 - [**Fury's Armory Toolset**](https://www.esoui.com/downloads/info5236-FurysArmory.html): mehr Zusammenstellungen, als das Arsenal Plätze hat: unbegrenzte Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Schritt-für-Schritt-Checkliste.
-- [**Fury's Character Tracker**](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Analyse, tägliche Schriebe, Geldbörse und Ausrüstung.
+- [**Fury's Character Toolset**](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Analyse, tägliche Schriebe, Geldbörse und Ausrüstung.
 - [**Fury's Command Center**](https://www.esoui.com/downloads/info5131.html): eine kleine Leiste mit Live-Zählern aus all deinen Fury-Addons (Bewerbungen, Bankwarnungen, Schriebe, Inventarplatz und mehr) und ein Fenster mit einer Karte für jedes.
 - [**Fury's Guild Toolset**](https://www.esoui.com/downloads/info5063.html): Ein Werkzeugkasten für Offiziere: Bankwarnungen, Mitglieder- und Inaktivitätsberichte, Händler-Wochensummen, Verlosungen, Event-Anmeldungen und Anwerbung.
-- [**Fury's Inventory Ledger**](https://www.esoui.com/downloads/info5099.html): Jeder Gegenstand, den du besitzt, in einer Liste, über alle Charaktere, die Bank und deine Häuser, mit Export nach Excel.
+- [**Fury's Inventory Toolset**](https://www.esoui.com/downloads/info5099.html): Jeder Gegenstand, den du besitzt, in einer Liste, über alle Charaktere, die Bank und deine Häuser, mit Export nach Excel.
 - [**Fury's Tank Toolset**](https://www.esoui.com/downloads/info5134-FurysTankTools.html): Für Tanks: eine Warnung, wenn dein Ziel nicht verspottet ist, eine Spott-Liste mit Timern, ein Messgerät, eine Seite mit deiner Schadensminderung gegen die Obergrenzen und eine vollständige Auswertung jedes Kampfes, die du speichern kannst.
 
 Alle kostenlos hier auf ESOUI und in Minion.  
@@ -649,7 +649,7 @@ Alle kostenlos hier auf ESOUI und in Minion.
 Fehlerberichte und Ideen sind in den Kommentaren willkommen.  
 Quellcode: [GitHub](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life)  
 
-FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Tracker](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Ledger](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)
+FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Toolset](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Toolset](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)
 
 ## Was in diesem Repository ist
 
