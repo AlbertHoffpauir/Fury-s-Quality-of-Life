@@ -1632,6 +1632,9 @@ function QOL.InitSettings()
         gear = function() QOL.OpenSettings() end,
         gearTip = GetString(FURYSQUALITYOFLIFE_THE_SAME_SETTINGS_IN_THE_GAME),
     })
+    -- 2026.12.21.04 (ESO Profiler: the first open took about 0.2 s): made ahead of time, hidden,
+    -- once you stand idle after login (LibFury).
+    QOL.settingsWindow:Prebuild()
 end
 
 -- The game's own settings page (Settings > Addons > Fury's Quality of Life): the main window's gear,
