@@ -1,3 +1,5 @@
+![Fury's Quality of Life](docs/images/banner.png)
+
 # Fury's Quality of Life
 
 [English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | **Español** | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
@@ -39,17 +41,30 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ### Configuración guiada: Empieza aquí
 
-No necesitas leer toda esta página para empezar. Empieza aquí es un recorrido corto, paso a paso. Cada paso muestra unas cuantas funciones con sus interruptores reales, para que puedas activarlas mientras lees. Lo que ajustas en la guía queda ajustado de verdad.
+No necesitas leer toda esta página para empezar. Empieza aquí es un recorrido corto con los interruptores reales: lo que ajustas en la guía queda ajustado de verdad.
 
-- Se abre sola la primera vez que escribes `/fqol`.
-- Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
-- Nada se activa solo. Algunos interruptores llevan la etiqueta **(sugerido)** como buen primer intento, pero cada uno sigue desactivado hasta que haces clic en él.
-- Deja el ratón sobre un interruptor para ver lo que hace.
-- Los botones de la guía te dejan probar cosas mientras lees: **Mover mis ventanas** y **Abrir la ventana principal**.
-- El último paso lista qué funciones has activado.
+- Se abre sola la primera vez que escribes `/fqol`. **Atrás**, **Siguiente** y **Saltar** están abajo.
+- Nada se activa solo. Algunos interruptores llevan la etiqueta **(recomendado)** como buen primer intento; cada uno sigue desactivado hasta que haces clic en él.
+- Cada paso es una cosa que quieres hacer: unos pocos interruptores, un botón para probarla y una última línea que dice dónde está el resto.
+- Cada paso nombra el grupo de la ventana principal donde están sus funciones. Así la guía y la ventana principal coinciden.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título de la ventana principal, o escribe `/fqol start`.
 
-Los pasos: bienvenida, equipo y bolsas, grupos y mazmorras, ventanas en tu pantalla (barras de habilidades, marcos de grupo, barras de recursos, contador de acumulaciones, selector de acceso rápido), combate, mantenimiento, colocar cosas en pantalla, pesca, prospecciones y pistas, menos ventanas emergentes y clics (con Saltar el primer diálogo), por el mundo (relación, ventanas de chat, Historial de botín, panel lateral), cómo usar la ventana principal, y un último repaso de lo que está activado.
+Los 12 pasos:
+
+1. **Bienvenida.** Cómo funciona la guía. Si ya usas el addon, dice cuántas funciones tienes activadas.
+2. **Desmantelar equipo.** Seleccionar todo (recomendado), Refinar todo, Bloquear lo que llevo puesto (recomendado). Tres líneas numeradas muestran cómo usar Seleccionar todo.
+3. **Bolsas y botín.** Abrir todo, contenedores de bonificación, Filetear todo, ligar piezas de conjunto sin coleccionar, escribir CONFIRM por mí.
+4. **Encontrar un grupo.** Alerta de cola (recomendado) con un botón para probarla, mazmorras de la A a la Z (recomendado), cola del Stickerbook, ventana del buscador de grupo.
+5. **En grupo.** @nombres (recomendado), revisión de equipo con el botón **Revisar ahora**, guardar mascota y compañero, aviso de cofre, Quién inició el combate.
+6. **Después de la partida: tarjeta de puntuación.** Guardar tarjetas de puntuación de partida, con un botón para abrir la última partida, y el registro de combate en mazmorras y pruebas.
+7. **Tus propias barras y marcos.** Barras de habilidades, barras de recursos, marcos de grupo, la fila de acumulaciones de tu clase (y el contador de Crux en un Arcanista), selector de acceso rápido.
+8. **Ponlas donde quieras.** El botón **Mover mis ventanas**: arrastra todo lo que has activado y también las ventanas emergentes del juego (comprobación de estado, votaciones, barra de reanimación, panel de muerte). La guía vuelve cuando terminas.
+9. **Siempre comido y reparado.** Aviso de falta de comida (recomendado) con un botón para probarlo, comer automáticamente, kits de reparación, reparar en mercaderes, cargar armas, recordatorios de investigación y equitación.
+10. **Menos clics.** Santuario, correo vacío, salir del grupo y cerrar libros sin el cuadro extra; saltar el saludo de banqueros, mercaderes y establos.
+11. **Por el mundo.** Alerta de picada al pescar (recomendado) con un botón para probarla, el cebo correcto, Historial de botín, Panel lateral, Ventanas de chat.
+12. **Todo listo.** Una lista de lo que está activado y de lo que sigue desactivado, con los botones de la ventana principal y de los ajustes.
+
+La guía muestra primero los interruptores que casi todos quieren, no todos. El último paso cuenta las funciones que tienen un interruptor: 51 de 53 (Luces de la casa y Ajustes ocultos del juego no tienen). Todo lo demás está en la ventana principal (`/fqol`).
 
 ### La comodidad estrella: Seleccionar todo al desmantelar
 Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ranura, con un clic, todos los objetos de la lista que estás viendo. No toca tus objetos bloqueados, de conjunto ni investigables, y solo selecciona: sigues pulsando Desmantelar tú mismo.  
@@ -59,17 +74,19 @@ Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ra
 - **Prudente al principio.**  Los objetos de conjunto, el equipo que aún puedes investigar, el equipo fabricado, el equipo de la armería y todo lo que sea mejor que Superior (azul) se dejan fuera hasta que lo permitas.
 - **Se respetan los bloqueos.**  Los objetos que bloqueaste en el juego nunca se seleccionan. Tampoco los que protegen FCO ItemSaver o Item Saver, si usas uno de ellos.
 
-**Colocar ventanas: Mover mis ventanas.** Arriba en los ajustes (o `/fqol move`): todas las ventanas de Quality of Life que hayas activado se muestran a la vez, desbloqueadas, para que puedas colocarlas unas respecto a otras. Los marcos de grupo muestran 12 jugadores de ejemplo y los compañeros 3 de ejemplo, como en una prueba completa. Los avisos del juego (comprobaciones de estado, votaciones, invitaciones de grupo, revivir), su barra de revivir y su panel de muerte, que salen abajo en las pruebas, se muestran como recuadros que también puedes arrastrar. Las ventanas de tus otros addons de Fury (Tank Toolset, la tira de Command Center) se desbloquean con ellas. Y también todas las ventanas propias del juego que mueve su Editar HUD (menú Esc): brújula, rastreador de misiones, ventajas, sinergia, alertas, anuncios y más. Al soltar se guarda mediante el propio Editar HUD del juego, así que ambos siempre coinciden; haz clic derecho en un recuadro del juego para devolverlo a su sitio. **Ventanas del juego** en el banner muestra u oculta los recuadros del juego. Hecho o Esc las bloquea y vuelve a abrir los ajustes. **Restablecer posiciones** las devuelve adonde estaban al principio.  
+### Colocar ventanas: Mover mis ventanas
+
+Arriba en los ajustes (o `/fqol move`): todas las ventanas de Quality of Life que hayas activado se muestran a la vez, desbloqueadas, para que puedas colocarlas unas respecto a otras. Los marcos de grupo muestran 12 jugadores de ejemplo y los compañeros 3 de ejemplo, como en una prueba completa. Los avisos del juego (comprobaciones de estado, votaciones, invitaciones de grupo, revivir), su barra de revivir y su panel de muerte, que salen abajo en las pruebas, se muestran como recuadros que también puedes arrastrar. Las ventanas de tus otros addons de Fury (Tank Toolset, la tira de Command Center) se desbloquean con ellas. Y también todas las ventanas propias del juego que mueve su Editar HUD (menú Esc): brújula, rastreador de misiones, ventajas, sinergia, alertas, anuncios y más. Al soltar se guarda mediante el propio Editar HUD del juego, así que ambos siempre coinciden; haz clic derecho en un recuadro del juego para devolverlo a su sitio. **Ventanas del juego** en el banner muestra u oculta los recuadros del juego. Hecho o Esc las bloquea y vuelve a abrir los ajustes. **Restablecer posiciones** las devuelve adonde estaban al principio.  
 
 **Teclado y ratón:** hecho para la interfaz de teclado y ratón. No está hecho ni probado para el modo mando.  
 
 **Requiere:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Instálala aparte, desde el enlace o buscando LibAddonMenu en Minion. Sin ella, este addon no carga.  
-**También requiere:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 o más reciente), la biblioteca compartida de todos los addons de Fury: su aspecto, ventanas emergentes y páginas de ajustes; y [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) de Scootworks y Baertram (versión 19 o más reciente), para que las funciones de comida conozcan todas las comidas y bebidas. En Minion, busca LibFury y LibFoodDrinkBuff. Sin ellas, este addon no carga.  
+**También requiere:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 o más reciente), la biblioteca compartida de todos los addons de Fury: su aspecto, ventanas emergentes y páginas de ajustes; y [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) de Scootworks y Baertram (versión 19 o más reciente), para que las funciones de comida conozcan todas las comidas y bebidas. En Minion, busca LibFury y LibFoodDrinkBuff. Sin ellas, este addon no carga.  
 **También requiere:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), una biblioteca de votan, Sharlikran y Dack. LibFury la necesita, así que todos los addons de Fury también. En Minion, busca LibAsync. Sin ella, este addon no carga.  
 
 ## Primeros pasos
 
-1. Escribe `/fqol` en el chat. La primera vez en una instalación nueva se abre una guía corta **Empieza aquí**: cada función con su interruptor principal, paso a paso. Después se abre la ventana principal: las funciones a la izquierda en cinco grupos (Combate, Equipo y bolsas, Grupos y mazmorras, Mantenimiento, Mundo y juego), cada una marcada como activada o desactivada, con un Resumen primero. Elige una y a la derecha aparece primero lo que hace, con sus ajustes justo debajo.
+1. Escribe `/fqol` en el chat. La primera vez en una instalación nueva se abre una guía corta **Empieza aquí**: un paso para cada cosa que puedas querer, con los interruptores reales. Después se abre la ventana principal: las funciones a la izquierda en cinco grupos (Combate, Equipo y bolsas, Grupos y mazmorras, Mantenimiento, Mundo y juego), cada una marcada como activada o desactivada, con un Resumen primero. Elige una y a la derecha aparece primero lo que hace, con sus ajustes justo debajo.
 2. ¿Demasiadas funciones para desplazarte? **Ir a**, bajo el cuadro de búsqueda, lleva la lista a un grupo. **Volver arriba**, en el encabezado de cada grupo, la devuelve arriba.
 3. Elige **Desmantelar** a la izquierda y activa **Botones Seleccionar todo y Deseleccionar todo**.
 4. Abre la pestaña Desmantelar de una estación de artesanía y haz clic en **Seleccionar todo**.
@@ -510,9 +527,13 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 ## Invitación automática
 
+Activa primero su interruptor (ventana principal > Invitación automática). Hasta entonces, `/fautoinvite` solo dice que la función está desactivada.  
+
 Invitar por código, en una pequeña ventana. Cualquiera que escriba tu código en un chat que escuchas (tus gremios, y el chat público si lo marcas), o te lo susurre, recibe una invitación de grupo mientras lideras el grupo o vas solo. Llenar hasta indica hasta dónde llega: Grupo dinámico mantiene el grupo lleno, o IA, Grupo o Prueba llenan hasta 2, 4 o 12 y lo desactivan. Expulsar miembros desconectados libera el puesto de quien lleve demasiado tiempo desconectado. Empieza desactivado en cada inicio de sesión y se desactiva cuando sales del grupo. Si también usas Fury's Guild Toolset, su pestaña Auto invite es lo mismo: un ajuste para ambos. `/fautoinvite` o una tecla la abre.  
 
 ## Pistas
+
+Activa primero su interruptor (ventana principal > Pistas). Hasta entonces, `/fqol leads` solo dice que la función está desactivada.  
 
 *Empieza desactivado.*  
 
@@ -567,8 +588,10 @@ Algunos ajustes propios del juego que sus menús no muestran: el límite de foto
 - `/fqol` abrir o cerrar la ventana principal
 - `/fqol start` la guía Empieza aquí (también el botón Empieza aquí de la barra de título de la ventana principal)
 - `/fqol settings` los ajustes en Ajustes > Complementos del juego
+- `/fqol move` Mover mis ventanas: coloca cada ventana que hayas activado
 - `/fqol select` Seleccionar todo en la pantalla de desmantelamiento que tengas abierta
 - `/fqol lock` y `/fqol unlock` bloquear o desbloquear todo lo que llevas puesto
+- `/fqol gearcheck` revisa tu equipo ahora, estés donde estés
 - `/fqol log` activar o desactivar el registro de combate
 - `/fqol bind` ligar tus piezas de conjunto sin coleccionar (pregunta antes)
 - `/fqol openall` y `/fqol fillet` abrir todos los recipientes o filetear todos los peces de tu bolsa

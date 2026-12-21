@@ -1,5 +1,12 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.06
+- Start here guide rebuilt: one step for each thing you may want to do, in place of one step per settings group. 12 steps: Welcome, Taking gear apart, Bags and loot, Finding a group, In a group, After the run (Run scorecard), Your own bars and frames, Put them where you want, Staying fed and repaired, Fewer clicks, Out in the world, You're set.
+- Each step shows a few switches, names the main window group they are in, and ends with a line that says where the rest is. New in the guide: Run scorecard, the Group finder window, and buttons to try things (Try the queue alert, Check now, Open the last run, Try the warning, Try the alert).
+- The last step lists what is turned on and what is still off. Armory style is no longer counted once Fury's Armory Toolset has taken it over.
+- Fixes: the guide said /fautoinvite and the Leads window work at once (their switch must be on first); the Crux counter showed for every class (now only on an Arcanist); the Skip the first dialog switches carry the same names as in the settings; the welcome step no longer says nothing is on when you already use the addon.
+- All 7 languages. 41 old guide texts removed, 49 new ones.
+
 ## 2026.12.21.05
 - Chat windows: the saved chat history is tidied at every login, also while the windows are off. Lines older than the hours you keep are dropped, and so is the history of a chat tab that no window shows any more. Before, that history stayed in the saved file for good.
 - Gear check works the same in every game language: a perfected set counts with its normal version by the game's set id, and the Oakensoul Ring is found by its item id (both went by English item names before). Set names in the check now show the normal set's name.

@@ -1425,8 +1425,6 @@ FURYSQUALITYOFLIFE_CLAIMED_1_TOME_CHALLENGE_POINTS	chat line, %s = Tome Points (
 FURYSQUALITYOFLIFE_CLAIMED_N_TOME_CHALLENGES_POINTS	chat line, %d = number of challenges (2 or more), %s = Tome Points (number) | no limit | Tome challenges claimed
 FURYSQUALITYOFLIFE_CLAIMED_1_TOME_CHALLENGE	chat line | no limit | Tome challenges claimed
 FURYSQUALITYOFLIFE_CLAIMED_N_TOME_CHALLENGES	chat line, %d = number of challenges (2 or more) | no limit | Tome challenges claimed
-FURYSQUALITYOFLIFE_THIS_GUIDE_SHOWS_YOU_EVERY_PART	walkthrough note on the first step | no limit | first-setup guide
-FURYSQUALITYOFLIFE_ONLY_EACH_FEATURE_S_MAIN_SWITCH	walkthrough note on middle steps | no limit | first-setup guide
 FURYSQUALITYOFLIFE_YOU_CAN_OPEN_THIS_GUIDE_AGAIN	walkthrough note on the last step | no limit | first-setup guide
 FURYSQUALITYOFLIFE_MOLTEN_WHIP	walkthrough stack row name, class skill name kept English | ~30 chars | combat stack tracker
 FURYSQUALITYOFLIFE_BOUND_ARMAMENTS	walkthrough stack row name, class skill name kept English | ~30 chars | combat stack tracker
@@ -1435,82 +1433,43 @@ FURYSQUALITYOFLIFE_FETCHER_INFECTION	walkthrough stack row name, class skill nam
 FURYSQUALITYOFLIFE_FLAME_SKULL	walkthrough stack row name, class skill name kept English | ~30 chars | combat stack tracker
 FURYSQUALITYOFLIFE_CRUX	walkthrough stack row name, class skill name kept English | ~30 chars | combat stack tracker
 FURYSQUALITYOFLIFE_WELCOME_TO_FURY_S_QUALITY_OF	walkthrough step title | one line, ~40 chars | first-setup guide, welcome
-FURYSQUALITYOFLIFE_THINK_OF_IT_AS_A_DRAWER	walkthrough intro text | no limit | first-setup guide
-FURYSQUALITYOFLIFE_NOTHING_IS_TURNED_ON_YET_SO	walkthrough guide text | no limit | first-setup guide
-FURYSQUALITYOFLIFE_EACH_STEP_SHOWS_A_FEW_FEATURES	walkthrough guide text | no limit | first-setup guide
-FURYSQUALITYOFLIFE_REST_YOUR_MOUSE_ON_ANY_SWITCH	walkthrough guide text | no limit | first-setup guide
-FURYSQUALITYOFLIFE_LATER_TYPE_FQOL_TO_OPEN_THE	walkthrough guide text | no limit | first-setup guide
 FURYSQUALITYOFLIFE_CLICK_NEXT_TO_START	walkthrough guide text | no limit | first-setup guide
-FURYSQUALITYOFLIFE_TAKING_THINGS_APART_OPENING_CONTAINERS_AND	walkthrough intro text of the gear step | no limit | gear and inventory
 FURYSQUALITYOFLIFE_SELECT_ALL_AND_SELECT_NONE_BUTTONS_2	Start here guide: feature checkbox | ~40-45 chars, wraps | crafting station deconstruction
 FURYSQUALITYOFLIFE_REFINE_ALL_BUTTON_AT_CRAFTING_STATIONS	Start here guide: feature checkbox | ~40-45 chars, wraps | crafting, refining raw materials
 FURYSQUALITYOFLIFE_LOCK_WHAT_I_M_WEARING_BUTTONS	Start here guide: feature checkbox | ~40-45 chars, wraps | inventory, item locks on worn gear
 FURYSQUALITYOFLIFE_OPEN_ALL_BUTTON_ON_THE_INVENTORY	Start here guide: feature checkbox | ~40-45 chars, wraps | inventory, opening containers
-FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_BUTTON_ON_THE	Start here guide: feature checkbox | ~40-45 chars, wraps | inventory, event writs (daily quest items)
 FURYSQUALITYOFLIFE_GEAR_CHECK_WHEN_I_ARRIVE_IN	Start here guide: feature checkbox | ~40-45 chars, wraps | group content, gear check
 FURYSQUALITYOFLIFE_LOCKED_ITEMS_TYPE_CONFIRM_FOR_ME	Start here guide: feature checkbox | ~40-45 chars, wraps | crafting, CONFIRM dialog for locked items
 FURYSQUALITYOFLIFE_BIND_UNCOLLECTED_SET_PIECES_WHEN_I	Start here guide: feature checkbox | ~40-45 chars, wraps | loot, item set collection
-FURYSQUALITYOFLIFE_DECONSTRUCT_ALSO_HAS_TRAITS_TO_KEEP	Start here guide: text line | long, wraps | deconstruction, traits to keep (UI names: Traits to keep, Deconstruct)
-FURYSQUALITYOFLIFE_QUEUES_THE_DUNGEON_FINDER_AND_BEING	Start here guide: step intro | long, wraps | groups and dungeons
 FURYSQUALITYOFLIFE_DUNGEON_FINDER_DUNGEONS_IN_A_TO	Start here guide: feature checkbox | ~40-45 chars, wraps | Dungeon Finder list sorting
 FURYSQUALITYOFLIFE_SAY_IN_GROUP_CHAT_WHEN_I	Start here guide: feature checkbox | ~40-45 chars, wraps | groups, treasure chest callout
 FURYSQUALITYOFLIFE_PUT_MY_PET_AWAY_IN_GROUPS	Start here guide: feature checkbox | ~40-45 chars, wraps | groups, non-combat pets
 FURYSQUALITYOFLIFE_PUT_MY_COMPANION_AWAY_IN_GROUPS	Start here guide: feature checkbox | ~40-45 chars, wraps | groups, companions
-FURYSQUALITYOFLIFE_CLOUDREST_LOCK_THE_BAR_SWAP_DURING	Start here guide: feature checkbox | ~40-45 chars, wraps | Cloudrest trial, weapon bar swap
-FURYSQUALITYOFLIFE_AUTO_INVITE_INVITE_ANYONE_WHO_TYPES	Start here guide: text line | long, wraps | groups, auto invite by chat code
 FURYSQUALITYOFLIFE_SKILL_BARS_FRONT_AND_BACK_BAR	Start here guide: feature checkbox | ~40-45 chars, wraps | combat UI, skill bars
 FURYSQUALITYOFLIFE_SKILL_BAR_TIMERS_NEED_THE_GAME	Start here guide: text line | long, wraps | combat UI, game settings path (Settings > Combat)
 FURYSQUALITYOFLIFE_RESOURCE_BARS_HEALTH_MAGICKA_STAMINA	Start here guide: feature checkbox | ~40-45 chars, wraps | combat UI, health magicka stamina
 FURYSQUALITYOFLIFE_CRUX_COUNTER_ARCANIST	Start here guide: feature checkbox | ~40-45 chars, wraps | combat UI, Arcanist class resource
 FURYSQUALITYOFLIFE_STACK_TRACKER_THE_ROW_FOR_THIS_CLASS	checkbox label in the Start here guide, <<1>> = class stack name (Crux, Bound Armaments ...) | ~60 chars | stack tracker
 FURYSQUALITYOFLIFE_QUICKSLOT_PICKER_CLICK_A_BOX_TO	Start here guide: feature checkbox | ~40-45 chars, wraps | quickslots
-FURYSQUALITYOFLIFE_EACH_ONE_REPLACES_OR_ADDS_A	Start here guide: text line | long, wraps | screen windows, placing UI
-FURYSQUALITYOFLIFE_WINDOWS_ON_YOUR_SCREEN	Start here guide: step title | one line, ~40 chars | screen windows
-FURYSQUALITYOFLIFE_YOUR_OWN_SKILL_BARS_GROUP_FRAMES	Start here guide: step intro | long, wraps | screen windows
-FURYSQUALITYOFLIFE_WHO_PULLED_THE_BOSS_AND_YOUR	Start here guide: step intro | long, wraps | combat
 FURYSQUALITYOFLIFE_WHO_PULLED_SAY_WHO_STARTED_THE	Start here guide: feature checkbox | ~40-45 chars, wraps | combat, who pulled the boss
 FURYSQUALITYOFLIFE_COMBAT_LOG_ON_BY_ITSELF_IN	Start here guide: feature checkbox | ~40-45 chars, wraps | combat log (encounter logging) in dungeons
 FURYSQUALITYOFLIFE_COMBAT_LOG_ON_BY_ITSELF_IN_2	Start here guide: feature checkbox | ~40-45 chars, wraps | combat log (encounter logging) in trials
-FURYSQUALITYOFLIFE_THE_COMBAT_LOG_SAVES_YOUR_FIGHTS	Start here guide: text line | long, wraps | combat log, ESO Logs website
 FURYSQUALITYOFLIFE_STAYING_FED_REPAIRED_AND_CHARGED_AND	Start here guide: step intro | long, wraps | upkeep: food, repair, weapon charge, research, riding
-FURYSQUALITYOFLIFE_PUT_THINGS_ON_SCREEN	Start here guide: step title | one line, ~40 chars | moving UI windows
 FURYSQUALITYOFLIFE_TURNED_ON_SKILL_BARS_GROUP_FRAMES	Start here guide: step intro | long, wraps | moving UI windows
 FURYSQUALITYOFLIFE_PUTS_THIS_GUIDE_AWAY_AND_SHOWS	Start here guide: button tooltip | long, wraps | moving UI windows (Done, Edit HUD are UI names)
 FURYSQUALITYOFLIFE_N1_DRAG_EACH_WINDOW_WITH_THE	Start here guide: text line | long, wraps | moving UI windows, numbered step
 FURYSQUALITYOFLIFE_N2_WHEN_YOU_ARE_HAPPY_CLICK	Start here guide: text line | long, wraps | moving UI windows, numbered step (Done = button name)
 FURYSQUALITYOFLIFE_N3_EVERYTHING_LOCKS_IN_PLACE_AND	Start here guide: text line | long, wraps | moving UI windows, numbered step
 FURYSQUALITYOFLIFE_MADE_A_MESS_QUALITY_OF_LIFE	Start here guide: text line | long, wraps | moving UI windows, Reset places setting
-FURYSQUALITYOFLIFE_FISHING_SURVEYS_AND_LEADS	Start here guide: step title | one line, ~40 chars | fishing, survey reports, antiquity leads
-FURYSQUALITYOFLIFE_FOR_GATHERERS_AND_TREASURE_HUNTERS	Start here guide: step intro | long, wraps | gathering, treasure maps
 FURYSQUALITYOFLIFE_FISHING_BITE_ALERT	Start here guide: feature checkbox | ~40-45 chars, wraps | fishing
 FURYSQUALITYOFLIFE_FISHING_CHOOSE_THE_RIGHT_BAIT	Start here guide: feature checkbox | ~40-45 chars, wraps | fishing bait
-FURYSQUALITYOFLIFE_FISHING_RARE_FISH_CALLOUT	Start here guide: feature checkbox | ~40-45 chars, wraps | fishing, rare fish
-FURYSQUALITYOFLIFE_SURVEY_MAPS_LIST_ON_SCREEN	Start here guide: checkbox label | ~40-45 chars, wraps | survey reports and treasure maps
-FURYSQUALITYOFLIFE_A_SMALL_LIST_OF_EVERY_ZONE	Start here guide: checkbox tooltip | long, wraps | survey reports, treasure maps, resource nodes
-FURYSQUALITYOFLIFE_A_WINDOW_WITH_EVERY_ANTIQUITY_LEAD_3	Start here guide: checkbox tooltip | long, wraps | antiquity leads, codex
-FURYSQUALITYOFLIFE_FEWER_POP_UPS_AND_CLICKS	Start here guide: step title | one line, ~40 chars | skipping confirmation dialogs
 FURYSQUALITYOFLIFE_SKIP_THE_QUESTIONS_YOU_ALWAYS_ANSWER	Start here guide: step intro | long, wraps | skipping confirmation dialogs
 FURYSQUALITYOFLIFE_WAYSHRINE_TRAVEL_WITHOUT_ASKING	Start here guide: feature checkbox | ~40-45 chars, wraps | wayshrine fast travel
 FURYSQUALITYOFLIFE_TALK_TO_SOMEONE_AND_GO_STRAIGHT	Start here guide: text line | long, wraps | NPC dialogs, skip greeting
-FURYSQUALITYOFLIFE_STABLEMASTER	Start here guide: feature checkbox | ~40-45 chars, wraps | NPC type, skip greeting
-FURYSQUALITYOFLIFE_DECONSTRUCT_ASSISTANT	Start here guide: feature checkbox | ~40-45 chars, wraps | NPC/assistant type, skip greeting
-FURYSQUALITYOFLIFE_AROUND_THE_WORLD	Start here guide: step title | one line, ~40 chars | companions, chat, loot
-FURYSQUALITYOFLIFE_COMPANIONS_CHAT_AND_YOUR_LOOT	Start here guide: step intro | long, wraps | companions, chat, loot
-FURYSQUALITYOFLIFE_COMPANION_RAPPORT_IN_CHAT	Start here guide: feature checkbox | ~40-45 chars, wraps | companion rapport
 FURYSQUALITYOFLIFE_CHAT_WINDOWS_OF_YOUR_OWN	Start here guide: feature checkbox | ~40-45 chars, wraps | chat windows
 FURYSQUALITYOFLIFE_FURY_S_LOOT_HISTORY_WINDOW	Start here guide: feature checkbox | ~40-45 chars, wraps | loot history window (addon name)
 FURYSQUALITYOFLIFE_SIDE_PANEL_BUTTONS_FOR_YOUR_ASSISTANTS	Start here guide: feature checkbox | ~40-45 chars, wraps | side panel, assistants, emotes
-FURYSQUALITYOFLIFE_THE_MAIN_WINDOW_ALSO_HAS_HIDDEN	Start here guide: text line | long, wraps | hidden game settings (UI name)
-FURYSQUALITYOFLIFE_HOW_TO_USE_THE_MAIN_WINDOW	Start here guide: step title | one line, ~40 chars | addon main window
-FURYSQUALITYOFLIFE_MOST_FEATURES_SIMPLY_WORK_ONCE_THEY	Start here guide: step intro | long, wraps | addon main window
-FURYSQUALITYOFLIFE_N1_TYPE_FQOL_THE_MAIN_WINDOW	Start here guide: text line | long, wraps | main window, keybind path (Controls > Fury's Addons)
-FURYSQUALITYOFLIFE_N2_THE_FEATURES_ARE_LISTED_ON	Start here guide: text line | long, wraps | main window feature list
-FURYSQUALITYOFLIFE_N3_TOO_MANY_TO_SCROLL_JUMP	Start here guide: text line | long, wraps | main window (Jump to, Back to top = UI names)
-FURYSQUALITYOFLIFE_N4_OR_TYPE_IN_THE_SEARCH	Start here guide: text line | long, wraps | main window search box
-FURYSQUALITYOFLIFE_N5_CLICK_A_FEATURE_WHAT_IT	Start here guide: text line | long, wraps | main window feature page
-FURYSQUALITYOFLIFE_OPENS_QUALITY_OF_LIFE_S_MAIN_2	Start here guide: button tooltip | long, wraps | main window
 FURYSQUALITYOFLIFE_NOTHING_IS_TURNED_ON_YET_SO_2	Start here guide: last step description | long, wraps | no features on (Back = button name)
-FURYSQUALITYOFLIFE_OF_FEATURES_HAVE_SOMETHING_TURNED_ON	Start here guide: last step description, %s = feature names list | long, wraps | features on
 FURYSQUALITYOFLIFE_OPENS_QUALITY_OF_LIFE_S_MAIN_3	Start here guide: button tooltip | long, wraps | main window
 FURYSQUALITYOFLIFE_OPENS_THE_SAME_SETTINGS_IN_THE	Start here guide: button tooltip | long, wraps | game settings page (LAM)
 FURYSQUALITYOFLIFE_TYPE_FQOL_HELP_TO_SEE_EVERY	Start here guide: text line | long, wraps | chat commands
@@ -2238,3 +2197,52 @@ FURYSQUALITYOFLIFE_GF_CC_NONE	Command Center tile line | one line | group finder
 FURYSQUALITYOFLIFE_GF_CC_TIP	Command Center tile tooltip | long, wraps | group finder window
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_REPOST	Controls > key name | ~40 chars | group finder listing tools
 FURYSQUALITYOFLIFE_GF_LT_NO_TEXT	error alert | one line | group finder listing tools
+FURYSQUALITYOFLIFE_WALK_NOTE_FIRST	Start here guide: warning-color line on step 1 | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_MAIN_WINDOW	Start here guide: put into other lines as <<1>> | short | the main window, with the addon name
+FURYSQUALITYOFLIFE_WALK_GROUP	Start here guide: top line of a step; <<1>> = main window group names | one line | first-setup guide
+FURYSQUALITYOFLIFE_WALK_ALSO	Start here guide: closing line; <<1>> = main window, <<2>> = group, <<3>> = feature names | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_INTRO	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_ALL_OFF	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_SOME_ON	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_SUGGESTED	Start here guide | wraps | the word in brackets must match LIBFURY_SUGGESTED of the language
+FURYSQUALITYOFLIFE_WALK_TIP	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_ENDS	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_TRY_TIP	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_DECON_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
+FURYSQUALITYOFLIFE_WALK_DECON_INTRO	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_DECON_1	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_DECON_2	Start here guide | one line | button name must match FURYSQUALITYOFLIFE_SELECT_ALL
+FURYSQUALITYOFLIFE_WALK_DECON_3	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_DECON_MORE	Start here guide; <<1>> = main window, <<2>> = feature names, <<3>> = box names | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_BAGS_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
+FURYSQUALITYOFLIFE_WALK_BAGS_INTRO	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_FIND_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
+FURYSQUALITYOFLIFE_WALK_FIND_INTRO	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_GF_HOW	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_SWITCH_FIRST	Start here guide; <<1>> = feature name, <<2>> = a chat command | wraps | Auto invite and Leads
+FURYSQUALITYOFLIFE_WALK_PLEDGES	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_INGROUP_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
+FURYSQUALITYOFLIFE_WALK_INGROUP_INTRO	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_RUN_TITLE	Start here guide: step title | one line | name must match FURYSQUALITYOFLIFE_RUN_SUMMARY
+FURYSQUALITYOFLIFE_WALK_RUN_INTRO	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_RUN_FIRST	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_LOG_MORE	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_BARS_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
+FURYSQUALITYOFLIFE_WALK_BARS_INTRO	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_BARS_NEXT	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_BARS_HIDE	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_MOVE_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
+FURYSQUALITYOFLIFE_WALK_MOVE_GAME	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_UPKEEP_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
+FURYSQUALITYOFLIFE_WALK_UPKEEP_MORE	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_CLICKS_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
+FURYSQUALITYOFLIFE_WALK_CLICKS_MORE	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_WORLD_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
+FURYSQUALITYOFLIFE_WALK_WORLD_INTRO	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_FRAME_RATE	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_SURVEYS_ENGLISH	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_ON_LIST	Start here guide, last step; <<1>> of <<2>> features, <<3>> = their names | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_OFF_LIST	Start here guide, last step; <<1>> = feature names | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_DONE_MAIN	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_DONE_KEYS	Start here guide: text line | wraps | first-setup guide
+FURYSQUALITYOFLIFE_WALK_DONE_LOOK	Start here guide, last step; <<1>> = Theme, Chat messages (LibFury names) | wraps | first-setup guide

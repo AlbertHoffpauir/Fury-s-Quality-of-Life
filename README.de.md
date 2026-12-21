@@ -1,3 +1,5 @@
+![Fury's Quality of Life](docs/images/banner.png)
+
 # Fury's Quality of Life
 
 [English](README.md) | **Deutsch** | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
@@ -39,17 +41,30 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ### Geführte Einrichtung: Hier starten
 
-Du musst nicht diese ganze Seite lesen, um loszulegen. Hier starten ist eine kurze Tour, ein Schritt nach dem anderen. Jeder Schritt zeigt ein paar Funktionen mit ihren echten Schaltern, sodass du sie beim Lesen einschalten kannst. Was du in der Anleitung einstellst, ist wirklich eingestellt.
+Du musst nicht diese ganze Seite lesen, um loszulegen. Hier starten ist eine kurze Tour mit den echten Schaltern: Was du in der Anleitung einstellst, ist wirklich eingestellt.
 
-- Sie öffnet sich von selbst, wenn du zum ersten Mal `/fqol` eingibst.
-- Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
-- Nichts schaltet sich von selbst ein. Manche Schalter sind als guter erster Versuch mit **(empfohlen)** markiert, aber jeder bleibt aus, bis du ihn anklickst.
-- Lass die Maus auf einem Schalter ruhen, um zu sehen, was er tut.
-- Mit Knöpfen in der Anleitung kannst du beim Lesen Dinge ausprobieren: **Meine Fenster verschieben** und **Hauptfenster öffnen**.
-- Der letzte Schritt listet auf, welche Funktionen du eingeschaltet hast.
+- Sie öffnet sich von selbst, wenn du zum ersten Mal `/fqol` eingibst. **Zurück**, **Weiter** und **Überspringen** sind unten.
+- Nichts schaltet sich von selbst ein. Ein paar Schalter sind als guter erster Versuch mit **(empfohlen)** markiert; jeder bleibt aus, bis du ihn anklickst.
+- Jeder Schritt ist eine Sache, die du tun willst: ein paar Schalter, ein Knopf zum Ausprobieren und eine letzte Zeile, die sagt, wo der Rest ist.
+- Jeder Schritt nennt die Gruppe des Hauptfensters, in der seine Funktionen stehen. So passen Anleitung und Hauptfenster zusammen.
 - Noch einmal? Klicke **Hier starten** in der Titelleiste des Hauptfensters oder gib `/fqol start` ein.
 
-Die Schritte: Willkommen, Ausrüstung und Inventar, Gruppen und Verliese, Fenster auf deinem Bildschirm (Fertigkeitsleisten, Gruppenrahmen, Ressourcenleisten, Stapelanzeige, Schnellzugriffsauswahl), Kampf, Instandhaltung, Dinge auf dem Bildschirm platzieren, Angeln, Fundberichte und Spuren, weniger Fenster und Klicks (mit Ersten Dialog überspringen), unterwegs in der Welt (Beziehung, Chatfenster, Beuteverlauf, Seitenleiste), wie man das Hauptfenster benutzt, und eine letzte Prüfung, was eingeschaltet ist.
+Die 12 Schritte:
+
+1. **Willkommen.** Wie die Anleitung funktioniert. Wenn du das Addon schon nutzt, sagt sie, wie viele Funktionen eingeschaltet sind.
+2. **Ausrüstung verwerten.** Alles auswählen (empfohlen), Alles veredeln, Getragenes sperren (empfohlen). Drei nummerierte Zeilen zeigen, wie Alles auswählen geht.
+3. **Taschen und Beute.** Alle öffnen, Bonusbehälter, Alle filetieren, ungesammelte Setteile binden, CONFIRM für mich eintippen.
+4. **Eine Gruppe finden.** Warteschlangen-Alarm (empfohlen) mit einem Knopf zum Testen, Verliese A bis Z (empfohlen), Stickerbuch-Warteschlange, Gruppensuche-Fenster.
+5. **In einer Gruppe.** @Namen (empfohlen), Ausrüstungsprüfung mit dem Knopf **Jetzt prüfen**, Begleiter und Gefährte wegschicken, Truhen-Ansage, Wer hat gepullt.
+6. **Nach dem Lauf: Lauf-Punktekarte.** Lauf-Punktekarten behalten mit einem Knopf für den letzten Lauf, dazu das Kampfprotokoll in Verliesen und Prüfungen.
+7. **Deine eigenen Leisten und Rahmen.** Fertigkeitsleisten, Ressourcenleisten, Gruppenrahmen, die Stapelzeile deiner Klasse (beim Arkanisten auch der Crux-Zähler), Schnellplatz-Auswahl.
+8. **Setze sie dorthin, wo du willst.** Der Knopf **Meine Fenster verschieben**: Ziehe alles, was du eingeschaltet hast, und auch die Einblendungen des Spiels (Bereitschaftscheck, Abstimmungen, Wiederbelebungsleiste, Todesfenster). Danach kommt die Anleitung zurück.
+9. **Satt und repariert bleiben.** Warnung ohne Essen (empfohlen) mit einem Knopf zum Testen, automatisch essen, Reparatursets, Reparatur bei Händlern, Waffen aufladen, Erinnerungen an Analyse und Reitunterricht.
+10. **Weniger Klicks.** Wegschrein, leere Post, Gruppe verlassen und Bücher schließen ohne Nachfrage; die Begrüßung bei Bank, Händler und Stall überspringen.
+11. **Draußen in der Welt.** Anbiss-Alarm beim Angeln (empfohlen) mit einem Knopf zum Testen, der richtige Köder, Beuteverlauf, Seitenleiste, Chatfenster.
+12. **Alles bereit.** Eine Liste, was an ist und was noch aus ist, mit den Knöpfen für das Hauptfenster und die Einstellungen.
+
+Die Anleitung zeigt zuerst die Schalter, die die meisten wollen, nicht jeden. Der letzte Schritt zählt die Funktionen mit einem An/Aus-Schalter: 51 von 53 (Hauslichter und Versteckte Spieleinstellungen haben keinen). Alles andere steht im Hauptfenster (`/fqol`).
 
 ### Die wichtigste Annehmlichkeit: Alles auswählen beim Verwerten
 Ein Knopf **Alles auswählen** neben dem großen Gegenstandsplatz legt mit einem Klick jeden Gegenstand der Liste, die du gerade ansiehst, in den Platz. Er lässt deine gesperrten Gegenstände, Set-Gegenstände und analysierbaren Gegenstände in Ruhe, und er wählt nur aus: Verwerten drückst du weiterhin selbst.  
@@ -59,17 +74,19 @@ Ein Knopf **Alles auswählen** neben dem großen Gegenstandsplatz legt mit einem
 - **Anfangs vorsichtig.**  Set-Gegenstände, Ausrüstung, die du noch analysieren kannst, hergestellte Ausrüstung, Arsenal-Ausrüstung und alles über Überragend (blau) bleiben außen vor, bis du sie erlaubst.
 - **Sperren werden beachtet.**  Gegenstände, die du im Spiel gesperrt hast, werden nie ausgewählt. Ebenso wenig Gegenstände, die FCO ItemSaver oder Item Saver schützen, falls du eines davon nutzt.
 
-**Fenster platzieren: Meine Fenster verschieben.** Oben in den Einstellungen (oder `/fqol move`): Jedes Quality-of-Life-Fenster, das du eingeschaltet hast, erscheint auf einmal und entsperrt, sodass du sie aneinander ausrichten kannst. Die Gruppenrahmen zeigen 12 Beispielspieler und die Gefährten 3 Beispiele, wie in einer vollen Prüfung. Die Abfragen des Spiels (Bereitschaftschecks, Abstimmungen, Gruppeneinladungen, Wiederbeleben), seine Wiederbelebungsleiste und sein Todesfenster, die in Prüfungen unten auftauchen, erscheinen ebenfalls als Felder, die du ziehen kannst. Fenster deiner anderen Fury-Addons (Tank Toolset, die Leiste von Command Center) werden mit ihnen entsperrt. Ebenso alle eigenen Fenster des Spiels, die sein HUD-Editor (Esc-Menü) verschiebt: Kompass, Questverfolgung, Verbesserungen, Synergie, Warnungen, Ankündigungen und mehr. Ein Ablegen speichert über den HUD-Editor des Spiels, sodass beide immer übereinstimmen; Rechtsklick auf ein Spielfeld setzt es zurück. **Spielfenster** auf dem Banner zeigt oder verbirgt die Felder des Spiels. Fertig oder Esc sperrt sie und öffnet wieder die Einstellungen. **Positionen zurücksetzen** setzt sie dorthin zurück, wo sie anfangs waren.  
+### Fenster platzieren: Meine Fenster verschieben
+
+Oben in den Einstellungen (oder `/fqol move`): Jedes Quality-of-Life-Fenster, das du eingeschaltet hast, erscheint auf einmal und entsperrt, sodass du sie aneinander ausrichten kannst. Die Gruppenrahmen zeigen 12 Beispielspieler und die Gefährten 3 Beispiele, wie in einer vollen Prüfung. Die Abfragen des Spiels (Bereitschaftschecks, Abstimmungen, Gruppeneinladungen, Wiederbeleben), seine Wiederbelebungsleiste und sein Todesfenster, die in Prüfungen unten auftauchen, erscheinen ebenfalls als Felder, die du ziehen kannst. Fenster deiner anderen Fury-Addons (Tank Toolset, die Leiste von Command Center) werden mit ihnen entsperrt. Ebenso alle eigenen Fenster des Spiels, die sein HUD-Editor (Esc-Menü) verschiebt: Kompass, Questverfolgung, Verbesserungen, Synergie, Warnungen, Ankündigungen und mehr. Ein Ablegen speichert über den HUD-Editor des Spiels, sodass beide immer übereinstimmen; Rechtsklick auf ein Spielfeld setzt es zurück. **Spielfenster** auf dem Banner zeigt oder verbirgt die Felder des Spiels. Fertig oder Esc sperrt sie und öffnet wieder die Einstellungen. **Positionen zurücksetzen** setzt sie dorthin zurück, wo sie anfangs waren.  
 
 **Tastatur und Maus:** gemacht für die Tastatur- und Maus-Oberfläche. Es ist nicht für den Gamepad-Modus gebaut oder getestet.  
 
 **Benötigt:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Installiere es separat, über den Link oder indem du in Minion nach LibAddonMenu suchst. Ohne es lädt dieses Addon nicht.  
-**Benötigt außerdem:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 oder neuer), die gemeinsame Bibliothek aller Fury-Addons: ihr Aussehen, ihre Fenster und Einstellungsseiten; und [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) von Scootworks und Baertram (Version 19 oder neuer), damit die Essensfunktionen jedes Essen und Getränk kennen. Suche in Minion nach LibFury und LibFoodDrinkBuff. Ohne sie lädt dieses Addon nicht.  
+**Benötigt außerdem:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 oder neuer), die gemeinsame Bibliothek aller Fury-Addons: ihr Aussehen, ihre Fenster und Einstellungsseiten; und [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) von Scootworks und Baertram (Version 19 oder neuer), damit die Essensfunktionen jedes Essen und Getränk kennen. Suche in Minion nach LibFury und LibFoodDrinkBuff. Ohne sie lädt dieses Addon nicht.  
 **Benötigt außerdem:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), eine Bibliothek von votan, Sharlikran und Dack. LibFury braucht sie, also auch jedes Fury-Addon. Suche in Minion nach LibAsync. Ohne sie lädt dieses Addon nicht.  
 
 ## Erste Schritte
 
-1. Gib `/fqol` im Chat ein. Beim ersten Mal nach einer neuen Installation öffnet sich eine kurze Anleitung **Hier starten**: jede Funktion mit ihrem Hauptschalter, ein Schritt nach dem anderen. Danach öffnet sich das Hauptfenster: links die Funktionen in fünf Gruppen (Kampf, Ausrüstung und Inventar, Gruppen und Verliese, Instandhaltung, Welt und Spiel), jede als An oder Aus markiert, mit einer Übersicht zuerst. Wähle eine aus, und rechts steht zuerst, was sie tut, mit ihren Einstellungen direkt darunter.
+1. Gib `/fqol` im Chat ein. Beim ersten Mal nach einer neuen Installation öffnet sich eine kurze Anleitung **Hier starten**: ein Schritt für jede Sache, die du vielleicht willst, mit den echten Schaltern. Danach öffnet sich das Hauptfenster: links die Funktionen in fünf Gruppen (Kampf, Ausrüstung und Inventar, Gruppen und Verliese, Instandhaltung, Welt und Spiel), jede als An oder Aus markiert, mit einer Übersicht zuerst. Wähle eine aus, und rechts steht zuerst, was sie tut, mit ihren Einstellungen direkt darunter.
 2. Zu viele Funktionen zum Scrollen? **Springen zu** unter dem Suchfeld bringt die Liste zu einer Gruppe. **Nach oben** an jeder Gruppenüberschrift bringt sie wieder nach oben.
 3. Wähle links **Verwerten** und schalte **Knöpfe Alles auswählen und Nichts auswählen** ein.
 4. Öffne den Reiter Verwerten einer Handwerksstation und klicke **Alles auswählen**.
@@ -510,9 +527,13 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 
 ## Auto-Einladung
 
+Schalte zuerst den Schalter ein (Hauptfenster > Auto-Einladung). Bis dahin sagt `/fautoinvite` nur, dass die Funktion ausgeschaltet ist.  
+
 Einladen per Code, in einem kleinen Fenster. Jeder, der deinen Code in einem Chat schreibt, in dem du mithörst (deine Gilden, und der öffentliche Chat, wenn du ihn anhakst), oder ihn dir zuflüstert, bekommt eine Gruppeneinladung, solange du die Gruppe leitest oder allein bist. Auffüllen bis sagt, wie weit es geht: Dynamische Gruppe hält die Gruppe voll, oder IA, Gruppe oder Prüfung füllen bis 2, 4 oder 12 und schalten es dann aus. Offline-Mitglieder entfernen macht den Platz von jedem frei, der zu lange offline ist. Es startet bei jedem Einloggen ausgeschaltet und schaltet sich aus, wenn du die Gruppe verlässt. Wenn du auch Fury's Guild Toolset nutzt, ist dessen Reiter Auto-Einladung dasselbe: eine Einstellung für beide. `/fautoinvite` oder eine Taste öffnet es.  
 
 ## Hinweise
+
+Schalte zuerst den Schalter ein (Hauptfenster > Hinweise). Bis dahin sagt `/fqol leads` nur, dass die Funktion ausgeschaltet ist.  
 
 *Startet ausgeschaltet.*  
 
@@ -567,8 +588,10 @@ Ein paar der eigenen Einstellungen des Spiels, die seine Menüs nicht zeigen: di
 - `/fqol` öffnet oder schließt das Hauptfenster
 - `/fqol start` die Anleitung „Hier starten“ (auch die Schaltfläche Hier starten in der Titelleiste des Hauptfensters)
 - `/fqol settings` die Einstellungen unter Einstellungen > Erweiterungen des Spiels
+- `/fqol move` Meine Fenster verschieben: jedes eingeschaltete Fenster platzieren
 - `/fqol select` Alles auswählen im geöffneten Verwerten-Bildschirm
 - `/fqol lock` und `/fqol unlock` sperren oder entsperren alles, was du trägst
+- `/fqol gearcheck` prüft deine Ausrüstung jetzt, egal wo du bist
 - `/fqol log` schaltet das Kampfprotokoll ein oder aus
 - `/fqol bind` bindet deine nicht gesammelten Setteile (fragt zuerst)
 - `/fqol openall` und `/fqol fillet` öffnen jeden Behälter oder filetieren jeden Fisch in deinem Inventar
