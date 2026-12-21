@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.10
+- One window at a time: Leads, Run scorecard and Auto invite are side windows. They no longer close the main windows of your other Fury addons, and those no longer close them.
+
 ## 2026.12.21.09
 - Run summary: with Fury's Tank, Healer or DPS Toolset installed, each boss fight has an "Open this fight's report" line that opens that fight in the toolset of your role.
 

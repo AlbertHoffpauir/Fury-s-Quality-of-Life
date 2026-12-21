@@ -813,6 +813,7 @@ local function Make()
     T.CloseTip(close)
     T.Window(top)
     T.SetTitle(top, GetString(FURYSQUALITYOFLIFE_RUN_SUMMARY_TITLE), QOL.version)
+    if T.NotMain then T.NotMain(top) end   -- 2026.12.21.10: a side window, not a main window (One window at a time)
     T.TitleIcons(top, close)   -- 2026.12.21.08 (one-product review, A2): the other Fury addons' icons in the title bar, like every Fury window
 
     win.drop = T.DropDown(NAME .. "Run", top)
