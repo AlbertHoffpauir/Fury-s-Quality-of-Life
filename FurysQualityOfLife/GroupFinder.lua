@@ -1336,10 +1336,12 @@ function QOL.GroupFinderDifficulty()
 end
 
 -- Key and /fgroupfinder: show or hide the window (turns the feature on if it was off).
+-- 2026.12.21.07 (Albert): turning it on this way says so in chat, with where to turn it off.
 function QOL.ToggleGroupFinder()
     if not S.gf then
         S.gf = true
         S.gfShown = true
+        QOL.Msg(GetString(FURYSQUALITYOFLIFE_GF_TURNED_ON_BY_KEY))
     else
         S.gfShown = not S.gfShown
     end

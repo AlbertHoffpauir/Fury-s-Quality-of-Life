@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.07
+- The Group finder key (and /fgroupfinder) still turns the group finder window on when it was off, and now says so in chat, with where to turn it off.
+
 ## 2026.12.21.06
 - Start here guide rebuilt: one step for each thing you may want to do, in place of one step per settings group. 12 steps: Welcome, Taking gear apart, Bags and loot, Finding a group, In a group, After the run (Run scorecard), Your own bars and frames, Put them where you want, Staying fed and repaired, Fewer clicks, Out in the world, You're set.
 - Each step shows a few switches, names the main window group they are in, and ends with a line that says where the rest is. New in the guide: Run scorecard, the Group finder window, and buttons to try things (Try the queue alert, Check now, Open the last run, Try the warning, Try the alert).
