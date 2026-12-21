@@ -512,6 +512,7 @@ local function Build()
     T.Window(win)
     T.SetTitle(win, GetString(FURYSQUALITYOFLIFE_LEADS), QOL.version)
     T.CloseTip(win:GetNamedChild("Close"))
+    T.TitleIcons(win, win:GetNamedChild("Close"))   -- 2026.12.21.08 (one-product review, A2): the other Fury addons' icons in the title bar, like every Fury window
     T.Resizable(win, { minW = WIDTH, minH = MIN_H, sides = "height", save = SaveSpot, moved = SaveSpot })
 
     list = win:GetNamedChild("List")

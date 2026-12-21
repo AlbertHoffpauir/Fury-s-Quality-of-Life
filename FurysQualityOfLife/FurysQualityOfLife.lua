@@ -46,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.21.07"
+QOL.version = "2026.12.21.08"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -868,6 +868,7 @@ local function Help()
     Say(GetString(FURYSQUALITYOFLIFE_FAUTOINVITE_OPEN_OR_CLOSE_THE_AUTO))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_PLEDGES_TODAY_S_AND_TOMORROW))
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_STICKERDEBUG_WHAT_THE_STICKERBOOK_QUEUE))
+    QOL.Theme.SlashHelp("/fqol", "move")   -- 2026.12.21.08 (one-product review, B2): the shared "move" line
     Say(GetString(FURYSQUALITYOFLIFE_FQOL_HELP_THIS_LIST))
 end
 
@@ -942,6 +943,8 @@ local function Slash(args)
         QOL.GearCheckNow()
     elseif cmd == "fishdebug" then
         QOL.FishDebug()
+    elseif QOL.Theme.SlashWord(cmd) then
+        -- 2026.12.21.08 (one-product review, B2): the same words after every Fury command (LibFury): config
     else
         Help()
     end

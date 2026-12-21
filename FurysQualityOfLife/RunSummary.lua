@@ -803,6 +803,7 @@ local function Make()
     T.CloseTip(close)
     T.Window(top)
     T.SetTitle(top, GetString(FURYSQUALITYOFLIFE_RUN_SUMMARY_TITLE), QOL.version)
+    T.TitleIcons(top, close)   -- 2026.12.21.08 (one-product review, A2): the other Fury addons' icons in the title bar, like every Fury window
 
     win.drop = T.DropDown(NAME .. "Run", top)
     win.drop:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 62)
