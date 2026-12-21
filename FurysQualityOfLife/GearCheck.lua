@@ -144,10 +144,8 @@ local function SetCounts(lines)
 end
 
 local function Mundus(lines)
-    for index = 1, GetNumBuffs("player") do
-        local name = zo_strformat("<<1>>", (GetUnitBuffInfo("player", index)))
-        if string.find(name, "^Boon: ") then return end
-    end
+    -- asked from the game, so it works in every client language
+    if select("#", GetUnitActiveMundusStoneBuffIndices("player")) > 0 then return end
     lines[#lines + 1] = GetString(FURYSQUALITYOFLIFE_NO_MUNDUS_STONE)
 end
 

@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.01
+- Full code review, fixes: Group finder listing text with a % sign in a title or role no longer breaks; search results are handled once per burst; Run summary ignores companions; Start here fills the Group finder choices; Surveys reads the right value from the game; Gear check reads your mundus the supported way; Auto deconstruct remembers approved items by a stable key; the Stacks rows hide when every tracker is off.
+- Settings: Repair kits, Charge weapons and Destroy event writs show under the box they belong to.
+
 ## 2026.12.20.07
 - Group finder Listing tools: Repost and Fill in keep the trial or dungeon you picked (they fell back to "Any Trial"). The place is now kept by name too; post a listing once more so your last listing carries it.
 

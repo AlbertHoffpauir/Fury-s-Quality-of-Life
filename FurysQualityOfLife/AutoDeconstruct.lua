@@ -69,7 +69,9 @@ local function BlockedBecause()
 end
 
 local function KeyOf(bag, slot)
-    return Id64ToString(GetItemUniqueId(bag, slot))
+    local id = GetItemUniqueId(bag, slot)   -- nil for an empty slot
+    if not id then return "" end
+    return Id64ToString(id)
 end
 
 -- 2026.12.13.06: the bags to look in; the bank (and ESO Plus bank) only with its switch on
@@ -102,7 +104,7 @@ local function Collect(left)
                 if reason then
                     if left then left[reason] = (left[reason] or 0) + 1 end
                 else
-                    list[#list + 1] = { bag = bag, slot = slot, quality = quality }
+                    list[#list + 1] = { bag = bag, slot = slot, quality = quality, key = KeyOf(bag, slot) }
                 end
             end
         end
@@ -184,7 +186,7 @@ local function NextBatch()
     for i = 1, zo_min(#list, room) do
         local item = list[i]
         -- an item the game refuses, or that is still there after its batch, is never tried again
-        run.tried[KeyOf(item.bag, item.slot)] = true
+        run.tried[item.key] = true
         if AddItemToDeconstructMessage(item.bag, item.slot, 1) then
             any = true
             run.done = run.done + 1
@@ -308,7 +310,7 @@ local function ClosePop(go, left)
         local approved, kept = {}, 0
         for i, item in ipairs(pop.list) do
             if ZO_CheckButton_IsChecked(pop.rows[i].check) then
-                approved[KeyOf(item.bag, item.slot)] = true
+                approved[item.key] = true   -- the item that was listed, whatever sits in that slot now
             else
                 kept = kept + 1
             end

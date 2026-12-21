@@ -378,6 +378,10 @@ local function Refresh()
         if win then
             win:SetHidden(true)
             win:SetMouseEnabled(false)
+            -- the game screen shows the window again by itself: with every tracker off no row may be left on it
+            for _, t in ipairs(TRACKERS) do
+                if t.row and t.row.control then t.row.control:SetHidden(true) end
+            end
         end
         if running then
             EVENT_MANAGER:UnregisterForUpdate(NAME)

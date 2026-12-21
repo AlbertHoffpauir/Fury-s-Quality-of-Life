@@ -270,10 +270,11 @@ local function Whisper(d)
     local code = d.short ~= "" and d.short or d.place
     if HasDifficulty(d.category) and S.gfVet then code = "v" .. code end
     local text = WhisperTemplate()
-    text = string.gsub(text, "{role}", role)
+    -- function replacements: a "%" in a title is plain text, never a pattern code
+    text = string.gsub(text, "{role}", function() return role end)
     text = string.gsub(text, "{cp}", tostring(MyCP()))
-    text = string.gsub(text, "{short}", code)
-    text = string.gsub(text, "{title}", d.title)
+    text = string.gsub(text, "{short}", function() return code end)
+    text = string.gsub(text, "{title}", function() return d.title end)
     StartChatInput(text, CHAT_CHANNEL_WHISPER, d.leader)
 end
 
@@ -838,8 +839,13 @@ Refresh = function()
     Draw()
 end
 
+-- The game can send several result updates in a row: they are drawn once, a quarter second later.
 local function OnResults()
-    if not paused then Refresh() end
+    if paused then return end
+    EVENT_MANAGER:RegisterForUpdate(NAME .. "Results", 250, function()
+        EVENT_MANAGER:UnregisterForUpdate(NAME .. "Results")
+        if not paused then Refresh() end
+    end)
 end
 
 local function OnGameFinder(_, newState)

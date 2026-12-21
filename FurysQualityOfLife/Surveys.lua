@@ -380,7 +380,7 @@ local function IsSurveyNode(action, name)
     return false
 end
 
-local function OnReticle(possible)
+local function OnReticle(_, possible)   -- a method hook: the reticle itself comes first
     if not (S.surveys and possible) then return end
     local action, name, _, _, extra = GetGameCameraInteractableActionInfo()
     if not action or not name or extra ~= ADDITIONAL_INTERACT_INFO_NONE then return end

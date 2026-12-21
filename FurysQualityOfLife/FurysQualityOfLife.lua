@@ -46,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.20.07"
+QOL.version = "2026.12.21.01"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -820,6 +820,7 @@ function QOL.ShowStart()
     if sv.walkthroughPending then QOL.ShowWalkthrough() return end
     QOL.FillChatTabChoices()   -- 2026.12.11.06: a chat tab made since login shows in the Chat windows lists
     QOL.FillAssistantChoices() -- 2026.12.12.05: only the assistants you own
+    for _, fill in ipairs(QOL.gfListFills or {}) do fill() end   -- the Group finder lists as they are now
     QOL.settingsWindow:Show()
 end
 
@@ -831,6 +832,7 @@ function QOL.ToggleStart()
     if sv.walkthroughPending then QOL.ShowWalkthrough() return end
     QOL.FillChatTabChoices()
     QOL.FillAssistantChoices()
+    for _, fill in ipairs(QOL.gfListFills or {}) do fill() end
     QOL.settingsWindow:Toggle()
 end
 

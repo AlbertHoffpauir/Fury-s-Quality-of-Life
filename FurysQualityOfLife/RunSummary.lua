@@ -209,6 +209,7 @@ end
 local deadSince
 local function OnDeathState(_, unitTag, isDead)
     if not run then return end
+    if IsGroupCompanionUnitTag(unitTag) then return end   -- a companion's death is no player death
     local grouped = IsUnitGrouped("player")
     if grouped == (unitTag == "player") then return end   -- each death once: "player" alone, "groupN" in a group
     local key = KeyOf(unitTag)
