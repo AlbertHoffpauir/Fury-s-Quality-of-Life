@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.02
+- Command Center tiles open the window that fits: a ready queue opens the Group menu, no bait or unlocked gear opens the inventory, watched Group finder places open the Group menu.
+
 ## 2026.12.21.01
 - Full code review, fixes: Group finder listing text with a % sign in a title or role no longer breaks; search results are handled once per burst; Run summary ignores companions; Start here fills the Group finder choices; Surveys reads the right value from the game; Gear check reads your mundus the supported way; Auto deconstruct remembers approved items by a stable key; the Stacks rows hide when every tracker is off.
 - Settings: Repair kits, Charge weapons and Destroy event writs show under the box they belong to.
