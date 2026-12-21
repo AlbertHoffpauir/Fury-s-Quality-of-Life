@@ -353,6 +353,7 @@ local function CloseFight()
         end
         for key, n in pairs(f.deaths) do last.deaths[key] = (last.deaths[key] or 0) + n end
         last.ms = last.ms + ms
+        last.at = GetTimeStamp()
         last.killed = killed
         last.wiped = f.wiped
         last.left = zo_min(last.left or 100, f.bossLow)
@@ -372,6 +373,7 @@ local function CloseFight()
     end
     run.bosses[#run.bosses + 1] = {
         name = name, attempt = attempt, ms = ms, killed = killed, wiped = f.wiped, left = f.bossLow,
+        at = GetTimeStamp(),   -- 2026.12.21.09 (one-product review, C4): when it ended, to find the role toolsets' report of it
         people = people, pms = pms, deaths = f.deaths, myBossDmg = f.myBossDmg, bossMax = f.bossMax,
         share = f.bossMax > 0 and zo_min(100, zo_round(f.myBossDmg * 100 / f.bossMax)) or nil,
     }
@@ -643,6 +645,12 @@ local function Build(r)
         if b.wiped or (b.wiped == nil and not b.killed) then head[#head + 1] = S_(FURYSQUALITYOFLIFE_RUN_WIPE) end
         head[#head + 1] = Clock(b.ms)
         Add(right, head, "boss")
+        -- 2026.12.21.09 (C4): with Fury's Tank, Healer or DPS Toolset installed, a link to their report of this fight
+        if b.at and LibFury.Roles and LibFury.Roles.OpenFight
+            and (rawget(_G, "FurysTankTools") or rawget(_G, "FurysHealerToolset") or rawget(_G, "FurysDPSToolset")) then
+            right[#right + 1] = { cells = { S_(FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT) }, kind = "link",
+                                  link = b.at .. ":" .. zo_round(b.ms / 1000) }
+        end
         local total, keys = 0, {}
         for key, value in pairs(b.people) do
             total = total + value
@@ -702,6 +710,8 @@ local function Show(rows)
             local text = table.concat(row.cells, " · ")
             if row.kind == "sub" then
                 text = "      " .. Paint("SUB", text)
+            elseif row.kind == "link" then
+                text = "      |H0:furyfight:" .. row.link .. "|h" .. Paint("VIOLET", text) .. "|h"
             else
                 text = Paint(KIND_COLOR[row.kind] or "TEXT", text)
             end
@@ -715,7 +725,7 @@ local function CopyText(r, left, right)
     local out = { RunTitle(r), table.concat(Strip(r), "\t"), "", GetString(FURYSQUALITYOFLIFE_RUN_WHOLE_RUN) }
     local function Rows(rows)
         for _, row in ipairs(rows) do
-            if row.kind ~= "blank" then
+            if row.kind ~= "blank" and row.kind ~= "link" then
                 out[#out + 1] = (row.kind == "sub" and "\t" or "") .. table.concat(row.cells, "\t")
             end
         end
@@ -830,6 +840,18 @@ local function Make()
     win.rightHead = Label(NAME .. "RightHead", child, T.FONT_SECTION, T.BLUE)
     win.rightHead:SetText(GetString(FURYSQUALITYOFLIFE_RUN_BOSS_FIGHTS))
     win.right = Label(NAME .. "Right", child, T.FONT_BODY, T.TEXT)
+    -- 2026.12.21.09 (C4): the "Open this fight's report" lines are links
+    if LibFury.Roles and LibFury.Roles.OpenFight then
+        win.right:SetMouseEnabled(true)
+        win.right:SetLinkEnabled(true)
+        win.right:SetHandler("OnLinkMouseUp", function(_, _, link)
+            local at, seconds = string.match(link or "", "furyfight:(%d+):(%d+)")
+            if not at then return end
+            if not LibFury.Roles.OpenFight(tonumber(at), tonumber(seconds)) then
+                QOL.Theme.Chat(GetString(FURYSQUALITYOFLIFE_RUN_NO_FIGHT))
+            end
+        end)
+    end
     win.right:SetAnchor(TOPLEFT, win.rightHead, BOTTOMLEFT, 0, 8)
     LayoutColumns()
 

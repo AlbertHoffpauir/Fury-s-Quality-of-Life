@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.09
+- Run summary: with Fury's Tank, Healer or DPS Toolset installed, each boss fight has an "Open this fight's report" line that opens that fight in the toolset of your role.
+
 ## 2026.12.21.08
 - The Leads, Run scorecard and Auto invite windows now have the other Fury addons' icons in their title bar, like every other Fury window (with Fury's Command Center installed).
 - `/fqol config` opens the settings too, and the command list has the same `move` line as every Fury addon.

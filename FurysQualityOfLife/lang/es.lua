@@ -2252,5 +2252,7 @@ FURYSQUALITYOFLIFE_WALK_OFF_LIST = "Aún desactivado: <<1>>.",
 FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "Escribe /fqol para abrir la ventana principal. Sus cinco grupos están a la izquierda, y el cuadro de búsqueda encuentra una función por su nombre.",
 FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "¿Quieres una tecla para algo? Pulsa Esc, haz clic en Controles y luego en Fury's Addons.",
 FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "El aspecto y las líneas de chat: Ajustes de Quality of Life > <<1>>.",
+FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "Abrir el informe de este combate",
+FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "No hay ningún informe de ese combate guardado en tus toolsets de rol.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

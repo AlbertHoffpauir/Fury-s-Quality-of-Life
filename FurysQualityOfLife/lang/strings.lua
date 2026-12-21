@@ -2261,5 +2261,7 @@ FURYSQUALITYOFLIFE_WALK_OFF_LIST = "Still off: <<1>>.",
 FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "Type /fqol to open the main window. Its five groups are on the left, and the search box finds a feature by name.",
 FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "Want a key for something? Press Esc, click Controls, then click Fury's Addons.",
 FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "The look and the chat lines: Quality of Life settings > <<1>>.",
+FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "Open this fight's report",
+FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "No report of that fight is saved in your role toolsets.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

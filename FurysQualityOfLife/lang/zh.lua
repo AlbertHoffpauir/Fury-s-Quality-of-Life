@@ -2252,5 +2252,7 @@ FURYSQUALITYOFLIFE_WALK_OFF_LIST = "仍为关闭：<<1>>。",
 FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "输入 /fqol 打开主窗口。它的五个分组在左侧，搜索框可按名称查找功能。",
 FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "想为某个功能设一个按键？按 Esc，点击控制，然后点击 Fury's Addons。",
 FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "外观和聊天行：Quality of Life 设置 > <<1>>。",
+FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "打开这场战斗的报告",
+FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "你的职责工具集中没有保存那场战斗的报告。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

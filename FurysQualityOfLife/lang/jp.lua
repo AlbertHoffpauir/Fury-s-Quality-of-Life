@@ -2252,5 +2252,7 @@ FURYSQUALITYOFLIFE_WALK_OFF_LIST = "まだオフ: <<1>>。",
 FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "/fqol と入力するとメインウィンドウが開きます。5つのグループが左に並び、検索欄で機能を名前で探せます。",
 FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "キーを割り当てたいときは、Esc を押し、操作設定、Fury's Addons の順にクリックします。",
 FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "見た目とチャットの行: Quality of Life の設定 > <<1>>。",
+FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "この戦闘のレポートを開く",
+FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "その戦闘のレポートはロール用ツールセットに保存されていません。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
