@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.05
+- Chat windows: the saved chat history is tidied at every login, also while the windows are off. Lines older than the hours you keep are dropped, and so is the history of a chat tab that no window shows any more. Before, that history stayed in the saved file for good.
+- Gear check works the same in every game language: a perfected set counts with its normal version by the game's set id, and the Oakensoul Ring is found by its item id (both went by English item names before). Set names in the check now show the normal set's name.
+
 ## 2026.12.21.04
 - The main window opens without a stutter the first time: it is made ahead of time while you stand idle after login. Needs LibFury 2026.12.21.05.
 
