@@ -432,7 +432,7 @@ local function BuildPop()
     scroll:SetAnchor(TOPLEFT, summary, BOTTOMLEFT, 0, 10)
     scroll:SetWidth(POP_W - 2 * POP_PAD)
 
-    local yes = T.Button(name .. "Yes", win, GetString(FURYSQUALITYOFLIFE_DECONSTRUCT_2), function() ClosePop(true) end,
+    local yes = T.Button(name .. "Yes", win, GetString(LIBFURY_W_DECONSTRUCT), function() ClosePop(true) end,
         GetString(FURYSQUALITYOFLIFE_DECONSTRUCTS_THE_TICKED_ITEMS_THIS_CAN), "danger")
     yes:SetDimensions(170, 30)
     yes:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -POP_PAD, -16)
@@ -461,7 +461,7 @@ local function Ask(list)
         local counts = {}
         for _, item in ipairs(list) do counts[item.quality] = (counts[item.quality] or 0) + 1 end
         local total, split = CountText(counts)
-        QOL.Theme.Confirm(GetString(FURYSQUALITYOFLIFE_AUTO_DECONSTRUCT), CountLine(total, FURYSQUALITYOFLIFE_DECONSTRUCT_1_ITEM_QUESTION, FURYSQUALITYOFLIFE_DECONSTRUCT_N_ITEMS_QUESTION, split), GetString(FURYSQUALITYOFLIFE_DECONSTRUCT_2),
+        QOL.Theme.Confirm(GetString(FURYSQUALITYOFLIFE_AUTO_DECONSTRUCT), CountLine(total, FURYSQUALITYOFLIFE_DECONSTRUCT_1_ITEM_QUESTION, FURYSQUALITYOFLIFE_DECONSTRUCT_N_ITEMS_QUESTION, split), GetString(LIBFURY_W_DECONSTRUCT),
             function() Go(nil) end, function()
                 run = nil
                 Skipped(CountLine(total, FURYSQUALITYOFLIFE_NOT_NOW_1_ITEM_KEPT, FURYSQUALITYOFLIFE_NOT_NOW_N_ITEMS_KEPT))

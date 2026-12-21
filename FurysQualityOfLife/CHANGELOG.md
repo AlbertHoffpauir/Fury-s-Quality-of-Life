@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.03
+- Smaller and faster to load: English texts load once (an English game read them twice before), the translator notes moved out of the addon to docs/lang-notes.txt on GitHub, and the language files use one table each. The language files are about a fifth smaller. Common words (Start here, Open settings, Clear, Select all and others) now come from LibFury, so they read the same in every Fury addon. English is unchanged; a few translated words changed to match the other addons.
+- Code tidy (from Baertram's suggestions): fonts and the game language come from LibFury constants, action bar and trait numbers use the game's own constants, and the ESO theme for XML windows is one LibFury helper. Needs LibFury 2026.12.21.04. Needs a full game restart (new file lang/strings.lua).
+
 ## 2026.12.21.02
 - Command Center tiles open the window that fits: a ready queue opens the Group menu, no bait or unlocked gear opens the inventory, watched Group finder places open the Group menu.
 

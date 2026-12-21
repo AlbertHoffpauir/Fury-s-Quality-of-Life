@@ -214,7 +214,7 @@ local function StepUse()
 end
 
 local function StepDone()
-    return { title = GetString(FURYSQUALITYOFLIFE_YOU_RE_SET), note = NOTE_LAST,
+    return { title = GetString(LIBFURY_W_YOURE_SET), note = NOTE_LAST,
         controls = {
             { type = "description", text = function()
                 local on, total = {}, 0
@@ -230,7 +230,7 @@ local function StepDone()
             { type = "button", name = GetString(FURYSQUALITYOFLIFE_OPEN_THE_MAIN_WINDOW), width = "half",
               tooltip = GetString(FURYSQUALITYOFLIFE_OPENS_QUALITY_OF_LIFE_S_MAIN_3),
               func = function() walk:Hide() QOL.settingsWindow:Show() end },
-            { type = "button", name = GetString(FURYSQUALITYOFLIFE_OPEN_SETTINGS), width = "half",
+            { type = "button", name = GetString(LIBFURY_W_OPEN_SETTINGS), width = "half",
               tooltip = GetString(FURYSQUALITYOFLIFE_OPENS_THE_SAME_SETTINGS_IN_THE),
               func = function() walk:Hide() QOL.OpenSettings() end },
             Text(GetString(FURYSQUALITYOFLIFE_TYPE_FQOL_HELP_TO_SEE_EVERY)),

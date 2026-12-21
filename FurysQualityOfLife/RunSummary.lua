@@ -661,7 +661,7 @@ local function Build(r)
         for key, n in pairs(b.deaths) do dead[#dead + 1] = Who(key) .. " " .. n end
         table.sort(dead)
         if dead[1] then
-            Add(right, { zo_strformat(S_(FURYSQUALITYOFLIFE_RUN_DEATHS_IN_FIGHT), table.concat(dead, ", ")) })
+            Add(right, { zo_strformat(S_(FURYSQUALITYOFLIFE_RUN_DEATHS), table.concat(dead, ", ")) })
         else
             Add(right, { S_(FURYSQUALITYOFLIFE_RUN_FLAWLESS) }, "good")
         end
@@ -760,7 +760,7 @@ local function SetCopyMode(on)
     copyMode = on
     win.scroll:SetHidden(on)
     win.boxBg:SetHidden(not on)
-    win.copy:SetText(on and GetString(FURYSQUALITYOFLIFE_RUN_BACK) or GetString(FURYSQUALITYOFLIFE_RUN_COPY))
+    win.copy:SetText(on and GetString(FURYSQUALITYOFLIFE_RUN_BACK) or GetString(LIBFURY_W_COPY))
     QOL.Theme.FitButton(win.copy)
     if on then
         win.box:TakeFocus()
@@ -808,7 +808,7 @@ local function Make()
     win.drop:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 62)
     win.kept = Label(NAME .. "Kept", top, T.FONT_SMALL, T.MUTED)
     win.kept:SetAnchor(LEFT, win.drop, RIGHT, 12, 0)
-    win.copy = T.Button(NAME .. "Copy", top, GetString(FURYSQUALITYOFLIFE_RUN_COPY), function() SetCopyMode(not copyMode) end,
+    win.copy = T.Button(NAME .. "Copy", top, GetString(LIBFURY_W_COPY), function() SetCopyMode(not copyMode) end,
         function() return copyMode and GetString(FURYSQUALITYOFLIFE_RUN_BACK_TIP) or GetString(FURYSQUALITYOFLIFE_RUN_COPY_TIP) end)
     win.copy:SetAnchor(TOPRIGHT, top, TOPRIGHT, -16, 62)
 

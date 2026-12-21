@@ -17,7 +17,7 @@ local QOL = FurysQualityOfLife
 local NAME = QOL.name .. "GroupFinder"
 local ROW_H = 18
 local ICON = 16
-local FONT = "$(ANTIQUE_FONT)|13|soft-shadow-thin"
+local FONT = LibFury.FONT_13
 local TITLE_MAX = 210            -- widest a title may be before it is cut
 local SEARCH_EVERY_MS = 30000    -- a fresh search this often while the window is up (live updates come between)
 local TOAST_MS = 20000           -- how long a watch-list pop-up stays
@@ -1078,7 +1078,7 @@ end
 local function DeletePicked()
     if toolsPick == LAST or not S.gfSaved[toolsPick] then return end
     local name = toolsPick
-    QOL.Theme.Confirm(GetString(FURYSQUALITYOFLIFE_GF_LT_DELETE), Text(FURYSQUALITYOFLIFE_GF_LT_DELETE_ASK, name), GetString(FURYSQUALITYOFLIFE_GF_LT_DELETE), function()
+    QOL.Theme.Confirm(GetString(LIBFURY_W_DELETE), Text(FURYSQUALITYOFLIFE_GF_LT_DELETE_ASK, name), GetString(LIBFURY_W_DELETE), function()
         S.gfSaved[name] = nil
         toolsPick = LAST
         PaintTools()
@@ -1165,7 +1165,7 @@ local function MakeTools()
     bg:SetEdgeColor(r, g, b, 0.85)
     tools = { top = top }
     local title = WINDOW_MANAGER:CreateControl(name .. "Title", top, CT_LABEL)
-    title:SetFont(T.Font("$(ANTIQUE_FONT)|16|soft-shadow-thin"))
+    title:SetFont(T.Font(LibFury.FONT_16))
     title:SetColor(T.VIOLET:UnpackRGBA())
     title:SetText(GetString(FURYSQUALITYOFLIFE_GF_LT_TITLE))
     title:SetAnchor(TOPLEFT, top, TOPLEFT, 12, 10)
@@ -1183,7 +1183,7 @@ local function MakeTools()
     Place(tools.repost)
     tools.save = T.Button(name .. "Save", top, GetString(FURYSQUALITYOFLIFE_GF_LT_SAVE), SaveForm, GetString(FURYSQUALITYOFLIFE_GF_LT_SAVE_TIP))
     Place(tools.save)
-    tools.delete = T.Button(name .. "Delete", top, GetString(FURYSQUALITYOFLIFE_GF_LT_DELETE), DeletePicked, GetString(FURYSQUALITYOFLIFE_GF_LT_DELETE_TIP))
+    tools.delete = T.Button(name .. "Delete", top, GetString(LIBFURY_W_DELETE), DeletePicked, GetString(FURYSQUALITYOFLIFE_GF_LT_DELETE_TIP))
     Place(tools.delete, 40)
     tools.titleColor = T.Button(name .. "TitleColor", top, GetString(FURYSQUALITYOFLIFE_GF_LT_TITLE_COLOR), function() ColorText("title") end, GetString(FURYSQUALITYOFLIFE_GF_LT_COLOR_TIP))
     Place(tools.titleColor)
