@@ -279,7 +279,7 @@ local function Add(text)
 end
 
 local function Count(n)
-    if n and n > 1 then return string.format(" x%s", ZO_CommaDelimitNumber(n)) end
+    if n and n > 1 then return string.format(" x%s", LibFury.Num(n)) end
     return ""
 end
 
@@ -307,7 +307,7 @@ local function OnCurrency(_, currencyType, location, newAmount, oldAmount, reaso
     if location ~= CURRENCY_LOCATION_CHARACTER and location ~= CURRENCY_LOCATION_ACCOUNT then return end
     if not ShouldShowCurrencyInLootHistory(currencyType) then return end
     local gained = newAmount - oldAmount
-    Add(MONEY_COLOR:Colorize(string.format("+%s %s", ZO_CommaDelimitNumber(gained),
+    Add(MONEY_COLOR:Colorize(string.format("+%s %s", LibFury.Num(gained),
         GetCurrencyName(currencyType, IsCountSingularForm(gained), false))))
 end
 

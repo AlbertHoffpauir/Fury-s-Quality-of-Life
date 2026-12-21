@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.11
+- Big numbers use the grouping mark of your game language (12,345 in English, 12.345 in German).
+
 ## 2026.12.21.10
 - One window at a time: Leads, Run scorecard and Auto invite are side windows. They no longer close the main windows of your other Fury addons, and those no longer close them.
 

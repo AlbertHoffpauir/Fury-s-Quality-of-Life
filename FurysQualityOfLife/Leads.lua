@@ -283,7 +283,7 @@ function QOL.RefreshLeads()
     PaintHeads()
     win:GetNamedChild("Footer"):SetText(zo_strformat(
         GetString(FURYSQUALITYOFLIFE_SHOWN_LEADS_RUNNING_OUT_IN_LESS),
-        #rows, day, week, ZO_CommaDelimitNumber(missing)))
+        #rows, day, week, LibFury.Num(missing)))
 end
 
 -- 2026.12.11.01 (list standard): Show, Zone and Types are Fury drop-downs (LibFury): the button
