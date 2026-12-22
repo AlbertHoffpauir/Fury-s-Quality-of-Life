@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.22.05
+- Crafting order: an order whose @name has a space in it is read whole (the tip and the pieces were lost).
+
 ## 2026.12.22.04
 - New: Crafting order (Gear and bags). Paste a crafting order from the Fury's Crafting Discord bot into its window and add every piece to Dolgubon's Lazy Set Crafter's queue with one press. Each piece shows as an item link with its trait, glyph and style first. `/fcraftorder` or a key opens it.
 

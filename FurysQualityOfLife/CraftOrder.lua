@@ -82,7 +82,7 @@ end
 
 -- One piece of the code -> { link } or { problem }.
 local function ReadPiece(token, order)
-    local f = Split(token, ",")
+    local f = Split(string.gsub(token, "%s", ""), ",")
     local kind, slot = string.match(f[1] or "", "^(%a)(%d)$")
     slot = tonumber(slot)
     local n = {}
@@ -141,8 +141,10 @@ end
 local function Read(text)
     pieces, who, orderName = {}, "", ""
     text = string.gsub(text or "", "||", "|")   -- a game text box may double each pipe
-    local code = string.match(text, "LSC1;[^%s]+")
+    -- the whole line: an @name may hold a space (2026.12.22.05, Albert's "@TESTING ONLY" test)
+    local code = string.match(text, "LSC1;[^\r\n]+")
     if not code then return nil end
+    code = zo_strtrim(code)
     local parts = Split(code, "|")
     local head = Split(parts[1], ";")
     local levelText = head[3] or ""
@@ -154,7 +156,7 @@ local function Read(text)
         style = tonumber(head[5]) or 0,
     }
     if not cp and not tonumber(levelText) then order.isCP = true end
-    orderName = head[2] or "?"
+    orderName = zo_strtrim(head[2] or "?")
     who = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_FOR), orderName,
         order.isCP and ("CP" .. order.level) or order.level,
         ZO_CommaDelimitNumber(tonumber(head[6]) or 0))
