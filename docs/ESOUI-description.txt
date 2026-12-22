@@ -9,7 +9,7 @@
 
 [CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#guided-setup-start-here"]Start here[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#deconstruct"]Deconstruct[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#run-scorecard"]Run Scorecard[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#group-finder-window"]Group finder[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#placing-windows-move-my-windows"]Move my windows[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#settings-commands-and-keys"]Commands and keys[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#questions"]Questions[/URL] [/CENTER]
 
-Tired of clicking forty items into the deconstruct slot one by one, or of staring at a bobber? Quality of Life is a drawer of small helpers like that: 53 features, each one a switch, and you turn on only the ones you want. Made for keyboard and mouse.
+Tired of clicking forty items into the deconstruct slot one by one, or of staring at a bobber? Quality of Life is a drawer of small helpers like that: 49 features, each one a switch, and you turn on only the ones you want. Made for keyboard and mouse.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Why players use it[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/divider.png[/IMG]
@@ -56,50 +56,60 @@ Tired of clicking forty items into the deconstruct slot one by one, or of starin
 [*][B]Out in the world:[/B] fishing bite alert with a button to try it, the right bait, Loot history, Side panel, Chat windows.
 [*][B]You're set:[/B] a list of what is on and what is still off.
 [/LIST]
-The last step counts the features that have an on/off switch: 51 of the 53 (House lights and Hidden game settings have none).[/SPOILER]
+The last step counts the features that have an on/off switch: 47 of the 49 (House lights and Hidden game settings have none).[/SPOILER]
 [B]Every feature[/B]
-[SPOILER][COLOR="#B4B0D8"][I]53 features in five groups, the same groups as the main window. The full text for each one is in the guide on GitHub.[/I][/COLOR]
+[SPOILER][COLOR="#B4B0D8"][I]49 features in six groups, the same groups as the main window. The full text for each one is in the guide on GitHub.[/I][/COLOR]
 [COLOR="#A08CFF"][B]Combat[/B][/COLOR]
 [LIST]
 [*][B]Combat log:[/B] turns the game's combat log on in the places you pick, for combat log websites.
-[*][B]Crux counter:[/B] your Arcanist crux count on every skill that uses it.
 [*][B]Quickslot picker:[/B] small boxes for your quickslot wheel; click one to make it your quickslot.
 [*][B]Resource bars:[/B] your own health, magicka and stamina frame.
 [*][B]Run Scorecard:[/B] at the end of a dungeon, trial or arena, a scorecard: time, kills, deaths, everyone's damage and healing, and every boss fight.
 [*][B]Skill bars:[/B] both skill bars on screen at once, with skill styles and toggle marks.
-[*][B]Stack tracker:[/B] a small row for each class stack you pick.
+[*][B]Stack tracker:[/B] a small row for each class stack you pick, and your Arcanist crux count on every skill that uses it.
 [*][B]Who pulled:[/B] one chat line naming who started the fight in dungeons, trials and arenas.
 [/LIST]
 
 [COLOR="#A08CFF"][B]Gear and bags[/B][/COLOR]
 [LIST]
 [*][B]Armor lock:[/B] lock or unlock everything you are wearing in one click.
-[*][B]Armory style:[/B] saves your look (costume, hat, mount, pet and more) with each armory build and puts it back when you load it. This feature is moving to Fury's Armory Toolset: with that addon installed, it takes over and these switches grey out.
-[*][B]Auto confirm:[/B] types CONFIRM for you when you improve a locked item.
+[*][B]Armory style:[/B] saves your look (costume, hat, mount, pet and more) with each armory build and puts it back when you load it. On the armory screen: the current build, a lock, a sort order and a name suggestion.
 [*][B]Containers:[/B] Open all for every container in your bag.
 [*][B]Deconstruct:[/B] Select all fills the deconstruct slot in one click and leaves locked, set and researchable items alone. Optional auto deconstruct.
 [*][B]Destroy event writs:[/B] one button destroys every holiday charity writ in your bag. No pop-up.
 [*][B]Gear check:[/B] a pop-up when you arrive in a group instance if your gear looks wrong.
+[*][B]Loot history:[/B] a small window that lists what you and your group loot, like a chat tab, with item links. Can hide the game's own loot list.
 [*][B]Refine all:[/B] one click puts every raw material into the refine slot. Optional auto refine.
+[*][B]Sneak auto loot:[/B] auto loots stolen items while you are hidden.
 [*][B]Stickerbook bind:[/B] binds the set pieces you have not collected yet, after a pop-up.
 [/LIST]
 
 [COLOR="#A08CFF"][B]Groups and dungeons[/B][/COLOR]
 [LIST]
+[*][B]@names:[/B] @names instead of character names in the group window, leaderboards and Emperor list.
 [*][B]Auto invite:[/B] invite by code typed in chat or whispered to you. Turn on its switch first; then [FONT="Courier New"][B]/fautoinvite[/B][/FONT] opens its window.
-[*][B]Chest and heavy sack:[/B] fills the group chat box with a callout; you press Enter.
+[*][B]Chest and heavy sack callouts:[/B] fills the group chat box with a callout; you press Enter.
 [*][B]Cloudrest bar swap:[/B] locks the bar swap after one swap during Voltaic Overload.
 [*][B]Dismiss pets and companions:[/B] puts them away when you arrive in a trial (and dungeons, if you tick them).
-[*][B]Dungeon A to Z:[/B] the Dungeon Finder lists in A to Z order.
-[*][B]Group @names:[/B] @names instead of character names in the group window, leaderboards and Emperor list.
-[*][B]Group companions:[/B] every companion in your group with its owner's @name.
+[*][B]Dungeon finder list:[/B] the Dungeon Finder lists in A to Z order.
 [*][B]Group finder window:[/B] a small window that lists group finder groups as they post. Double-click to apply; watch a place for a sound when a group posts. Listing tools beside the game's Create panel fill in, save or repost your listings, with one key to repost.
-[*][B]Group frames:[/B] your own group frames, tanks first, with roles and health.
-[*][B]Group notifications:[/B] leave a group or go to a large group without the extra box.
+[*][B]Group frames:[/B] your own group frames, tanks first, with roles and health. With its own switch, every companion in your group with its owner's @name.
 [*][B]Queue alert:[/B] a sound and a banner when your queue pops. Optional auto accept.
 [*][B]Quest tracker in trials:[/B] hides the quest tracker in trials.
 [*][B]Stickerbook queue:[/B] ticks the dungeons you still need: missing set pieces, monster helms, quests or today's pledges.
+[/LIST]
+
+[COLOR="#A08CFF"][B]Pop-ups and prompts[/B][/COLOR]
+[LIST]
+[*][B]Close books:[/B] books and notes close at once; you still learn them. Motif book pages too, with their own switch.
+[*][B]Delete mail without asking:[/B] deletes empty mail without the extra box.
+[*][B]Friend online lines:[/B] hides the friend logged on and off lines.
+[*][B]Leave and large group pop-ups:[/B] leave a group or go to a large group without the extra box.
+[*][B]Skip the first dialog:[/B] bankers, merchants and others open at once, without the greeting.
+[*][B]Tome challenges:[/B] claims finished Tamriel Tomes challenges for you.
 [*][B]Travel to group leader:[/B] hides the "Travel to group leader?" prompt.
+[*][B]Type CONFIRM for me:[/B] types CONFIRM for you when you improve a locked item.
+[*][B]Wayshrine travel without asking:[/B] travel at a wayshrine without the "Travel to?" box.
 [/LIST]
 
 [COLOR="#A08CFF"][B]Upkeep[/B][/COLOR]
@@ -107,29 +117,19 @@ The last step counts the features that have an on/off switch: 51 of the 53 (Hous
 [*][B]Auto charge weapons:[/B] charges your weapons with a soul gem when they run low.
 [*][B]Auto repair:[/B] repairs your gear with a kit when it runs low.
 [*][B]Food:[/B] eats your food again before it runs out, and warns when you have none.
-[*][B]Research reminder:[/B] tells you at login when a research slot is free.
-[*][B]Riding reminder:[/B] tells you when a riding lesson is ready.
+[*][B]Reminders:[/B] tells you when a research slot is free and when a riding lesson is ready.
 [/LIST]
 
 [COLOR="#A08CFF"][B]World and game[/B][/COLOR]
 [LIST]
 [*][B]Chat windows:[/B] up to three extra chat windows you can move and resize.
-[*][B]Close books:[/B] books and notes close at once; you still learn them.
-[*][B]Close motif books:[/B] the motif book page closes at once; you still learn it.
 [*][B]Companion rapport:[/B] a chat line when your companion likes or dislikes something.
 [*][B]Fishing:[/B] bite alert, the right bait, rare fish callout, and fillet all.
-[*][B]Friends notification:[/B] hides the friend logged on and off lines.
 [*][B]Hidden game settings:[/B] a few game settings its menus don't show: a frame rate limit up to 240, skip the logos at start-up, the game language.
 [*][B]House lights:[/B] one press turns every light in your house on, or all off. Also a light switch on the side panel.
 [*][B]Leads:[/B] every antiquity lead in one window. Turn on its switch first; then [FONT="Courier New"][B]/fqol leads[/B][/FONT] opens it.
-[*][B]Loot history:[/B] a small window that lists what you and your group loot, like a chat tab, with item links. Can hide the game's own loot list.
-[*][B]Mail notifications:[/B] deletes empty mail without the extra box.
 [*][B]Side panel:[/B] a small bar of buttons: assistants, companions, emotes, a light switch in your house and more.
-[*][B]Skip the first dialog:[/B] bankers, merchants and others open at once, without the greeting.
-[*][B]Sneak auto loot:[/B] auto loots stolen items while you are hidden.
 [*][B]Survey maps:[/B] a list of zones you hold survey reports or treasure maps for. Needs the game in English.
-[*][B]Tome challenges:[/B] claims finished Tamriel Tomes challenges for you.
-[*][B]Wayshrine confirmation:[/B] travel at a wayshrine without the "Travel to?" box.
 [/LIST]
 [B]Placing windows:[/B] [FONT="Courier New"][B]/fqol move[/B][/FONT] shows every Quality of Life window you turned on at once, unlocked, so you can place them against each other. The game's prompts (ready checks, votes, group invites, revive), its revive bar and its death panel show as boxes you can drag too, and so does every window the game's own Edit HUD moves. Windows of your other Fury addons unlock with them. [B]Reset places[/B] puts everything back.[/SPOILER]
 [B]Commands and keys[/B]

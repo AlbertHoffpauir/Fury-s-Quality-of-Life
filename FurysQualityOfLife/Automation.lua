@@ -655,6 +655,9 @@ function QOL.RefreshOpenAllButtons()
         openButton:SetText(ButtonText("open"))
         filletButton:SetText(ButtonText("fillet"))
         writButton:SetText(WritButtonText())
+        -- 2026.12.22.02: right under the weapons when the Lock and Unlock buttons are off (it left their room empty)
+        holder:ClearAnchors()
+        holder:SetAnchor(TOPLEFT, ZO_CharacterEquipmentSlotsBackupMain, BOTTOMLEFT, 0, sv.lockButtons and 84 or 14)
         -- stack the switched-on buttons from the top, no gaps
         local above
         for _, pair in ipairs({ { openButton, openOn }, { filletButton, filletOn }, { writButton, writOn } }) do

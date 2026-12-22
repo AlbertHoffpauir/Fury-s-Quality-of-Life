@@ -1,5 +1,5 @@
 -- Fury's Quality of Life - armory style
--- Idea from Armory Style Manager by @CyberOnEso, @Dekakaruk and loosej (credited in the settings,
+-- Idea from Armory Style Manager by @CyberOnEso, @Dekakaruk and loosej (credited in the
 -- README and ESOUI page). Our own code.
 --
 -- The game's Armory saves your gear, skills, champion points and outfit, but not the rest of
@@ -20,19 +20,34 @@
 
 local QOL = FurysQualityOfLife
 
--- 2026.12.16.05: Armory style has moved to Fury's Armory Toolset. While Fury's Armory Toolset is installed and
--- turned on, it does this job (with a copy of these settings and saved looks), so everything here
--- steps aside: every switch reads as off, and nothing is written. Quality of Life's own saved
--- settings and looks are never changed, so turning Fury's Armory Toolset off brings this back as it was.
+-- 2026.12.22.02 (Albert: "I don't want people to have to get the armory toolset just for that"):
+-- Armory style lives here, in Quality of Life, and nowhere else. Fury's Armory Toolset had its
+-- own copy from 2026.12.16 until 2026.12.22.01; from .02 on it has none.
+--   An OLDER Armory Toolset that still runs its copy (it has RefreshStyle): this steps aside as
+--   before, so the two never run at once. Every switch reads as off and nothing is written.
+--   A newer one: this runs. Its settings and saved looks are brought back once (ArmoryBringBack).
 function QOL.ArmoryMoved()
     local fa = FurysArmory
-    return fa ~= nil and fa.SV ~= nil and fa.SV() ~= nil and fa.IsOn ~= nil and fa.IsOn()
+    return fa ~= nil and fa.RefreshStyle ~= nil and fa.SV ~= nil and fa.SV() ~= nil and fa.IsOn ~= nil and fa.IsOn()
+end
+
+-- Fury's Armory Toolset keeps a look with each of its variations ("Save and put back my look").
+-- While that is on it puts the look back after every load, so "Save my look" here stays out of
+-- its way: two addons using collectibles at the same moment undo each other.
+function QOL.ArmoryLooksElsewhere()
+    local fa = FurysArmory
+    return fa ~= nil and fa.LookOn ~= nil and fa.LookOn() == true
 end
 
 local OFF = {}
 local function S()
     if QOL.ArmoryMoved() then return OFF end
     return QOL.SV()
+end
+
+-- "Save my look" is on and nothing else looks after the look
+local function LookWanted()
+    return S().armoryStyle == true and not QOL.ArmoryLooksElsewhere()
 end
 
 local EVENT_NAME = QOL.name .. "Armory"
@@ -328,7 +343,7 @@ local function OnSaved(_, result, buildIndex)
     Stamp(buildIndex, true)
     Remember(buildIndex)
     RefreshLoaded()
-    if not S().armoryStyle then return end
+    if not LookWanted() then return end
     local look, kept = Snapshot(buildIndex)
     Store()[buildIndex] = look
     RefreshEntries()
@@ -536,7 +551,7 @@ RefreshEntry = function(control)
     p.more:ClearAnchors()
     p.more:SetHidden(true)
     p.none:SetHidden(true)
-    if not sv.armoryShowLook or p.buildIndex == nil then return end
+    if not sv.armoryShowLook or QOL.ArmoryLooksElsewhere() or p.buildIndex == nil then return end
     local look = Store()[p.buildIndex]
     p.none:ClearAnchors()
     p.none:SetAnchor(RIGHT, p.header, RIGHT, -RightReserve(), 0)
@@ -908,7 +923,14 @@ local function MakeNameLink()
         if not upInside then return end
         local buildData = dialog.object and dialog.object.selectedBuildData
         if not buildData then return end
-        local text = QOL.SuggestBuildName(buildData:GetBuildIndex())
+        -- 2026.12.22.02: with Fury's Armory Toolset on, armory slots hold bases, so it names them
+        local fa = FurysArmory
+        local text
+        if fa ~= nil and fa.SuggestBuildName ~= nil and fa.IsOn ~= nil and fa.IsOn() then
+            text = fa.SuggestBuildName(buildData:GetBuildIndex())
+        else
+            text = QOL.SuggestBuildName(buildData:GetBuildIndex())
+        end
         if text == "" then
             ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, GetString(SI_FURYSQUALITYOFLIFE_NOTHING_TO_NAME_THIS_BUILD_BY))
             return
@@ -1139,7 +1161,7 @@ local function OnRestored(_, result, buildIndex)
     Remember(buildIndex)
     RefreshLoaded()
     local sv = S()
-    if not sv.armoryStyle then return end
+    if not LookWanted() then return end
     local look = Store()[buildIndex]
     if not look then
         QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_BUILD_HAS_NO_SAVED_LOOK_YET_SAVE), BuildName(buildIndex)), "armory", "minor")
@@ -1224,7 +1246,7 @@ function QOL.RefreshArmory()
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_ARMORY_BUILD_SAVE_RESPONSE, OnSaved)
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_ARMORY_BUILD_RESTORE_RESPONSE, OnRestored)
     end
-    if sv.armoryStyle then
+    if sv.armoryStyle then   -- (what waits is only filled while the look is ours to put back)
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
     end
     if sv.armoryLoaded and not fragmentHooked then
@@ -1235,9 +1257,55 @@ function QOL.RefreshArmory()
     RefreshScreen()
 end
 
--- 2026.12.16.05: Fury's Armory Toolset calls QOL.RefreshArmory when it loads and when it is turned on or
--- off, so this steps aside (or comes back) whichever addon loads first. Fury's Armory Toolset's own pop-up
--- says what was brought over the first time.
+-- True while a build's look is still going back on, one collectible at a time. Fury's Armory
+-- Toolset asks before it calls the banker assistant (the game refuses an assistant meanwhile).
+function QOL.ArmoryBusy() return current ~= nil or #queue > 0 end
+
+------------------------------------------------------------------------------
+-- Back from Fury's Armory Toolset (2026.12.22.02). From 2026.12.16 to 2026.12.22 Armory Toolset
+-- ran Armory style with its own copy of these settings (FurysArmory_SV.style, the same field
+-- names), so what was changed there since is newer than what is here. Once, the first time both
+-- addons are on and Armory Toolset no longer has its copy running, its values are copied back.
+-- Armory Toolset's saved file is only read. Called when the player arrives (every addon has
+-- loaded by then).
+------------------------------------------------------------------------------
+local BACK_FIELDS = {
+    "armory", "armoryLastLoaded", "armoryLoaded", "armoryLock", "armoryLocks", "armoryNames",
+    "armoryRole", "armoryShowLook", "armorySkillStyles", "armorySort", "armorySortBy", "armoryStyle",
+    "armoryTimes", "armoryTitle",
+}
+
+function QOL.ArmoryBringBack()
+    local sv = QOL.SV()
+    if sv.armoryBack then return end
+    local fa = FurysArmory
+    if fa == nil or fa.SV == nil or fa.SV() == nil then return end   -- Armory Toolset isn't on: nothing to read
+    if fa.RefreshStyle ~= nil then return end                        -- an older one still runs its copy: wait for its update
+    sv.armoryBack = GetTimeStamp()
+    -- Armory Toolset is installed but turned off: its copy was not running, this one was, so what
+    -- is here is the newer of the two and stays.
+    if fa.IsOn == nil or not fa.IsOn() then return end
+    local style = fa.SV().style
+    if type(style) ~= "table" then return end
+    local imported = fa.SV().styleFrom ~= nil   -- it took everything over from here, so all of it is newer
+    local any = false
+    for _, key in ipairs(BACK_FIELDS) do
+        local value = style[key]
+        if type(value) == "table" then
+            if imported or next(value) ~= nil then
+                sv[key] = ZO_DeepTableCopy(value)
+                any = true
+            end
+        elseif value ~= nil and (imported or value == true) then
+            sv[key] = value
+            any = true
+        end
+    end
+    if not any then return end
+    QOL.RefreshArmory()
+    QOL.Theme.Confirm(GetString(SI_LIBFURY_W_ARMORY_STYLE), GetString(SI_FURYSQUALITYOFLIFE_ARMORY_BACK), GetString(SI_OK), function() end, nil, "info")
+end
+
 function QOL.InitArmory()
     QOL.RefreshArmory()
 end

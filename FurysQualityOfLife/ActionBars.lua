@@ -734,8 +734,17 @@ end
 
 local gameBarHidden = false
 
+local stylesWatched = false
+
 function QOL.RefreshActionBars()
     local sv = QOL.SV()
+    -- 2026.12.14.06: picking another skill style (or any collectible change) looks styles up again.
+    -- 2026.12.22.02: only once Skill bars is on (it was listening with the feature off).
+    if sv.barWidget and not stylesWatched then
+        stylesWatched = true
+        ZO_COLLECTIBLE_DATA_MANAGER:RegisterCallback("OnCollectibleUpdated", QOL.ClearSkillStyles)
+        ZO_COLLECTIBLE_DATA_MANAGER:RegisterCallback("OnCollectionUpdated", QOL.ClearSkillStyles)
+    end
     EVENT_MANAGER:UnregisterForUpdate(UPDATE_NAME)
     -- give the game's bar back once we no longer hide it
     if gameBarHidden and not (sv.barWidget and sv.barHideGame) then
@@ -808,8 +817,5 @@ function QOL.RefreshActionBars()
 end
 
 function QOL.InitActionBars()
-    -- 2026.12.14.06: picking another skill style (or any collectible change) looks styles up again
-    ZO_COLLECTIBLE_DATA_MANAGER:RegisterCallback("OnCollectibleUpdated", QOL.ClearSkillStyles)
-    ZO_COLLECTIBLE_DATA_MANAGER:RegisterCallback("OnCollectionUpdated", QOL.ClearSkillStyles)
     QOL.RefreshActionBars()
 end

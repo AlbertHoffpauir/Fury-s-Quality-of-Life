@@ -64,7 +64,7 @@ Los 12 pasos:
 11. **Por el mundo.** Alerta de picada al pescar (recomendado) con un botón para probarla, el cebo correcto, Historial de botín, Panel lateral, Ventanas de chat.
 12. **Todo listo.** Una lista de lo que está activado y de lo que sigue desactivado, con los botones de la ventana principal y de los ajustes.
 
-La guía muestra primero los interruptores que casi todos quieren, no todos. El último paso cuenta las funciones que tienen un interruptor: 51 de 53 (Luces de la casa y Ajustes ocultos del juego no tienen). Todo lo demás está en la ventana principal (`/fqol`).
+La guía muestra primero los interruptores que casi todos quieren, no todos. El último paso cuenta las funciones que tienen un interruptor: 47 de 49 (Luces de la casa y Ajustes ocultos del juego no tienen). Todo lo demás está en la ventana principal (`/fqol`).
 
 ### La comodidad estrella: Seleccionar todo al desmantelar
 Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ranura, con un clic, todos los objetos de la lista que estás viendo. No toca tus objetos bloqueados, de conjunto ni investigables, y solo selecciona: sigues pulsando Desmantelar tú mismo.  
@@ -86,7 +86,7 @@ Arriba en los ajustes (o `/fqol move`): todas las ventanas de Quality of Life qu
 
 ## Primeros pasos
 
-1. Escribe `/fqol` en el chat. La primera vez en una instalación nueva se abre una guía corta **Empieza aquí**: un paso para cada cosa que puedas querer, con los interruptores reales. Después se abre la ventana principal: las funciones a la izquierda en cinco grupos (Combate, Equipo y bolsas, Grupos y mazmorras, Mantenimiento, Mundo y juego), cada una marcada como activada o desactivada, con un Resumen primero. Elige una y a la derecha aparece primero lo que hace, con sus ajustes justo debajo.
+1. Escribe `/fqol` en el chat. La primera vez en una instalación nueva se abre una guía corta **Empieza aquí**: un paso para cada cosa que puedas querer, con los interruptores reales. Después se abre la ventana principal: las funciones a la izquierda en seis grupos (Combate, Equipo y bolsas, Grupos y mazmorras, Avisos y confirmaciones, Mantenimiento, Mundo y juego), cada una marcada como activada o desactivada, con un Resumen primero. Elige una y a la derecha aparece primero lo que hace, con sus ajustes justo debajo.
 2. ¿Demasiadas funciones para desplazarte? **Ir a**, bajo el cuadro de búsqueda, lleva la lista a un grupo. **Volver arriba**, en el encabezado de cada grupo, la devuelve arriba.
 3. Elige **Desmantelar** a la izquierda y activa **Botones Seleccionar todo y Deseleccionar todo**.
 4. Abre la pestaña Desmantelar de una estación de artesanía y haz clic en **Seleccionar todo**.
@@ -179,7 +179,7 @@ Cuando el buscador de mazmorras, una cola de campo de batalla u otra cola del bu
 - Activa **Botones en la pantalla de inventario** y ambos aparecen también bajo tus armas, a la izquierda de la pantalla de inventario. Empieza desactivado.
 - Bloquea lo que llevas puesto en ese momento. Después de cambiar de equipo, vuelve a hacer clic.
 
-## Mazmorras de la A a la Z
+## Lista del buscador de mazmorras
 
 *Dos interruptores. Ambos empiezan desactivados.*  
 
@@ -214,12 +214,12 @@ El propio registro de combate del juego (`/encounterlog`) escribe cada golpe, cu
 - `/fqol log` y una tecla lo activan o desactivan a mano. El propio ajuste del juego "Aparecer como anónimo" también está ahí.
 - El archivo crece rápido, cientos de MB en una tarde de pruebas. Borra los registros viejos de vez en cuando.
 
-## @nombres del grupo
+## @nombres
 
 *Tres interruptores. Todos empiezan desactivados.*  
 Muestra @nombres en lugar de nombres de personaje en la **ventana de grupo**, las **clasificaciones** y la **lista del Emperador**. Pasa el ratón sobre un nombre para ver el nombre del personaje.  
 
-## Cofre y saco pesado
+## Avisos de cofre y saco pesado
 
 *Dos interruptores. Ambos empiezan desactivados.*  
 Los addons no pueden enviar mensajes de chat por sí mismos, así que estos solo rellenan el cuadro del chat de grupo: pulsa Intro para enviarlo, o Escape para descartarlo. Solo mientras estás en un grupo, nunca mientras ya estás escribiendo, y nunca en mitad de un combate.  
@@ -272,7 +272,7 @@ Al terminar una mazmorra, prueba, arena u otra instancia, una tarjeta de puntuac
 *Empieza desactivado.*  
 Nuestros propios marcos de grupo: una fila por miembro, primero los tanques, luego los sanadores, luego el daño. Cada fila tiene el icono del rol en el color del rol (así nunca depende solo del color), el @nombre, los PC (o el nivel), la salud máxima (como 46.8k) y el porcentaje, y la barra se llena en el color del rol. Hasta 4 miembros caben en una columna; en una prueba (de 5 a 12), dos columnas de 6. Con sus propios interruptores, un miembro fuera del alcance de apoyo se desvanece, una muerte reproduce un sonido, y los marcos se quedan en pantalla cuando no estás en un grupo (tu propia fila). La barra de un miembro muerto se vuelve negra, con una calavera y "Muerto". La fila del líder del grupo tiene una estrella, y un miembro que tiene ahora mismo una ventaja de cuerno (War Horn, Sturdy Horn o Aggressive Horn) muestra el icono del cuerno, así ves también quién estaba fuera de alcance. Pasa el ratón sobre una fila para ver su nombre de personaje, clase, rol, salud exacta y zona. Haz clic derecho en una fila para el propio menú de miembro de grupo del juego (susurrar, viajar al jugador, añadir amigo, expulsar, ascender a líder y el resto, igual que en la ventana de Grupo). "Ocultar los marcos de grupo del juego" deja solo los nuestros en pantalla mientras estás en un grupo. Movible.  
 
-## Compañeros del grupo
+## Marcos de grupo: Compañeros del grupo
 
 *Empieza desactivado.*  
 Cada compañero de tu grupo, el tuyo también, cada uno con el @nombre de su dueño junto a su nombre, su nivel y su salud. En solitario, tu propio compañero. La barra de un compañero caído se vuelve negra, con una calavera y "Caído". "Ocultar el marco de compañero del juego" deja solo el nuestro en pantalla. Movible.  
@@ -287,7 +287,7 @@ Tu propio marco: icono de clase, nombre y puntos de campeón en dorado arriba, l
 *Empieza desactivado.*  
 Una pequeña barra vertical de seis botones en la pantalla de juego, de la A a la Z. Ayudante: haz clic para un menú con los tipos que tienes (banquero, mercader, trapero para desmantelar, armero, contrabandista) y elige uno para invocarlo; qué banquero, mercader, etc. se elige en los ajustes, si no, el primero que tengas. Compañero: haz clic para un menú con los compañeros que tienes. Cada uno muestra el que tienes fuera, y elegir ese mismo otra vez lo retira. Dificultad: muestra normal o veterano; haz clic para cambiar, cuando el juego te deja (en solitario o como líder del grupo, no dentro de una mazmorra). Gestos: haz clic para tus gestos favoritos, de la A a la Z, y Todos los gestos, que abre la ventana de Gestos del juego; haz clic derecho en un gesto allí y elige Añadir a los favoritos del panel lateral, y haz clic derecho en un favorito del menú para quitarlo. Rol: muestra tu rol del buscador de grupo; haz clic para elegir otro. Herramientas: haz clic para un menú de las herramientas que tienes en Colecciones > Herramientas (como el Antiquarian's Eye), de la A a la Z; elige una para usarla. Los botones necesitan el cursor del ratón. Cada botón tiene una descripción al pasar el ratón. Movible.  
 
-## Contador de crux
+## Contador de acumulaciones: Número de crux en las habilidades (Arcanista)
 
 *Empieza desactivado.*  
 Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en cada habilidad equipada que usa crux, como Fatecarver y Remedy Cascade, en la barra de acciones del juego y en Barras de habilidades. Verde con 3.  
@@ -304,7 +304,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 *Empieza desactivado.*  
 
-- **Se traslada a [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html):** con Fury's Armory Toolset activado, Estilo de armería funciona allí en su lugar, con tus ajustes y aspectos guardados traspasados solos. Quality of Life conserva su propia copia tal como estaba.
+- Estilo de armería está aquí, en Quality of Life. [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) tuvo su propia copia unos días en diciembre de 2026 y ya no la tiene: si lo usabas allí, tus ajustes y aspectos guardados vuelven solos la primera vez que ambos addons estén activados. Mientras Fury's Armory Toolset guarde un aspecto con cada una de sus variantes, «Guardar mi aspecto» y sus interruptores están en gris aquí; los extras de la pantalla de armería siguen funcionando.
 - La armería del juego guarda tu equipo, habilidades y puntos de campeón, pero no tu aspecto. Con esto activado, guardar un arquetipo también guarda lo que tienes fuera: indumentaria, cubrecabezas, peinado, piel, polimorfo, marcas, adornos, personalidad, montura y mascota. Tu título, tu rol del buscador de grupo y los estilos de habilidad de tus habilidades equipadas tienen sus propios interruptores.
 - Cargar el arquetipo los vuelve a poner uno a uno, esperando a que el juego confirme cada uno, y nunca en combate. Una mascota o montura que no puedes usar donde estás (una casa, Cyrodiil) vuelve cuando llegues a un sitio donde puedas. Un arquetipo guardado donde el juego oculta tu mascota sigue conservando esa mascota.
 - El título se guarda por su nombre, así que desbloquear un título nuevo no puede cambiarlo. Una línea de chat dice qué se guardó o se volvió a poner, y `/fqol styles` lista lo que conserva cada arquetipo.
@@ -357,7 +357,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - **Aviso de falta de gemas de alma** (su propio interruptor): cuando un arma necesita carga y no tienes gemas de alma llenas, o llegas a una instancia con armas encantadas y ninguna, **¡Sin gemas de alma!** parpadea un segundo con un sonido, y una línea de chat lo dice.
 - Si otro de tus addons carga armas, desactiva eso para que no entren en conflicto.
 
-## Recordatorio de investigación
+## Recordatorios: Recordatorio de investigación
 
 *Empieza desactivado.*  
 
@@ -365,7 +365,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Cada uno se muestra como una pequeña ventana emergente con un botón Aceptar ("Mostrarlo en pantalla como ventana emergente", activado al principio), o como una línea de chat si lo desmarcas. Nunca durante una pelea: espera a que termine. Al iniciar sesión, ambos comparten una ventana emergente. Probarlo lo muestra ahora.
 - Fury's Character Toolset tiene sus propias alertas de investigación y equitación para todos tus personajes. Si ambos están activados, recibes dos recordatorios.
 
-## Recordatorio de equitación
+## Recordatorios: Recordatorio de equitación
 
 *Empieza desactivado.*  
 
@@ -380,14 +380,14 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - En un grupo completo el juego solo oculta a tu compañero, y vuelve a aparecer cuando alguien se cae (por ejemplo, pierde la conexión), y luego provoca o golpea lo que no debe. Esto lo despide de verdad, esté oculto o no, así que no puede volver a aparecer. Si llegas durante una pelea, espera a que termine. Solo puede retirar a tu propio compañero, no a los de otros jugadores.
 - Cuando te vas a cualquier otro sitio, la mascota y el compañero que tenías fuera al llegar vuelven a salir (en cuanto estés en un sitio donde se permitan y no en combate). Uno que despediste tú mismo se queda fuera. Las mascotas esperan a que termine la pelea. Una línea de chat dice qué se retiró o se trajo de vuelta.
 
-## Avisos de correo
+## Borrar el correo sin preguntar
 
 *Empieza desactivado.*  
 
 - Borrar un correo sin nada adjunto se hace al instante, sin el cuadro "¿Borrar este correo?". El correo que aún contiene objetos u oro conserva el aviso propio del juego.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
-## Avisos de grupo
+## Avisos de abandonar grupo y grupo grande
 
 *Empieza desactivado.*  
 
@@ -405,14 +405,14 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Cuando te unes a un grupo cuyo líder está en otro sitio, se oculta el aviso "¿Viajar hasta el líder del grupo?". Los grupos del buscador de grupo usan el salto propio del juego y no se tocan. Puedes seguir viajando desde la ventana de grupo.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
-## Aviso de amigos
+## Líneas de amigos conectados
 
 *Empieza desactivado.*  
 
 - Oculta las líneas de chat que dicen que un amigo se ha conectado o desconectado. Tu lista de amigos sigue mostrando quién está en línea.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
-## Confirmación de ermita
+## Viajar desde ermitas sin preguntar
 
 *Empieza desactivado.*  
 
@@ -420,7 +420,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Viajar desde el mapa lejos de una ermita cuesta oro, así que sigue preguntando salvo que actives "También desde el mapa en cualquier sitio". Con un tiempo de espera de viaje, o sin oro suficiente, el cuadro propio del juego se muestra como siempre.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
-## Confirmación automática
+## Escribir CONFIRM por mí
 
 *Empieza desactivado.*  
 
@@ -456,7 +456,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Abre el mismo libro otra vez en 10 segundos y se queda abierto. Los libros que lees desde la Biblioteca de historia o tu bolsa no se tocan.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
-## Cerrar libros de motivos
+## Cerrar libros: Cerrar libros de motivos
 
 *Empieza desactivado.*  
 
@@ -582,7 +582,7 @@ Algunos ajustes propios del juego que sus menús no muestran: el límite de foto
 
 ## Ajustes, comandos y teclas
 
-**Ventana principal:** `/fqol` o su tecla. Las funciones se listan a la izquierda en cinco grupos (Combate, Equipo y bolsas, Grupos y mazmorras, Mantenimiento, Mundo y juego), cada una marcada como Activada o Desactivada; elige una y aparece primero lo que hace, con sus ajustes justo debajo. Un cuadro de búsqueda encuentra una función por cualquier palabra de su texto, ajustes o consejos. **Ir a**, bajo el cuadro de búsqueda, mueve la lista a un grupo, y **Volver arriba** en el encabezado de cada grupo la vuelve a subir. **Página de ajustes:** el engranaje arriba a la derecha de la ventana, o `/fqol settings`, abre los mismos ajustes en Ajustes > Complementos > Fury's Quality of Life. Un cambio en uno se ve en el otro. Arriba de esa página, los enlaces **Ir a** te llevan directamente a un grupo, y el encabezado de cada grupo tiene un enlace **Volver arriba**.  
+**Ventana principal:** `/fqol` o su tecla. Las funciones se listan a la izquierda en seis grupos (Combate, Equipo y bolsas, Grupos y mazmorras, Avisos y confirmaciones, Mantenimiento, Mundo y juego), cada una marcada como Activada o Desactivada; elige una y aparece primero lo que hace, con sus ajustes justo debajo. Un cuadro de búsqueda encuentra una función por cualquier palabra de su texto, ajustes o consejos. **Ir a**, bajo el cuadro de búsqueda, mueve la lista a un grupo, y **Volver arriba** en el encabezado de cada grupo la vuelve a subir. **Página de ajustes:** el engranaje arriba a la derecha de la ventana, o `/fqol settings`, abre los mismos ajustes en Ajustes > Complementos > Fury's Quality of Life. Un cambio en uno se ve en el otro. Arriba de esa página, los enlaces **Ir a** te llevan directamente a un grupo, y el encabezado de cada grupo tiene un enlace **Volver arriba**.  
 **Tecla:** pulsa Esc, haz clic en **Controles** y luego en **Fury's Addons**. En **Fury's Quality of Life** hay teclas para la ventana principal, Seleccionar todo (desmantelamiento), Bloquear lo que llevo puesto, Desbloquear lo que llevo puesto, Registro de combate sí/no, Ligar piezas de conjunto, Abrir todos los recipientes, Filetear todos los peces y Abandonar grupo. Empiezan sin asignar.  
 
 - `/fqol` abrir o cerrar la ventana principal

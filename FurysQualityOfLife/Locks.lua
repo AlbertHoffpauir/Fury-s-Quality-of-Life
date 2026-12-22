@@ -72,7 +72,7 @@ end
 
 -- 1.0.28: the two buttons are made the first time the switch is turned on, not at every login.
 -- 1.0.36: switched off, they leave the inventory screen entirely (fragment taken off the scene).
-function QOL.RefreshLockButtons()
+local function Place()
     local on = QOL.SV().lockButtons
     if not holder then
         if not on then return end
@@ -89,6 +89,12 @@ function QOL.RefreshLockButtons()
         fragment.furyAdded = false
         holder:SetHidden(true)
     end
+end
+
+-- The Open all, Fillet all and Destroy event writs buttons sit under these, or in their place.
+function QOL.RefreshLockButtons()
+    Place()
+    QOL.RefreshOpenAllButtons()
 end
 
 function QOL.InitLocks()

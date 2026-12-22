@@ -46,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.22.01"
+QOL.version = "2026.12.22.02"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -579,7 +579,7 @@ local START_SECTIONS = {
           GetString(SI_FURYSQUALITYOFLIFE_GF_GUIDE_2),
           GetString(SI_FURYSQUALITYOFLIFE_GF_GUIDE_3),
       } },
-    { box = GetString(SI_FURYSQUALITYOFLIFE_GROUP_COMPANIONS),
+    { box = GetString(SI_FURYSQUALITYOFLIFE_GROUP_FRAMES), title = GetString(SI_FURYSQUALITYOFLIFE_GROUP_COMPANIONS),
       lines = {
           GetString(SI_FURYSQUALITYOFLIFE_EVERY_COMPANION_IN_YOUR_GROUP_YOURS),
           GetString(SI_FURYSQUALITYOFLIFE_HIDE_THE_GAME_S_COMPANION_FRAME),
@@ -600,18 +600,17 @@ local START_SECTIONS = {
           GetString(SI_FURYSQUALITYOFLIFE_TOOLS_CLICK_IT_FOR_A_MENU),
           GetString(SI_FURYSQUALITYOFLIFE_THE_BUTTONS_NEED_THE_MOUSE_CURSOR),
       } },
-    { box = GetString(SI_FURYSQUALITYOFLIFE_CRUX_COUNTER),
-      lines = {
-          GetString(SI_FURYSQUALITYOFLIFE_FOR_ARCANISTS_PUTS_THE_NUMBER_OF),
-      } },
     { box = GetString(SI_FURYSQUALITYOFLIFE_STACK_TRACKER),
       lines = {
           GetString(SI_FURYSQUALITYOFLIFE_A_SMALL_ROW_FOR_EACH_CLASS),
           GetString(SI_FURYSQUALITYOFLIFE_A_ROW_SHOWS_WHILE_ITS_SKILL),
       } },
+    { box = GetString(SI_FURYSQUALITYOFLIFE_STACK_TRACKER), title = GetString(SI_FURYSQUALITYOFLIFE_CRUX_COUNTER),
+      lines = {
+          GetString(SI_FURYSQUALITYOFLIFE_FOR_ARCANISTS_PUTS_THE_NUMBER_OF),
+      } },
     { box = GetString(SI_LIBFURY_W_ARMORY_STYLE),
       lines = {
-          GetString(SI_FURYSQUALITYOFLIFE_MOVING_TO_FURY_S_ARMORY_TOOLSET),
           GetString(SI_FURYSQUALITYOFLIFE_THE_GAME_S_ARMORY_SAVES_YOUR),
           GetString(SI_FURYSQUALITYOFLIFE_LOADING_THE_BUILD_PUTS_THEM_BACK),
           GetString(SI_FURYSQUALITYOFLIFE_ITS_OWN_SWITCH_SHOWS_CURRENT_BUILD),
@@ -640,13 +639,13 @@ local START_SECTIONS = {
           GetString(SI_FURYSQUALITYOFLIFE_NO_FOOD_WARNING_WHEN_YOU_ARRIVE),
           GetString(SI_FURYSQUALITYOFLIFE_IT_KNOWS_NEARLY_EVERY_FOOD_AND),
       } },
-    { box = GetString(SI_FURYSQUALITYOFLIFE_RESEARCH_REMINDER),
+    { box = GetString(SI_FURYSQUALITYOFLIFE_REMINDERS), title = GetString(SI_FURYSQUALITYOFLIFE_RESEARCH_REMINDER),
       lines = {
           GetString(SI_FURYSQUALITYOFLIFE_A_FEW_SECONDS_AFTER_YOU_LOG),
           GetString(SI_FURYSQUALITYOFLIFE_WHEN_A_RESEARCH_FINISHES_WHILE_YOU),
           GetString(SI_FURYSQUALITYOFLIFE_IT_SHOWS_AS_A_SMALL_POP),
       } },
-    { box = GetString(SI_FURYSQUALITYOFLIFE_RIDING_REMINDER),
+    { box = GetString(SI_FURYSQUALITYOFLIFE_REMINDERS), title = GetString(SI_FURYSQUALITYOFLIFE_RIDING_REMINDER),
       lines = {
           GetString(SI_FURYSQUALITYOFLIFE_A_FEW_SECONDS_AFTER_YOU_LOG_2),
           GetString(SI_FURYSQUALITYOFLIFE_POP_UP_OR_CHAT_LINE_THE),
@@ -716,12 +715,17 @@ local START_SECTIONS = {
           GetString(SI_FURYSQUALITYOFLIFE_WHILE_YOU_ARE_HIDDEN_CROUCHED_WITH),
           GetString(SI_FURYSQUALITYOFLIFE_TAKING_STOLEN_ITEMS_CAN_EARN_A),
       } },
+    { box = GetString(SI_FURYSQUALITYOFLIFE_LOOT_HISTORY),   -- 2026.12.22.02: it had no page
+      lines = {
+          GetString(SI_FURYSQUALITYOFLIFE_FURYS_LOOT_HISTORY_A_SMALL_WINDOW_THAT),
+          GetString(SI_FURYSQUALITYOFLIFE_LOOT_GUIDE_2),
+      } },
     { box = GetString(SI_FURYSQUALITYOFLIFE_CLOSE_BOOKS),
       lines = {
           GetString(SI_FURYSQUALITYOFLIFE_BOOKS_NOTES_AND_LETTERS_YOU_OPEN),
           GetString(SI_FURYSQUALITYOFLIFE_WANT_TO_READ_ONE_OPEN_THE),
       } },
-    { box = GetString(SI_FURYSQUALITYOFLIFE_CLOSE_MOTIF_BOOKS),
+    { box = GetString(SI_FURYSQUALITYOFLIFE_CLOSE_BOOKS), title = GetString(SI_FURYSQUALITYOFLIFE_CLOSE_MOTIF_BOOKS),
       lines = {
           GetString(SI_FURYSQUALITYOFLIFE_WHEN_YOU_LEARN_A_CRAFTING_MOTIF),
           GetString(SI_FURYSQUALITYOFLIFE_EVERY_OTHER_BOOK_YOU_READ_FROM),
@@ -839,6 +843,9 @@ end
 ------------------------------------------------------------------------------
 -- Slash commands
 ------------------------------------------------------------------------------
+-- 2026.12.22.02: the troubleshooting commands (binddebug, chargedebug, fishdebug, fooddebug,
+-- lightsdebug, rundebug, sackdebug, stickerdebug, armorycheck, writcheck) still work but are
+-- no longer listed here; the README has them.
 local function Help()
     Say(zo_strformat(GetString(SI_LIBFURY_W_N_VN_COMMANDS), QOL.title, QOL.version))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_OPEN_OR_CLOSE_THE_MAIN))
@@ -849,25 +856,17 @@ local function Help()
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_UNLOCK_UNLOCK_EVERYTHING_YOU_ARE))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_LOG_TURN_THE_COMBAT_LOG))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_BIND_BIND_YOUR_UNCOLLECTED_SET))
-    Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_BINDDEBUG_YOUR_BIND_SWITCHES_AND))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_OPENALL_OPEN_EVERY_CONTAINER_IN))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_FILLET_FILLET_EVERY_FISH_IN))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_DESTROYWRITS_DESTROY_EVERY_EVENT_WRIT))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT))
-    Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_LIGHTSDEBUG_EACH_ON_OFF))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_STYLES_THE_LOOK_SAVED_WITH))
-    Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_ARMORYCHECK_WHY_EACH_ARMORY_BUILD))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_GEARCHECK_CHECK_YOUR_GEAR_NOW))
-    Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_FOODDEBUG_YOUR_FOOD_BUFF_AND))
-    Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_CHARGEDEBUG_YOUR_WEAPONS_CHARGE_YOUR))
-    Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_WRITCHECK_EACH_STEP_OF_YOUR))
-    Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_SACKDEBUG_SHOW_EACH_STEP_OF))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_SURVEYS_SHOW_OR_HIDE_THE))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_LEADS_OPEN_OR_CLOSE_THE))
     Say(GetString(SI_FURYSQUALITYOFLIFE_RUN_HELP))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FAUTOINVITE_OPEN_OR_CLOSE_THE_AUTO))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_PLEDGES_TODAY_S_AND_TOMORROW))
-    Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_STICKERDEBUG_WHAT_THE_STICKERBOOK_QUEUE))
     QOL.Theme.SlashHelp("/fqol", "move")   -- 2026.12.21.08 (one-product review, B2): the shared "move" line
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_HELP_THIS_LIST))
 end
@@ -911,7 +910,7 @@ local function Slash(args)
     elseif cmd == "binddebug" then
         QOL.BindDebug()
     elseif (cmd == "styles" or cmd == "armorycheck") and QOL.ArmoryMoved() then
-        -- 2026.12.16.05: Armory style runs in Fury's Armory Toolset while that is on
+        -- an older Fury's Armory Toolset still runs its own copy of Armory style
         QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_HAS_MOVED_TYPE_FARMORY), cmd))
     elseif cmd == "styles" then
         QOL.ShowArmoryLooks()
@@ -959,6 +958,8 @@ local function OnPlayerActivated()
     if QOL.Theme.Welcome(sv, "welcomed", GetString(SI_FURYSQUALITYOFLIFE_WELCOME_EVERYTHING_STARTS_TURNED_OFF_TYPE)) then
         sv.walkthroughPending = true
     end
+    -- 2026.12.22.02: once, Armory style's settings and looks come back from Fury's Armory Toolset
+    QOL.ArmoryBringBack()
 end
 
 QOL.defaults = defaults   -- 2026.12.12.09: Reset places reads the first places
@@ -1027,7 +1028,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitSidePanel()
     -- 2026.12.13.11: a game that was only reloaded (not restarted) after the update has not read
     -- AutoInvite.lua yet; skip it then instead of stopping here (settings below must still load).
-    if QOL.InitAutoInvite then QOL.InitAutoInvite() end   -- 2026.12.13.10
+    QOL.InitAutoInvite()   -- 2026.12.13.10
     -- 2026.12.14.14: ideas from Kyzderp's Derps
     QOL.InitQuestTracker()
     QOL.InitRapport()

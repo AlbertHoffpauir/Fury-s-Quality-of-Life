@@ -358,7 +358,6 @@ SI_FURYSQUALITYOFLIFE_FOR_ARCANISTS_PUTS_THE_NUMBER_OF	Start here guide text lin
 SI_FURYSQUALITYOFLIFE_STACK_TRACKER	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | class skill stacks
 SI_FURYSQUALITYOFLIFE_A_SMALL_ROW_FOR_EACH_CLASS	Start here guide text line | long, wraps | class skill stacks
 SI_FURYSQUALITYOFLIFE_A_ROW_SHOWS_WHILE_ITS_SKILL	Start here guide text line | long, wraps | class skill stacks
-SI_FURYSQUALITYOFLIFE_MOVING_TO_FURY_S_ARMORY_TOOLSET	Start here guide text line | long, wraps | armory builds, appearance
 SI_FURYSQUALITYOFLIFE_THE_GAME_S_ARMORY_SAVES_YOUR	Start here guide text line | long, wraps | armory builds, appearance
 SI_FURYSQUALITYOFLIFE_LOADING_THE_BUILD_PUTS_THEM_BACK	Start here guide text line | long, wraps | armory builds, appearance
 SI_FURYSQUALITYOFLIFE_ITS_OWN_SWITCH_SHOWS_CURRENT_BUILD	Start here guide text line | long, wraps | armory builds, appearance
@@ -485,22 +484,15 @@ SI_FURYSQUALITYOFLIFE_FQOL_LOCK_LOCK_EVERYTHING_YOU_ARE	chat line, /fqol help li
 SI_FURYSQUALITYOFLIFE_FQOL_UNLOCK_UNLOCK_EVERYTHING_YOU_ARE	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_LOG_TURN_THE_COMBAT_LOG	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_BIND_BIND_YOUR_UNCOLLECTED_SET	chat line, /fqol help list (command stays English) | no limit | slash commands
-SI_FURYSQUALITYOFLIFE_FQOL_BINDDEBUG_YOUR_BIND_SWITCHES_AND	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_OPENALL_OPEN_EVERY_CONTAINER_IN	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_FILLET_FILLET_EVERY_FISH_IN	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_DESTROYWRITS_DESTROY_EVERY_EVENT_WRIT	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_STYLES_THE_LOOK_SAVED_WITH	chat line, /fqol help list (command stays English) | no limit | slash commands
-SI_FURYSQUALITYOFLIFE_FQOL_ARMORYCHECK_WHY_EACH_ARMORY_BUILD	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_GEARCHECK_CHECK_YOUR_GEAR_NOW	chat line, /fqol help list (command stays English) | no limit | slash commands
-SI_FURYSQUALITYOFLIFE_FQOL_FOODDEBUG_YOUR_FOOD_BUFF_AND	chat line, /fqol help list (command stays English) | no limit | slash commands
-SI_FURYSQUALITYOFLIFE_FQOL_CHARGEDEBUG_YOUR_WEAPONS_CHARGE_YOUR	chat line, /fqol help list (command stays English) | no limit | slash commands
-SI_FURYSQUALITYOFLIFE_FQOL_WRITCHECK_EACH_STEP_OF_YOUR	chat line, /fqol help list (command stays English) | no limit | slash commands
-SI_FURYSQUALITYOFLIFE_FQOL_SACKDEBUG_SHOW_EACH_STEP_OF	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_SURVEYS_SHOW_OR_HIDE_THE	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_LEADS_OPEN_OR_CLOSE_THE	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FAUTOINVITE_OPEN_OR_CLOSE_THE_AUTO	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_PLEDGES_TODAY_S_AND_TOMORROW	chat line, /fqol help list (command stays English) | no limit | slash commands
-SI_FURYSQUALITYOFLIFE_FQOL_STICKERDEBUG_WHAT_THE_STICKERBOOK_QUEUE	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_HELP_THIS_LIST	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_HAS_MOVED_TYPE_FARMORY	chat line, <<1>> = the word the player typed after /fqol (styles or armorycheck) | no limit | Armory style moved to another addon
 SI_FURYSQUALITYOFLIFE_WELCOME_EVERYTHING_STARTS_TURNED_OFF_TYPE	chat line on first login | no limit | welcome, Start here guide
@@ -1044,8 +1036,6 @@ SI_FURYSQUALITYOFLIFE_WHEN_IT_SHOWS	settings sub-header, reused in several secti
 SI_FURYSQUALITYOFLIFE_ONLY_MATTERS_WITH_A_ROW_TURNED_6	settings tooltip | long, wraps | class stack tracker, combat
 SI_FURYSQUALITYOFLIFE_STACK_TRACKER_SIZE	settings slider label | ~45 chars, wraps | class stack tracker, combat
 SI_FURYSQUALITYOFLIFE_HOW_BIG_THE_STACK_TRACKER_IS	settings tooltip | long, wraps | class stack tracker, combat
-SI_FURYSQUALITYOFLIFE_MOVED_TO_FURY_S_ARMORY_TOOLSET	settings description shown when Armory Toolset is on, has color code | long, wraps | armory builds, saved look
-SI_FURYSQUALITYOFLIFE_MOVING_TO_FURY_S_ARMORY_TOOLSET_2	settings description shown when Armory Toolset is off, has color code | long, wraps | armory builds, saved look
 SI_FURYSQUALITYOFLIFE_THE_GAMES_ARMORY_SAVES_YOUR_GEAR_SKILLS	settings description, next parts may be joined on | long, wraps | armory builds, saved look
 SI_FURYSQUALITYOFLIFE_SAVE_MY_LOOK_WITH_ARMORY_BUILDS	settings checkbox label | ~45 chars, wraps | armory builds, saved look
 SI_FURYSQUALITYOFLIFE_SAVING_AN_ARMORY_BUILD_ALSO_SAVES	settings tooltip | long, wraps | armory builds, saved look
@@ -1160,7 +1150,6 @@ SI_FURYSQUALITYOFLIFE_WHEN_YOU_LEAVE_FOR_ANYWHERE_ELSE_2	settings description te
 SI_FURYSQUALITYOFLIFE_DELETING_A_MAIL_WITH_NOTHING_ATTACHED_2	settings description text | no limit | skip delete mail popup
 SI_FURYSQUALITYOFLIFE_DELETE_EMPTY_MAIL_WITHOUT_ASKING	walkthrough checkbox label (LAM) | ~45 chars, wraps | mail
 SI_FURYSQUALITYOFLIFE_DELETES_A_MAIL_WITH_NOTHING_ATTACHED	settings tooltip | long, wraps | skip delete mail popup
-SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THIS	settings description text under title Other addons (used 9 times) | no limit | addon conflicts
 SI_FURYSQUALITYOFLIFE_LEAVE_GROUP_FROM_THE_GROUP_WINDOW_OR	settings description text, joined with other texts | no limit | skip leave group popup
 SI_FURYSQUALITYOFLIFE_LEAVE_GROUP_WITHOUT_ASKING	walkthrough checkbox label (LAM) | ~45 chars, wraps | leave group confirmation
 SI_FURYSQUALITYOFLIFE_LEAVES_THE_GROUP_AT_ONCE_WITHOUT	settings tooltip | long, wraps | skip leave group popup
@@ -1448,7 +1437,6 @@ SI_FURYSQUALITYOFLIFE_PUT_MY_COMPANION_AWAY_IN_GROUPS	Start here guide: feature 
 SI_FURYSQUALITYOFLIFE_SKILL_BARS_FRONT_AND_BACK_BAR	Start here guide: feature checkbox | ~40-45 chars, wraps | combat UI, skill bars
 SI_FURYSQUALITYOFLIFE_SKILL_BAR_TIMERS_NEED_THE_GAME	Start here guide: text line | long, wraps | combat UI, game settings path (Settings > Combat)
 SI_FURYSQUALITYOFLIFE_RESOURCE_BARS_HEALTH_MAGICKA_STAMINA	Start here guide: feature checkbox | ~40-45 chars, wraps | combat UI, health magicka stamina
-SI_FURYSQUALITYOFLIFE_CRUX_COUNTER_ARCANIST	Start here guide: feature checkbox | ~40-45 chars, wraps | combat UI, Arcanist class resource
 SI_FURYSQUALITYOFLIFE_STACK_TRACKER_THE_ROW_FOR_THIS_CLASS	checkbox label in the Start here guide, <<1>> = class stack name (Crux, Bound Armaments ...) | ~60 chars | stack tracker
 SI_FURYSQUALITYOFLIFE_QUICKSLOT_PICKER_CLICK_A_BOX_TO	Start here guide: feature checkbox | ~40-45 chars, wraps | quickslots
 SI_FURYSQUALITYOFLIFE_WHO_PULLED_SAY_WHO_STARTED_THE	Start here guide: feature checkbox | ~40-45 chars, wraps | combat, who pulled the boss
@@ -2026,7 +2014,6 @@ SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_OFF	chat line after Turn all off | no 
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED	chat line, follows the turned on/off line | no limit | <<1>> = number, <<2>> = the game's own reason
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2	Start here guide line | long, wraps | house lights
 SI_FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT	chat line, /fqol help list (command stays English) | no limit | slash commands
-SI_FURYSQUALITYOFLIFE_FQOL_LIGHTSDEBUG_EACH_ON_OFF	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON	side panel House lights hover tip line | short | <<1>> lights on, <<2>> on/off furnishings in the house
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON	side panel House lights hover tip line | short | house lights
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF	side panel House lights hover tip line | short | house lights
@@ -2246,3 +2233,9 @@ SI_FURYSQUALITYOFLIFE_WALK_OFF_LIST	Start here guide, last step; <<1>> = feature
 SI_FURYSQUALITYOFLIFE_WALK_DONE_MAIN	Start here guide: text line | wraps | first-setup guide
 SI_FURYSQUALITYOFLIFE_WALK_DONE_KEYS	Start here guide: text line | wraps | first-setup guide
 SI_FURYSQUALITYOFLIFE_WALK_DONE_LOOK	Start here guide, last step; <<1>> = Theme, Chat messages (LibFury names) | wraps | first-setup guide
+SI_FURYSQUALITYOFLIFE_ARMORY_OLD_TOOLSET	Settings > Armory style note | wraps | shown while an older Fury's Armory Toolset still runs Armory style; gold lead-in sentence
+SI_FURYSQUALITYOFLIFE_ARMORY_LOOK_RESTS	Settings > Armory style note | wraps | why the look switches are greyed out while Fury's Armory Toolset keeps a look per variation; switch names must match the settings
+SI_FURYSQUALITYOFLIFE_ARMORY_BACK	Pop-up, once | wraps, blank lines between paragraphs | Armory style settings and looks came back from Fury's Armory Toolset
+SI_FURYSQUALITYOFLIFE_POPUPS_AND_PROMPTS	Settings group heading, main window menu, Jump to link | ~24 chars | the sixth group: features that answer or hide a game question or line
+SI_FURYSQUALITYOFLIFE_REMINDERS	Settings box name | ~24 chars | box holding the Research and Riding reminders
+SI_FURYSQUALITYOFLIFE_LOOT_GUIDE_2	Main window > Loot history page | wraps | what its switches do, how to move it

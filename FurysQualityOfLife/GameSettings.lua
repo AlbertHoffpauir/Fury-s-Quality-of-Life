@@ -1,5 +1,5 @@
 -- Fury's Quality of Life - hidden game settings
--- Idea from Advanced Game Settings by @code65536 (credited in the settings, README and ESOUI
+-- Idea from Advanced Game Settings by @code65536 (credited in the README and on the ESOUI
 -- page). Our own code.
 --
 -- A few of the game's own settings that its menus don't show on PC: the frame rate limit,

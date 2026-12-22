@@ -1,5 +1,5 @@
 -- Fury's Quality of Life - Stickerbook bind
--- Idea from AutoBind by ShinyBones (credited in the settings, README and ESOUI page). Our own
+-- Idea from AutoBind by ShinyBones (credited in the README and on the ESOUI page). Our own
 -- code.
 --
 -- A set piece goes into your Set Collection when it becomes bound to you. Gear that binds on

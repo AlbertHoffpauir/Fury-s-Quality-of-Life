@@ -64,7 +64,7 @@ Die 12 Schritte:
 11. **Draußen in der Welt.** Anbiss-Alarm beim Angeln (empfohlen) mit einem Knopf zum Testen, der richtige Köder, Beuteverlauf, Seitenleiste, Chatfenster.
 12. **Alles bereit.** Eine Liste, was an ist und was noch aus ist, mit den Knöpfen für das Hauptfenster und die Einstellungen.
 
-Die Anleitung zeigt zuerst die Schalter, die die meisten wollen, nicht jeden. Der letzte Schritt zählt die Funktionen mit einem An/Aus-Schalter: 51 von 53 (Hauslichter und Versteckte Spieleinstellungen haben keinen). Alles andere steht im Hauptfenster (`/fqol`).
+Die Anleitung zeigt zuerst die Schalter, die die meisten wollen, nicht jeden. Der letzte Schritt zählt die Funktionen mit einem An/Aus-Schalter: 47 von 49 (Hauslichter und Versteckte Spieleinstellungen haben keinen). Alles andere steht im Hauptfenster (`/fqol`).
 
 ### Die wichtigste Annehmlichkeit: Alles auswählen beim Verwerten
 Ein Knopf **Alles auswählen** neben dem großen Gegenstandsplatz legt mit einem Klick jeden Gegenstand der Liste, die du gerade ansiehst, in den Platz. Er lässt deine gesperrten Gegenstände, Set-Gegenstände und analysierbaren Gegenstände in Ruhe, und er wählt nur aus: Verwerten drückst du weiterhin selbst.  
@@ -86,7 +86,7 @@ Oben in den Einstellungen (oder `/fqol move`): Jedes Quality-of-Life-Fenster, da
 
 ## Erste Schritte
 
-1. Gib `/fqol` im Chat ein. Beim ersten Mal nach einer neuen Installation öffnet sich eine kurze Anleitung **Hier starten**: ein Schritt für jede Sache, die du vielleicht willst, mit den echten Schaltern. Danach öffnet sich das Hauptfenster: links die Funktionen in fünf Gruppen (Kampf, Ausrüstung und Inventar, Gruppen und Verliese, Instandhaltung, Welt und Spiel), jede als An oder Aus markiert, mit einer Übersicht zuerst. Wähle eine aus, und rechts steht zuerst, was sie tut, mit ihren Einstellungen direkt darunter.
+1. Gib `/fqol` im Chat ein. Beim ersten Mal nach einer neuen Installation öffnet sich eine kurze Anleitung **Hier starten**: ein Schritt für jede Sache, die du vielleicht willst, mit den echten Schaltern. Danach öffnet sich das Hauptfenster: links die Funktionen in sechs Gruppen (Kampf, Ausrüstung und Inventar, Gruppen und Verliese, Pop-ups und Nachfragen, Instandhaltung, Welt und Spiel), jede als An oder Aus markiert, mit einer Übersicht zuerst. Wähle eine aus, und rechts steht zuerst, was sie tut, mit ihren Einstellungen direkt darunter.
 2. Zu viele Funktionen zum Scrollen? **Springen zu** unter dem Suchfeld bringt die Liste zu einer Gruppe. **Nach oben** an jeder Gruppenüberschrift bringt sie wieder nach oben.
 3. Wähle links **Verwerten** und schalte **Knöpfe Alles auswählen und Nichts auswählen** ein.
 4. Öffne den Reiter Verwerten einer Handwerksstation und klicke **Alles auswählen**.
@@ -179,7 +179,7 @@ Wenn die Verliessuche, eine Schlachtfeld-Warteschlange oder eine andere Gruppens
 - Schalte **Knöpfe im Inventarbildschirm** ein, dann sitzen beide auch unter deinen Waffen links im Inventarbildschirm. Startet ausgeschaltet.
 - Es sperrt, was in diesem Moment getragen wird. Nachdem du die Ausrüstung gewechselt hast, klicke es erneut.
 
-## Verliese von A bis Z
+## Verliesliste der Verliessuche
 
 *Zwei Schalter. Beide starten ausgeschaltet.*  
 
@@ -214,12 +214,12 @@ Das eigene Kampfprotokoll des Spiels (`/encounterlog`) schreibt jeden Treffer, j
 - `/fqol log` und eine Taste schalten es von Hand ein oder aus. Die eigene Einstellung „In Kampfprotokollen anonym erscheinen“ des Spiels ist dort auch.
 - Die Datei wächst schnell, Hunderte MB an einem Abend mit Prüfungen. Lösche ab und zu alte Protokolle.
 
-## Gruppen-@Namen
+## @Namen
 
 *Drei Schalter. Alle starten ausgeschaltet.*  
 Zeigt @Namen statt Charakternamen im **Gruppenfenster**, in den **Bestenlisten** und in der **Kaiserliste**. Fahre mit der Maus über einen Namen, um den Charakternamen zu sehen.  
 
-## Truhe und schwerer Sack
+## Ansagen für Truhe und schweren Sack
 
 *Zwei Schalter. Beide starten ausgeschaltet.*  
 Addons können nicht von selbst im Chat schreiben, daher füllen diese nur das Gruppenchat-Feld: Drücke Enter, um es zu senden, oder Escape, um es zu verwerfen. Nur solange du in einer Gruppe bist, nie während du schon tippst und nie mitten in einem Kampf.  
@@ -272,7 +272,7 @@ Am Ende eines Verlieses, einer Prüfung, einer Arena oder einer anderen Instanz 
 *Startet ausgeschaltet.*  
 Unsere eigenen Gruppenrahmen: eine Reihe pro Mitglied, zuerst Tanks, dann Heiler, dann Schaden. Jede Reihe hat das Rollensymbol in der Farbe der Rolle (sodass es nie nur von der Farbe abhängt), den @Namen, CP (oder Stufe), maximales Leben (etwa 46.8k) und den Prozentwert, und die Leiste füllt sich in der Farbe der Rolle. Bis zu 4 Mitglieder stehen in einer Spalte; in einer Prüfung (5 bis 12) zwei Spalten zu je 6. Mit eigenen Schaltern verblasst ein Mitglied außerhalb der Unterstützungsreichweite, ein Tod spielt einen Ton, und die Rahmen bleiben auf dem Bildschirm, wenn du nicht in einer Gruppe bist (deine eigene Reihe). Die Leiste eines toten Mitglieds wird schwarz, mit einem Totenkopf und „Tot“. Die Reihe des Gruppenleiters hat einen Stern, und ein Mitglied, das gerade eine Horn-Verbesserung hat (War Horn, Sturdy Horn oder Aggressive Horn), zeigt das Horn-Symbol, sodass du auch siehst, wer außer Reichweite war. Fahre mit der Maus über eine Reihe für Charaktername, Klasse, Rolle, genaues Leben und Zone. Rechtsklick auf eine Reihe öffnet das Gruppenmitglied-Menü des Spiels (flüstern, zum Spieler reisen, Freund hinzufügen, rauswerfen, zum Anführer befördern und der Rest, wie im Gruppenfenster). „Gruppenrahmen des Spiels ausblenden“ lässt nur unsere auf dem Bildschirm, solange du in einer Gruppe bist. Verschiebbar.  
 
-## Gruppenbegleiter
+## Gruppenrahmen: Gruppenbegleiter
 
 *Startet ausgeschaltet.*  
 Jeder Gefährte in deiner Gruppe, deiner auch, jeweils mit dem @Namen seines Besitzers neben seinem Namen, seiner Stufe und seinem Leben. Allein dein eigener Gefährte. Die Leiste eines niedergestreckten Gefährten wird schwarz, mit einem Totenkopf und „Am Boden“. „Gefährtenrahmen des Spiels ausblenden“ lässt nur unseren auf dem Bildschirm. Verschiebbar.  
@@ -287,7 +287,7 @@ Dein eigener Rahmen: Klassensymbol, Name und Championpunkte in Gold oben, dann L
 *Startet ausgeschaltet.*  
 Eine kleine aufrechte Leiste mit sechs Knöpfen auf dem Spielbildschirm, von A bis Z. Gehilfe: Klicke für ein Menü der Arten, die du besitzt (Bankier, Händler, Lumpensammler zum Verwerten, Rüstmeister, Schmuggler), und wähle einen aus, um ihn zu rufen; welcher Bankier, Händler und so weiter, wird in den Einstellungen gewählt, sonst der erste, den du besitzt. Gefährte: Klicke für ein Menü der Gefährten, die du besitzt. Jeder zeigt den, den du draußen hast, und wenn du diesen erneut wählst, wird er weggeschickt. Schwierigkeit: zeigt normal oder Veteran; klicke zum Wechseln, wenn das Spiel es zulässt (allein oder als Gruppenleiter, nicht in einem Verlies). Aktionen: Klicke für deine Lieblingsaktionen, von A bis Z, und Alle Aktionen, das das Aktionen-Fenster des Spiels öffnet; klicke dort mit rechts auf eine Aktion und wähle Zu Favoriten der Seitenleiste hinzufügen, und klicke mit rechts auf einen Favoriten im Menü, um ihn zu entfernen. Rolle: zeigt deine Rolle in der Gruppensuche; klicke, um eine andere zu wählen. Werkzeuge: Klicke für ein Menü der Werkzeuge, die du aus Sammlungen > Werkzeuge besitzt (wie das Auge des Antiquars), von A bis Z; wähle eines, um es zu benutzen. Die Knöpfe brauchen den Mauszeiger. Jeder Knopf hat einen Tooltip. Verschiebbar.  
 
-## Crux-Zähler
+## Stapelanzeige: Crux-Zahl auf Fähigkeiten (Arkanist)
 
 *Startet ausgeschaltet.*  
 Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerüsteten Fertigkeit, die Crux verwendet, etwa Fatecarver und Remedy Cascade, auf der Aktionsleiste des Spiels und auf Fertigkeitsleisten. Grün bei 3.  
@@ -304,7 +304,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 
 *Startet ausgeschaltet.*  
 
-- **Umzug zu [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html):** Mit Fury's Armory Toolset an läuft Arsenal-Stil stattdessen dort, und deine Einstellungen und gespeicherten Aussehen werden von selbst übernommen. Quality of Life behält seine eigene Kopie, wie sie war.
+- Arsenal-Stil gehört hierher, zu Quality of Life. [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) hatte im Dezember 2026 ein paar Tage lang eine eigene Kopie und hat sie nicht mehr: Wenn du es dort genutzt hast, kommen deine Einstellungen und gespeicherten Aussehen von selbst zurück, sobald beide Addons zum ersten Mal an sind. Solange Fury's Armory Toolset ein Aussehen mit jeder seiner Varianten speichert, sind „Mein Aussehen speichern“ und seine Schalter hier ausgegraut; die Extras im Arsenal-Bildschirm gehen weiter.
 - Das Arsenal des Spiels speichert deine Ausrüstung, Fertigkeiten und Championpunkte, aber nicht dein Aussehen. Ist dies an, speichert das Speichern einer Zusammenstellung auch, was du draußen hast: Kostüm, Kopfbedeckung, Frisur, Erscheinung, Verwandlung, Bemalung, Verzierungen, Persönlichkeit, Reittier und Begleiter. Dein Titel, deine Rolle in der Gruppensuche und die Fähigkeitenstile auf deinen ausgerüsteten Fertigkeiten haben eigene Schalter.
 - Das Laden der Zusammenstellung setzt sie einzeln zurück, wartet jeweils, bis das Spiel es bestätigt, und nie im Kampf. Ein Begleiter oder Reittier, den du dort, wo du bist, nicht benutzen kannst (ein Haus, Cyrodiil), kommt zurück, wenn du das nächste Mal an einem Ort ankommst, wo es geht. Eine Zusammenstellung, die gespeichert wurde, wo das Spiel deinen Begleiter ausblendet, behält diesen Begleiter trotzdem.
 - Der Titel wird über seinen Namen gespeichert, sodass das Freischalten eines neuen Titels ihn nicht ändern kann. Eine Chatzeile sagt, was gespeichert oder wiederhergestellt wurde, und `/fqol styles` listet auf, was jede Zusammenstellung behält.
@@ -357,7 +357,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - **Warnung ohne Seelensteine** (eigener Schalter): Wenn eine Waffe Ladung braucht und du keine gefüllten Seelensteine hast, oder wenn du mit verzauberten Waffen und ohne Seelensteine in einer Instanz ankommst, blinkt **Keine Seelensteine mehr!** eine Sekunde lang mit einem Ton auf, und eine Chatzeile sagt es.
 - Wenn ein anderes Addon von dir Waffen auflädt, schalte das dort aus, damit sie sich nicht in die Quere kommen.
 
-## Forschungserinnerung
+## Erinnerungen: Analyseerinnerung
 
 *Startet ausgeschaltet.*  
 
@@ -365,7 +365,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Jede erscheint als kleines Fenster mit einer OK-Schaltfläche („Als Fenster auf dem Bildschirm zeigen“, zu Beginn an) oder als Chatzeile, wenn der Haken fehlt. Nie während eines Kampfes: Es wartet, bis der Kampf vorbei ist. Beim Einloggen teilen sich beide ein Fenster. Testen zeigt es sofort.
 - Fury's Character Toolset hat eigene Analyse- und Reitwarnungen für alle deine Charaktere. Wenn beide an sind, bekommst du zwei Erinnerungen.
 
-## Reiterinnerung
+## Erinnerungen: Reittraining-Erinnerung
 
 *Startet ausgeschaltet.*  
 
@@ -380,14 +380,14 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - In einer vollen Gruppe versteckt das Spiel deinen Gefährten nur, und er taucht wieder auf, wenn jemand wegfällt (zum Beispiel die Verbindung verliert), und spottet dann oder greift das Falsche an. Dies schickt ihn wirklich weg, ob versteckt oder nicht, sodass er nicht wieder auftauchen kann. Wenn du während eines Kampfes ankommst, wartet es, bis der Kampf vorbei ist. Es kann nur deinen eigenen Gefährten wegschicken, nicht den anderer Spieler.
 - Wenn du an einen anderen Ort gehst, kommen der Begleiter und der Gefährte, die du bei der Ankunft draußen hattest, wieder heraus (sobald du an einem Ort bist, an dem sie erlaubt sind, und nicht im Kampf). Einer, den du selbst weggeschickt hast, bleibt weg. Begleiter warten, bis ein Kampf vorbei ist. Eine Chatzeile sagt, was weggeschickt oder zurückgeholt wurde.
 
-## Post-Benachrichtigungen
+## Nachrichten ohne Nachfrage löschen
 
 *Startet ausgeschaltet.*  
 
 - Eine Nachricht ohne Anhang wird sofort gelöscht, ohne das Feld „Diese Nachricht löschen?“. Nachrichten, die noch Gegenstände oder Gold enthalten, behalten die eigene Warnung des Spiels.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
-## Gruppen-Benachrichtigungen
+## Pop-ups: Gruppe verlassen und große Gruppe
 
 *Startet ausgeschaltet.*  
 
@@ -405,14 +405,14 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Wenn du einer Gruppe beitrittst, deren Gruppenleiter woanders ist, wird die Abfrage „Zum Anführer reisen?“ ausgeblendet. Gruppen aus der Gruppensuche nutzen den eigenen Sprung des Spiels und bleiben unberührt. Du kannst weiterhin aus dem Gruppenfenster reisen.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
-## Freunde-Benachrichtigung
+## Online-Zeilen von Freunden
 
 *Startet ausgeschaltet.*  
 
 - Blendet die Chatzeilen aus, die sagen, dass sich ein Freund ein- oder ausgeloggt hat. Deine Freundesliste zeigt weiterhin, wer online ist.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
-## Wegschrein-Bestätigung
+## Wegschrein-Reise ohne Nachfrage
 
 *Startet ausgeschaltet.*  
 
@@ -420,7 +420,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Reisen von der Karte fern von einem Wegschrein kostet Gold, daher fragt es dort weiterhin, außer du schaltest „Auch überall von der Karte“ ein. Bei einer Reiseabklingzeit oder zu wenig Gold erscheint wie immer das eigene Feld des Spiels.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
-## Auto-Bestätigen
+## CONFIRM für mich tippen
 
 *Startet ausgeschaltet.*  
 
@@ -456,7 +456,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Öffne dasselbe Buch innerhalb von 10 Sekunden erneut, dann bleibt es offen. Bücher, die du aus der Bibliothek oder deinem Inventar liest, bleiben unberührt.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
-## Stilbücher schließen
+## Bücher schließen: Stilbücher schließen
 
 *Startet ausgeschaltet.*  
 
@@ -582,7 +582,7 @@ Ein paar der eigenen Einstellungen des Spiels, die seine Menüs nicht zeigen: di
 
 ## Einstellungen, Befehle und Tasten
 
-**Hauptfenster:** `/fqol` oder seine Taste. Die Funktionen stehen links in fünf Gruppen (Kampf, Ausrüstung und Inventar, Gruppen und Verliese, Instandhaltung, Welt und Spiel), jede als An oder Aus markiert; wähle eine, und zuerst steht, was sie macht, mit ihren Einstellungen direkt darunter. Ein Suchfeld findet eine Funktion über jedes Wort in ihrem Text, ihren Einstellungen oder Tipps. **Springen zu**, unter dem Suchfeld, bewegt die Liste zu einer Gruppe, und **Nach oben** an jeder Gruppenüberschrift bewegt sie wieder hinauf. **Einstellungsseite:** Das Zahnrad oben rechts im Fenster, oder `/fqol settings`, öffnet dieselben Einstellungen unter Einstellungen > Erweiterungen > Fury's Quality of Life. Eine Änderung an einer Stelle zeigt sich auch an der anderen. Oben auf dieser Seite bringen dich **Springen zu**-Links direkt zu einer Gruppe, und jede Gruppenüberschrift hat einen **Nach oben**-Link.  
+**Hauptfenster:** `/fqol` oder seine Taste. Die Funktionen stehen links in sechs Gruppen (Kampf, Ausrüstung und Inventar, Gruppen und Verliese, Pop-ups und Nachfragen, Instandhaltung, Welt und Spiel), jede als An oder Aus markiert; wähle eine, und zuerst steht, was sie macht, mit ihren Einstellungen direkt darunter. Ein Suchfeld findet eine Funktion über jedes Wort in ihrem Text, ihren Einstellungen oder Tipps. **Springen zu**, unter dem Suchfeld, bewegt die Liste zu einer Gruppe, und **Nach oben** an jeder Gruppenüberschrift bewegt sie wieder hinauf. **Einstellungsseite:** Das Zahnrad oben rechts im Fenster, oder `/fqol settings`, öffnet dieselben Einstellungen unter Einstellungen > Erweiterungen > Fury's Quality of Life. Eine Änderung an einer Stelle zeigt sich auch an der anderen. Oben auf dieser Seite bringen dich **Springen zu**-Links direkt zu einer Gruppe, und jede Gruppenüberschrift hat einen **Nach oben**-Link.  
 **Taste:** Drücke Esc, klicke auf **Steuerung**, dann auf **Fury's Addons**. Unter **Fury's Quality of Life** gibt es Tasten für das Hauptfenster, Alles auswählen, Getragenes sperren, Getragenes entsperren, Kampfprotokoll an/aus, Setteile binden, Alle Behälter öffnen, Alle Fische filetieren und Gruppe verlassen. Sie starten unbelegt.  
 
 - `/fqol` öffnet oder schließt das Hauptfenster

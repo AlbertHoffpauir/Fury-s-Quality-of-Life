@@ -64,7 +64,7 @@ Les 12 étapes :
 11. **Dans le monde.** Alerte de touche à la pêche (conseillé) avec un bouton pour l'essayer, le bon appât, Historique du butin, Panneau latéral, Fenêtres de discussion.
 12. **C'est prêt.** Une liste de ce qui est activé et de ce qui est encore désactivé, avec les boutons de la fenêtre principale et des réglages.
 
-Le guide montre d'abord les interrupteurs que la plupart des joueurs veulent, pas tous. La dernière étape compte les fonctions qui ont un interrupteur : 51 sur 53 (Lumières de la maison et Paramètres cachés du jeu n'en ont pas). Tout le reste est dans la fenêtre principale (`/fqol`).
+Le guide montre d'abord les interrupteurs que la plupart des joueurs veulent, pas tous. La dernière étape compte les fonctions qui ont un interrupteur : 47 sur 49 (Lumières de la maison et Paramètres cachés du jeu n'en ont pas). Tout le reste est dans la fenêtre principale (`/fqol`).
 
 ### Le confort phare : Tout sélectionner quand vous déconstruisez
 Un bouton **Tout sélectionner** à côté du grand emplacement d'objet place en un clic chaque objet de la liste que vous regardez dans l'emplacement. Il laisse de côté vos objets verrouillés, d'ensemble et à rechercher, et il ne fait que sélectionner : c'est toujours vous qui appuyez sur Démonter.  
@@ -86,7 +86,7 @@ En haut des paramètres (ou `/fqol move`) : chaque fenêtre de Quality of Life q
 
 ## Premiers pas
 
-1. Tapez `/fqol` dans la discussion. La première fois sur une nouvelle installation, un court guide **Commencer ici** s'ouvre : une étape pour chaque chose que vous pourriez vouloir, avec les vrais interrupteurs. Ensuite, c'est la fenêtre principale qui s'ouvre : les fonctions à gauche en cinq groupes (Combat, Équipement et sacs, Groupes et donjons, Entretien, Monde et jeu), chacune marquée Activé ou Désactivé, avec un aperçu en premier. Choisissez-en une : ce qu'elle fait apparaît d'abord à droite, avec ses paramètres juste en dessous.
+1. Tapez `/fqol` dans la discussion. La première fois sur une nouvelle installation, un court guide **Commencer ici** s'ouvre : une étape pour chaque chose que vous pourriez vouloir, avec les vrais interrupteurs. Ensuite, c'est la fenêtre principale qui s'ouvre : les fonctions à gauche en six groupes (Combat, Équipement et sacs, Groupes et donjons, Fenêtres et confirmations, Entretien, Monde et jeu), chacune marquée Activé ou Désactivé, avec un aperçu en premier. Choisissez-en une : ce qu'elle fait apparaît d'abord à droite, avec ses paramètres juste en dessous.
 2. Trop de fonctions à faire défiler ? **Aller à**, sous le champ de recherche, amène la liste à un groupe. **Retour en haut**, sur chaque titre de groupe, la fait remonter.
 3. Choisissez **Déconstruire** à gauche et activez **Boutons Tout sélectionner et Ne rien sélectionner**.
 4. Ouvrez l'onglet Démontage d'un atelier d'artisanat et cliquez sur **Tout sélectionner**.
@@ -179,7 +179,7 @@ Quand la recherche de donjon, une file de champ de bataille ou une autre file de
 - Activez **Boutons sur l'écran d'inventaire** et les deux se trouvent aussi sous vos armes, à gauche de l'écran d'inventaire. Désactivé au départ.
 - Il verrouille ce qui est porté à ce moment-là. Après avoir changé d'équipement, cliquez de nouveau.
 
-## Donjons de A à Z
+## Liste de la recherche de donjons
 
 *Deux interrupteurs. Les deux sont désactivés au départ.*  
 
@@ -214,12 +214,12 @@ Le journal de combat du jeu (`/encounterlog`) écrit chaque coup, soin et bonus 
 - `/fqol log` et une touche l'activent ou le désactivent à la main. Le paramètre « Apparaître anonyme » du jeu est là aussi.
 - Le fichier grossit vite, des centaines de Mo sur une soirée d'épreuves. Supprimez les anciens journaux de temps en temps.
 
-## @noms du groupe
+## @noms
 
 *Trois interrupteurs. Tous sont désactivés au départ.*  
 Affiche les @noms au lieu des noms de personnage dans la **fenêtre de groupe**, les **classements** et la **liste des empereurs**. Survolez un nom pour voir le nom du personnage.  
 
-## Coffre et sac lourd
+## Annonces de coffre et sac lourd
 
 *Deux interrupteurs. Les deux sont désactivés au départ.*  
 Les addons ne peuvent pas envoyer de message par eux-mêmes, donc ceux-ci ne font que remplir la zone de discussion de groupe : appuyez sur Entrée pour l'envoyer, ou sur Échap pour l'abandonner. Seulement quand vous êtes en groupe, jamais quand vous êtes déjà en train d'écrire, et jamais en plein combat.  
@@ -272,7 +272,7 @@ Une petite fenêtre à l'écran qui liste les groupes de la recherche de groupe 
 *Désactivé au départ.*  
 Nos propres cadres de groupe : une rangée par membre, les tanks d'abord, puis les soigneurs, puis les DPS. Chaque rangée a l'icône de rôle dans la couleur du rôle (pour ne jamais dépendre de la seule couleur), le @nom, les PC (ou le niveau), la santé max (comme 46.8k) et le pourcentage, et la barre se remplit dans la couleur du rôle. Jusqu'à 4 membres tiennent sur une colonne ; dans une épreuve (5 à 12), sur deux colonnes de 6. Avec leurs propres interrupteurs, un membre hors de portée de soutien s'estompe, une mort joue un son, et les cadres restent à l'écran quand vous n'êtes pas en groupe (votre propre rangée). La barre d'un membre mort devient noire, avec un crâne et « Mort ». La rangée du chef de groupe a une étoile, et un membre qui a en ce moment un bonus de cor (War Horn, Sturdy Horn ou Aggressive Horn) affiche l'icône de cor, pour que vous voyiez aussi qui était hors de portée. Survolez une rangée pour son nom de personnage, sa classe, son rôle, sa santé exacte et sa zone. Clic droit sur une rangée pour le menu de membre de groupe du jeu (chuchoter, voyager vers le joueur, ajouter en ami, renvoyer, promouvoir chef et le reste, comme dans la fenêtre de groupe). « Masquer les cadres de groupe du jeu » ne laisse que les nôtres à l'écran quand vous êtes en groupe. Déplaçable.  
 
-## Compagnons du groupe
+## Cadres de groupe: Compagnons du groupe
 
 *Désactivé au départ.*  
 Chaque compagnon de votre groupe, le vôtre aussi, chacun avec le @nom de son propriétaire à côté de son nom, son niveau et sa santé. En solo, votre propre compagnon. La barre d'un compagnon à terre devient noire, avec un crâne et « À terre ». « Masquer le cadre de compagnon du jeu » ne laisse que les nôtres à l'écran. Déplaçable.  
@@ -287,7 +287,7 @@ Votre propre cadre : icône de classe, nom et points de champion en doré en hau
 *Désactivé au départ.*  
 Une petite barre verticale de six boutons sur l'écran de jeu, de A à Z. Assistant : cliquez pour un menu des types que vous possédez (banquier, marchand, chiffonnier pour la déconstruction, armurier, contrebandier) et choisissez-en un pour l'invoquer ; quel banquier, marchand, etc. est choisi dans les paramètres, sinon le premier que vous possédez. Compagnon : cliquez pour un menu des compagnons que vous possédez. Chacun montre celui que vous avez sorti, et choisir de nouveau celui-là le renvoie. Difficulté : affiche normal ou vétéran ; cliquez pour changer, quand le jeu vous le permet (seul ou en tant que chef de groupe, pas dans un donjon). Émotes : cliquez pour vos émotes favorites, de A à Z, et Toutes les émotes, qui ouvre la fenêtre Émotes du jeu ; faites-y un clic droit sur une émote et choisissez Ajouter aux favorites du panneau latéral, et un clic droit sur une favorite dans le menu pour la retirer. Rôle : affiche votre rôle de recherche de groupe ; cliquez pour en choisir un autre. Outils : cliquez pour un menu des outils que vous possédez dans Collections > Outils (comme l'Œil de l'antiquaire), de A à Z ; choisissez-en un pour l'utiliser. Les boutons nécessitent le curseur de la souris. Chaque bouton a une infobulle. Déplaçable.  
 
-## Compteur de crux
+## Suivi des cumuls: Nombre de crux sur les compétences (Arcaniste)
 
 *Désactivé au départ.*  
 Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite de chaque compétence placée qui utilise les crux, comme Fatecarver et Remedy Cascade, sur la barre de compétences du jeu et sur Barres de compétences. Vert à 3.  
@@ -304,7 +304,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 
 *Désactivé au départ.*  
 
-- **Déménage dans [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) :** avec Fury's Armory Toolset activé, Style d'armurerie tourne là-bas à la place, avec vos paramètres et apparences enregistrées repris automatiquement. Quality of Life garde sa propre copie telle qu'elle était.
+- Style d'armurerie se trouve ici, dans Quality of Life. [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) en a eu sa propre copie pendant quelques jours en décembre 2026 et ne l'a plus : si vous l'utilisiez là-bas, vos paramètres et apparences enregistrées reviennent tout seuls la première fois que les deux extensions sont activées. Tant que Fury's Armory Toolset enregistre une apparence avec chacune de ses variantes, « Enregistrer mon apparence » et ses interrupteurs sont grisés ici ; les ajouts de l'écran d'armurerie continuent de fonctionner.
 - L'armurerie du jeu enregistre votre équipement, vos compétences et vos points de champion, mais pas votre apparence. Avec ceci activé, enregistrer un archétype enregistre aussi ce que vous avez sorti : déguisement, chapeau, coiffure, peau, polymorphe, marques, ornements, personnalité, monture et familier. Votre titre, votre rôle de recherche de groupe et les styles de compétence de vos compétences placées ont leurs propres interrupteurs.
 - Charger l'archétype les remet un par un, en attendant que le jeu confirme chacun, et jamais en combat. Un familier ou une monture que vous ne pouvez pas utiliser là où vous êtes (une maison, Cyrodiil) revient quand vous arrivez ensuite là où c'est possible. Un archétype enregistré là où le jeu cache votre familier garde quand même ce familier.
 - Le titre est enregistré par son nom, donc débloquer un nouveau titre ne peut pas le changer. Une ligne de discussion dit ce qui a été enregistré ou remis, et `/fqol styles` liste ce que garde chaque archétype.
@@ -357,7 +357,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - **Avertissement plus de pierres d'âme** (son propre interrupteur) : quand une arme a besoin d'une charge et que vous n'avez aucune pierre d'âme remplie, ou que vous arrivez dans une instance avec des armes enchantées et aucune, **Plus de pierres d'âme !** clignote une seconde avec un son, et une ligne de discussion le dit.
 - Si un autre de vos addons recharge les armes, désactivez-le pour éviter les conflits.
 
-## Rappel de recherche
+## Rappels: Rappel de recherche
 
 *Désactivé au départ.*  
 
@@ -365,7 +365,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Chaque rappel s'affiche dans une petite fenêtre avec un bouton OK (« L'afficher à l'écran dans une fenêtre », activé au départ), ou comme ligne de discussion si la case est décochée. Jamais pendant un combat : il attend que le combat soit fini. À la connexion, les deux partagent une seule fenêtre. Tester l'affiche tout de suite.
 - Fury's Character Toolset a ses propres alertes de recherche et d'équitation pour tous vos personnages. Si les deux sont activés, vous recevez deux rappels.
 
-## Rappel d'équitation
+## Rappels: Rappel d'équitation
 
 *Désactivé au départ.*  
 
@@ -380,14 +380,14 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Dans un groupe complet, le jeu ne fait que masquer votre compagnon, et il réapparaît quand quelqu'un part (par exemple en cas de déconnexion), puis provoque ou frappe ce qu'il ne faut pas. Ceci le renvoie vraiment, masqué ou non, pour qu'il ne puisse pas réapparaître. Si vous arrivez pendant un combat, il attend que le combat soit fini. Il ne peut renvoyer que votre propre compagnon, pas celui des autres joueurs.
 - Quand vous partez ailleurs, le familier et le compagnon que vous aviez à votre arrivée reviennent (dès que vous êtes dans un lieu où ils sont autorisés, et hors combat). Celui que vous avez renvoyé vous-même reste absent. Les familiers attendent la fin d'un combat. Une ligne de discussion indique ce qui a été renvoyé ou rappelé.
 
-## Notifications du courrier
+## Supprimer le courrier sans demander
 
 *Désactivé au départ.*  
 
 - La suppression d'un courrier sans pièce jointe se fait aussitôt, sans la fenêtre « Supprimer ce courrier ? ». Un courrier qui contient encore des objets ou de l'or garde l'avertissement du jeu.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
-## Notifications de groupe
+## Fenêtres Quitter le groupe et Grand groupe
 
 *Désactivé au départ.*  
 
@@ -405,14 +405,14 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Quand vous rejoignez un groupe dont le chef est ailleurs, la demande « Voyager vers le chef de groupe ? » est masquée. Les groupes de la recherche de groupe utilisent le saut du jeu et ne sont pas touchés. Vous pouvez toujours voyager depuis la fenêtre de groupe.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
-## Notification des amis
+## Lignes de connexion des amis
 
 *Désactivé au départ.*  
 
 - Masque les lignes de discussion qui disent qu'un ami s'est connecté ou déconnecté. Votre liste d'amis montre toujours qui est en ligne.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
-## Confirmation d'oratoire
+## Voyage par oratoire sans demander
 
 *Désactivé au départ.*  
 
@@ -420,7 +420,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Voyager depuis la carte loin d'un oratoire coûte de l'or, donc il demande encore, sauf si vous activez « Aussi depuis la carte partout ». Avec un temps de recharge de voyage, ou pas assez d'or, la fenêtre du jeu s'affiche comme toujours.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
-## Confirmation auto
+## Taper CONFIRM pour moi
 
 *Désactivé au départ.*  
 
@@ -456,7 +456,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Rouvrez le même livre dans les 10 secondes et il reste ouvert. Les livres lus depuis la Bibliothèque du savoir ou votre sac ne sont pas touchés.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
-## Fermer les livres de style
+## Fermer les livres: Fermer les livres de style
 
 *Désactivé au départ.*  
 
@@ -582,7 +582,7 @@ Quelques paramètres du jeu lui-même que ses menus n'affichent pas : la limite 
 
 ## Paramètres, commandes et touches
 
-**Fenêtre principale :** `/fqol` ou sa touche. Les fonctions sont listées à gauche en cinq groupes (Combat, Équipement et sacs, Groupes et donjons, Entretien, Monde et jeu), chacune marquée Activé ou Désactivé ; choisissez-en une et ce qu'elle fait vient en premier, avec ses paramètres juste en dessous. Un champ de recherche trouve une fonction par n'importe quel mot de son texte, de ses paramètres ou de ses infobulles. **Aller à**, sous le champ de recherche, déplace la liste vers un groupe, et **Retour en haut** sur chaque en-tête de groupe la remonte. **Page de paramètres :** l'engrenage en haut à droite de la fenêtre, ou `/fqol settings`, ouvre les mêmes paramètres dans Réglages > Extensions > Fury's Quality of Life. Un changement dans l'un apparaît dans l'autre. En haut de cette page, les liens **Aller à** vous mènent directement à un groupe, et chaque en-tête de groupe a un lien **Retour en haut**.  
+**Fenêtre principale :** `/fqol` ou sa touche. Les fonctions sont listées à gauche en six groupes (Combat, Équipement et sacs, Groupes et donjons, Fenêtres et confirmations, Entretien, Monde et jeu), chacune marquée Activé ou Désactivé ; choisissez-en une et ce qu'elle fait vient en premier, avec ses paramètres juste en dessous. Un champ de recherche trouve une fonction par n'importe quel mot de son texte, de ses paramètres ou de ses infobulles. **Aller à**, sous le champ de recherche, déplace la liste vers un groupe, et **Retour en haut** sur chaque en-tête de groupe la remonte. **Page de paramètres :** l'engrenage en haut à droite de la fenêtre, ou `/fqol settings`, ouvre les mêmes paramètres dans Réglages > Extensions > Fury's Quality of Life. Un changement dans l'un apparaît dans l'autre. En haut de cette page, les liens **Aller à** vous mènent directement à un groupe, et chaque en-tête de groupe a un lien **Retour en haut**.  
 **Touche :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Quality of Life**, il y a des touches pour la fenêtre principale, Tout sélectionner, Verrouiller ce que je porte, Déverrouiller ce que je porte, Journal de combat activé/désactivé, Lier les pièces d'ensemble, Ouvrir tous les conteneurs, Fileter tous les poissons et Quitter le groupe. Elles démarrent sans touche.  
 
 - `/fqol` ouvrir ou fermer la fenêtre principale

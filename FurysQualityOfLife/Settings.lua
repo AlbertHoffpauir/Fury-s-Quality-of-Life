@@ -7,15 +7,18 @@ local QOL = FurysQualityOfLife
 local panel
 QOL.walkSwitches = {}
 
--- 1.0.49: the features in five groups, on this page, in the main window's menu and in the Start
--- here guide. Inside a group the boxes are sorted A to Z by the shared code. A feature that is
--- in no list lands in the last group.
+-- The features in six groups, on this page, in the main window's menu and in the Start here
+-- guide. Inside a group the boxes are sorted A to Z by the shared code. A feature that is in no
+-- list lands in the last group.
+-- 2026.12.22.02: a sixth group, "Pop-ups and prompts", for everything that answers or hides a
+-- question or a line of the game's; Loot history and Sneak auto loot are with Gear and bags.
 QOL.GROUPS = {
-    { name = GetString(SI_FURYSQUALITYOFLIFE_COMBAT), GetString(SI_FURYSQUALITYOFLIFE_COMBAT_LOG), GetString(SI_FURYSQUALITYOFLIFE_CRUX_COUNTER), GetString(SI_FURYSQUALITYOFLIFE_QUICKSLOT_PICKER), GetString(SI_FURYSQUALITYOFLIFE_RESOURCE_BARS), GetString(SI_FURYSQUALITYOFLIFE_RUN_SUMMARY), GetString(SI_FURYSQUALITYOFLIFE_SKILL_BARS), GetString(SI_FURYSQUALITYOFLIFE_STACK_TRACKER), GetString(SI_FURYSQUALITYOFLIFE_WHO_PULLED) },
-    { name = GetString(SI_FURYSQUALITYOFLIFE_GEAR_AND_BAGS), GetString(SI_FURYSQUALITYOFLIFE_ARMOR_LOCK), GetString(SI_LIBFURY_W_ARMORY_STYLE), GetString(SI_FURYSQUALITYOFLIFE_AUTO_CONFIRM), GetString(SI_FURYSQUALITYOFLIFE_CONTAINERS_2), GetString(SI_LIBFURY_W_DECONSTRUCT), GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2), GetString(SI_FURYSQUALITYOFLIFE_GEAR_CHECK), GetString(SI_FURYSQUALITYOFLIFE_REFINE_ALL), GetString(SI_FURYSQUALITYOFLIFE_STICKERBOOK_BIND) },
-    { name = GetString(SI_FURYSQUALITYOFLIFE_GROUPS_AND_DUNGEONS), GetString(SI_FURYSQUALITYOFLIFE_AUTO_INVITE), GetString(SI_FURYSQUALITYOFLIFE_CHEST_AND_HEAVY_SACK), GetString(SI_FURYSQUALITYOFLIFE_CLOUDREST_BAR_SWAP), GetString(SI_FURYSQUALITYOFLIFE_DISMISS_PETS_AND_COMPANIONS), GetString(SI_FURYSQUALITYOFLIFE_DUNGEON_A_TO_Z), GetString(SI_FURYSQUALITYOFLIFE_GF_BOX), GetString(SI_FURYSQUALITYOFLIFE_GROUP_NAMES), GetString(SI_FURYSQUALITYOFLIFE_GROUP_COMPANIONS), GetString(SI_FURYSQUALITYOFLIFE_GROUP_FRAMES), GetString(SI_FURYSQUALITYOFLIFE_GROUP_NOTIFICATIONS), GetString(SI_FURYSQUALITYOFLIFE_QUEUE_ALERT), GetString(SI_FURYSQUALITYOFLIFE_QUEST_TRACKER_IN_TRIALS), GetString(SI_FURYSQUALITYOFLIFE_STICKERBOOK_QUEUE), GetString(SI_FURYSQUALITYOFLIFE_TRAVEL_TO_GROUP_LEADER) },
-    { name = GetString(SI_FURYSQUALITYOFLIFE_UPKEEP), GetString(SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_WEAPONS), GetString(SI_FURYSQUALITYOFLIFE_AUTO_REPAIR), GetString(SI_FURYSQUALITYOFLIFE_FOOD), GetString(SI_FURYSQUALITYOFLIFE_RESEARCH_REMINDER), GetString(SI_FURYSQUALITYOFLIFE_RIDING_REMINDER) },
-    { name = GetString(SI_FURYSQUALITYOFLIFE_WORLD_AND_GAME), GetString(SI_FURYSQUALITYOFLIFE_CHAT_WINDOWS), GetString(SI_FURYSQUALITYOFLIFE_CLOSE_BOOKS), GetString(SI_FURYSQUALITYOFLIFE_CLOSE_MOTIF_BOOKS), GetString(SI_FURYSQUALITYOFLIFE_COMPANION_RAPPORT), GetString(SI_FURYSQUALITYOFLIFE_FISHING), GetString(SI_FURYSQUALITYOFLIFE_FRIENDS_NOTIFICATION), GetString(SI_FURYSQUALITYOFLIFE_HIDDEN_GAME_SETTINGS), GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS), GetString(SI_FURYSQUALITYOFLIFE_LEADS), GetString(SI_FURYSQUALITYOFLIFE_MAIL_NOTIFICATIONS), GetString(SI_FURYSQUALITYOFLIFE_SIDE_PANEL), GetString(SI_FURYSQUALITYOFLIFE_SKIP_THE_FIRST_DIALOG), GetString(SI_FURYSQUALITYOFLIFE_SNEAK_AUTO_LOOT), GetString(SI_FURYSQUALITYOFLIFE_SURVEY_MAPS), GetString(SI_FURYSQUALITYOFLIFE_TOME_CHALLENGES), GetString(SI_FURYSQUALITYOFLIFE_WAYSHRINE_CONFIRMATION) },
+    { name = GetString(SI_FURYSQUALITYOFLIFE_COMBAT), GetString(SI_FURYSQUALITYOFLIFE_COMBAT_LOG), GetString(SI_FURYSQUALITYOFLIFE_QUICKSLOT_PICKER), GetString(SI_FURYSQUALITYOFLIFE_RESOURCE_BARS), GetString(SI_FURYSQUALITYOFLIFE_RUN_SUMMARY), GetString(SI_FURYSQUALITYOFLIFE_SKILL_BARS), GetString(SI_FURYSQUALITYOFLIFE_STACK_TRACKER), GetString(SI_FURYSQUALITYOFLIFE_WHO_PULLED) },
+    { name = GetString(SI_FURYSQUALITYOFLIFE_GEAR_AND_BAGS), GetString(SI_FURYSQUALITYOFLIFE_ARMOR_LOCK), GetString(SI_LIBFURY_W_ARMORY_STYLE), GetString(SI_FURYSQUALITYOFLIFE_CONTAINERS_2), GetString(SI_LIBFURY_W_DECONSTRUCT), GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2), GetString(SI_FURYSQUALITYOFLIFE_GEAR_CHECK), GetString(SI_FURYSQUALITYOFLIFE_LOOT_HISTORY), GetString(SI_FURYSQUALITYOFLIFE_REFINE_ALL), GetString(SI_FURYSQUALITYOFLIFE_SNEAK_AUTO_LOOT), GetString(SI_FURYSQUALITYOFLIFE_STICKERBOOK_BIND) },
+    { name = GetString(SI_FURYSQUALITYOFLIFE_GROUPS_AND_DUNGEONS), GetString(SI_FURYSQUALITYOFLIFE_AUTO_INVITE), GetString(SI_FURYSQUALITYOFLIFE_CHEST_AND_HEAVY_SACK), GetString(SI_FURYSQUALITYOFLIFE_CLOUDREST_BAR_SWAP), GetString(SI_FURYSQUALITYOFLIFE_DISMISS_PETS_AND_COMPANIONS), GetString(SI_FURYSQUALITYOFLIFE_DUNGEON_A_TO_Z), GetString(SI_FURYSQUALITYOFLIFE_GF_BOX), GetString(SI_FURYSQUALITYOFLIFE_GROUP_NAMES), GetString(SI_FURYSQUALITYOFLIFE_GROUP_FRAMES), GetString(SI_FURYSQUALITYOFLIFE_QUEUE_ALERT), GetString(SI_FURYSQUALITYOFLIFE_QUEST_TRACKER_IN_TRIALS), GetString(SI_FURYSQUALITYOFLIFE_STICKERBOOK_QUEUE) },
+    { name = GetString(SI_FURYSQUALITYOFLIFE_POPUPS_AND_PROMPTS), GetString(SI_FURYSQUALITYOFLIFE_AUTO_CONFIRM), GetString(SI_FURYSQUALITYOFLIFE_CLOSE_BOOKS), GetString(SI_FURYSQUALITYOFLIFE_FRIENDS_NOTIFICATION), GetString(SI_FURYSQUALITYOFLIFE_GROUP_NOTIFICATIONS), GetString(SI_FURYSQUALITYOFLIFE_MAIL_NOTIFICATIONS), GetString(SI_FURYSQUALITYOFLIFE_SKIP_THE_FIRST_DIALOG), GetString(SI_FURYSQUALITYOFLIFE_TOME_CHALLENGES), GetString(SI_FURYSQUALITYOFLIFE_TRAVEL_TO_GROUP_LEADER), GetString(SI_FURYSQUALITYOFLIFE_WAYSHRINE_CONFIRMATION) },
+    { name = GetString(SI_FURYSQUALITYOFLIFE_UPKEEP), GetString(SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_WEAPONS), GetString(SI_FURYSQUALITYOFLIFE_AUTO_REPAIR), GetString(SI_FURYSQUALITYOFLIFE_FOOD), GetString(SI_FURYSQUALITYOFLIFE_REMINDERS) },
+    { name = GetString(SI_FURYSQUALITYOFLIFE_WORLD_AND_GAME), GetString(SI_FURYSQUALITYOFLIFE_CHAT_WINDOWS), GetString(SI_FURYSQUALITYOFLIFE_COMPANION_RAPPORT), GetString(SI_FURYSQUALITYOFLIFE_FISHING), GetString(SI_FURYSQUALITYOFLIFE_HIDDEN_GAME_SETTINGS), GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS), GetString(SI_FURYSQUALITYOFLIFE_LEADS), GetString(SI_FURYSQUALITYOFLIFE_SIDE_PANEL), GetString(SI_FURYSQUALITYOFLIFE_SURVEY_MAPS) },
 }
 
 -- Puts the features under their group headings. What comes before the first feature stays on top;
@@ -116,9 +119,15 @@ local function BackToTopLinks()
 end
 
 -- One on/off switch bound to a saved field.
--- 2026.12.16.05: an Armory style switch is greyed out while Fury's Armory Toolset has taken it over
+-- An Armory style switch is greyed out while an older Fury's Armory Toolset still runs its own copy
 local function Moved(option)
     option.disabled = function() return QOL.ArmoryMoved() end
+    return option
+end
+
+-- 2026.12.22.02: the look switches also rest while Fury's Armory Toolset keeps a look per variation
+local function LookRests(option)
+    option.disabled = function() return QOL.ArmoryMoved() or QOL.ArmoryLooksElsewhere() end
     return option
 end
 
@@ -719,7 +728,7 @@ function QOL.InitSettings()
           setFunc = function(value) QOL.SV().barTimerLook = value; QOL.RefreshActionBars() end,
           default = "current" },
 
-        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_GROUP_FRAMES), state = On("groupFrames") },
+        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_GROUP_FRAMES), state = On("groupFrames", "groupCompanions") },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_OUR_OWN_GROUP_FRAMES_TANKS_FIRST) },
         Switch("groupFrames", GetString(SI_FURYSQUALITYOFLIFE_GROUP_FRAMES), GetString(SI_FURYSQUALITYOFLIFE_SHOWS_OUR_GROUP_FRAMES_ON_THE), QOL.RefreshGroupFrames),
@@ -730,7 +739,8 @@ function QOL.InitSettings()
         Switch("groupFade", GetString(SI_FURYSQUALITYOFLIFE_FADE_MEMBERS_OUT_OF_RANGE), GetString(SI_FURYSQUALITYOFLIFE_A_MEMBER_OUT_OF_SUPPORT_RANGE), QOL.RefreshGroupFrames),
         Switch("groupDeathSound", GetString(SI_FURYSQUALITYOFLIFE_DEATH_SOUND), GetString(SI_FURYSQUALITYOFLIFE_PLAYS_A_SOUND_WHEN_A_GROUP), QOL.RefreshGroupFrames),
 
-        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_GROUP_COMPANIONS), state = On("groupCompanions") },
+        -- 2026.12.22.02: Group companions is part of this box (it was a box of its own)
+        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_GROUP_COMPANIONS), sub = true },
         Switch("groupCompanions", GetString(SI_FURYSQUALITYOFLIFE_GROUP_COMPANIONS),
             GetString(SI_FURYSQUALITYOFLIFE_SHOWS_EVERY_COMPANION_IN_YOUR_GROUP), QOL.RefreshGroupFrames),
         Switch("companionHideGame", GetString(SI_FURYSQUALITYOFLIFE_HIDE_THE_GAME_S_COMPANION_FRAME_2),
@@ -755,16 +765,15 @@ function QOL.InitSettings()
         QOL.AssistantSetting("ragpicker", GetString(SI_FURYSQUALITYOFLIFE_RAGPICKER)),
         QOL.AssistantSetting("smuggler", GetString(SI_FURYSQUALITYOFLIFE_SMUGGLER)),
 
-        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_CRUX_COUNTER), state = On("cruxCounter") },
-        Switch("cruxCounter", GetString(SI_FURYSQUALITYOFLIFE_CRUX_COUNTER),
-            GetString(SI_FURYSQUALITYOFLIFE_FOR_ARCANISTS_PUTS_THE_NUMBER_OF_2),
-            function() QOL.RefreshCrux(); QOL.RefreshActionBars() end),
-
-        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_STACK_TRACKER), state = On("stackCrux", "stackBA", "stackMW", "stackGF", "stackFS", "stackFI") },
+        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_STACK_TRACKER), state = On("stackCrux", "stackBA", "stackMW", "stackGF", "stackFS", "stackFI", "cruxCounter") },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_A_SMALL_ROW_FOR_EACH_CLASS_STACK) },
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_WHAT_IT_SHOWS), sub = true },
         Switch("stackCrux", GetString(SI_FURYSQUALITYOFLIFE_CRUX_ARCANIST), GetString(SI_FURYSQUALITYOFLIFE_A_ROW_OF_3_BOXES_FOR), QOL.RefreshStacks),
+        -- 2026.12.22.02: the Crux counter is part of this box (it was a box of its own)
+        Switch("cruxCounter", GetString(SI_FURYSQUALITYOFLIFE_CRUX_COUNTER),
+            GetString(SI_FURYSQUALITYOFLIFE_FOR_ARCANISTS_PUTS_THE_NUMBER_OF_2),
+            function() QOL.RefreshCrux(); QOL.RefreshActionBars() end),
         Switch("stackBA", GetString(SI_FURYSQUALITYOFLIFE_BOUND_ARMAMENTS_SORCERER), GetString(SI_FURYSQUALITYOFLIFE_A_ROW_OF_4_BOXES_FOR), QOL.RefreshStacks),
         Switch("stackMW", GetString(SI_FURYSQUALITYOFLIFE_MOLTEN_WHIP_DRAGONKNIGHT), GetString(SI_FURYSQUALITYOFLIFE_A_ROW_OF_3_BOXES_FOR_2), QOL.RefreshStacks),
         Switch("stackGF", GetString(SI_FURYSQUALITYOFLIFE_GRIM_FOCUS_NIGHTBLADE), GetString(SI_FURYSQUALITYOFLIFE_A_ROW_OF_BOXES_FOR_YOUR), QOL.RefreshStacks),
@@ -801,29 +810,28 @@ function QOL.InitSettings()
           default = 100 },
 
         { type = "header", name = GetString(SI_LIBFURY_W_ARMORY_STYLE), state = function() return not QOL.ArmoryMoved() and On("armoryStyle", "armoryLoaded", "armoryShowLook", "armoryLock", "armorySort", "armoryNames")() end },
-        -- 2026.12.16.05: moving to Fury's Armory Toolset; while that is on, the switches here are greyed out
+        -- 2026.12.22.02: Armory style lives here only. A note shows in the two cases a switch is greyed out.
         { type = "description",
           text = function()
-              if QOL.ArmoryMoved() then
-                  return GetString(SI_FURYSQUALITYOFLIFE_MOVED_TO_FURY_S_ARMORY_TOOLSET)
-              end
-              return GetString(SI_FURYSQUALITYOFLIFE_MOVING_TO_FURY_S_ARMORY_TOOLSET_2)
+              if QOL.ArmoryMoved() then return GetString(SI_FURYSQUALITYOFLIFE_ARMORY_OLD_TOOLSET) end
+              if QOL.ArmoryLooksElsewhere() then return GetString(SI_FURYSQUALITYOFLIFE_ARMORY_LOOK_RESTS) end
+              return ""
           end },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_THE_GAMES_ARMORY_SAVES_YOUR_GEAR_SKILLS) },
-        Moved(Switch("armoryStyle", GetString(SI_FURYSQUALITYOFLIFE_SAVE_MY_LOOK_WITH_ARMORY_BUILDS),
+        LookRests(Switch("armoryStyle", GetString(SI_FURYSQUALITYOFLIFE_SAVE_MY_LOOK_WITH_ARMORY_BUILDS),
             GetString(SI_FURYSQUALITYOFLIFE_SAVING_AN_ARMORY_BUILD_ALSO_SAVES), QOL.RefreshArmory)),
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_WHAT_IT_SAVES), sub = true },
-        Moved(Switch("armoryTitle", GetString(SI_FURYSQUALITYOFLIFE_THE_TITLE_TOO),
+        LookRests(Switch("armoryTitle", GetString(SI_FURYSQUALITYOFLIFE_THE_TITLE_TOO),
             GetString(SI_FURYSQUALITYOFLIFE_ONLY_MATTERS_WHEN_SAVE_MY_LOOK))),
-        Moved(Switch("armoryRole", GetString(SI_FURYSQUALITYOFLIFE_THE_GROUP_FINDER_ROLE_TOO),
+        LookRests(Switch("armoryRole", GetString(SI_FURYSQUALITYOFLIFE_THE_GROUP_FINDER_ROLE_TOO),
             GetString(SI_FURYSQUALITYOFLIFE_ONLY_MATTERS_WHEN_SAVE_MY_LOOK_2))),
-        Moved(Switch("armorySkillStyles", GetString(SI_LIBFURY_W_SKILL_STYLES_TOO),
+        LookRests(Switch("armorySkillStyles", GetString(SI_LIBFURY_W_SKILL_STYLES_TOO),
             GetString(SI_FURYSQUALITYOFLIFE_ONLY_MATTERS_WHEN_SAVE_MY_LOOK_3))),
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_ON_THE_ARMORY_SCREEN), sub = true },
         Moved(Switch("armoryLoaded", GetString(SI_FURYSQUALITYOFLIFE_CURRENT_BUILD_ON_THE_ARMORY_SCREEN),
             GetString(SI_FURYSQUALITYOFLIFE_SHOWS_CURRENT_BUILD_WITH_THE_ICON), QOL.RefreshArmory)),
-        Moved(Switch("armoryShowLook", GetString(SI_FURYSQUALITYOFLIFE_SHOW_THE_SAVED_LOOK_ON_THE_2),
+        LookRests(Switch("armoryShowLook", GetString(SI_FURYSQUALITYOFLIFE_SHOW_THE_SAVED_LOOK_ON_THE_2),
             GetString(SI_FURYSQUALITYOFLIFE_SMALL_ICONS_AT_THE_RIGHT_OF), QOL.RefreshArmory)),
         Moved(Switch("armoryLock", GetString(SI_FURYSQUALITYOFLIFE_LOCK_BUTTON_FOR_ARMORY_BUILDS),
             GetString(SI_FURYSQUALITYOFLIFE_ADDS_A_LOCK_NEXT_TO_THE), QOL.RefreshArmory)),
@@ -896,7 +904,9 @@ function QOL.InitSettings()
           func = function() QOL.NoFoodAlert() end },
         QOL.Theme.ChatLines("food"),
 
-        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_RESEARCH_REMINDER), state = On("researchRemind") },
+        -- 2026.12.22.02: one box for both reminders (they were two boxes)
+        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_REMINDERS), state = On("researchRemind", "ridingRemind") },
+        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_RESEARCH_REMINDER), sub = true },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_TELLS_YOU_WHEN_THIS_CHARACTER_HAS_AN) },
         Switch("researchRemind", GetString(SI_FURYSQUALITYOFLIFE_REMIND_ME_ABOUT_EMPTY_RESEARCH_SLOTS),
@@ -910,9 +920,8 @@ function QOL.InitSettings()
         { type = "button", name = GetString(SI_FURYSQUALITYOFLIFE_TRY_IT),
           tooltip = GetString(SI_FURYSQUALITYOFLIFE_SHOWS_THE_REMINDER_NOW_WITH_WHAT),
           func = function() QOL.TryResearchReminder() end },
-        QOL.Theme.ChatLines("reminders", GetString(SI_FURYSQUALITYOFLIFE_SHARED_BY_THE_RESEARCH_AND_RIDING)),
 
-        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_RIDING_REMINDER), state = On("ridingRemind") },
+        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_RIDING_REMINDER), sub = true },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_TELLS_YOU_WHEN_THIS_CHARACTER_CAN_TAKE) },
         Switch("ridingRemind", GetString(SI_FURYSQUALITYOFLIFE_REMIND_ME_WHEN_A_RIDING_LESSON),
@@ -1024,7 +1033,7 @@ function QOL.InitSettings()
           text = GetString(SI_FURYSQUALITYOFLIFE_DELETING_A_MAIL_WITH_NOTHING_ATTACHED_2) },
         Switch("mailNoAsk", GetString(SI_FURYSQUALITYOFLIFE_DELETE_EMPTY_MAIL_WITHOUT_ASKING),
             GetString(SI_FURYSQUALITYOFLIFE_DELETES_A_MAIL_WITH_NOTHING_ATTACHED), QOL.RefreshPopups),
-        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THIS) },
+        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_GROUP_NOTIFICATIONS), state = On("leaveNoAsk", "largeNoAsk", "largeHideLine") },
         { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_LEAVE_GROUP),
@@ -1042,21 +1051,21 @@ function QOL.InitSettings()
             GetString(SI_FURYSQUALITYOFLIFE_SENDS_THE_INVITE_AT_ONCE_WITHOUT), QOL.RefreshPopups),
         Switch("largeHideLine", GetString(SI_FURYSQUALITYOFLIFE_HIDE_THE_LARGE_GROUP_AND_SMALL),
             GetString(SI_FURYSQUALITYOFLIFE_HIDES_YOUR_GROUP_IS_NOW_A), QOL.RefreshChatLines),
-        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THIS) },
+        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_TRAVEL_TO_GROUP_LEADER), state = On("leaderNoPrompt") },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_WHEN_YOU_JOIN_A_GROUP_WHOSE_2) },
         Switch("leaderNoPrompt", GetString(SI_FURYSQUALITYOFLIFE_NO_TRAVEL_TO_GROUP_LEADER_PROMPT),
             GetString(SI_FURYSQUALITYOFLIFE_HIDES_THE_GAME_S_TRAVEL_TO), QOL.RefreshLeaderPrompt),
-        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THIS) },
+        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_FRIENDS_NOTIFICATION), state = On("friendLines") },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_HIDES_THE_CHAT_LINES_THAT_SAY) },
         Switch("friendLines", GetString(SI_FURYSQUALITYOFLIFE_HIDE_FRIEND_ONLINE_AND_OFFLINE_LINES),
             GetString(SI_FURYSQUALITYOFLIFE_HIDES_THE_CHAT_LINES_HAS_LOGGED), QOL.RefreshChatLines),
-        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THIS) },
+        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_WAYSHRINE_CONFIRMATION), state = On("wayshrineNoAsk") },
         { type = "description",
@@ -1067,21 +1076,21 @@ function QOL.InitSettings()
             GetString(SI_FURYSQUALITYOFLIFE_TRAVEL_FROM_THE_MAP_AWAY_FROM_2), QOL.RefreshPopups)
             o.disabled = function() return not QOL.SV().wayshrineNoAsk end
             return o end)(),
-        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THIS) },
+        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_AUTO_CONFIRM), state = On("lockedConfirm") },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_WHEN_YOU_IMPROVE_RETRAIT_OR_ENCHANT_2) },
         Switch("lockedConfirm", GetString(SI_FURYSQUALITYOFLIFE_TYPE_CONFIRM_FOR_ME),
             GetString(SI_FURYSQUALITYOFLIFE_FILLS_IN_CONFIRM_IN_THE_GAME), QOL.RefreshPopups),
-        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THIS) },
+        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_SNEAK_AUTO_LOOT), state = On("stolenSneak") },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_WHILE_YOU_ARE_HIDDEN_CROUCHED_WITH_2) },
         Switch("stolenSneak", GetString(SI_FURYSQUALITYOFLIFE_TAKE_STOLEN_ITEMS_WHILE_HIDDEN),
             GetString(SI_FURYSQUALITYOFLIFE_TURNS_THE_GAME_S_AUTO_LOOT), QOL.RefreshStolenLoot),
-        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THIS) },
+        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
         -- 2026.12.13.10: Auto invite window (AutoInvite.lua; the work is LibFury's)
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_AUTO_INVITE), state = On("autoInvite") },
@@ -1391,14 +1400,14 @@ function QOL.InitSettings()
         { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_GF_KEYS), text = GetString(SI_FURYSQUALITYOFLIFE_GF_KEYS_NOTE) },
         { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
-        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_CLOSE_BOOKS), state = On("booksClose") },
+        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_CLOSE_BOOKS), state = On("booksClose", "motifBooksClose") },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_BOOKS_NOTES_AND_LETTERS_YOU_OPEN_2) },
         Switch("booksClose", GetString(SI_FURYSQUALITYOFLIFE_CLOSE_BOOKS_AT_ONCE),
             GetString(SI_FURYSQUALITYOFLIFE_CLOSES_BOOKS_NOTES_AND_LETTERS_YOU), QOL.RefreshBooks),
-        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THIS) },
 
-        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_CLOSE_MOTIF_BOOKS), state = On("motifBooksClose") },
+        -- 2026.12.22.02: Close motif books is part of this box (it was a box of its own)
+        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_CLOSE_MOTIF_BOOKS), sub = true },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_WHEN_YOU_LEARN_A_CRAFTING_MOTIF_2) },
         Switch("motifBooksClose", GetString(SI_FURYSQUALITYOFLIFE_CLOSE_MOTIF_BOOKS_AT_ONCE),
@@ -1461,7 +1470,7 @@ function QOL.InitSettings()
         { type = "button", name = GetString(SI_FURYSQUALITYOFLIFE_OPEN_THEM_NOW),
           tooltip = GetString(SI_FURYSQUALITYOFLIFE_OPENS_THE_TICKED_BONUS_CONTAINERS_IN),
           func = function() QOL.OpenBonusNow() end },
-        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THIS) },
+        { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS), text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
         -- 2026.12.18.08: Albert's ask; writ ids as WritWorthy lists them (credited on the ESOUI page only)
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2), state = On("destroyWrits") },
@@ -1617,7 +1626,7 @@ function QOL.InitSettings()
             break
         end
     end
-    options = Boxes(Grouped(options))   -- 1.0.49: in five groups
+    options = Boxes(Grouped(options))   -- in six groups
     QOL.Theme.MoreOptions(options)
     LAM:RegisterOptionControls("FurysQualityOfLife_Settings", options)
     QOL.Theme.StylePanel(panel)   -- 1.0.17: glyph and Prose Antique title

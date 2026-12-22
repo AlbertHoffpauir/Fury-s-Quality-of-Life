@@ -1,5 +1,5 @@
 -- Fury's Quality of Life - Stickerbook queue (2026.12.08.18)
--- Idea from Dungeon Queue 4 Stickerbook by tim99, votan and Antisenil (credited in the settings,
+-- Idea from Dungeon Queue 4 Stickerbook by tim99, votan and Antisenil (credited in the
 -- README and ESOUI page). Our own code.
 --
 -- A drop-down next to the filter of the Dungeon Finder's dungeon list. Tick one or more lists

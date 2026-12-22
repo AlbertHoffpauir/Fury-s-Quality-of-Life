@@ -1,5 +1,5 @@
 -- Fury's Quality of Life - combat log
--- Idea from Easy Stalking by muh (credited in the settings, README and ESOUI page). Our own code.
+-- Idea from Easy Stalking by muh (credited in the README and on the ESOUI page). Our own code.
 --
 -- The game's own encounter log (the /encounterlog command) writes every hit, heal and buff of a
 -- fight to Documents\Elder Scrolls Online\live\Logs\Encounter.log, for tools such as Combat

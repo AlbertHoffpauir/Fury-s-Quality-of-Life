@@ -1,5 +1,5 @@
 -- Fury's Quality of Life - auto charge weapons with soul gems
--- Idea from Auto Recharge (and repair) by XanDDemoX and Baertram (credited in the settings,
+-- Idea from Auto Recharge (and repair) by XanDDemoX and Baertram (credited in the
 -- README and ESOUI page). Our own code.
 --
 -- When an enchanted weapon you have on (front bar or back bar) drops to the charge you pick

@@ -45,8 +45,8 @@ local function Also(group, ...)
     return Text(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_WALK_ALSO), MAIN, GetString(group), Names(...)))
 end
 
--- Every feature that has a switch, split into on and off. Armory style is left out once Fury's
--- Armory Toolset has taken it over.
+-- Every feature that has a switch, split into on and off. Armory style is left out while an older
+-- Fury's Armory Toolset still runs its own copy.
 local function OnAndOff()
     local on, off = {}, {}
     local armory = GetString(SI_LIBFURY_W_ARMORY_STYLE)
@@ -177,7 +177,7 @@ local function StepBars()
     end
     -- The Crux counter is an Arcanist's: the other classes don't see it here.
     if class == ARCANIST then
-        controls[#controls + 1] = W("cruxCounter", GetString(SI_FURYSQUALITYOFLIFE_CRUX_COUNTER_ARCANIST))
+        controls[#controls + 1] = W("cruxCounter", GetString(SI_FURYSQUALITYOFLIFE_CRUX_COUNTER))
     end
     controls[#controls + 1] = W("quickPicker", GetString(SI_FURYSQUALITYOFLIFE_QUICKSLOT_PICKER_CLICK_A_BOX_TO))
     controls[#controls + 1] = Text(GetString(SI_FURYSQUALITYOFLIFE_WALK_BARS_NEXT))
