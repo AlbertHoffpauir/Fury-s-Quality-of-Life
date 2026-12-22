@@ -295,7 +295,7 @@ local function Make()
     moveBox:SetAnchor(TOPLEFT, body, TOPLEFT, -4, -4)
     moveBox:SetAnchor(BOTTOMRIGHT, body, BOTTOMRIGHT, 4, 4)
     hud = QOL.Theme.Hud(PREFIX, moveBox)
-    QOL.Theme.Tip(win, GetString(FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_BOTH))
+    QOL.Theme.Tip(win, GetString(SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_BOTH))
     -- Only on the game screen (with or without the mouse cursor), never in menus.
     local fragment = ZO_HUDFadeSceneFragment:New(win)
     HUD_SCENE:AddFragment(fragment)

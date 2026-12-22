@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.13
+- Text ids now start with SI_ like the game's own (thanks to Baertram). Nothing you see changes. Needs LibFury 2026.12.21.30.
+
 ## 2026.12.21.12
 - The research and riding reminders name Fury's Character Toolset (its new name; it was Fury's Character Tracker).
 

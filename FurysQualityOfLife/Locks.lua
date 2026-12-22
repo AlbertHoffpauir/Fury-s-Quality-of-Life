@@ -21,18 +21,18 @@ end
 function QOL.LockWorn()
     local n = SetWornLocked(true)
     if n == 0 then
-        QOL.Msg(GetString(FURYSQUALITYOFLIFE_EVERYTHING_YOU_ARE_WEARING_IS_ALREADY))
+        QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_EVERYTHING_YOU_ARE_WEARING_IS_ALREADY))
     else
-        QOL.Msg(n == 1 and GetString(FURYSQUALITYOFLIFE_LOCKED_1_ITEM_YOU_ARE_WEARING) or zo_strformat(GetString(FURYSQUALITYOFLIFE_LOCKED_N_ITEMS_YOU_ARE_WEARING), tostring(n)))
+        QOL.Msg(n == 1 and GetString(SI_FURYSQUALITYOFLIFE_LOCKED_1_ITEM_YOU_ARE_WEARING) or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_LOCKED_N_ITEMS_YOU_ARE_WEARING), tostring(n)))
     end
 end
 
 function QOL.UnlockWorn()
     local n = SetWornLocked(false)
     if n == 0 then
-        QOL.Msg(GetString(FURYSQUALITYOFLIFE_NOTHING_YOU_ARE_WEARING_IS_LOCKED))
+        QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_NOTHING_YOU_ARE_WEARING_IS_LOCKED))
     else
-        QOL.Msg(n == 1 and GetString(FURYSQUALITYOFLIFE_UNLOCKED_1_ITEM_YOU_ARE_WEARING) or zo_strformat(GetString(FURYSQUALITYOFLIFE_UNLOCKED_N_ITEMS_YOU_ARE_WEARING), tostring(n)))
+        QOL.Msg(n == 1 and GetString(SI_FURYSQUALITYOFLIFE_UNLOCKED_1_ITEM_YOU_ARE_WEARING) or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_UNLOCKED_N_ITEMS_YOU_ARE_WEARING), tostring(n)))
     end
 end
 
@@ -61,11 +61,11 @@ local function Build()
     holder:SetDimensions(172, 62)
     holder:SetAnchor(TOPLEFT, ZO_CharacterEquipmentSlotsBackupMain, BOTTOMLEFT, 0, 14)
     holder:SetHidden(true)
-    lockButton = MakeButton("FurysQualityOfLife_LockWorn", GetString(FURYSQUALITYOFLIFE_LOCK_WORN_GEAR), QOL.LockWorn,
-        GetString(FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_PUTS))
+    lockButton = MakeButton("FurysQualityOfLife_LockWorn", GetString(SI_FURYSQUALITYOFLIFE_LOCK_WORN_GEAR), QOL.LockWorn,
+        GetString(SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_PUTS))
     lockButton:SetAnchor(TOPLEFT, holder, TOPLEFT, 0, 0)
-    unlockButton = MakeButton("FurysQualityOfLife_UnlockWorn", GetString(FURYSQUALITYOFLIFE_UNLOCK_WORN_GEAR), QOL.UnlockWorn,
-        GetString(FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_TAKES))
+    unlockButton = MakeButton("FurysQualityOfLife_UnlockWorn", GetString(SI_FURYSQUALITYOFLIFE_UNLOCK_WORN_GEAR), QOL.UnlockWorn,
+        GetString(SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_TAKES))
     unlockButton:SetAnchor(TOPLEFT, lockButton, BOTTOMLEFT, 0, 6)
     fragment = ZO_SimpleSceneFragment:New(holder)
 end

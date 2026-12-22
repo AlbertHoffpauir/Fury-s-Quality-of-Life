@@ -104,12 +104,12 @@ local function Finish()
     run = nil
     local text
     if r.want then
-        text = zo_strformat(GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_ON), r.done)
+        text = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_ON), r.done)
     else
-        text = zo_strformat(GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_OFF), r.done)
+        text = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_OFF), r.done)
     end
     if r.failed > 0 then
-        text = text .. " " .. zo_strformat(GetString(FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED), r.failed, r.firstError)
+        text = text .. " " .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED), r.failed, r.firstError)
     end
     QOL.Msg(text)
 end
