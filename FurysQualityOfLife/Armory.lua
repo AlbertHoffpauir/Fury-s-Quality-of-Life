@@ -36,7 +36,8 @@ end
 -- its way: two addons using collectibles at the same moment undo each other.
 function QOL.ArmoryLooksElsewhere()
     local fa = FurysArmory
-    return fa ~= nil and fa.LookOn ~= nil and fa.LookOn() == true
+    -- its saved settings are not there yet while this addon loads first: then nothing is on
+    return fa ~= nil and fa.LookOn ~= nil and fa.SV ~= nil and fa.SV() ~= nil and fa.LookOn() == true
 end
 
 local OFF = {}
@@ -926,7 +927,7 @@ local function MakeNameLink()
         -- 2026.12.22.02: with Fury's Armory Toolset on, armory slots hold bases, so it names them
         local fa = FurysArmory
         local text
-        if fa ~= nil and fa.SuggestBuildName ~= nil and fa.IsOn ~= nil and fa.IsOn() then
+        if fa ~= nil and fa.SuggestBuildName ~= nil and fa.SV() ~= nil and fa.IsOn() then
             text = fa.SuggestBuildName(buildData:GetBuildIndex())
         else
             text = QOL.SuggestBuildName(buildData:GetBuildIndex())

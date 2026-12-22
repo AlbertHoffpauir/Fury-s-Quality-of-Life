@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.22.03
+- Fixed an error at login when Fury's Armory Toolset loads after this addon (2026.12.22.02).
+
 ## 2026.12.22.02
 - Armory style lives here and nowhere else. Fury's Armory Toolset no longer has its own copy, so you don't need that addon for it. If you used Armory style there, your settings and saved looks come back by themselves the first time both addons are on, with one pop-up.
 - With Fury's Armory Toolset on and saving a look with each variation, "Save my look" and its switches here are greyed out so the two don't undo each other. The armory screen extras (Current build, lock, Sort, Suggest a name) keep working.
