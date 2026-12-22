@@ -118,7 +118,7 @@ En haut des paramètres (ou `/fqol move`) : chaque fenêtre de Quality of Life q
 - **Objets d'ensemble :** l'équipement qui appartient à un ensemble d'objets.
 - **Pièces d'ensemble pas encore collectionnées :** gardées à l'écart même quand les objets d'ensemble sont autorisés, pour que vous puissiez d'abord les lier.
 - **Équipement avec un trait encore à rechercher** sur ce personnage.
-- **Équipement fabriqué :** l'équipement créé par un joueur. Les glyphes ne sont pas concernés.
+- **Équipement et glyphes fabriqués :** l'équipement et les glyphes créés par un joueur, les glyphes faits pour une commande restent donc jusqu'à ce que vous les rendiez.
 - **Équipement dans un archétype d'armurerie.**
 - **Meilleure qualité à sélectionner :** les objets meilleurs que celle-ci sont laissés de côté. Elle commence à Supérieur (bleu). Les armures et armes, les bijoux et les glyphes ont chacun la leur ; les bijoux et les glyphes suivent les armures et armes tant que vous ne les réglez pas.
 

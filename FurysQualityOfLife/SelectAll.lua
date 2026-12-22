@@ -142,7 +142,10 @@ local function LeftOutBecause(bag, slot)
     local isGlyph = GLYPH_TYPES[GetItemType(bag, slot)] == true
     if SaverProtects(bag, slot, isGlyph) then return "saver" end
 
-    if not isGlyph then
+    if isGlyph then
+        -- 2026.12.22.01: glyphs made by a player (writ glyphs) stay out too, like crafted gear
+        if not sv.takeCrafted and IsItemLinkCrafted(GetItemLink(bag, slot)) then return "crafted" end
+    else
         local link = GetItemLink(bag, slot)
         if GetItemLinkSetInfo(link, false) then
             if not sv.takeUncollected and IsItemLinkSetCollectionPiece(link)

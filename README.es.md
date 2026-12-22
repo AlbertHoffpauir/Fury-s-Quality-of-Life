@@ -118,7 +118,7 @@ Arriba en los ajustes (o `/fqol move`): todas las ventanas de Quality of Life qu
 - **Objetos de conjunto:** equipo que pertenece a un conjunto de objetos.
 - **Piezas de conjunto que aún no has coleccionado:** se dejan fuera aunque se permitan los objetos de conjunto, para que puedas ligarlas primero.
 - **Equipo con un rasgo que aún puedes investigar** con este personaje.
-- **Equipo fabricado:** equipo hecho por un jugador. Los glifos no se ven afectados.
+- **Equipo y glifos fabricados:** equipo y glifos hechos por un jugador, así los glifos hechos para un encargo se quedan hasta que los entregues.
 - **Equipo de un arquetipo de armería.**
 - **Mejor calidad que seleccionar:** los objetos mejores que esta se dejan fuera. Empieza en Superior (azul). Armaduras y armas, joyería y glifos tienen cada uno la suya; joyería y glifos siguen a armaduras y armas hasta que los ajustes.
 

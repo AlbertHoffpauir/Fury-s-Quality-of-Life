@@ -69,7 +69,7 @@ A **Select all** button next to the big item slot puts every item of the list yo
 
 - **Everything starts turned off.**  The addon does nothing until you turn a feature on.
 - **It only selects.**  Nothing is deconstructed until you press the game's own Deconstruct key, and the game still asks you to confirm.
-- **Careful to begin with.**  Set items, gear you can still research, crafted gear, Armory gear and anything better than Superior (blue) are left out until you allow them.
+- **Careful to begin with.**  Set items, gear you can still research, crafted gear and glyphs, Armory gear and anything better than Superior (blue) are left out until you allow them.
 - **Locks are respected.**  Items you locked in the game are never selected. Neither are items FCO ItemSaver or Item Saver protect, if you use one of them.
 
 ### Placing windows: Move my windows
@@ -116,7 +116,7 @@ At the top of the settings (or `/fqol move`): every Quality of Life window you h
 - **Set items:** gear that belongs to an item set.
 - **Set pieces you have not collected yet:** kept out even when set items are allowed, so you can bind them first.
 - **Gear with a trait you can still research** on this character.
-- **Crafted gear:** gear made by a player. Glyphs are not affected.
+- **Crafted gear and glyphs:** gear and glyphs made by a player, so glyphs made for a writ stay until you hand them in.
 - **Gear in an Armory build.**
 - **Best quality to pick up:** items better than this are left out. It starts at Superior (blue). Armor and weapons, jewelry and glyphs each have their own; jewelry and glyphs follow armor and weapons until you set them.
 
@@ -132,7 +132,7 @@ At the top of the settings (or `/fqol move`): every Quality of Life window you h
 
 - When you open a deconstruct screen that is ticked, everything Select all would pick from your bag is deconstructed for you, a batch at a time, and a chat line says what went.
 - A pop-up asks first, listing each item by name with its type, trait and set. Hover one for its tooltip, untick any you want to keep (you can turn the pop-up off). It has its own best quality, Fine (green) to begin with, and never goes above Select all's.
-- Crafted gear is always left out (its own check), so items made for a writ survive. **Also deconstruct from my bank** (off) adds your bank.
+- Crafted gear and glyphs are always left out (its own check), so items made for a writ survive. **Also deconstruct from my bank** (off) adds your bank.
 - It waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, and your bag has room. Each check can be turned off. A writ for that craft always goes first: while it still has items to make, it waits at the station until they are made. When a check stops it, a red "didn't run" chat line says which. Every visit ends with a line saying whether it ran.
 
 ## Refine all

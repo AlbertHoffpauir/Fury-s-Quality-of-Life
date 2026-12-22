@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.22.01
+- Select all leaves out glyphs made by a player, like crafted gear, so glyphs made for a writ stay until you hand them in. The switch is now called "Crafted gear and glyphs" (thanks to Voracity).
+
 ## 2026.12.21.14
 - House lights switches music boxes the right way round: on plays the music, off stops it (it was backwards).
 

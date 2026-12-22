@@ -118,7 +118,7 @@ Oben in den Einstellungen (oder `/fqol move`): Jedes Quality-of-Life-Fenster, da
 - **Set-Ausrüstung:** Ausrüstung, die zu einem Gegenstandsset gehört.
 - **Setteile, die du noch nicht gesammelt hast:** bleiben außen vor, auch wenn Set-Gegenstände erlaubt sind, damit du sie zuerst binden kannst.
 - **Ausrüstung mit einer Eigenschaft, die du** mit diesem Charakter **noch analysieren kannst**.
-- **Hergestellte Ausrüstung:** von einem Spieler hergestellte Ausrüstung. Glyphen sind nicht betroffen.
+- **Hergestellte Ausrüstung und Glyphen:** von einem Spieler hergestellte Ausrüstung und Glyphen, damit Glyphen für einen Schrieb bleiben, bis du sie abgibst.
 - **Ausrüstung in einer Arsenal-Zusammenstellung.**
 - **Höchste Qualität zum Auswählen:** Gegenstände über dieser Qualität bleiben außen vor. Sie beginnt bei Überragend (blau). Rüstung und Waffen, Schmuck und Glyphen haben jeweils ihre eigene; Schmuck und Glyphen folgen Rüstung und Waffen, bis du sie einstellst.
 
