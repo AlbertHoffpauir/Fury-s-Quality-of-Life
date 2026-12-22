@@ -474,6 +474,11 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - **Ouvrir les conteneurs bonus dès leur arrivée** (son propre interrupteur) : Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty et Zenithar's Delightful Parcels s'ouvrent environ une seconde après leur arrivée dans votre sac, hors combat, chacun avec sa propre case. Nécessite le jeu en anglais.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
+## Commande d'artisanat
+
+Une fenêtre qui lit une commande d'artisanat publiée par le bot Fury's Crafting sur Discord et place ses pièces dans la file de Dolgubon's Lazy Set Crafter. Copiez toute la commande dans Discord et collez-la dans la fenêtre avec Ctrl+V. Chaque pièce s'affiche comme un lien d'objet avec son trait, son glyphe et son style (ou ce qui ne va pas). Ajouter les place toutes dans la file de Lazy Set Crafter ; fabriquez-les aux ateliers comme d'habitude. Les pièces au style « au choix de l'artisan » utilisent le choix de style libre de Lazy Set Crafter. Nécessite Dolgubon's Lazy Set Crafter.  
+Ouvrez-la avec `/fcraftorder`, le bouton de son encadré de réglages ou une touche.
+
 ## Détruire les commandes d'événement
 
 *Désactivé au départ.*  
@@ -603,6 +608,7 @@ Quelques paramètres du jeu lui-même que ses menus n'affichent pas : la limite 
 - `/fqol surveys` afficher ou masquer la liste Cartes de repérage
 - `/fqol leads` ouvrir ou fermer la fenêtre Pistes
 - `/fautoinvite` ouvrir ou fermer la fenêtre Invitation auto (`/fautoinvite on`, `/fautoinvite off`)
+- `/fcraftorder` ouvrir ou fermer la fenêtre Commande d'artisanat
 - `/fqol pledges` les engagements des Indomptables d'aujourd'hui et de demain
 - `/fqol stickerdebug` lister ce que File Stickerbook trouve pour chaque donjon
 - `/fqol armorycheck` dire pourquoi chaque archétype d'armurerie correspond ou non à ce que vous portez

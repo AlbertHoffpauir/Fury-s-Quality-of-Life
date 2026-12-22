@@ -474,6 +474,11 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 - **ボーナス箱を入手時に開ける**（専用のスイッチ）: Crow-Touched Clockwork Coffer、Mirri's Hidden Treasure Bag、Pelinal's Boon Box、Toxin Satchel、Wet Gunny Sack、Zenithar's Bounty、Zenithar's Delightful Parcel は、バッグに入ってから約1秒後、戦闘外で開けます。それぞれに専用のチェックがあります。ゲームが英語である必要があります。
 - ほかのアドオンでこれをオンにしている場合は、そちらをオフにして、どれか1つだけが行うようにしてください。
 
+## クラフト注文
+
+DiscordでFury's Craftingボットが投稿したクラフト注文を読み取り、その装備をDolgubon's Lazy Set Crafterのキューに入れるウィンドウです。Discordで注文全体をコピーし、Ctrl+Vでウィンドウに貼り付けると、各装備が特性、グリフ、スタイル付きのアイテムリンク（または問題点）で表示されます。追加ですべてLazy Set Crafterのキューに入ります。いつも通りクラフト台で作成してください。「職人にお任せ」スタイルの装備はLazy Set Crafterの自由スタイル選択を使います。Dolgubon's Lazy Set Crafterが必要です。  
+`/fcraftorder`、設定ボックスのボタン、またはキーで開きます。
+
 ## イベント依頼を破壊
 
 *最初はオフです。*  
@@ -603,6 +608,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 - `/fqol surveys` 調査報告一覧の表示/非表示
 - `/fqol leads` 手掛かりウィンドウを開閉します
 - `/fautoinvite` 自動招待ウィンドウを開閉します（`/fautoinvite on`、`/fautoinvite off`）
+- `/fcraftorder` クラフト注文ウィンドウを開閉します
 - `/fqol pledges` 今日と明日のアンドーンテッドの誓い
 - `/fqol stickerdebug` ステッカーブックキューが各ダンジョンについて見つけたものを一覧にします
 - `/fqol armorycheck` 各武装ビルドが今着ているものと合う理由、合わない理由を表示します

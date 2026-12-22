@@ -474,6 +474,11 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - **Abrir recipientes de bonificación al llegar** (su propio interruptor): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty y Zenithar's Delightful Parcels se abren aproximadamente un segundo después de llegar a tu bolsa, fuera de combate, cada uno con su propia casilla. Necesita el juego en inglés.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
+## Pedido de artesanía
+
+Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting en Discord y pone sus piezas en la cola de Dolgubon's Lazy Set Crafter. Copia el pedido entero en Discord y pégalo en la ventana con Ctrl+V. Cada pieza se muestra como un enlace de objeto con su rasgo, glifo y estilo (o lo que le pasa). Añadir las pone todas en la cola de Lazy Set Crafter; fabrícalas en las estaciones como siempre. Las piezas con el estilo «a elección del artesano» usan la elección libre de estilo de Lazy Set Crafter. Necesita Dolgubon's Lazy Set Crafter.  
+Ábrela con `/fcraftorder`, el botón de su cuadro de ajustes o una tecla.
+
 ## Destruir encargos de evento
 
 *Empieza desactivado.*  
@@ -603,6 +608,7 @@ Algunos ajustes propios del juego que sus menús no muestran: el límite de foto
 - `/fqol surveys` mostrar u ocultar la lista de Mapas de prospección
 - `/fqol leads` abrir o cerrar la ventana de Pistas
 - `/fautoinvite` abrir o cerrar la ventana de Invitación automática (`/fautoinvite on`, `/fautoinvite off`)
+- `/fcraftorder` abrir o cerrar la ventana Pedido de artesanía
 - `/fqol pledges` las promesas de los Intrépidos de hoy y de mañana
 - `/fqol stickerdebug` listar lo que encuentra la Cola de Stickerbook para cada mazmorra
 - `/fqol armorycheck` decir por qué cada arquetipo de armería coincide o no con lo que llevas

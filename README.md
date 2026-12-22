@@ -472,6 +472,11 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - **Open bonus containers as they land** (its own switch): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty and Zenithar's Delightful Parcels open about a second after they land in your bag, out of combat, each with its own tick. Needs the game in English.
 - If any other addons have this turned on, turn it off there so only one of them does it.
 
+## Crafting order
+
+A window that reads a crafting order posted by the Fury's Crafting bot on Discord and puts its pieces in Dolgubon's Lazy Set Crafter's queue. Copy the whole order in Discord, paste it in the window with Ctrl+V, and each piece shows as an item link with its trait, glyph and style (or what is wrong with it). Add puts them all in Lazy Set Crafter's queue; craft them at the stations as usual. Pieces in the crafter's choice style use Lazy Set Crafter's free style choice. Needs Dolgubon's Lazy Set Crafter.  
+Open it with `/fcraftorder`, the button in its settings box, or a key you can bind.
+
 ## Destroy event writs
 
 *Starts turned off.*  
@@ -602,6 +607,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 - `/fqol surveys` show or hide the Survey maps list
 - `/fqol leads` open or close the Leads window
 - `/fautoinvite` open or close the Auto invite window (`/fautoinvite on`, `/fautoinvite off`)
+- `/fcraftorder` open or close the Crafting order window
 - `/fqol pledges` today's and tomorrow's Undaunted pledges
 - `/fqol stickerdebug` list what the Stickerbook queue finds for each dungeon
 - `/fqol armorycheck` say why each armory build does or doesn't match what you have on

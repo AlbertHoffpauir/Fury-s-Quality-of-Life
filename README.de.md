@@ -474,6 +474,11 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - **Bonusbehälter beim Erhalt öffnen** (eigener Schalter): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty und Zenithar's Delightful Parcels öffnen sich etwa eine Sekunde, nachdem sie in deinem Inventar landen, außerhalb des Kampfes, jeder mit eigenem Haken. Braucht das Spiel auf Englisch.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
+## Handwerksauftrag
+
+Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord liest und seine Teile in die Warteschlange von Dolgubon's Lazy Set Crafter legt. Kopiere den ganzen Auftrag in Discord und füge ihn mit Strg+V in das Fenster ein. Jedes Teil erscheint als Gegenstandslink mit Eigenschaft, Glyphe und Stil (oder was nicht stimmt). Hinzufügen legt alle in die Warteschlange von Lazy Set Crafter; stelle sie wie gewohnt an den Stationen her. Teile mit dem Stil „Wahl des Handwerkers“ nutzen die freie Stilwahl von Lazy Set Crafter. Braucht Dolgubon's Lazy Set Crafter.  
+Öffne es mit `/fcraftorder`, dem Knopf in seinem Einstellungsfeld oder einer Taste.
+
 ## Event-Schriebe zerstören
 
 *Startet ausgeschaltet.*  
@@ -603,6 +608,7 @@ Ein paar der eigenen Einstellungen des Spiels, die seine Menüs nicht zeigen: di
 - `/fqol surveys` zeigt oder verbirgt die Liste der Fundberichte
 - `/fqol leads` öffnet oder schließt das Spuren-Fenster
 - `/fautoinvite` öffnet oder schließt das Fenster Auto-Einladung (`/fautoinvite on`, `/fautoinvite off`)
+- `/fcraftorder` öffnet oder schließt das Fenster Handwerksauftrag
 - `/fqol pledges` die heutigen und morgigen Gelöbnisse der Unerschrockenen
 - `/fqol stickerdebug` listet auf, was die Stickerbuch-Warteschlange für jedes Verlies findet
 - `/fqol armorycheck` sagt, warum jede Arsenal-Zusammenstellung zu dem passt, was du trägst, oder nicht

@@ -474,6 +474,11 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 - **奖励容器到手即开**（单独的开关）：Crow-Touched Clockwork Coffers、Mirri's Hidden Treasure Bags、Pelinal's Boon Boxes、Toxin Satchels、Wet Gunny Sacks、Zenithar's Bounty 和 Zenithar's Delightful Parcels 在进入背包约一秒后、非战斗状态下打开，每种各有自己的勾选框。需要英文游戏客户端。
 - 如果其他插件也开启了这个功能，请在那里关闭，让只有一个插件来做这件事。
 
+## 制作订单
+
+一个窗口，读取 Fury's Crafting 机器人在 Discord 上发布的制作订单，并把其中的装备放入 Dolgubon's Lazy Set Crafter 的队列。在 Discord 中复制整个订单，用 Ctrl+V 粘贴到窗口中，每件装备会显示为带有特性、雕文和风格的物品链接（或说明问题）。点击添加会把它们全部放入 Lazy Set Crafter 的队列；照常在制作台上制作。风格为“由工匠决定”的装备使用 Lazy Set Crafter 的自由风格选择。需要 Dolgubon's Lazy Set Crafter。  
+用 `/fcraftorder`、设置框中的按钮或按键打开。
+
 ## 摧毁活动委托
 
 *一开始是关闭的。*  
@@ -603,6 +608,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 - `/fqol surveys` 显示或隐藏调查地图列表
 - `/fqol leads` 打开或关闭线索窗口
 - `/fautoinvite` 打开或关闭自动邀请窗口（`/fautoinvite on`、`/fautoinvite off`）
+- `/fcraftorder` 打开或关闭制作订单窗口
 - `/fqol pledges` 今天和明天的无畏者誓约
 - `/fqol stickerdebug` 列出贴纸簿排队为每个地下城找到的内容
 - `/fqol armorycheck` 说明每个军械库方案为什么与你身上的装备相符或不相符

@@ -46,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.22.03"
+QOL.version = "2026.12.22.04"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -741,6 +741,11 @@ local START_SECTIONS = {
           GetString(SI_FURYSQUALITYOFLIFE_OPEN_BONUS_CONTAINERS_AS_THEY_LAND),
           GetString(SI_FURYSQUALITYOFLIFE_ONLY_OUT_OF_COMBAT_WHEN_YOU),
       } },
+    { box = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER),
+      lines = {
+          GetString(SI_FURYSQUALITYOFLIFE_CRAFT_DESC),
+          GetString(SI_FURYSQUALITYOFLIFE_CRAFT_GUIDE_2),
+      } },
     { box = GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2),
       lines = {
           GetString(SI_FURYSQUALITYOFLIFE_A_BUTTON_ON_THE_INVENTORY_SCREEN_2),
@@ -866,6 +871,7 @@ local function Help()
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_LEADS_OPEN_OR_CLOSE_THE))
     Say(GetString(SI_FURYSQUALITYOFLIFE_RUN_HELP))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FAUTOINVITE_OPEN_OR_CLOSE_THE_AUTO))
+    Say(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_SLASH))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_PLEDGES_TODAY_S_AND_TOMORROW))
     QOL.Theme.SlashHelp("/fqol", "move")   -- 2026.12.21.08 (one-product review, B2): the shared "move" line
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_HELP_THIS_LIST))
@@ -924,6 +930,8 @@ local function Slash(args)
         QOL.FoodDebug()
     elseif cmd == "sackdebug" then
         QOL.SackDebug()
+    elseif cmd == "craftorder" then
+        QOL.ToggleCraftOrder()
     elseif cmd == "lastrun" then
         QOL.ToggleRunSummary()
     elseif cmd == "rundebug" then
@@ -1029,6 +1037,7 @@ local function OnAddOnLoaded(_, name)
     -- 2026.12.13.11: a game that was only reloaded (not restarted) after the update has not read
     -- AutoInvite.lua yet; skip it then instead of stopping here (settings below must still load).
     QOL.InitAutoInvite()   -- 2026.12.13.10
+    QOL.InitCraftOrder()   -- 2026.12.22.04
     -- 2026.12.14.14: ideas from Kyzderp's Derps
     QOL.InitQuestTracker()
     QOL.InitRapport()

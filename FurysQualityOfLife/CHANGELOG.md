@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.22.04
+- New: Crafting order (Gear and bags). Paste a crafting order from the Fury's Crafting Discord bot into its window and add every piece to Dolgubon's Lazy Set Crafter's queue with one press. Each piece shows as an item link with its trait, glyph and style first. `/fcraftorder` or a key opens it.
+
 ## 2026.12.22.03
 - Fixed an error at login when Fury's Armory Toolset loads after this addon (2026.12.22.02).
 
