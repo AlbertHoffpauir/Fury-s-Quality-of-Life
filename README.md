@@ -12,7 +12,7 @@ Get it from [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLife.
 
 
 
-**AI disclosure:** This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and direction. I test every release in game on my own characters before it goes up, and I maintain it. Please report any problem in the comments.  
+**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game on my own characters before it goes up, and I maintain it.  
 
 **Credits**
 
