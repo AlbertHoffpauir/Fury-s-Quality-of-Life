@@ -58,6 +58,11 @@ local function States(furnitureId)
         -- a state named like the game's On or Off decides; otherwise (Lit/Extinguished, Turned Up/
         -- Turned Down) Albert's lightsdebug showed the lit state is always state 0 (2026.12.19.14)
         if IsWord(names[1], onWords) or IsWord(names[0], offWords) then return 1, 0 end
+        -- 2026.12.21.14: a first state named like the second with a bit in front is the off one
+        -- (music box: Inactive/Active; in German Inaktiv/Aktiv), so it plays when switched on.
+        if #names[0] > #names[1] and names[1] ~= "" and string.sub(names[0], -#names[1]) == names[1] then
+            return 1, 0
+        end
         return 0, 1
     end
     -- 2026.12.19.17: three or more states. A light with one off state and several on stages that

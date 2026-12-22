@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.21.14
+- House lights switches music boxes the right way round: on plays the music, off stops it (it was backwards).
+
 ## 2026.12.21.13
 - Text ids now start with SI_ like the game's own (thanks to Baertram). Nothing you see changes. Needs LibFury 2026.12.21.30.
 
