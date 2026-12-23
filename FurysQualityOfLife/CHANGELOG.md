@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.02
+- House editor: the window is wider, so the version in the title bar and the Layout tab's boxes no longer run into each other. The chosen shape is named next to More shapes instead of greying its button.
+
 ## 2026.12.23.01
 - House editor, round 2. Easier to use, and it does more of the work.
 - New first tab, How do I: the six common jobs, each with the few steps it takes and a button that goes there. Every tab says in one sentence what it is for.

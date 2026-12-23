@@ -22,7 +22,8 @@ if not HE.Marks then
 end
 
 local NAME = QOL.name .. "HouseEditor"
-local W, H = 600, 770
+local W, H = 740, 770
+local COL, BOX = 350, 150      -- Layout tab: a column's width, and where its box starts
 local PAGE_TOP = 150
 local TABS = { "how", "item", "group", "layout", "helpers", "backups" }
 local ROWS = 60             -- group rows shown in the list
@@ -643,7 +644,7 @@ FillLayout = function(rescan)
     local tab = win.tabs.layout
     local o = Opt()
     local bags = o.use == "bags"
-    for kind, button in pairs(tab.patterns) do button:SetEnabled(kind ~= o.pattern) end
+    tab.chosen:SetText(zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_CHOSEN), G(PATTERN_NAMES[o.pattern])))
     local more = Choice((function()
         local list = { { id = "", label = G(SI_FURYSQUALITYOFLIFE_HE_MORE) } }
         for _, kind in ipairs(HE.MORE) do list[#list + 1] = { id = kind, label = G(PATTERN_NAMES[kind]) } end
@@ -681,9 +682,9 @@ FillLayout = function(rescan)
         if show then
             if pair.wide and col == 1 then col, line = 0, line + 1 end
             pair.label:ClearAnchors()
-            pair.label:SetAnchor(TOPLEFT, tab.control, TOPLEFT, col * 290, 112 + line * 36 + 4)
+            pair.label:SetAnchor(TOPLEFT, tab.control, TOPLEFT, col * COL, 112 + line * 36 + 4)
             control:ClearAnchors()
-            control:SetAnchor(TOPLEFT, tab.control, TOPLEFT, col * 290 + 120, 112 + line * 36)
+            control:SetAnchor(TOPLEFT, tab.control, TOPLEFT, col * COL + BOX, 112 + line * 36)
             if pair.wide or col == 1 then col, line = 0, line + 1 else col = 1 end
         end
     end
@@ -705,7 +706,7 @@ local function MakeLayoutTab(tab)
     for i, kind in ipairs(HE.PATTERNS) do
         local button = Btn(NAME .. "Pat" .. kind, p, G(PATTERN_NAMES[kind]), G(SI_FURYSQUALITYOFLIFE_HE_PATTERN_TIP),
             function() o.pattern = kind; FillLayout() end)
-        button:SetWidth(108)
+        button:SetWidth(136)
         tab.patterns[kind] = button
         controls[#controls + 1] = button
         if #controls == 5 or i == #HE.PATTERNS then
@@ -715,6 +716,8 @@ local function MakeLayoutTab(tab)
     end
     tab.more = T.DropDown(NAME .. "PatMore", p)
     tab.more:SetAnchor(TOPLEFT, p, TOPLEFT, 0, row * 34)
+    tab.chosen = Label(NAME .. "PatChosen", p, T.FONT_BOLD, T.VIOLET)
+    tab.chosen:SetAnchor(LEFT, tab.more, RIGHT, 16, 0)
     -- the option boxes (FillLayout shows the ones the pattern needs)
     tab.pairs, tab.drops = {}, {}
     tab.order = { "use", "find", "kind", "count", "perRow", "gap", "checker", "shape", "layers", "door", "radius", "rise", "height",
@@ -762,7 +765,7 @@ local function MakeLayoutTab(tab)
             pair.control = T.DropDown(NAME .. "OptD" .. key, p)
             tab.drops[key] = pair.control
         end
-        pair.wide = key == "kind"
+        pair.wide = key == "kind" or key == "use" or key == "place" or key == "order"
         tab.pairs[key] = pair
     end
     tab.says = Label(NAME .. "Says", p, T.FONT_BODY, T.TEXT)

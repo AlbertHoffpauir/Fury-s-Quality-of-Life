@@ -2562,5 +2562,6 @@ SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_UP = "Éditeur de maison : monter",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_DOWN = "Éditeur de maison : descendre",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_LEFT = "Éditeur de maison : tourner à gauche",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_RIGHT = "Éditeur de maison : tourner à droite",
+SI_FURYSQUALITYOFLIFE_HE_CHOSEN = "Choisi : <<1>>",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

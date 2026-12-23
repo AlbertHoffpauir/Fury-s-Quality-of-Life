@@ -2562,5 +2562,6 @@ SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_UP = "Редактор дома: подв�
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_DOWN = "Редактор дома: подвинуть вниз",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_LEFT = "Редактор дома: повернуть влево",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_RIGHT = "Редактор дома: повернуть вправо",
+SI_FURYSQUALITYOFLIFE_HE_CHOSEN = "Выбрано: <<1>>",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

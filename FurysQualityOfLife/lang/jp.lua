@@ -2562,5 +2562,6 @@ SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_UP = "ハウスエディター：上へ微
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_DOWN = "ハウスエディター：下へ微調整",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_LEFT = "ハウスエディター：左に回す",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_RIGHT = "ハウスエディター：右に回す",
+SI_FURYSQUALITYOFLIFE_HE_CHOSEN = "選択中：<<1>>",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

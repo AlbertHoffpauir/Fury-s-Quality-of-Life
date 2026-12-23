@@ -2571,5 +2571,6 @@ SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_UP = "House editor: nudge up",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_DOWN = "House editor: nudge down",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_LEFT = "House editor: turn left",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_RIGHT = "House editor: turn right",
+SI_FURYSQUALITYOFLIFE_HE_CHOSEN = "Chosen: <<1>>",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end
