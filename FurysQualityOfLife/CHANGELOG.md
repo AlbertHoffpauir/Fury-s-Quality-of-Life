@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.07
+- Survey maps: the backpack is only read again when a slot with a survey report or treasure map changes, not for every looted, crafted, sold or mailed item. Its crosshair check no longer makes a new table every frame.
+
 ## 2026.12.23.06
 - Open all and the bonus-container opener never take stolen items for you, and Auto fillet no longer empties a loot window you open while it runs.
 - Bind when looted leaves pieces alone that you take from a mail or a trade. Bound, they could never be sold or handed on.
