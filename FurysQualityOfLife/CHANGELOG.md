@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.10
+- Crafting order: a long order scrolls now. Its pieces ran over the Add and Clear buttons and out of the window, and the piece list under Accepted orders could do the same.
+- Crafting order: the missing pieces pop-up names up to 20 pieces and counts the rest, and a mail list written with nothing to attach stays within the length the game takes.
+
 ## 2026.12.23.09
 - Crafting order: a second tab, Accepted orders. Add keeps every order you take, so you can fill several at once. Each shows how many of its pieces are done (in your backpack or already mailed), and a click lists them.
 - Crafting order: right-click an accepted order to mail it. The name, a list of the pieces and the finished pieces themselves (6 a mail, as many as the game takes) are filled in for you; you press Send, and the next mail fills in after it. The tip can go on the first mail as COD. The menu also marks an order done, puts it in Lazy Set Crafter's queue again or removes it.

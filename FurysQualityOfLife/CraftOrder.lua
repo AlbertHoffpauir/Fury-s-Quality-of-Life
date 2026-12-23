@@ -27,6 +27,7 @@ local QOL = FurysQualityOfLife
 local NAME = QOL.name .. "CraftOrder"
 local SCENE = "FurysQualityOfLifeCraftOrder"
 local W, H = 760, 740
+local MAX_MISSING = 20   -- pieces the "Missing pieces" pop-up names
 
 local win
 local pieces = {}     -- read from the box: { text, link, problem }
@@ -219,6 +220,7 @@ local function Refresh()
     for _, piece in ipairs(pieces) do lines[#lines + 1] = Line(piece) end
     win.who:SetText(found and who or "")
     win.list:SetText(table.concat(lines, "\n"))
+    ZO_Scroll_ResetToTop(win.list.scroll)
     local n = Count()
     win.add:SetText(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ADD), n))
     T.FitButton(win.add)
@@ -435,10 +437,20 @@ function FillMail(order, asCOD)
         end)
     else
         -- nothing found to attach: the list of what belongs in the mail, for adding by hand
+        -- (a mail holds MAIL_MAX_BODY_CHARACTERS; room is kept for the "still to come" line)
+        body = ""
         for i, link in ipairs(order.links) do
-            if not order.sent[i] then lines[#lines + 1] = (#lines + 1) .. ". " .. PieceWords(link) end
+            local line = not order.sent[i] and (#lines + 1) .. ". " .. PieceWords(link) .. "\n"
+            if line and #body + #line <= MAIL_MAX_BODY_CHARACTERS - 100 then
+                lines[#lines + 1] = line
+                body = body .. line
+            elseif line then
+                break
+            end
         end
-        body = table.concat(lines, "\n")
+        if #lines < left then
+            body = body .. "\n" .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_LEFT), left - #lines)
+        end
         QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NOTHING_TO_ATTACH), order.name))
     end
     if refused > 0 then QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_REFUSED), refused)) end
@@ -470,6 +482,24 @@ local function Label(name, parent, font, color)
     local label = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
     label:SetFont(QOL.Theme.Font(font))
     label:SetColor(color:UnpackRGBA())
+    return label
+end
+
+-- A list of pieces with links to click. An order can have 30 pieces and more, so it scrolls.
+-- The caller anchors .scroll.
+local function PieceList(name, page, font)
+    local T = QOL.Theme
+    local scroll = WINDOW_MANAGER:CreateControlFromVirtual(name .. "Scroll", page, "ZO_ScrollContainer")
+    local child = scroll:GetNamedChild("ScrollChild")
+    local label = Label(name, child, font, T.TEXT)
+    label:SetAnchor(TOPLEFT, child, TOPLEFT, 0, 0)
+    label:SetWidth(W - 64)   -- leaves room for the scroll bar
+    label:SetMouseEnabled(true)
+    label:SetLinkEnabled(true)
+    label:SetHandler("OnLinkMouseUp", function(_, _, link, button)
+        ZO_LinkHandler_OnLinkMouseUp(link, button, label)
+    end)
+    label.scroll = scroll
     return label
 end
 
@@ -546,6 +576,7 @@ end
 local function Pick(order)
     win.picked = order
     ShowOrders()
+    ZO_Scroll_ResetToTop(win.pieces.scroll)
 end
 
 -- Marks an order done. Pieces that are neither mailed nor in the backpack are named first
@@ -569,6 +600,11 @@ local function MarkDone(order)
     if #lines == 0 then
         Close()
         return
+    end
+    if #lines > MAX_MISSING then   -- the pop-up must fit on the screen
+        local more = #lines - MAX_MISSING
+        for i = #lines, MAX_MISSING + 1, -1 do lines[i] = nil end
+        lines[#lines + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_HE_AND_MORE), more)
     end
     QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MISSING),
         zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MISSING_TEXT), order.name) .. "\n\n" .. table.concat(lines, "\n"),
@@ -747,14 +783,9 @@ local function MakeOrdersPage(page)
     win.empty:SetAnchor(TOPRIGHT, page, TOPRIGHT, -6, 74)
     win.piecesHead = Label(NAME .. "PiecesHead", page, T.FONT_BODY, T.WARN)
     win.piecesHead:SetAnchor(TOPLEFT, scroll, BOTTOMLEFT, 6, 10)
-    win.pieces = Label(NAME .. "Pieces", page, T.FONT_SMALL, T.TEXT)
-    win.pieces:SetAnchor(TOPLEFT, win.piecesHead, BOTTOMLEFT, 0, 6)
-    win.pieces:SetWidth(W - 52)
-    win.pieces:SetMouseEnabled(true)
-    win.pieces:SetLinkEnabled(true)
-    win.pieces:SetHandler("OnLinkMouseUp", function(_, _, link, button)
-        ZO_LinkHandler_OnLinkMouseUp(link, button, win.pieces)
-    end)
+    win.pieces = PieceList(NAME .. "Pieces", page, T.FONT_SMALL)
+    win.pieces.scroll:SetAnchor(TOPLEFT, win.piecesHead, BOTTOMLEFT, 0, 6)
+    win.pieces.scroll:SetAnchor(BOTTOMRIGHT, page, BOTTOMRIGHT, 0, 0)
 end
 
 ------------------------------------------------------------------------------
@@ -826,14 +857,9 @@ local function MakeNewPage(page)
     win.who:SetAnchor(TOPLEFT, boxBg, BOTTOMLEFT, 4, 12)
     win.who:SetAnchor(TOPRIGHT, boxBg, BOTTOMRIGHT, -4, 12)
 
-    win.list = Label(NAME .. "List", page, T.FONT_BODY, T.TEXT)
-    win.list:SetAnchor(TOPLEFT, win.who, BOTTOMLEFT, 0, 10)
-    win.list:SetAnchor(TOPRIGHT, win.who, BOTTOMRIGHT, 0, 10)
-    win.list:SetMouseEnabled(true)
-    win.list:SetLinkEnabled(true)
-    win.list:SetHandler("OnLinkMouseUp", function(_, _, link, button)
-        ZO_LinkHandler_OnLinkMouseUp(link, button, win.list)
-    end)
+    win.list = PieceList(NAME .. "List", page, T.FONT_BODY)
+    win.list.scroll:SetAnchor(TOPLEFT, win.who, BOTTOMLEFT, 0, 10)
+    win.list.scroll:SetAnchor(BOTTOMRIGHT, page, BOTTOMRIGHT, 0, -46)   -- ends above the buttons
 
     win.add = T.Button(NAME .. "Add", page, zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ADD), 0), Add,
         GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ADD_TIP))
