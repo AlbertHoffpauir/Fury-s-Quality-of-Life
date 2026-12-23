@@ -476,7 +476,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ## クラフト注文
 
-DiscordでFury's Craftingボットが投稿したクラフト注文を読み取り、その装備をDolgubon's Lazy Set Crafterのキューに入れるウィンドウです。Discordで注文全体をコピーし、Ctrl+Vでウィンドウに貼り付けると、各装備が特性、グリフ、スタイル付きのアイテムリンク（または問題点）で表示されます。追加ですべてLazy Set Crafterのキューに入ります。いつも通りクラフト台で作成してください。「職人にお任せ」スタイルの装備はLazy Set Crafterの自由スタイル選択を使います。Dolgubon's Lazy Set Crafterが必要です。  
+DiscordでFury's Craftingボットが投稿したクラフト注文を読み取り、その装備をDolgubon's Lazy Set Crafterのキューに入れるウィンドウです。Discordで注文全体をコピーし、Ctrl+Vでウィンドウに貼り付けると、各装備が特性、グリフ、スタイル付きのアイテムリンク（または問題点）で表示されます。追加ですべてLazy Set Crafterのキューに入ります。いつも通りクラフト台で作成してください。「職人にお任せ」スタイルの装備はLazy Set Crafterの自由スタイル選択を使います。Dolgubon's Lazy Set Crafterが必要です。「受けた注文」には受けた注文がすべて残ります。右クリックで、完成した装備をメールで送る（1通に6個まで自動で添付、送信は自分で押します）、完了にする、一覧から消すことができます。  
 `/fcraftorder`、設定ボックスのボタン、またはキーで開きます。
 
 ## イベント依頼を破壊

@@ -46,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.23.08"
+QOL.version = "2026.12.23.09"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -58,6 +58,9 @@ end
 -- Everything a new install starts with. Every switch is off; the "take" switches are extra
 -- kinds of items Select all may pick up, so off is the careful choice.
 local defaults = {
+    -- Crafting order (CraftOrder.lua): the Accepted orders list's view and sorting; the orders are craftOrders
+    craftView = "open", craftSort = "time", craftDown = true,
+
     welcomed = false,          -- the one-time welcome line was shown
 
     -- Select all: the button shows on every deconstruct screen (crafting stations, enchanting

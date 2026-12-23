@@ -476,7 +476,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 
 ## Handwerksauftrag
 
-Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord liest und seine Teile in die Warteschlange von Dolgubon's Lazy Set Crafter legt. Kopiere den ganzen Auftrag in Discord und füge ihn mit Strg+V in das Fenster ein. Jedes Teil erscheint als Gegenstandslink mit Eigenschaft, Glyphe und Stil (oder was nicht stimmt). Hinzufügen legt alle in die Warteschlange von Lazy Set Crafter; stelle sie wie gewohnt an den Stationen her. Teile mit dem Stil „Wahl des Handwerkers“ nutzen die freie Stilwahl von Lazy Set Crafter. Braucht Dolgubon's Lazy Set Crafter.  
+Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord liest und seine Teile in die Warteschlange von Dolgubon's Lazy Set Crafter legt. Kopiere den ganzen Auftrag in Discord und füge ihn mit Strg+V in das Fenster ein. Jedes Teil erscheint als Gegenstandslink mit Eigenschaft, Glyphe und Stil (oder was nicht stimmt). Hinzufügen legt alle in die Warteschlange von Lazy Set Crafter; stelle sie wie gewohnt an den Stationen her. Teile mit dem Stil „Wahl des Handwerkers“ nutzen die freie Stilwahl von Lazy Set Crafter. Braucht Dolgubon's Lazy Set Crafter. Angenommene Aufträge merkt sich jeden Auftrag: Rechtsklick verschickt seine fertigen Teile (sie werden für dich angehängt, 6 pro Brief; du drückst Senden), markiert ihn als erledigt oder entfernt ihn.  
 Öffne es mit `/fcraftorder`, dem Knopf in seinem Einstellungsfeld oder einer Taste.
 
 ## Event-Schriebe zerstören

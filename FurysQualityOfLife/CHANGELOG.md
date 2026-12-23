@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.09
+- Crafting order: a second tab, Accepted orders. Add keeps every order you take, so you can fill several at once. Each shows how many of its pieces are done (in your backpack or already mailed), and a click lists them.
+- Crafting order: right-click an accepted order to mail it. The name, a list of the pieces and the finished pieces themselves (6 a mail, as many as the game takes) are filled in for you; you press Send, and the next mail fills in after it. The tip can go on the first mail as COD. The menu also marks an order done, puts it in Lazy Set Crafter's queue again or removes it.
+- Crafting order: marking an order done names the pieces that were not mailed and are not in your backpack, and says which of them are in your bank. You can still mark it done.
+
 ## 2026.12.23.08
 - Run scorecard: "Open this fight's report" is a button now, so you can see at once that it can be clicked.
 

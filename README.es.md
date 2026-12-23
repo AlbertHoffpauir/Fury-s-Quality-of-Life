@@ -476,7 +476,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 ## Pedido de artesanía
 
-Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting en Discord y pone sus piezas en la cola de Dolgubon's Lazy Set Crafter. Copia el pedido entero en Discord y pégalo en la ventana con Ctrl+V. Cada pieza se muestra como un enlace de objeto con su rasgo, glifo y estilo (o lo que le pasa). Añadir las pone todas en la cola de Lazy Set Crafter; fabrícalas en las estaciones como siempre. Las piezas con el estilo «a elección del artesano» usan la elección libre de estilo de Lazy Set Crafter. Necesita Dolgubon's Lazy Set Crafter.  
+Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting en Discord y pone sus piezas en la cola de Dolgubon's Lazy Set Crafter. Copia el pedido entero en Discord y pégalo en la ventana con Ctrl+V. Cada pieza se muestra como un enlace de objeto con su rasgo, glifo y estilo (o lo que le pasa). Añadir las pone todas en la cola de Lazy Set Crafter; fabrícalas en las estaciones como siempre. Las piezas con el estilo «a elección del artesano» usan la elección libre de estilo de Lazy Set Crafter. Necesita Dolgubon's Lazy Set Crafter. Pedidos aceptados guarda cada pedido: haz clic derecho en uno para enviar sus piezas terminadas (se adjuntan por ti, 6 por correo; tú pulsas Enviar), marcarlo como terminado o quitarlo.  
 Ábrela con `/fcraftorder`, el botón de su cuadro de ajustes o una tecla.
 
 ## Destruir encargos de evento

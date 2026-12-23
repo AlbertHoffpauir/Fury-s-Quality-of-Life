@@ -476,7 +476,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 
 ## Commande d'artisanat
 
-Une fenêtre qui lit une commande d'artisanat publiée par le bot Fury's Crafting sur Discord et place ses pièces dans la file de Dolgubon's Lazy Set Crafter. Copiez toute la commande dans Discord et collez-la dans la fenêtre avec Ctrl+V. Chaque pièce s'affiche comme un lien d'objet avec son trait, son glyphe et son style (ou ce qui ne va pas). Ajouter les place toutes dans la file de Lazy Set Crafter ; fabriquez-les aux ateliers comme d'habitude. Les pièces au style « au choix de l'artisan » utilisent le choix de style libre de Lazy Set Crafter. Nécessite Dolgubon's Lazy Set Crafter.  
+Une fenêtre qui lit une commande d'artisanat publiée par le bot Fury's Crafting sur Discord et place ses pièces dans la file de Dolgubon's Lazy Set Crafter. Copiez toute la commande dans Discord et collez-la dans la fenêtre avec Ctrl+V. Chaque pièce s'affiche comme un lien d'objet avec son trait, son glyphe et son style (ou ce qui ne va pas). Ajouter les place toutes dans la file de Lazy Set Crafter ; fabriquez-les aux ateliers comme d'habitude. Les pièces au style « au choix de l'artisan » utilisent le choix de style libre de Lazy Set Crafter. Nécessite Dolgubon's Lazy Set Crafter. Commandes acceptées garde chaque commande : clic droit pour envoyer ses pièces finies (jointes pour vous, 6 par courrier ; vous appuyez sur Envoyer), la marquer comme terminée ou la retirer.  
 Ouvrez-la avec `/fcraftorder`, le bouton de son encadré de réglages ou une touche.
 
 ## Détruire les commandes d'événement

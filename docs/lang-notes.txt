@@ -2239,3 +2239,7 @@ SI_FURYSQUALITYOFLIFE_ARMORY_BACK	Pop-up, once | wraps, blank lines between para
 SI_FURYSQUALITYOFLIFE_POPUPS_AND_PROMPTS	Settings group heading, main window menu, Jump to link | ~24 chars | the sixth group: features that answer or hide a game question or line
 SI_FURYSQUALITYOFLIFE_REMINDERS	Settings box name | ~24 chars | box holding the Research and Riding reminders
 SI_FURYSQUALITYOFLIFE_LOOT_GUIDE_2	Main window > Loot history page | wraps | what its switches do, how to move it
+SI_FURYSQUALITYOFLIFE_CRAFT_TAB_ORDERS	Crafting order window, second tab | ~34 chars | <<1>> = how many are open
+SI_FURYSQUALITYOFLIFE_CRAFT_COL_FOR	Crafting order window, column heads (CRAFT_COL_*) | ~12 chars | whom the order is for
+SI_FURYSQUALITYOFLIFE_CRAFT_READY	Crafting order window, Status column (READY, PART_SENT, MAKING, DONE) | ~16 chars
+SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_IN_THIS	Mail body, first line (goes to another player) | followed by a numbered list of items

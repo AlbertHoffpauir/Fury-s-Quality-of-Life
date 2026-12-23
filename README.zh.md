@@ -476,7 +476,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ## 制作订单
 
-一个窗口，读取 Fury's Crafting 机器人在 Discord 上发布的制作订单，并把其中的装备放入 Dolgubon's Lazy Set Crafter 的队列。在 Discord 中复制整个订单，用 Ctrl+V 粘贴到窗口中，每件装备会显示为带有特性、雕文和风格的物品链接（或说明问题）。点击添加会把它们全部放入 Lazy Set Crafter 的队列；照常在制作台上制作。风格为“由工匠决定”的装备使用 Lazy Set Crafter 的自由风格选择。需要 Dolgubon's Lazy Set Crafter。  
+一个窗口，读取 Fury's Crafting 机器人在 Discord 上发布的制作订单，并把其中的装备放入 Dolgubon's Lazy Set Crafter 的队列。在 Discord 中复制整个订单，用 Ctrl+V 粘贴到窗口中，每件装备会显示为带有特性、雕文和风格的物品链接（或说明问题）。点击添加会把它们全部放入 Lazy Set Crafter 的队列；照常在制作台上制作。风格为“由工匠决定”的装备使用 Lazy Set Crafter 的自由风格选择。需要 Dolgubon's Lazy Set Crafter。“已接订单”保存你接下的每个订单：右键点击可邮寄已完成的装备（自动添加附件，每封 6 件；由你点击发送）、标为已完成或移除。  
 用 `/fcraftorder`、设置框中的按钮或按键打开。
 
 ## 摧毁活动委托
