@@ -428,15 +428,27 @@ local function Store()
     return sv.heBackups[key]
 end
 
+-- 2026.12.23.06 (full review A7): the game cuts a saved text at about 2,000 bytes. A backup was
+-- one long text (about 75 bytes per item), so after a reload only its first 25 or so items were
+-- left. It is saved as a list of short texts now, each well under the limit, cut between items.
+local PACK_BYTES = 1500
 local function Pack()
-    local parts = {}
+    local chunks, parts, bytes, count = {}, {}, 0, 0
     for _, id in ipairs(HE.AllPlaced()) do
         local s = HE.Spot(id)
         local itemId, collectible = HE.Ident(id)
-        parts[#parts + 1] = string.format("%s,%d,%d,%d,%.4f,%.4f,%.4f,%d,%d", HE.Key(id), zo_round(s.x),
+        local record = string.format("%s,%d,%d,%d,%.4f,%.4f,%.4f,%d,%d", HE.Key(id), zo_round(s.x),
             zo_round(s.y), zo_round(s.z), s.p, s.yw, s.r, itemId, collectible)
+        if #parts > 0 and bytes + #record + 1 > PACK_BYTES then
+            chunks[#chunks + 1] = table.concat(parts, ";")
+            parts, bytes = {}, 0
+        end
+        parts[#parts + 1] = record
+        bytes = bytes + #record + 1
+        count = count + 1
     end
-    return table.concat(parts, ";"), #parts
+    if #parts > 0 then chunks[#chunks + 1] = table.concat(parts, ";") end
+    return chunks, count
 end
 
 -- name = nil: an automatic backup (skipped when the last one is less than AUTO_GAP old).
@@ -494,15 +506,21 @@ end
 function HE.RestorePlan(entry, place)
     local plan = { moves = {}, back = 0, again = 0, fromBags = 0, lost = 0, lostNames = "" }
     local records, inBackup = {}, {}
-    for record in string.gmatch(entry.d, "[^;]+") do
-        local f = {}
-        for part in string.gmatch(record, "[^,]+") do f[#f + 1] = part end
-        if #f >= 7 then
-            local rec = { id = StringToId64(f[1]), x = tonumber(f[2]), y = tonumber(f[3]), z = tonumber(f[4]),
+    -- 2026.12.23.06: a list of short texts; a backup saved before that is one text (and was cut
+    -- by the game if it was long). A record cut in the middle is left out: every number must be
+    -- there, and a record saved with its item id needs all nine fields.
+    local chunks = type(entry.d) == "table" and entry.d or { entry.d }
+    for _, chunk in ipairs(chunks) do
+        for record in string.gmatch(chunk, "[^;]+") do
+            local f = {}
+            for part in string.gmatch(record, "[^,]+") do f[#f + 1] = part end
+            local rec = #f >= 7 and { id = StringToId64(f[1]), x = tonumber(f[2]), y = tonumber(f[3]), z = tonumber(f[4]),
                 p = tonumber(f[5]), yw = tonumber(f[6]), r = tonumber(f[7]),
                 itemId = tonumber(f[8]) or 0, collectible = tonumber(f[9]) or 0 }
-            records[#records + 1] = rec
-            inBackup[f[1]] = true
+            if rec and rec.x and rec.y and rec.z and rec.p and rec.yw and rec.r then
+                records[#records + 1] = rec
+                inBackup[f[1]] = true
+            end
         end
     end
     -- placed items the backup does not know, by what they are

@@ -1,5 +1,14 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.06
+- Open all and the bonus-container opener never take stolen items for you, and Auto fillet no longer empties a loot window you open while it runs.
+- Bind when looted leaves pieces alone that you take from a mail or a trade. Bound, they could never be sold or handed on.
+- Auto deconstruct and auto refine: a batch the game refuses no longer hangs the run, and the closing line no longer counts items that were not deconstructed or refined.
+- House editor: a backup is saved in short pieces. The game cuts a long saved text, so after a reload a backup of a big house held only its first 25 or so items. Backups saved before this build may be cut; save a new one.
+- House editor: going straight from one house to another starts clean (group, undo history and marks no longer carry over).
+- Stack tracker: a class row is made the first time it has something to show, not all six at login.
+- The settings window is made ahead of time after login only when this character opened it in the last 7 days (needs LibFury 2026.12.23.03).
+
 ## 2026.12.23.05
 - Run scorecard: in a boss fight each player's number is now marked DPS, and the percent after it is gone. Each player's DPS counts only the time they were hitting the boss, so that percent was no share of the damage. "Your share of its health" stays.
 

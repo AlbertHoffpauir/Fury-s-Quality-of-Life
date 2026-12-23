@@ -1227,8 +1227,17 @@ local function House(on)
     UpdateShown()
 end
 
+-- 2026.12.23.06 (full review A7): going straight from one house to another kept the first
+-- house's group, undo history, watch list and marks, because the editor was "on" both times.
+-- A change of house turns it off and on again.
+local houseKey
 local function CheckHouse()
-    House(S().houseEditor and HE.CanEdit())
+    local key = S().houseEditor and HE.CanEdit() and HE.HouseKey() or nil
+    if key ~= houseKey then
+        House(false)
+        houseKey = key
+    end
+    House(key ~= nil)
 end
 
 function QOL.RefreshHouseEditor()
