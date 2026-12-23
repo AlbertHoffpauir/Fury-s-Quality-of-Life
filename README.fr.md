@@ -64,7 +64,7 @@ Les 12 étapes :
 11. **Dans le monde.** Alerte de touche à la pêche (conseillé) avec un bouton pour l'essayer, le bon appât, Historique du butin, Panneau latéral, Fenêtres de discussion.
 12. **C'est prêt.** Une liste de ce qui est activé et de ce qui est encore désactivé, avec les boutons de la fenêtre principale et des réglages.
 
-Le guide montre d'abord les interrupteurs que la plupart des joueurs veulent, pas tous. La dernière étape compte les fonctions qui ont un interrupteur : 47 sur 49 (Lumières de la maison et Paramètres cachés du jeu n'en ont pas). Tout le reste est dans la fenêtre principale (`/fqol`).
+Le guide montre d'abord les interrupteurs que la plupart des joueurs veulent, pas tous. La dernière étape compte les fonctions qui ont un interrupteur : 48 sur 50 (Lumières de la maison et Paramètres cachés du jeu n'en ont pas). Tout le reste est dans la fenêtre principale (`/fqol`).
 
 ### Le confort phare : Tout sélectionner quand vous déconstruisez
 Un bouton **Tout sélectionner** à côté du grand emplacement d'objet place en un clic chaque objet de la liste que vous regardez dans l'emplacement. Il laisse de côté vos objets verrouillés, d'ensemble et à rechercher, et il ne fait que sélectionner : c'est toujours vous qui appuyez sur Démonter.  
@@ -569,6 +569,18 @@ Activez d'abord son interrupteur (fenêtre principale > Pistes). Avant cela, `/f
 - La zone où vous êtes en premier, deux tris, des filtres pour les repérages et les cartes, affichée aussi avec la carte du monde, déplacer et verrouiller, `/fqol surveys` et une touche.
 - À un lieu de repérage : un compteur de nœuds (sur 6), combien de rapports il reste pour ce lieu, et une alerte sur votre dernier (à l'écran et/ou un son, au premier ou au dernier nœud).
 - Nécessite le jeu en anglais.
+
+## Éditeur de maison
+
+*Désactivé au départ.*  
+Déplace le mobilier placé avec précision : un objet par des nombres ou de petits pas, un groupe d'objets ensemble, un groupe disposé selon un motif (sol, mur, pièce, rangée, escalier, cercle et plus), vos assistants et rangements installés devant vous, et des sauvegardes de l'emplacement de tout. Fonctionne dans vos propres maisons et là où vous êtes décorateur.  
+
+- Objet: Choisit l'objet que vous regardez dans l'éditeur de logement, ou celui que vous tenez. Où se trouve l'objet, en cm. Y est la hauteur. Tapez un nombre et appuyez sur Appliquer.
+- Groupe: Ajoute chaque copie placée de l'objet que vous regardez, comme tous les mêmes panneaux de mur. Ajoute chaque objet placé dont le nom contient les mots de la case, comme mundus.
+- Motif: Sol, Mur, Pièce, Rangée, Escalier, Cercle, Spirale, Pile, Éparpiller, Arc, Pont, Cube, Pyramide, Cône, Dôme, Sphère. Quel objet va où : dans l'ordre où vous les avez choisis, de A à Z par nom (bien pour les pierres de mundus), ou au hasard.
+- Assistants: Un seul clic installe vos assistants (banquier, marchand, receleur, armurerie et les autres), coffres et malles de rangement et la chambre forte du mobilier en fer à cheval autour de vous, tournés vers vous. Ils y restent. Placez-vous d'abord où vous les voulez et regardez vers le milieu.
+- Sauvegardes: Une sauvegarde retient où se trouve chaque objet de cette maison. Une est faite toute seule avant chaque déplacement de groupe, motif, installation ou restauration (au plus une toutes les 5 minutes ; les 3 dernières sont gardées). Sauvegardez les vôtres avec un nom pour les garder pour de bon.
+- Ouvre la fenêtre de l'éditeur de maison à côté de l'éditeur de logement du jeu, et la ferme quand vous le quittez. Ouvre la fenêtre de l'éditeur de maison. Aussi /fhouseeditor, et une touche dans Commandes.
 
 ## Lumières de la maison
 

@@ -245,6 +245,7 @@ end
 -- The combat log line says whether the log is on now; picking it switches it. The tip also has
 -- today's and tomorrow's Undaunted pledges.
 local FEATURES_ICON = "FurysQualityOfLife/Art/Icon.dds"
+local EDITOR_ICON = "EsoUI/Art/Housing/Keyboard/furniture_tabIcon_place_up.dds"   -- 2026.12.22.11
 
 local function FeatureLines()
     local sv = QOL.SV()
@@ -255,6 +256,8 @@ local function FeatureLines()
           run = function() QOL.ToggleCombatLog(); BackToGame() end },
         { name = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER), show = true, run = QOL.ToggleCraftOrder },
         { name = GetString(SI_FURYSQUALITYOFLIFE_GF_BOX), show = sv.gf, run = QOL.ToggleGroupFinder },
+        { name = GetString(SI_FURYSQUALITYOFLIFE_HE_TITLE), show = sv.houseEditor and QOL.ToggleHouseEditor ~= nil,
+          run = function() QOL.ToggleHouseEditor() end },
         { name = GetString(SI_FURYSQUALITYOFLIFE_LEADS), show = sv.leads, run = QOL.ToggleLeads },
         { name = GetString(SI_FURYSQUALITYOFLIFE_MOVE_MY_WINDOWS), show = true, run = QOL.StartMoving },
         { name = QOL.title, show = true, run = QOL.ToggleStart },
@@ -536,6 +539,11 @@ local function Make()
     local emotes = MakeButton(4, ClickEmotes, EmotesTip)
     emotes.paint = PaintEmotes
     emotesControl = emotes.control
+    -- 2026.12.22.11: House editor, only in a house you own while the feature is on (A to Z: before House lights)
+    local editor = MakeButton(9, function() if QOL.ToggleHouseEditor then QOL.ToggleHouseEditor() end end,
+        function() return Bold(GetString(SI_FURYSQUALITYOFLIFE_HE_TITLE)) .. GetString(SI_FURYSQUALITYOFLIFE_HE_PANEL_TIP) end)
+    editor.paint = function(entry) entry.icon:SetTexture(EDITOR_ICON) end
+    editor.shown = function() return QOL.HouseEditorButtonShown ~= nil and QOL.HouseEditorButtonShown() end
     -- 2026.12.19.10: House lights, only in a house where you may change the lights
     local house = MakeButton(5, ClickHouse, HouseTip)
     house.paint = PaintHouse

@@ -52,7 +52,7 @@ The 12 steps:
 11. **Out in the world.** Fishing bite alert (suggested) with a **Try the alert** button, the right bait, Loot history, Side panel, Chat windows.
 12. **You're set.** A list of what is on and what is still off, with **Open the main window** and **Open settings**.
 
-The guide shows the switches most people want first, not every one. The last step counts the features that have an on/off switch: 47 of the 49 (House lights and Hidden game settings have none). Everything else is in the main window (`/fqol`).
+The guide shows the switches most people want first, not every one. The last step counts the features that have an on/off switch: 48 of the 50 (House lights and Hidden game settings have none). Everything else is in the main window (`/fqol`).
 
 ### Headline comfort: Select all when you deconstruct
 A **Select all** button next to the big item slot puts every item of the list you are looking at into the slot with one click. It leaves your locked, set and researchable items alone, and it only selects: you still press Deconstruct yourself.  
@@ -569,6 +569,18 @@ Turn on its switch first (main window > Leads). Until then, `/fqol leads` only s
 - The zone you are in first, two sorts, filters for surveys and maps, shown with the world map too, move and lock, `/fqol surveys` and a key.
 - At a survey spot: a node counter (of 6), how many reports for that spot are left, and an alert on your last one (on screen and/or a sound, on the first or the last node).
 - Needs the game in English.
+
+## House editor
+
+*Starts turned off.*  
+Moves placed furniture exactly: one item by numbers or small nudges, a group of items together, a group laid out in a pattern (floor, wall, room, row, stairs, circle and more), your assistants and storage set up in front of you, and backups of where everything stands. Works in your own houses and where you are a decorator.  
+
+- Item: pick the item you look at (or the last one placed), type where it stands (X, Y, Z in cm) and how it is turned (pitch, yaw, roll in degrees), or nudge and turn it in steps relative to your view. Stand it straight, copy and paste a spot.
+- Group: add what you look at, all of one kind, all of one category, all within a distance of you, or all by name (such as mundus). Move, turn, level and face the whole group together.
+- Layout: Floor, Wall, Room, Row, Stairs, Circle, Spiral, Stack, Scatter, Arc, Bridge, Cube, Pyramid, Cone, Dome, Sphere. Which item goes where: in the order you picked them, A to Z by name (good for mundus stones), or at random.
+- Helpers: One press sets up your assistants (banker, merchant, fence, armory and the rest), storage chests and coffers and the Furniture Vault in a horseshoe around you, facing you. They stay there. Stand where you want them and look toward the middle first.
+- Backups: A backup is where every item in this house stands. One is saved by itself before each group move, layout, setup or restore (at most one every 5 minutes; the last 3 are kept). Save your own with a name to keep it for good.
+- Opens beside the game's housing editor (a switch in the box), from `/fhouseeditor` or `/fqol houseeditor`, a key in Controls, and a side panel button in houses you own. Undo, Redo and Stop on every tab; every move is paced one item at a time.
 
 ## House lights
 

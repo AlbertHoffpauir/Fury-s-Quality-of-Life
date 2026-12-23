@@ -64,7 +64,7 @@ Die 12 Schritte:
 11. **Draußen in der Welt.** Anbiss-Alarm beim Angeln (empfohlen) mit einem Knopf zum Testen, der richtige Köder, Beuteverlauf, Seitenleiste, Chatfenster.
 12. **Alles bereit.** Eine Liste, was an ist und was noch aus ist, mit den Knöpfen für das Hauptfenster und die Einstellungen.
 
-Die Anleitung zeigt zuerst die Schalter, die die meisten wollen, nicht jeden. Der letzte Schritt zählt die Funktionen mit einem An/Aus-Schalter: 47 von 49 (Hauslichter und Versteckte Spieleinstellungen haben keinen). Alles andere steht im Hauptfenster (`/fqol`).
+Die Anleitung zeigt zuerst die Schalter, die die meisten wollen, nicht jeden. Der letzte Schritt zählt die Funktionen mit einem An/Aus-Schalter: 48 von 50 (Hauslichter und Versteckte Spieleinstellungen haben keinen). Alles andere steht im Hauptfenster (`/fqol`).
 
 ### Die wichtigste Annehmlichkeit: Alles auswählen beim Verwerten
 Ein Knopf **Alles auswählen** neben dem großen Gegenstandsplatz legt mit einem Klick jeden Gegenstand der Liste, die du gerade ansiehst, in den Platz. Er lässt deine gesperrten Gegenstände, Set-Gegenstände und analysierbaren Gegenstände in Ruhe, und er wählt nur aus: Verwerten drückst du weiterhin selbst.  
@@ -569,6 +569,18 @@ Schalte zuerst den Schalter ein (Hauptfenster > Hinweise). Bis dahin sagt `/fqol
 - Die Zone, in der du bist, zuerst, zwei Sortierungen, Filter für Fundberichte und Karten, auch mit der Weltkarte gezeigt, verschieben und sperren, `/fqol surveys` und eine Taste.
 - An einer Fundstelle: ein Knotenzähler (von 6), wie viele Fundberichte für diese Stelle übrig sind, und eine Warnung bei deinem letzten (auf dem Bildschirm und/oder als Ton, beim ersten oder letzten Knoten).
 - Braucht das Spiel auf Englisch.
+
+## Haus-Editor
+
+*Startet ausgeschaltet.*  
+Verschiebt platzierte Einrichtung genau: einen Gegenstand per Zahlen oder kleinen Schritten, eine Gruppe von Gegenständen gemeinsam, eine Gruppe in einem Muster (Boden, Wand, Raum, Reihe, Treppe, Kreis und mehr), deine Assistenten und Lager vor dir aufgestellt, und Sicherungen davon, wo alles steht. Funktioniert in deinen eigenen Häusern und dort, wo du Dekorateur bist.  
+
+- Gegenstand: Wählt den Gegenstand, den du im Wohnungseditor ansiehst, oder den, den du hältst. Wo der Gegenstand steht, in cm. Y ist die Höhe. Gib eine Zahl ein und drücke Übernehmen.
+- Gruppe: Fügt jede platzierte Kopie des Gegenstands hinzu, den du ansiehst, etwa alle gleichen Wandteile. Fügt jeden platzierten Gegenstand hinzu, dessen Name die Wörter im Feld enthält, etwa Mundus.
+- Muster: Boden, Wand, Raum, Reihe, Treppe, Kreis, Spirale, Stapel, Verstreuen, Bogen, Brücke, Würfel, Pyramide, Kegel, Kuppel, Kugel. Welcher Gegenstand wohin kommt: in der Reihenfolge, in der du sie gewählt hast, von A bis Z nach Name (gut für Mundussteine) oder zufällig.
+- Helfer: Ein Druck stellt deine Assistenten (Bankier, Händler, Hehler, Waffenkammer und die übrigen), Lagertruhen und -kisten und das Einrichtungsgewölbe in einem Hufeisen um dich auf, zu dir gerichtet. Sie bleiben dort. Stell dich vorher dorthin, wo du sie willst, und schau zur Mitte.
+- Sicherungen: Eine Sicherung hält fest, wo jeder Gegenstand in diesem Haus steht. Vor jeder Gruppenverschiebung, jedem Muster, Aufstellen oder Wiederherstellen wird von selbst eine gespeichert (höchstens eine alle 5 Minuten; die letzten 3 bleiben). Speichere eigene mit Namen, um sie dauerhaft zu behalten.
+- Öffnet das Haus-Editor-Fenster neben dem Wohnungseditor des Spiels und schließt es wieder, wenn du den Wohnungseditor verlässt. Öffnet das Haus-Editor-Fenster. Auch /fhouseeditor und eine Taste unter Steuerung.
 
 ## Lichter im Haus
 

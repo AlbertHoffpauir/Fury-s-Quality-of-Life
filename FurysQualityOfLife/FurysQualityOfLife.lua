@@ -46,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.22.10"
+QOL.version = "2026.12.22.11"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -212,6 +212,12 @@ local defaults = {
     resHideGame = false,       -- hide the game's health, magicka and stamina bars
     resMove = false,
     -- resX/resY: saved place, none until moved
+
+    -- House editor (2026.12.22.11, Albert's ask): HouseEditor.lua + HouseEditorWindow.lua
+    houseEditor = false,
+    heWithEditor = true,       -- opens beside the game's housing editor (while the feature is on)
+    -- heBackups[house] = { auto = {...}, named = {...} }: packed backups; heLayout, heStep, heTurn,
+    -- heNear, heTab, heX/heY, heHelperKinds: the window's choices
 
     -- Side panel (2026.12.12.01)
     panelOn = false,
@@ -864,6 +870,7 @@ local function Help()
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_OPENALL_OPEN_EVERY_CONTAINER_IN))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_FILLET_FILLET_EVERY_FISH_IN))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_DESTROYWRITS_DESTROY_EVERY_EVENT_WRIT))
+    Say(GetString(SI_FURYSQUALITYOFLIFE_HE_SLASH))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_STYLES_THE_LOOK_SAVED_WITH))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_GEARCHECK_CHECK_YOUR_GEAR_NOW))
@@ -904,6 +911,8 @@ local function Slash(args)
         QOL.FilletAll()
     elseif cmd == "destroywrits" then
         QOL.DestroyEventWrits()
+    elseif cmd == "houseeditor" then
+        QOL.ToggleHouseEditor()
     elseif cmd == "lights" then
         QOL.HouseLightsOn()
     elseif cmd == "lightsoff" then
@@ -1039,6 +1048,8 @@ local function OnAddOnLoaded(_, name)
     -- AutoInvite.lua yet; skip it then instead of stopping here (settings below must still load).
     QOL.InitAutoInvite()   -- 2026.12.13.10
     QOL.InitCraftOrder()   -- 2026.12.22.04
+    -- 2026.12.22.11: a game only reloaded after the update has not read the new files yet
+    if QOL.InitHouseEditor then QOL.InitHouseEditor() end
     QOL.InitGearSets()     -- 2026.12.22.09: LibFury.Gear (Albert)
     -- 2026.12.14.14: ideas from Kyzderp's Derps
     QOL.InitQuestTracker()

@@ -64,7 +64,7 @@ Los 12 pasos:
 11. **Por el mundo.** Alerta de picada al pescar (recomendado) con un botón para probarla, el cebo correcto, Historial de botín, Panel lateral, Ventanas de chat.
 12. **Todo listo.** Una lista de lo que está activado y de lo que sigue desactivado, con los botones de la ventana principal y de los ajustes.
 
-La guía muestra primero los interruptores que casi todos quieren, no todos. El último paso cuenta las funciones que tienen un interruptor: 47 de 49 (Luces de la casa y Ajustes ocultos del juego no tienen). Todo lo demás está en la ventana principal (`/fqol`).
+La guía muestra primero los interruptores que casi todos quieren, no todos. El último paso cuenta las funciones que tienen un interruptor: 48 de 50 (Luces de la casa y Ajustes ocultos del juego no tienen). Todo lo demás está en la ventana principal (`/fqol`).
 
 ### La comodidad estrella: Seleccionar todo al desmantelar
 Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ranura, con un clic, todos los objetos de la lista que estás viendo. No toca tus objetos bloqueados, de conjunto ni investigables, y solo selecciona: sigues pulsando Desmantelar tú mismo.  
@@ -569,6 +569,18 @@ Activa primero su interruptor (ventana principal > Pistas). Hasta entonces, `/fq
 - Primero la zona en la que estás, dos ordenaciones, filtros para prospecciones y mapas, mostrada también con el mapa del mundo, mover y bloquear, `/fqol surveys` y una tecla.
 - En un punto de prospección: un contador de nodos (de 6), cuántos informes quedan para ese punto y un aviso en el último (en pantalla y/o un sonido, en el primer o el último nodo).
 - Necesita el juego en inglés.
+
+## Editor de casa
+
+*Empieza desactivado.*  
+Mueve el mobiliario colocado con precisión: un objeto con números o pequeños pasos, un grupo de objetos a la vez, un grupo dispuesto en un patrón (suelo, pared, habitación, fila, escalera, círculo y más), tus asistentes y almacenes colocados delante de ti, y copias de seguridad de dónde está todo. Funciona en tus casas y donde eres decorador.  
+
+- Objeto: Elige el objeto que miras en el editor de vivienda, o el que sostienes. Dónde está el objeto, en cm. Y es la altura. Escribe un número y pulsa Aplicar.
+- Grupo: Añade cada copia colocada del objeto que miras, como todos los paneles de pared iguales. Añade cada objeto colocado cuyo nombre contiene las palabras de la casilla, como mundus.
+- Patrón: Suelo, Pared, Habitación, Fila, Escalera, Círculo, Espiral, Pila, Dispersar, Arco, Puente, Cubo, Pirámide, Cono, Cúpula, Esfera. Qué objeto va dónde: en el orden en que los elegiste, de la A a la Z por nombre (bueno para piedras de mundus), o al azar.
+- Asistentes: Una pulsación coloca tus asistentes (banquero, mercader, perista, armería y los demás), cofres y arcones de almacenaje y la cámara del mobiliario en herradura a tu alrededor, mirándote. Se quedan ahí. Ponte primero donde los quieras y mira hacia el centro.
+- Copias: Una copia guarda dónde está cada objeto de esta casa. Se guarda una sola antes de cada movimiento de grupo, patrón, colocación o restauración (como mucho una cada 5 minutos; se guardan las 3 últimas). Guarda las tuyas con nombre para conservarlas siempre.
+- Abre la ventana del editor de casa junto al editor de vivienda del juego, y la cierra al salir de él. Abre la ventana del editor de casa. También /fhouseeditor, y una tecla en Controles.
 
 ## Luces de la casa
 

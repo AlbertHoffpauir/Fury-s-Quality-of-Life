@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.22.11
+- New: House editor (World and game). A window for moving placed furniture exactly, in five tabs. Item: type where an item stands and how it is turned, or nudge and turn it in steps relative to your view; copy and paste a spot. Group: pick many items (what you look at, all of one kind or category, all near you, or by name) and move, turn, level or face them together. Layout: lay the group out as a floor, wall, room (square, rectangle, round or octagon, with a doorway), row, stairs, circle, spiral, stack, scatter or arc, or as a bridge, cube, pyramid, cone, dome or sphere, in picked, A to Z or random order. Helpers: one press sets up your assistants, storage chests and coffers and the Furniture Vault in a horseshoe around you, and they stay. Backups: saved before each change (the last 3) plus your own named ones, and Restore. Undo and Redo on every tab. Opens beside the game's housing editor, from /fhouseeditor, a key, and a side panel button in houses you own. Starts turned off.
+
 ## 2026.12.22.10
 - The short notes that showed in the game's corner alerts now show in the shared Fury alert stack, with the addon's icon and name.
 
