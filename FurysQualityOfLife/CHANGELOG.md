@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.05
+- Run scorecard: in a boss fight each player's number is now marked DPS, and the percent after it is gone. Each player's DPS counts only the time they were hitting the boss, so that percent was no share of the damage. "Your share of its health" stays.
+
 ## 2026.12.23.04
 - Group Finder board: the game's corner line "This is an unusually long search." no longer shows for the board's own background searches. It still shows when the game's Group Finder is open.
 

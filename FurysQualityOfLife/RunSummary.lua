@@ -655,14 +655,12 @@ local function Build(r)
             right[#right + 1] = { cells = { S_(SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT) }, kind = "link",
                                   link = b.at .. ":" .. zo_round(b.ms / 1000) }
         end
-        local total, keys = 0, {}
-        for key, value in pairs(b.people) do
-            total = total + value
-            keys[#keys + 1] = key
-        end
+        -- no share here: each player's DPS counts only their own time on the boss, so it is no share of the damage
+        local keys = {}
+        for key in pairs(b.people) do keys[#keys + 1] = key end
         table.sort(keys, function(a, c) return b.people[a] > b.people[c] end)
         for _, key in ipairs(keys) do
-            Add(right, { Who(key), K(b.people[key]), total > 0 and Pct(b.people[key] * 100 / total) or "" }, "sub")
+            Add(right, { Who(key), zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_DPS), K(b.people[key])) }, "sub")
         end
         if killed and b.share then
             Add(right, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_BOSS_SHARE), Pct(b.share)) }, "sub")
