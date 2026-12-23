@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.22.10
+- The short notes that showed in the game's corner alerts now show in the shared Fury alert stack, with the addon's icon and name.
+
 ## 2026.12.22.09
 - New: Gear sets at the bank (Gear and bags). Gear sets, carry kits and groups with a small window next to your bank or a storage chest: Wear, Take out into your bag, Store back. A carry kit holds any pieces in any slots, for a training kit you swap in on the fly. Right-click a piece to add it to a set (needs LibCustomMenu), and Gear keys 1 to 5 in Controls. Fury's Armory Toolset is not needed; with it, both show the same list. Starts turned off.
 
