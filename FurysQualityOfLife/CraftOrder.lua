@@ -81,6 +81,15 @@ local function MakeLink(station, pattern, isCP, level, style, trait, set, qualit
 end
 
 -- One piece of the code -> { link } or { problem }.
+-- 2026.12.22.06 (Q220): gear is made at level 1, at every even level from 4 to 50, and at CP10
+-- to CP160 in tens. Any other level in a hand-edited order gave a Lua error in the link builder.
+local function LevelOK(order)
+    local level = order.level
+    if level ~= zo_floor(level) then return false end
+    if order.isCP then return level >= 10 and level <= 160 and level % 10 == 0 end
+    return level == 1 or (level >= 4 and level <= 50 and level % 2 == 0)
+end
+
 local function ReadPiece(token, order)
     local f = Split(string.gsub(token, "%s", ""), ",")
     local kind, slot = string.match(f[1] or "", "^(%a)(%d)$")
@@ -112,7 +121,7 @@ local function ReadPiece(token, order)
         station, equip = CRAFTING_TYPE_JEWELRYCRAFTING, EQUIP[slot]
         set, trait, enchant, quality = n[2], n[3], n[4], n[5]
     end
-    if not station or not set or not trait then
+    if not station or not set or not trait or not LevelOK(order) then
         return { problem = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_BAD_PIECE), text = token }
     end
     quality = (quality and quality >= 1 and quality <= 5) and quality or order.quality

@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.22.06
+- Crafting order: an order with a level no gear is made at (CP155, level 3) now shows "Can't read this piece" instead of a Lua error.
+
 ## 2026.12.22.05
 - Crafting order: an order whose @name has a space in it is read whole (the tip and the pieces were lost).
 
