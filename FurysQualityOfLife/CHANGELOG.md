@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.04
+- Group Finder board: the game's corner line "This is an unusually long search." no longer shows for the board's own background searches. It still shows when the game's Group Finder is open.
+
 ## 2026.12.23.03
 - Run scorecard: a boss fight says "wipe" only when everyone in the group was dead at once. A boss that got to 0% with no wipe now shows as a kill, also in runs you already have.
 - Run scorecard: the "Open this fight's report" line showed color codes as letters and ran into the next line.

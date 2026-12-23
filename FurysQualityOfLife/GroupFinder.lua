@@ -794,6 +794,26 @@ local function GameFinderOpen()
     return GROUP_FINDER_KEYBOARD_FRAGMENT:IsShowing()
 end
 
+-- 2026.12.23.04 (Albert, Q271): the board searches at login and every 30 seconds. When the server
+-- answers one slowly, the game puts "This is an unusually long search." in its corner alerts, though
+-- you never opened its Group Finder. While the board is on, that one line stays quiet unless the
+-- game's own Group Finder is open. The game's handler is put back when the board is turned off.
+local gameLongSearch
+local function QuietLongSearch(on)
+    local handlers = ZO_AlertText_GetHandlers()
+    if on and not gameLongSearch then
+        gameLongSearch = handlers[EVENT_GROUP_FINDER_LONG_SEARCH_WARNING]
+        if gameLongSearch then
+            handlers[EVENT_GROUP_FINDER_LONG_SEARCH_WARNING] = function(...)
+                if GameFinderOpen() then return gameLongSearch(...) end
+            end
+        end
+    elseif not on and gameLongSearch then
+        handlers[EVENT_GROUP_FINDER_LONG_SEARCH_WARNING] = gameLongSearch
+        gameLongSearch = nil
+    end
+end
+
 ApplyFilter = function()
     SetGroupFinderFilterCategory(S.gfCategory, false)
     if HasDifficulty(S.gfCategory) and GetGroupFinderFilterNumPrimaryOptions() >= DUNGEON_DIFFICULTY_VETERAN then
@@ -885,11 +905,13 @@ local function Listen(on)
         GROUP_FINDER_SEARCH_MANAGER:RegisterCallback("OnGroupFinderSearchResultsUpdated", OnResults)
         GROUP_FINDER_KEYBOARD_FRAGMENT:RegisterCallback("StateChange", OnGameFinder)
         EVENT_MANAGER:RegisterForUpdate(NAME .. "Search", SEARCH_EVERY_MS, Search)
+        QuietLongSearch(true)
     else
         GROUP_FINDER_SEARCH_MANAGER:UnregisterCallback("OnGroupFinderSearchResultsReady", OnResults)
         GROUP_FINDER_SEARCH_MANAGER:UnregisterCallback("OnGroupFinderSearchResultsUpdated", OnResults)
         GROUP_FINDER_KEYBOARD_FRAGMENT:UnregisterCallback("StateChange", OnGameFinder)
         EVENT_MANAGER:UnregisterForUpdate(NAME .. "Search")
+        QuietLongSearch(false)
         SetBlink(false)
         if not GameFinderOpen() then RequestSetGroupFinderExpectingUpdates(false) end
     end
