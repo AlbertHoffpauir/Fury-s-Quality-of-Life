@@ -642,7 +642,11 @@ local function Build(r)
             if other.name == b.name then tries = tries + 1 end
         end
         if tries > 1 then head[#head + 1] = zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_ATTEMPT), b.attempt) end
-        if b.wiped or (b.wiped == nil and not b.killed) then head[#head + 1] = S_(SI_FURYSQUALITYOFLIFE_RUN_WIPE) end
+        -- a wipe only when everyone was dead at once (Albert's rule). The kill message can be missed: a boss
+        -- that got to 0% without a wipe is shown as a kill. Only shown: b.killed stays as saved, so a boss
+        -- that vanishes for a phase still carries on as the same attempt.
+        local killed = b.killed or (not b.wiped and b.left == 0)
+        if b.wiped then head[#head + 1] = S_(SI_FURYSQUALITYOFLIFE_RUN_WIPE) end
         head[#head + 1] = Clock(b.ms)
         Add(right, head, "boss")
         -- 2026.12.21.09 (C4): with Fury's Tank, Healer or DPS Toolset installed, a link to their report of this fight
@@ -660,9 +664,9 @@ local function Build(r)
         for _, key in ipairs(keys) do
             Add(right, { Who(key), K(b.people[key]), total > 0 and Pct(b.people[key] * 100 / total) or "" }, "sub")
         end
-        if b.killed and b.share then
+        if killed and b.share then
             Add(right, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_BOSS_SHARE), Pct(b.share)) }, "sub")
-        elseif not b.killed then
+        elseif not killed then
             Add(right, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_BOSS_LEFT), Pct(b.left)) }, "sub")
         end
         local dead = {}
@@ -711,7 +715,8 @@ local function Show(rows)
             if row.kind == "sub" then
                 text = "      " .. Paint("SUB", text)
             elseif row.kind == "link" then
-                text = "      |H0:furyfight:" .. row.link .. "|h" .. Paint("VIOLET", text) .. "|h"
+                -- the color goes around the link: color codes inside a link's text show as plain letters
+                text = "      " .. Paint("VIOLET", "|H0:furyfight:" .. row.link .. "|h" .. text .. "|h")
             else
                 text = Paint(KIND_COLOR[row.kind] or "TEXT", text)
             end

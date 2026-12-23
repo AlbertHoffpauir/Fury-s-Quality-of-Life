@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.03
+- Run scorecard: a boss fight says "wipe" only when everyone in the group was dead at once. A boss that got to 0% with no wipe now shows as a kill, also in runs you already have.
+- Run scorecard: the "Open this fight's report" line showed color codes as letters and ran into the next line.
+
 ## 2026.12.23.02
 - House editor: the window is wider, so the version in the title bar and the Layout tab's boxes no longer run into each other. The chosen shape is named next to More shapes instead of greying its button.
 
