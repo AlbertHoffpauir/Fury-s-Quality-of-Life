@@ -2240,6 +2240,7 @@ SI_FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "Tapez /fqol pour ouvrir la fenêtre prin
 SI_FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "Vous voulez une touche pour quelque chose ? Appuyez sur Échap, cliquez sur Commandes, puis sur Fury's Addons.",
 SI_FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "L'apparence et les lignes de discussion : Réglages de Quality of Life > <<1>>.",
 SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "Ouvrir le rapport de ce combat",
+SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT_TIP = "Ouvre le rapport enregistré de ce combat dans votre Tank, Healer ou DPS Toolset.",
 SI_FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "Aucun rapport de ce combat n'est enregistré dans vos toolsets de rôle.",
 SI_FURYSQUALITYOFLIFE_ARMORY_OLD_TOOLSET = "|cFFC857Une ancienne version de Fury's Armory Toolset fait tourner Style d'armurerie.|r Les interrupteurs ici sont grisés jusqu'à la mise à jour de Fury's Armory Toolset. Après la mise à jour, Style d'armurerie tourne ici, avec vos réglages et apparences enregistrées.",
 SI_FURYSQUALITYOFLIFE_ARMORY_LOOK_RESTS = "Fury's Armory Toolset enregistre une apparence avec chacune de ses variantes (réglages de Fury's Armory Toolset > Apparence). « Enregistrer mon apparence » et les interrupteurs sous « Ce qu'il enregistre » sont donc grisés tant que c'est activé. Tout ce qui est sous « Sur l'écran d'armurerie » fonctionne comme d'habitude.",

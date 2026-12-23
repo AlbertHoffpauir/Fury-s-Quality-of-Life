@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.08
+- Run scorecard: "Open this fight's report" is a button now, so you can see at once that it can be clicked.
+
 ## 2026.12.23.07
 - Survey maps: the backpack is only read again when a slot with a survey report or treasure map changes, not for every looted, crafted, sold or mailed item. Its crosshair check no longer makes a new table every frame.
 

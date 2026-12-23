@@ -2249,6 +2249,7 @@ SI_FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "Type /fqol to open the main window. Its 
 SI_FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "Want a key for something? Press Esc, click Controls, then click Fury's Addons.",
 SI_FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "The look and the chat lines: Quality of Life settings > <<1>>.",
 SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "Open this fight's report",
+SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT_TIP = "Opens the saved report of this fight in your Tank, Healer or DPS Toolset.",
 SI_FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "No report of that fight is saved in your role toolsets.",
 SI_FURYSQUALITYOFLIFE_ARMORY_OLD_TOOLSET = "|cFFC857An older Fury's Armory Toolset is running Armory style.|r The switches here are greyed out until Fury's Armory Toolset is updated. After the update, Armory style runs here, with your settings and saved looks.",
 SI_FURYSQUALITYOFLIFE_ARMORY_LOOK_RESTS = "Fury's Armory Toolset is saving a look with each of its variations (Fury's Armory Toolset settings > Look), so Save my look and the switches under What it saves are greyed out while that is on. Everything under On the armory screen works as usual.",

@@ -2240,6 +2240,7 @@ SI_FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "Tippe /fqol, um das Hauptfenster zu öff
 SI_FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "Willst du eine Taste für etwas? Drücke Esc, klicke Steuerung, dann klicke Fury's Addons.",
 SI_FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "Das Aussehen und die Chatzeilen: Einstellungen von Quality of Life > <<1>>.",
 SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "Bericht zu diesem Kampf öffnen",
+SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT_TIP = "Öffnet den gespeicherten Bericht zu diesem Kampf in deinem Tank, Healer oder DPS Toolset.",
 SI_FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "In deinen Rollen-Toolsets ist kein Bericht zu diesem Kampf gespeichert.",
 SI_FURYSQUALITYOFLIFE_ARMORY_OLD_TOOLSET = "|cFFC857Ein älteres Fury's Armory Toolset führt Arsenal-Stil aus.|r Die Schalter hier sind ausgegraut, bis Fury's Armory Toolset aktualisiert ist. Nach dem Update läuft Arsenal-Stil hier, mit deinen Einstellungen und gespeicherten Aussehen.",
 SI_FURYSQUALITYOFLIFE_ARMORY_LOOK_RESTS = "Fury's Armory Toolset speichert ein Aussehen mit jeder seiner Varianten (Einstellungen von Fury's Armory Toolset > Aussehen). Darum sind „Mein Aussehen speichern“ und die Schalter unter „Was es speichert“ ausgegraut, solange das an ist. Alles unter „Im Arsenal-Bildschirm“ geht wie gewohnt.",

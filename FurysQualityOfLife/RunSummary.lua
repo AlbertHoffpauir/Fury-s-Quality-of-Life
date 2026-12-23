@@ -649,11 +649,11 @@ local function Build(r)
         if b.wiped then head[#head + 1] = S_(SI_FURYSQUALITYOFLIFE_RUN_WIPE) end
         head[#head + 1] = Clock(b.ms)
         Add(right, head, "boss")
-        -- 2026.12.21.09 (C4): with Fury's Tank, Healer or DPS Toolset installed, a link to their report of this fight
+        -- 2026.12.21.09 (C4): with Fury's Tank, Healer or DPS Toolset installed, a button to their report of this fight
         if b.at and LibFury.Roles and LibFury.Roles.OpenFight
             and (rawget(_G, "FurysTankTools") or rawget(_G, "FurysHealerToolset") or rawget(_G, "FurysDPSToolset")) then
             right[#right + 1] = { cells = { S_(SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT) }, kind = "link",
-                                  link = b.at .. ":" .. zo_round(b.ms / 1000) }
+                                  at = b.at, seconds = zo_round(b.ms / 1000) }
         end
         -- no share here: each player's DPS counts only their own time on the boss, so it is no share of the damage
         local keys = {}
@@ -712,9 +712,6 @@ local function Show(rows)
             local text = table.concat(row.cells, " · ")
             if row.kind == "sub" then
                 text = "      " .. Paint("SUB", text)
-            elseif row.kind == "link" then
-                -- the color goes around the link: color codes inside a link's text show as plain letters
-                text = "      " .. Paint("VIOLET", "|H0:furyfight:" .. row.link .. "|h" .. text .. "|h")
             else
                 text = Paint(KIND_COLOR[row.kind] or "TEXT", text)
             end
@@ -758,7 +755,7 @@ local MIN_W, MIN_H, MAX_W, MAX_H = 640, 420, 2400, 1600
 local function LayoutColumns()
     local colW = zo_floor((win.top:GetWidth() - 32 - 40) / 2)
     win.left:SetWidth(colW)
-    win.right:SetWidth(colW)
+    for _, label in ipairs(win.right) do label:SetWidth(colW) end
     win.rightHead:ClearAnchors()
     win.rightHead:SetAnchor(TOPLEFT, win.scroll:GetNamedChild("ScrollChild"), TOPLEFT, colW + 36, 0)
 end
@@ -767,6 +764,63 @@ local function SavePlace()
     local top = win.top
     S.runWinW, S.runWinH = zo_round(top:GetWidth()), zo_round(top:GetHeight())
     S.runWinX, S.runWinY = zo_round(top:GetLeft()), zo_round(top:GetTop())
+end
+
+local function OpenReport(button)
+    local row = button.furyFight
+    if not LibFury.Roles.OpenFight(row.at, row.seconds) then
+        QOL.Theme.Chat(GetString(SI_FURYSQUALITYOFLIFE_RUN_NO_FIGHT))
+    end
+end
+
+-- 2026.12.23.08 (Albert): "Open this fight's report" is a button, so the boss column is pieces of text with
+-- a button between them. Pieces and buttons are made when first needed and used again.
+local BUTTON_IN, BUTTON_GAP = 24, 4
+local function FillRight(rows)
+    local T = QOL.Theme
+    local child = win.scroll:GetNamedChild("ScrollChild")
+    local width = win.left:GetWidth()
+    local count, piece = 0, {}
+    local function EndPiece()
+        count = count + 1
+        local label = win.right[count]
+        if not label then
+            label = Label(NAME .. "Right" .. count, child, T.FONT_BODY, T.TEXT)
+            if count == 1 then
+                label:SetAnchor(TOPLEFT, win.rightHead, BOTTOMLEFT, 0, 8)
+            else
+                label:SetAnchor(TOPLEFT, win.open[count - 1], BOTTOMLEFT, -BUTTON_IN, BUTTON_GAP)
+            end
+            win.right[count] = label
+        end
+        label:SetWidth(width)
+        label:SetText(Show(piece))
+        label:SetHidden(false)
+        piece = {}
+    end
+    for _, row in ipairs(rows) do
+        if row.kind == "link" then
+            EndPiece()
+            local button = win.open[count]
+            if not button then
+                button = T.Button(NAME .. "Open" .. count, child, row.cells[1], OpenReport, GetString(SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT_TIP))
+                T.FitButton(button)
+                button:SetAnchor(TOPLEFT, win.right[count], BOTTOMLEFT, BUTTON_IN, BUTTON_GAP)
+                win.open[count] = button
+            end
+            button.furyFight = row
+            button:SetHidden(false)
+        else
+            piece[#piece + 1] = row
+        end
+    end
+    EndPiece()
+    -- left over from a run with more boss fights: emptied too, so they add nothing to the scroll height
+    for i = count + 1, #win.right do
+        win.right[i]:SetText("")
+        win.right[i]:SetHidden(true)
+    end
+    for i = count, #win.open do win.open[i]:SetHidden(true) end
 end
 
 local function SetCopyMode(on)
@@ -843,20 +897,7 @@ local function Make()
     win.left:SetAnchor(TOPLEFT, win.leftHead, BOTTOMLEFT, 0, 8)
     win.rightHead = Label(NAME .. "RightHead", child, T.FONT_SECTION, T.BLUE)
     win.rightHead:SetText(GetString(SI_FURYSQUALITYOFLIFE_RUN_BOSS_FIGHTS))
-    win.right = Label(NAME .. "Right", child, T.FONT_BODY, T.TEXT)
-    -- 2026.12.21.09 (C4): the "Open this fight's report" lines are links
-    if LibFury.Roles and LibFury.Roles.OpenFight then
-        win.right:SetMouseEnabled(true)
-        win.right:SetLinkEnabled(true)
-        win.right:SetHandler("OnLinkMouseUp", function(_, _, link)
-            local at, seconds = string.match(link or "", "furyfight:(%d+):(%d+)")
-            if not at then return end
-            if not LibFury.Roles.OpenFight(tonumber(at), tonumber(seconds)) then
-                QOL.Theme.Chat(GetString(SI_FURYSQUALITYOFLIFE_RUN_NO_FIGHT))
-            end
-        end)
-    end
-    win.right:SetAnchor(TOPLEFT, win.rightHead, BOTTOMLEFT, 0, 8)
+    win.right, win.open = {}, {}   -- the boss column's text pieces and the report buttons between them (FillRight)
     LayoutColumns()
 
     local boxBg = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "BoxBg", top, "ZO_MultiLineEditBackdrop_Keyboard")
@@ -900,7 +941,7 @@ Fill = function()
     win.strip:SetText(table.concat(Strip(r), "      "))
     local left, right = Build(r)
     win.left:SetText(Show(left))
-    win.right:SetText(Show(right))
+    FillRight(right)
     win.box:SetText(CopyText(r, left, right))
     ZO_Scroll_ResetToTop(win.scroll)
 end

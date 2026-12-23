@@ -2240,6 +2240,7 @@ SI_FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "/fqol と入力するとメインウィ�
 SI_FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "キーを割り当てたいときは、Esc を押し、操作設定、Fury's Addons の順にクリックします。",
 SI_FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "見た目とチャットの行: Quality of Life の設定 > <<1>>。",
 SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "この戦闘のレポートを開く",
+SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT_TIP = "この戦闘の保存済みレポートをTank、Healer、またはDPS Toolsetで開きます。",
 SI_FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "その戦闘のレポートはロール用ツールセットに保存されていません。",
 SI_FURYSQUALITYOFLIFE_ARMORY_OLD_TOOLSET = "|cFFC857古い Fury's Armory Toolset が武装スタイルを動かしています。|r Fury's Armory Toolset を更新するまで、ここのスイッチはグレー表示です。更新後は、設定と保存した外見とともに、武装スタイルはここで動作します。",
 SI_FURYSQUALITYOFLIFE_ARMORY_LOOK_RESTS = "Fury's Armory Toolset がバリエーションごとに外見を保存しています (Fury's Armory Toolset の設定 > 外見)。そのため、それがオンの間は「外見を保存」と「保存するもの」のスイッチはグレー表示になります。「武装画面」の項目はいつもどおり使えます。",

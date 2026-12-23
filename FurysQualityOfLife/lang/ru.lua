@@ -2240,6 +2240,7 @@ SI_FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "Введите /fqol, чтобы отк�
 SI_FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "Хотите назначить клавишу? Нажмите Esc, выберите «Управление», затем Fury's Addons.",
 SI_FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "Внешний вид и строки чата: Настройки Quality of Life > <<1>>.",
 SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "Открыть отчёт об этом бое",
+SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT_TIP = "Открывает сохранённый отчёт об этом бое в вашем Tank, Healer или DPS Toolset.",
 SI_FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "В ваших ролевых тулсетах нет сохранённого отчёта об этом бое.",
 SI_FURYSQUALITYOFLIFE_ARMORY_OLD_TOOLSET = "|cFFC857«Стиль Вооружения» выполняет старая версия Fury's Armory Toolset.|r Переключатели здесь недоступны, пока Fury's Armory Toolset не обновлён. После обновления «Стиль Вооружения» работает здесь, с вашими настройками и сохранённым внешним видом.",
 SI_FURYSQUALITYOFLIFE_ARMORY_LOOK_RESTS = "Fury's Armory Toolset сохраняет внешний вид с каждым своим вариантом (настройки Fury's Armory Toolset > Вид), поэтому «Сохранять мой внешний вид» и переключатели в разделе «Что сохраняется» недоступны, пока это включено. Всё в разделе «На экране Вооружения» работает как обычно.",

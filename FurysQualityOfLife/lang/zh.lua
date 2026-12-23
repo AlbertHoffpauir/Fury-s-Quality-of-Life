@@ -2240,6 +2240,7 @@ SI_FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "输入 /fqol 打开主窗口。它的六
 SI_FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "想为某个功能设一个按键？按 Esc，点击控制，然后点击 Fury's Addons。",
 SI_FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "外观和聊天行：Quality of Life 设置 > <<1>>。",
 SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "打开这场战斗的报告",
+SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT_TIP = "在你的 Tank、Healer 或 DPS Toolset 中打开这场战斗已保存的报告。",
 SI_FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "你的职责工具集中没有保存那场战斗的报告。",
 SI_FURYSQUALITYOFLIFE_ARMORY_OLD_TOOLSET = "|cFFC857旧版 Fury's Armory Toolset 正在运行军械库外观。|r 在 Fury's Armory Toolset 更新之前，这里的开关显示为灰色。更新后，军械库外观在这里运行，并带上你的设置和保存的外观。",
 SI_FURYSQUALITYOFLIFE_ARMORY_LOOK_RESTS = "Fury's Armory Toolset 正在为它的每个变体保存外观（Fury's Armory Toolset 设置 > 外观），所以在它开启期间，“保存我的外观”和“保存什么”下的开关显示为灰色。“在军械库界面上”下的功能照常使用。",

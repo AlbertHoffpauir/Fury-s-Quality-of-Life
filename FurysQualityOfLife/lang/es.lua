@@ -2240,6 +2240,7 @@ SI_FURYSQUALITYOFLIFE_WALK_DONE_MAIN = "Escribe /fqol para abrir la ventana prin
 SI_FURYSQUALITYOFLIFE_WALK_DONE_KEYS = "¿Quieres una tecla para algo? Pulsa Esc, haz clic en Controles y luego en Fury's Addons.",
 SI_FURYSQUALITYOFLIFE_WALK_DONE_LOOK = "El aspecto y las líneas de chat: Ajustes de Quality of Life > <<1>>.",
 SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT = "Abrir el informe de este combate",
+SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT_TIP = "Abre el informe guardado de este combate en tu Tank, Healer o DPS Toolset.",
 SI_FURYSQUALITYOFLIFE_RUN_NO_FIGHT = "No hay ningún informe de ese combate guardado en tus toolsets de rol.",
 SI_FURYSQUALITYOFLIFE_ARMORY_OLD_TOOLSET = "|cFFC857Una versión antigua de Fury's Armory Toolset está ejecutando Estilo de armería.|r Los interruptores de aquí están en gris hasta que se actualice Fury's Armory Toolset. Tras la actualización, Estilo de armería funciona aquí, con tus ajustes y aspectos guardados.",
 SI_FURYSQUALITYOFLIFE_ARMORY_LOOK_RESTS = "Fury's Armory Toolset guarda un aspecto con cada una de sus variantes (ajustes de Fury's Armory Toolset > Aspecto), así que «Guardar mi aspecto» y los interruptores de «Qué guarda» están en gris mientras eso esté activado. Todo lo de «En la pantalla de armería» funciona como siempre.",
