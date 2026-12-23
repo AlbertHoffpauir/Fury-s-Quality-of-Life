@@ -1054,11 +1054,11 @@ end
 -- Posts a kept listing at once (the strip's Repost, and the Repost key).
 local function Repost(snap)
     if not snap then
-        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.GENERAL_ALERT_ERROR, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_NO_LAST))
+        PlaySound(SOUNDS.GENERAL_ALERT_ERROR); QOL.Theme.Note(GetString(SI_FURYSQUALITYOFLIFE_GF_LT_NO_LAST), "bad")
         return
     end
     if Hosting() then
-        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.GENERAL_ALERT_ERROR, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_HOSTING))
+        PlaySound(SOUNDS.GENERAL_ALERT_ERROR); QOL.Theme.Note(GetString(SI_FURYSQUALITYOFLIFE_GF_LT_HOSTING), "bad")
         return
     end
     Put(snap, DRAFT)
@@ -1102,7 +1102,7 @@ end
 local function ColorText(which)
     local edit = FormEdit(which)
     if Plain(edit:GetText()) == "" then
-        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.GENERAL_ALERT_ERROR, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_NO_TEXT))
+        PlaySound(SOUNDS.GENERAL_ALERT_ERROR); QOL.Theme.Note(GetString(SI_FURYSQUALITYOFLIFE_GF_LT_NO_TEXT), "bad")
         return
     end
     local start = ZO_ColorDef:New(S.gfColors[which] or "ECEAF8")
