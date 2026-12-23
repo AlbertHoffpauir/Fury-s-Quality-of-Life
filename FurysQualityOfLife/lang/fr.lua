@@ -2268,5 +2268,8 @@ SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "au choix de l'artisan",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  ouvrir ou fermer la fenêtre Commande d'artisanat (une commande Discord vers Lazy Set Crafter)",
 SI_FURYSQUALITYOFLIFE_CMD_TITLE = "Commande de chat",
 SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  afficher ou masquer la fenêtre Recherche de groupe",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES = "Fonctions QoL",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nCliquez pour un menu des fenêtres de Quality of Life.",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "Fonctions QoL : un menu des fenêtres de Quality of Life, de A à Z : Invitation auto, Commande d'artisanat, Recherche de groupe, Pistes, Carte de score de partie et Cartes de repérage (chacune tant que sa fonction est activée), Déplacer mes fenêtres et la fenêtre principale. Il active ou désactive aussi le journal de combat et indique son état. Survolez-le pour les engagements d'aujourd'hui et de demain.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -2268,5 +2268,8 @@ SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "職人にお任せ",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  クラフト注文ウィンドウを開く/閉じる (Discordの注文をLazy Set Crafterへ)",
 SI_FURYSQUALITYOFLIFE_CMD_TITLE = "チャットコマンド",
 SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  グループ検索ウィンドウを表示/非表示",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES = "QoL機能",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nクリックで Quality of Life のウィンドウのメニューを開きます。",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "QoL機能：Quality of Life のウィンドウのメニュー (アルファベット順)：自動招待、クラフト注文、グループ検索、手掛かり、ランスコアカード、調査報告 (それぞれ機能がオンのとき)、ウィンドウを移動、メインウィンドウ。戦闘ログのオン/オフも切り替え、今の状態を表示します。マウスを乗せると今日と明日の誓いが分かります。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

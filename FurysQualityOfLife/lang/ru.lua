@@ -2268,5 +2268,8 @@ SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "на выбор мастера",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  открыть или закрыть окно Заказ на крафт (заказ из Discord в Lazy Set Crafter)",
 SI_FURYSQUALITYOFLIFE_CMD_TITLE = "Команда чата",
 SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  показать или скрыть окно Поиск групп",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES = "Функции QoL",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nЩёлкните, чтобы открыть меню окон Quality of Life.",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "Функции QoL: меню окон Quality of Life, от А до Я: Автоприглашение, Заказ на крафт, Поиск групп, Зацепки, Карточка забега и Карты исследований (каждое, пока включена его функция), Переместить мои окна и главное окно. Также включает или выключает журнал боя и показывает, включён ли он сейчас. Наведите курсор, чтобы увидеть сегодняшние и завтрашние обеты.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

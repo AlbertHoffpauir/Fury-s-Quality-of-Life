@@ -2277,5 +2277,8 @@ SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "crafter's choice",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  open or close the Crafting order window (a Discord order into Lazy Set Crafter)",
 SI_FURYSQUALITYOFLIFE_CMD_TITLE = "Slash command",
 SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  show or hide the Group finder window",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES = "QoL Features",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nClick for a menu of Quality of Life's windows.",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "QoL Features: a menu of Quality of Life's windows, A to Z: Auto invite, Crafting order, Group finder, Leads, Run scorecard and Survey maps (each while its feature is on), Move my windows and the main window. It also turns the combat log on or off and says which it is now. Hover over it for today's and tomorrow's pledges.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

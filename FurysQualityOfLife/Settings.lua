@@ -771,6 +771,7 @@ function QOL.InitSettings()
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_SIX_BUTTONS_ON_THE_GAME_SCREEN) },
         { type = "description", text = GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE) },   -- 2026.12.19.10
+        { type = "description", text = GetString(SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE) },   -- 2026.12.22.08
         Switch("panelOn", GetString(SI_FURYSQUALITYOFLIFE_SIDE_PANEL), GetString(SI_FURYSQUALITYOFLIFE_SHOWS_THE_SIDE_PANEL_ON_THE), QOL.RefreshSidePanel),
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_WHICH_ASSISTANT), sub = true },
         QOL.AssistantSetting("armorer", GetString(SI_FURYSQUALITYOFLIFE_ARMORER)),

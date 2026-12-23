@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.22.08
+- New side panel button: QoL Features. Click it for a menu of this addon's windows, A to Z: Auto invite, Crafting order, Group finder, Leads, Run scorecard and Survey maps (each while its feature is on), Move my windows and the main window. It also turns the combat log on or off and says which it is now. Hover over it for today's and tomorrow's pledges.
+
 ## 2026.12.22.07
 - Every feature that has a slash command shows it in its own settings box (and in the main window), so you can see it while you set the feature up. Crafting order, Group finder, Leads, Run scorecard and the rest.
 - `/fqol help` lists `/fgroupfinder` too.

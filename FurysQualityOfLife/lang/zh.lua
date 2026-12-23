@@ -2268,5 +2268,8 @@ SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "由工匠决定",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  打开或关闭制作订单窗口 (把 Discord 订单放入 Lazy Set Crafter)",
 SI_FURYSQUALITYOFLIFE_CMD_TITLE = "聊天命令",
 SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  显示或隐藏队伍查找器窗口",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES = "QoL 功能",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\n点击打开 Quality of Life 窗口的菜单。",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "QoL 功能：Quality of Life 窗口的菜单，按 A 到 Z 排列：自动邀请、制作订单、队伍查找器、线索、副本成绩卡和调查地图（各自在其功能打开时显示）、移动我的窗口和主窗口。它还可以打开或关闭战斗日志，并显示当前状态。鼠标悬停可查看今天和明天的誓约。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -2268,5 +2268,8 @@ SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "Wahl des Handwerkers",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  Fenster Handwerksauftrag öffnen oder schließen (ein Discord-Auftrag in Lazy Set Crafter)",
 SI_FURYSQUALITYOFLIFE_CMD_TITLE = "Chatbefehl",
 SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  Fenster Gruppensuche zeigen oder verbergen",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES = "QoL-Funktionen",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nKlicke für ein Menü der Fenster von Quality of Life.",
+SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "QoL-Funktionen: ein Menü der Fenster von Quality of Life, von A bis Z: Auto-Einladung, Handwerksauftrag, Gruppensuche, Spuren, Lauf-Punktekarte und Fundberichte (jedes, solange seine Funktion an ist), Meine Fenster verschieben und das Hauptfenster. Es schaltet auch das Kampfprotokoll ein oder aus und zeigt, was es gerade ist. Fahre mit der Maus darüber für die Gelöbnisse von heute und morgen.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
