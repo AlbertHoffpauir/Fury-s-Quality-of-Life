@@ -2266,5 +2266,7 @@ SI_FURYSQUALITYOFLIFE_CRAFT_NOT_CRAFTABLE = "Pas un ensemble fabricable",
 SI_FURYSQUALITYOFLIFE_CRAFT_ADDED = "Commande d'artisanat de <<2>> : ajouté à la file de Lazy Set Crafter : <<1>>.",
 SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "au choix de l'artisan",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  ouvrir ou fermer la fenêtre Commande d'artisanat (une commande Discord vers Lazy Set Crafter)",
+SI_FURYSQUALITYOFLIFE_CMD_TITLE = "Commande de chat",
+SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  afficher ou masquer la fenêtre Recherche de groupe",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -2266,5 +2266,7 @@ SI_FURYSQUALITYOFLIFE_CRAFT_NOT_CRAFTABLE = "Kein herstellbares Set",
 SI_FURYSQUALITYOFLIFE_CRAFT_ADDED = "Handwerksauftrag von <<2>>: in die Warteschlange von Lazy Set Crafter gelegt: <<1>>.",
 SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "Wahl des Handwerkers",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  Fenster Handwerksauftrag öffnen oder schließen (ein Discord-Auftrag in Lazy Set Crafter)",
+SI_FURYSQUALITYOFLIFE_CMD_TITLE = "Chatbefehl",
+SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  Fenster Gruppensuche zeigen oder verbergen",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

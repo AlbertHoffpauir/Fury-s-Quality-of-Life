@@ -2266,5 +2266,7 @@ SI_FURYSQUALITYOFLIFE_CRAFT_NOT_CRAFTABLE = "不是可制作的套装",
 SI_FURYSQUALITYOFLIFE_CRAFT_ADDED = "来自 <<2>> 的制作订单：已加入 Lazy Set Crafter 队列：<<1>>。",
 SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "由工匠决定",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  打开或关闭制作订单窗口 (把 Discord 订单放入 Lazy Set Crafter)",
+SI_FURYSQUALITYOFLIFE_CMD_TITLE = "聊天命令",
+SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  显示或隐藏队伍查找器窗口",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

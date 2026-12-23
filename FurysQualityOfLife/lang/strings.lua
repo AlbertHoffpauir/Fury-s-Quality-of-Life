@@ -2275,5 +2275,7 @@ SI_FURYSQUALITYOFLIFE_CRAFT_NOT_CRAFTABLE = "Not a set you can craft",
 SI_FURYSQUALITYOFLIFE_CRAFT_ADDED = "Crafting order from <<2>>: added to Lazy Set Crafter's queue: <<1>>.",
 SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "crafter's choice",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  open or close the Crafting order window (a Discord order into Lazy Set Crafter)",
+SI_FURYSQUALITYOFLIFE_CMD_TITLE = "Slash command",
+SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  show or hide the Group finder window",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

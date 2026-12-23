@@ -46,7 +46,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.22.06"
+QOL.version = "2026.12.22.07"
 
 -- 2026.12.19.05: a word put inside a sentence in lower case. German writes nouns with a
 -- capital letter, so it stays as it is there.
@@ -871,6 +871,7 @@ local function Help()
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_LEADS_OPEN_OR_CLOSE_THE))
     Say(GetString(SI_FURYSQUALITYOFLIFE_RUN_HELP))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FAUTOINVITE_OPEN_OR_CLOSE_THE_AUTO))
+    Say(GetString(SI_FURYSQUALITYOFLIFE_GF_SLASH))   -- 2026.12.22.07: was missing from this list
     Say(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_SLASH))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_PLEDGES_TODAY_S_AND_TOMORROW))
     QOL.Theme.SlashHelp("/fqol", "move")   -- 2026.12.21.08 (one-product review, B2): the shared "move" line

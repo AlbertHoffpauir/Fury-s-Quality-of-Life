@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.22.07
+- Every feature that has a slash command shows it in its own settings box (and in the main window), so you can see it while you set the feature up. Crafting order, Group finder, Leads, Run scorecard and the rest.
+- `/fqol help` lists `/fgroupfinder` too.
+
 ## 2026.12.22.06
 - Crafting order: an order with a level no gear is made at (CP155, level 3) now shows "Can't read this piece" instead of a Lua error.
 

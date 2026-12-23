@@ -2266,5 +2266,7 @@ SI_FURYSQUALITYOFLIFE_CRAFT_NOT_CRAFTABLE = "作成できないセットです",
 SI_FURYSQUALITYOFLIFE_CRAFT_ADDED = "<<2>> のクラフト注文: Lazy Set Crafterのキューに追加: <<1>>。",
 SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "職人にお任せ",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  クラフト注文ウィンドウを開く/閉じる (Discordの注文をLazy Set Crafterへ)",
+SI_FURYSQUALITYOFLIFE_CMD_TITLE = "チャットコマンド",
+SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  グループ検索ウィンドウを表示/非表示",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

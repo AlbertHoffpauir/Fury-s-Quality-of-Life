@@ -2266,5 +2266,7 @@ SI_FURYSQUALITYOFLIFE_CRAFT_NOT_CRAFTABLE = "Этот комплект нель�
 SI_FURYSQUALITYOFLIFE_CRAFT_ADDED = "Заказ на крафт от <<2>>: добавлено в очередь Lazy Set Crafter: <<1>>.",
 SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE = "на выбор мастера",
 SI_FURYSQUALITYOFLIFE_CRAFT_SLASH = "/fcraftorder  открыть или закрыть окно Заказ на крафт (заказ из Discord в Lazy Set Crafter)",
+SI_FURYSQUALITYOFLIFE_CMD_TITLE = "Команда чата",
+SI_FURYSQUALITYOFLIFE_GF_SLASH = "/fgroupfinder  показать или скрыть окно Поиск групп",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
