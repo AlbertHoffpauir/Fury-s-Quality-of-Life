@@ -1039,6 +1039,7 @@ local function OnAddOnLoaded(_, name)
     -- AutoInvite.lua yet; skip it then instead of stopping here (settings below must still load).
     QOL.InitAutoInvite()   -- 2026.12.13.10
     QOL.InitCraftOrder()   -- 2026.12.22.04
+    QOL.InitGearSets()     -- 2026.12.22.09: LibFury.Gear (Albert)
     -- 2026.12.14.14: ideas from Kyzderp's Derps
     QOL.InitQuestTracker()
     QOL.InitRapport()

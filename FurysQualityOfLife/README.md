@@ -221,6 +221,18 @@ Addons can't send chat by themselves, so these only fill the group chat box: pre
 *Starts turned off.*  
 In group dungeons, trials and arenas, when you go into combat, one line in your own chat window names who pulled, with their role and the boss if there is one. It goes by the first damage report a group member shares through LibGroupCombatStats (optional library; most trial players run an addon that uses it, and turning this on shares your own damage numbers through it too). When no report comes in time, it says it couldn't tell. Nobody else sees it. Switches: skip it when a tank pulled, only boss fights, hide "couldn't tell". It can also flash on screen, or go in the group chat box once the fight is over, for you to send. Reports come about every two seconds, so it is close, not a referee.  
 
+## Gear sets at the bank
+
+*Starts turned off.*  
+
+- Gear sets, carry kits and groups you take out of the bank and put back in one click. A small window opens next to your bank or a storage chest (its own switch): pick a row, then **Wear**, **Take out** (into your bag, nothing worn) or **Store** (back into the open bank or chest; pieces you wear are named first and come off only if you say so). The same window can open next to your inventory (its own switch).
+- **Carry kit**: any pieces, any number, in any slots, for your bag. Made for a training kit: take it out, swap pieces in on the fly when a skill line maxes, and store it again without going through the bank piece by piece.
+- **Gear set**: one piece per slot, worn together. **Group**: several gear sets worn together, or **Carry only** to take them out and store them together.
+- **New** in the side window makes a carry kit, a gear set from what you wear, or a group. Right-click a row to **Edit** (name, type, tags, key, pieces) or **Delete** it.
+- **Right-click a piece** in your bag, bank, chest or character window (its own switch, needs [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html)): **Add to** the set you used last, **Add to a gear set...** (pick one, or name a new one and tick Carry kit), or **Remove from** a set it is in.
+- **Gear keys 1 to 5** in Controls > Fury's Addons: give each a set, kit or group in its editor. A set or group is worn; a kit at the bank is taken out, or stored when it is already in your bag.
+- With [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) installed, both addons show the same list and the same window, which then also lists your variations.
+
 ## Group finder window
 
 *Starts turned off.*  

@@ -14,7 +14,7 @@ QOL.walkSwitches = {}
 -- question or a line of the game's; Loot history and Sneak auto loot are with Gear and bags.
 QOL.GROUPS = {
     { name = GetString(SI_FURYSQUALITYOFLIFE_COMBAT), GetString(SI_FURYSQUALITYOFLIFE_COMBAT_LOG), GetString(SI_FURYSQUALITYOFLIFE_QUICKSLOT_PICKER), GetString(SI_FURYSQUALITYOFLIFE_RESOURCE_BARS), GetString(SI_FURYSQUALITYOFLIFE_RUN_SUMMARY), GetString(SI_FURYSQUALITYOFLIFE_SKILL_BARS), GetString(SI_FURYSQUALITYOFLIFE_STACK_TRACKER), GetString(SI_FURYSQUALITYOFLIFE_WHO_PULLED) },
-    { name = GetString(SI_FURYSQUALITYOFLIFE_GEAR_AND_BAGS), GetString(SI_FURYSQUALITYOFLIFE_ARMOR_LOCK), GetString(SI_LIBFURY_W_ARMORY_STYLE), GetString(SI_FURYSQUALITYOFLIFE_CONTAINERS_2), GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER), GetString(SI_LIBFURY_W_DECONSTRUCT), GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2), GetString(SI_FURYSQUALITYOFLIFE_GEAR_CHECK), GetString(SI_FURYSQUALITYOFLIFE_LOOT_HISTORY), GetString(SI_FURYSQUALITYOFLIFE_REFINE_ALL), GetString(SI_FURYSQUALITYOFLIFE_SNEAK_AUTO_LOOT), GetString(SI_FURYSQUALITYOFLIFE_STICKERBOOK_BIND) },
+    { name = GetString(SI_FURYSQUALITYOFLIFE_GEAR_AND_BAGS), GetString(SI_FURYSQUALITYOFLIFE_ARMOR_LOCK), GetString(SI_LIBFURY_W_ARMORY_STYLE), GetString(SI_FURYSQUALITYOFLIFE_CONTAINERS_2), GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER), GetString(SI_LIBFURY_W_DECONSTRUCT), GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2), GetString(SI_FURYSQUALITYOFLIFE_GEAR_CHECK), GetString(SI_LIBFURY_GEAR_BOX), GetString(SI_FURYSQUALITYOFLIFE_LOOT_HISTORY), GetString(SI_FURYSQUALITYOFLIFE_REFINE_ALL), GetString(SI_FURYSQUALITYOFLIFE_SNEAK_AUTO_LOOT), GetString(SI_FURYSQUALITYOFLIFE_STICKERBOOK_BIND) },
     { name = GetString(SI_FURYSQUALITYOFLIFE_GROUPS_AND_DUNGEONS), GetString(SI_FURYSQUALITYOFLIFE_AUTO_INVITE), GetString(SI_FURYSQUALITYOFLIFE_CHEST_AND_HEAVY_SACK), GetString(SI_FURYSQUALITYOFLIFE_CLOUDREST_BAR_SWAP), GetString(SI_FURYSQUALITYOFLIFE_DISMISS_PETS_AND_COMPANIONS), GetString(SI_FURYSQUALITYOFLIFE_DUNGEON_A_TO_Z), GetString(SI_FURYSQUALITYOFLIFE_GF_BOX), GetString(SI_FURYSQUALITYOFLIFE_GROUP_NAMES), GetString(SI_FURYSQUALITYOFLIFE_GROUP_FRAMES), GetString(SI_FURYSQUALITYOFLIFE_QUEUE_ALERT), GetString(SI_FURYSQUALITYOFLIFE_QUEST_TRACKER_IN_TRIALS), GetString(SI_FURYSQUALITYOFLIFE_STICKERBOOK_QUEUE) },
     { name = GetString(SI_FURYSQUALITYOFLIFE_POPUPS_AND_PROMPTS), GetString(SI_FURYSQUALITYOFLIFE_AUTO_CONFIRM), GetString(SI_FURYSQUALITYOFLIFE_CLOSE_BOOKS), GetString(SI_FURYSQUALITYOFLIFE_FRIENDS_NOTIFICATION), GetString(SI_FURYSQUALITYOFLIFE_GROUP_NOTIFICATIONS), GetString(SI_FURYSQUALITYOFLIFE_MAIL_NOTIFICATIONS), GetString(SI_FURYSQUALITYOFLIFE_SKIP_THE_FIRST_DIALOG), GetString(SI_FURYSQUALITYOFLIFE_TOME_CHALLENGES), GetString(SI_FURYSQUALITYOFLIFE_TRAVEL_TO_GROUP_LEADER), GetString(SI_FURYSQUALITYOFLIFE_WAYSHRINE_CONFIRMATION) },
     { name = GetString(SI_FURYSQUALITYOFLIFE_UPKEEP), GetString(SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_WEAPONS), GetString(SI_FURYSQUALITYOFLIFE_AUTO_REPAIR), GetString(SI_FURYSQUALITYOFLIFE_FOOD), GetString(SI_FURYSQUALITYOFLIFE_REMINDERS) },
@@ -1501,6 +1501,27 @@ function QOL.InitSettings()
         { type = "button", name = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_OPEN),
           tooltip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_OPEN_TIP),
           func = function() QOL.ToggleCraftOrder() end },
+
+        -- 2026.12.22.09 (Albert: "I would like this in QoL"): LibFury's gear sets, carry kits and groups,
+        -- the same list as Fury's Armory Toolset. The three switches under it are shared with it.
+        { type = "header", name = GetString(SI_LIBFURY_GEAR_BOX), state = On("gearSets") },
+        { type = "description", text = GetString(SI_LIBFURY_GEAR_BOX_TIP) },
+        Switch("gearSets", GetString(SI_LIBFURY_GEAR_BOX), GetString(SI_LIBFURY_GEAR_BOX_TIP), QOL.RefreshGearSets),
+        { type = "checkbox", name = GetString(SI_LIBFURY_GEAR_OPT_SIDE), tooltip = GetString(SI_LIBFURY_GEAR_OPT_SIDE_TIP), default = false,
+          disabled = function() return not QOL.GearSetsOn() end,
+          getFunc = function() return LibFury.Gear.Opts().side == true end,
+          setFunc = function(value) LibFury.Gear.SetOpt("side", value) end },
+        { type = "checkbox", name = GetString(SI_LIBFURY_GEAR_OPT_BAG), tooltip = GetString(SI_LIBFURY_GEAR_OPT_BAG_TIP), default = false,
+          disabled = function() return not QOL.GearSetsOn() end,
+          getFunc = function() return LibFury.Gear.Opts().bagSide == true end,
+          setFunc = function(value) LibFury.Gear.SetOpt("bagSide", value) end },
+        { type = "checkbox", name = GetString(SI_LIBFURY_GEAR_OPT_MENU), default = false,
+          tooltip = LibFury.Gear.MenuReady() and GetString(SI_LIBFURY_GEAR_OPT_MENU_TIP)
+              or GetString(SI_LIBFURY_GEAR_OPT_MENU_TIP) .. "\n\n" .. GetString(SI_LIBFURY_GEAR_OPT_MENU_NEEDS),
+          disabled = function() return not QOL.GearSetsOn() or not LibFury.Gear.MenuReady() end,
+          getFunc = function() return LibFury.Gear.Opts().menu == true end,
+          setFunc = function(value) LibFury.Gear.SetOpt("menu", value) end },
+        { type = "description", text = GetString(SI_LIBFURY_GEAR_OPT_KEYS) },
 
         -- 2026.12.18.08: Albert's ask; writ ids as WritWorthy lists them (credited on the ESOUI page only)
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2), state = On("destroyWrits") },
