@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.11
+- House editor, Item tab: the "No item picked" sentence was written in the title font, ran to a second line and sat on the X / Y / Z row. It is one line in the small text font now, and a long item name ends in "..." instead of wrapping.
+
 ## 2026.12.23.10
 - Crafting order: a long order scrolls now. Its pieces ran over the Add and Clear buttons and out of the window, and the piece list under Accepted orders could do the same.
 - Crafting order: the missing pieces pop-up names up to 20 pieces and counts the rest, and a mail list written with nothing to attach stays within the length the game takes.

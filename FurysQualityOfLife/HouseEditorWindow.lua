@@ -239,11 +239,16 @@ local function FillItem()
         item = nil
         HE.Marks.Focus(nil)
     end
+    local T = QOL.Theme
     if not item then
+        tab.name:SetFont(T.Font(T.FONT_BODY))
+        tab.name:SetColor(T.SUB:UnpackRGBA())
         tab.name:SetText(G(SI_FURYSQUALITYOFLIFE_HE_NO_ITEM))
         for _, f in ipairs(FIELDS) do tab.boxes[f]:SetText("") end
         return
     end
+    tab.name:SetFont(T.Font(T.FONT_TITLE))
+    tab.name:SetColor(T.TEXT:UnpackRGBA())
     tab.name:SetText(HE.Name(item))
     local spot = HE.Spot(item)
     for _, f in ipairs({ "x", "y", "z" }) do tab.boxes[f]:SetText(tostring(zo_round(spot[f]))) end
@@ -304,6 +309,11 @@ local function MakeItemTab(tab)
     tab.name = Label(NAME .. "ItemName", p, T.FONT_TITLE, T.TEXT)
     tab.name:SetAnchor(TOPLEFT, p, TOPLEFT, 0, 42)
     tab.name:SetAnchor(TOPRIGHT, p, TOPRIGHT, 0, 42)
+    -- 2026.12.23.11 (Albert's screenshot: the "No item picked..." sentence stood here in the title
+    -- font, ran to a second line and sat on the X / Y / Z row): this line is one line, always.
+    -- A name that is too long ends in "..."; the sentence is written in the small text font.
+    tab.name:SetMaxLineCount(1)
+    tab.name:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
     tab.boxes = {}
     local names = {
         x = G(SI_FURYSQUALITYOFLIFE_HE_X), y = G(SI_FURYSQUALITYOFLIFE_HE_Y), z = G(SI_FURYSQUALITYOFLIFE_HE_Z),
