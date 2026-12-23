@@ -581,6 +581,7 @@ Verschiebt platzierte Einrichtung genau: einen Gegenstand per Zahlen oder kleine
 - Helfer: Ein Druck stellt deine Assistenten (Bankier, Händler, Hehler, Waffenkammer und die übrigen), Lagertruhen und -kisten und das Einrichtungsgewölbe in einem Hufeisen um dich auf, zu dir gerichtet. Sie bleiben dort. Stell dich vorher dorthin, wo du sie willst, und schau zur Mitte.
 - Sicherungen: Eine Sicherung hält fest, wo jeder Gegenstand in diesem Haus steht. Vor jeder Gruppenverschiebung, jedem Muster, Aufstellen oder Wiederherstellen wird von selbst eine gespeichert (höchstens eine alle 5 Minuten; die letzten 3 bleiben). Speichere eigene mit Namen, um sie dauerhaft zu behalten.
 - Öffnet das Haus-Editor-Fenster neben dem Wohnungseditor des Spiels und schließt es wieder, wenn du den Wohnungseditor verlässt. Öffnet das Haus-Editor-Fenster. Auch /fhouseeditor und eine Taste unter Steuerung.
+- Neu in 2026.12.23.01: der Reiter Wie geht das, Tasten im Wohnungseditor (Wählen, Andocken, Rückgängig, Schieben), Ringe und Nummern an gewählten Gegenständen, eine Vorschau für Muster, Muster direkt aus deinen Taschen, Ausrichten / Gleichmäßig verteilen / Spiegeln / Zu mir holen, ein kleines Fenster und Sicherungen, die aufgehobene Gegenstände neu platzieren.
 
 ## Lichter im Haus
 

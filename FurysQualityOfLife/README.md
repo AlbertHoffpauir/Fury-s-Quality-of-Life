@@ -573,14 +573,18 @@ Turn on its switch first (main window > Leads). Until then, `/fqol leads` only s
 ## House editor
 
 *Starts turned off.*  
-Moves placed furniture exactly: one item by numbers or small nudges, a group of items together, a group laid out in a pattern (floor, wall, room, row, stairs, circle and more), your assistants and storage set up in front of you, and backups of where everything stands. Works in your own houses and where you are a decorator.  
+Moves placed furniture exactly: one item by numbers or small nudges, a group of items together, a group (or furnishings straight from your bags) laid out in a pattern (floor, wall, room, row, stairs, circle and more), your assistants and storage set up in front of you, and backups that put the house back. Works in your own houses and where you are a decorator.  
 
-- Item: pick the item you look at (or the last one placed), type where it stands (X, Y, Z in cm) and how it is turned (pitch, yaw, roll in degrees), or nudge and turn it in steps relative to your view. Stand it straight, copy and paste a spot.
-- Group: add what you look at, all of one kind, all of one category, all within a distance of you, or all by name (such as mundus). Move, turn, level and face the whole group together.
-- Layout: Floor, Wall, Room, Row, Stairs, Circle, Spiral, Stack, Scatter, Arc, Bridge, Cube, Pyramid, Cone, Dome, Sphere. Which item goes where: in the order you picked them, A to Z by name (good for mundus stones), or at random.
+- How do I: the first tab lists the common jobs, each with the few steps it takes and a button that goes there.
+- Keys in the game's housing editor (Controls > Keybindings > Housing Editor > Fury's Quality of Life): Pick what I look at, Snap, Undo, open/close the window, and nudge keys.
+- Marks in the house: every picked item gets a ring on the floor and a number in the order picked. Preview on the Layout tab shows a dashed ring for every spot before anything moves.
+- Item: pick the item you look at (or the last one placed), type where it stands (X, Y, Z in cm) and how it is turned (pitch, yaw, roll in degrees), or nudge and turn it in steps relative to your view. Stand it straight, copy and paste a spot, or Snap it against the nearest item.
+- Group: add what you look at, all of one kind, all of one category, all within a distance of you, or all by name (such as mundus). Move, turn, level and face the whole group together; Line up, Space evenly, Flip, Bring to me, Center on what I look at.
+- Layout: Floor, Wall, Room, Row, Stairs, Circle, Spiral, Stack, Scatter, Arc, Bridge, Cube, Pyramid, Cone, Dome, Sphere. Use the items you picked, or place a kind of furnishing straight from your bags, bank, storage chests or Furniture Vault. Which item goes where: in the order you picked them, A to Z by name (good for mundus stones), or at random.
 - Helpers: One press sets up your assistants (banker, merchant, fence, armory and the rest), storage chests and coffers and the Furniture Vault in a horseshoe around you, facing you. They stay there. Stand where you want them and look toward the middle first.
-- Backups: A backup is where every item in this house stands. One is saved by itself before each group move, layout, setup or restore (at most one every 5 minutes; the last 3 are kept). Save your own with a name to keep it for good.
-- Opens beside the game's housing editor (a switch in the box), from `/fhouseeditor` or `/fqol houseeditor`, a key in Controls, and a side panel button in houses you own. Undo, Redo and Stop on every tab; every move is paced one item at a time.
+- Backups: A backup is where every item in this house stands. One is saved by itself before each group move, layout, setup or restore (at most one every 5 minutes; the last 3 are kept). Save your own with a name to keep it for good. Restore shows what will happen first, moves items back (also ones picked up and placed again since), and can take picked-up items out of your bags; items it cannot find are skipped and listed.
+- Small window: only the nudges, Snap and Undo, so the house stays in view.
+- Opens beside the game's housing editor (a switch in the box), from `/fhouseeditor` or `/fqol houseeditor`, a key in Controls, and a side panel button in houses you own. Undo, Redo and Stop on every tab; Undo also takes back items you moved by hand. Every move is paced one item at a time.
 
 ## House lights
 

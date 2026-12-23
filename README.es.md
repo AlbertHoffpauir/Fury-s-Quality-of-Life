@@ -581,6 +581,7 @@ Mueve el mobiliario colocado con precisión: un objeto con números o pequeños 
 - Asistentes: Una pulsación coloca tus asistentes (banquero, mercader, perista, armería y los demás), cofres y arcones de almacenaje y la cámara del mobiliario en herradura a tu alrededor, mirándote. Se quedan ahí. Ponte primero donde los quieras y mira hacia el centro.
 - Copias: Una copia guarda dónde está cada objeto de esta casa. Se guarda una sola antes de cada movimiento de grupo, patrón, colocación o restauración (como mucho una cada 5 minutos; se guardan las 3 últimas). Guarda las tuyas con nombre para conservarlas siempre.
 - Abre la ventana del editor de casa junto al editor de vivienda del juego, y la cierra al salir de él. Abre la ventana del editor de casa. También /fhouseeditor, y una tecla en Controles.
+- Nuevo en 2026.12.23.01: la pestaña Cómo se hace, teclas dentro del editor de vivienda (Elegir, Pegar, Deshacer, ajustes), anillos y números en los objetos elegidos, vista previa de los patrones, patrones directamente desde tus bolsas, Alinear / Espaciar por igual / Voltear / Traer hasta mí, una ventana pequeña y copias que vuelven a colocar los objetos recogidos.
 
 ## Luces de la casa
 

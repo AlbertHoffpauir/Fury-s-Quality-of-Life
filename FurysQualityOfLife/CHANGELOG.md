@@ -1,5 +1,18 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.01
+- House editor, round 2. Easier to use, and it does more of the work.
+- New first tab, How do I: the six common jobs, each with the few steps it takes and a button that goes there. Every tab says in one sentence what it is for.
+- Keys that work inside the game's housing editor (Controls > Keybindings > Housing Editor > Fury's Quality of Life): Pick what I look at, Snap, Undo, open/close the window, and eight nudge keys. Pick adds the item you look at to the group, or takes it out.
+- Picked items are marked in the house: a ring on the floor and a number in the order picked (numbers up to 64). The item on the Item tab gets a gold ring.
+- Layout: Preview shows a dashed ring for every spot before anything moves. Use "Items from my bags" to place furnishings straight from your bags, bank, storage chests or Furniture Vault into the pattern; they become the group.
+- Group: Line up, Space evenly, Flip, Bring to me and Center on what I look at. The group list can be clicked (click: Item tab, right click: out of the group). Turning a group now also turns tilted items correctly.
+- Item: Snap slides the item until it touches the nearest item next to it.
+- Small window: only the nudges, Snap and Undo, so you can see the house. Full window brings the big one back.
+- Backups: a restore now knows an item that was picked up and placed again, and can take picked-up items out of your bags and place them again. You see what will happen first; items it cannot find are skipped and listed. A switch skips the picked-up ones too.
+- Undo also takes back items you moved by hand in the housing editor.
+- Fixed: a 1 cm nudge did nothing. Moves now wait for the game to finish each one instead of a fixed timer, and a refused move is tried again.
+
 ## 2026.12.22.11
 - New: House editor (World and game). A window for moving placed furniture exactly, in five tabs. Item: type where an item stands and how it is turned, or nudge and turn it in steps relative to your view; copy and paste a spot. Group: pick many items (what you look at, all of one kind or category, all near you, or by name) and move, turn, level or face them together. Layout: lay the group out as a floor, wall, room (square, rectangle, round or octagon, with a doorway), row, stairs, circle, spiral, stack, scatter or arc, or as a bridge, cube, pyramid, cone, dome or sphere, in picked, A to Z or random order. Helpers: one press sets up your assistants, storage chests and coffers and the Furniture Vault in a horseshoe around you, and they stay. Backups: saved before each change (the last 3) plus your own named ones, and Restore. Undo and Redo on every tab. Opens beside the game's housing editor, from /fhouseeditor, a key, and a side panel button in houses you own. Starts turned off.
 

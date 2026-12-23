@@ -581,6 +581,7 @@ Déplace le mobilier placé avec précision : un objet par des nombres ou de pet
 - Assistants: Un seul clic installe vos assistants (banquier, marchand, receleur, armurerie et les autres), coffres et malles de rangement et la chambre forte du mobilier en fer à cheval autour de vous, tournés vers vous. Ils y restent. Placez-vous d'abord où vous les voulez et regardez vers le milieu.
 - Sauvegardes: Une sauvegarde retient où se trouve chaque objet de cette maison. Une est faite toute seule avant chaque déplacement de groupe, motif, installation ou restauration (au plus une toutes les 5 minutes ; les 3 dernières sont gardées). Sauvegardez les vôtres avec un nom pour les garder pour de bon.
 - Ouvre la fenêtre de l'éditeur de maison à côté de l'éditeur de logement du jeu, et la ferme quand vous le quittez. Ouvre la fenêtre de l'éditeur de maison. Aussi /fhouseeditor, et une touche dans Commandes.
+- Nouveau dans 2026.12.23.01 : l'onglet Comment faire, des touches dans l'éditeur de logement (Choisir, Coller, Annuler, ajustements), des anneaux et des numéros sur les objets choisis, un aperçu des motifs, des motifs directement depuis vos sacs, Aligner / Espacer régulièrement / Retourner / Amener à moi, une petite fenêtre, et des sauvegardes qui replacent les objets ramassés.
 
 ## Lumières de la maison
 

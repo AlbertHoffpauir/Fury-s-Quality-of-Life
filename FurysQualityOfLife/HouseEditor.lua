@@ -1,4 +1,4 @@
--- Fury's Quality of Life - House editor, the work (2026.12.23.01, Albert's ask)
+-- Fury's Quality of Life - House editor, the work (2026.12.22.11; round 2 in 2026.12.23.01)
 -- Moves placed furniture exactly: one item, a group, a layout pattern, the helpers quick setup,
 -- and backups of where everything stands. The window is in HouseEditorWindow.lua.
 -- Nothing here runs or is registered until the feature is on and you are in a house where you
@@ -9,6 +9,10 @@
 --   HousingEditorGetFurnitureOrientation(id) -> pitch, yaw, roll in radians
 --   HousingEditorGetFurnitureLocalBounds(id) -> min/max x, y, z in METERS, from the item's own spot
 --   HousingEditorRequestChangePositionAndOrientation(id, x, y, z, pitch, yaw, roll)
+--   HousingEditorRequestItemPlacement(bag, slot, x, y, z, pitch, yaw, roll) places from a bag
+--   HousingEditorRequestCollectiblePlacement(collectibleId, x, y, z, pitch, yaw, roll)
+--   HousingEditorRequestRemoveFurniture(id) puts an item away
+--   EVENT_HOUSING_FURNITURE_MOVED / _PLACED / _REMOVED tell when the game has done it
 -- Yaw turns around the up axis: a spot (x, z) turned by a becomes
 -- (x cos a + z sin a, -x sin a + z cos a), and an item turned with it gets yaw + a. Your view
 -- heading h looks toward (-sin h, -cos h); your right is (cos h, -sin h).
@@ -18,16 +22,22 @@ local HE = {}
 QOL.HE = HE
 
 local NAME = QOL.name .. "HouseEditorWork"
-local PACE = 150            -- ms between two moves (the game takes about one move every 130 ms)
+local PACE = 120            -- ms at least between two moves
+local PACE_PLACE = 400      -- ms at least after placing or putting away an item
+local WAIT = 1200           -- ms at most to wait for the game to say a request is done
+local RETRY = 300           -- ms before a refused request is tried again
+local TRIES = 3
+local GIMBAL = math.rad(0.02)   -- a tilt of exactly 90 degrees makes the game swap axes
 local KEEP_AUTO = 3         -- automatic backups kept per house
 local KEEP_UNDO = 20        -- undo steps kept (this visit only)
 local AUTO_GAP = 5 * 60     -- seconds: at most one automatic backup this often
-local CLOSE_CM, CLOSE_RAD = 1, math.rad(0.2)
+local CLOSE_CM, CLOSE_RAD = 0.5, math.rad(0.05)
 local TWO_PI = 2 * math.pi
 local HALF_PI = math.pi / 2
 
 HE.group = {}               -- furniture ids, in the order picked
 HE.undo, HE.redo = {}, {}
+HE.known = {}               -- where every item stood when last seen (for undoing hand moves)
 
 ------------------------------------------------------------------------------
 -- Items
@@ -103,15 +113,20 @@ local function SameAngle(a, b)
 end
 
 local function InPlace(now, to)
-    return math.abs(now.x - to.x) <= CLOSE_CM and math.abs(now.y - to.y) <= CLOSE_CM
-        and math.abs(now.z - to.z) <= CLOSE_CM and SameAngle(now.p, to.p)
+    return math.abs(now.x - to.x) < CLOSE_CM and math.abs(now.y - to.y) < CLOSE_CM
+        and math.abs(now.z - to.z) < CLOSE_CM and SameAngle(now.p, to.p)
         and SameAngle(now.yw, to.yw) and SameAngle(now.r, to.r)
 end
 
 ------------------------------------------------------------------------------
--- Moves: one request at a time, paced, with undo
+-- Requests: one at a time. The next one goes out when the game says the last one is done (or
+-- after WAIT), never sooner than PACE. A refused request is tried again. Every batch can be undone.
+-- A request m: a move { id, x, y, z, p, yw, r }; kind = "place" { itemId or collectible, x .. r }
+-- (the item comes out of a bag; m.newId is its id once it stands); kind = "remove" { id }.
 ------------------------------------------------------------------------------
 local queue, at, moved, failed, missing, onFinish
+local waiting, confirmed, sentAt, pace, tries
+local mine = {}             -- items we asked the game to move -> until when a "moved" is ours
 
 function HE.Busy() return queue ~= nil end
 
@@ -119,47 +134,108 @@ local function Finish()
     EVENT_MANAGER:UnregisterForUpdate(NAME .. "Move")
     local done = onFinish
     local a, b, c = moved, failed, missing
-    queue, onFinish = nil, nil
+    queue, onFinish, waiting = nil, nil, nil
     if HE.OnProgress then HE.OnProgress() end
     if done then done(a, b, c) end
 end
 
-local function Step()
+local function Tilt(p)
+    local part = p % HALF_PI
+    if p % TWO_PI > 1e-4 and (part < 1e-4 or HALF_PI - part < 1e-4) then return p + GIMBAL end
+    return p
+end
+
+local function Send(m)
+    local x, y, z = zo_round(m.x or 0), zo_round(m.y or 0), zo_round(m.z or 0)
+    if m.kind == "place" then
+        if m.collectible then
+            return HousingEditorRequestCollectiblePlacement(m.collectible, x, y, z, Tilt(m.p), m.yw, m.r)
+        end
+        local bag, slot = HE.FindInBags(m.itemId)
+        if not bag then return nil end
+        return HousingEditorRequestItemPlacement(bag, slot, x, y, z, Tilt(m.p), m.yw, m.r)
+    elseif m.kind == "remove" then
+        return HousingEditorRequestRemoveFurniture(m.id)
+    end
+    mine[HE.Key(m.id)] = GetGameTimeMilliseconds() + 5000
+    return HousingEditorRequestChangePositionAndOrientation(m.id, x, y, z, Tilt(m.p), m.yw, m.r)
+end
+
+-- true: there is nothing to send for this request
+local function Skip(m)
+    if m.kind == "place" then return false end
+    if not HE.Placed(m.id) then
+        missing = missing + 1
+        return true
+    end
+    if m.kind == "remove" then return false end
+    return InPlace(HE.Spot(m.id), m)
+end
+
+local function Tick()
     if not queue then return end
+    local now = GetGameTimeMilliseconds()
+    if waiting then
+        if not confirmed and now - sentAt < WAIT then return end
+        waiting = nil
+    end
+    if now - sentAt < pace then return end
     while true do
-        at = at + 1
-        local m = queue[at]
+        local m = queue[at + 1]
         if not m then
             Finish()
             return
         end
-        if not HE.Placed(m.id) then
-            missing = missing + 1
-        elseif not InPlace(HE.Spot(m.id), m) then
-            local result = HousingEditorRequestChangePositionAndOrientation(m.id, zo_round(m.x), zo_round(m.y),
-                zo_round(m.z), m.p, m.yw, m.r)
-            if result == HOUSING_REQUEST_RESULT_SUCCESS then moved = moved + 1 else failed = failed + 1 end
-            if HE.OnProgress then HE.OnProgress(at, #queue) end
-            return
+        if Skip(m) then
+            at, tries = at + 1, 0
+        else
+            local result = Send(m)
+            if result == HOUSING_REQUEST_RESULT_SUCCESS then
+                at, tries, moved = at + 1, 0, moved + 1
+                waiting, confirmed, sentAt = m, false, now
+                pace = m.kind and PACE_PLACE or PACE
+                if HE.OnProgress then HE.OnProgress(at, #queue) end
+                return
+            end
+            tries = tries + 1
+            if result == nil or tries >= TRIES then
+                failed, at, tries = failed + 1, at + 1, 0
+            else
+                sentAt, pace = now, RETRY
+                return
+            end
         end
     end
 end
 
--- moves = { { id, x, y, z, p, yw, r }, ... }. kind "undo" / "redo" leaves the history alone.
+local function Remember(entries)
+    HE.undo[#HE.undo + 1] = entries
+    if #HE.undo > KEEP_UNDO then table.remove(HE.undo, 1) end
+    HE.redo = {}
+end
+
+-- kind "undo" / "redo" leaves the history alone; "more" adds to the newest undo step.
 function HE.Run(moves, kind, finished)
     if queue or #moves == 0 then return false end
     if kind ~= "undo" and kind ~= "redo" then
-        local batch = {}
-        for _, m in ipairs(moves) do
-            if HE.Placed(m.id) then batch[#batch + 1] = { before = HE.Spot(m.id), after = m } end
+        local entries = kind == "more" and HE.undo[#HE.undo] or nil
+        if not entries then
+            entries = {}
+            Remember(entries)
         end
-        HE.undo[#HE.undo + 1] = batch
-        if #HE.undo > KEEP_UNDO then table.remove(HE.undo, 1) end
-        HE.redo = {}
+        for _, m in ipairs(moves) do
+            if m.kind == "place" then
+                entries[#entries + 1] = { placed = m }
+            elseif not m.kind and HE.Placed(m.id) then
+                entries[#entries + 1] = { before = HE.Spot(m.id), after = m }
+            end
+        end
     end
+    HE.Watch(true)
     queue, at, moved, failed, missing, onFinish = moves, 0, 0, 0, 0, finished
-    EVENT_MANAGER:RegisterForUpdate(NAME .. "Move", PACE, Step)
-    Step()
+    waiting, confirmed, sentAt, pace, tries = nil, false, 0, 0, 0
+    EVENT_MANAGER:RegisterForUpdate(NAME .. "Move", 40, Tick)
+    Tick()
     return true
 end
 
@@ -167,34 +243,180 @@ function HE.Stop()
     if queue then Finish() end
 end
 
+-- Takes the newest step back: moved items return, items that came out of your bags go back.
 function HE.Undo(finished)
     if queue then return false end
-    local batch = table.remove(HE.undo)
-    if not batch then return false end
-    HE.redo[#HE.redo + 1] = batch
-    local moves = {}
-    for i = #batch, 1, -1 do moves[#moves + 1] = batch[i].before end
+    local entries = table.remove(HE.undo)
+    if not entries then return false end
+    local moves, placed = {}, false
+    for i = #entries, 1, -1 do
+        local e = entries[i]
+        if e.placed then
+            placed = true
+            if e.placed.newId then moves[#moves + 1] = { kind = "remove", id = e.placed.newId } end
+        else
+            moves[#moves + 1] = e.before
+        end
+    end
+    if not placed then HE.redo[#HE.redo + 1] = entries end
+    if #moves == 0 then return false end
     return HE.Run(moves, "undo", finished)
 end
 
 function HE.Redo(finished)
     if queue then return false end
-    local batch = table.remove(HE.redo)
-    if not batch then return false end
-    HE.undo[#HE.undo + 1] = batch
+    local entries = table.remove(HE.redo)
+    if not entries then return false end
+    HE.undo[#HE.undo + 1] = entries
     local moves = {}
-    for i = 1, #batch do moves[#moves + 1] = batch[i].after end
+    for i = 1, #entries do moves[#moves + 1] = entries[i].after end
     return HE.Run(moves, "redo", finished)
+end
+
+------------------------------------------------------------------------------
+-- Watching the house (from the first time the window shows in it): the game tells when an item
+-- has moved, was placed or was put away. That confirms our own requests, and a move made by
+-- hand in the game's editor becomes an undo step too.
+------------------------------------------------------------------------------
+local watching = false
+
+local function OnMoved(_, id)
+    local key = HE.Key(id)
+    local now = HE.Spot(id)
+    local before = HE.known[key]
+    HE.known[key] = now
+    if waiting and not waiting.kind and AreId64sEqual(waiting.id, id) then
+        confirmed = true
+        mine[key] = nil
+        return
+    end
+    local ours = mine[key]
+    if ours then
+        mine[key] = nil
+        if GetGameTimeMilliseconds() < ours then return end
+    end
+    if queue then return end
+    if before and not InPlace(before, now) then
+        Remember({ { before = before, after = now } })
+        if HE.OnChange then HE.OnChange() end
+    end
+end
+
+local function OnPlaced(_, id)
+    HE.known[HE.Key(id)] = HE.Spot(id)
+    if waiting and waiting.kind == "place" and not waiting.newId then
+        waiting.newId = id
+        confirmed = true
+    end
+    if HE.OnChange then HE.OnChange() end
+end
+
+local function OnRemoved(_, id)
+    HE.known[HE.Key(id)] = nil
+    if waiting and waiting.kind == "remove" and AreId64sEqual(waiting.id, id) then confirmed = true end
+    if HE.OnChange then HE.OnChange() end
+end
+
+function HE.Watch(on)
+    if on == watching then return end
+    watching = on
+    local E = EVENT_MANAGER
+    HE.known, mine = {}, {}
+    if on then
+        for _, id in ipairs(HE.AllPlaced()) do HE.known[HE.Key(id)] = HE.Spot(id) end
+        E:RegisterForEvent(NAME, EVENT_HOUSING_FURNITURE_MOVED, OnMoved)
+        E:RegisterForEvent(NAME, EVENT_HOUSING_FURNITURE_PLACED, OnPlaced)
+        E:RegisterForEvent(NAME, EVENT_HOUSING_FURNITURE_REMOVED, OnRemoved)
+    else
+        E:UnregisterForEvent(NAME, EVENT_HOUSING_FURNITURE_MOVED)
+        E:UnregisterForEvent(NAME, EVENT_HOUSING_FURNITURE_PLACED)
+        E:UnregisterForEvent(NAME, EVENT_HOUSING_FURNITURE_REMOVED)
+    end
 end
 
 -- Leaving the house: the history belongs to the house you were in.
 function HE.Forget()
     HE.Stop()
+    HE.Watch(false)
     HE.group, HE.undo, HE.redo = {}, {}, {}
 end
 
 ------------------------------------------------------------------------------
--- Backups: one packed text per backup ("id,x,y,z,pitch,yaw,roll;..."), so they load fast.
+-- Furnishings that are not placed: your bags, the bank, storage chests and the Furniture Vault.
+------------------------------------------------------------------------------
+local BAGS = { BAG_BACKPACK, BAG_BANK, BAG_SUBSCRIBER_BANK, BAG_HOUSE_BANK_ONE, BAG_HOUSE_BANK_TWO,
+    BAG_HOUSE_BANK_THREE, BAG_HOUSE_BANK_FOUR, BAG_HOUSE_BANK_FIVE, BAG_HOUSE_BANK_SIX, BAG_HOUSE_BANK_SEVEN,
+    BAG_HOUSE_BANK_EIGHT, BAG_HOUSE_BANK_NINE, BAG_HOUSE_BANK_TEN, BAG_FURNITURE_VAULT }
+local found = {}            -- item id -> { bag, slot } where one was last seen
+
+function HE.FindInBags(itemId)
+    local last = found[itemId]
+    if last and GetItemId(last[1], last[2]) == itemId then return last[1], last[2] end
+    for _, bag in ipairs(BAGS) do
+        for slot in ZO_IterateBagSlots(bag) do
+            if GetItemId(bag, slot) == itemId then
+                found[itemId] = { bag, slot }
+                return bag, slot
+            end
+        end
+    end
+    found[itemId] = nil
+    return nil
+end
+
+-- Every kind of furnishing you carry or store: { { itemId, name, count, bag, slot } } A to Z,
+-- and the same by item id.
+function HE.BagKinds()
+    local byId, list = {}, {}
+    for _, bag in ipairs(BAGS) do
+        for slot in ZO_IterateBagSlots(bag) do
+            local itemId = GetItemId(bag, slot)
+            if itemId ~= 0 then
+                local kind = byId[itemId]
+                if kind == nil then
+                    kind = false
+                    if IsItemLinkPlaceableFurniture(GetItemLink(bag, slot)) then
+                        kind = { itemId = itemId, count = 0, bag = bag, slot = slot,
+                            name = zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemName(bag, slot)) }
+                        list[#list + 1] = kind
+                    end
+                    byId[itemId] = kind
+                end
+                if kind then
+                    local stack = GetSlotStackSize(bag, slot)
+                    kind.count = kind.count + stack
+                end
+            end
+        end
+    end
+    table.sort(list, function(a, b) return zo_strlower(a.name) < zo_strlower(b.name) end)
+    return list, byId
+end
+
+-- What a placed item is: its item id (0 for a collectible) and its collectible id (0 for an item).
+function HE.Ident(id)
+    local collectible = GetCollectibleIdFromFurnitureId(id)
+    if collectible ~= 0 then return 0, collectible end
+    local link = GetPlacedFurnitureLink(id, LINK_STYLE_DEFAULT)
+    if link == "" then return 0, 0 end
+    return GetItemLinkItemId(link), 0
+end
+
+-- The size of a kind of furnishing in a bag, from one of it that already stands in this house.
+function HE.SizeInBag(bag, slot)
+    local dataId = GetItemFurnitureDataId(bag, slot)
+    for _, id in ipairs(HE.AllPlaced()) do
+        local _, _, other = GetPlacedHousingFurnitureInfo(id)
+        if other == dataId then return HE.Size(id) end
+    end
+    return nil
+end
+
+------------------------------------------------------------------------------
+-- Backups: one packed text per backup, so they load fast:
+-- "id,x,y,z,pitch,yaw,roll,itemId,collectibleId;...". The last two tell what the item is, so a
+-- backup still knows an item that was picked up and placed again (its id changes then), and can
+-- take a picked-up one out of your bags. Backups from 2026.12.22.11 have no such fields.
 -- The last KEEP_AUTO automatic ones per house, plus the ones you save with a name.
 ------------------------------------------------------------------------------
 local function Store()
@@ -210,8 +432,9 @@ local function Pack()
     local parts = {}
     for _, id in ipairs(HE.AllPlaced()) do
         local s = HE.Spot(id)
-        parts[#parts + 1] = string.format("%s,%d,%d,%d,%.4f,%.4f,%.4f", HE.Key(id), zo_round(s.x),
-            zo_round(s.y), zo_round(s.z), s.p, s.yw, s.r)
+        local itemId, collectible = HE.Ident(id)
+        parts[#parts + 1] = string.format("%s,%d,%d,%d,%.4f,%.4f,%.4f,%d,%d", HE.Key(id), zo_round(s.x),
+            zo_round(s.y), zo_round(s.z), s.p, s.yw, s.r, itemId, collectible)
     end
     return table.concat(parts, ";"), #parts
 end
@@ -257,22 +480,107 @@ function HE.DeleteBackup(entry)
     end
 end
 
--- The moves that put every item of the backup that is still placed back; and how many are gone.
-function HE.RestoreMoves(entry)
-    local moves, gone = {}, 0
+local function KindName(itemId, collectible)
+    if collectible ~= 0 then return zo_strformat(SI_TOOLTIP_ITEM_NAME, GetCollectibleName(collectible)) end
+    local link = string.format("|H0:item:%d%s|h|h", itemId, string.rep(":0", 20))
+    return zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemLinkName(link))
+end
+
+-- What a restore would do. place = false leaves picked-up items out instead of placing them.
+-- Returns { moves, back, again, fromBags, lost, lostNames }:
+--   back = items still placed that return to their spot; again = items that were picked up and
+--   placed again since (found by what they are, the nearest one first); fromBags = items that
+--   come out of your bags, bank or chests; lost = items found nowhere (lostNames says which).
+function HE.RestorePlan(entry, place)
+    local plan = { moves = {}, back = 0, again = 0, fromBags = 0, lost = 0, lostNames = "" }
+    local records, inBackup = {}, {}
     for record in string.gmatch(entry.d, "[^;]+") do
-        local key, x, y, z, p, yw, r = string.match(record, "^([^,]+),([^,]+),([^,]+),([^,]+),([^,]+),([^,]+),([^,]+)$")
-        if key then
-            local id = StringToId64(key)
-            if HE.Placed(id) then
-                moves[#moves + 1] = { id = id, x = tonumber(x), y = tonumber(y), z = tonumber(z),
-                    p = tonumber(p), yw = tonumber(yw), r = tonumber(r) }
-            else
-                gone = gone + 1
+        local f = {}
+        for part in string.gmatch(record, "[^,]+") do f[#f + 1] = part end
+        if #f >= 7 then
+            local rec = { id = StringToId64(f[1]), x = tonumber(f[2]), y = tonumber(f[3]), z = tonumber(f[4]),
+                p = tonumber(f[5]), yw = tonumber(f[6]), r = tonumber(f[7]),
+                itemId = tonumber(f[8]) or 0, collectible = tonumber(f[9]) or 0 }
+            records[#records + 1] = rec
+            inBackup[f[1]] = true
+        end
+    end
+    -- placed items the backup does not know, by what they are
+    local strangers
+    local function Strangers()
+        strangers = {}
+        for _, id in ipairs(HE.AllPlaced()) do
+            if not inBackup[HE.Key(id)] then
+                local itemId, collectible = HE.Ident(id)
+                local what = collectible ~= 0 and ("c" .. collectible) or ("i" .. itemId)
+                strangers[what] = strangers[what] or {}
+                table.insert(strangers[what], id)
             end
         end
     end
-    return moves, gone
+    local stock, used = nil, {}
+    local lost = {}
+    for _, rec in ipairs(records) do
+        if HE.Placed(rec.id) then
+            plan.moves[#plan.moves + 1] = rec
+            plan.back = plan.back + 1
+        elseif rec.itemId == 0 and rec.collectible == 0 then
+            plan.lost = plan.lost + 1
+        else
+            if not strangers then Strangers() end
+            local what = rec.collectible ~= 0 and ("c" .. rec.collectible) or ("i" .. rec.itemId)
+            local pool = strangers[what]
+            if pool and #pool > 0 then
+                local best, bestD
+                for i, id in ipairs(pool) do
+                    local x, y, z = HousingEditorGetFurnitureWorldPosition(id)
+                    local d = (x - rec.x) ^ 2 + (y - rec.y) ^ 2 + (z - rec.z) ^ 2
+                    if not bestD or d < bestD then best, bestD = i, d end
+                end
+                rec.id = table.remove(pool, best)
+                plan.moves[#plan.moves + 1] = rec
+                plan.again = plan.again + 1
+            else
+                local can = false
+                if rec.collectible ~= 0 then
+                    can = HousingEditorCanPlaceCollectible(rec.collectible)
+                    if can then
+                        strangers[what] = strangers[what] or {}   -- a collectible stands only once
+                    end
+                else
+                    if not stock then
+                        local _, byId = HE.BagKinds()
+                        stock = byId
+                    end
+                    local kind = stock[rec.itemId]
+                    can = kind and (used[rec.itemId] or 0) < kind.count
+                    if can then used[rec.itemId] = (used[rec.itemId] or 0) + 1 end
+                end
+                if can and place then
+                    plan.moves[#plan.moves + 1] = { kind = "place", itemId = rec.itemId,
+                        collectible = rec.collectible ~= 0 and rec.collectible or nil,
+                        x = rec.x, y = rec.y, z = rec.z, p = rec.p, yw = rec.yw, r = rec.r }
+                    plan.fromBags = plan.fromBags + 1
+                else
+                    plan.lost = plan.lost + 1
+                    if not can then
+                        local name = KindName(rec.itemId, rec.collectible)
+                        lost[name] = (lost[name] or 0) + 1
+                    end
+                end
+            end
+        end
+    end
+    local names = {}
+    for name, count in pairs(lost) do names[#names + 1] = count > 1 and (name .. " x" .. count) or name end
+    table.sort(names)
+    if #names > 12 then
+        local more = #names - 12
+        for i = #names, 13, -1 do table.remove(names, i) end
+        names[#names + 1] = "+" .. more
+    end
+    plan.lostNames = table.concat(names, ", ")
+    return plan
 end
 
 ------------------------------------------------------------------------------
@@ -375,17 +683,32 @@ function HE.ViewStep(right, forward, up)
     return right * c - forward * s, up, -right * s - forward * c
 end
 
+-- An item's angles after a turn by a around the up axis. A level item just gets yaw + a; for a
+-- tilted one the game works it out (which way its "plus" turns is measured once).
+local upSign
+local function TurnUp(p, yw, r, a)
+    if a == 0 then return p, yw, r end
+    if math.abs(p) < 1e-4 and math.abs(r) < 1e-4 then return p, yw + a, r end
+    if not upSign then
+        local _, test = HousingEditorCalculateRotationAboutAxis(AXIS_TYPE_Y, 0.1, 0, 0, 0)
+        upSign = (test > 0 and test < 1) and 1 or -1
+    end
+    return HousingEditorCalculateRotationAboutAxis(AXIS_TYPE_Y, a * upSign, p, yw, r)
+end
+
 -- Moves every item by dx, dy, dz and turns them all by a (radians) around their middle.
 function HE.ShiftMoves(list, dx, dy, dz, a)
+    a = a or 0
     local cx, _, cz = HE.Center(list)
     local moves = {}
     if not cx then return moves end
-    local s, c = math.sin(a or 0), math.cos(a or 0)
+    local s, c = math.sin(a), math.cos(a)
     for _, id in ipairs(list) do
         local spot = HE.Spot(id)
         local ox, oz = spot.x - cx, spot.z - cz
+        local p, yw, r = TurnUp(spot.p, spot.yw, spot.r, a)
         moves[#moves + 1] = { id = id, x = cx + ox * c + oz * s + dx, y = spot.y + dy,
-            z = cz - ox * s + oz * c + dz, p = spot.p, yw = spot.yw + (a or 0), r = spot.r }
+            z = cz - ox * s + oz * c + dz, p = p, yw = yw, r = r }
     end
     return moves
 end
@@ -414,6 +737,108 @@ function HE.FaceMoves(list)
         moves[#moves + 1] = spot
     end
     return moves
+end
+
+-- Every item onto the straight line between the first and the last one picked. even = true also
+-- gives them the same distance from each other, in the order picked.
+function HE.LineMoves(list, even)
+    local moves = {}
+    local n = #list
+    if n < 3 then return moves end
+    local a, b = HE.Spot(list[1]), HE.Spot(list[n])
+    local dx, dy, dz = b.x - a.x, b.y - a.y, b.z - a.z
+    local len2 = dx * dx + dz * dz
+    if len2 < 1 then return moves end
+    for i = 2, n - 1 do
+        local spot = HE.Spot(list[i])
+        local t
+        if even then
+            t = (i - 1) / (n - 1)
+            spot.y = a.y + dy * t
+        else
+            t = ((spot.x - a.x) * dx + (spot.z - a.z) * dz) / len2
+        end
+        spot.x, spot.z = a.x + dx * t, a.z + dz * t
+        moves[#moves + 1] = spot
+    end
+    return moves
+end
+
+-- The group mirrored left to right, as you see it.
+function HE.FlipMoves(list)
+    local moves = {}
+    local cx, _, cz = HE.Center(list)
+    if not cx then return moves end
+    local h = HE.Heading()
+    local nx, nz = math.cos(h), -math.sin(h)
+    for _, id in ipairs(list) do
+        local spot = HE.Spot(id)
+        local side = (spot.x - cx) * nx + (spot.z - cz) * nz
+        spot.x, spot.z = spot.x - 2 * side * nx, spot.z - 2 * side * nz
+        spot.yw, spot.r = 2 * h - spot.yw, -spot.r
+        moves[#moves + 1] = spot
+    end
+    return moves
+end
+
+-- The whole group, as it stands, to just in front of you at the height of your feet.
+function HE.BringMoves(list)
+    local cx, low, cz = HE.Center(list)
+    if not cx then return {} end
+    local reach = 0
+    for _, id in ipairs(list) do
+        local x, _, z = HousingEditorGetFurnitureWorldPosition(id)
+        reach = math.max(reach, zo_sqrt((x - cx) ^ 2 + (z - cz) ^ 2))
+    end
+    local px, py, pz = GetPlayerWorldPositionInHouse()
+    local fx, _, fz = HE.ViewStep(0, reach + 200, 0)
+    return HE.ShiftMoves(list, px + fx - cx, py - low, pz + fz - cz, 0)
+end
+
+-- The group's middle onto the item you look at (the item itself stays).
+function HE.CenterOnMoves(list, target)
+    local others = {}
+    for _, id in ipairs(list) do
+        if not AreId64sEqual(id, target) then others[#others + 1] = id end
+    end
+    local cx, _, cz = HE.Center(others)
+    if not cx then return {} end
+    local x, _, z = HousingEditorGetFurnitureWorldPosition(target)
+    return HE.ShiftMoves(others, x - cx, 0, z - cz, 0)
+end
+
+-- Snap: the item slides straight until it touches the nearest item beside, behind, under or
+-- over it (within 5 m). Returns the move, or nil when nothing is near.
+local SNAP_REACH = 500
+function HE.SnapMove(id)
+    local a = { HousingEditorGetFurnitureWorldBounds(id) }
+    if a[4] - a[1] < 1 and a[6] - a[3] < 1 then return nil end
+    local best, bestAxis
+    for _, other in ipairs(HE.AllPlaced()) do
+        if not AreId64sEqual(other, id) then
+            local b = { HousingEditorGetFurnitureWorldBounds(other) }
+            if b[4] - b[1] >= 1 or b[6] - b[3] >= 1 then
+                for axis = 1, 3 do
+                    local u, v = axis % 3 + 1, (axis + 1) % 3 + 1
+                    -- the two boxes must overlap seen along this axis
+                    if a[u] < b[u + 3] and b[u] < a[u + 3] and a[v] < b[v + 3] and b[v] < a[v + 3] then
+                        for _, gap in ipairs({ b[axis] - a[axis + 3], b[axis + 3] - a[axis] }) do
+                            local size = math.abs(gap)
+                            if size >= 1 and size <= SNAP_REACH and (not best or size < math.abs(best)) then
+                                best, bestAxis = gap, axis
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+    if not best then return nil end
+    local spot = HE.Spot(id)
+    if bestAxis == 1 then spot.x = spot.x + best
+    elseif bestAxis == 2 then spot.y = spot.y + best
+    else spot.z = spot.z + best end
+    return spot
 end
 
 ------------------------------------------------------------------------------
@@ -656,8 +1081,10 @@ function HE.Ordered(list, order)
     return copy
 end
 
--- Your frame -> the game's spots. place "front": in front of you; "here": where the group is.
-local function FrameMoves(list, sizes, spots, place, turn)
+-- Your frame -> the game's spots. place "front": in front of you; "here": where the group is
+-- (list = the group then). Every spot also carries its footprint for the preview: fx, fy, fz =
+-- the middle of the item's bottom, fw, fd = its width and depth.
+local function FrameSpots(sizes, spots, place, turn, list)
     local h = HE.Heading()
     local px, py, pz = GetPlayerWorldPositionInHouse()
     -- the layout's own extent in your frame
@@ -672,8 +1099,9 @@ local function FrameMoves(list, sizes, spots, place, turn)
     if not minX then return {} end
     local shiftX, shiftZ = -(minX + maxX) / 2, 0
     local ox, oy, oz = px, py, pz
-    if place == "here" then
-        local cx, low, cz = HE.Center(list)
+    local cx, low, cz
+    if place == "here" and list then cx, low, cz = HE.Center(list) end
+    if cx then
         ox, oy, oz = cx, low, cz
         shiftZ = -(minZ + maxZ) / 2
     else
@@ -681,18 +1109,17 @@ local function FrameMoves(list, sizes, spots, place, turn)
     end
     local s, c = math.sin(h), math.cos(h)
     local moves = {}
-    for i, id in ipairs(list) do
-        local spot = spots[i]
-        if spot then
+    for i, spot in ipairs(spots) do
+        local size = sizes[i]
+        if size then
             local lx, lz = spot.x + shiftX, spot.z + shiftZ
             local tx, tz = ox + lx * c - lz * s, oz - lx * s - lz * c
             local yaw = h + spot.a + (turn and math.pi or 0)
-            local size = sizes[i]
             -- the spot is the middle of the item's box: take its own offset off
             local offX = size.cx * math.cos(yaw) + size.cz * math.sin(yaw)
             local offZ = -size.cx * math.sin(yaw) + size.cz * math.cos(yaw)
-            moves[#moves + 1] = { id = id, x = tx - offX, y = oy + spot.y - size.cy, z = tz - offZ,
-                p = spot.p, yw = yaw, r = 0 }
+            moves[#moves + 1] = { x = tx - offX, y = oy + spot.y - size.cy, z = tz - offZ,
+                p = spot.p, yw = yaw, r = 0, fx = tx, fy = oy + spot.y, fz = tz, fw = size.w, fd = size.d }
         end
     end
     return moves
@@ -703,8 +1130,19 @@ function HE.LayoutMoves(kind, opt)
     local list = HE.Ordered(HE.group, opt.order)
     local sizes = {}
     for i, id in ipairs(list) do sizes[i] = HE.Size(id) end
-    local spots = HE.Pattern(kind, sizes, opt)
-    return FrameMoves(list, sizes, spots, opt.place, opt.turn)
+    local moves = FrameSpots(sizes, HE.Pattern(kind, sizes, opt), opt.place, opt.turn, list)
+    for i, m in ipairs(moves) do m.id = list[i] end
+    return moves
+end
+
+-- The same for count items of one kind that are still in your bags: every request places one,
+-- in front of you. size = what HE.SizeInBag or HE.Size says about that kind.
+function HE.LayoutBagMoves(kind, opt, itemId, count, size)
+    local sizes = {}
+    for i = 1, count do sizes[i] = size end
+    local moves = FrameSpots(sizes, HE.Pattern(kind, sizes, opt), "front", opt.turn)
+    for _, m in ipairs(moves) do m.kind, m.itemId = "place", itemId end
+    return moves
 end
 
 ------------------------------------------------------------------------------
