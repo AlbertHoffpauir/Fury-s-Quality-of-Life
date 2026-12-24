@@ -62,7 +62,7 @@ The 12 steps:
 11. **Out in the world.** Fishing bite alert (suggested) with a **Try the alert** button, the right bait, Loot history, Side panel, Chat windows.
 12. **You're set.** A list of what is on and what is still off, with **Open the main window** and **Open settings**.
 
-The guide shows the switches most people want first, not every one. The last step counts the features that have an on/off switch: 48 of the 50 (House lights and Hidden game settings have none). Everything else is in the main window (`/fqol`).
+The guide shows the switches most people want first, not every one. The last step counts the features that have an on/off switch: 49 of the 51 (House lights and Hidden game settings have none). Everything else is in the main window (`/fqol`).
 
 ### Headline comfort: Select all when you deconstruct
 A **Select all** button next to the big item slot puts every item of the list you are looking at into the slot with one click. It leaves your locked, set and researchable items alone, and it only selects: you still press Deconstruct yourself.  
@@ -581,6 +581,20 @@ Turn on its switch first (main window > Leads). Until then, `/fqol leads` only s
 - At a survey spot: a node counter (of 6), how many reports for that spot are left, and an alert on your last one (on screen and/or a sound, on the first or the last node).
 - Needs the game in English.
 
+## Fly in houses
+
+*A key, a button and a command. Nothing runs until you press one. Safe fall has its own switch, off until you turn it on.*  
+Walk on air in a house. One press puts a furnishing under your feet and keeps it there as you move. Press again and it goes back where it came from. Works in your own houses and where you are a decorator.  
+
+- **What you ride:** the Revolving Celestiodrome when you own it. It comes straight from your Collections, so nothing has to be in your bags. Without it: a High Elf Carpet (Rustic, Fresh Rain or Pine Scented) or Rough Planks, Wide, the nearest one in the house, else one from your bags or bank. Where you are a decorator, one of them has to stand in the house already.
+- **Flying:** jump to take off, the ride comes up under you. Hold the climb key and walk forward to go up. Hold the sink key to go down.
+- **Stopping:** a ride that stood in the house goes back to its spot, one that was placed for the flight is picked up again. If you leave the house while flying, it is put back the next time you are in that house.
+- The start waits for the game to say the ride is placed before it flies.
+- The ride moves when the server answers. On a slow connection you can drop through it.
+- **Safe fall:** in any house, a long fall (about 20 meters) moves you to the house's safe spot before you land. Works with or without flying.
+- **Fly button on the side panel:** with the Side panel turned on, it shows in houses where you can move furnishings. Click to start, click again to stop.
+- `/fqol fly` starts and stops too.
+
 ## House editor
 
 *Starts turned off.*  
@@ -633,7 +647,7 @@ It reads an addon's files and lists what to fix, with the file, the line and the
 ## Settings, commands and keys
 
 **Main window:** `/fqol` or its key. The features are listed on the left in six groups (Combat, Gear and bags, Groups and dungeons, Pop-ups and prompts, Upkeep, World and game), each marked On or Off; pick one and what it does comes first, with its settings right under it. A search box finds a feature by any word in its text, settings or tips. **Jump to**, under the search box, moves the list to a group, and **Back to top** on each group heading moves it back up. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
-**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the group finder keys (show or hide the window, next category, Normal or Veteran, repost your last listing). They start unbound.  
+**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Fly in houses (start or stop, climb, sink), Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the group finder keys (show or hide the window, next category, Normal or Veteran, repost your last listing). They start unbound.  
 
 - `/fqol` open or close the main window
 - `/fqol start` the Start here guide (also the Start here button in the main window's title bar)
