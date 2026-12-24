@@ -1,6 +1,7 @@
 -- Fury's Addon Checker: the window (/fchecker). The View drop-down picks what it shows. Each view is a file of its
--- own (ViewCode.lua, ViewErrors.lua, ViewMeasure.lua): it adds itself with C.AddView and is made the first time it
--- is shown, in its own part of the top row (view.bar) and its own page under it (view.page).
+-- own (ViewCode.lua, ViewErrors.lua, ViewMeasure.lua, ViewSpeed.lua, ViewLoad.lua): it adds itself with C.AddView
+-- and is made the first time it is shown, in its own part of the top row (view.bar) and its own page under it
+-- (view.page).
 
 local C = FurysQualityOfLifeChecker
 local S = C.S
@@ -128,7 +129,8 @@ function C.ShowGuide()
     C.Theme.StartPage(FurysQualityOfLifeChecker_StartHere, S.GUIDE_INTRO, {
         { title = S.GUIDE_GET_TITLE, lines = { S.GUIDE_GET_1, S.GUIDE_GET_2 } },
         { title = S.GUIDE_READ_TITLE, lines = { S.GUIDE_READ_1, S.GUIDE_READ_2, S.GUIDE_READ_3 } },
-        { title = S.GUIDE_MEASURE_TITLE, lines = { S.GUIDE_MEASURE_1, S.GUIDE_MEASURE_2, S.GUIDE_MEASURE_3 } },
+        { title = S.GUIDE_MEASURE_TITLE,
+          lines = { S.GUIDE_MEASURE_1, S.GUIDE_MEASURE_2, S.GUIDE_MEASURE_3, S.GUIDE_MEASURE_4 } },
         { title = S.GUIDE_LIMITS_TITLE, lines = { S.GUIDE_LIMITS_1, S.GUIDE_LIMITS_2 } },
     })
 end

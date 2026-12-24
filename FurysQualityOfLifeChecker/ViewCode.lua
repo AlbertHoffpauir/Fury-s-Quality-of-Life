@@ -18,6 +18,7 @@ local heads = {}
 local search, counts, info
 local allRows, shownRows, chosen = {}, {}, nil
 local builtFor               -- the results table the rows were made from
+local wanted                 -- a finding to choose at the next redraw (C.ShowFinding)
 
 -- The columns; the last one takes the room that is left.
 local COLS = {
@@ -416,9 +417,20 @@ local function Refresh(view)
     C.LayoutBar(view, { drops.addon, drops.level, drops.rule }, { buttons.read, buttons.copy })
     LayoutHeads()
 
-    local stillThere = false
-    for _, row in ipairs(shownRows) do if row == chosen then stillThere = true end end
-    if not stillThere then chosen = shownRows[1] end
+    local stillThere, wantedAt = false, nil
+    for i, row in ipairs(shownRows) do
+        if row == chosen then stillThere = true end
+        if wanted and not wantedAt and row.rule == wanted.rule and row.line == wanted.line
+            and zo_strlower(row.file) == zo_strlower(wanted.file) then
+            wantedAt = i
+        end
+    end
+    wanted = nil
+    if wantedAt then
+        chosen = shownRows[wantedAt]
+    elseif not stillThere then
+        chosen = shownRows[1]
+    end
     ZO_ScrollList_Clear(list)
     local data = ZO_ScrollList_GetDataList(list)
     for i, row in ipairs(shownRows) do
@@ -426,7 +438,22 @@ local function Refresh(view)
         data[#data + 1] = ZO_ScrollList_CreateDataEntry(1, { row = row, index = i })
     end
     ZO_ScrollList_Commit(list)
+    if wantedAt and wantedAt <= MAX_ROWS then ZO_ScrollList_ScrollDataIntoView(list, wantedAt) end
     ShowDetail(chosen)
+end
+
+-- Opens the Code check on one finding (a link in the Speed view): its addon at every level and rule, without a
+-- search, with that finding chosen. link = { addon =, rule =, file =, line = }.
+function C.ShowFinding(link)
+    local sv = C.SV()
+    local results = C.Results()
+    for _, name in ipairs(results and Addons(results) or {}) do
+        if zo_strlower(name) == zo_strlower(link.addon or "") then sv.addon = name end
+    end
+    sv.view, sv.level, sv.rule = "code", 0, "all"
+    wanted = link
+    if search then search.edit:SetText("") end
+    C.ShowWindow()
 end
 
 C.AddView({ id = "code", label = "VIEW_CODE", build = Build, refresh = Refresh, layout = Layout })

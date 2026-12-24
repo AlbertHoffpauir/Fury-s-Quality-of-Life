@@ -9,10 +9,11 @@ local S = LibFury:Texts("FurysQualityOfLifeChecker")
 C.S = S
 -- The name in the game's key bindings menu (Bindings.xml), in the game's language.
 ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFECHECKER_WINDOW", S.BINDING_WINDOW)
+ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFECHECKER_RECORD", S.BINDING_RECORD)
 
 C.name = "FurysQualityOfLifeChecker"
 C.title = "Fury's Addon Checker"
-C.version = "2026.12.24.02"
+C.version = "2026.12.24.03"
 -- The newest helper on GitHub (the helper's tests hold it to AddonChecker/version.json), so results from an
 -- older helper get a line that a newer one is out.
 C.NEWEST_HELPER = "1.0.2"
@@ -37,6 +38,17 @@ local defaults = {
     -- Errors
     errAddon = "all",
     errSort = { col = "last", desc = true },
+    -- Speed: the last 10 recordings, newest first (Recorder.lua). runId = the one shown (its time), nil = the newest;
+    -- compareId = the one beside it in Addons, 0 = none. recordAfterLoad: Record a reload records after the next load.
+    runs = {},
+    compareId = 0,
+    speedShow = "addons",   -- addons, functions or seconds
+    speedAddon = "all",     -- Functions: one addon's functions, or all
+    speedSort = {},         -- per show: { col =, desc = }
+    recordSeconds = 60,
+    -- Load times: the last 10 timed loads, newest first (LoadTimes.lua). loadId = the one shown, nil = the newest.
+    loads = {},
+    loadSort = { col = "ms", desc = true },
 }
 
 local sv
@@ -91,13 +103,27 @@ function C.IsOn(id) return sv.on[id] == true end
 
 function C.AnyOn() return next(sv.on) ~= nil end
 
--- What is on now, A to Z by name, for the pop-ups and the window ("Errors, Freezes").
-function C.OnNames()
+-- What is on now, A to Z by name, for the pop-ups and the window ("Errors, Freezes"). running: only the measures
+-- that keep running, not the ones that wait for the next load.
+function C.OnNames(running)
     local names = {}
-    for id in pairs(sv.on) do names[#names + 1] = S["M_" .. string.upper(id)] or id end
+    for id in pairs(sv.on) do
+        if not (running and C.measures[id] and C.measures[id].nextLoad) then
+            names[#names + 1] = S["M_" .. string.upper(id)] or id
+        end
+    end
     table.sort(names)
     return table.concat(names, ", ")
 end
+
+-- Milliseconds with one decimal under 100, whole above, and seconds with one decimal (the game's decimal mark).
+function C.Ms(ms)
+    ms = ms or 0
+    if ms < 100 then return C.Theme.Fmt("%.1f ms", ms) end
+    return C.Theme.Num(zo_round(ms)) .. " ms"
+end
+
+function C.Sec(ms) return C.Theme.Fmt("%.1f s", (ms or 0) / 1000) end
 
 -- The login pop-up comes once per login, not after every reload: ReloadUI marks the time it was called. The mark
 -- only goes in while something is measured.
@@ -121,7 +147,7 @@ function C.SetOn(id, on)
     if on then
         sv.on[id] = true
         WatchReloads()
-        measure.start()
+        if not measure.nextLoad then measure.start() end
         SetOffAt()
     else
         sv.on[id] = nil
@@ -152,6 +178,9 @@ end
 local function Help()
     C.Theme.Chat(string.format(GetString(SI_LIBFURY_W_N_VN_COMMANDS_2), C.title, C.version))
     C.Theme.Chat(S.HELP_OPEN)
+    C.Theme.Chat(S.HELP_RECORD)
+    C.Theme.Chat(S.HELP_STOP)
+    C.Theme.Chat(S.HELP_RELOAD)
     C.Theme.Chat(S.HELP_OFF)
     C.Theme.SlashHelp("/fchecker", "start", "move")
 end
@@ -167,11 +196,18 @@ local function TurnAllOff()
 end
 
 local function Slash(args)
-    local word = zo_strlower(zo_strtrim(args or ""))
+    local first, rest = string.match(args or "", "^%s*(%S*)%s*(.-)%s*$")
+    local word = zo_strlower(first or "")
     if word == "" then
         C.ToggleWindow()
     elseif word == "start" or word == "guide" then
         C.ShowGuide()
+    elseif word == "record" then
+        C.Rec.Start(tonumber(rest) or sv.recordSeconds, "manual")
+    elseif word == "stop" then
+        C.Rec.Stop()
+    elseif word == "reload" then
+        C.RecordReload()
     elseif word == "off" then
         TurnAllOff()
     elseif not C.Theme.SlashWord(word) then
@@ -197,6 +233,7 @@ local function StartMeasures()
     for id in pairs(sv.on) do
         if not C.measures[id] then sv.on[id] = nil end   -- a measure an older or newer version had
     end
+    if not sv.on.load then sv.recordAfterLoad, sv.showLoad = nil, nil end
     if not C.AnyOn() then
         sv.offAt = nil
         return
@@ -208,7 +245,10 @@ local function StartMeasures()
     end
     WatchReloads()
     for id in pairs(sv.on) do C.measures[id].start() end
-    if not reload then loginNote = string.format(S.MEASURING, C.OnNames()) .. " " .. C.OffText() end
+    local running = C.OnNames(true)
+    if not reload and running ~= "" then
+        loginNote = string.format(S.MEASURING, running) .. " " .. C.OffText()
+    end
 end
 
 local function OnAddOnLoaded(_, name)

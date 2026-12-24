@@ -1434,9 +1434,10 @@ A folder of its own inside the Quality of Life download, with its own saved file
 (SavedVariables\FurysQualityOfLifeChecker.lua, one set for the whole PC like every Fury addon). The Windows
 helper (AddonChecker/) will read that file, so its shapes stay flat and are listed here:
 
-- `view`: the window's view, "code", "errors" or "measure".
+- `view`: the window's view, "code", "errors", "measure", "speed" or "load".
 - `addon`, `level`, `rule`, `sort`: the Code check filters. `errAddon`, `errSort`: the Errors view's.
-- `on`: `{ errors = true }` while a switch in What is measured is on. A switch that is off has no key.
+- `on`: `{ errors = true, load = true }` while a switch in What is measured is on. A switch that is off has no
+  key. `load` waits for the next reload or login, times it and turns itself off when you are in the world.
 - `offAfter`: days until everything turns off again (1, 7, 30; 0 = never). `offAt`: that time (GetTimeStamp),
   nil while nothing is on. It counts from the last switch turned on. Checked at each load: once passed, every
   switch goes off before anything starts, and one small pop-up says so.
@@ -1448,8 +1449,28 @@ helper (AddonChecker/) will read that file, so its shapes stay flat and are list
   none), file = the path inside that folder, line = 0 when none, first and last = GetTimeStamp, stack = up to
   30 lines without the `<Locals>` parts (long, and they can hold names). Every string is cut under 1,990
   bytes; the saved file cuts strings at 1,999.
+- `runs`: the last 10 recordings of the Speed view, newest first (Recorder.lua, the counting of Fury's
+  Performance Toolset). Each: `time` (GetTimeStamp, its id), `kind` ("login" = Record a reload, "manual"),
+  `want` and `seconds` (asked and counted), `total` (ms of all addon and game UI work), `worst` and `worstFps`
+  (the slowest second), `arrived` (the second you arrived, login runs only), `records`, `cut` and `loose` (nil
+  unless frames could not be read in full), `titles` (folder -> addon title), `version` (of this addon), and:
+  `addons`: `{ k = folder or "@game" (game UI) or "@gc" (garbage collection no addon set off), t = title,
+  own, incl (ms), bs and bms (busiest second and its ms), calls }`, highest incl first;
+  `funcs`: the 200 slowest, `{ n = "Name (file:line)" or a game function's name, k = the addon it counts for,
+  calls, own (ms) }`; `secs`: per second `{ fps, lua, long (ms), top = up to 3 { k, ms }, fn = busiest function }`.
+- `runId`, `compareId`: the run shown (nil = the newest) and the one beside it (0 = none). `speedShow` ("addons",
+  "functions", "seconds"), `speedAddon` (folder or "all"), `speedSort` (per show `{ col, desc }`),
+  `recordSeconds` (10 to 300, Record, Record a reload and the key binding).
+- `recordAfterLoad`, `showLoad`: Record a reload and Time a reload wait for the next load with these; both are
+  cleared at that load.
+- `loads`: the last 10 timed loads, newest first (LoadTimes.lua, the stopwatch of Fury's Performance Toolset):
+  `{ time, total (ms from this addon loading until you were in the world), rest (ms after the last addon),
+  addons = { { k = folder, ms } in load order }, titles = folder -> title }`. Addons that load before this one
+  are not timed. `loadId`, `loadSort`: the load shown (nil = the newest) and the list's sort.
 
 With every switch off the addon registers its own add-on loaded event and nothing else (the one-time welcome
 adds player activated once). Errors.lua registers the game's Lua error event (error text, error code) only
-while Errors is on. It does not hide or change the game's own error pop-up and reads no other addon's data.
+while Errors is on. LoadTimes.lua registers add-on loaded and player activated only for the one load it times.
+Recorder.lua runs the game's script profiler only between Record and its stop, then counts the frames a little
+every frame (12 ms at most) and waits while the Performance Toolset's own recorder runs. It does not hide or change the game's own error pop-up and reads no other addon's data.
 Copy errors leaves out every @account name and this account's character names.

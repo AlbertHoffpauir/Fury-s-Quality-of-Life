@@ -10,9 +10,13 @@ local TOP = 104
 local ROW_H = 52
 local CHECK_W = 36
 
--- The measures, in the order they are shown. The texts are keys in lang/strings.lua.
+-- The measures, in the order they are shown. The texts are keys in lang/strings.lua. open = a measure without a
+-- switch: its box shows whether it runs now, and a click opens its view.
 local MEASURES = {
     { id = "errors", name = "M_ERRORS", what = "M_ERRORS_WHAT", runs = "M_RUNS_WHILE_ON", cost = "M_COST_NEXT_TO_NOTHING" },
+    { id = "load", name = "M_LOAD", what = "M_LOAD_WHAT", runs = "M_RUNS_NEXT_LOAD", cost = "M_COST_NOTHING_AFTER" },
+    { id = "speed", name = "M_SPEED", what = "M_SPEED_WHAT", runs = "M_RUNS_RECORDING", cost = "M_COST_HALF_SPEED",
+      open = "speed", tip = "M_SPEED_TIP" },
 }
 -- The columns after the switch; the "what" column takes the room that is left.
 local COLS = {
@@ -41,18 +45,30 @@ local function Columns(width)
     return out
 end
 
+local function Running(measure)
+    if measure.open then return C.Rec.State() ~= "idle" end
+    return C.IsOn(measure.id)
+end
+
 function C.MeasureEnter(control)
     control:GetNamedChild("Highlight"):SetHidden(false)
+    local measure = control.furyMeasure
+    if measure and measure.tip then C.Theme.ShowTip(control, S[measure.tip]) end
 end
 
 function C.MeasureExit(control)
     control:GetNamedChild("Highlight"):SetHidden(true)
+    C.Theme.HideTip()
 end
 
 function C.MeasureClick(control, button, upInside)
-    if not upInside or button ~= MOUSE_BUTTON_INDEX_LEFT or not control.furyMeasure then return end
-    local id = control.furyMeasure.id
-    C.SetOn(id, not C.IsOn(id))
+    local measure = control.furyMeasure
+    if not upInside or button ~= MOUSE_BUTTON_INDEX_LEFT or not measure then return end
+    if measure.open then
+        C.ShowView(measure.open)
+    else
+        C.SetOn(measure.id, not C.IsOn(measure.id))
+    end
 end
 
 local function Layout()
@@ -149,7 +165,7 @@ local function Refresh(view)
     local T = C.Theme
     local sv = C.SV()
     for _, row in ipairs(rows) do
-        ZO_CheckButton_SetCheckState(row:GetNamedChild("Check"), C.IsOn(row.furyMeasure.id))
+        ZO_CheckButton_SetCheckState(row:GetNamedChild("Check"), Running(row.furyMeasure))
     end
     local choices = {}
     for _, days in ipairs(AFTER) do choices[#choices + 1] = { id = days, label = AfterText(days) } end
