@@ -1696,7 +1696,7 @@ function QOL.InitSettings()
               GetString(SI_FURYSQUALITYOFLIFE_HOUSE_MAT_MID), GetString(SI_FURYSQUALITYOFLIFE_HOUSE_MAT_FAR) },
           choicesValues = { 0, 1, 2, 3 }, default = 0,
           getFunc = function() return QOL.SV().houseMatRange end,
-          setFunc = function(value) QOL.SV().houseMatRange = value end },
+          setFunc = function(value) QOL.SV().houseMatRange = value; QOL.RefreshSidePanel() end },
 
         -- Ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only)
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_COMPANION_RAPPORT), state = On("rapportLines") },

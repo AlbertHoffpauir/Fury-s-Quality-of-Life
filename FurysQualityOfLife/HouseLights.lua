@@ -187,7 +187,8 @@ function QOL.HouseLightsCount()
         if GetPlacedHousingFurnitureNumObjectStates(id) > 1 then onState, offState = States(id) end
         local switches = offState and onState ~= offState
         if switches then total = total + 1 end
-        if switches and GetPlacedHousingFurnitureCurrentObjectStateIndex(id) ~= offState then on = on + 1 end
+        -- on = turning everything on would leave it alone, so a mat at another range counts as off
+        if switches and not Target(id, true) then on = on + 1 end
         id = GetNextPlacedHousingFurnitureId(id)
     end
     return on, total
