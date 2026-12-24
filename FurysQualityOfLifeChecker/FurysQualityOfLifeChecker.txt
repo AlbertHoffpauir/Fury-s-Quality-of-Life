@@ -1,8 +1,8 @@
-## Title: |cA08CFFFury's Addon Checker|r |c8A86B0v2026.12.24.03|r
-## Description: Part of Fury's Quality of Life. Shows what the Windows helper found in your addons' files, catches the errors addons throw, times each addon's load and records which addon uses the time, with a fix list for you or an AI assistant. Turn it on only while you work on an addon.
+## Title: |cA08CFFFury's Addon Checker|r |c8A86B0v2026.12.24.04|r
+## Description: Part of Fury's Quality of Life. Shows what the Windows helper found in your addons' files, catches addon errors and freezes, times each addon's load and records which addon uses the time, with a fix list for you or an AI assistant. Turn it on only while you work on an addon.
 ## Author: Furyous
-## Version: 2026.12.24.03
-## AddOnVersion: 2026122403
+## Version: 2026.12.24.04
+## AddOnVersion: 2026122404
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysQualityOfLifeChecker_SV
 ## DependsOn: LibFury>=2026122402
@@ -14,6 +14,7 @@ Fury.lua
 Errors.lua
 Recorder.lua
 LoadTimes.lua
+Session.lua
 Data/Results.lua
 Rows.xml
 Window.lua
@@ -22,5 +23,6 @@ ViewErrors.lua
 ViewMeasure.lua
 ViewSpeed.lua
 ViewLoad.lua
+ViewSession.lua
 FixList.lua
 Bindings.xml

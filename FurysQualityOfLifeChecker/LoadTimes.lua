@@ -43,6 +43,8 @@ local function OnArrived()
     sv.recordAfterLoad, sv.showLoad = nil, nil
     if record then
         C.Rec.Start(sv.recordSeconds, "login")
+    elseif sv.releaseCheck == "armed" then
+        C.AskReleaseRecording()
     elseif show then
         C.ShowView("load")
     end

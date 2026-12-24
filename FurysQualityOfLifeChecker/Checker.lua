@@ -13,7 +13,7 @@ ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFECHECKER_RECORD", S.BINDING_
 
 C.name = "FurysQualityOfLifeChecker"
 C.title = "Fury's Addon Checker"
-C.version = "2026.12.24.03"
+C.version = "2026.12.24.04"
 -- The newest helper on GitHub (the helper's tests hold it to AddonChecker/version.json), so results from an
 -- older helper get a line that a newer one is out.
 C.NEWEST_HELPER = "1.0.2"
@@ -49,6 +49,10 @@ local defaults = {
     -- Load times: the last 10 timed loads, newest first (LoadTimes.lua). loadId = the one shown, nil = the newest.
     loads = {},
     loadSort = { col = "ms", desc = true },
+    -- Freezes and crashes (Session.lua keeps freezes and sessions, made on first use): what the view shows, and the
+    -- sort per show. releaseCheck: "armed" by Set up for > Release check, "recording" while its recording runs.
+    sessionShow = "sessions",
+    sessionSort = {},
 }
 
 local sv
@@ -96,7 +100,7 @@ function C.Fill(text, args)
 end
 
 -- What is measured: the switches. Each measure's file adds itself here: C.measures[id] = { start =, stop = }.
--- Nothing runs while its switch is off.
+-- Nothing runs while its switch is off. start(true) = started while the UI loads, before you are in the world.
 C.measures = {}
 
 function C.IsOn(id) return sv.on[id] == true end
@@ -233,7 +237,8 @@ local function StartMeasures()
     for id in pairs(sv.on) do
         if not C.measures[id] then sv.on[id] = nil end   -- a measure an older or newer version had
     end
-    if not sv.on.load then sv.recordAfterLoad, sv.showLoad = nil, nil end
+    if sv.releaseCheck == "recording" then sv.releaseCheck = nil end   -- a reload lost that recording
+    if not sv.on.load then sv.recordAfterLoad, sv.showLoad, sv.releaseCheck = nil, nil, nil end
     if not C.AnyOn() then
         sv.offAt = nil
         return
@@ -244,7 +249,7 @@ local function StartMeasures()
         return
     end
     WatchReloads()
-    for id in pairs(sv.on) do C.measures[id].start() end
+    for id in pairs(sv.on) do C.measures[id].start(true) end
     local running = C.OnNames(true)
     if not reload and running ~= "" then
         loginNote = string.format(S.MEASURING, running) .. " " .. C.OffText()

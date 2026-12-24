@@ -420,6 +420,7 @@ local function Finish(c)
     state = "idle"
     progress = 1
     C.Theme.Chat(S.DONE)
+    if C.SV().releaseCheck == "recording" then C.ReleaseCheckDone() end
     if cut > 0 then C.Theme.Chat(string.format(S.CUT_FRAMES, cut)) end
     -- The window does not open (and take the mouse) in the middle of a fight. It opens when the fight
     -- is over.

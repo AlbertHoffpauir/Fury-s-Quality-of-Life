@@ -616,7 +616,7 @@ local function FillDrops(run, show)
     local sv = C.SV()
     local showChoices = {}
     for _, id in ipairs(SHOWS) do showChoices[#showChoices + 1] = { id = id, label = S[SHOW_NAMES[id]] } end
-    T.SetDrop(drops.show, { prefix = S.SHOW_PREFIX, choices = showChoices, value = show, allId = false,
+    T.SetDrop(drops.show, { prefix = S.SHOW_WHAT_PREFIX, choices = showChoices, value = show, allId = false,
         tip = S.SPEED_SHOW_TIP, onPick = function(id) sv.speedShow = id C.Refresh() end })
 
     local runChoices, compareChoices = {}, { { id = 0, label = S.NONE } }

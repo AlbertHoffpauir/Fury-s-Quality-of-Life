@@ -1434,10 +1434,13 @@ A folder of its own inside the Quality of Life download, with its own saved file
 (SavedVariables\FurysQualityOfLifeChecker.lua, one set for the whole PC like every Fury addon). The Windows
 helper (AddonChecker/) will read that file, so its shapes stay flat and are listed here:
 
-- `view`: the window's view, "code", "errors", "measure", "speed" or "load".
+- `view`: the window's view, "code", "errors", "measure", "speed", "load" or "session" (Freezes and crashes).
 - `addon`, `level`, `rule`, `sort`: the Code check filters. `errAddon`, `errSort`: the Errors view's.
-- `on`: `{ errors = true, load = true }` while a switch in What is measured is on. A switch that is off has no
-  key. `load` waits for the next reload or login, times it and turns itself off when you are in the world.
+- `on`: `{ errors = true, freezes = true, load = true, session = true }` while a switch in What is measured is
+  on. A switch that is off has no key. `load` waits for the next reload or login, times it and turns itself off
+  when you are in the world.
+- `releaseCheck`: "armed" after Set up for > Release check; at the timed load it asks for one 60 second recording
+  ("recording" after the yes, nil after a no); when that recording is counted, every switch goes off.
 - `offAfter`: days until everything turns off again (1, 7, 30; 0 = never). `offAt`: that time (GetTimeStamp),
   nil while nothing is on. It counts from the last switch turned on. Checked at each load: once passed, every
   switch goes off before anything starts, and one small pop-up says so.
@@ -1467,10 +1470,27 @@ helper (AddonChecker/) will read that file, so its shapes stay flat and are list
   `{ time, total (ms from this addon loading until you were in the world), rest (ms after the last addon),
   addons = { { k = folder, ms } in load order }, titles = folder -> title }`. Addons that load before this one
   are not timed. `loadId`, `loadSort`: the load shown (nil = the newest) and the list's sort.
+- `freezes`: the last 40 freezes, oldest first (Session.lua, the freeze catcher of Fury's Crash Recorder):
+  `{ t (GetTimeStamp), ms, kind = "game" (no frame for 1 s or more) or "connection" (frames went on, but a busy
+  fight sent no combat event for 2 s), zone, combat, ping, luaMB, luaMBBefore, caught = combat events in the
+  quarter second after it }`. Kept across sessions until Clear.
+- `sessions`: the last 6 sessions plus up to 5 more that look like a crash, oldest first (Session.lua, the
+  session record of Fury's Crash Recorder): `{ start, version, up (game seconds at start), lastActive,
+  longStill, longStillAt, saveAsked, saveAsks, loading, errors, freezes, ended or endGuess, stillAtEnd,
+  samples, trail }`. ended = "logout", "quit", "reload" or "off" (Session record turned off); endGuess, written
+  at the next load for a session with no end = "crash", "afk" or "closed" (a loading screen after the last save
+  request: the game wrote the file itself). samples: the last 90 minute lines `{ t, up, zone, combat, fps, ping,
+  luaMB, poolMB, bag, loot, still }`. trail: the last 60 `{ t, what, detail, n }`, what = an id the view
+  translates (bank, crafted, error, window, world, loading, freeze, logout ...). No account or character names.
+- `sessionShow` ("freezes", "sessions"), `sessionSort` (per show `{ col, desc }`): the Freezes and crashes view.
 
 With every switch off the addon registers its own add-on loaded event and nothing else (the one-time welcome
 adds player activated once). Errors.lua registers the game's Lua error event (error text, error code) only
-while Errors is on. LoadTimes.lua registers add-on loaded and player activated only for the one load it times.
+while Errors is on. Freezes registers player activated, deactivated and combat state, plus a frame update while
+you are in the world and the combat event (no failed actions) while you are in a fight. Session record registers
+its trail events, two timers (10 s for "did you move", 60 s for the minute line and the save request) and a scene
+callback. The first time Session record is turned on it hooks Logout, Quit, CancelLogout (after the game's own
+function) and ReloadUI (before it); these stay for that session of the UI but do nothing while it is off. LoadTimes.lua registers add-on loaded and player activated only for the one load it times.
 Recorder.lua runs the game's script profiler only between Record and its stop, then counts the frames a little
 every frame (12 ms at most) and waits while the Performance Toolset's own recorder runs. It does not hide or change the game's own error pop-up and reads no other addon's data.
 Copy errors leaves out every @account name and this account's character names.
