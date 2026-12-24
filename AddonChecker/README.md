@@ -8,7 +8,7 @@ It is part of Fury's Quality of Life, and works on its own too: it needs neither
 
 **AI disclosure:** This helper's code was written with the assistance of AI, working from my designs and direction. I test every release before it goes up, and I maintain it. Please report problems in the Quality of Life comments on ESOUI or here on GitHub.
 
-Version 1.0.6, a public test version. Rules 1.0.0, for game version 101051.
+Version 1.0.7, a public test version. Rules 1.0.1, for game version 101051.
 
 ## Get it
 
@@ -88,7 +88,7 @@ Tabs separate the columns. Paste the list into an AI assistant as it is: the lin
 | Global names | `global-name` | Must fix | Global name |
 | Languages | `language-key-missing` | Should fix | Text missing in a language |
 | Lua syntax | `lua-syntax` | Must fix | Lua syntax error |
-| Manifest | `library-min-old` | Should fix | Library minimum too old |
+| Manifest | `library-min-old` | Should fix | Library minimum too old (off unless your rules file turns it on) |
 | Manifest | `library-min-version` | Should fix | Library minimum version |
 | Manifest | `manifest-addon-version` | Should fix | Manifest: addon version |
 | Manifest | `manifest-file-missing` | Must fix | Manifest: listed file missing |

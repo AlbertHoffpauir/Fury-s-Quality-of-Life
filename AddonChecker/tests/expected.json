@@ -77,7 +77,6 @@
       ["manifest-game-version", "ManifestBad.txt", 2],
       ["manifest-addon-version", "ManifestBad.txt", 3],
       ["manifest-optional-version", "ManifestBad.txt", 4],
-      ["library-min-old", "ManifestBad.txt", 5],
       ["library-min-version", "ManifestBad.txt", 5],
       ["manifest-line-long", "ManifestBad.txt", 6],
       ["manifest-file-missing", "ManifestBad.txt", 9],

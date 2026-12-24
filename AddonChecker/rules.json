@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "levels": { "must": "Must fix", "should": "Should fix", "tidy": "Tidy" },
   "groups": ["Clean code", "Events and speed", "Game function names", "Global names", "Languages", "Lua syntax",
              "Manifest", "Saved data", "Stray files"],
@@ -46,7 +46,7 @@
       "why": "A player with an old copy of the library gets errors instead of a clear \"update this\" notice.",
       "fix": "Write {1}>=N, where N is the ## AddOnVersion of the copy you tested with." },
 
-    { "id": "library-min-old", "level": "should", "group": "Manifest", "since": "1.0.0", "on": true,
+    { "id": "library-min-old", "level": "should", "group": "Manifest", "since": "1.0.0", "on": false,
       "name": "Library minimum too old",
       "found": "{1}>={2} is lower than the copy installed next to this addon ({3}).",
       "why": "Players with a copy older than the one you tested with may get errors instead of a notice to update.",

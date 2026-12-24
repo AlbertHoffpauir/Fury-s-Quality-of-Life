@@ -5,7 +5,7 @@
 # Works in Windows PowerShell 5.1 and in PowerShell 7 (Windows, Linux, Mac).
 
 $CheckerHome = $PSScriptRoot
-$CheckerVersion = '1.0.6'
+$CheckerVersion = '1.0.7'
 
 # Where the game reads the results: an addon folder inside AddOns, a file in it, and the Lua name of the table.
 # Nothing is written when that folder is not installed.
@@ -50,7 +50,7 @@ function Import-CheckerEngine {
         if (-not (Test-Path -LiteralPath $dll)) {
             [void][IO.Directory]::CreateDirectory($folder)
             Get-ChildItem -LiteralPath $folder -Filter ('Checks-' + $edition + '-*.dll') -File -ErrorAction SilentlyContinue | ForEach-Object {
-                try { Remove-Item -LiteralPath $_.FullName -Force } catch { }
+                try { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction Stop } catch { }
             }
             Add-Type -TypeDefinition $source -Language CSharp -OutputAssembly $dll -OutputType Library -IgnoreWarnings
         }
