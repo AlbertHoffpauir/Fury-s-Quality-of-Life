@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.13
+- Code cleanup, no change in behaviour: 38 deeply nested functions and 3 search loops were flattened into small named helpers (action bars, Armory looks, auto deconstruct, charge and repair, chat windows, dungeon list, house editor, house lights, stack trackers, sticker book, surveys and more).
+
 ## 2026.12.23.12
 - Nothing changes in game. The comments in the code were shortened and tidied; the longer explanations moved to docs/CODE-NOTES.md on GitHub.
 

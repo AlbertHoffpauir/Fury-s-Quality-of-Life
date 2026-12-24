@@ -38,6 +38,19 @@ local function IsDuelingMat(furnitureId)
     return DUELING_MAT_IDS[dataId] == true
 end
 
+-- Whether every state but this one has the same name, and that name.
+local function OthersShareName(names, numStates, off)
+    local onName
+    for state = 0, numStates - 1 do
+        if state ~= off and onName == nil then
+            onName = names[state]
+        elseif state ~= off and names[state] ~= onName then
+            return false, onName
+        end
+    end
+    return true, onName
+end
+
 local function States(furnitureId)
     local numStates = GetPlacedHousingFurnitureNumObjectStates(furnitureId)
     if numStates < 2 then return nil, nil end
@@ -60,13 +73,7 @@ local function States(furnitureId)
     -- Three or more states. A light with one off state and several on stages that all share one name
     -- (Null Arca, Replica: Inactive, Active, Active): the odd one is off.
     for off = 0, numStates - 1 do
-        local onName, same = nil, true
-        for state = 0, numStates - 1 do
-            if state ~= off then
-                if onName == nil then onName = names[state]
-                elseif names[state] ~= onName then same = false break end
-            end
-        end
+        local same, onName = OthersShareName(names, numStates, off)
         if same and onName ~= names[off] then
             return (off == 0) and 1 or 0, off
         end
@@ -109,6 +116,21 @@ local function Finish()
     QOL.Msg(text)
 end
 
+-- One answered change counted as done or failed.
+local function CountResult(result)
+    if result == HOUSING_REQUEST_RESULT_SUCCESS then
+        run.done = run.done + 1
+        return
+    end
+    run.failed = run.failed + 1
+    if run.failed == 1 then run.firstError = GetString("SI_HOUSINGREQUESTRESULT", result) end
+    -- no rights here: every other one would say the same
+    if result == HOUSING_REQUEST_RESULT_PERMISSION_FAILED then
+        run.failed = run.failed + (#run.list - run.index + 1)
+        run.index = #run.list + 1
+    end
+end
+
 local function Step()
     if not run then return end
     if GetCurrentZoneHouseId() == 0 then Finish() return end   -- left the house
@@ -121,17 +143,7 @@ local function Step()
                 return   -- the last one hasn't settled yet: try this one again next step
             end
             run.index = run.index + 1
-            if result == HOUSING_REQUEST_RESULT_SUCCESS then
-                run.done = run.done + 1
-            else
-                run.failed = run.failed + 1
-                if run.failed == 1 then run.firstError = GetString("SI_HOUSINGREQUESTRESULT", result) end
-                -- no rights here: every other one would say the same
-                if result == HOUSING_REQUEST_RESULT_PERMISSION_FAILED then
-                    run.failed = run.failed + (#run.list - run.index + 1)
-                    run.index = #run.list + 1
-                end
-            end
+            CountResult(result)
             return   -- one change per step
         end
         run.index = run.index + 1
@@ -151,13 +163,11 @@ function QOL.HouseLightsCount()
     if GetCurrentZoneHouseId() == 0 then return 0, 0 end
     local id = GetNextPlacedHousingFurnitureId(nil)
     while id do
-        if GetPlacedHousingFurnitureNumObjectStates(id) > 1 then
-            local onState, offState = States(id)
-            if offState and onState ~= offState then
-                total = total + 1
-                if GetPlacedHousingFurnitureCurrentObjectStateIndex(id) ~= offState then on = on + 1 end
-            end
-        end
+        local onState, offState
+        if GetPlacedHousingFurnitureNumObjectStates(id) > 1 then onState, offState = States(id) end
+        local switches = offState and onState ~= offState
+        if switches then total = total + 1 end
+        if switches and GetPlacedHousingFurnitureCurrentObjectStateIndex(id) ~= offState then on = on + 1 end
         id = GetNextPlacedHousingFurnitureId(id)
     end
     return on, total

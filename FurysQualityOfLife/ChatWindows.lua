@@ -383,6 +383,18 @@ local function Fill(slot)
 end
 
 -- New chat lines
+-- Whether a chat tab shows this category, asked once per line. The first ask also keeps the line
+-- for that tab.
+local function TabShows(done, tabName, category, message, r, g, b)
+    local shows = done[tabName]
+    if shows ~= nil then return shows end
+    local index = TabIndex(tabName)
+    shows = index ~= nil and IsChatContainerTabCategoryEnabled(PRIMARY, index, category)
+    done[tabName] = shows
+    if shows then Remember(tabName, message, r, g, b) end
+    return shows
+end
+
 local function OnLine(message, category, _, _, _, _, overrideColorDef)
     if not category or not message or message == "" then return end   -- lines with no channel go nowhere
     local r, g, b
@@ -390,22 +402,13 @@ local function OnLine(message, category, _, _, _, _, overrideColorDef)
     local done = {}
     for slot = 1, SLOTS do
         local tabName = S.chatWinTabs[slot]
-        if tabName ~= "" then
-            local shows = done[tabName]
-            if shows == nil then
-                local index = TabIndex(tabName)
-                shows = index ~= nil and IsChatContainerTabCategoryEnabled(PRIMARY, index, category)
-                done[tabName] = shows
-                if shows then Remember(tabName, message, r, g, b) end
-            end
-            if shows then
-                local win = wins[slot]
-                win.buffer:AddMessage(message, r, g, b)
-                SyncScroll(win)
-                if IsScrolledUp(win) then
-                    ZO_TabButton_Text_SetTextColor(win.tabButton, TAB_ALERT_COLOR)
-                    ZO_TabButton_Text_AllowColorChanges(win.tabButton, false)
-                end
+        if tabName ~= "" and TabShows(done, tabName, category, message, r, g, b) then
+            local win = wins[slot]
+            win.buffer:AddMessage(message, r, g, b)
+            SyncScroll(win)
+            if IsScrolledUp(win) then
+                ZO_TabButton_Text_SetTextColor(win.tabButton, TAB_ALERT_COLOR)
+                ZO_TabButton_Text_AllowColorChanges(win.tabButton, false)
             end
         end
     end

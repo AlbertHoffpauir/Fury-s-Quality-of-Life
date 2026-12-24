@@ -267,17 +267,26 @@ local function SelectAll(place, refill)
     local perTurn = 1
     if place.refine then perTurn = GetRequiredSmithingRefinementStackSize() end
     local maxTurns = MAX_ITERATIONS_PER_DECONSTRUCTION * perTurn
+    -- Puts one item in. The game can still refuse it: then it waits for the next go.
+    local function PutIn(bag, index, stack)
+        panel:AddItemToCraft(bag, index)
+        if not slot:ContainsBagAndSlot(bag, index) then
+            waiting = waiting + 1
+            return
+        end
+        added = added + 1
+        inSlot = inSlot + 1
+        turns = turns + stack
+        links[#links + 1] = GetItemLink(bag, index, LINK_STYLE_BRACKETS)
+    end
 
     for _, data in ipairs(items) do
         local bag, index = data.bagId, data.slotIndex
         if not slot:ContainsBagAndSlot(bag, index) then
             local reason
-            if place.refine then
-                -- raw materials: only the lock counts, and a stack too small to refine stays out
-                if IsItemPlayerLocked(bag, index) then reason = "locked" end
-            else
-                reason = LeftOutBecause(bag, index)
-            end
+            -- raw materials: only the lock counts, and a stack too small to refine stays out
+            if place.refine and IsItemPlayerLocked(bag, index) then reason = "locked" end
+            if not place.refine then reason = LeftOutBecause(bag, index) end
             local stack = zo_max(1, data.stackCount)
             if place.refine and not reason and not panel:CanItemBeAddedToCraft(bag, index) then
                 -- fewer than the game needs for one refine: not an item to list or count
@@ -290,15 +299,7 @@ local function SelectAll(place, refill)
                 -- the game's own limit on how much one go may hold; a smaller stack may still fit
                 waiting = waiting + 1
             else
-                panel:AddItemToCraft(bag, index)
-                if slot:ContainsBagAndSlot(bag, index) then
-                    added = added + 1
-                    inSlot = inSlot + 1
-                    turns = turns + stack
-                    links[#links + 1] = GetItemLink(bag, index, LINK_STYLE_BRACKETS)
-                else
-                    waiting = waiting + 1
-                end
+                PutIn(bag, index, stack)
             end
         end
     end

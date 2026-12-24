@@ -35,22 +35,26 @@ local function IsDlc(location)
     return categoryType == COLLECTIBLE_CATEGORY_TYPE_DLC or categoryType == COLLECTIBLE_CATEGORY_TYPE_CHAPTER
 end
 
+-- One activity's list: the game's order is kept the first time, then the list is sorted A to Z
+-- or put back in the game's order.
+local function OrderList(activityType, list)
+    if not gameOrder[activityType] and #list > 0 then
+        gameOrder[activityType] = {}
+        for i, location in ipairs(list) do gameOrder[activityType][i] = location end
+    end
+    if QOL.SV().dungeonSort then
+        table.sort(list, AtoZ)
+    elseif gameOrder[activityType] then
+        for i, location in ipairs(gameOrder[activityType]) do list[i] = location end
+    end
+end
+
 local function ApplyOrder()
     local lists = Lists()
     if not lists then return end
     for _, activityType in ipairs(ACTIVITY_TYPES) do
         local list = lists[activityType]
-        if list then
-            if not gameOrder[activityType] and #list > 0 then
-                gameOrder[activityType] = {}
-                for i, location in ipairs(list) do gameOrder[activityType][i] = location end
-            end
-            if QOL.SV().dungeonSort then
-                table.sort(list, AtoZ)
-            elseif gameOrder[activityType] then
-                for i, location in ipairs(gameOrder[activityType]) do list[i] = location end
-            end
-        end
+        if list then OrderList(activityType, list) end
     end
 end
 

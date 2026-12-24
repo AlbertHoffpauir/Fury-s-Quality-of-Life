@@ -388,11 +388,9 @@ function FillMail(order, asCOD)
     for i, link in ipairs(order.links) do
         if not order.sent[i] then
             local slot = mine[i]
-            local attached = false
-            if slot and #items < MAIL_MAX_ATTACHED_ITEMS then
-                attached = QueueItemAttachment(BAG_BACKPACK, slot, #items + 1) == MAIL_ATTACHMENT_RESULT_SUCCESS
-                if not attached then refused = refused + 1 end
-            end
+            local tried = slot and #items < MAIL_MAX_ATTACHED_ITEMS
+            local attached = tried and QueueItemAttachment(BAG_BACKPACK, slot, #items + 1) == MAIL_ATTACHMENT_RESULT_SUCCESS
+            if tried and not attached then refused = refused + 1 end
             if attached then
                 items[#items + 1] = { piece = i, id = Id64ToString(GetItemUniqueId(BAG_BACKPACK, slot)) }
                 lines[#lines + 1] = #items .. ". " .. PieceWords(link)

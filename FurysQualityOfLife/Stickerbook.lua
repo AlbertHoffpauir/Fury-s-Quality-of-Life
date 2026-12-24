@@ -34,6 +34,18 @@ end
 
 -- What each dungeon still has to give
 
+-- One set's pieces you have not collected yet: monster helms and all other pieces, counted apart.
+local function CountMissing(entry, setId)
+    local monster = GetItemSetType(setId) == ITEM_SET_TYPE_MONSTER
+    for index = 1, GetNumItemSetCollectionPieces(setId) do
+        local pieceId = GetItemSetCollectionPieceInfo(setId, index)
+        local missing = not IsItemSetCollectionPieceUnlocked(pieceId)
+        local link = missing and monster and GetItemSetCollectionPieceItemLink(pieceId, LINK_STYLE_DEFAULT, ITEM_TRAIT_TYPE_NONE)
+        if link and GetItemLinkEquipType(link) == EQUIP_TYPE_HEAD then entry.helms = entry.helms + 1 end
+        if missing and not monster then entry.normal = entry.normal + 1 end
+    end
+end
+
 -- Set Collection category name -> { normal = missing pieces of the dungeon's sets,
 -- helms = missing monster helms }. Read fresh each time a list is picked, so newly
 -- collected pieces count at once.
@@ -50,20 +62,7 @@ local function SetsByCategory()
                 byName[name] = entry
             end
             entry.sets = entry.sets + 1
-            local monster = GetItemSetType(setId) == ITEM_SET_TYPE_MONSTER
-            for index = 1, GetNumItemSetCollectionPieces(setId) do
-                local pieceId = GetItemSetCollectionPieceInfo(setId, index)
-                if not IsItemSetCollectionPieceUnlocked(pieceId) then
-                    if monster then
-                        local link = GetItemSetCollectionPieceItemLink(pieceId, LINK_STYLE_DEFAULT, ITEM_TRAIT_TYPE_NONE)
-                        if GetItemLinkEquipType(link) == EQUIP_TYPE_HEAD then
-                            entry.helms = entry.helms + 1
-                        end
-                    else
-                        entry.normal = entry.normal + 1
-                    end
-                end
-            end
+            CountMissing(entry, setId)
         end
         setId = GetNextItemSetCollectionId(setId)
     end
@@ -91,10 +90,8 @@ local function QuestsDone()
         if questType == QUEST_TYPE_DUNGEON then
             local zoneName, objectiveName, zoneIndex, poiIndex = GetCompletedQuestLocationInfo(questId)
             local poiName = ""
-            if zoneIndex then
-                done.zones[GetZoneId(zoneIndex)] = true
-                if poiIndex then poiName = GetPOIInfo(zoneIndex, poiIndex) end
-            end
+            if zoneIndex then done.zones[GetZoneId(zoneIndex)] = true end
+            if zoneIndex and poiIndex then poiName = GetPOIInfo(zoneIndex, poiIndex) end
             if objectiveName and objectiveName ~= "" then done.names[Key(objectiveName)] = true end
             if poiName ~= "" then done.names[Key(poiName)] = true end
             local fixed = QUEST_PLACE[zo_strlower(zo_strformat("<<1>>", questName or ""))]
@@ -166,6 +163,14 @@ end
 
 -- Ticks every dungeon that any of the picked lists covers (normal and veteran lists can be
 -- mixed). No list picked = nothing ticked.
+-- True when one of the lists for this activity wants the dungeon.
+local function Wanted(lists, activity, location, data)
+    for _, list in ipairs(lists) do
+        if list.activity == activity and list.wants(location, data) then return true end
+    end
+    return false
+end
+
 local function Tick(lists)
     local manager = ZO_ACTIVITY_FINDER_ROOT_MANAGER
     if IsCurrentlySearchingForGroup() then
@@ -178,17 +183,12 @@ local function Tick(lists)
     end
     manager:ClearSelections()
     local count = 0
-    if #lists > 0 then
-        local data = GatherData()
-        for _, activity in ipairs({ NORMAL, VETERAN }) do
-            for _, location in ipairs(Dungeons(activity)) do
-                for _, list in ipairs(lists) do
-                    if list.activity == activity and list.wants(location, data) then
-                        manager:SetLocationSelected(location, true)
-                        count = count + 1
-                        break
-                    end
-                end
+    local data = #lists > 0 and GatherData()
+    for _, activity in ipairs(#lists > 0 and { NORMAL, VETERAN } or {}) do
+        for _, location in ipairs(Dungeons(activity)) do
+            if Wanted(lists, activity, location, data) then
+                manager:SetLocationSelected(location, true)
+                count = count + 1
             end
         end
     end

@@ -628,11 +628,8 @@ local function Listen(on)
             for _, tag in ipairs(entry.tags) do
                 local name = NAME .. entry.suffix .. tag
                 E:RegisterForEvent(name, entry.event, entry.callback)
-                if tag == "group" then
-                    E:AddFilterForEvent(name, entry.event, REGISTER_FILTER_UNIT_TAG_PREFIX, "group")
-                else
-                    E:AddFilterForEvent(name, entry.event, REGISTER_FILTER_UNIT_TAG, tag)
-                end
+                local filter = tag == "group" and REGISTER_FILTER_UNIT_TAG_PREFIX or REGISTER_FILTER_UNIT_TAG
+                E:AddFilterForEvent(name, entry.event, filter, tag)
             end
         end
         E:RegisterForEvent(NAME, EVENT_GROUP_MEMBER_ROLE_CHANGED, LayoutLater)

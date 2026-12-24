@@ -79,11 +79,10 @@ end
 -- The text of a "craft this" step for this craft that is not made yet, or nil when there is none.
 local function HasWrit(craftType)
     for quest = 1, GetNumJournalQuests() do
-        if GetJournalQuestType(quest) == QUEST_TYPE_CRAFTING then
-            for condition = 1, GetJournalQuestNumConditions(quest, 1) do
-                local text, _, _, _, counts = WritStep(quest, condition, craftType)
-                if counts then return text end
-            end
+        local crafting = GetJournalQuestType(quest) == QUEST_TYPE_CRAFTING
+        for condition = 1, crafting and GetJournalQuestNumConditions(quest, 1) or 0 do
+            local text, _, _, _, counts = WritStep(quest, condition, craftType)
+            if counts then return text end
         end
     end
     return nil

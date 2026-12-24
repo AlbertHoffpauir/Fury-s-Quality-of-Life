@@ -56,15 +56,14 @@ local function ToCharge()
     local limit = QOL.SV().chargeAt
     local list, lowest = {}, 100
     for _, slot in ipairs(WEAPON_SLOTS) do
+        local charges, maxCharges = 0, 0
         if IsItemChargeable(BAG_WORN, slot) then
-            local charges, maxCharges = GetChargeInfoForItem(BAG_WORN, slot)
-            if maxCharges > 0 then
-                local percent = zo_floor(charges * 100 / maxCharges)
-                if percent <= limit then
-                    list[#list + 1] = slot
-                    if percent < lowest then lowest = percent end
-                end
-            end
+            charges, maxCharges = GetChargeInfoForItem(BAG_WORN, slot)
+        end
+        local percent = maxCharges > 0 and zo_floor(charges * 100 / maxCharges)
+        if percent and percent <= limit then
+            list[#list + 1] = slot
+            lowest = math.min(lowest, percent)
         end
     end
     return list, lowest

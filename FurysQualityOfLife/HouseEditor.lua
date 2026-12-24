@@ -153,6 +153,10 @@ local function Skip(m)
     return InPlace(HE.Spot(m.id), m)
 end
 
+local function ReportProgress()
+    if HE.OnProgress then HE.OnProgress(at, #queue) end
+end
+
 local function Tick()
     if not queue then return end
     local now = GetGameTimeMilliseconds()
@@ -175,7 +179,7 @@ local function Tick()
                 at, tries, moved = at + 1, 0, moved + 1
                 waiting, confirmed, sentAt = m, false, now
                 pace = m.kind and PACE_PLACE or PACE
-                if HE.OnProgress then HE.OnProgress(at, #queue) end
+                ReportProgress()
                 return
             end
             tries = tries + 1
@@ -330,7 +334,7 @@ function HE.FindInBags(itemId)
     local last = found[itemId]
     if last and GetItemId(last[1], last[2]) == itemId then return last[1], last[2] end
     for _, bag in ipairs(BAGS) do
-        for slot in ZO_IterateBagSlots(bag) do
+        for slot in ZO_IterateBagSlots(bag) do   -- lean-ok: the game has no lookup of a bag slot by item id
             if GetItemId(bag, slot) == itemId then
                 found[itemId] = { bag, slot }
                 return bag, slot
@@ -343,27 +347,26 @@ end
 
 -- Every kind of furnishing you carry or store: { { itemId, name, count, bag, slot } } A to Z,
 -- and the same by item id.
+-- A new kind for a furniture item (added to the list), or false for any other item.
+local function NewKind(list, itemId, bag, slot)
+    if not IsItemLinkPlaceableFurniture(GetItemLink(bag, slot)) then return false end
+    local kind = { itemId = itemId, count = 0, bag = bag, slot = slot,
+        name = zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemName(bag, slot)) }
+    list[#list + 1] = kind
+    return kind
+end
+
 function HE.BagKinds()
     local byId, list = {}, {}
     for _, bag in ipairs(BAGS) do
         for slot in ZO_IterateBagSlots(bag) do
             local itemId = GetItemId(bag, slot)
-            if itemId ~= 0 then
-                local kind = byId[itemId]
-                if kind == nil then
-                    kind = false
-                    if IsItemLinkPlaceableFurniture(GetItemLink(bag, slot)) then
-                        kind = { itemId = itemId, count = 0, bag = bag, slot = slot,
-                            name = zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemName(bag, slot)) }
-                        list[#list + 1] = kind
-                    end
-                    byId[itemId] = kind
-                end
-                if kind then
-                    local stack = GetSlotStackSize(bag, slot)
-                    kind.count = kind.count + stack
-                end
+            local kind = itemId ~= 0 and byId[itemId]
+            if itemId ~= 0 and kind == nil then
+                kind = NewKind(list, itemId, bag, slot)
+                byId[itemId] = kind
             end
+            if kind then kind.count = kind.count + GetSlotStackSize(bag, slot) end
         end
     end
     table.sort(list, function(a, b) return zo_strlower(a.name) < zo_strlower(b.name) end)
@@ -458,7 +461,7 @@ function HE.DeleteBackup(entry)
     local store = Store()
     if not store then return end
     for _, list in ipairs({ store.auto, store.named }) do
-        for i = #list, 1, -1 do
+        for i = #list, 1, -1 do   -- lean-ok: removes every copy, searches for nothing
             if list[i] == entry then table.remove(list, i) end
         end
     end
@@ -471,6 +474,17 @@ local function KindName(itemId, collectible)
 end
 
 -- What a restore would do. place = false leaves picked-up items out instead of placing them.
+-- Where in the pool the same thing stands nearest to the spot the record had.
+local function Nearest(pool, rec)
+    local best, bestD
+    for i, id in ipairs(pool) do
+        local x, y, z = HousingEditorGetFurnitureWorldPosition(id)
+        local d = (x - rec.x) ^ 2 + (y - rec.y) ^ 2 + (z - rec.z) ^ 2
+        if not bestD or d < bestD then best, bestD = i, d end
+    end
+    return best
+end
+
 function HE.RestorePlan(entry, place)
     local plan = { moves = {}, back = 0, again = 0, fromBags = 0, lost = 0, lostNames = "" }
     local records, inBackup = {}, {}
@@ -506,6 +520,47 @@ function HE.RestorePlan(entry, place)
     end
     local stock, used = nil, {}
     local lost = {}
+    -- Whether one more of this thing can be placed from your collection or your bags.
+    local function CanPlace(rec, what)
+        if rec.collectible ~= 0 then
+            local can = HousingEditorCanPlaceCollectible(rec.collectible)
+            if can then strangers[what] = strangers[what] or {} end   -- a collectible stands only once
+            return can
+        end
+        if not stock then
+            local _, byId = HE.BagKinds()
+            stock = byId
+        end
+        local kind = stock[rec.itemId]
+        local can = kind and (used[rec.itemId] or 0) < kind.count
+        if can then used[rec.itemId] = (used[rec.itemId] or 0) + 1 end
+        return can
+    end
+    -- A record whose own item is gone: the nearest same thing moves there, or one is placed, or it is lost.
+    local function Replace(rec)
+        if not strangers then Strangers() end
+        local what = rec.collectible ~= 0 and ("c" .. rec.collectible) or ("i" .. rec.itemId)
+        local pool = strangers[what]
+        if pool and #pool > 0 then
+            rec.id = table.remove(pool, Nearest(pool, rec))
+            plan.moves[#plan.moves + 1] = rec
+            plan.again = plan.again + 1
+            return
+        end
+        local can = CanPlace(rec, what)
+        if can and place then
+            plan.moves[#plan.moves + 1] = { kind = "place", itemId = rec.itemId,
+                collectible = rec.collectible ~= 0 and rec.collectible or nil,
+                x = rec.x, y = rec.y, z = rec.z, p = rec.p, yw = rec.yw, r = rec.r }
+            plan.fromBags = plan.fromBags + 1
+            return
+        end
+        plan.lost = plan.lost + 1
+        if not can then
+            local name = KindName(rec.itemId, rec.collectible)
+            lost[name] = (lost[name] or 0) + 1
+        end
+    end
     for _, rec in ipairs(records) do
         if HE.Placed(rec.id) then
             plan.moves[#plan.moves + 1] = rec
@@ -513,48 +568,7 @@ function HE.RestorePlan(entry, place)
         elseif rec.itemId == 0 and rec.collectible == 0 then
             plan.lost = plan.lost + 1
         else
-            if not strangers then Strangers() end
-            local what = rec.collectible ~= 0 and ("c" .. rec.collectible) or ("i" .. rec.itemId)
-            local pool = strangers[what]
-            if pool and #pool > 0 then
-                local best, bestD
-                for i, id in ipairs(pool) do
-                    local x, y, z = HousingEditorGetFurnitureWorldPosition(id)
-                    local d = (x - rec.x) ^ 2 + (y - rec.y) ^ 2 + (z - rec.z) ^ 2
-                    if not bestD or d < bestD then best, bestD = i, d end
-                end
-                rec.id = table.remove(pool, best)
-                plan.moves[#plan.moves + 1] = rec
-                plan.again = plan.again + 1
-            else
-                local can = false
-                if rec.collectible ~= 0 then
-                    can = HousingEditorCanPlaceCollectible(rec.collectible)
-                    if can then
-                        strangers[what] = strangers[what] or {}   -- a collectible stands only once
-                    end
-                else
-                    if not stock then
-                        local _, byId = HE.BagKinds()
-                        stock = byId
-                    end
-                    local kind = stock[rec.itemId]
-                    can = kind and (used[rec.itemId] or 0) < kind.count
-                    if can then used[rec.itemId] = (used[rec.itemId] or 0) + 1 end
-                end
-                if can and place then
-                    plan.moves[#plan.moves + 1] = { kind = "place", itemId = rec.itemId,
-                        collectible = rec.collectible ~= 0 and rec.collectible or nil,
-                        x = rec.x, y = rec.y, z = rec.z, p = rec.p, yw = rec.yw, r = rec.r }
-                    plan.fromBags = plan.fromBags + 1
-                else
-                    plan.lost = plan.lost + 1
-                    if not can then
-                        local name = KindName(rec.itemId, rec.collectible)
-                        lost[name] = (lost[name] or 0) + 1
-                    end
-                end
-            end
+            Replace(rec)
         end
     end
     local names = {}
@@ -792,27 +806,31 @@ end
 -- Snap: the item slides straight until it touches the nearest item beside, behind, under or
 -- over it (within 5 m). Returns the move, or nil when nothing is near.
 local SNAP_REACH = 500
+-- The smallest gap (1 to SNAP_REACH) from box a to box b along an axis they line up on, when it
+-- beats the best so far.
+local function CloserGap(a, b, best, bestAxis)
+    for axis = 1, 3 do
+        local u, v = axis % 3 + 1, (axis + 1) % 3 + 1
+        -- the two boxes must overlap seen along this axis
+        local overlap = a[u] < b[u + 3] and b[u] < a[u + 3] and a[v] < b[v + 3] and b[v] < a[v + 3]
+        for _, gap in ipairs(overlap and { b[axis] - a[axis + 3], b[axis + 3] - a[axis] } or {}) do
+            local size = math.abs(gap)
+            if size >= 1 and size <= SNAP_REACH and (not best or size < math.abs(best)) then
+                best, bestAxis = gap, axis
+            end
+        end
+    end
+    return best, bestAxis
+end
+
 function HE.SnapMove(id)
     local a = { HousingEditorGetFurnitureWorldBounds(id) }
     if a[4] - a[1] < 1 and a[6] - a[3] < 1 then return nil end
     local best, bestAxis
     for _, other in ipairs(HE.AllPlaced()) do
-        if not AreId64sEqual(other, id) then
-            local b = { HousingEditorGetFurnitureWorldBounds(other) }
-            if b[4] - b[1] >= 1 or b[6] - b[3] >= 1 then
-                for axis = 1, 3 do
-                    local u, v = axis % 3 + 1, (axis + 1) % 3 + 1
-                    -- the two boxes must overlap seen along this axis
-                    if a[u] < b[u + 3] and b[u] < a[u + 3] and a[v] < b[v + 3] and b[v] < a[v + 3] then
-                        for _, gap in ipairs({ b[axis] - a[axis + 3], b[axis + 3] - a[axis] }) do
-                            local size = math.abs(gap)
-                            if size >= 1 and size <= SNAP_REACH and (not best or size < math.abs(best)) then
-                                best, bestAxis = gap, axis
-                            end
-                        end
-                    end
-                end
-            end
+        local b = not AreId64sEqual(other, id) and { HousingEditorGetFurnitureWorldBounds(other) }
+        if b and (b[4] - b[1] >= 1 or b[6] - b[3] >= 1) then
+            best, bestAxis = CloserGap(a, b, best, bestAxis)
         end
     end
     if not best then return nil end
@@ -995,14 +1013,12 @@ function HE.Pattern(kind, sizes, opt)
         while sum < n do base = base + 1; sum = sum + base * base end
         local i, size, y = 1, base, 0
         while i <= n and size >= 1 do
-            for z = 0, size - 1 do
-                for x = 0, size - 1 do
-                    if i <= n then
-                        Put(i, (x - (size - 1) / 2) * (m.w + gap), y,
-                            (z - (size - 1) / 2) * (m.d + gap) + (base - 1) / 2 * (m.d + gap))
-                        i = i + 1
-                    end
-                end
+            -- row by row, until the items run out
+            for cell = 0, math.min(size * size, n - i + 1) - 1 do
+                local x, z = cell % size, zo_floor(cell / size)
+                Put(i, (x - (size - 1) / 2) * (m.w + gap), y,
+                    (z - (size - 1) / 2) * (m.d + gap) + (base - 1) / 2 * (m.d + gap))
+                i = i + 1
             end
             size, y = size - 1, y + m.h + gap
         end
@@ -1020,12 +1036,10 @@ function HE.Pattern(kind, sizes, opt)
         for j = 1, levels do
             local r = radius * (levels - j + 1) / levels
             local count = counts[j]
-            for k = 1, count do
-                if i <= n then
-                    local alpha = -HALF_PI + TWO_PI * (k - 1) / math.max(1, count)
-                    Put(i, r * math.cos(alpha), (j - 1) * (m.h + gap), radius + r * math.sin(alpha), alpha - HALF_PI)
-                    i = i + 1
-                end
+            for k = 1, math.min(count, n - i + 1) do
+                local alpha = -HALF_PI + TWO_PI * (k - 1) / math.max(1, count)
+                Put(i, r * math.cos(alpha), (j - 1) * (m.h + gap), radius + r * math.sin(alpha), alpha - HALF_PI)
+                i = i + 1
             end
         end
     elseif kind == "dome" or kind == "sphere" then

@@ -619,11 +619,7 @@ function QOL.RefreshOpenAllButtons()
             button:SetHidden(not shown)
             button:ClearAnchors()
             if shown then
-                if above then
-                    button:SetAnchor(TOPLEFT, above, BOTTOMLEFT, 0, 6)
-                else
-                    button:SetAnchor(TOPLEFT, holder, TOPLEFT, 0, 0)
-                end
+                button:SetAnchor(TOPLEFT, above or holder, above and BOTTOMLEFT or TOPLEFT, 0, above and 6 or 0)
                 above = button
             end
         end
@@ -780,12 +776,12 @@ local function OnChatterBegin(_, optionCount)
     for _, key in ipairs(QOL.SKIP_DIALOG) do
         if sv[key] and found[key] then
             local index = found[key]
+            if key == "skipLaunder" and found.launderTab then OpenLaunderTab() end
             if key == "skipArmory" then
                 -- Picked at once, the first Armory of a session answered "You are busy"; a short wait
                 -- lets the game finish starting the talk first
                 zo_callLater(function() SelectChatterOption(index) end, 250)
             else
-                if key == "skipLaunder" and found.launderTab then OpenLaunderTab() end
                 SelectChatterOption(index)
             end
             return

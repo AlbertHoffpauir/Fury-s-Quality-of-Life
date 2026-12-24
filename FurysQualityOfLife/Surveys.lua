@@ -109,24 +109,20 @@ end
 
 local function ReadElsewhere()
     elsewhere = {}
-    if S.surveysBank then
-        for _, bag in ipairs({ BAG_BANK, BAG_SUBSCRIBER_BANK }) do
-            for slot = 0, GetBagSize(bag) - 1 do
-                local link = GetItemLink(bag, slot)
-                if link ~= "" and Kind(link) then
-                    local _, qty = GetItemInfo(bag, slot)
-                    elsewhere[#elsewhere + 1] = { link = link, qty = qty, where = "bank" }
-                end
+    for _, bag in ipairs(S.surveysBank and { BAG_BANK, BAG_SUBSCRIBER_BANK } or {}) do
+        for slot = 0, GetBagSize(bag) - 1 do
+            local link = GetItemLink(bag, slot)
+            if link ~= "" and Kind(link) then
+                local _, qty = GetItemInfo(bag, slot)
+                elsewhere[#elsewhere + 1] = { link = link, qty = qty, where = "bank" }
             end
         end
     end
     if S.surveysAlts and S.surveyChars then
         local me = MyKey()
         for key, char in pairs(S.surveyChars) do
-            if key ~= me then
-                for _, it in ipairs(char.items) do
-                    elsewhere[#elsewhere + 1] = { link = it.l, qty = it.q, where = "alt", alt = char.name }
-                end
+            for _, it in ipairs(key ~= me and char.items or {}) do
+                elsewhere[#elsewhere + 1] = { link = it.l, qty = it.q, where = "alt", alt = char.name }
             end
         end
     end

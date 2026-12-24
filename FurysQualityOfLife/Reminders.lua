@@ -19,21 +19,27 @@ local pending = { popup = {}, chat = {} }
 -- What is due
 
 -- Empty research slots that can still be used, per craft: "Blacksmithing 1, Jewelry Crafting 1".
+-- One research line: how many traits are being researched, and how many are not known yet.
+local function LineCounts(craft, line)
+    local busy, unknown = 0, 0
+    local _, _, numTraits = GetSmithingResearchLineInfo(craft, line)
+    for trait = 1, numTraits do
+        local duration = GetSmithingResearchLineTraitTimes(craft, line, trait)
+        local researching = duration and duration > 0
+        local known = researching or select(3, GetSmithingResearchLineTraitInfo(craft, line, trait))
+        if researching then busy = busy + 1 end
+        if not known then unknown = unknown + 1 end
+    end
+    return busy, unknown
+end
+
 local function EmptySlots()
     local total, parts = 0, {}
     for _, craft in ipairs(CRAFTS) do
         local busy, unknown = 0, 0
         for line = 1, GetNumSmithingResearchLines(craft) do
-            local _, _, numTraits = GetSmithingResearchLineInfo(craft, line)
-            for trait = 1, numTraits do
-                local duration = GetSmithingResearchLineTraitTimes(craft, line, trait)
-                if duration and duration > 0 then
-                    busy = busy + 1
-                else
-                    local _, _, known = GetSmithingResearchLineTraitInfo(craft, line, trait)
-                    if not known then unknown = unknown + 1 end
-                end
-            end
+            local lineBusy, lineUnknown = LineCounts(craft, line)
+            busy, unknown = busy + lineBusy, unknown + lineUnknown
         end
         local free = zo_min(GetMaxSimultaneousSmithingResearch(craft) - busy, unknown)
         if free > 0 then

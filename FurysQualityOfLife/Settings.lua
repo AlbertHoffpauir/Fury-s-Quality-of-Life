@@ -49,9 +49,8 @@ local function Grouped(options)
         -- A name, so the Jump to links can scroll the page to it
         out[#out + 1] = { type = "header", name = group.name, group = true, reference = "FurysQualityOfLife_Group" .. index }
         for _, part in ipairs(parts) do
-            if (groupOf[part.name] or #QOL.GROUPS) == index then
-                for _, option in ipairs(part) do out[#out + 1] = option end
-            end
+            local here = (groupOf[part.name] or #QOL.GROUPS) == index
+            for _, option in ipairs(here and part or {}) do out[#out + 1] = option end
         end
     end
     if #tail > 0 then   -- credits moved to the ESOUI page, so nothing is fixed now

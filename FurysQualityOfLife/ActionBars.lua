@@ -385,18 +385,21 @@ function QOL.ClearSkillStyles()
     ZO_ClearTable(styleIcons)
 end
 
+-- The icon of the skill style in use for a skill, or false when it has none.
+local function ReadStyleIcon(abilityId)
+    local data = SKILLS_DATA_MANAGER:GetProgressionDataByAbilityId(abilityId)
+    if not (data and data.GetProgressionId) then return false end
+    local collectibleId = GetActiveProgressionSkillAbilityFxOverrideCollectibleId(data:GetProgressionId())
+    if not collectibleId or collectibleId == 0 then return false end
+    local styled = GetCollectibleIcon(collectibleId)
+    if styled and styled ~= "" then return styled end
+    return false
+end
+
 local function StyleIcon(abilityId)
     local icon = styleIcons[abilityId]
     if icon == nil then
-        icon = false
-        local data = SKILLS_DATA_MANAGER:GetProgressionDataByAbilityId(abilityId)
-        if data and data.GetProgressionId then
-            local collectibleId = GetActiveProgressionSkillAbilityFxOverrideCollectibleId(data:GetProgressionId())
-            if collectibleId and collectibleId ~= 0 then
-                local styled = GetCollectibleIcon(collectibleId)
-                if styled and styled ~= "" then icon = styled end
-            end
-        end
+        icon = ReadStyleIcon(abilityId)
         styleIcons[abilityId] = icon
     end
     return icon
@@ -729,10 +732,12 @@ function QOL.RefreshActionBars()
                 end
                 if slot.seen then slot.seen.toggleOn, slot.seen.ultLoop = nil, nil end
             end
-            for r = 1, 2 do
-                for i = 1, 5 do Stop(rows[r][i]) end
-                Stop(rows[r].ult)
+            local function StopRow(row)
+                for i = 1, 5 do Stop(row[i]) end
+                Stop(row.ult)
             end
+            StopRow(rows[1])
+            StopRow(rows[2])
         end
         return
     end

@@ -43,12 +43,10 @@ end
 local function ToRepair(bag, list, lowest)
     local limit = QOL.SV().repairAt
     for slot = 0, GetBagSize(bag) - 1 do
-        if DoesItemHaveDurability(bag, slot) then
-            local condition = GetItemCondition(bag, slot)
-            if condition <= limit then
-                list[#list + 1] = { bag = bag, slot = slot }
-                if condition < lowest then lowest = condition end
-            end
+        local condition = DoesItemHaveDurability(bag, slot) and GetItemCondition(bag, slot)
+        if condition and condition <= limit then
+            list[#list + 1] = { bag = bag, slot = slot }
+            lowest = math.min(lowest, condition)
         end
     end
     return list, lowest

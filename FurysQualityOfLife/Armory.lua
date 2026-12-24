@@ -90,13 +90,14 @@ local function SkillStyles()
     local styles = {}
     for _, bar in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
         for slot = ACTION_BAR_FIRST_NORMAL_SLOT_INDEX + 1, ACTION_BAR_ULTIMATE_SLOT_INDEX + 1 do
+            local skillType, lineIndex, skillIndex
             if IsSlotUsed(slot, bar) and GetSlotType(slot, bar) == ACTION_TYPE_ABILITY then
-                local skillType, lineIndex, skillIndex = GetSpecificSkillAbilityKeysByAbilityId(GetSlotBoundId(slot, bar))
-                local skillData = skillType and SKILLS_DATA_MANAGER:GetSkillDataByIndices(skillType, lineIndex, skillIndex)
-                local progressionId = skillData and skillData.progressionId
-                if progressionId and GetNumProgressionSkillAbilityFxOverrides(progressionId) > 0 then
-                    styles[progressionId] = GetActiveProgressionSkillAbilityFxOverrideCollectibleId(progressionId)
-                end
+                skillType, lineIndex, skillIndex = GetSpecificSkillAbilityKeysByAbilityId(GetSlotBoundId(slot, bar))
+            end
+            local skillData = skillType and SKILLS_DATA_MANAGER:GetSkillDataByIndices(skillType, lineIndex, skillIndex)
+            local progressionId = skillData and skillData.progressionId
+            if progressionId and GetNumProgressionSkillAbilityFxOverrides(progressionId) > 0 then
+                styles[progressionId] = GetActiveProgressionSkillAbilityFxOverrideCollectibleId(progressionId)
             end
         end
     end
@@ -194,8 +195,9 @@ local function IsWearing(buildIndex)
             local saved = GetArmoryBuildSlotBoundId(buildIndex, slot, bar)
             local now = GetSlotBoundId(slot, bar)
             if not SameSkill(saved, now) then
-                local where = (barNumber == 1 and "front" or "back") .. " bar, slot " .. (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX)
-                if slot == ACTION_BAR_ULTIMATE_SLOT_INDEX + 1 then where = (barNumber == 1 and "front" or "back") .. " bar ultimate" end
+                local barWords = barNumber == 1 and "front" or "back"
+                local isUltimate = slot == ACTION_BAR_ULTIMATE_SLOT_INDEX + 1
+                local where = isUltimate and barWords .. " bar ultimate" or barWords .. " bar, slot " .. (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX)
                 return false, where .. ": the build has " .. SkillWords(saved) .. ", you have " .. SkillWords(now)
             end
         end
@@ -795,21 +797,21 @@ local function BuildRole(buildIndex)
 end
 
 -- the classes of the build's slotted class skills, most used first
+-- The short class name behind a class skill, or nil for an empty slot or any other skill.
+local function ClassOfSkill(abilityId)
+    if not abilityId or abilityId == 0 then return nil end
+    local skillType, lineIndex = GetSpecificSkillAbilityKeysByAbilityId(abilityId)
+    if skillType ~= SKILL_TYPE_CLASS or not lineIndex then return nil end
+    return ClassShort(GetSkillLineClassId(skillType, lineIndex))
+end
+
 local function BuildClasses(buildIndex)
     local counts, order = {}, {}
     for _, bar in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
         for slot = ACTION_BAR_FIRST_NORMAL_SLOT_INDEX + 1, ACTION_BAR_ULTIMATE_SLOT_INDEX + 1 do
-            local abilityId = GetArmoryBuildSlotBoundId(buildIndex, slot, bar)
-            if abilityId and abilityId ~= 0 then
-                local skillType, lineIndex = GetSpecificSkillAbilityKeysByAbilityId(abilityId)
-                if skillType == SKILL_TYPE_CLASS and lineIndex then
-                    local short = ClassShort(GetSkillLineClassId(skillType, lineIndex))
-                    if short then
-                        if not counts[short] then order[#order + 1] = short end
-                        counts[short] = (counts[short] or 0) + 1
-                    end
-                end
-            end
+            local short = ClassOfSkill(GetArmoryBuildSlotBoundId(buildIndex, slot, bar))
+            if short and not counts[short] then order[#order + 1] = short end
+            if short then counts[short] = (counts[short] or 0) + 1 end
         end
     end
     table.sort(order, function(a, b) return counts[a] > counts[b] end)
@@ -821,15 +823,13 @@ local function BuildSets(buildIndex)
     local counts, order, mythic = {}, {}, {}
     for _, slot in ipairs(GEAR_SLOTS) do
         local state, bagId, slotIndex = GetArmoryBuildEquipSlotInfo(buildIndex, slot)
-        if state == ARMORY_BUILD_EQUIP_SLOT_STATE_VALID then
-            local link = GetItemLink(bagId, slotIndex)
-            local hasSet, setName = GetItemLinkSetInfo(link)
-            if hasSet and setName and setName ~= "" then
-                if not counts[setName] then order[#order + 1] = setName end
-                counts[setName] = (counts[setName] or 0) + 1
-                if GetItemLinkDisplayQuality(link) == ITEM_DISPLAY_QUALITY_MYTHIC_OVERRIDE then mythic[setName] = true end
-            end
-        end
+        local link = state == ARMORY_BUILD_EQUIP_SLOT_STATE_VALID and GetItemLink(bagId, slotIndex)
+        local hasSet, setName
+        if link then hasSet, setName = GetItemLinkSetInfo(link) end
+        local inSet = hasSet and setName and setName ~= ""
+        if inSet and not counts[setName] then order[#order + 1] = setName end
+        if inSet then counts[setName] = (counts[setName] or 0) + 1 end
+        if inSet and GetItemLinkDisplayQuality(link) == ITEM_DISPLAY_QUALITY_MYTHIC_OVERRIDE then mythic[setName] = true end
     end
     local sets = {}
     for _, name in ipairs(order) do
@@ -1167,6 +1167,27 @@ end
 
 -- Settings: what each build of this character saves
 
+-- What a saved look holds, as words: collectibles, title, role and the number of skill styles.
+local function LookWords(look)
+    local parts = {}
+    for _, kind in ipairs(KINDS) do
+        local id = look.collectibles[kind.type]
+        if id and id ~= 0 then
+            parts[#parts + 1] = KindWords(kind.type) .. " " .. ZO_CachedStrFormat(SI_COLLECTIBLE_NAME_FORMATTER, GetCollectibleName(id))
+        end
+    end
+    if look.title and look.title ~= "" then parts[#parts + 1] = string.format(GetString(SI_FURYSQUALITYOFLIFE_TITLE_NAME), look.title) end
+    if look.role then parts[#parts + 1] = string.format(GetString(SI_FURYSQUALITYOFLIFE_ROLE_NAME), GetString("SI_LFGROLE", look.role)) end
+    if look.styles then
+        local k = 0
+        for _, id in pairs(look.styles) do
+            if id ~= 0 then k = k + 1 end
+        end
+        parts[#parts + 1] = k == 1 and GetString(SI_FURYSQUALITYOFLIFE_N1_SKILL_STYLE) or string.format(GetString(SI_FURYSQUALITYOFLIFE_N_SKILL_STYLES), k)
+    end
+    return parts
+end
+
 function QOL.ShowArmoryLooks()
     local store = Store()
     local any = false
@@ -1174,22 +1195,7 @@ function QOL.ShowArmoryLooks()
         local look = store[buildIndex]
         if look then
             any = true
-            local parts = {}
-            for _, kind in ipairs(KINDS) do
-                local id = look.collectibles[kind.type]
-                if id and id ~= 0 then
-                    parts[#parts + 1] = KindWords(kind.type) .. " " .. ZO_CachedStrFormat(SI_COLLECTIBLE_NAME_FORMATTER, GetCollectibleName(id))
-                end
-            end
-            if look.title and look.title ~= "" then parts[#parts + 1] = string.format(GetString(SI_FURYSQUALITYOFLIFE_TITLE_NAME), look.title) end
-            if look.role then parts[#parts + 1] = string.format(GetString(SI_FURYSQUALITYOFLIFE_ROLE_NAME), GetString("SI_LFGROLE", look.role)) end
-            if look.styles then
-                local k = 0
-                for _, id in pairs(look.styles) do
-                    if id ~= 0 then k = k + 1 end
-                end
-                parts[#parts + 1] = k == 1 and GetString(SI_FURYSQUALITYOFLIFE_N1_SKILL_STYLE) or string.format(GetString(SI_FURYSQUALITYOFLIFE_N_SKILL_STYLES), k)
-            end
+            local parts = LookWords(look)
             QOL.Msg(BuildName(buildIndex) .. ": " .. (#parts > 0 and table.concat(parts, ", ") or GetString(SI_FURYSQUALITYOFLIFE_NOTHING_OUT)))
         end
     end

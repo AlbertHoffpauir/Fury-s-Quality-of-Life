@@ -610,7 +610,7 @@ local function Build(r)
     for _, b in ipairs(r.bosses) do
         local head = { b.name }
         local tries = 0
-        for _, other in ipairs(r.bosses) do
+        for _, other in ipairs(r.bosses) do   -- lean-ok: counts the tries at this boss, searches for nothing
             if other.name == b.name then tries = tries + 1 end
         end
         if tries > 1 then head[#head + 1] = zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_ATTEMPT), b.attempt) end

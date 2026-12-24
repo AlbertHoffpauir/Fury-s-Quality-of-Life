@@ -819,10 +819,9 @@ Refresh = function()
         local d = ReadListing(i)
         if d.category == S.gfCategory and Shows(d) then
             list[#list + 1] = d
-            if not seen[d.key] then
-                seen[d.key] = true
-                if seenReady then Watch(d) end
-            end
+            local fresh = not seen[d.key]
+            if fresh then seen[d.key] = true end
+            if fresh and seenReady then Watch(d) end
         end
     end
     seenReady = true

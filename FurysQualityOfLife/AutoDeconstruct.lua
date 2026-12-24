@@ -80,32 +80,35 @@ local function Bags()
 end
 
 -- Everything that would be deconstructed now; `left` counts what was left out.
+-- Why auto deconstruct leaves an item (nil when it takes it), and the item's quality.
+local function LeftBecause(bag, slot, skipCrafted, needExtraction)
+    local reason = QOL.LeftOutBecause(bag, slot)
+    -- Crafted gear stays out of auto deconstruct even when Select all takes it, so items
+    -- made for a writ are never deconstructed before they are handed in
+    if not reason and skipCrafted and IsItemLinkCrafted(GetItemLink(bag, slot)) then reason = "crafted" end
+    -- At the assistant, an item whose craft's extraction passive isn't maxed stays
+    if not reason and needExtraction and not here.craft then
+        local c = QOL.CraftChecks.CraftOfItem(bag, slot)
+        if c and not QOL.CraftChecks.ExtractionMaxed(c) then reason = "extraction" end
+    end
+    local quality = GetItemFunctionalQuality(bag, slot)
+    if not reason and quality > BestFor(QOL.ItemKind(bag, slot)) then reason = "quality" end
+    return reason, quality
+end
+
 local function Collect(left)
     local list = {}
     local skipCrafted = QOL.SV().deconSkipCrafted ~= false
     local needExtraction = QOL.SV().deconNeedExtraction ~= false
     for _, bag in ipairs(Bags()) do
         for slot = 0, GetBagSize(bag) - 1 do
-            if CanItemBeDeconstructed(bag, slot, here.craft)
+            local open = CanItemBeDeconstructed(bag, slot, here.craft)
                 and not (run and run.tried[KeyOf(bag, slot)])
-                and not (run and run.only and not run.only[KeyOf(bag, slot)]) then
-                local reason = QOL.LeftOutBecause(bag, slot)
-                -- Crafted gear stays out of auto deconstruct even when Select all takes it, so items
-                -- made for a writ are never deconstructed before they are handed in
-                if not reason and skipCrafted and IsItemLinkCrafted(GetItemLink(bag, slot)) then reason = "crafted" end
-                -- At the assistant, an item whose craft's extraction passive isn't maxed stays
-                if not reason and needExtraction and not here.craft then
-                    local c = QOL.CraftChecks.CraftOfItem(bag, slot)
-                    if c and not QOL.CraftChecks.ExtractionMaxed(c) then reason = "extraction" end
-                end
-                local quality = GetItemFunctionalQuality(bag, slot)
-                if not reason and quality > BestFor(QOL.ItemKind(bag, slot)) then reason = "quality" end
-                if reason then
-                    if left then left[reason] = (left[reason] or 0) + 1 end
-                else
-                    list[#list + 1] = { bag = bag, slot = slot, quality = quality, key = KeyOf(bag, slot) }
-                end
-            end
+                and not (run and run.only and not run.only[KeyOf(bag, slot)])
+            local reason, quality
+            if open then reason, quality = LeftBecause(bag, slot, skipCrafted, needExtraction) end
+            if open and reason and left then left[reason] = (left[reason] or 0) + 1 end
+            if open and not reason then list[#list + 1] = { bag = bag, slot = slot, quality = quality, key = KeyOf(bag, slot) } end
         end
     end
     return list
