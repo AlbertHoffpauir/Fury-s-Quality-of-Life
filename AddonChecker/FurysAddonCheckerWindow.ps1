@@ -196,7 +196,10 @@ $btnBrowse.Anchor = $anchorTopRight
 $form.Controls.Add($btnBrowse)
 
 # left: addons and checks
-$form.Controls.Add((New-Label 'Addons to check:' 20 112 270 24 $col.Blue $fontBold))
+$form.Controls.Add((New-Label 'Addons to check:' 20 112 160 24 $col.Blue $fontBold))
+$btnAll = New-Button 'Select all' 190 106 100 'Ticks every addon in the list. When all are ticked, it clears them all.'
+$btnAll.Height = 28
+$form.Controls.Add($btnAll)
 $addonList = New-Object System.Windows.Forms.CheckedListBox
 $addonList.Left = 20; $addonList.Top = 138; $addonList.Width = 270; $addonList.Height = 170
 $addonList.CheckOnClick = $true; $addonList.IntegralHeight = $false
@@ -370,7 +373,12 @@ function Fill-Addons([string]$alsoTick) {
         $addonList.EndUpdate()
         $script:filling = $false
     }
+    Set-AllButton
     if ($script:addonRows.Count -eq 0) { Log ('No addons in ' + $script:folder + '. Press Browse... and pick your AddOns folder.') }
+}
+
+function Set-AllButton {
+    if ($addonList.Items.Count -gt 0 -and $addonList.CheckedItems.Count -eq $addonList.Items.Count) { $btnAll.Text = 'Clear all' } else { $btnAll.Text = 'Select all' }
 }
 
 # The check groups, A to Z. A group is ticked unless it was unticked before.
@@ -776,9 +784,22 @@ $folderBox.Add_Leave({
 })
 
 # A tick changes after this event, so the work waits for the next turn of the window.
+# Select all ticks every addon; when all are already ticked it clears them. The list's own events wait
+# while it works, then the watchers and saved ticks are updated once.
+function Set-AllAddons {
+    $tickAll = ($addonList.CheckedItems.Count -lt $addonList.Items.Count)
+    $script:filling = $true
+    $addonList.BeginUpdate()
+    try { for ($i = 0; $i -lt $addonList.Items.Count; $i++) { $addonList.SetItemChecked($i, $tickAll) } }
+    finally { $addonList.EndUpdate(); $script:filling = $false }
+    Set-AllButton
+    Set-Watchers; Save-Choices
+}
+$btnAll.Add_Click({ Guard { Set-AllAddons } })
+
 $addonList.Add_ItemCheck({
     if ($script:filling) { return }
-    [void]$form.BeginInvoke([System.Windows.Forms.MethodInvoker]{ Guard { Set-Watchers; Save-Choices } })
+    [void]$form.BeginInvoke([System.Windows.Forms.MethodInvoker]{ Guard { Set-AllButton; Set-Watchers; Save-Choices } })
 })
 $checksList.Add_ItemCheck({
     if ($script:filling) { return }

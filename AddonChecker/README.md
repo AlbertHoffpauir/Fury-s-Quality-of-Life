@@ -8,7 +8,7 @@ It is part of Fury's Quality of Life, and works on its own too: it needs neither
 
 **AI disclosure:** This helper's code was written with the assistance of AI, working from my designs and direction. I test every release before it goes up, and I maintain it. Please report problems in the Quality of Life comments on ESOUI or here on GitHub.
 
-Version 1.0.3, a public test version. Rules 1.0.0, for game version 101051.
+Version 1.0.4, a public test version. Rules 1.0.0, for game version 101051.
 
 ## Get it
 
@@ -24,7 +24,7 @@ The .cmd and .ps1 files are plain text you can read in Notepad. The checks thems
 ## Using it
 
 1. **AddOns folder.** Found by itself: Documents\Elder Scrolls Online\live\AddOns, also when Documents is in OneDrive, also liveeu and pts. Press **Browse...** to pick another folder, or one addon's own folder.
-2. **Addons to check.** Every addon in the folder, A to Z. Tick the ones to check. Libraries are listed too.
+2. **Addons to check.** Every addon in the folder, A to Z. Tick the ones to check. Libraries are listed too. **Select all** ticks them all; when all are ticked it reads **Clear all**.
 3. **Checks.** The groups of rules. All are ticked at first.
 4. Press **Check** (or F5).
 5. **Results.** Level, File, Line, Rule and What to do. Click a header to sort by it. Hover over a row to see what was found and why it matters. Double-click a row to open the file.
