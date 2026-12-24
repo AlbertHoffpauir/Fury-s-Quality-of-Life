@@ -1503,3 +1503,10 @@ at least 1% of all addon time), a LOAD row (the load shown in Load times, over 1
 Code check finding on its line, a SLOW row the one inside its function (start line to the next recorded function of
 that file); no advice is made up without one. Freezes stay out (they belong to no addon). Names are left out of the
 SEEN IN GAME part. The helper does not write this part yet.
+
+Cost with every switch off, measured in the stand-in game (suite-order budget.py, a new install, without the share
+of LibFury and Command Center): no game events after login, no timers, no hooks, no work in a minute of standing
+around or fighting, about 15,000 steps of code at login and a 1.6 KB saved file. The three windows (the main
+window, Copy and Start here) are templates in Rows.xml, made the first time each opens, so the addon makes no
+window parts at login; the 3 counted then are Command Center's strip button for it, only when Command Center is
+installed.

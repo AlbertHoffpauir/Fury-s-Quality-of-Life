@@ -260,8 +260,10 @@
             </Controls>
         </Button>
 
-        <!-- The window: filled from Lua (Window.lua). -->
-        <TopLevelControl name="FurysQualityOfLifeChecker_Window" hidden="true" mouseEnabled="true" movable="true" clampedToScreen="true">
+        <!-- The three windows are templates: each is made the first time it opens (Window.lua, FixList.lua), so
+             nothing of them exists at login. The window: filled from Lua (Window.lua). -->
+        <TopLevelControl name="FurysQualityOfLifeChecker_WindowTemplate" virtual="true" hidden="true" mouseEnabled="true"
+                         movable="true" clampedToScreen="true">
             <Dimensions x="1000" y="720" />
             <Anchor point="CENTER" />
             <Controls>
@@ -280,7 +282,8 @@
         </TopLevelControl>
 
         <!-- Copy fix list: the text, selected, for Ctrl+C. Long lists come in parts. -->
-        <TopLevelControl name="FurysQualityOfLifeChecker_Copy" hidden="true" mouseEnabled="true" movable="true" clampedToScreen="true">
+        <TopLevelControl name="FurysQualityOfLifeChecker_CopyTemplate" virtual="true" hidden="true" mouseEnabled="true"
+                         movable="true" clampedToScreen="true">
             <Dimensions x="760" y="540" />
             <Anchor point="CENTER" />
             <Controls>
@@ -299,8 +302,8 @@
         </TopLevelControl>
 
         <!-- Start here: one page on how the checker works, filled from Lua (T.StartPage in LibFury). -->
-        <TopLevelControl name="FurysQualityOfLifeChecker_StartHere" hidden="true" mouseEnabled="true" movable="true"
-                         clampedToScreen="true" tier="HIGH" level="10">
+        <TopLevelControl name="FurysQualityOfLifeChecker_StartHereTemplate" virtual="true" hidden="true"
+                         mouseEnabled="true" movable="true" clampedToScreen="true" tier="HIGH" level="10">
             <Dimensions x="700" y="600" />
             <Anchor point="CENTER" />
             <Controls>

@@ -321,7 +321,8 @@ end
 
 local function BuildCopy()
     local T = C.Theme
-    local cw = FurysQualityOfLifeChecker_Copy
+    local cw = WINDOW_MANAGER:CreateControlFromVirtual("FurysQualityOfLifeChecker_Copy", GuiRoot,
+        "FurysQualityOfLifeChecker_CopyTemplate")
     copy = { win = cw, parts = {}, index = 1 }
     T.Window(cw, { small = true })
     T.CloseTip(cw:GetNamedChild("Close"))

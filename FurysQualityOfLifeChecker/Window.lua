@@ -86,7 +86,7 @@ end
 
 local function Build()
     local T = C.Theme
-    win = FurysQualityOfLifeChecker_Window
+    win = WINDOW_MANAGER:CreateControlFromVirtual(NAME, GuiRoot, "FurysQualityOfLifeChecker_WindowTemplate")
     T.Window(win)
     SCENE_MANAGER:RegisterTopLevel(win, false)
     T.SetTitle(win, C.title, C.version)
@@ -125,8 +125,12 @@ function C.ToggleWindow()
     if win and not win:IsHidden() then C.HideWindow() else C.ShowWindow() end
 end
 
+local guide
+
 function C.ShowGuide()
-    C.Theme.StartPage(FurysQualityOfLifeChecker_StartHere, S.GUIDE_INTRO, {
+    guide = guide or WINDOW_MANAGER:CreateControlFromVirtual("FurysQualityOfLifeChecker_StartHere", GuiRoot,
+        "FurysQualityOfLifeChecker_StartHereTemplate")
+    C.Theme.StartPage(guide, S.GUIDE_INTRO, {
         { title = S.GUIDE_GET_TITLE, lines = { S.GUIDE_GET_1, S.GUIDE_GET_2 } },
         { title = S.GUIDE_READ_TITLE, lines = { S.GUIDE_READ_1, S.GUIDE_READ_2, S.GUIDE_READ_3 } },
         { title = S.GUIDE_MEASURE_TITLE,
