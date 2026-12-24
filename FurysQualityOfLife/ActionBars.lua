@@ -16,6 +16,8 @@ local ARROW_W = 34
 local NUMBER_SIZE = 18                             -- quickslot count
 local COST_SIZE = 16                               -- the cost on each ultimate
 local FILL_EDGE_H = 2                              -- the bright line at the top of the fill
+local FILL_EDGE_COLOR = ZO_ColorDef:New(1, 0.93, 0.8, 0.9)
+local PILL_COLOR = ZO_ColorDef:New(0.03, 0.02, 0.05, 0.72)   -- behind the timer in the Bright look
 local FLASH_MS = 1000                              -- the flash when a slot fills up
 local FLASH_ALPHA = 0.6
 local QUICK_MIN_COOLDOWN_MS = 2000                 -- shorter quickslot cooldowns get no fill or flash
@@ -123,7 +125,7 @@ local function MakeSlot(name, x, y)
     -- The dark pill behind the timer for the Bright look; a child of the timer, so it hides with it
     slot.pill = WINDOW_MANAGER:CreateControl(name .. "TimerPill", slot.timer, CT_TEXTURE)
     slot.pill:SetDrawLevel(4)
-    slot.pill:SetColor(0.03, 0.02, 0.05, 0.72)
+    slot.pill:SetColor(PILL_COLOR:UnpackRGBA())
     slot.pill:SetAnchor(TOPLEFT, slot.timer, TOPLEFT, -5, 0)
     slot.pill:SetAnchor(BOTTOMRIGHT, slot.timer, BOTTOMRIGHT, 5, 0)
     slot.pill:SetHidden(true)
@@ -221,7 +223,7 @@ local function Make()
         slot.shade:SetHidden(true)
         slot.fillEdge = WINDOW_MANAGER:CreateControl(name .. "FillEdge", slot.control, CT_TEXTURE)
         slot.fillEdge:SetDrawLevel(4)
-        slot.fillEdge:SetColor(1, 0.93, 0.8, 0.9)
+        slot.fillEdge:SetColor(FILL_EDGE_COLOR:UnpackRGBA())
         slot.fillEdge:SetHeight(FILL_EDGE_H)
         slot.fillEdge:SetHidden(true)
         -- A white flash over the icon for a second when it fills up (ready)

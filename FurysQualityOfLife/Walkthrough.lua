@@ -56,7 +56,8 @@ end
 
 -- The stack row of the class you are on: class id = { saved field, what the row is called }.
 local CLASS_STACK = {
-    [1] = { "stackMW", GetString(SI_FURYSQUALITYOFLIFE_MOLTEN_WHIP) }, [2] = { "stackBA", GetString(SI_FURYSQUALITYOFLIFE_BOUND_ARMAMENTS) },
+    [1] = { "stackMW", GetString(SI_FURYSQUALITYOFLIFE_MOLTEN_WHIP) },
+        [2] = { "stackBA", GetString(SI_FURYSQUALITYOFLIFE_BOUND_ARMAMENTS) },
         [3] = { "stackGF", GetString(SI_FURYSQUALITYOFLIFE_GRIM_FOCUS) },
     [4] = { "stackFI", GetString(SI_FURYSQUALITYOFLIFE_FETCHER_INFECTION) },
         [5] = { "stackFS", GetString(SI_FURYSQUALITYOFLIFE_FLAME_SKULL) }, [117] = { "stackCrux", GetString(SI_FURYSQUALITYOFLIFE_CRUX) },
@@ -155,7 +156,8 @@ local function StepRun()
         intro = GetString(SI_FURYSQUALITYOFLIFE_WALK_RUN_INTRO),
         controls = {
             W("runSummary", GetString(SI_FURYSQUALITYOFLIFE_RUN_SWITCH)),
-            { type = "button", name = GetString(SI_FURYSQUALITYOFLIFE_RUN_OPEN_NOW), tooltip = GetString(SI_FURYSQUALITYOFLIFE_RUN_OPEN_TIP),
+            { type = "button", name = GetString(SI_FURYSQUALITYOFLIFE_RUN_OPEN_NOW),
+                tooltip = GetString(SI_FURYSQUALITYOFLIFE_RUN_OPEN_TIP),
               disabled = function() return not QOL.SV().runSummary end,
               func = function() QOL.ToggleRunSummary() end },
             Text(GetString(SI_FURYSQUALITYOFLIFE_WALK_RUN_FIRST)),

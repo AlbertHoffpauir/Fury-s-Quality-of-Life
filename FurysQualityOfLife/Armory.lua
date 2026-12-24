@@ -617,12 +617,17 @@ end
 -- Only the order the builds are listed in changes: build numbers, names and what each
 -- build holds stay as the game has them.
 local SORTS = {
-    { key = "game",   words = GetString(SI_LIBFURY_W_GAME_ORDER),          tip = GetString(SI_FURYSQUALITYOFLIFE_THE_GAME_S_OWN_ORDER_BUILD) },
+    { key = "game",   words = GetString(SI_LIBFURY_W_GAME_ORDER),
+        tip = GetString(SI_FURYSQUALITYOFLIFE_THE_GAME_S_OWN_ORDER_BUILD) },
     { key = "name",   words = GetString(SI_LIBFURY_W_NAME_A_TO_Z),         tip = GetString(SI_FURYSQUALITYOFLIFE_BY_THE_BUILD_S_NAME_A) },
-    { key = "made",   words = GetString(SI_LIBFURY_W_FIRST_SAVED),         tip = GetString(SI_FURYSQUALITYOFLIFE_OLDEST_FIRST_BY_THE_FIRST_TIME) },
-    { key = "saved",  words = GetString(SI_LIBFURY_W_LAST_SAVED),          tip = GetString(SI_FURYSQUALITYOFLIFE_NEWEST_FIRST_BY_THE_LAST_TIME) },
-    { key = "loaded", words = GetString(SI_LIBFURY_W_LAST_LOADED),         tip = GetString(SI_FURYSQUALITYOFLIFE_NEWEST_FIRST_BY_THE_LAST_TIME_2) },
-    { key = "role",   words = GetString(SI_LIBFURY_W_GROUP_ROLE),          tip = GetString(SI_FURYSQUALITYOFLIFE_TANK_THEN_HEALER_THEN_DAMAGE_THE) },
+    { key = "made",   words = GetString(SI_LIBFURY_W_FIRST_SAVED),
+        tip = GetString(SI_FURYSQUALITYOFLIFE_OLDEST_FIRST_BY_THE_FIRST_TIME) },
+    { key = "saved",  words = GetString(SI_LIBFURY_W_LAST_SAVED),
+        tip = GetString(SI_FURYSQUALITYOFLIFE_NEWEST_FIRST_BY_THE_LAST_TIME) },
+    { key = "loaded", words = GetString(SI_LIBFURY_W_LAST_LOADED),
+        tip = GetString(SI_FURYSQUALITYOFLIFE_NEWEST_FIRST_BY_THE_LAST_TIME_2) },
+    { key = "role",   words = GetString(SI_LIBFURY_W_GROUP_ROLE),
+        tip = GetString(SI_FURYSQUALITYOFLIFE_TANK_THEN_HEALER_THEN_DAMAGE_THE) },
 }
 local ROLE_ORDER = { [LFG_ROLE_TANK] = 1, [LFG_ROLE_HEAL] = 2, [LFG_ROLE_DPS] = 3 }
 local sortLabel
@@ -1271,8 +1276,14 @@ function QOL.ArmoryBringBack()
     local sv = QOL.SV()
     if sv.armoryBack then return end
     local fa = FurysArmory
-    if fa == nil or fa.SV == nil or fa.SV() == nil then return end   -- Armory Toolset isn't on: nothing to read
-    if fa.RefreshStyle ~= nil then return end                        -- an older one still runs its copy: wait for its update
+    -- Armory Toolset isn't on: nothing to read
+    if fa == nil or fa.SV == nil or fa.SV() == nil then
+        return
+    end
+    -- an older one still runs its copy: wait for its update
+    if fa.RefreshStyle ~= nil then
+        return
+    end
     sv.armoryBack = GetTimeStamp()
     -- Armory Toolset is installed but turned off: its copy was not running, this one was, so what
     -- is here is the newer of the two and stays.

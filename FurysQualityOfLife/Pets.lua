@@ -147,7 +147,10 @@ end
 function QOL.CheckPets()
     local sv = QOL.SV()
     if not sv.petsAway and not sv.companionAway then return end
-    if IsUnitInCombat("player") or IsUnitDeadOrReincarnating("player") then return end   -- the fight's end checks again
+    -- the fight's end checks again
+    if IsUnitInCombat("player") or IsUnitDeadOrReincarnating("player") then
+        return
+    end
     local saved = Saved()
     if InChosenPlace() then
         if not saved.inside then              -- saved.inside survives a reload, so a reload isn't an arrival

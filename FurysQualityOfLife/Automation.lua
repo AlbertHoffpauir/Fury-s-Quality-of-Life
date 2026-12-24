@@ -750,7 +750,8 @@ end
 -- so on opens what they offer at once, one switch per service (all off to begin with). Not when they have a quest for you, and never
 -- while Shift is held. When a person offers more than one switched-on service, the first in this list wins.
 local SKIP_NAME = EVENT_NAME .. "SkipDialog"
-QOL.SKIP_DIALOG = { "skipBank", "skipMerchant", "skipFence", "skipLaunder", "skipArmory", "skipDecon", "skipStable" }   -- the order they win
+-- the order they win
+QOL.SKIP_DIALOG = { "skipBank", "skipMerchant", "skipFence", "skipLaunder", "skipArmory", "skipDecon", "skipStable" }
 local QUEST_CHATTER = {
     [CHATTER_START_NEW_QUEST_BESTOWAL] = true,
     [CHATTER_START_COMPLETE_QUEST] = true,

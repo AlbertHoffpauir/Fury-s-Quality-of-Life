@@ -87,7 +87,11 @@ local function Picker(categoryType, title, noneIcon, noneText)
     end
     function picker.Paint(entry)
         local out = picker.Out()
-        if out ~= 0 then entry.icon:SetTexture(GetCollectibleIcon(out)) else entry.icon:SetTexture(noneIcon) end   -- .17.07
+        if out ~= 0 then
+            entry.icon:SetTexture(GetCollectibleIcon(out))
+        else
+            entry.icon:SetTexture(noneIcon)
+        end
         entry.control:SetAlpha(#picker.Owned() > 0 and 1 or DIM)
     end
     function picker.Tip()

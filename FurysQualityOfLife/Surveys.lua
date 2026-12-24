@@ -1,4 +1,5 @@
--- Fury's Quality of Life - Survey maps. Moved here from Fury's Inventory Ledger. Idea from Survey Zone List by bulton-fr (credited on the ESOUI page and in the
+-- Fury's Quality of Life - Survey maps. Moved here from Fury's Inventory Ledger. Idea from Survey Zone List by bulton-fr (credited on
+-- the ESOUI page and in the
 -- README only).
 
 local QOL = FurysQualityOfLife

@@ -213,7 +213,8 @@ local function NudgePad(prefix, parent, y, getList, group)
         function() Go(0, 1, 0, 0) end)
     local near = Btn(prefix .. "Near", parent, G(SI_FURYSQUALITYOFLIFE_HE_NEAR), G(SI_FURYSQUALITYOFLIFE_HE_NEAR_TIP),
         function() Go(0, -1, 0, 0) end)
-    local up = Btn(prefix .. "Up", parent, G(SI_FURYSQUALITYOFLIFE_HE_UP), G(SI_FURYSQUALITYOFLIFE_HE_UP_TIP), function() Go(0, 0, 1, 0) end)
+    local up = Btn(prefix .. "Up", parent, G(SI_FURYSQUALITYOFLIFE_HE_UP),
+        G(SI_FURYSQUALITYOFLIFE_HE_UP_TIP), function() Go(0, 0, 1, 0) end)
     local down = Btn(prefix .. "Down", parent, G(SI_FURYSQUALITYOFLIFE_HE_DOWN), G(SI_FURYSQUALITYOFLIFE_HE_DOWN_TIP),
         function() Go(0, 0, -1, 0) end)
     Row(parent, 0, y + 38, left, right, away, near, up, down)
@@ -550,7 +551,8 @@ local function Sentence()
 end
 
 local function UseChoices()
-    return { { id = "group", label = G(SI_FURYSQUALITYOFLIFE_HE_USE_GROUP) }, { id = "bags", label = G(SI_FURYSQUALITYOFLIFE_HE_USE_BAGS) } }
+    return { { id = "group", label = G(SI_FURYSQUALITYOFLIFE_HE_USE_GROUP) },
+        { id = "bags", label = G(SI_FURYSQUALITYOFLIFE_HE_USE_BAGS) } }
 end
 
 -- The moves the layout would make now, or nil and why not. For items from your bags whose size
@@ -742,7 +744,8 @@ local function MakeLayoutTab(tab)
     }
     local tips = {
         perRow = SI_FURYSQUALITYOFLIFE_HE_PER_ROW_TIP, gap = SI_FURYSQUALITYOFLIFE_HE_GAP_TIP, layers = SI_FURYSQUALITYOFLIFE_HE_LAYERS_TIP,
-        radius = SI_FURYSQUALITYOFLIFE_HE_RADIUS_TIP, rise = SI_FURYSQUALITYOFLIFE_HE_RISE_TIP, height = SI_FURYSQUALITYOFLIFE_HE_HEIGHT_TIP,
+        radius = SI_FURYSQUALITYOFLIFE_HE_RADIUS_TIP, rise = SI_FURYSQUALITYOFLIFE_HE_RISE_TIP,
+            height = SI_FURYSQUALITYOFLIFE_HE_HEIGHT_TIP,
     }
     for _, key in ipairs(tab.order) do
         local pair = { label = Label(NAME .. "OptL" .. key, p, T.FONT_BODY, T.SUB, G(labels[key])) }
@@ -957,7 +960,8 @@ local TAB_NAMES = {
 }
 local ABOUT = {
     how = SI_FURYSQUALITYOFLIFE_HE_ABOUT_HOW,
-    item = SI_FURYSQUALITYOFLIFE_HE_ABOUT_ITEM, group = SI_FURYSQUALITYOFLIFE_HE_ABOUT_GROUP, layout = SI_FURYSQUALITYOFLIFE_HE_ABOUT_LAYOUT,
+    item = SI_FURYSQUALITYOFLIFE_HE_ABOUT_ITEM, group = SI_FURYSQUALITYOFLIFE_HE_ABOUT_GROUP,
+        layout = SI_FURYSQUALITYOFLIFE_HE_ABOUT_LAYOUT,
     helpers = SI_FURYSQUALITYOFLIFE_HE_ABOUT_HELPERS, backups = SI_FURYSQUALITYOFLIFE_HE_ABOUT_BACKUPS,
 }
 local MAKERS = { how = MakeHowTab, item = MakeItemTab, group = MakeGroupTab, layout = MakeLayoutTab, helpers = MakeHelpersTab,
@@ -1056,7 +1060,7 @@ local function Make()
     T.CloseTip(close)
     T.Window(top)
     T.SetTitle(top, G(SI_FURYSQUALITYOFLIFE_HE_TITLE), QOL.version)
-    if T.NotMain then T.NotMain(top) end
+    T.NotMain(top)
     T.TitleIcons(top, close)
 
     -- tabs
@@ -1066,7 +1070,7 @@ local function Make()
     bar:SetHeight(32)
     local last
     for _, key in ipairs(TABS) do
-        local button = T.Tab(NAME .. "Tab" .. key, bar)
+        local button = T.Tab(NAME .. "Tab" .. key, bar, { OnClicked = function() ShowTab(key) end })
         button:SetText(G(TAB_NAMES[key]))
         button:SetDimensions(button:GetLabelControl():GetTextWidth() + 28, 32)
         if last then
@@ -1074,7 +1078,6 @@ local function Make()
         else
             button:SetAnchor(LEFT, bar, LEFT, 0, 0)
         end
-        button:SetHandler("OnClicked", function() ShowTab(key) end)
         last = button
         local control = WINDOW_MANAGER:CreateControl(NAME .. "Page" .. key, top, CT_CONTROL)
         control:SetAnchor(TOPLEFT, top, TOPLEFT, 20, PAGE_TOP)
@@ -1155,7 +1158,7 @@ MakeStrip = function()
     local title = Label(NAME .. "StripTitle", top, T.FONT_SECTION, T.TEXT, G(SI_FURYSQUALITYOFLIFE_HE_TITLE))
     title:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 8)
     T.Window(top, { small = true })
-    if T.NotMain then T.NotMain(top) end
+    T.NotMain(top)
     local p = WINDOW_MANAGER:CreateControl(NAME .. "StripPage", top, CT_CONTROL)
     p:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 50)
     p:SetAnchor(BOTTOMRIGHT, top, BOTTOMRIGHT, -16, -12)

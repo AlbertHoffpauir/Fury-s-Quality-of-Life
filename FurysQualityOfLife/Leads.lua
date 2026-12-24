@@ -190,7 +190,10 @@ end
 local function ExpiresText(lead)
     if not lead.have then return "" end
     local left = lead.left or 0
-    if left <= 0 then return GetString(SI_FURYSQUALITYOFLIFE_NOT_YET) end       -- the game holds the clock for the first days
+    -- the game holds the clock for the first days
+    if left <= 0 then
+        return GetString(SI_FURYSQUALITYOFLIFE_NOT_YET)
+    end
     if left < 3600 then
         return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_MIN), zo_max(1, zo_floor(left / 60)))
     end
@@ -389,6 +392,10 @@ FillTypes = function()
         end })
 end
 
+function QOL.LeadHeadEnter(head)
+    QOL.Theme.ShowTip(head, head.furyTip)
+end
+
 local function MakeHeads()
     local T = QOL.Theme
     local parent = win:GetNamedChild("Heads")
@@ -398,9 +405,8 @@ local function MakeHeads()
         if T.ESO then b:SetFont(T.FONT_BOLD) end
         b:SetAnchor(LEFT, parent, LEFT, col.x, 0)
         b:SetHorizontalAlignment(col.right and TEXT_ALIGN_RIGHT or TEXT_ALIGN_LEFT)
-        b:SetHandler("OnClicked", function() QOL.SortLeads(col.key) end)
-        b:SetHandler("OnMouseEnter",
-            function(self) T.ShowTip(self, zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_COLUMN_TIP_CLICK_TO_SORT), col.tip)) end)
+        b.furyKey = col.key
+        b.furyTip = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_COLUMN_TIP_CLICK_TO_SORT), col.tip)
         heads[col.key] = b
     end
 end
@@ -545,7 +551,7 @@ local function Build()
     T.Window(win)
     T.SetTitle(win, GetString(SI_FURYSQUALITYOFLIFE_LEADS), QOL.version)
     T.CloseTip(win:GetNamedChild("Close"))
-    if T.NotMain then T.NotMain(win) end   -- a side window, not a main window (One window at a time)
+    T.NotMain(win)   -- a side window, not a main window (One window at a time)
     T.TitleIcons(win, win:GetNamedChild("Close"))   -- the other Fury addons' icons in the title bar, like every Fury window
     T.Resizable(win, { minW = WIDTH, minH = MIN_H, sides = "height", save = SaveSpot, moved = SaveSpot })
 

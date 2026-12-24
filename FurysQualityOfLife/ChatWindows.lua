@@ -64,7 +64,7 @@ local function History(tabName)
 end
 
 -- Drops what is older than the hours you keep, and anything past the line cap.
-local function Trim(list)
+local function DropOldLines(list)
     local oldest = GetTimeStamp() - S.chatWinHours * 3600
     local drop = 0
     for i = 1, #list do
@@ -90,7 +90,7 @@ local function Prune()
         if tabName ~= "" then used[tabName] = true end
     end
     for tabName, list in pairs(all) do
-        if used[tabName] then Trim(list) end
+        if used[tabName] then DropOldLines(list) end
         if not used[tabName] or #list == 0 then all[tabName] = nil end
     end
 end
@@ -100,7 +100,7 @@ local function Remember(tabName, text, r, g, b)
     local list = History(tabName)
     list[#list + 1] = { t = GetTimeStamp(), m = text, r = zo_roundToNearest(r, 0.001), g = zo_roundToNearest(g, 0.001),
         b = zo_roundToNearest(b, 0.001) }
-    if #list > MAX_LINES + TRIM_SLACK then Trim(list) end
+    if #list > MAX_LINES + TRIM_SLACK then DropOldLines(list) end
 end
 
 -- The windows
@@ -228,27 +228,36 @@ local function OnWheel(win, delta, ctrl, shift)
     SetScroll(win, win.scroll:GetValue() - delta)
 end
 
+-- The scroll bar's handlers (ChatWindows.xml); bar.furyWin is its window.
+function QOL.ChatBarMoved(bar, value, eventReason)
+    if eventReason == EVENT_REASON_HARDWARE then SetScroll(bar.furyWin, value) end
+end
+
+function QOL.ChatBarWheel(bar, delta, ctrl, shift)
+    OnWheel(bar.furyWin, delta, ctrl, shift)
+end
+
+function QOL.ChatBarHover(bar, inside)
+    if inside then FadeIn(bar.furyWin) else FadeOut(bar.furyWin) end
+end
+
+function QOL.ChatBarStep(bar, step)
+    SetScroll(bar.furyWin, bar:GetValue() + step)
+end
+
+function QOL.ChatBarEnd(bar)
+    ScrollToBottom(bar.furyWin)
+end
+
 local function MakeScrollbar(win, slot)
     local bar = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. slot .. "Scrollbar", win.frame, "FurysQualityOfLife_ChatWinScrollbar")
+    bar.furyWin = win
     bar:SetAnchor(TOPRIGHT, win.top, TOPRIGHT, -12, 26)
     bar:SetAnchor(BOTTOMRIGHT, win.top, BOTTOMRIGHT, -12, -40)
-    bar:SetHandler("OnValueChanged", function(_, value, eventReason)
-        if eventReason == EVENT_REASON_HARDWARE then SetScroll(win, value) end
-    end)
-    bar:SetHandler("OnMouseWheel", function(_, delta, ctrl, _, shift) OnWheel(win, delta, ctrl, shift) end)
-    bar:SetHandler("OnMouseEnter", function() FadeIn(win) end)
-    bar:SetHandler("OnMouseExit", function() FadeOut(win) end)
     win.scroll = bar
     win.scrollUp = bar:GetNamedChild("ScrollUp")
     win.scrollDown = bar:GetNamedChild("ScrollDown")
     win.scrollEnd = bar:GetNamedChild("ScrollEnd")
-    win.scrollUp:SetHandler("OnMouseDown", function() SetScroll(win, bar:GetValue() - 1) end)
-    win.scrollDown:SetHandler("OnMouseDown", function() SetScroll(win, bar:GetValue() + 1) end)
-    win.scrollEnd:SetHandler("OnMouseDown", function() ScrollToBottom(win) end)
-    for _, button in ipairs({ win.scrollUp, win.scrollDown, win.scrollEnd }) do
-        button:SetHandler("OnMouseEnter", function() FadeIn(win) end)
-        button:SetHandler("OnMouseExit", function() FadeOut(win) end)
-    end
 end
 
 local function Make(slot)
@@ -380,7 +389,7 @@ local function Fill(slot)
     win.buffer:Clear()
     if S.chatWinHours > 0 then
         local list = History(tabName)
-        Trim(list)
+        DropOldLines(list)
         for _, line in ipairs(list) do win.buffer:AddMessage(line.m, line.r, line.g, line.b) end
     end
     ZO_TabButton_Text_RestoreDefaultColors(win.tabButton)

@@ -6,6 +6,11 @@
 - It reads code, it does not run it: a clean list is no promise that an addon works or passes a review.
 - The game sees a new addon folder only after a full restart, not after a reload.
 
+## 2026.12.24.07
+- Tidier code, nothing you see changes: every finding of the addon checker is fixed (long lines, crammed lines, small helpers the game already has).
+- Windows with many rows, headers or tabs get their mouse handlers from a template, so opening them makes fewer slow game calls. The chat window scroll bars too.
+- Needs LibFury 2026.12.24.13.
+
 ## 2026.12.24.06
 - House lights: a Dueling Mat that is not at the range you picked counts as off, on the side panel light switch and in its "N of M on". One click then turns everything on and puts the mat at your range.
 

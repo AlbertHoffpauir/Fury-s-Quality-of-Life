@@ -741,14 +741,13 @@ local function MakeOrdersPage(page)
     local x = 6
     for _, column in ipairs(COLUMNS) do
         local key = column.key
-        local head = WINDOW_MANAGER:CreateControl(NAME .. "Head" .. key, page, CT_BUTTON)
+        local head = LibFury.Make(NAME .. "Head" .. key, page, "Button", { OnClicked = function() SortBy(key) end })
         head:SetFont(T.Font(T.FONT_SMALL))
         head:SetNormalFontColor(T.SUB:UnpackRGBA())
         head:SetMouseOverFontColor(T.TEXT:UnpackRGBA())
         head:SetDimensions(column.width - 6, 24)
         head:SetHorizontalAlignment(TEXT_ALIGN_LEFT)
         head:SetAnchor(TOPLEFT, page, TOPLEFT, x, 40)
-        head:SetHandler("OnClicked", function() SortBy(key) end)
         T.Tip(head, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_SORT_TIP))
         win.heads[key] = head
         x = x + column.width
@@ -792,14 +791,13 @@ local function MakeTabs(top)
     win.tabs = {}
     local last
     for _, key in ipairs({ "new", "orders" }) do
-        local button = T.Tab(NAME .. "Tab" .. key, bar)
+        local button = T.Tab(NAME .. "Tab" .. key, bar, { OnClicked = function() ShowTab(key) end })
         button:SetHeight(32)
         if last then
             button:SetAnchor(LEFT, last, RIGHT, 4, 0)
         else
             button:SetAnchor(LEFT, bar, LEFT, 0, 0)
         end
-        button:SetHandler("OnClicked", function() ShowTab(key) end)
         last = button
         local control = WINDOW_MANAGER:CreateControl(NAME .. "Page" .. key, top, CT_CONTROL)
         control:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 98)
@@ -873,7 +871,7 @@ local function Make()
     T.CloseTip(close)
     T.Window(top)
     T.SetTitle(top, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER), QOL.version)
-    if T.NotMain then T.NotMain(top) end
+    T.NotMain(top)
     T.TitleIcons(top, close)
 
     MakeTabs(top)

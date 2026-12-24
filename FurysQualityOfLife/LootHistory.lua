@@ -30,7 +30,7 @@ local function Log()
     return log
 end
 
-local function Trim(log)
+local function KeepNewestLines(log)
     local drop = log.n - S.lootHistLines
     if drop <= 0 then return end
     for i = 1, log.n - drop do log[i] = log[i + drop] end
@@ -228,7 +228,7 @@ local function Fill()
     win.buffer:Clear()
     win.buffer:SetMaxHistoryLines(S.lootHistLines)
     local log = Log()
-    Trim(log)
+    KeepNewestLines(log)
     for i = 1, log.n do win.buffer:AddMessage(log[i]) end
     SyncScroll()
 end
@@ -265,7 +265,7 @@ local function Add(text)
     local log = Log()
     log.n = log.n + 1
     log[log.n] = text
-    if log.n > S.lootHistLines + TRIM_SLACK then Trim(log) end
+    if log.n > S.lootHistLines + TRIM_SLACK then KeepNewestLines(log) end
     win.buffer:AddMessage(text)
     SyncScroll()
 end

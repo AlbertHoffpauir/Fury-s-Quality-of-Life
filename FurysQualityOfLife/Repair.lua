@@ -86,7 +86,8 @@ end
 local function UseCrown(crown, first)
     RepairItemWithRepairKit(BAG_WORN, first, BAG_BACKPACK, crown[1].slot)
     busyUntil = GetGameTimeMilliseconds() + BUSY_MS
-    QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_USED_A_CROWN_REPAIR_KIT_N_LEFT), tostring(CountKits(crown) - 1)), "repair", "minor")
+    QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_USED_A_CROWN_REPAIR_KIT_N_LEFT), tostring(CountKits(crown) - 1)), "repair",
+        "minor")
 end
 
 local function Run()

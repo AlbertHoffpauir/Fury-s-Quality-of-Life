@@ -35,7 +35,7 @@ local function Build()
     T.Window(win)
     T.SetTitle(win, GetString(SI_FURYSQUALITYOFLIFE_AUTO_INVITE), QOL.version)
     T.CloseTip(win:GetNamedChild("Close"))
-    if T.NotMain then T.NotMain(win) end   -- a side window, not a main window (One window at a time)
+    T.NotMain(win)   -- a side window, not a main window (One window at a time)
     T.TitleIcons(win, win:GetNamedChild("Close"))   -- the other Fury addons' icons in the title bar, like every Fury window
     panel = Invite:Panel(T, win, "FurysQualityOfLifeAutoInvitePanel", { buttons = true })
     panel.root:SetAnchor(TOPLEFT, win, TOPLEFT, 20, 62)

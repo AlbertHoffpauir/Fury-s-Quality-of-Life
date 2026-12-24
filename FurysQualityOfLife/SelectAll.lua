@@ -436,12 +436,14 @@ local REFINE_TIP = GetString(SI_FURYSQUALITYOFLIFE_PUTS_EVERY_RAW_MATERIAL_YOU_H
 
 local function MakeButton(place)
     local slotControl = place.panel().extractionSlot.control
-    local button = WINDOW_MANAGER:CreateControlFromVirtual("FurysQualityOfLife_SelectAll" .. place.id,
-        slotControl:GetParent(), "ZO_DefaultButton")
+    local button = LibFury.Make("FurysQualityOfLife_SelectAll" .. place.id, slotControl:GetParent(), "DefaultButton", {
+        OnClicked = function() ClickSelectAll(place) end,
+        OnEffectivelyShown = function() OnScreen(place, true) end,
+        OnEffectivelyHidden = function() OnScreen(place, false) end,
+    })
     button:SetDimensions(150, 30)
     button:SetAnchor(RIGHT, slotControl, LEFT, -place.gap, -18)
     button:SetText(place.label or GetString(SI_FURYSQUALITYOFLIFE_SELECT_ALL))
-    button:SetHandler("OnClicked", function() ClickSelectAll(place) end)
     QOL.Theme.SkinButton(button)   -- the Fury Night button look
     if place.refine then
         QOL.Theme.Tip(button, REFINE_TIP)
@@ -451,12 +453,11 @@ local function MakeButton(place)
     button:SetHidden(true)
     place.button = button
 
-    local none = WINDOW_MANAGER:CreateControlFromVirtual("FurysQualityOfLife_SelectNone" .. place.id,
-        slotControl:GetParent(), "ZO_DefaultButton")
+    local none = LibFury.Make("FurysQualityOfLife_SelectNone" .. place.id, slotControl:GetParent(), "DefaultButton",
+        { OnClicked = function() SelectNone(place) end })
     none:SetDimensions(150, 30)
     none:SetAnchor(TOP, button, BOTTOM, 0, 6)
     none:SetText(GetString(SI_FURYSQUALITYOFLIFE_SELECT_NONE))
-    none:SetHandler("OnClicked", function() SelectNone(place) end)
     QOL.Theme.SkinButton(none)
     QOL.Theme.Tip(none, NONE_TIP)
     none:SetHidden(true)
@@ -496,8 +497,6 @@ local function Build()
     built = true
     for _, place in ipairs(places) do
         MakeButton(place)
-        place.button:SetHandler("OnEffectivelyShown", function() OnScreen(place, true) end, QOL.name)
-        place.button:SetHandler("OnEffectivelyHidden", function() OnScreen(place, false) end, QOL.name)
     end
 end
 

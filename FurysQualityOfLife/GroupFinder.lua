@@ -14,6 +14,10 @@ local SEARCH_EVERY_MS = 30000    -- a fresh search this often while the window i
 local TOAST_MS = 20000           -- how long a watch-list pop-up stays
 local JOIN_WINDOW_S = 900        -- a group joined this long after applying counts as "joined from the group finder"
 local BLINK_S = 1.2
+local BLINK = ZO_ColorDef:New(0.63, 0.55, 1, 0.35)           -- a row or pop-up that wants a look
+local JOINED_BG, JOINED_TEXT = ZO_ColorDef:New(0.37, 0.9, 0.63, 0.22), ZO_ColorDef:New("BFF5D8")
+local APPLIED_BG, APPLIED_TEXT = ZO_ColorDef:New(0.94, 0.78, 0.45, 0.22), ZO_ColorDef:New("F7E2B0")
+local ROW_TEXT = ZO_ColorDef:New("ECEAF8")
 
 local ROLES = { LFG_ROLE_TANK, LFG_ROLE_HEAL, LFG_ROLE_DPS }
 local ROLE_COLOR = { [LFG_ROLE_TANK] = "5CC2FF", [LFG_ROLE_HEAL] = "5EE6A0", [LFG_ROLE_DPS] = "F09A5C" }
@@ -104,7 +108,10 @@ local function ShortCode(place)
             code = code .. ROMAN[lower]
         elseif lower ~= "the" then
             local first = FirstChar(word)
-            if lower == word and #word <= 3 then first = zo_strlower(first) end   -- "of" in Halls of Fabrication
+            -- "of" in Halls of Fabrication
+            if lower == word and #word <= 3 then
+                first = zo_strlower(first)
+            end
             code = code .. first
         end
     end
@@ -471,7 +478,7 @@ local function Toast()
     toast:SetHidden(true)
     local bg = WINDOW_MANAGER:CreateControl(nil, toast, CT_TEXTURE)
     bg:SetAnchorFill(toast)
-    bg:SetColor(0.63, 0.55, 1, 0.35)
+    bg:SetColor(BLINK:UnpackRGBA())
     local label = Label(toast)
     label:SetAnchor(LEFT, toast, LEFT, 6, 0)
     toast.label = label
@@ -635,7 +642,7 @@ local function Blink()
     local t = GetFrameTimeSeconds() % BLINK_S / BLINK_S
     local alpha = 0.45 * (0.5 + 0.5 * math.cos(t * 2 * math.pi))
     for _, row in ipairs(win.rows) do
-        if row.blink and not row.control:IsHidden() then row.bg:SetColor(0.63, 0.55, 1, alpha) end
+        if row.blink and not row.control:IsHidden() then row.bg:SetColor(BLINK.r, BLINK.g, BLINK.b, alpha) end
     end
 end
 
@@ -681,14 +688,14 @@ local function Draw()
         row.blink = S.gfBlink and d.lastBoss and not d.joined and not d.applied
         anyBlink = anyBlink or row.blink
         if d.joined then
-            row.bg:SetColor(0.37, 0.9, 0.63, 0.22)
-            row.title:SetColor(ZO_ColorDef:New("BFF5D8"):UnpackRGBA())
+            row.bg:SetColor(JOINED_BG:UnpackRGBA())
+            row.title:SetColor(JOINED_TEXT:UnpackRGBA())
         elseif d.applied then
-            row.bg:SetColor(0.94, 0.78, 0.45, 0.22)
-            row.title:SetColor(ZO_ColorDef:New("F7E2B0"):UnpackRGBA())
+            row.bg:SetColor(APPLIED_BG:UnpackRGBA())
+            row.title:SetColor(APPLIED_TEXT:UnpackRGBA())
         else
             row.bg:SetColor(0, 0, 0, 0)
-            row.title:SetColor(ZO_ColorDef:New("ECEAF8"):UnpackRGBA())
+            row.title:SetColor(ROW_TEXT:UnpackRGBA())
         end
         row.control:SetHidden(false)
     end
@@ -1202,7 +1209,8 @@ local function MakeTools()
     tools.titleColor = T.Button(name .. "TitleColor", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_TITLE_COLOR),
         function() ColorText("title") end, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_COLOR_TIP))
     Place(tools.titleColor)
-    tools.descColor = T.Button(name .. "DescColor", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_DESC_COLOR), function() ColorText("desc") end,
+    tools.descColor = T.Button(name .. "DescColor", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_DESC_COLOR), function() ColorText(
+        "desc") end,
         GetString(SI_FURYSQUALITYOFLIFE_GF_LT_COLOR_TIP))
     Place(tools.descColor)
     tools.clear = T.Button(name .. "Clear", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_CLEAR_COLOR), function()

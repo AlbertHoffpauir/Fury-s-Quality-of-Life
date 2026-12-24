@@ -81,7 +81,9 @@ end
 local function HasWrit(craftType)
     for quest = 1, GetNumJournalQuests() do
         local crafting = GetJournalQuestType(quest) == QUEST_TYPE_CRAFTING
-        for condition = 1, crafting and GetJournalQuestNumConditions(quest, 1) or 0 do
+        local conditions = 0
+        if crafting then conditions = GetJournalQuestNumConditions(quest, 1) end
+        for condition = 1, conditions do
             local text, _, _, _, counts = WritStep(quest, condition, craftType)
             if counts then return text end
         end
@@ -102,7 +104,8 @@ function QOL.WritCheck()
                 local text, isComplete, writCraft, conditionType, counts = WritStep(quest, condition, here)
                 local craftName = CRAFT_NAMES[writCraft] or (writCraft == CRAFTING_TYPE_ENCHANTING and "enchanting") or tostring(writCraft)
                 QOL.Msg("  " .. text .. " | " .. (isComplete and "done" or "not done") .. ", craft " .. craftName
-                    .. ", step type " .. tostring(conditionType) .. (CRAFT_STEPS[conditionType] and " (craft step)" or " (not a craft step)")
+                    .. ", step type " .. tostring(conditionType)
+                        .. (CRAFT_STEPS[conditionType] and " (craft step)" or " (not a craft step)")
                     .. (counts and " | WAITS here" or ""))
             end
         end
@@ -248,7 +251,10 @@ local function Report()
     end
     local parts = {}
     for _, link in ipairs(order) do
-        if refined[link] > 0 then parts[#parts + 1] = link .. " x" .. refined[link] end   -- not a refused batch
+        -- not a refused batch
+        if refined[link] > 0 then
+            parts[#parts + 1] = link .. " x" .. refined[link]
+        end
     end
     Ran(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_AUTO_REFINE_RAN_LIST), table.concat(parts, ", ")))
 end

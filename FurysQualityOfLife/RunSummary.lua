@@ -191,7 +191,10 @@ local function OnDeathState(_, unitTag, isDead)
     if not run then return end
     if IsGroupCompanionUnitTag(unitTag) then return end   -- a companion's death is no player death
     local grouped = IsUnitGrouped("player")
-    if grouped == (unitTag == "player") then return end   -- each death once: "player" alone, "groupN" in a group
+    -- each death once: "player" alone, "groupN" in a group
+    if grouped == (unitTag == "player") then
+        return
+    end
     local key = KeyOf(unitTag)
     local mine = key == MyKey()
     if isDead then
@@ -857,7 +860,7 @@ local function Make()
     T.CloseTip(close)
     T.Window(top)
     T.SetTitle(top, GetString(SI_FURYSQUALITYOFLIFE_RUN_SUMMARY_TITLE), QOL.version)
-    if T.NotMain then T.NotMain(top) end   -- a side window, not a main window (One window at a time)
+    T.NotMain(top)   -- a side window, not a main window (One window at a time)
     T.TitleIcons(top, close)   -- the other Fury addons' icons in the title bar, like every Fury window
 
     win.drop = T.DropDown(NAME .. "Run", top)
@@ -1034,6 +1037,7 @@ function QOL.RunSummaryDebug()
     end
     local people, bosses = 0, #run.bosses
     for _ in pairs(run.people) do people = people + 1 end
-    QOL.Msg(string.format("Run Scorecard: %s, fight %d s, %d people with damage, %d boss fights, my damage %d, LibGroupCombatStats %s, in fight %s.",
+    QOL.Msg(string.format("Run Scorecard: %s, fight %d s, %d people with damage, %d boss fights, my damage %d, LibGroupCombatStats " ..
+        "%s, in fight %s.",
         run.zone, zo_floor(run.fightMs / 1000), people, bosses, run.me.dmg, tostring(lgcs ~= nil), tostring(fight ~= nil)))
 end

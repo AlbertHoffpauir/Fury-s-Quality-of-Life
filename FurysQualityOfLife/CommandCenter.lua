@@ -36,7 +36,9 @@ local function Needs()
     if sv.lockButtons then
         local n = UnlockedWorn()
         if n == 1 then list[#list + 1] = GetString(SI_FURYSQUALITYOFLIFE_N1_WORN_ITEM_IS_NOT_LOCKED)
-        elseif n > 1 then list[#list + 1] = string.format(GetString(SI_FURYSQUALITYOFLIFE_N_WORN_ITEMS_ARE_NOT_LOCKED), n) end
+        elseif n > 1 then
+            list[#list + 1] = string.format(GetString(SI_FURYSQUALITYOFLIFE_N_WORN_ITEMS_ARE_NOT_LOCKED), n)
+        end
     end
     return list, level
 end
