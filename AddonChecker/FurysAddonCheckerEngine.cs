@@ -11,18 +11,10 @@ using System.Text.RegularExpressions;
 
 namespace FurysAddonChecker
 {
-    // Windows only, for the helper's window: the calls that bring it to the front, and the program Windows
-    // opens a file type with. Nothing else calls them, and they are never called on other systems.
+    // Windows only, for the helper's window: the program Windows opens a file type with. Nothing else calls it,
+    // and it is never called on other systems.
     public static class Win
     {
-        [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr window);
-        [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
-        [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr window, int how);
-        [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr window);
-        [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr window, IntPtr process);
-        [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
-        [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint from, uint to, bool attach);
-        [DllImport("user32.dll")] public static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
         [DllImport("shlwapi.dll", CharSet = CharSet.Unicode)]
         static extern uint AssocQueryString(uint flags, uint what, string assoc, string extra, StringBuilder text, ref uint size);
 

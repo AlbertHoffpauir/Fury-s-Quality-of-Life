@@ -11,20 +11,12 @@
 #   -SelfTest <folder>  for troubleshooting: opens the window, checks the ticked addons (or the first one),
 #                       saves a log, the fix list and a picture of the window into <folder>, and closes.
 #                       It writes nothing for the game and changes no setting.
-#   -Launch, -Detached  used by the .cmd file: start again without a console window, then leave
+#
+# The black window of the .cmd file stays open behind the helper's window and closes with it.
 
-param([string]$AddOns, [string]$SelfTest, [switch]$Launch, [switch]$Detached)
+param([string]$AddOns, [string]$SelfTest)
 
 $ErrorActionPreference = 'Stop'
-
-# Started by the .cmd file: start this script again in a process of its own with no console window,
-# then leave, so the black window closes at once.
-if ($Launch) {
-    $relaunch = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-STA', '-File', ('"' + $PSCommandPath + '"'), '-Detached')
-    if ($AddOns) { $relaunch += @('-AddOns', ('"' + $AddOns.TrimEnd('\') + '"')) }
-    Start-Process -FilePath (Get-Process -Id $PID).Path -ArgumentList $relaunch -WindowStyle Hidden
-    exit 0
-}
 
 # Anything that goes wrong while the window is being built is shown instead of the window just closing.
 trap {
@@ -818,39 +810,16 @@ $form.Add_KeyDown({
 
 # ---- opening and closing ----
 
-# Brings the window to the front when it opens, the same way as the Account Sync tool: Windows refuses a
-# plain request from a program that started in the background. Every step is tried on its own.
+# Brings the window to the front when it opens. Started from the .cmd file you just opened, Windows lets it.
 function Show-InFront {
-    $handle = $form.Handle
     try {
         if ($form.WindowState -eq [System.Windows.Forms.FormWindowState]::Minimized) {
             $form.WindowState = [System.Windows.Forms.FormWindowState]::Normal
-            [void][FurysAddonChecker.Win]::ShowWindow($handle, 9)      # 9 = restore
-        } else {
-            [void][FurysAddonChecker.Win]::ShowWindow($handle, 5)      # 5 = show as it is
         }
+        $form.TopMost = $true
+        $form.BringToFront()
+        $form.Activate()
     } catch { }
-    try { $form.TopMost = $true; $form.BringToFront() } catch { }
-    try {
-        $front = [FurysAddonChecker.Win]::GetForegroundWindow()
-        if ($front -ne $handle) {
-            $mine = [FurysAddonChecker.Win]::GetCurrentThreadId()
-            $theirs = [FurysAddonChecker.Win]::GetWindowThreadProcessId($front, [IntPtr]::Zero)
-            $joined = $false
-            if ($theirs -ne 0 -and $theirs -ne $mine) { $joined = [FurysAddonChecker.Win]::AttachThreadInput($mine, $theirs, $true) }
-            [void][FurysAddonChecker.Win]::BringWindowToTop($handle)
-            [void][FurysAddonChecker.Win]::SetForegroundWindow($handle)
-            if ($joined) { [void][FurysAddonChecker.Win]::AttachThreadInput($mine, $theirs, $false) }
-        }
-    } catch { }
-    try {
-        if ([FurysAddonChecker.Win]::GetForegroundWindow() -ne $handle) {
-            [FurysAddonChecker.Win]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)    # Alt down
-            [FurysAddonChecker.Win]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)    # Alt up
-            [void][FurysAddonChecker.Win]::SetForegroundWindow($handle)
-        }
-    } catch { }
-    try { $form.Activate() } catch { }
 }
 
 $form.Add_Shown({
@@ -878,11 +847,9 @@ $form.Add_Shown({
             $script:frontTimer = New-Object System.Windows.Forms.Timer
             $script:frontTimer.Interval = 500
             $script:frontTimer.Add_Tick({
-                try {
-                    $script:frontTimer.Stop()
-                    if ([FurysAddonChecker.Win]::GetForegroundWindow() -ne $form.Handle) { Show-InFront }
-                    $form.TopMost = $false
-                } catch { try { $form.TopMost = $false } catch { } }
+                $script:frontTimer.Stop()
+                try { $form.Activate() } catch { }
+                try { $form.TopMost = $false } catch { }
             })
             $script:frontTimer.Start()
         }
@@ -964,16 +931,7 @@ if ($script:testing) {
     })
 }
 
-# Started without a console (-Detached), Windows is told to hide this program's first window. A throwaway
-# window takes that, and the Shown step above then shows the real one for certain.
-if ($Detached) {
-    $first = New-Object System.Windows.Forms.Form
-    $first.ShowInTaskbar = $false
-    $first.Opacity = 0
-    $first.Show()
-    $first.Close()
-    $first.Dispose()
-}
+if (-not $script:testing) { Write-Host "Fury's Addon Checker is open in its own window. This window closes when you close it." }
 [void]$form.ShowDialog()
 
 if ($script:testing) {

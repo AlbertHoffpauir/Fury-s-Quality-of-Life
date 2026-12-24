@@ -612,6 +612,24 @@ One press turns on every light and other on/off furnishing in the house you are 
 
 A few of the game's own settings that its menus don't show: the frame rate limit (takes full effect after logging out to character select), skipping the logos at start-up, detail texture maps and the game language (asks first, then reloads the UI). They are saved by the game for every character and stay as you set them even without this addon. Nothing changes until you change it.  
 
+## Addon checker
+
+*For addon authors. A second addon in the same download: Fury's Addon Checker. Nothing in it runs until you turn it on.*  
+It reads an addon's files and lists what to fix, with the file, the line and the reason, in three levels: **Must fix**, **Should fix** and **Tidy**. In game it can also catch the errors addons throw, record which addon uses the time, time each addon's load and note freezes. It is for addon authors, also for those who write their code with an AI assistant. Type `/fchecker` to open it.  
+
+- **The Windows helper:** the game cannot read files by itself, so a small Windows helper does the reading. Pick your AddOns folder, tick the addons to check and press **Check**. It only reads files, and it writes one results file into the addon checker's folder. How to get it, its rules and your own rules file: [AddonChecker/README.md](AddonChecker/README.md).
+- **Code check:** press **Read new results**: the UI reloads and the list shows every finding, Must fix first. Click a row to see the code line, why it matters and how to fix it. Filter by addon, level and rule, or search. **Copy fix list** gives the rows shown as text in English, for you or an AI assistant, followed by what was seen in game for the same addons.
+- **What is measured:** the switches for what only the game can see while you play. What is on turns off again by itself after 7 days (or 1 day, 30 days, never), and a small pop-up at login says what still runs. **Set up for** turns on the right ones for a **Release check**, **Optimizing** or a **Bug hunt**.
+- **Errors:** every error an addon throws, with the addon and the line it came from, kept until you clear them. **Copy errors** gives them as text, without account or character names.
+- **Speed:** press **Record** and play as you normally do. It shows which addon and which function used the time. The game runs at about half speed while it records. **Record a reload** reloads the UI first, times each addon's load and records once you are back in the world. A slow function shows what Code check found on its lines.
+- **Load times:** how long each addon takes to load, timed at the next reload or login. Then this measure turns itself off.
+- **Freezes and crashes:** **Freezes** notes each time the game hangs for a second or more, and connection stalls in a fight. **Session record** keeps one line a minute and the last things that happened, so after a crash you can see what happened last and whether it was a crash, a timeout or a kick.
+- **Commands:** `/fchecker` opens or closes the window, `/fchecker start` its **Start here** guide, `/fchecker record` records now (add a number of seconds if you like), `/fchecker stop` stops early, `/fchecker reload` does Record a reload, and `/fchecker off` turns everything off at once. `/furychecker` does the same.
+- **Keys:** press Esc, click **Controls**, then **Fury's Addons**. Under **Fury's Addon Checker** there are keys to open or close the window and to record or stop recording. They start unbound.
+- **What it costs:** with every switch off it does no work while you play, and it makes no windows until you open one. Turn Fury's Addon Checker off in the game's addon list when you are done; Quality of Life works without it.
+- **What it cannot see:** it reads code, it does not run it. A clean list is no promise that an addon works or passes a review: try it in game.
+- Speed and Load times were Fury's Performance Toolset, and Freezes and Session record were Fury's Crash Recorder. Both are part of the addon checker now, so you can remove them. What they saved does not carry over.
+
 ## Settings, commands and keys
 
 **Main window:** `/fqol` or its key. The features are listed on the left in six groups (Combat, Gear and bags, Groups and dungeons, Pop-ups and prompts, Upkeep, World and game), each marked On or Off; pick one and what it does comes first, with its settings right under it. A search box finds a feature by any word in its text, settings or tips. **Jump to**, under the search box, moves the list to a group, and **Back to top** on each group heading moves it back up. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
@@ -642,6 +660,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 - `/fqol armorycheck` say why each armory build does or doesn't match what you have on
 - `/fqol help` list the commands
 - `/furyqol` does the same, in case another addon uses /fqol
+- `/fchecker` the addon checker, for addon authors (its commands are under Addon checker above)
 
 ## Questions
 
@@ -691,6 +710,8 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 | --- | --- |
 | `FurysQualityOfLife/` | The addon, exactly as it is installed in the AddOns folder. |
 | `downloads/` | A ready-made zip for each release. |
+| `FurysQualityOfLifeChecker/` | The addon checker in game (Fury's Addon Checker), installed next to Quality of Life in the AddOns folder. |
+| `AddonChecker/` | The addon checker's Windows helper. Its zip is in `downloads/`. |
 
 ## License
 

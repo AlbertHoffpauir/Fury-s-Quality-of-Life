@@ -257,15 +257,27 @@ foreach ($file in $scan) {
 }
 if ($hits -eq 0) { Write-Output ('  ok   no banned names in {0} files' -f $scan.Count) }
 
-# ---- H. the helper never goes online and never starts a program out of sight: antivirus programs take a
-# script that downloads things or runs programs unseen for a threat, and block the zip.
+# ---- H. the helper never goes online, never starts a program out of sight and never fakes key presses or
+# pulls its window to the front by force: antivirus programs take a script that does such things for a threat,
+# and block the zip.
 $before = $failed
-$risky = '(?i)Net\.WebClient|WebRequest|HttpClient|Net\.Sockets|ServicePointManager|Invoke-WebRequest|Invoke-RestMethod|Download(String|File|Data)|BitsTransfer|ProcessStartInfo|Process\.Start'
+$risky = '(?i)Net\.WebClient|WebRequest|HttpClient|Net\.Sockets|ServicePointManager|Invoke-WebRequest|Invoke-RestMethod|Download(String|File|Data)|BitsTransfer|ProcessStartInfo|Process\.Start|WindowStyle\s+Hidden|keybd_event|SendInput|SendKeys|AttachThreadInput|SetForegroundWindow|BringWindowToTop|user32|kernel32'
 foreach ($file in (Get-ChildItem -LiteralPath $helper -File | Where-Object { $_.Extension -match '^\.(ps1|cs|cmd)$' })) {
     $m = [regex]::Match([IO.File]::ReadAllText($file.FullName, $CheckerUtf8), $risky)
     if ($m.Success) { Fail ('{0}: goes online or starts a program: {1}' -f $file.Name, $m.Value) }
 }
 if ($failed -eq $before) { Write-Output '  ok   never goes online, starts no program out of sight' }
+
+# ---- I. the in-game part names this helper as the newest one, so results from an older helper get a line
+# that a newer one is out.
+$before = $failed
+$gameCode = Join-Path (Join-Path (Split-Path -Parent $helper) 'FurysQualityOfLifeChecker') 'Checker.lua'
+if (Test-Path -LiteralPath $gameCode) {
+    $m = [regex]::Match([IO.File]::ReadAllText($gameCode, $CheckerUtf8), 'C\.NEWEST_HELPER\s*=\s*"([^"]*)"')
+    if (-not $m.Success) { Fail 'Checker.lua: C.NEWEST_HELPER not found' }
+    elseif ($m.Groups[1].Value -ne $CheckerVersion) { Fail ('Checker.lua says the newest helper is {0}, this is {1}' -f $m.Groups[1].Value, $CheckerVersion) }
+    if ($failed -eq $before) { Write-Output ('  ok   the in-game part knows helper {0}' -f $CheckerVersion) }
+}
 
 Write-Output ''
 if ($failed -gt 0) {
