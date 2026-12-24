@@ -1,0 +1,100 @@
+<GuiXml>
+    <Controls>
+        <!-- One row of the findings list. Window.lua paints the cells; the handlers call the addon. -->
+        <Control name="FurysQualityOfLifeChecker_Row" virtual="true" mouseEnabled="true">
+            <Dimensions x="900" y="26" />
+            <OnMouseEnter>FurysQualityOfLifeChecker.RowEnter(self)</OnMouseEnter>
+            <OnMouseExit>FurysQualityOfLifeChecker.RowExit(self)</OnMouseExit>
+            <OnMouseUp>FurysQualityOfLifeChecker.RowClick(self, button, upInside)</OnMouseUp>
+            <Controls>
+                <Texture name="$(parent)Back" hidden="true" layer="BACKGROUND" level="1">
+                    <AnchorFill />
+                </Texture>
+                <Texture name="$(parent)Chosen" hidden="true" layer="BACKGROUND" level="2">
+                    <AnchorFill />
+                </Texture>
+                <Texture name="$(parent)Highlight" hidden="true" layer="BACKGROUND" level="3">
+                    <AnchorFill />
+                </Texture>
+                <Label name="$(parent)C1" font="$(ANTIQUE_FONT)|16|soft-shadow-thin" wrapMode="ELLIPSIS"
+                       verticalAlignment="CENTER" maxLineCount="1" />
+                <Label name="$(parent)C2" font="$(ANTIQUE_FONT)|16|soft-shadow-thin" wrapMode="ELLIPSIS"
+                       verticalAlignment="CENTER" maxLineCount="1" />
+                <Label name="$(parent)C3" font="$(ANTIQUE_FONT)|16|soft-shadow-thin" wrapMode="ELLIPSIS"
+                       verticalAlignment="CENTER" maxLineCount="1" />
+                <Label name="$(parent)C4" font="$(ANTIQUE_FONT)|16|soft-shadow-thin" wrapMode="ELLIPSIS"
+                       verticalAlignment="CENTER" maxLineCount="1" />
+                <Label name="$(parent)C5" font="$(ANTIQUE_FONT)|16|soft-shadow-thin" wrapMode="ELLIPSIS"
+                       verticalAlignment="CENTER" maxLineCount="1" />
+            </Controls>
+        </Control>
+
+        <!-- A column heading: a click sorts by that column. -->
+        <Label name="FurysQualityOfLifeChecker_Head" virtual="true" mouseEnabled="true" verticalAlignment="CENTER"
+               wrapMode="ELLIPSIS" maxLineCount="1">
+            <OnMouseUp>FurysQualityOfLifeChecker.HeadClick(self, button, upInside)</OnMouseUp>
+        </Label>
+
+        <!-- The window: filled from Lua (Window.lua). -->
+        <TopLevelControl name="FurysQualityOfLifeChecker_Window" hidden="true" mouseEnabled="true" movable="true" clampedToScreen="true">
+            <Dimensions x="1000" y="720" />
+            <Anchor point="CENTER" />
+            <Controls>
+                <Backdrop name="$(parent)Bg" centerColor="0F0E1F" edgeColor="4A3D99" alpha="1">
+                    <AnchorFill />
+                    <Edge edgeSize="2" />
+                </Backdrop>
+                <Label name="$(parent)Title" font="$(ANTIQUE_FONT)|26|soft-shadow-thick" color="ECEAF8">
+                    <Anchor point="TOPLEFT" offsetX="20" offsetY="14" />
+                </Label>
+                <Button name="$(parent)Close" inherits="ZO_CloseButton">
+                    <Anchor point="TOPRIGHT" offsetX="-12" offsetY="12" />
+                    <OnClicked>SCENE_MANAGER:HideTopLevel(self:GetParent())</OnClicked>
+                </Button>
+            </Controls>
+        </TopLevelControl>
+
+        <!-- Copy fix list: the text, selected, for Ctrl+C. Long lists come in parts. -->
+        <TopLevelControl name="FurysQualityOfLifeChecker_Copy" hidden="true" mouseEnabled="true" movable="true" clampedToScreen="true">
+            <Dimensions x="760" y="540" />
+            <Anchor point="CENTER" />
+            <Controls>
+                <Backdrop name="$(parent)Bg" centerColor="0F0E1F" edgeColor="4A3D99" alpha="1">
+                    <AnchorFill />
+                    <Edge edgeSize="2" />
+                </Backdrop>
+                <Label name="$(parent)Title" font="$(ANTIQUE_FONT)|22|soft-shadow-thick" color="ECEAF8">
+                    <Anchor point="TOPLEFT" offsetX="20" offsetY="10" />
+                </Label>
+                <Button name="$(parent)Close" inherits="ZO_CloseButton">
+                    <Anchor point="TOPRIGHT" offsetX="-12" offsetY="10" />
+                    <OnClicked>SCENE_MANAGER:HideTopLevel(self:GetParent())</OnClicked>
+                </Button>
+            </Controls>
+        </TopLevelControl>
+
+        <!-- Start here: one page on how the checker works, filled from Lua (T.StartPage in LibFury). -->
+        <TopLevelControl name="FurysQualityOfLifeChecker_StartHere" hidden="true" mouseEnabled="true" movable="true"
+                         clampedToScreen="true" tier="HIGH" level="10">
+            <Dimensions x="700" y="600" />
+            <Anchor point="CENTER" />
+            <Controls>
+                <Backdrop name="$(parent)Bg" centerColor="0F0E1F" edgeColor="4A3D99" alpha="1">
+                    <AnchorFill />
+                    <Edge edgeSize="2" />
+                </Backdrop>
+                <Label name="$(parent)Title" font="$(ANTIQUE_FONT)|26|soft-shadow-thick" color="ECEAF8" text="SI_LIBFURY_START_HERE">
+                    <Anchor point="TOPLEFT" offsetX="20" offsetY="14" />
+                </Label>
+                <Button name="$(parent)Close" inherits="ZO_CloseButton">
+                    <Anchor point="TOPRIGHT" offsetX="-12" offsetY="12" />
+                    <OnClicked>SCENE_MANAGER:HideTopLevel(self:GetParent())</OnClicked>
+                </Button>
+                <Control name="$(parent)Body" inherits="ZO_ScrollContainer">
+                    <Anchor point="TOPLEFT" offsetX="20" offsetY="62" />
+                    <Anchor point="BOTTOMRIGHT" offsetX="-16" offsetY="-20" />
+                </Control>
+            </Controls>
+        </TopLevelControl>
+    </Controls>
+</GuiXml>

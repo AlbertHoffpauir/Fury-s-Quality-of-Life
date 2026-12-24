@@ -1,0 +1,290 @@
+{
+ "window": {
+  "BINDING_WINDOW": "Ouvrir/fermer le vérificateur d'addons",
+  "WELCOME": "Fury's Addon Checker est activé. Tapez /fchecker pour l'ouvrir. Désactivez-le dans la liste des Extensions quand vous avez fini.",
+  "HELP_OPEN": "/fchecker - ouvre ou ferme la fenêtre",
+  "START_TIP": "Une page sur le fonctionnement du vérificateur d'addons.",
+  "VIEW_PREFIX": "Vue : ",
+  "VIEW_CODE": "Vérification du code",
+  "VIEW_TIP": "Ce que montre la fenêtre.",
+  "ADDON_PREFIX": "Addon : ",
+  "ALL_ADDONS": "Tous les addons",
+  "ADDON_TIP": "Quel addon vérifié afficher.",
+  "SHOW_PREFIX": "Afficher : ",
+  "ALL_LEVELS": "Tout",
+  "SHOW_TIP": "Quels résultats afficher : À corriger, Conseillé ou Ménage.",
+  "RULE_PREFIX": "Règle : ",
+  "ALL_RULES": "Toutes les règles",
+  "RULE_TIP": "Affiche les résultats d'une seule règle.",
+  "SEARCH_TIP": "Trouve des lignes par fichier, règle, ce qui a été trouvé ou ce qu'il faut faire.",
+  "READ_NEW": "Lire les nouveaux résultats",
+  "READ_NEW_TIP": "Après avoir appuyé sur Check dans l'utilitaire Windows : recharge l'interface pour que le jeu lise les nouveaux résultats. Demande d'abord.",
+  "READ_TITLE": "Lire les nouveaux résultats",
+  "READ_TEXT": "Le jeu ne lit les résultats de l'utilitaire qu'au chargement de l'interface. Recharger l'interface maintenant ?",
+  "READ_YES": "Recharger",
+  "COPY_FIX_LIST": "Copier la liste de corrections",
+  "COPY_FIX_LIST_TIP": "Les lignes affichées en ce moment, en liste de corrections en anglais, avec des tabulations entre les colonnes, pour vous ou un assistant IA.",
+  "COPY_HINT": "Le texte est sélectionné. Appuyez sur Ctrl+C pour le copier.",
+  "PART_N_OF_N": "Partie %d sur %d",
+  "PREVIOUS_PART": "Partie précédente",
+  "NEXT_PART": "Partie suivante",
+  "MUST_FIX": "À corriger",
+  "SHOULD_FIX": "Conseillé",
+  "TIDY": "Ménage",
+  "N_MUST_FIX": "À corriger : %s",
+  "N_SHOULD_FIX": "Conseillé : %s",
+  "N_TIDY": "Ménage : %s",
+  "COL_LEVEL": "Niveau",
+  "COL_FILE": "Fichier",
+  "COL_LINE": "Ligne",
+  "COL_RULE": "Règle",
+  "COL_FIX": "Que faire",
+  "FILE_LINE": "%s, ligne %d",
+  "WHY": "Pourquoi :",
+  "FIX": "Correction :",
+  "N_MORE": "(et %s de plus : voir l'utilitaire)",
+  "INFO_LINE": "%s fichiers · %s lignes · vérifié le %s",
+  "VERSIONS": "Utilitaire %s · règles %s",
+  "NEWER_HELPER": "L'utilitaire %s est sorti.",
+  "GET_IT": "Le télécharger sur GitHub",
+  "GET_IT_TIP": "Ouvre la page de l'utilitaire sur GitHub dans votre navigateur. Le jeu demande d'abord.",
+  "EMPTY_STEPS": "Pas encore de résultats.\n1. Téléchargez l'utilitaire Windows sur GitHub (le bouton ci-dessous).\n2. Lancez-le, choisissez un addon et appuyez sur Check.\n3. De retour dans le jeu, appuyez sur Lire les nouveaux résultats.",
+  "NOTHING_FOUND": "L'utilitaire n'a rien trouvé à corriger dans ces addons.",
+  "NOTHING_SHOWN": "Aucun résultat ne correspond aux filtres.",
+  "GUIDE_INTRO": "Le vérificateur d'addons lit les fichiers d'un addon et liste ce qu'il faut corriger, avec le fichier, la ligne et la raison. Il s'adresse aux auteurs d'addons, y compris ceux qui écrivent leur code avec un assistant IA.",
+  "GUIDE_GET_TITLE": "1. L'utilitaire Windows",
+  "GUIDE_GET_1": "Le jeu ne peut pas lire de fichiers lui-même, alors un petit utilitaire Windows s'en charge. Téléchargez-le sur GitHub avec le bouton de la fenêtre, décompressez-le hors de votre dossier AddOns et lancez Fury's Addon Checker.cmd.",
+  "GUIDE_GET_2": "Dans l'utilitaire, choisissez votre dossier AddOns, cochez les addons à vérifier et appuyez sur Check. Il ne fait que lire des fichiers, et il écrit un seul fichier de résultats dans le dossier de cet addon.",
+  "GUIDE_READ_TITLE": "2. Les résultats dans le jeu",
+  "GUIDE_READ_1": "Appuyez sur Lire les nouveaux résultats : l'interface se recharge et la liste montre chaque résultat, À corriger d'abord, puis Conseillé et Ménage.",
+  "GUIDE_READ_2": "Cliquez sur une ligne pour voir la ligne de code, pourquoi elle compte et comment la corriger. Copier la liste de corrections donne les lignes affichées en texte, pour vous ou un assistant IA.",
+  "GUIDE_READ_3": "Filtrez par addon, niveau et règle, ou faites une recherche. Une mise à jour de Quality of Life vide les résultats jusqu'au prochain Check.",
+  "GUIDE_LIMITS_TITLE": "3. Ce qu'il ne voit pas",
+  "GUIDE_LIMITS_1": "Il lit le code, il ne l'exécute pas. Une liste propre ne garantit pas qu'un addon fonctionne ou passe une vérification : essayez-le dans le jeu.",
+  "GUIDE_LIMITS_2": "Désactivez Fury's Addon Checker dans la liste des Extensions quand vous avez fini. Quality of Life fonctionne sans lui."
+ },
+ "rules": {
+  "manifest-game-version": {
+   "name": "Manifeste : version du jeu",
+   "found": "## APIVersion ne contient pas la version actuelle du jeu {1}.",
+   "why": "Le jeu affiche l'addon comme obsolète, et les joueurs doivent cocher une case pour le charger.",
+   "fix": "Mettez ## APIVersion à {1}. Dans le jeu, /script d(GetAPIVersion()) affiche le numéro actuel."
+  },
+  "manifest-addon-version": {
+   "name": "Manifeste : version de l'addon",
+   "found": "Il n'y a pas de ligne ## AddOnVersion avec un nombre entier.",
+   "why": "Le jeu et les autres addons se servent de ce nombre entier pour savoir quelle copie est la plus récente.",
+   "fix": "Ajoutez ## AddOnVersion: 1 et augmentez-le de un à chaque version publiée."
+  },
+  "manifest-line-long": {
+   "name": "Manifeste : ligne trop longue",
+   "found": "Cette ligne du manifeste fait {1} octets. La limite est de 301.",
+   "why": "Le jeu coupe ce qui dépasse la limite, et les contrôles à l'envoi le signalent.",
+   "fix": "Raccourcissez la ligne à 301 octets ou moins."
+  },
+  "manifest-optional-version": {
+   "name": "Manifeste : minimum dans OptionalDependsOn",
+   "found": "## OptionalDependsOn indique une version minimale : {1}.",
+   "why": "Une version minimale ne fonctionne que dans ## DependsOn. Les contrôles à l'envoi la signalent ici.",
+   "fix": "Retirez la partie >=, ou déplacez la bibliothèque dans ## DependsOn si votre addon a besoin de cette version."
+  },
+  "manifest-file-missing": {
+   "name": "Manifeste : fichier listé absent",
+   "found": "Le manifeste liste {1}, mais le fichier n'existe pas.",
+   "why": "Le jeu ne peut pas le charger, donc son code ne s'exécute jamais.",
+   "fix": "Ajoutez le fichier, ou retirez la ligne du manifeste. Vérifiez l'orthographe et le dossier."
+  },
+  "manifest-file-unlisted": {
+   "name": "Manifeste : fichier non listé",
+   "found": "{1} est dans le dossier, mais le manifeste ne le liste pas.",
+   "why": "Le jeu ne le charge jamais. Soit c'est un reste, soit le manifeste l'a oublié.",
+   "fix": "Ajoutez-le au manifeste si l'addon en a besoin. Sinon, supprimez-le."
+  },
+  "library-min-version": {
+   "name": "Version minimale de bibliothèque",
+   "found": "{1} est indiqué sans version minimale.",
+   "why": "Un joueur avec une ancienne copie de la bibliothèque reçoit des erreurs au lieu d'un avis clair lui demandant de la mettre à jour.",
+   "fix": "Écrivez {1}>=N, où N est le ## AddOnVersion de la copie avec laquelle vous avez testé."
+  },
+  "library-min-old": {
+   "name": "Minimum de bibliothèque trop ancien",
+   "found": "{1}>={2} est plus bas que la copie installée à côté de cet addon ({3}).",
+   "why": "Les joueurs dont la copie est plus ancienne que celle de vos tests peuvent recevoir des erreurs au lieu d'un avis de mise à jour.",
+   "fix": "Montez-le à {1}>={3} si vous avez testé avec cette copie."
+  },
+  "global-name": {
+   "name": "Nom global",
+   "found": "{1} est défini comme nom global.",
+   "why": "Les noms globaux sont partagés avec le jeu et tous les autres addons. Deux addons qui créent tous deux {1} se cassent l'un l'autre.",
+   "fix": "Rendez-le local (local {1}), ou placez-le dans la table de votre addon : {2}.{1}."
+  },
+  "global-field-function": {
+   "name": "Champ qui se lit comme un global",
+   "found": "{1} = function( commence une fonction sur plusieurs lignes à l'intérieur d'une table.",
+   "why": "Les contrôles à l'envoi lisent un nom en majuscule suivi de = function( comme une nouvelle fonction globale.",
+   "fix": "Écrivez-la après la table sous la forme function YourTable.{1}(...) ... end."
+  },
+  "no-such-game-function": {
+   "name": "Fonction du jeu introuvable",
+   "found": "{1} n'est pas une fonction du jeu, et cet addon ne la crée pas.",
+   "why": "L'appel échoue avec une erreur la première fois que cette ligne s'exécute.",
+   "fix": "Comparez l'orthographe avec la liste des fonctions du jeu. Si elle vient d'une bibliothèque, ajoutez cette bibliothèque à ## DependsOn."
+  },
+  "existence-test": {
+   "name": "Test d'un nom du jeu",
+   "found": "Ceci teste si {1} existe. Le jeu l'a toujours.",
+   "why": "Le test n'est jamais nécessaire, et les contrôles à l'envoi le signalent comme signe de code IA non vérifié.",
+   "fix": "Retirez le test et utilisez {1} directement."
+  },
+  "or-after-call": {
+   "name": "or inutile après un appel du jeu",
+   "found": "{1}() donne toujours une valeur, donc le or {2} qui suit ne sert jamais.",
+   "why": "On dirait que l'appel peut échouer, et les contrôles à l'envoi le signalent.",
+   "fix": "Retirez or {2}."
+  },
+  "event-file-level": {
+   "name": "Événement enregistré au chargement",
+   "found": "RegisterForEvent s'exécute au chargement du fichier, avant que l'addon soit chargé.",
+   "why": "Les contrôles à l'envoi le signalent. Les événements vont dans votre fonction EVENT_ADD_ON_LOADED, quand vos données sauvegardées sont prêtes.",
+   "fix": "Déplacez la ligne dans la fonction qui gère EVENT_ADD_ON_LOADED."
+  },
+  "slash-file-level": {
+   "name": "Commande slash définie au chargement",
+   "found": "Une commande slash est définie au chargement du fichier.",
+   "why": "Les contrôles à l'envoi le signalent. Définissez-la une fois l'addon chargé, quand ses données sauvegardées sont prêtes.",
+   "fix": "Déplacez la ligne SLASH_COMMANDS[...] = ... dans la fonction qui gère EVENT_ADD_ON_LOADED."
+  },
+  "event-no-filter": {
+   "name": "Événement sans filtre",
+   "found": "{1} n'a pas de filtre.",
+   "why": "La fonction s'exécute pour chaque événement de ce type autour de vous, des milliers de fois dans un combat d'épreuve.",
+   "fix": "Ajoutez juste après : EVENT_MANAGER:AddFilterForEvent({2}, {1}, {3}). Choisissez le filtre qui correspond à ce dont la fonction a besoin."
+  },
+  "combat-result-in-lua": {
+   "name": "Résultat de combat testé en Lua",
+   "found": "{1} teste {2} en Lua, mais l'événement n'a pas de filtre de résultat.",
+   "why": "La fonction s'exécute pour chaque événement de combat, juste pour en ignorer la plupart.",
+   "fix": "Enregistrez une fois par résultat utile, chacun sous son propre nom, avec AddFilterForEvent(name, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, ACTION_RESULT_...)."
+  },
+  "effect-unit-in-lua": {
+   "name": "Unité d'effet testée en Lua",
+   "found": "{1} teste {2} en Lua, mais l'événement n'a pas de filtre d'unité.",
+   "why": "La fonction s'exécute à chaque changement d'effet autour de vous, juste pour en ignorer la plupart.",
+   "fix": "Là où c'est possible, ajoutez AddFilterForEvent(name, EVENT_EFFECT_CHANGED, REGISTER_FILTER_UNIT_TAG, \"player\") ou REGISTER_FILTER_UNIT_TAG_PREFIX, \"group\". Les effets sur les monstres n'ont pas de unit tag."
+  },
+  "every-frame": {
+   "name": "Travail à chaque image",
+   "found": "Un gestionnaire OnUpdate travaille à chaque image.",
+   "why": "À 100 images par seconde, cela fait 100 passages par seconde.",
+   "fix": "Utilisez EVENT_MANAGER:RegisterForUpdate(\"<un nom unique>\", 250, YourFunction) et retirez le gestionnaire OnUpdate, ou sortez tôt tant que le temps voulu n'est pas écoulé."
+  },
+  "handler-in-loop": {
+   "name": "Gestionnaire défini dans une boucle",
+   "found": "SetHandler est appelé dans une boucle.",
+   "why": "Chaque appel est lent. Quarante lignes avec quatre gestionnaires chacune, c'est un à-coup à la connexion.",
+   "fix": "Mettez les gestionnaires dans un modèle XML (un contrôle virtuel) et créez les lignes à partir de lui."
+  },
+  "saved-data-servers": {
+   "name": "Données sauvegardées communes aux serveurs",
+   "found": "{1} garde un seul jeu de données sauvegardées pour tous les serveurs.",
+   "why": "Un joueur sur NA et EU a un seul jeu de réglages pour les deux, et chacun écrase l'autre.",
+   "fix": "Passez GetWorldName() comme profil : ZO_SavedVars:NewAccountWide(\"MySaved\", 1, nil, defaults, GetWorldName()). Pour une table simple, gardez-en une par serveur : MySaved[GetWorldName()]."
+  },
+  "stray-file": {
+   "name": "Fichier égaré",
+   "found": "Des fichiers qui ne font pas partie de l'addon sont dans son dossier : {1}.",
+   "why": "Ils sont livrés à chaque joueur et signalés à l'envoi.",
+   "fix": "Supprimez-les, ou gardez-les hors du dossier de l'addon."
+  },
+  "picture-uncompressed": {
+   "name": "Image non compressée",
+   "found": "Cette image est enregistrée sans compression.",
+   "why": "Elle prend plus de mémoire et charge plus lentement, et les contrôles à l'envoi la signalent.",
+   "fix": "Enregistrez-la à nouveau en DDS avec la compression DXT5 (DXT1 si elle n'a pas de parties transparentes)."
+  },
+  "language-key-missing": {
+   "name": "Texte manquant dans une langue",
+   "found": "{2} n'a pas de texte pour {1} identifiants que l'anglais a : {3}.",
+   "why": "Les joueurs avec cette langue de jeu voient de l'anglais à cet endroit.",
+   "fix": "Ajoutez les identifiants manquants à {2}, traduits."
+  },
+  "lua-syntax": {
+   "name": "Erreur de syntaxe Lua",
+   "found": "Le fichier ne se charge pas : {1}",
+   "why": "Un fichier avec une erreur de syntaxe ne se charge pas du tout, donc rien de son code ne s'exécute.",
+   "fix": "Corrigez la ligne indiquée dans le message. Souvent, il manque un end, ) ou , juste au-dessus."
+  },
+  "long-comment": {
+   "name": "Long bloc de commentaires",
+   "found": "Un bloc de commentaires fait {1} lignes. La limite est de {2}.",
+   "why": "Les longs commentaires deviennent obsolètes, et une IA paie pour les lire à chaque demande.",
+   "fix": "Gardez jusqu'à {2} lignes qui disent pourquoi. Déplacez le reste dans un fichier de notes hors de l'addon."
+  },
+  "history-comment": {
+   "name": "Historique dans un commentaire",
+   "found": "Un commentaire contient une date, une version ou une étiquette de revue.",
+   "why": "Le contrôle de version garde l'historique. Dans le code, il devient obsolète et coûte du temps de lecture.",
+   "fix": "Supprimez la partie historique. Gardez seulement ce que fait le code et pourquoi."
+  },
+  "divider-line": {
+   "name": "Ligne de séparation",
+   "found": "Une ligne de commentaire n'est qu'un séparateur.",
+   "why": "Elle ajoute des lignes sans rien dire.",
+   "fix": "Supprimez-la. Un commentaire d'une ligne qui nomme la section suffit."
+  },
+  "dead-code": {
+   "name": "Code mis en commentaire",
+   "found": "Un commentaire contient du vieux code.",
+   "why": "Le code mort embrouille les lecteurs et les assistants IA, qui risquent de le remettre.",
+   "fix": "Supprimez-le. Le contrôle de version garde l'ancien code."
+  },
+  "nested-deep": {
+   "name": "Imbrication trop profonde",
+   "found": "{1} est imbriqué sur {2} niveaux. La limite est de {3}.",
+   "why": "Une imbrication profonde cache des bugs et coûte plus cher à lire pour une IA.",
+   "fix": "Sortez tôt quand un test échoue, et déplacez le bloc intérieur dans sa propre fonction locale. Gardez le même comportement."
+  },
+  "loop-not-lookup": {
+   "name": "Boucle au lieu d'une table de recherche",
+   "found": "Une boucle dans une boucle ne cherche qu'une correspondance.",
+   "why": "Elle compare chaque paire, ce qui devient lent quand les listes grandissent.",
+   "fix": "Construisez une fois une table de recherche, indexée par la valeur comparée, et lisez-la."
+  },
+  "wide-line": {
+   "name": "Ligne trop large",
+   "found": "Cette ligne fait {1} caractères de large. La limite est de {2}.",
+   "why": "Les lignes larges sont difficiles à lire et à relire.",
+   "fix": "Coupez-la à une virgule ou à and / or."
+  },
+  "several-statements": {
+   "name": "Plusieurs instructions sur une ligne",
+   "found": "Plusieurs instructions sont entassées sur une seule ligne.",
+   "why": "Cela cache le déroulement, et une erreur pointe au mauvais endroit.",
+   "fix": "Mettez chaque instruction sur sa propre ligne."
+  },
+  "same-local-name": {
+   "name": "Même nom local deux fois",
+   "found": "{1} est déclaré local deux fois au niveau du fichier (d'abord ligne {2}).",
+   "why": "Le second masque le premier pour le reste du fichier.",
+   "fix": "Renommez l'un des deux, ou réutilisez le premier."
+  },
+  "debug-print": {
+   "name": "Affichage de débogage oublié",
+   "found": "Un affichage de débogage est encore dans le code.",
+   "why": "Chaque joueur voit cette ligne dans la fenêtre de discussion.",
+   "fix": "Supprimez la ligne. Les messages destinés aux joueurs passent par CHAT_ROUTER:AddSystemMessage."
+  },
+  "color-by-hand": {
+   "name": "Code couleur écrit à la main",
+   "found": "Un code couleur ({1}) est écrit à la main.",
+   "why": "Des couleurs écrites à la main partout dans le code sont difficiles à changer et faciles à rater.",
+   "fix": "Définissez la couleur une fois avec ZO_ColorDef et utilisez son :Colorize(text)."
+  },
+  "own-helper": {
+   "name": "Copie maison d'une fonction du jeu",
+   "found": "{1} est une copie maison d'une fonction utilitaire que le jeu a déjà.",
+   "why": "La version du jeu est testée, et les lecteurs la connaissent déjà.",
+   "fix": "Utilisez celle du jeu : zo_strtrim, zo_clamp, zo_round, ZO_ShallowTableCopy ou ZO_DeepTableCopy."
+  }
+ }
+}
