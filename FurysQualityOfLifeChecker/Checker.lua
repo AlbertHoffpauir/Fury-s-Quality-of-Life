@@ -15,7 +15,7 @@ C.title = "Fury's Addon Checker"
 C.version = "2026.12.24.02"
 -- The newest helper on GitHub (the helper's tests hold it to AddonChecker/version.json), so results from an
 -- older helper get a line that a newer one is out.
-C.NEWEST_HELPER = "1.0.1"
+C.NEWEST_HELPER = "1.0.2"
 C.HELPER_URL = "https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/tree/main/AddonChecker"
 
 local DAY = 86400

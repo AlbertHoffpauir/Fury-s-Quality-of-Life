@@ -257,10 +257,11 @@ foreach ($file in $scan) {
 }
 if ($hits -eq 0) { Write-Output ('  ok   no banned names in {0} files' -f $scan.Count) }
 
-# ---- H. the helper never goes online and never starts a program out of sight: antivirus programs take a
-# script that downloads things or runs programs unseen for a threat, and block the zip.
+# ---- H. the helper never goes online, never starts a program out of sight and never fakes key presses or
+# pulls its window to the front by force: antivirus programs take a script that does such things for a threat,
+# and block the zip.
 $before = $failed
-$risky = '(?i)Net\.WebClient|WebRequest|HttpClient|Net\.Sockets|ServicePointManager|Invoke-WebRequest|Invoke-RestMethod|Download(String|File|Data)|BitsTransfer|ProcessStartInfo|Process\.Start'
+$risky = '(?i)Net\.WebClient|WebRequest|HttpClient|Net\.Sockets|ServicePointManager|Invoke-WebRequest|Invoke-RestMethod|Download(String|File|Data)|BitsTransfer|ProcessStartInfo|Process\.Start|WindowStyle\s+Hidden|keybd_event|SendInput|SendKeys|AttachThreadInput|SetForegroundWindow|BringWindowToTop|user32|kernel32'
 foreach ($file in (Get-ChildItem -LiteralPath $helper -File | Where-Object { $_.Extension -match '^\.(ps1|cs|cmd)$' })) {
     $m = [regex]::Match([IO.File]::ReadAllText($file.FullName, $CheckerUtf8), $risky)
     if ($m.Success) { Fail ('{0}: goes online or starts a program: {1}' -f $file.Name, $m.Value) }

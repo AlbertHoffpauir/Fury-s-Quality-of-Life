@@ -8,14 +8,14 @@ It is part of Fury's Quality of Life, and works on its own too: it needs neither
 
 **AI disclosure:** This helper's code was written with the assistance of AI, working from my designs and direction. I test every release before it goes up, and I maintain it. Please report problems in the Quality of Life comments on ESOUI or here on GitHub.
 
-Version 1.0.0, the first public test version. Rules 1.0.0, for game version 101051.
+Version 1.0.2, a public test version. Rules 1.0.0, for game version 101051.
 
 ## Get it
 
 1. Download [FurysAddonChecker.zip](https://github.com/AlbertHoffpauir/fury-s-quality-of-life/raw/main/downloads/FurysAddonChecker.zip).
 2. Windows marks files that come from the internet, and may then refuse to run them. Before you unzip: right-click the zip, pick **Properties**, tick **Unblock** at the bottom, and press **OK**. If there is no Unblock box, there is nothing to do.
 3. Unzip it anywhere outside your AddOns folder: the Desktop, Documents or a tools folder. An addon manager may remove anything it finds inside AddOns. You get a folder named FurysAddonChecker.
-4. Double-click **Fury's Addon Checker.cmd**. If a blue box says "Windows protected your PC", click **More info**, then **Run anyway**.
+4. Double-click **Fury's Addon Checker.cmd**. If a blue box says "Windows protected your PC", click **More info**, then **Run anyway**. A black window opens first; it stays behind the checker's window and closes with it.
 
 It needs Windows 10 or 11, and nothing else: it runs in Windows PowerShell, which comes with Windows. The first start takes a few seconds while it builds its checks for your PC; later starts are quick.
 
