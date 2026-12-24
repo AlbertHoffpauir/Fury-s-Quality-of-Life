@@ -326,7 +326,7 @@ local function Finish()
     Report()
     refined, order = nil, nil
     -- Auto deconstruct waits for auto refine to finish
-    if QOL.AutoDeconAfterRefine then QOL.AutoDeconAfterRefine() end
+    QOL.AutoDeconAfterRefine()
 end
 
 local writWaiting = false
@@ -407,7 +407,7 @@ local function OnStationOpened(_, craftType, _, craftMode)
         if reason then
             local line = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_AUTO_REFINE_DIDN_T_RUN_REASON), reason)
             if room then DidNot(line) else Skipped(line) end
-            if QOL.AutoDeconAfterRefine then QOL.AutoDeconAfterRefine() end
+            QOL.AutoDeconAfterRefine()
             return
         end
         refined, order = {}, {}

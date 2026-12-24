@@ -176,7 +176,7 @@ function MemberTip(row)
     if not tag then return GetString(SI_FURYSQUALITYOFLIFE_A_SAMPLE_ROW_SHOWN_WHILE_YOU) end
     local display = GetUnitDisplayName(tag)
     local character = zo_strformat("<<1>>", GetUnitName(tag))
-    local lines = { "|cFFFFFF" .. ((display and display ~= "") and display or character) .. "|r" }
+    local lines = { ZO_ColorDef:New("FFFFFF"):Colorize((display and display ~= "") and display or character) }
     if display and display ~= "" then
         lines[#lines + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CHARACTER_NAME_LINE), character)
     end

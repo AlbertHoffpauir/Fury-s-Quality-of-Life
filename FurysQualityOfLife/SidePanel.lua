@@ -534,7 +534,7 @@ local function Make()
     emotes.paint = PaintEmotes
     emotesControl = emotes.control
     -- House editor, only in a house you own while the feature is on (A to Z: before House lights)
-    local editor = MakeButton(9, function() if QOL.ToggleHouseEditor then QOL.ToggleHouseEditor() end end,
+    local editor = MakeButton(9, function() QOL.ToggleHouseEditor() end,
         function() return Bold(GetString(SI_FURYSQUALITYOFLIFE_HE_TITLE)) .. GetString(SI_FURYSQUALITYOFLIFE_HE_PANEL_TIP) end)
     editor.paint = function(entry) entry.icon:SetTexture(EDITOR_ICON) end
     editor.shown = function() return QOL.HouseEditorButtonShown ~= nil and QOL.HouseEditorButtonShown() end

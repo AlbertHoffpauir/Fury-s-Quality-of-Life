@@ -6,7 +6,7 @@
 local QOL = FurysQualityOfLife
 
 local GOLD = "|c" .. QOL.Theme.HEX.GOLD
-local DAILY = "|c66B2FF"   -- light blue; the word "(daily)" carries it, not the color
+local DAILY = ZO_ColorDef:New("66B2FF")   -- light blue; the word "(daily)" carries it, not the color
 local ACTIVITY_TYPES = { LFG_ACTIVITY_DUNGEON, LFG_ACTIVITY_MASTER_DUNGEON }
 
 local gameOrder = {}     -- activityType -> the game's own list order, kept to put it back
@@ -76,7 +76,7 @@ local function WrapRows()
             changed = true
         end
         if sv.dungeonDaily and data.GetZoneId and QOL.IsTodaysPledge(data) then
-            text = text .. " " .. DAILY .. GetString(SI_FURYSQUALITYOFLIFE_DAILY) .. "|r"
+            text = text .. " " .. DAILY:Colorize(GetString(SI_FURYSQUALITYOFLIFE_DAILY))
             changed = true
         end
         if changed then control.text:SetText(text) end

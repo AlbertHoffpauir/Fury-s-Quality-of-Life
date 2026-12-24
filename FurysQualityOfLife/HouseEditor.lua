@@ -116,7 +116,7 @@ local function Finish()
     local done = onFinish
     local a, b, c = moved, failed, missing
     queue, onFinish, waiting = nil, nil, nil
-    if HE.OnProgress then HE.OnProgress() end
+    HE.OnProgress()
     if done then done(a, b, c) end
 end
 
@@ -154,7 +154,7 @@ local function Skip(m)
 end
 
 local function ReportProgress()
-    if HE.OnProgress then HE.OnProgress(at, #queue) end
+    HE.OnProgress(at, #queue)
 end
 
 local function Tick()
@@ -281,7 +281,7 @@ local function OnMoved(_, id)
     if queue then return end
     if before and not InPlace(before, now) then
         Remember({ { before = before, after = now } })
-        if HE.OnChange then HE.OnChange() end
+        HE.OnChange()
     end
 end
 
@@ -291,13 +291,13 @@ local function OnPlaced(_, id)
         waiting.newId = id
         confirmed = true
     end
-    if HE.OnChange then HE.OnChange() end
+    HE.OnChange()
 end
 
 local function OnRemoved(_, id)
     HE.known[HE.Key(id)] = nil
     if waiting and waiting.kind == "remove" and AreId64sEqual(waiting.id, id) then confirmed = true end
-    if HE.OnChange then HE.OnChange() end
+    HE.OnChange()
 end
 
 function HE.Watch(on)

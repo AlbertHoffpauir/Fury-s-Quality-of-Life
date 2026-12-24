@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.16
+- Code tidy: nine checks for functions that are always there removed, two hand-written color codes made with the game's color object (same colors). README: the ZeniMax disclaimer the Add-On Terms ask for. Nothing changes in game.
+
 ## 2026.12.23.15
 - Code tidy only: long lines wrapped and crammed lines opened up. Line breaks only; the compiled code is the same. Nothing changes in game.
 

@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.23.15"
+QOL.version = "2026.12.23.16"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -1002,7 +1002,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitAutoInvite()
     QOL.InitCraftOrder()
     -- A game only reloaded after the update has not read the new files yet
-    if QOL.InitHouseEditor then QOL.InitHouseEditor() end
+    QOL.InitHouseEditor()
     QOL.InitGearSets()     -- LibFury.Gear
     -- Ideas from Kyzderp's Derps
     QOL.InitQuestTracker()
