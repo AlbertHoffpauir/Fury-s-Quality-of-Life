@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.24.03"
+QOL.version = "2026.12.24.05"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -179,6 +179,7 @@ local defaults = {
 
     -- House editor: HouseEditor.lua + HouseEditorWindow.lua
     houseEditor = false,
+    houseMatRange = 0,   -- Dueling Mat state for "on": 0 all, 1 close, 2 mid, 3 far
     heWithEditor = true,       -- opens beside the game's housing editor (while the feature is on)
     -- heBackups[house] = { auto = {...}, named = {...} }: packed backups; heLayout, heStep, heTurn,
     -- heNear, heTab, heX/heY, heHelperKinds: the window's choices

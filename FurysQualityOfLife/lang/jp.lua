@@ -2014,7 +2014,7 @@ SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_OFF_TIP = "すべて再びオフにします�
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_ON = "家の照明：<<1>>個をオンにしました。",
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_OFF = "家の照明：<<1>>個をオフにしました。",
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED = "<<1>>個は変更できませんでした：<<2>>",
-SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2 = "オルゴールや色の変わる旗など、別の状態を持つ家具はそのままです。1つずつ切り替えるので、大きな家では数秒かかります。",
+SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2 = "オルゴールと決闘マットも切り替わります。マットはオンでここで選んだ範囲、オフで非アクティブになります。色の変わる旗、天気、時間帯など、別の状態を持つ家具は最初の状態になります。1つずつ切り替えるので、大きな家では数秒かかります。切り替わったのが10個以下なら、チャットに名前が表示されます。",
 SI_FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT = "/fqol lights  今いる家の照明をすべてオン（/fqol lightsoff：すべてオフ）",
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON = "<<2>>個中<<1>>個がオン",
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON = "クリック：すべてオン。",
@@ -2618,5 +2618,11 @@ SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_DOWN = "ハウスエディター：下へ�
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_LEFT = "ハウスエディター：左に回す",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_RIGHT = "ハウスエディター：右に回す",
 SI_FURYSQUALITYOFLIFE_HE_CHOSEN = "選択中：<<1>>",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_RANGE = "オン時の決闘マットの範囲",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_RANGE_TIP = "家の照明をすべてオンにしたとき、決闘マットはこの範囲になります。すべてオフにすると非アクティブになります。",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_ALL = "全範囲",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_CLOSE = "近距離",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_MID = "中距離",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_FAR = "遠距離",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -2245,3 +2245,6 @@ SI_FURYSQUALITYOFLIFE_CRAFT_TAB_ORDERS	Crafting order window, second tab | ~34 c
 SI_FURYSQUALITYOFLIFE_CRAFT_COL_FOR	Crafting order window, column heads (CRAFT_COL_*) | ~12 chars | whom the order is for
 SI_FURYSQUALITYOFLIFE_CRAFT_READY	Crafting order window, Status column (READY, PART_SENT, MAKING, DONE) | ~16 chars
 SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_IN_THIS	Mail body, first line (goes to another player) | followed by a numbered list of items
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_RANGE	settings drop-down label | ~45 chars | House lights, the Dueling Mat furnishing
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_RANGE_TIP	hover tip | wraps | House lights, the Dueling Mat furnishing
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_ALL	drop-down choices (HOUSE_MAT_ALL, CLOSE, MID, FAR) | ~25 chars | the states the game names on a Dueling Mat

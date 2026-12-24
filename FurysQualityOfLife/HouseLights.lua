@@ -7,7 +7,8 @@ local QOL = FurysQualityOfLife
 
 local NAME = QOL.name .. "HouseLights"
 local STEP_MS = 200   -- one change per step
-local run             -- { list = {ids}, index, want, done, failed, firstError }
+local NAMED_MAX = 10  -- up to this many changes, the chat line names them
+local run             -- { list = {ids}, index, want, done, names, counts, failed, firstError }
 
 local function Same(a, b)
     return a ~= "" and zo_strlower(a) == zo_strlower(b)
@@ -78,9 +79,8 @@ local function States(furnitureId)
             return (off == 0) and 1 or 0, off
         end
     end
-    -- Stages that all differ. Dueling Mat: on = All Ranges (0),
-    -- off = Inactive (last).
-    if IsDuelingMat(furnitureId) then return 0, numStates - 1 end
+    -- Stages that all differ. Dueling Mat: on = the range picked in the settings, off = Inactive (last).
+    if IsDuelingMat(furnitureId) then return QOL.SV().houseMatRange, numStates - 1 end
     return 0, 0
 end
 
@@ -93,11 +93,22 @@ local function Target(furnitureId, want)
         -- one state for both (weather, time of day): only put it back there
         if current ~= onIndex then return onIndex end
     elseif want then
-        if current == offIndex then return onIndex end
+        -- a mat that is on at another range still goes to the picked one
+        if current == offIndex or (current ~= onIndex and IsDuelingMat(furnitureId)) then return onIndex end
     elseif current ~= offIndex then
         return offIndex
     end
     return nil
+end
+
+-- What changed, by name in the order it changed; several of a kind once, with their number.
+local function ChangedNames(r)
+    local parts = {}
+    for i, name in ipairs(r.names) do
+        local count = r.counts[name]
+        parts[i] = count > 1 and (name .. " x" .. count) or name
+    end
+    return table.concat(parts, ", ")
 end
 
 local function Finish()
@@ -110,16 +121,25 @@ local function Finish()
     else
         text = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_OFF), r.done)
     end
+    if r.done > 0 and r.done <= NAMED_MAX then text = text .. " " .. ChangedNames(r) end
     if r.failed > 0 then
         text = text .. " " .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED), r.failed, r.firstError)
     end
     QOL.Msg(text)
 end
 
+local function CountChanged(furnitureId)
+    run.done = run.done + 1
+    local itemName = GetPlacedHousingFurnitureInfo(furnitureId)
+    local name = zo_strformat("<<t:1>>", itemName)
+    if not run.counts[name] then run.names[#run.names + 1] = name end
+    run.counts[name] = (run.counts[name] or 0) + 1
+end
+
 -- One answered change counted as done or failed.
-local function CountResult(result)
+local function CountResult(furnitureId, result)
     if result == HOUSING_REQUEST_RESULT_SUCCESS then
-        run.done = run.done + 1
+        CountChanged(furnitureId)
         return
     end
     run.failed = run.failed + 1
@@ -143,7 +163,7 @@ local function Step()
                 return   -- the last one hasn't settled yet: try this one again next step
             end
             run.index = run.index + 1
-            CountResult(result)
+            CountResult(furnitureId, result)
             return   -- one change per step
         end
         run.index = run.index + 1
@@ -186,7 +206,8 @@ function QOL.HouseLights(want)
         if GetPlacedHousingFurnitureNumObjectStates(id) > 1 then list[#list + 1] = id end
         id = GetNextPlacedHousingFurnitureId(id)
     end
-    run = { list = list, index = 1, want = want ~= false, done = 0, failed = 0, firstError = "" }
+    run = { list = list, index = 1, want = want ~= false, done = 0, names = {}, counts = {},
+            failed = 0, firstError = "" }
     EVENT_MANAGER:RegisterForUpdate(NAME, STEP_MS, Step)
     Step()
 end
