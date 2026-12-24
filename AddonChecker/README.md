@@ -156,7 +156,7 @@ The same checks without the window, also in PowerShell 7 on Linux and Mac:
 powershell -ExecutionPolicy Bypass -File FurysAddonChecker.ps1 -Path "C:\Users\you\Documents\Elder Scrolls Online\live\AddOns\MyFirstAddon"
 ```
 
-- `-Path` one or more addon folders
+- `-Path` one or more addon folders, with commas between them
 - `-FixList <file>` writes the fix list
 - `-Json <file>` writes every finding as JSON
 - `-Rules <file>` your own rules file

@@ -1,10 +1,10 @@
 <#
 Fury's Addon Checker from the command line.
 
-  FurysAddonChecker.ps1 -Path <addon folder> [-Path <another>] [-FixList <file>] [-Json <file>]
-                        [-Rules <your rules file>] [-Only <check group>,...] [-NoGame] [-Quiet]
+  FurysAddonChecker.ps1 -Path <addon folder>[,<another>...] [-FixList <file>] [-Json <file>]
+                        [-Rules <your rules file>] [-Only <check group>[,<another>...]] [-NoGame] [-Quiet]
 
--Path     one or more addon folders (the folder that holds the addon's .txt manifest)
+-Path     one or more addon folders (the folder that holds the addon's .txt manifest), with commas between
 -FixList  writes the fix list (tabs between columns) for an AI assistant or for you
 -Json     writes every finding as JSON
 -Rules    your own rules file; without it: ADDON_CHECKER_RULES, then my-rules.json in the helper's data folder
@@ -25,6 +25,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# Started with -File, PowerShell hands over "a,b" as one text, so the lists are split at the commas here.
+$Path = @($Path | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+if ($Only) { $Only = @($Only | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
 try {
     . (Join-Path $PSScriptRoot 'FurysAddonCheckerEngine.ps1')
     $result = Invoke-AddonCheck -Path $Path -Rules $Rules -Only $Only
