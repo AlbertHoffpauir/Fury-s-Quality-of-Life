@@ -1280,14 +1280,18 @@ namespace FurysAddonChecker
             return paths;
         }
 
+        const string ResultsAddon = "FurysQualityOfLifeChecker", ResultsFile = "Data/Results.lua";
+
         void Walk(string dir, string rel)
         {
             foreach (string f in Sorted(Directory.GetFiles(dir)))
             {
                 string name = Path.GetFileName(f), r = rel + name;
                 if (name.StartsWith(".")) { Hidden.Add(r); continue; }
-                Files.Add(r);
                 ByLower[r.ToLowerInvariant()] = r;
+                // The results file this helper writes for the game is known to exist but never checked itself.
+                if (string.Equals(r, ResultsFile, StringComparison.OrdinalIgnoreCase) && string.Equals(Path.GetFileName(Dir), ResultsAddon, StringComparison.OrdinalIgnoreCase)) continue;
+                Files.Add(r);
             }
             foreach (string d in Sorted(Directory.GetDirectories(dir)))
             {

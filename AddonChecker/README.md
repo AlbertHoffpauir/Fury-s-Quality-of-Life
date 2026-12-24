@@ -8,7 +8,7 @@ It is part of Fury's Quality of Life, and works on its own too: it needs neither
 
 **AI disclosure:** This helper's code was written with the assistance of AI, working from my designs and direction. I test every release before it goes up, and I maintain it. Please report problems in the Quality of Life comments on ESOUI or here on GitHub.
 
-Version 1.0.5, a public test version. Rules 1.0.0, for game version 101051.
+Version 1.0.6, a public test version. Rules 1.0.0, for game version 101051.
 
 ## Get it
 
