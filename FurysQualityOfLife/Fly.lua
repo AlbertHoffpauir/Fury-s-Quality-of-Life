@@ -57,7 +57,9 @@ end
 
 -- The ride's name as the game writes it.
 local function RideName(ride)
-    if ride.collectible then return zo_strformat(SI_TOOLTIP_ITEM_NAME, GetCollectibleName(ride.collectible)) end
+    if ride.collectible then
+        return zo_strformat(SI_TOOLTIP_ITEM_NAME, GetCollectibleName(ride.collectible))
+    end
     local link = zo_strformat("|H0:item:<<1>>:1:1:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h", ride.item)
     return zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemLinkName(link))
 end
