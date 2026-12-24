@@ -177,6 +177,9 @@ local defaults = {
     resMove = false,
     -- resX/resY: saved place, none until moved
 
+    -- Fly in houses: Fly.lua. flyLeft = { house, key, home }: the ride to put back
+    safeFall = false,
+
     -- House editor: HouseEditor.lua + HouseEditorWindow.lua
     houseEditor = false,
     houseMatRange = 0,   -- Dueling Mat state for "on": 0 all, 1 close, 2 mid, 3 far
@@ -562,6 +565,7 @@ local START_SECTIONS = {
           GetString(SI_FURYSQUALITYOFLIFE_COMPANION_CLICK_IT_FOR_A_MENU),
           GetString(SI_FURYSQUALITYOFLIFE_DIFFICULTY_SHOWS_NORMAL_OR_VETERAN_CLICK),
           GetString(SI_FURYSQUALITYOFLIFE_EMOTES_CLICK_IT_FOR_YOUR_FAVORITE),
+          GetString(SI_FURYSQUALITYOFLIFE_FLY_PANEL_GUIDE),
           GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE),
           GetString(SI_FURYSQUALITYOFLIFE_ROLE_SHOWS_YOUR_GROUP_FINDER_ROLE),
           GetString(SI_FURYSQUALITYOFLIFE_TOOLS_CLICK_IT_FOR_A_MENU),
@@ -719,6 +723,12 @@ local START_SECTIONS = {
           GetString(SI_FURYSQUALITYOFLIFE_A_BUTTON_ON_THE_INVENTORY_SCREEN_2),
           GetString(SI_FURYSQUALITYOFLIFE_NO_POP_UP_ASKS_FIRST_AND),
       } },
+    { box = GetString(SI_FURYSQUALITYOFLIFE_FLY),
+      lines = {
+          GetString(SI_FURYSQUALITYOFLIFE_FLY_DESC),
+          GetString(SI_FURYSQUALITYOFLIFE_FLY_HOW),
+          GetString(SI_FURYSQUALITYOFLIFE_SAFE_FALL_TIP),
+      } },
     { box = GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS),
       lines = {
           GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_DESC),
@@ -829,6 +839,7 @@ local function Help()
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_FILLET_FILLET_EVERY_FISH_IN))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_DESTROYWRITS_DESTROY_EVERY_EVENT_WRIT))
     Say(GetString(SI_FURYSQUALITYOFLIFE_HE_SLASH))
+    Say(GetString(SI_FURYSQUALITYOFLIFE_FLY_CMD))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_STYLES_THE_LOOK_SAVED_WITH))
     Say(GetString(SI_FURYSQUALITYOFLIFE_FQOL_GEARCHECK_CHECK_YOUR_GEAR_NOW))
@@ -869,6 +880,8 @@ local function Slash(args)
         QOL.FilletAll()
     elseif cmd == "destroywrits" then
         QOL.DestroyEventWrits()
+    elseif cmd == "fly" then
+        QOL.ToggleFly()
     elseif cmd == "houseeditor" then
         QOL.ToggleHouseEditor()
     elseif cmd == "lights" then
@@ -1006,6 +1019,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitCraftOrder()
     -- A game only reloaded after the update has not read the new files yet
     QOL.InitHouseEditor()
+    QOL.InitFly()
     QOL.InitGearSets()     -- LibFury.Gear
     -- Ideas from Kyzderp's Derps
     QOL.InitQuestTracker()

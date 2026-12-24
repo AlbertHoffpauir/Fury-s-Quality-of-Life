@@ -38,6 +38,7 @@ Pets.lua
 Automation.lua
 HouseLights.lua
 HouseEditor.lua
+Fly.lua
 HouseEditorMarks.lua
 HouseEditorWindow.lua
 Reminders.lua

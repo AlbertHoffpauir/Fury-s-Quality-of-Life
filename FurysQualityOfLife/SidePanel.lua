@@ -387,6 +387,28 @@ local function HookEmotes()
     end)
 end
 
+-- Fly in houses: only in a house where you may move furnishings. The first ride's own picture,
+-- bright while you fly. Click: start, or stop and put the ride back (Fly.lua does the work).
+local FLY_COLLECTIBLE = 4664
+
+local function PaintFly(entry)
+    local T = QOL.Theme
+    entry.icon:SetTexture(GetCollectibleIcon(FLY_COLLECTIBLE))
+    entry.icon:SetColor((QOL.IsFlying() and T.TEXT or T.MUTED):UnpackRGBA())
+end
+
+local function FlyTip()
+    local text = Bold(GetString(SI_FURYSQUALITYOFLIFE_FLY)) .. "\n"
+    if QOL.IsFlying() then return text .. GetString(SI_FURYSQUALITYOFLIFE_FLY_CLICK_STOP) end
+    return text .. GetString(SI_FURYSQUALITYOFLIFE_FLY_CLICK_START)
+end
+
+local function ClickFly()
+    QOL.Theme.HideTip()
+    QOL.ToggleFly()
+    BackToGame()
+end
+
 -- House lights: only in a house where you may change the lights. A light switch: lever up and bright
 -- when every light is on, lever down and dim when any is off. Click: all on, or all off when they
 -- already are (HouseLights.lua does the work).
@@ -537,6 +559,10 @@ local function Make()
     local emotes = MakeButton(4, ClickEmotes, EmotesTip)
     emotes.paint = PaintEmotes
     emotesControl = emotes.control
+    -- Fly in houses, only in a house where you may move furnishings
+    local flying = MakeButton(10, ClickFly, FlyTip)
+    flying.paint = PaintFly
+    flying.shown = QOL.HE.CanEdit
     -- House editor, only in a house you own while the feature is on (A to Z: before House lights)
     local editor = MakeButton(9, function() QOL.ToggleHouseEditor() end,
         function() return Bold(GetString(SI_FURYSQUALITYOFLIFE_HE_TITLE)) .. GetString(SI_FURYSQUALITYOFLIFE_HE_PANEL_TIP) end)
