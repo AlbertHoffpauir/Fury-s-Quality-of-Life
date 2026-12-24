@@ -1,0 +1,10 @@
+## Title: My First Addon
+## APIVersion: 101045
+## Version: 1.0
+## SavedVariables: MyFirstAddon_SV
+## DependsOn: MyMenuLibrary
+
+MyFirstAddon.lua
+Settings.lua
+Bars.lua
+Combat.lua

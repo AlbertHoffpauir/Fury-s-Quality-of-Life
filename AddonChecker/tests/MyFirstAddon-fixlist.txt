@@ -1,0 +1,23 @@
+FIX LIST: MyFirstAddon 1.0
+Checked <date> by Fury's Addon Checker 1.0.0, rules 1.0.0. 4 must fix, 6 should fix, 4 tidy.
+
+For an AI assistant: fix every line below, in the file and at the line given. Change nothing else.
+Keep what the addon does the same unless a fix says otherwise. Do the MUST lines first.
+When done, list what you changed per file. This list comes from reading the code, not from running it:
+the addon still has to be tried in game.
+
+LEVEL	FILE	LINE	RULE	FOUND	FIX
+MUST	(folder)	-	stray-file	Files that are not part of the addon are in its folder: Bars.lua.bak, debug.log.	Delete them, or keep them outside the addon folder.
+MUST	Bars.lua	118	no-such-game-function	GetUnitHealthPercent is not a game function, and this addon does not make it.	Check the spelling against the game's list of functions. If it comes from a library, add that library to ## DependsOn.
+MUST	MyFirstAddon.lua	42	global-name	UpdateBar is set as a global name.	Make it local (local UpdateBar), or put it in your addon's own table: MyFirstAddon.UpdateBar.
+MUST	MyFirstAddon.txt	2	manifest-game-version	## APIVersion does not include the live game version 101051.	Set ## APIVersion to 101051. In game, /script d(GetAPIVersion()) prints the live number.
+SHOULD	Bars.lua	64	every-frame	An OnUpdate handler does its work on every frame.	Use EVENT_MANAGER:RegisterForUpdate("<a unique name>", 250, YourFunction) and remove the OnUpdate handler, or return early until enough time has passed.
+SHOULD	Bars.lua	201	handler-in-loop	SetHandler is called inside a loop.	Put the handlers in an XML template (a virtual control) and make the rows from it.
+SHOULD	Combat.lua	27	event-no-filter	EVENT_COMBAT_EVENT has no filter.	Add right after it: EVENT_MANAGER:AddFilterForEvent(NAME, EVENT_COMBAT_EVENT, REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER). Pick the filter that fits what the function needs.
+SHOULD	MyFirstAddon.txt	-	manifest-addon-version	There is no ## AddOnVersion line with a whole number.	Add ## AddOnVersion: 1 and raise it by one with every release.
+SHOULD	MyFirstAddon.txt	5	library-min-version	MyMenuLibrary is named with no minimum version.	Write MyMenuLibrary>=N, where N is the ## AddOnVersion of the copy you tested with.
+SHOULD	Settings.lua	12	saved-data-servers	ZO_SavedVars:NewAccountWide keeps one set of saved data for every server.	Pass GetWorldName() as the profile: ZO_SavedVars:NewAccountWide("MySaved", 1, nil, defaults, GetWorldName()). For a plain table, keep one per server: MySaved[GetWorldName()].
+TIDY	Bars.lua	173	wide-line	This line is 212 characters wide. The limit is 140.	Break it at a comma or at and / or.
+TIDY	Combat.lua	88	debug-print	A debug print is still in the code.	Delete the line. Messages meant for players go through CHAT_ROUTER:AddSystemMessage.
+TIDY	Combat.lua	140	nested-deep	OnCombat is nested 6 levels deep. The limit is 3.	Return early when a test fails, and move the inner block into its own local function. Keep behavior the same.
+TIDY	MyFirstAddon.lua	1	long-comment	A comment block is 22 lines long. The limit is 5.	Keep up to 5 lines that say why. Move the rest to a notes file outside the addon.

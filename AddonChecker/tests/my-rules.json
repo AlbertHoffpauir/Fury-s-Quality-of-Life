@@ -1,0 +1,63 @@
+{
+  "off": [
+    "debug-print"
+  ],
+  "levels": {
+    "wide-line": "should"
+  },
+  "limits": {
+    "wide-line": 100,
+    "nested-deep": {
+      "depth": 2
+    },
+    "language-key-missing": {
+      "require": [
+        "de",
+        "fr",
+        "es"
+      ]
+    }
+  },
+  "globals": [
+    "Shared*"
+  ],
+  "skip": [
+    {
+      "rule": "color-by-hand",
+      "file": "UserRules.lua",
+      "text": "|cFFFFFF"
+    }
+  ],
+  "rules": [
+    {
+      "id": "no-print",
+      "level": "must",
+      "name": "No print",
+      "pattern": "\\bprint\\s*\\(",
+      "where": "code",
+      "found": "A print() call.",
+      "why": "Players never see what print writes.",
+      "fix": "Remove the print call."
+    },
+    {
+      "id": "todo-left",
+      "level": "tidy",
+      "name": "To do left",
+      "pattern": "\\bTODO\\b",
+      "where": "comment",
+      "found": "A TODO note.",
+      "why": "Open notes belong in the issue list.",
+      "fix": "Do it or move the note out."
+    },
+    {
+      "id": "author-line",
+      "level": "should",
+      "name": "Author line",
+      "pattern": "^##\\s*Author:\\s*$",
+      "where": "manifest",
+      "found": "The Author line is empty.",
+      "why": "Players look there for who made the addon.",
+      "fix": "Write a name after Author:."
+    }
+  ]
+}

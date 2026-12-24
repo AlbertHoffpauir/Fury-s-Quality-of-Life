@@ -1,0 +1,5 @@
+## Title: Stray file tests
+## APIVersion: 101051
+## AddOnVersion: 1
+
+StrayFiles.lua

@@ -1,0 +1,6 @@
+## Title: Own rule tests
+## APIVersion: 101051
+## AddOnVersion: 1
+## Author:
+
+UserRules.lua

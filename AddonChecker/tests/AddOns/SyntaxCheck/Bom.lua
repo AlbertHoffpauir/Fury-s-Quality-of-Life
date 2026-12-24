@@ -1,0 +1,1 @@
+﻿SyntaxCheck.bom = true

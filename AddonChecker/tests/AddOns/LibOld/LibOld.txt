@@ -1,0 +1,6 @@
+## Title: Old library
+## APIVersion: 101051
+## AddOnVersion: 7
+## IsLibrary: true
+
+LibOld.lua

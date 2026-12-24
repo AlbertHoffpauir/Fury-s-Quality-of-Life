@@ -1,0 +1,113 @@
+{
+  "runs": [
+    {"addon": "MyFirstAddon", "note": "the 14 findings of the mockup", "levels": {"must": 4, "should": 6, "tidy": 4}, "fixlist": "MyFirstAddon-fixlist.txt", "hits": [
+      ["manifest-game-version", "MyFirstAddon.txt", 2, "must"],
+      ["global-name", "MyFirstAddon.lua", 42, "must"],
+      ["no-such-game-function", "Bars.lua", 118, "must"],
+      ["stray-file", "(folder)", 0, "must"],
+      ["every-frame", "Bars.lua", 64, "should"],
+      ["handler-in-loop", "Bars.lua", 201, "should"],
+      ["event-no-filter", "Combat.lua", 27, "should"],
+      ["manifest-addon-version", "MyFirstAddon.txt", 0, "should"],
+      ["library-min-version", "MyFirstAddon.txt", 5, "should"],
+      ["saved-data-servers", "Settings.lua", 12, "should"],
+      ["wide-line", "Bars.lua", 173, "tidy"],
+      ["debug-print", "Combat.lua", 88, "tidy"],
+      ["nested-deep", "Combat.lua", 140, "tidy"],
+      ["long-comment", "MyFirstAddon.lua", 1, "tidy"]
+    ] },
+    {"addon": "MissingLibrary", "note": "a library listed in DependsOn is not installed: unknown calls become a note", "notes": ["not made by this addon: GetUnitHealthPercent, NotHereDo. They may come from LibNotHere, which is not installed"], "hits": [
+    ] },
+    {"addon": "CodeRules", "note": "one file per code rule: hits and near-misses", "hits": [
+      ["debug-print", "check-ok.lua", 9],
+      ["color-by-hand", "color-by-hand.lua", 1],
+      ["combat-result-in-lua", "combat-result-in-lua.lua", 10],
+      ["dead-code", "dead-code.lua", 2],
+      ["dead-code", "dead-code.lua", 4],
+      ["dead-code", "dead-code.lua", 6],
+      ["dead-code", "dead-code.lua", 8],
+      ["debug-print", "debug-print.lua", 2],
+      ["debug-print", "debug-print.lua", 3],
+      ["divider-line", "divider-line.lua", 1],
+      ["divider-line", "divider-line.lua", 3],
+      ["divider-line", "divider-line.lua", 7],
+      ["effect-unit-in-lua", "effect-unit-in-lua.lua", 8],
+      ["event-file-level", "event-file-level.lua", 3],
+      ["event-no-filter", "event-no-filter.lua", 4],
+      ["every-frame", "every-frame.lua", 3],
+      ["existence-test", "existence-test.lua", 3],
+      ["existence-test", "existence-test.lua", 6],
+      ["existence-test", "existence-test.lua", 9],
+      ["global-field-function", "global-field-function.lua", 2],
+      ["global-name", "global-name.lua", 6],
+      ["global-name", "global-name.lua", 7],
+      ["global-name", "global-name.lua", 9],
+      ["global-name", "global-name.lua", 11],
+      ["handler-in-loop", "handler-in-loop.lua", 3],
+      ["handler-in-loop", "handler-in-loop.lua", 9],
+      ["history-comment", "history-comment.lua", 1],
+      ["history-comment", "history-comment.lua", 3],
+      ["history-comment", "history-comment.lua", 4],
+      ["history-comment", "history-comment.lua", 5],
+      ["history-comment", "history-comment.lua", 8],
+      ["long-comment", "long-comment-top.lua", 1],
+      ["long-comment", "long-comment.lua", 9],
+      ["long-comment", "long-comment.lua", 14],
+      ["loop-not-lookup", "loop-not-lookup.lua", 3],
+      ["nested-deep", "nested-deep.lua", 10],
+      ["no-such-game-function", "no-such-game-function.lua", 5],
+      ["no-such-game-function", "no-such-game-function.lua", 6],
+      ["or-after-call", "or-after-call.lua", 1],
+      ["or-after-call", "or-after-call.lua", 2],
+      ["own-helper", "own-helper.lua", 1],
+      ["own-helper", "own-helper.lua", 7],
+      ["same-local-name", "same-local-name.lua", 3],
+      ["same-local-name", "same-local-name.lua", 4],
+      ["same-local-name", "same-local-name.lua", 9],
+      ["saved-data-servers", "saved-data-servers.lua", 2],
+      ["saved-data-servers", "saved-data-servers.lua", 6],
+      ["saved-data-servers", "saved-data-servers.lua", 7],
+      ["several-statements", "several-statements.lua", 2],
+      ["several-statements", "several-statements.lua", 4],
+      ["several-statements", "several-statements.lua", 6],
+      ["slash-file-level", "slash-file-level.lua", 1],
+      ["wide-line", "wide-line.lua", 1]
+    ] },
+    {"addon": "ManifestBad", "note": "manifest rules: hits", "hits": [
+      ["manifest-game-version", "ManifestBad.txt", 2],
+      ["manifest-addon-version", "ManifestBad.txt", 3],
+      ["manifest-optional-version", "ManifestBad.txt", 4],
+      ["library-min-old", "ManifestBad.txt", 5],
+      ["library-min-version", "ManifestBad.txt", 5],
+      ["manifest-line-long", "ManifestBad.txt", 6],
+      ["manifest-file-missing", "ManifestBad.txt", 9],
+      ["manifest-file-unlisted", "ManifestBad.txt", 0]
+    ] },
+    {"addon": "ManifestGood", "note": "manifest rules: near-misses only", "hits": [
+    ] },
+    {"addon": "StrayFiles", "note": "stray files, docs, fonts, pictures, hidden files", "hits": [
+      ["stray-file", "(folder)", 0],
+      ["picture-uncompressed", "art/raw.dds", 0]
+    ] },
+    {"addon": "LangCheck", "note": "a text id missing in one language", "hits": [
+      ["language-key-missing", "lang/de.lua", 0]
+    ] },
+    {"addon": "LangCheck", "rules": "my-rules.json", "note": "own rules file asks for Spanish too", "hits": [
+      ["language-key-missing", "lang/de.lua", 0],
+      ["language-key-missing", "lang/es.lua", 0]
+    ] },
+    {"addon": "SyntaxCheck", "note": "syntax error, byte order mark, tricky but valid Lua", "hits": [
+      ["lua-syntax", "Bom.lua", 1],
+      ["lua-syntax", "Broken.lua", 5]
+    ] },
+    {"addon": "UserRules", "rules": "my-rules.json", "note": "own rules: off, levels, limits, globals, skip, pattern rules", "hits": [
+      ["author-line", "UserRules.txt", 4, "should"],
+      ["no-print", "UserRules.lua", 2, "must"],
+      ["todo-left", "UserRules.lua", 4, "tidy"],
+      ["wide-line", "UserRules.lua", 6, "should"],
+      ["global-name", "UserRules.lua", 8, "must"],
+      ["color-by-hand", "UserRules.lua", 10, "tidy"],
+      ["nested-deep", "UserRules.lua", 11, "tidy"]
+    ] }
+  ]
+}

@@ -1,0 +1,1 @@
+ManifestBad.texts = { HELLO = "Hallo" }

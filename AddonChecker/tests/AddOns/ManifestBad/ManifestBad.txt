@@ -1,0 +1,10 @@
+## Title: Manifest tests
+## APIVersion: 101049 101050
+## AddOnVersion: 1.0
+## OptionalDependsOn: LibOld>=2 LibNew
+## DependsOn: LibOld>=5 LibNone
+## Description: A test addon whose description line is far too long for the game. A test addon whose description line is far too long for the game. A test addon whose description line is far too long for the game. A test addon whose description line is far too long for the game. A test addon whose des
+
+ManifestBad.lua
+Missing.lua
+lang/$(language).lua

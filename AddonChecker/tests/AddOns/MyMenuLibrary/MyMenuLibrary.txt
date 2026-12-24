@@ -1,0 +1,6 @@
+## Title: My Menu Library
+## APIVersion: 101051
+## AddOnVersion: 12
+## IsLibrary: true
+
+MyMenuLibrary.lua

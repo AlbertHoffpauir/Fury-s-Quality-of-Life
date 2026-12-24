@@ -1,0 +1,6 @@
+## Title: Missing library test
+## APIVersion: 101051
+## AddOnVersion: 1
+## DependsOn: LibNotHere>=3
+
+MissingLibrary.lua

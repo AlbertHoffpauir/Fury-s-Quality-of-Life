@@ -1,0 +1,6 @@
+## Title: Code rule test library
+## APIVersion: 101051
+## AddOnVersion: 3
+## IsLibrary: true
+
+CodeRulesLib.lua
