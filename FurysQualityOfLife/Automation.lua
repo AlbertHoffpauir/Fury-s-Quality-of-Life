@@ -39,7 +39,8 @@ end
 local function SkipLargeGroupInvite(data)
     if not QOL.SV().largeNoAsk or type(data) ~= "string" then return false end
     GroupInviteByName(data)
-    ZO_Alert(ALERT, nil, zo_strformat(GetString("SI_GROUPINVITERESPONSE", GROUP_INVITE_RESPONSE_INVITED), ZO_FormatUserFacingDisplayName(data)))
+    ZO_Alert(ALERT, nil,
+        zo_strformat(GetString("SI_GROUPINVITERESPONSE", GROUP_INVITE_RESPONSE_INVITED), ZO_FormatUserFacingDisplayName(data)))
     return true
 end
 
@@ -58,7 +59,9 @@ local function SkipRecall(data)
     if not (sv.wayshrineNoAsk and sv.wayshrineRecall) or not (data and data.nodeIndex) then return false end
     if GetRecallCooldown() ~= 0 then return false end
     local cost = GetRecallCost(data.nodeIndex)
-    if cost > GetCurrencyAmount(GetRecallCurrency(data.nodeIndex), CURRENCY_LOCATION_CHARACTER) then return false end
+    if cost > GetCurrencyAmount(GetRecallCurrency(data.nodeIndex), CURRENCY_LOCATION_CHARACTER) then
+        return false
+    end
     FastTravelToNode(data.nodeIndex)
     SCENE_MANAGER:ShowBaseScene()
     return true
@@ -307,13 +310,21 @@ local function Stop(reason)
     if not run then return end
     EVENT_MANAGER:UnregisterForUpdate(RUN_NAME)
     local text = DoneText(run.kind, run.done)
-    if #run.skipped > 0 then text = text .. " " .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_SKIPPED_DIDN_T_OPEN_LIST), table.concat(run.skipped, ", ")) end
-    if reason then text = text .. " " .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_STOPPED_REASON), reason) end
+    if #run.skipped > 0 then
+        text = text .. " " .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_SKIPPED_DIDN_T_OPEN_LIST), table.concat(run.skipped, ", "))
+    end
+    if reason then
+        text = text .. " " .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_STOPPED_REASON), reason)
+    end
     -- Auto fillet stays quiet unless something stopped it. That line follows the chat levels
     -- (important); Open all and Fillet all are answers to a click and always show.
     if run.kind == "bonus" then
         -- Bonus containers say what they opened as a normal line, a stop as important
-        if reason then QOL.Msg(text, "bonus", "imp") elseif run.done > 0 then QOL.Msg(text, "bonus", "minor") end
+        if reason then
+            QOL.Msg(text, "bonus", "imp")
+        elseif run.done > 0 then
+            QOL.Msg(text, "bonus", "minor")
+        end
     elseif not run.quiet then
         QOL.Msg(text)
     elseif reason then
@@ -362,8 +373,14 @@ local function Step()
         return
     end
     if run.readyAt and GetGameTimeMilliseconds() < run.readyAt then return end
-    if IsUnitInCombat("player") or IsUnitDead("player") then Stop(GetString(SI_FURYSQUALITYOFLIFE_YOU_ARE_IN_COMBAT)) return end
-    if GetNumBagFreeSlots(BAG_BACKPACK) <= QOL.SV().openAllSlots then Stop(GetString(SI_FURYSQUALITYOFLIFE_YOUR_BAG_IS_NEARLY_FULL)) return end
+    if IsUnitInCombat("player") or IsUnitDead("player") then
+        Stop(GetString(SI_FURYSQUALITYOFLIFE_YOU_ARE_IN_COMBAT))
+        return
+    end
+    if GetNumBagFreeSlots(BAG_BACKPACK) <= QOL.SV().openAllSlots then
+        Stop(GetString(SI_FURYSQUALITYOFLIFE_YOUR_BAG_IS_NEARLY_FULL))
+        return
+    end
     local slot = NextSlot(run.kind)
     if not slot then Stop() return end
     run.slot, run.count, run.startedAt = slot, GetSlotStackSize(BAG_BACKPACK, slot), GetGameTimeMilliseconds()
@@ -379,9 +396,13 @@ local function Start(kind, quiet)
         Stop(GetString(SI_FURYSQUALITYOFLIFE_YOU_PRESSED_THE_BUTTON_AGAIN))
         if same then return end
     end
-    if IsUnitInCombat("player") then QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_NOT_IN_COMBAT_ADDONS_CAN_ONLY)) return end
+    if IsUnitInCombat("player") then
+        QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_NOT_IN_COMBAT_ADDONS_CAN_ONLY))
+        return
+    end
     if CountWanted(kind) == 0 then
-        QOL.Msg(kind == "open" and (GetString(SI_FURYSQUALITYOFLIFE_NO_CONTAINERS_IN_YOUR_BAG)) or GetString(SI_FURYSQUALITYOFLIFE_NO_FISH_IN_YOUR_BAG))
+        QOL.Msg(kind == "open" and (GetString(SI_FURYSQUALITYOFLIFE_NO_CONTAINERS_IN_YOUR_BAG))
+            or GetString(SI_FURYSQUALITYOFLIFE_NO_FISH_IN_YOUR_BAG))
         return
     end
     run = { kind = kind, done = 0, quiet = quiet, skip = {}, skipped = {} }
@@ -401,7 +422,9 @@ local AUTO_WAIT_MS = 1000
 
 local function TryAutoFillet()
     if run then return end   -- a run is going; the next check comes after it
-    if IsUnitInCombat("player") or IsUnitDead("player") or GetInteractionType() ~= INTERACTION_NONE then return end
+    if IsUnitInCombat("player") or IsUnitDead("player") or GetInteractionType() ~= INTERACTION_NONE then
+        return
+    end
     EVENT_MANAGER:UnregisterForUpdate(AUTO_NAME)
     if GetNumBagFreeSlots(BAG_BACKPACK) <= QOL.SV().openAllSlots then return end
     if CountWanted("fillet") > 0 then Start("fillet", true) end
@@ -431,7 +454,9 @@ local bonusToldFull = false
 
 local function TryAutoBonus()
     if run then return end   -- a run is going; the next check comes after it
-    if IsUnitInCombat("player") or IsUnitDead("player") or GetInteractionType() ~= INTERACTION_NONE then return end
+    if IsUnitInCombat("player") or IsUnitDead("player") or GetInteractionType() ~= INTERACTION_NONE then
+        return
+    end
     EVENT_MANAGER:UnregisterForUpdate(BONUS_NAME)
     if CountWanted("bonus") == 0 then return end
     if GetNumBagFreeSlots(BAG_BACKPACK) <= QOL.SV().openAllSlots then
@@ -446,7 +471,9 @@ local function TryAutoBonus()
 end
 
 local function OnNewBonus(_, bagId, slot, _, _, _, stackCountChange)
-    if stackCountChange <= 0 or not CONTAINER_TYPES[GetItemType(bagId, slot)] or not IsBonus(slot) then return end
+    if stackCountChange <= 0 or not CONTAINER_TYPES[GetItemType(bagId, slot)] or not IsBonus(slot) then
+        return
+    end
     EVENT_MANAGER:UnregisterForUpdate(BONUS_NAME)
     EVENT_MANAGER:RegisterForUpdate(BONUS_NAME, AUTO_WAIT_MS, TryAutoBonus)
 end
@@ -463,7 +490,10 @@ end
 
 -- "Open them now" (settings) and the bag check when the switch turns on
 function QOL.OpenBonusNow()
-    if CountWanted("bonus") == 0 then QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_NO_BONUS_CONTAINERS_IN_YOUR_BAG)) return end
+    if CountWanted("bonus") == 0 then
+        QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_NO_BONUS_CONTAINERS_IN_YOUR_BAG))
+        return
+    end
     Start("bonus")
 end
 
@@ -507,7 +537,11 @@ local function DestroyDone()
     zo_callLater(function()
         local left = CountEventWrits()
         local text = WritText(done, SI_FURYSQUALITYOFLIFE_DESTROYED_1_EVENT_WRIT, SI_FURYSQUALITYOFLIFE_DESTROYED_N_EVENT_WRITS)
-        if left > 0 then text = text .. " " .. WritText(left, SI_FURYSQUALITYOFLIFE_STILL_IN_YOUR_BAG_1_EVENT_WRIT, SI_FURYSQUALITYOFLIFE_STILL_IN_YOUR_BAG_N_EVENT_WRITS) end
+        if left > 0 then
+            text = text .. " "
+                .. WritText(left, SI_FURYSQUALITYOFLIFE_STILL_IN_YOUR_BAG_1_EVENT_WRIT,
+                    SI_FURYSQUALITYOFLIFE_STILL_IN_YOUR_BAG_N_EVENT_WRITS)
+        end
         QOL.Msg(text)
         QOL.RefreshOpenAllButtons()
     end, 1000)
@@ -529,7 +563,10 @@ end
 
 function QOL.DestroyEventWrits()
     if destroying then return end
-    if CountEventWrits() == 0 then QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_NO_EVENT_WRITS_IN_YOUR_BAG)) return end
+    if CountEventWrits() == 0 then
+        QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_NO_EVENT_WRITS_IN_YOUR_BAG))
+        return
+    end
     destroying = { done = 0, tried = {} }
     EVENT_MANAGER:RegisterForUpdate(DESTROY_NAME, DESTROY_STEP_MS, DestroyStep)
     DestroyStep()
@@ -739,7 +776,11 @@ local function Offered(optionCount)
         elseif optionText == deconText then found.skipDecon = found.skipDecon or index
         elseif lowerText:find(launderWord, 1, true) then launder = launder or index
         elseif optionType == CHATTER_START_SHOP then
-            if fenceCaption or NamesFence(lowerText) then fenceShop = fenceShop or index else shop = shop or index end
+            if fenceCaption or NamesFence(lowerText) then
+                fenceShop = fenceShop or index
+            else
+                shop = shop or index
+            end
         end
     end
     if fenceShop or launder then

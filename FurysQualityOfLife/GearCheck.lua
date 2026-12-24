@@ -164,7 +164,9 @@ local function ArmorWeight(lines)
         return
     end
     if heavy >= 4 then
-        lines[#lines + 1] = string.format(GetString(role == LFG_ROLE_HEAL and SI_FURYSQUALITYOFLIFE_OF_7_ARMOR_PIECES_ARE_HEAVY_HEALER or SI_FURYSQUALITYOFLIFE_OF_7_ARMOR_PIECES_ARE_HEAVY_DAMAGE_DEALER), heavy)
+        lines[#lines + 1] = string.format(GetString(role == LFG_ROLE_HEAL and SI_FURYSQUALITYOFLIFE_OF_7_ARMOR_PIECES_ARE_HEAVY_HEALER
+                or SI_FURYSQUALITYOFLIFE_OF_7_ARMOR_PIECES_ARE_HEAVY_DAMAGE_DEALER),
+            heavy)
         return
     end
     local _, maxMagicka = GetUnitPower("player", COMBAT_MECHANIC_FLAGS_MAGICKA)
@@ -212,7 +214,8 @@ local function Show(lines, chatOnly, quietWhenFine)
             QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_GEAR_CHECK_LINE), line), "gearcheck", "imp")
         end
         if chatOnly then
-            QOL.Alert(#lines == 1 and (GetString(SI_FURYSQUALITYOFLIFE_GEAR_CHECK_1_THING_SEE_CHAT)) or string.format(GetString(SI_FURYSQUALITYOFLIFE_GEAR_CHECK_THINGS_SEE_CHAT), #lines), "NONE", 2500, "warn")
+            QOL.Alert(#lines == 1 and (GetString(SI_FURYSQUALITYOFLIFE_GEAR_CHECK_1_THING_SEE_CHAT))
+                or string.format(GetString(SI_FURYSQUALITYOFLIFE_GEAR_CHECK_THINGS_SEE_CHAT), #lines), "NONE", 2500, "warn")
         end
     end
 end

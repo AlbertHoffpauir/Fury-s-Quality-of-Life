@@ -55,7 +55,8 @@ local function MeticulousShort()
     local spent = GetNumPointsSpentOnChampionSkill(METICULOUS_DISASSEMBLY)
     local most = GetChampionSkillMaxPoints(METICULOUS_DISASSEMBLY)
     if spent >= most then return nil end
-    return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_STAR_IS_NOT_MAXED_POINTS), GetChampionSkillName(METICULOUS_DISASSEMBLY), tostring(spent), tostring(most))
+    return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_STAR_IS_NOT_MAXED_POINTS), GetChampionSkillName(METICULOUS_DISASSEMBLY),
+        tostring(spent), tostring(most))
 end
 
 -- Only a "craft this" step counts. The delivery step that follows is tied to the same craft, so it
@@ -149,7 +150,9 @@ end
 
 local function ExtractionMaxed(craftType)
     local extraction, max = EXTRACTION[craftType], EXTRACTION_MAX
-    if craftType == CRAFTING_TYPE_ENCHANTING then extraction, max = ENCHANT_EXTRACTION, ENCHANT_EXTRACTION.max end
+    if craftType == CRAFTING_TYPE_ENCHANTING then
+        extraction, max = ENCHANT_EXTRACTION, ENCHANT_EXTRACTION.max
+    end
     if not extraction or GetNonCombatBonus(extraction.bonus) >= max then return true end
     return false, zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_EXTRACTION_IS_NOT_MAXED), GetAbilityName(extraction.ability))
 end
@@ -275,7 +278,8 @@ local function NextBatch()
         elseif batches == 1 then
             DidNot(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_AUTO_REFINE_STOPPED_AFTER_1_BATCH_ONLY_N_FREE), tostring(free)))
         else
-            DidNot(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_AUTO_REFINE_STOPPED_AFTER_N_BATCHES_ONLY_N_FREE), tostring(batches), tostring(free)))
+            DidNot(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_AUTO_REFINE_STOPPED_AFTER_N_BATCHES_ONLY_N_FREE), tostring(batches),
+                tostring(free)))
         end
         return false
     end
@@ -352,7 +356,8 @@ local function Step()
             if batches == 1 then
                 DidNot(GetString(SI_FURYSQUALITYOFLIFE_AUTO_REFINE_STOPPED_AFTER_1_BATCH_STATION_STILL_CRAFTING))
             else
-                DidNot(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_AUTO_REFINE_STOPPED_AFTER_N_BATCHES_STATION_STILL_CRAFTING), tostring(batches)))
+                DidNot(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_AUTO_REFINE_STOPPED_AFTER_N_BATCHES_STATION_STILL_CRAFTING),
+                    tostring(batches)))
             end
         end
         busySince = nil

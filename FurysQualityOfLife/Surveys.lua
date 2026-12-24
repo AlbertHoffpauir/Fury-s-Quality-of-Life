@@ -193,7 +193,10 @@ local function WhereText(z)
     for name in pairs(z.alts) do names[#names + 1] = name end
     table.sort(names)
     for i, name in ipairs(names) do
-        if i > 2 then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_MORE), #names - 2) break end
+        if i > 2 then
+            parts[#parts + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_MORE), #names - 2)
+            break
+        end
         parts[#parts + 1] = name
     end
     return "  |c8A86B0(" .. table.concat(parts, ", ") .. ")|r"
@@ -375,7 +378,8 @@ local pendingNode = false
 local function Alert(when)
     if S.surveysAlertWhen ~= when or not spot.known or spot.left > 0 then return end
     if S.surveysAlertScreen then
-        QOL.Theme.Alert(spot.zoneLeft == 0 and (GetString(SI_FURYSQUALITYOFLIFE_LAST_SURVEY_HERE_NEXT_ZONE)) or GetString(SI_FURYSQUALITYOFLIFE_LAST_SURVEY_FOR_THIS_SPOT), "info", 3000)
+        QOL.Theme.Alert(spot.zoneLeft == 0 and (GetString(SI_FURYSQUALITYOFLIFE_LAST_SURVEY_HERE_NEXT_ZONE))
+            or GetString(SI_FURYSQUALITYOFLIFE_LAST_SURVEY_FOR_THIS_SPOT), "info", 3000)
     end
     if S.surveysAlertSound then PlaySound(SOUNDS[S.surveysSound] or SOUNDS.NEW_NOTIFICATION) end
 end
@@ -443,7 +447,8 @@ local function Listen(on)
     if on then
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, OnBagChanged)
         EVENT_MANAGER:AddFilterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_BAG_ID, BAG_BACKPACK)
-        EVENT_MANAGER:AddFilterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_INVENTORY_UPDATE_REASON, INVENTORY_UPDATE_REASON_DEFAULT)
+        EVENT_MANAGER:AddFilterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_INVENTORY_UPDATE_REASON,
+            INVENTORY_UPDATE_REASON_DEFAULT)
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_CLIENT_INTERACT_RESULT, OnInteract)
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_LOOT_RECEIVED, OnLoot)
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_CLOSE_BANK, OnBankClosed)

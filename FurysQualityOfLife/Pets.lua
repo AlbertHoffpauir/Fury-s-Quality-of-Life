@@ -90,7 +90,8 @@ local function PutAway(arrived)
             companionName = Name(companion)
         end
     end
-    Report(petName, companionName, SI_FURYSQUALITYOFLIFE_PUT_AWAY_YOUR_PET, SI_FURYSQUALITYOFLIFE_PUT_AWAY_YOUR_COMPANION, SI_FURYSQUALITYOFLIFE_PUT_AWAY_YOUR_PET_AND_COMPANION)
+    Report(petName, companionName, SI_FURYSQUALITYOFLIFE_PUT_AWAY_YOUR_PET, SI_FURYSQUALITYOFLIFE_PUT_AWAY_YOUR_COMPANION,
+        SI_FURYSQUALITYOFLIFE_PUT_AWAY_YOUR_PET_AND_COMPANION)
 end
 
 local function BringBack()
@@ -114,7 +115,8 @@ local function BringBack()
             saved.companion = nil
         end
     end
-    Report(petName, companionName, SI_FURYSQUALITYOFLIFE_BROUGHT_BACK_YOUR_PET, SI_FURYSQUALITYOFLIFE_BROUGHT_BACK_YOUR_COMPANION, SI_FURYSQUALITYOFLIFE_BROUGHT_BACK_YOUR_PET_AND_COMPANION)
+    Report(petName, companionName, SI_FURYSQUALITYOFLIFE_BROUGHT_BACK_YOUR_PET, SI_FURYSQUALITYOFLIFE_BROUGHT_BACK_YOUR_COMPANION,
+        SI_FURYSQUALITYOFLIFE_BROUGHT_BACK_YOUR_PET_AND_COMPANION)
 end
 
 -- Something is still owed: you just left, or the last place would not let one come back out.

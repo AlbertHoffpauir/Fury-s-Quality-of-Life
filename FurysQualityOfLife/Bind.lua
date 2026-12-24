@@ -91,7 +91,9 @@ local function NextBind()
     while slot and not Wanted(BAG_BACKPACK, slot) do slot = table.remove(queue, 1) end
     if not slot then
         if bound > 0 then
-            QOL.Msg(Pieces(bound, SI_FURYSQUALITYOFLIFE_BOUND_1_SET_PIECE_IN_YOUR_SET_COLLECTION, SI_FURYSQUALITYOFLIFE_BOUND_N_SET_PIECES_IN_YOUR_SET_COLLECTION), "bind", not byHand and "minor" or nil)
+            QOL.Msg(Pieces(bound, SI_FURYSQUALITYOFLIFE_BOUND_1_SET_PIECE_IN_YOUR_SET_COLLECTION,
+                    SI_FURYSQUALITYOFLIFE_BOUND_N_SET_PIECES_IN_YOUR_SET_COLLECTION),
+                "bind", not byHand and "minor" or nil)
         end
         bound = 0
         byHand = false
@@ -123,7 +125,8 @@ function QOL.BindForCollection()
     end
     local n = #slots
     QOL.Theme.Confirm(QOL.title,
-        Pieces(n, SI_FURYSQUALITYOFLIFE_BIND_1_SET_PIECE_FOR_YOUR_SET_COLLECTION, SI_FURYSQUALITYOFLIFE_BIND_N_SET_PIECES_FOR_YOUR_SET_COLLECTION),
+        Pieces(n, SI_FURYSQUALITYOFLIFE_BIND_1_SET_PIECE_FOR_YOUR_SET_COLLECTION,
+            SI_FURYSQUALITYOFLIFE_BIND_N_SET_PIECES_FOR_YOUR_SET_COLLECTION),
         GetString(SI_FURYSQUALITYOFLIFE_BIND_2), function() BindSlots(Find(), true) end)
 end
 
@@ -173,14 +176,19 @@ local function Why(bag, slot)
     if IsItemBound(bag, slot) then return "already bound" end
     if IsItemPlayerLocked(bag, slot) then return "locked" end
     if IsItemStolen(bag, slot) then return "stolen" end
-    if GetItemFunctionalQuality(bag, slot) > QOL.SV().bindQuality then return "better than your best quality to bind" end
-    if IsItemSetCollectionPieceUnlocked(GetItemLinkItemId(GetItemLink(bag, slot))) then return "already in your Set Collection" end
+    if GetItemFunctionalQuality(bag, slot) > QOL.SV().bindQuality then
+        return "better than your best quality to bind"
+    end
+    if IsItemSetCollectionPieceUnlocked(GetItemLinkItemId(GetItemLink(bag, slot))) then
+        return "already in your Set Collection"
+    end
     return "WOULD BIND"
 end
 
 function QOL.BindDebug()
     local sv = QOL.SV()
-    QOL.Msg("Bind when looted " .. (sv.bindOnLoot and "on" or "off") .. ", Bind when a vendor opens " .. (sv.bindAtVendor and "on" or "off") ..
+    QOL.Msg("Bind when looted " .. (sv.bindOnLoot and "on" or "off") .. ", Bind when a vendor opens " .. (sv.bindAtVendor and "on" or "off")
+        ..
         " (listening: " .. (vendorWatch and "yes" or "no") .. "), group loot " .. (sv.bindTradeable and "on" or "off") ..
         ", waiting binds " .. #queue .. ", interaction " .. GetInteractionType() .. ".")
     local n = 0
@@ -204,7 +212,8 @@ function QOL.RefreshBind()
     if QOL.SV().bindOnLoot then
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, OnSlotUpdate)
         EVENT_MANAGER:AddFilterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_BAG_ID, BAG_BACKPACK)
-        EVENT_MANAGER:AddFilterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_INVENTORY_UPDATE_REASON, INVENTORY_UPDATE_REASON_DEFAULT)
+        EVENT_MANAGER:AddFilterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_INVENTORY_UPDATE_REASON,
+            INVENTORY_UPDATE_REASON_DEFAULT)
         EVENT_MANAGER:AddFilterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_IS_NEW_ITEM, true)
     end
 end

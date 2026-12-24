@@ -324,7 +324,11 @@ local function TickRow(t, row, sv, nowMs, now, wave)
             seen.barWidth = barWidth
             row.bar:SetWidth(barWidth)
         end
-        if warning then PaintOnce(seen, "barColor", row.bar, T.BAD) else PaintOnce(seen, "barColor", row.bar, T[t.color]) end
+        if warning then
+            PaintOnce(seen, "barColor", row.bar, T.BAD)
+        else
+            PaintOnce(seen, "barColor", row.bar, T[t.color])
+        end
         HideOnce(seen, "trackHidden", row.track, false)
         HideOnce(seen, "barHidden", row.bar, false)
     else

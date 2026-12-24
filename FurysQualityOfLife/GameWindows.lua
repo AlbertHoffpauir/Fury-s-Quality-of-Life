@@ -215,7 +215,8 @@ function QOL.MoveGameWindows(on)
 end
 
 local function GameButtonText()
-    return QOL.SV().moveGameHidden and (GetString(SI_FURYSQUALITYOFLIFE_GAME_WINDOWS_HIDDEN)) or GetString(SI_FURYSQUALITYOFLIFE_GAME_WINDOWS_SHOWN)
+    return QOL.SV().moveGameHidden and (GetString(SI_FURYSQUALITYOFLIFE_GAME_WINDOWS_HIDDEN))
+        or GetString(SI_FURYSQUALITYOFLIFE_GAME_WINDOWS_SHOWN)
 end
 
 -- the banner's switch, once at load

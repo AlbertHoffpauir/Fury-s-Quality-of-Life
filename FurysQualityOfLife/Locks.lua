@@ -23,7 +23,8 @@ function QOL.LockWorn()
     if n == 0 then
         QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_EVERYTHING_YOU_ARE_WEARING_IS_ALREADY))
     else
-        QOL.Msg(n == 1 and GetString(SI_FURYSQUALITYOFLIFE_LOCKED_1_ITEM_YOU_ARE_WEARING) or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_LOCKED_N_ITEMS_YOU_ARE_WEARING), tostring(n)))
+        QOL.Msg(n == 1 and GetString(SI_FURYSQUALITYOFLIFE_LOCKED_1_ITEM_YOU_ARE_WEARING)
+            or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_LOCKED_N_ITEMS_YOU_ARE_WEARING), tostring(n)))
     end
 end
 
@@ -32,7 +33,8 @@ function QOL.UnlockWorn()
     if n == 0 then
         QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_NOTHING_YOU_ARE_WEARING_IS_LOCKED))
     else
-        QOL.Msg(n == 1 and GetString(SI_FURYSQUALITYOFLIFE_UNLOCKED_1_ITEM_YOU_ARE_WEARING) or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_UNLOCKED_N_ITEMS_YOU_ARE_WEARING), tostring(n)))
+        QOL.Msg(n == 1 and GetString(SI_FURYSQUALITYOFLIFE_UNLOCKED_1_ITEM_YOU_ARE_WEARING)
+            or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_UNLOCKED_N_ITEMS_YOU_ARE_WEARING), tostring(n)))
     end
 end
 

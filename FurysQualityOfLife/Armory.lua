@@ -38,10 +38,14 @@ local GAP_MS = 250         -- pause between two collectibles
 
 -- The kinds of collectibles saved: { game constant name, words }.
 local KIND_NAMES = {
-    { "COSTUME", GetString(SI_FURYSQUALITYOFLIFE_COSTUME) }, { "HAT", GetString(SI_FURYSQUALITYOFLIFE_HAT) }, { "HAIR", GetString(SI_FURYSQUALITYOFLIFE_HAIR) }, { "SKIN", GetString(SI_FURYSQUALITYOFLIFE_SKIN) },
-    { "POLYMORPH", GetString(SI_FURYSQUALITYOFLIFE_POLYMORPH) }, { "HEAD_MARKING", GetString(SI_LIBFURY_W_HEAD_MARKINGS) }, { "BODY_MARKING", GetString(SI_LIBFURY_W_BODY_MARKINGS) },
-    { "FACIAL_HAIR_HORNS", GetString(SI_LIBFURY_W_FACIAL_HAIR_OR_HORNS) }, { "FACIAL_ACCESSORY", GetString(SI_FURYSQUALITYOFLIFE_MAJOR_ADORNMENT) },
-    { "PIERCING_JEWELRY", GetString(SI_FURYSQUALITYOFLIFE_MINOR_ADORNMENT) }, { "PERSONALITY", GetString(SI_FURYSQUALITYOFLIFE_PERSONALITY) },
+    { "COSTUME", GetString(SI_FURYSQUALITYOFLIFE_COSTUME) }, { "HAT", GetString(SI_FURYSQUALITYOFLIFE_HAT) },
+        { "HAIR", GetString(SI_FURYSQUALITYOFLIFE_HAIR) }, { "SKIN", GetString(SI_FURYSQUALITYOFLIFE_SKIN) },
+    { "POLYMORPH", GetString(SI_FURYSQUALITYOFLIFE_POLYMORPH) }, { "HEAD_MARKING", GetString(SI_LIBFURY_W_HEAD_MARKINGS) },
+        { "BODY_MARKING", GetString(SI_LIBFURY_W_BODY_MARKINGS) },
+    { "FACIAL_HAIR_HORNS", GetString(SI_LIBFURY_W_FACIAL_HAIR_OR_HORNS) },
+        { "FACIAL_ACCESSORY", GetString(SI_FURYSQUALITYOFLIFE_MAJOR_ADORNMENT) },
+    { "PIERCING_JEWELRY", GetString(SI_FURYSQUALITYOFLIFE_MINOR_ADORNMENT) },
+        { "PERSONALITY", GetString(SI_FURYSQUALITYOFLIFE_PERSONALITY) },
     { "MOUNT", GetString(SI_FURYSQUALITYOFLIFE_MOUNT) }, { "VANITY_PET", GetString(SI_FURYSQUALITYOFLIFE_PET) },
 }
 local KINDS = {}
@@ -141,7 +145,9 @@ end
 
 local function BuildName(buildIndex)
     local name = GetArmoryBuildName(buildIndex)
-    if name == nil or name == "" then return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_BUILD_N), tostring(buildIndex)) end
+    if name == nil or name == "" then
+        return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_BUILD_N), tostring(buildIndex))
+    end
     return name
 end
 
@@ -197,7 +203,8 @@ local function IsWearing(buildIndex)
             if not SameSkill(saved, now) then
                 local barWords = barNumber == 1 and "front" or "back"
                 local isUltimate = slot == ACTION_BAR_ULTIMATE_SLOT_INDEX + 1
-                local where = isUltimate and barWords .. " bar ultimate" or barWords .. " bar, slot " .. (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX)
+                local where = isUltimate and barWords .. " bar ultimate" or barWords .. " bar, slot "
+                    .. (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX)
                 return false, where .. ": the build has " .. SkillWords(saved) .. ", you have " .. SkillWords(now)
             end
         end
@@ -212,7 +219,9 @@ local function IsWearing(buildIndex)
                 return false, slotWords .. ": the build's piece is worn in another slot"
             end
         elseif state == ARMORY_BUILD_EQUIP_SLOT_STATE_EMPTY then
-            if HasItemInSlot(BAG_WORN, equipSlot) then return false, slotWords .. ": empty in the build, you wear something there" end
+            if HasItemInSlot(BAG_WORN, equipSlot) then
+                return false, slotWords .. ": empty in the build, you wear something there"
+            end
         else
             return false, slotWords .. ": the build's piece is missing or out of reach"
         end
@@ -334,10 +343,14 @@ local function OnSaved(_, result, buildIndex)
         for _, id in pairs(look.styles) do
             if id ~= 0 then k = k + 1 end
         end
-        styles = k == 1 and GetString(SI_FURYSQUALITYOFLIFE_SAVED_1_SKILL_STYLE) or string.format(GetString(SI_FURYSQUALITYOFLIFE_SAVED_N_SKILL_STYLES), k)
+        styles = k == 1 and GetString(SI_FURYSQUALITYOFLIFE_SAVED_1_SKILL_STYLE)
+            or string.format(GetString(SI_FURYSQUALITYOFLIFE_SAVED_N_SKILL_STYLES), k)
     end
     QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_SAVED_YOUR_LOOK_WITH_COLLECTIBLES), BuildName(buildIndex), n,
-        look.title and (look.title ~= "" and (string.format(GetString(SI_FURYSQUALITYOFLIFE_SAVED_TITLE_NAME), look.title)) or GetString(SI_FURYSQUALITYOFLIFE_NO_TITLE)) or "",
+        look.title
+            and (look.title ~= "" and (string.format(GetString(SI_FURYSQUALITYOFLIFE_SAVED_TITLE_NAME), look.title))
+                or GetString(SI_FURYSQUALITYOFLIFE_NO_TITLE))
+            or "",
         look.role and (GetString(SI_LIBFURY_W_GROUP_ROLE_2)) or "", styles), "armory", "minor")
     if kept then
         QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_THE_GAME_HIDES_HERE_BUT_IT),
@@ -396,7 +409,8 @@ local function LookIcons(look)
         end
     end
     if look.role and ZO_GetKeyboardRoleIcon(look.role) then
-        icons[#icons + 1] = { icon = ZO_GetKeyboardRoleIcon(look.role), tip = string.format(GetString(SI_FURYSQUALITYOFLIFE_GROUP_FINDER_ROLE_NAME), GetString("SI_LFGROLE", look.role)) }
+        icons[#icons + 1] = { icon = ZO_GetKeyboardRoleIcon(look.role),
+            tip = string.format(GetString(SI_FURYSQUALITYOFLIFE_GROUP_FINDER_ROLE_NAME), GetString("SI_LFGROLE", look.role)) }
     end
     -- skill styles: one icon (the first style's own icon), its tip lists them all
     if look.styles then
@@ -535,7 +549,9 @@ RefreshEntry = function(control)
     end
     -- the title isn't drawn (it would crowd the header); it is named in every icon's tip
     local head = GetString(SI_FURYSQUALITYOFLIFE_SAVED_WITH_THIS_BUILD)
-    if look.title and look.title ~= "" then head = string.format(GetString(SI_FURYSQUALITYOFLIFE_SAVED_WITH_THIS_BUILD_TITLE_NAME), look.title) end
+    if look.title and look.title ~= "" then
+        head = string.format(GetString(SI_FURYSQUALITYOFLIFE_SAVED_WITH_THIS_BUILD_TITLE_NAME), look.title)
+    end
     local list = LookIcons(look)
     if #list == 0 then
         p.none:SetText(GetString(SI_FURYSQUALITYOFLIFE_LOOK_SAVED_NOTHING_OUT))
@@ -678,7 +694,8 @@ end
 local function RefreshSortLabel()
     if not sortLabel then return end
     sortLabel:SetHidden(not S().armorySort)
-    sortLabel:SetText(string.format(GetString(SI_FURYSQUALITYOFLIFE_SORT_ORDER), SortInfo().words) .. "  " .. zo_iconFormat("EsoUI/Art/Buttons/scrollbox_downArrow_up.dds", 16, 16))
+    sortLabel:SetText(string.format(GetString(SI_FURYSQUALITYOFLIFE_SORT_ORDER), SortInfo().words) .. "  "
+        .. zo_iconFormat("EsoUI/Art/Buttons/scrollbox_downArrow_up.dds", 16, 16))
 end
 
 local function MakeSortLabel()
@@ -829,7 +846,9 @@ local function BuildSets(buildIndex)
         local inSet = hasSet and setName and setName ~= ""
         if inSet and not counts[setName] then order[#order + 1] = setName end
         if inSet then counts[setName] = (counts[setName] or 0) + 1 end
-        if inSet and GetItemLinkDisplayQuality(link) == ITEM_DISPLAY_QUALITY_MYTHIC_OVERRIDE then mythic[setName] = true end
+        if inSet and GetItemLinkDisplayQuality(link) == ITEM_DISPLAY_QUALITY_MYTHIC_OVERRIDE then
+            mythic[setName] = true
+        end
     end
     local sets = {}
     for _, name in ipairs(order) do
@@ -1021,7 +1040,8 @@ local function Finish()
     if wantRandom ~= nil then SetRandom(wantRandom) end
     wantRandom = nil
     if putBack > 0 then
-        QOL.Msg(putBack == 1 and GetString(SI_FURYSQUALITYOFLIFE_PUT_BACK_1_COLLECTIBLE_FOR_THIS_BUILD) or string.format(GetString(SI_FURYSQUALITYOFLIFE_PUT_BACK_N_COLLECTIBLES_FOR_THIS_BUILD), putBack), "armory", "minor")
+        QOL.Msg(putBack == 1 and GetString(SI_FURYSQUALITYOFLIFE_PUT_BACK_1_COLLECTIBLE_FOR_THIS_BUILD)
+            or string.format(GetString(SI_FURYSQUALITYOFLIFE_PUT_BACK_N_COLLECTIBLES_FOR_THIS_BUILD), putBack), "armory", "minor")
     end
     putBack = 0
     -- keep listening a few seconds for a late refusal, then stop
@@ -1097,11 +1117,13 @@ NextStep = function()
         end
         if not data:IsUsable(PLAYER) then
             -- the game would refuse it ("You can't use this collectible."): skip it and say which
-            QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_SKIPPED_FOR_THIS_BUILD_THE_GAME), CollectibleWords(step.id)), "armory", "minor")
+            QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_SKIPPED_FOR_THIS_BUILD_THE_GAME), CollectibleWords(step.id)), "armory",
+                "minor")
             Later(GAP_MS)
             return
         end
-        lastDid = step.style and string.format(GetString(SI_FURYSQUALITYOFLIFE_NAME_SKILL_STYLE), CollectibleWords(step.id)) or CollectibleWords(step.id)
+        lastDid = step.style and string.format(GetString(SI_FURYSQUALITYOFLIFE_NAME_SKILL_STYLE), CollectibleWords(step.id))
+            or CollectibleWords(step.id)
         data:Use(PLAYER)
     end
     current = step
@@ -1148,7 +1170,9 @@ local function OnRestored(_, result, buildIndex)
     Watch()
     wantRandom = look.randomMount
     if look.randomMount ~= nil then SetRandom(look.randomMount) end
-    if sv.armoryTitle and look.title ~= nil and TitleName() ~= look.title then SelectTitleByName(look.title) end
+    if sv.armoryTitle and look.title ~= nil and TitleName() ~= look.title then
+        SelectTitleByName(look.title)
+    end
     if sv.armoryRole and look.role ~= nil and GetSelectedLFGRole() ~= look.role and CanUpdateSelectedLFGRole() then
         UpdateSelectedLFGRole(look.role)
     end
@@ -1176,14 +1200,19 @@ local function LookWords(look)
             parts[#parts + 1] = KindWords(kind.type) .. " " .. ZO_CachedStrFormat(SI_COLLECTIBLE_NAME_FORMATTER, GetCollectibleName(id))
         end
     end
-    if look.title and look.title ~= "" then parts[#parts + 1] = string.format(GetString(SI_FURYSQUALITYOFLIFE_TITLE_NAME), look.title) end
-    if look.role then parts[#parts + 1] = string.format(GetString(SI_FURYSQUALITYOFLIFE_ROLE_NAME), GetString("SI_LFGROLE", look.role)) end
+    if look.title and look.title ~= "" then
+        parts[#parts + 1] = string.format(GetString(SI_FURYSQUALITYOFLIFE_TITLE_NAME), look.title)
+    end
+    if look.role then
+        parts[#parts + 1] = string.format(GetString(SI_FURYSQUALITYOFLIFE_ROLE_NAME), GetString("SI_LFGROLE", look.role))
+    end
     if look.styles then
         local k = 0
         for _, id in pairs(look.styles) do
             if id ~= 0 then k = k + 1 end
         end
-        parts[#parts + 1] = k == 1 and GetString(SI_FURYSQUALITYOFLIFE_N1_SKILL_STYLE) or string.format(GetString(SI_FURYSQUALITYOFLIFE_N_SKILL_STYLES), k)
+        parts[#parts + 1] = k == 1 and GetString(SI_FURYSQUALITYOFLIFE_N1_SKILL_STYLE)
+            or string.format(GetString(SI_FURYSQUALITYOFLIFE_N_SKILL_STYLES), k)
     end
     return parts
 end
@@ -1196,7 +1225,8 @@ function QOL.ShowArmoryLooks()
         if look then
             any = true
             local parts = LookWords(look)
-            QOL.Msg(BuildName(buildIndex) .. ": " .. (#parts > 0 and table.concat(parts, ", ") or GetString(SI_FURYSQUALITYOFLIFE_NOTHING_OUT)))
+            QOL.Msg(BuildName(buildIndex) .. ": "
+                .. (#parts > 0 and table.concat(parts, ", ") or GetString(SI_FURYSQUALITYOFLIFE_NOTHING_OUT)))
         end
     end
     if not any then QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_NO_ARMORY_BUILD_OF_THIS_CHARACTER)) end
@@ -1265,7 +1295,8 @@ function QOL.ArmoryBringBack()
     end
     if not any then return end
     QOL.RefreshArmory()
-    QOL.Theme.Confirm(GetString(SI_LIBFURY_W_ARMORY_STYLE), GetString(SI_FURYSQUALITYOFLIFE_ARMORY_BACK), GetString(SI_OK), function() end, nil, "info")
+    QOL.Theme.Confirm(GetString(SI_LIBFURY_W_ARMORY_STYLE), GetString(SI_FURYSQUALITYOFLIFE_ARMORY_BACK), GetString(SI_OK), function() end,
+        nil, "info")
 end
 
 function QOL.InitArmory()

@@ -72,7 +72,9 @@ local function SharePending()
     local line = pendingShare
     pendingShare = nil
     if not line or not QOL.SV().pullShare then return end
-    if not IsUnitGrouped("player") or IsUnitInCombat("player") or CHAT_SYSTEM:IsTextEntryOpen() then return end
+    if not IsUnitGrouped("player") or IsUnitInCombat("player") or CHAT_SYSTEM:IsTextEntryOpen() then
+        return
+    end
     QOL.Theme.ChatThenGame(line, CHAT_CHANNEL_PARTY)
 end
 

@@ -89,7 +89,11 @@ local function Slash(args)
     if cmd == "on" then
         if not Invite:IsOn() then Invite:TurnOn() end
     elseif cmd == "off" then
-        if Invite:IsOn() then Invite:TurnOff() else QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_AUTO_INVITE_IS_ALREADY_OFF)) end
+        if Invite:IsOn() then
+            Invite:TurnOff()
+        else
+            QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_AUTO_INVITE_IS_ALREADY_OFF))
+        end
     else
         QOL.ToggleAutoInvite()
     end

@@ -231,7 +231,9 @@ local function SamePiece(want, have)
     if GetItemLinkItemId(want) ~= GetItemLinkItemId(have) then return false end
     if GetItemLinkFunctionalQuality(want) ~= GetItemLinkFunctionalQuality(have) then return false end
     if GetItemLinkRequiredLevel(want) ~= GetItemLinkRequiredLevel(have) then return false end
-    if GetItemLinkRequiredChampionPoints(want) ~= GetItemLinkRequiredChampionPoints(have) then return false end
+    if GetItemLinkRequiredChampionPoints(want) ~= GetItemLinkRequiredChampionPoints(have) then
+        return false
+    end
     local style = GetItemLinkItemStyle(want)
     if style ~= 0 and style ~= GetItemLinkItemStyle(have)
         and GetItemLinkFilterTypeInfo(want) ~= ITEMFILTERTYPE_JEWELRY then return false end
@@ -704,7 +706,9 @@ function ShowOrders()
     for _, order in ipairs(Orders()) do
         local row = RowData(order, shares[order])
         if order == win.picked then picked = row end
-        if sv.craftView == "all" or (sv.craftView == "done") == (order.done == true) then list[#list + 1] = row end
+        if sv.craftView == "all" or (sv.craftView == "done") == (order.done == true) then
+            list[#list + 1] = row
+        end
     end
     list = T.SearchRows(list, win.search:GetSearch(), SearchWords)
     list = T.SortRows(list, function(row) return SortValue(row, sv.craftSort) end, sv.craftDown)
@@ -718,7 +722,11 @@ end
 
 local function SortBy(key)
     local sv = QOL.SV()
-    if sv.craftSort == key then sv.craftDown = not sv.craftDown else sv.craftSort, sv.craftDown = key, false end
+    if sv.craftSort == key then
+        sv.craftDown = not sv.craftDown
+    else
+        sv.craftSort, sv.craftDown = key, false
+    end
     ShowOrders()
 end
 
@@ -786,7 +794,11 @@ local function MakeTabs(top)
     for _, key in ipairs({ "new", "orders" }) do
         local button = T.Tab(NAME .. "Tab" .. key, bar)
         button:SetHeight(32)
-        if last then button:SetAnchor(LEFT, last, RIGHT, 4, 0) else button:SetAnchor(LEFT, bar, LEFT, 0, 0) end
+        if last then
+            button:SetAnchor(LEFT, last, RIGHT, 4, 0)
+        else
+            button:SetAnchor(LEFT, bar, LEFT, 0, 0)
+        end
         button:SetHandler("OnClicked", function() ShowTab(key) end)
         last = button
         local control = WINDOW_MANAGER:CreateControl(NAME .. "Page" .. key, top, CT_CONTROL)

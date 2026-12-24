@@ -76,7 +76,8 @@ local function WarnOut(lowest, ordinary)
     warnedOut = true
     QOL.OutOfKitsAlert()
     if ordinary then
-        QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_GEAR_IN_YOUR_BAG_IS_DOWN_TO_NO_ORDINARY_KITS), tostring(lowest)), "repair", "imp")
+        QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_GEAR_IN_YOUR_BAG_IS_DOWN_TO_NO_ORDINARY_KITS), tostring(lowest)), "repair",
+            "imp")
     else
         QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_YOUR_GEAR_IS_DOWN_TO_NO_REPAIR_KITS), tostring(lowest)), "repair", "imp")
     end
@@ -123,11 +124,15 @@ local function Run()
     busyUntil = GetGameTimeMilliseconds() + BUSY_MS
     local parts = {}
     if repairedWorn == 1 then parts[#parts + 1] = GetString(SI_FURYSQUALITYOFLIFE_N1_PIECE_YOU_HAVE_ON)
-    elseif repairedWorn > 1 then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_N_PIECES_YOU_HAVE_ON), tostring(repairedWorn)) end
+    elseif repairedWorn > 1 then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_N_PIECES_YOU_HAVE_ON),
+            tostring(repairedWorn)) end
     if repairedBag == 1 then parts[#parts + 1] = GetString(SI_FURYSQUALITYOFLIFE_N1_PIECE_IN_YOUR_BAG)
-    elseif repairedBag > 1 then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_N_PIECES_IN_YOUR_BAG), tostring(repairedBag)) end
+    elseif repairedBag > 1 then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_N_PIECES_IN_YOUR_BAG),
+            tostring(repairedBag)) end
     if #parts > 0 then
-        QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_REPAIRED_WITH_REPAIR_KITS_N_KITS_LEFT), table.concat(parts, GetString(SI_LIST_AND_SEPARATOR)), tostring(CountKits(plain))), "repair", "minor")
+        QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_REPAIRED_WITH_REPAIR_KITS_N_KITS_LEFT),
+                table.concat(parts, GetString(SI_LIST_AND_SEPARATOR)), tostring(CountKits(plain))),
+            "repair", "minor")
     end
     if repairedWorn < #worn then
         -- ran out of ordinary kits part way: a Crown Repair Kit does the rest of what you wear, else say so

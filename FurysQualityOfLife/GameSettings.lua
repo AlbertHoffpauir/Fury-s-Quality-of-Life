@@ -8,8 +8,10 @@ local QOL = FurysQualityOfLife
 
 local FRAME_CVAR = "MinFrameTime.2"   -- seconds per frame: 1 / the limit
 local LANGUAGES = {
-    { "en", GetString(SI_FURYSQUALITYOFLIFE_ENGLISH) }, { "de", GetString(SI_FURYSQUALITYOFLIFE_GERMAN) }, { "fr", GetString(SI_FURYSQUALITYOFLIFE_FRENCH) }, { "es", GetString(SI_FURYSQUALITYOFLIFE_SPANISH) },
-    { "ru", GetString(SI_FURYSQUALITYOFLIFE_RUSSIAN) }, { "jp", GetString(SI_FURYSQUALITYOFLIFE_JAPANESE) }, { "zh", GetString(SI_FURYSQUALITYOFLIFE_CHINESE_SIMPLIFIED) },
+    { "en", GetString(SI_FURYSQUALITYOFLIFE_ENGLISH) }, { "de", GetString(SI_FURYSQUALITYOFLIFE_GERMAN) },
+        { "fr", GetString(SI_FURYSQUALITYOFLIFE_FRENCH) }, { "es", GetString(SI_FURYSQUALITYOFLIFE_SPANISH) },
+    { "ru", GetString(SI_FURYSQUALITYOFLIFE_RUSSIAN) }, { "jp", GetString(SI_FURYSQUALITYOFLIFE_JAPANESE) },
+        { "zh", GetString(SI_FURYSQUALITYOFLIFE_CHINESE_SIMPLIFIED) },
 }
 
 local function Bool(cvar)

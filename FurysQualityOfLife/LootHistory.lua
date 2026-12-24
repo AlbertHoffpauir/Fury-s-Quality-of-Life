@@ -81,7 +81,11 @@ end
 -- Mouse wheel: one line, Shift a page, Ctrl all the way.
 local function OnWheel(_, delta, ctrl, _, shift)
     local buffer = win.buffer
-    if shift then delta = delta * buffer:GetNumVisibleLines() elseif ctrl then delta = delta * buffer:GetNumHistoryLines() end
+    if shift then
+        delta = delta * buffer:GetNumVisibleLines()
+    elseif ctrl then
+        delta = delta * buffer:GetNumHistoryLines()
+    end
     SetScroll(win.scroll:GetValue() - delta)
 end
 
@@ -109,7 +113,8 @@ local function Place()
 end
 
 local function AskClear()
-    QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_CLEAR_LOOT_HISTORY), GetString(SI_FURYSQUALITYOFLIFE_CLEAR_EVERY_LINE_IN_FURY_S), GetString(SI_LIBFURY_W_CLEAR), function()
+    QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_CLEAR_LOOT_HISTORY), GetString(SI_FURYSQUALITYOFLIFE_CLEAR_EVERY_LINE_IN_FURY_S),
+        GetString(SI_LIBFURY_W_CLEAR), function()
         win.buffer:Clear()
         local log = Log()
         for i = 1, log.n do log[i] = nil end

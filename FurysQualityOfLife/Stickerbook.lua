@@ -96,7 +96,8 @@ local function QuestsDone()
             if poiName ~= "" then done.names[Key(poiName)] = true end
             local fixed = QUEST_PLACE[zo_strlower(zo_strformat("<<1>>", questName or ""))]
             if fixed then done.names[fixed] = true end
-            done.list[#done.list + 1] = zo_strformat("<<1>> (<<2>> / <<3>>)", questName, zoneName or "", objectiveName ~= "" and objectiveName or poiName)
+            done.list[#done.list + 1] = zo_strformat("<<1>> (<<2>> / <<3>>)", questName, zoneName or "", objectiveName ~= ""
+                and objectiveName or poiName)
         end
         questId = GetNextCompletedQuestId(questId)
     end

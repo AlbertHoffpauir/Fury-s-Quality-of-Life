@@ -155,7 +155,9 @@ local function LeftOutBecause(bag, slot)
         if sv.skipBound and IsItemBound(bag, slot) then return "bound" end
         local info = GetItemTraitInformation(bag, slot)
         if sv.skipRetraited and info == ITEM_TRAIT_INFORMATION_RETRAITED then return "retraited" end
-        if sv.skipReconstructed and info == ITEM_TRAIT_INFORMATION_RECONSTRUCTED then return "reconstructed" end
+        if sv.skipReconstructed and info == ITEM_TRAIT_INFORMATION_RECONSTRUCTED then
+            return "reconstructed"
+        end
         -- Traits to keep (nothing ticked = nothing left out, as before)
         local keep = sv.keepTraits
         if keep then
@@ -308,8 +310,12 @@ local function SelectAll(place, refill)
         -- a refill only speaks when it put something in the slot
         if added > 0 then
             local more = ""
-            if waiting > 0 then more = " " .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_N_MORE_AFTER_THESE), tostring(waiting)) end
-            QOL.Msg((added == 1 and GetString(SI_FURYSQUALITYOFLIFE_NEXT_BATCH_1_ITEM_SELECTED) or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NEXT_BATCH_N_ITEMS_SELECTED), tostring(added))) .. more)
+            if waiting > 0 then
+                more = " " .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_N_MORE_AFTER_THESE), tostring(waiting))
+            end
+            QOL.Msg((added == 1 and GetString(SI_FURYSQUALITYOFLIFE_NEXT_BATCH_1_ITEM_SELECTED)
+                    or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NEXT_BATCH_N_ITEMS_SELECTED), tostring(added)))
+                .. more)
             ListLinks(links)
         end
         return added
@@ -327,9 +333,11 @@ local function SelectAll(place, refill)
     local text = GetString(SI_FURYSQUALITYOFLIFE_NOTHING_NEW_SELECTED)
     if added > 0 then
         if place.refine then
-            text = added == 1 and GetString(SI_FURYSQUALITYOFLIFE_SELECTED_1_KIND_OF_RAW_MATERIAL) or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_SELECTED_N_KINDS_OF_RAW_MATERIAL), tostring(added))
+            text = added == 1 and GetString(SI_FURYSQUALITYOFLIFE_SELECTED_1_KIND_OF_RAW_MATERIAL)
+                or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_SELECTED_N_KINDS_OF_RAW_MATERIAL), tostring(added))
         else
-            text = added == 1 and GetString(SI_FURYSQUALITYOFLIFE_SELECTED_1_ITEM) or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_SELECTED_N_ITEMS), tostring(added))
+            text = added == 1 and GetString(SI_FURYSQUALITYOFLIFE_SELECTED_1_ITEM)
+                or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_SELECTED_N_ITEMS), tostring(added))
         end
     end
     if leftTotal > 0 then
@@ -338,7 +346,9 @@ local function SelectAll(place, refill)
     if waiting > 0 then
         -- one whole sentence per case: refine, keep the slot filled, or select again
         local ids = place.refine and { SI_FURYSQUALITYOFLIFE_N1_MORE_IS_WAITING_REFINE, SI_FURYSQUALITYOFLIFE_N_MORE_ARE_WAITING_REFINE }
-            or QOL.SV().keepFilled and { SI_FURYSQUALITYOFLIFE_N1_MORE_IS_WAITING_NEXT_BATCH_FOLLOWS, SI_FURYSQUALITYOFLIFE_N_MORE_ARE_WAITING_NEXT_BATCH_FOLLOWS }
+            or QOL.SV().keepFilled
+                and { SI_FURYSQUALITYOFLIFE_N1_MORE_IS_WAITING_NEXT_BATCH_FOLLOWS,
+                    SI_FURYSQUALITYOFLIFE_N_MORE_ARE_WAITING_NEXT_BATCH_FOLLOWS }
             or { SI_FURYSQUALITYOFLIFE_N1_MORE_IS_WAITING_SELECT_ALL_AGAIN, SI_FURYSQUALITYOFLIFE_N_MORE_ARE_WAITING_SELECT_ALL_AGAIN }
         if waiting == 1 then
             text = text .. " " .. zo_strformat(GetString(ids[1]), tostring(MAX_ITEM_SLOTS_PER_DECONSTRUCTION))
@@ -384,16 +394,21 @@ local NONE_TIP = GetString(SI_FURYSQUALITYOFLIFE_TAKES_EVERY_ITEM_OUT_OF_THE)
 
 local function TipText()
     local sv = QOL.SV()
-    local skips = { GetString(SI_FURYSQUALITYOFLIFE_ITEMS_YOU_LOCKED), GetString(SI_FURYSQUALITYOFLIFE_ITEMS_YOUR_ITEM_SAVER_ADDON_PROTECTS) }
+    local skips = { GetString(SI_FURYSQUALITYOFLIFE_ITEMS_YOU_LOCKED),
+        GetString(SI_FURYSQUALITYOFLIFE_ITEMS_YOUR_ITEM_SAVER_ADDON_PROTECTS) }
     if not sv.takeSets then
         skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_SET_ITEMS)
     elseif not sv.takeUncollected then
         skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_SET_PIECES_YOU_HAVE_NOT_COLLECTED)
     end
-    if not sv.takeResearch then skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_GEAR_WITH_A_TRAIT_YOU_CAN) end
+    if not sv.takeResearch then
+        skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_GEAR_WITH_A_TRAIT_YOU_CAN)
+    end
     if not sv.takeCrafted then skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_CRAFTED_GEAR) end
     if not sv.takeArmory then skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_GEAR_IN_AN_ARMORY_BUILD) end
-    if sv.skipTradeable then skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_GEAR_YOU_CAN_STILL_TRADE_WITH) end
+    if sv.skipTradeable then
+        skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_GEAR_YOU_CAN_STILL_TRADE_WITH)
+    end
     if sv.skipBound then skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_BOUND_GEAR) end
     if sv.skipRetraited then skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_RETRAITED_GEAR) end
     if sv.skipReconstructed then skips[#skips + 1] = GetString(SI_FURYSQUALITYOFLIFE_RECONSTRUCTED_GEAR) end
@@ -401,15 +416,19 @@ local function TipText()
     for _, key in ipairs(QOL.TraitKeys()) do
         if sv.keepTraits and sv.keepTraits[key] then kept[#kept + 1] = TraitName(key) end
     end
-    if #kept > 0 then skips[#skips + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_GEAR_WITH_A_TRAIT_YOU_KEEP_LIST), table.concat(kept, ", ")) end
-    local kinds = { { "gear", SI_FURYSQUALITYOFLIFE_ARMOR_AND_WEAPONS_BETTER_THAN_QUALITY }, { "jewelry", SI_FURYSQUALITYOFLIFE_JEWELRY_BETTER_THAN_QUALITY }, { "glyph", SI_FURYSQUALITYOFLIFE_GLYPHS_BETTER_THAN_QUALITY } }
+    if #kept > 0 then
+        skips[#skips + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_GEAR_WITH_A_TRAIT_YOU_KEEP_LIST), table.concat(kept, ", "))
+    end
+    local kinds = { { "gear", SI_FURYSQUALITYOFLIFE_ARMOR_AND_WEAPONS_BETTER_THAN_QUALITY },
+        { "jewelry", SI_FURYSQUALITYOFLIFE_JEWELRY_BETTER_THAN_QUALITY }, { "glyph", SI_FURYSQUALITYOFLIFE_GLYPHS_BETTER_THAN_QUALITY } }
     for _, k in ipairs(kinds) do
         local best = QOL.BestQuality(k[1])
         if best < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then
             skips[#skips + 1] = zo_strformat(GetString(k[2]), QUALITY_NAMES[best])
         end
     end
-    local id = sv.keepFilled and SI_FURYSQUALITYOFLIFE_PUTS_EVERY_ITEM_INTO_THE_SLOT_KEEP_FILLED or SI_FURYSQUALITYOFLIFE_PUTS_EVERY_ITEM_INTO_THE_SLOT_LEAVES_OUT
+    local id = sv.keepFilled and SI_FURYSQUALITYOFLIFE_PUTS_EVERY_ITEM_INTO_THE_SLOT_KEEP_FILLED
+        or SI_FURYSQUALITYOFLIFE_PUTS_EVERY_ITEM_INTO_THE_SLOT_LEAVES_OUT
     return zo_strformat(GetString(id), tostring(MAX_ITEM_SLOTS_PER_DECONSTRUCTION), table.concat(skips, ", "))
 end
 

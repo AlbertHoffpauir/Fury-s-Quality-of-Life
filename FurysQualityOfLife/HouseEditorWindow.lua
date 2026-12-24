@@ -205,15 +205,22 @@ local function NudgePad(prefix, parent, y, getList, group)
     pad.turn = T.DropDown(prefix .. "Turn", parent)
     PaintSteps(pad)
     Row(parent, 0, y, head, pad.step, pad.turn)
-    local left = Btn(prefix .. "Left", parent, G(SI_FURYSQUALITYOFLIFE_HE_LEFT), G(SI_FURYSQUALITYOFLIFE_HE_LEFT_TIP), function() Go(-1, 0, 0, 0) end)
-    local right = Btn(prefix .. "Right", parent, G(SI_FURYSQUALITYOFLIFE_HE_RIGHT), G(SI_FURYSQUALITYOFLIFE_HE_RIGHT_TIP), function() Go(1, 0, 0, 0) end)
-    local away = Btn(prefix .. "Away", parent, G(SI_FURYSQUALITYOFLIFE_HE_AWAY), G(SI_FURYSQUALITYOFLIFE_HE_AWAY_TIP), function() Go(0, 1, 0, 0) end)
-    local near = Btn(prefix .. "Near", parent, G(SI_FURYSQUALITYOFLIFE_HE_NEAR), G(SI_FURYSQUALITYOFLIFE_HE_NEAR_TIP), function() Go(0, -1, 0, 0) end)
+    local left = Btn(prefix .. "Left", parent, G(SI_FURYSQUALITYOFLIFE_HE_LEFT), G(SI_FURYSQUALITYOFLIFE_HE_LEFT_TIP),
+        function() Go(-1, 0, 0, 0) end)
+    local right = Btn(prefix .. "Right", parent, G(SI_FURYSQUALITYOFLIFE_HE_RIGHT), G(SI_FURYSQUALITYOFLIFE_HE_RIGHT_TIP),
+        function() Go(1, 0, 0, 0) end)
+    local away = Btn(prefix .. "Away", parent, G(SI_FURYSQUALITYOFLIFE_HE_AWAY), G(SI_FURYSQUALITYOFLIFE_HE_AWAY_TIP),
+        function() Go(0, 1, 0, 0) end)
+    local near = Btn(prefix .. "Near", parent, G(SI_FURYSQUALITYOFLIFE_HE_NEAR), G(SI_FURYSQUALITYOFLIFE_HE_NEAR_TIP),
+        function() Go(0, -1, 0, 0) end)
     local up = Btn(prefix .. "Up", parent, G(SI_FURYSQUALITYOFLIFE_HE_UP), G(SI_FURYSQUALITYOFLIFE_HE_UP_TIP), function() Go(0, 0, 1, 0) end)
-    local down = Btn(prefix .. "Down", parent, G(SI_FURYSQUALITYOFLIFE_HE_DOWN), G(SI_FURYSQUALITYOFLIFE_HE_DOWN_TIP), function() Go(0, 0, -1, 0) end)
+    local down = Btn(prefix .. "Down", parent, G(SI_FURYSQUALITYOFLIFE_HE_DOWN), G(SI_FURYSQUALITYOFLIFE_HE_DOWN_TIP),
+        function() Go(0, 0, -1, 0) end)
     Row(parent, 0, y + 38, left, right, away, near, up, down)
-    local turnLeft = Btn(prefix .. "TurnL", parent, G(SI_FURYSQUALITYOFLIFE_HE_TURN_LEFT), G(SI_FURYSQUALITYOFLIFE_HE_TURN_LEFT_TIP), function() Go(0, 0, 0, 1) end)
-    local turnRight = Btn(prefix .. "TurnR", parent, G(SI_FURYSQUALITYOFLIFE_HE_TURN_RIGHT), G(SI_FURYSQUALITYOFLIFE_HE_TURN_RIGHT_TIP), function() Go(0, 0, 0, -1) end)
+    local turnLeft = Btn(prefix .. "TurnL", parent, G(SI_FURYSQUALITYOFLIFE_HE_TURN_LEFT), G(SI_FURYSQUALITYOFLIFE_HE_TURN_LEFT_TIP),
+        function() Go(0, 0, 0, 1) end)
+    local turnRight = Btn(prefix .. "TurnR", parent, G(SI_FURYSQUALITYOFLIFE_HE_TURN_RIGHT), G(SI_FURYSQUALITYOFLIFE_HE_TURN_RIGHT_TIP),
+        function() Go(0, 0, 0, -1) end)
     Row(parent, 0, y + 74, turnLeft, turnRight)
     return pad
 end
@@ -481,17 +488,20 @@ local PATTERN_SAYS = {
 }
 
 local function ShapeChoices()
-    return { { id = "square", label = G(SI_FURYSQUALITYOFLIFE_HE_SQUARE) }, { id = "rectangle", label = G(SI_FURYSQUALITYOFLIFE_HE_RECTANGLE) },
+    return { { id = "square", label = G(SI_FURYSQUALITYOFLIFE_HE_SQUARE) },
+        { id = "rectangle", label = G(SI_FURYSQUALITYOFLIFE_HE_RECTANGLE) },
         { id = "round", label = G(SI_FURYSQUALITYOFLIFE_HE_ROUND) }, { id = "octagon", label = G(SI_FURYSQUALITYOFLIFE_HE_OCTAGON) } }
 end
 
 local function OrderChoices()
-    return { { id = "picked", label = G(SI_FURYSQUALITYOFLIFE_HE_ORDER_PICKED) }, { id = "az", label = G(SI_FURYSQUALITYOFLIFE_HE_ORDER_AZ) },
+    return { { id = "picked", label = G(SI_FURYSQUALITYOFLIFE_HE_ORDER_PICKED) },
+        { id = "az", label = G(SI_FURYSQUALITYOFLIFE_HE_ORDER_AZ) },
         { id = "shuffle", label = G(SI_FURYSQUALITYOFLIFE_HE_ORDER_SHUFFLE) } }
 end
 
 local function PlaceChoices()
-    return { { id = "front", label = G(SI_FURYSQUALITYOFLIFE_HE_PLACE_FRONT) }, { id = "here", label = G(SI_FURYSQUALITYOFLIFE_HE_PLACE_HERE) } }
+    return { { id = "front", label = G(SI_FURYSQUALITYOFLIFE_HE_PLACE_FRONT) },
+        { id = "here", label = G(SI_FURYSQUALITYOFLIFE_HE_PLACE_HERE) } }
 end
 
 -- The kind of furnishing picked for "from my bags" (nil when none), and how many to place.
@@ -875,10 +885,18 @@ local function MakeBackupsTab(tab)
         local plan = HE.RestorePlan(b.entry, S().heRestoreBags ~= false)
         local lines = { zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_RESTORE_ASK), BackupText(b)), "",
             zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_R_BACK), plan.back) }
-        if plan.again > 0 then lines[#lines + 1] = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_R_AGAIN), plan.again) end
-        if plan.fromBags > 0 then lines[#lines + 1] = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_R_BAGS), plan.fromBags) end
-        if plan.lost > 0 then lines[#lines + 1] = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_R_SKIPPED), plan.lost) end
-        if plan.lostNames ~= "" then lines[#lines + 1] = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_R_NOWHERE), plan.lostNames) end
+        if plan.again > 0 then
+            lines[#lines + 1] = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_R_AGAIN), plan.again)
+        end
+        if plan.fromBags > 0 then
+            lines[#lines + 1] = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_R_BAGS), plan.fromBags)
+        end
+        if plan.lost > 0 then
+            lines[#lines + 1] = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_R_SKIPPED), plan.lost)
+        end
+        if plan.lostNames ~= "" then
+            lines[#lines + 1] = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_R_NOWHERE), plan.lostNames)
+        end
         T.Confirm(G(SI_FURYSQUALITYOFLIFE_HE_RESTORE), table.concat(lines, "\n"),
             G(SI_FURYSQUALITYOFLIFE_HE_RESTORE), function() Start(plan.moves, true) end)
     end)
@@ -1044,7 +1062,11 @@ local function Make()
         local button = T.Tab(NAME .. "Tab" .. key, bar)
         button:SetText(G(TAB_NAMES[key]))
         button:SetDimensions(button:GetLabelControl():GetTextWidth() + 28, 32)
-        if last then button:SetAnchor(LEFT, last, RIGHT, 4, 0) else button:SetAnchor(LEFT, bar, LEFT, 0, 0) end
+        if last then
+            button:SetAnchor(LEFT, last, RIGHT, 4, 0)
+        else
+            button:SetAnchor(LEFT, bar, LEFT, 0, 0)
+        end
         button:SetHandler("OnClicked", function() ShowTab(key) end)
         last = button
         local control = WINDOW_MANAGER:CreateControl(NAME .. "Page" .. key, top, CT_CONTROL)
@@ -1153,7 +1175,8 @@ MakeStrip = function()
     strip.status:SetMaxLineCount(1)
     strip.Fill = function()
         T.SetDrop(strip.what, { prefix = G(SI_FURYSQUALITYOFLIFE_HE_MOVES) .. " ",
-            choices = { { id = false, label = G(SI_FURYSQUALITYOFLIFE_HE_MOVES_ITEM) }, { id = true, label = G(SI_FURYSQUALITYOFLIFE_HE_MOVES_GROUP) } },
+            choices = { { id = false, label = G(SI_FURYSQUALITYOFLIFE_HE_MOVES_ITEM) },
+                { id = true, label = G(SI_FURYSQUALITYOFLIFE_HE_MOVES_GROUP) } },
             value = NudgeGroup(), tip = G(SI_FURYSQUALITYOFLIFE_HE_MOVES_TIP),
             onPick = function(v) S().heStripGroup = v; strip.Fill() end })
     end

@@ -220,7 +220,9 @@ end
 
 -- Shared damage and healing (LibGroupCombatStats)
 local function OnDps(unitTag, data)
-    if not fight or not unitTag or not data or data.dmgType == LibGroupCombatStats.DAMAGE_UNKNOWN then return end
+    if not fight or not unitTag or not data or data.dmgType == LibGroupCombatStats.DAMAGE_UNKNOWN then
+        return
+    end
     local key = KeyOf(unitTag)
     local entry = { dps = data.dps * 1000 }
     if data.dmgType == LibGroupCombatStats.DAMAGE_BOSS then entry.bossDps = data.dmg * 100 end
@@ -262,11 +264,14 @@ local function ListenFight(on)
         local out, pet, inc = NAME .. "Out" .. result, NAME .. "Pet" .. result, NAME .. "In" .. result
         if on then
             EVENT_MANAGER:RegisterForEvent(out, EVENT_COMBAT_EVENT, OnOutgoing)
-            EVENT_MANAGER:AddFilterForEvent(out, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result, REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER, REGISTER_FILTER_IS_ERROR, false)
+            EVENT_MANAGER:AddFilterForEvent(out, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result,
+                REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER, REGISTER_FILTER_IS_ERROR, false)
             EVENT_MANAGER:RegisterForEvent(pet, EVENT_COMBAT_EVENT, OnOutgoing)
-            EVENT_MANAGER:AddFilterForEvent(pet, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result, REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER_PET, REGISTER_FILTER_IS_ERROR, false)
+            EVENT_MANAGER:AddFilterForEvent(pet, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result,
+                REGISTER_FILTER_SOURCE_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER_PET, REGISTER_FILTER_IS_ERROR, false)
             EVENT_MANAGER:RegisterForEvent(inc, EVENT_COMBAT_EVENT, OnIncoming)
-            EVENT_MANAGER:AddFilterForEvent(inc, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result, REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER, REGISTER_FILTER_IS_ERROR, false)
+            EVENT_MANAGER:AddFilterForEvent(inc, EVENT_COMBAT_EVENT, REGISTER_FILTER_COMBAT_RESULT, result,
+                REGISTER_FILTER_TARGET_COMBAT_UNIT_TYPE, COMBAT_UNIT_TYPE_PLAYER, REGISTER_FILTER_IS_ERROR, false)
         else
             EVENT_MANAGER:UnregisterForEvent(out, EVENT_COMBAT_EVENT)
             EVENT_MANAGER:UnregisterForEvent(pet, EVENT_COMBAT_EVENT)
@@ -275,7 +280,8 @@ local function ListenFight(on)
     end
     if on then
         EVENT_MANAGER:RegisterForEvent(boss, EVENT_POWER_UPDATE, OnBossHealth)
-        EVENT_MANAGER:AddFilterForEvent(boss, EVENT_POWER_UPDATE, REGISTER_FILTER_UNIT_TAG_PREFIX, "boss", REGISTER_FILTER_POWER_TYPE, COMBAT_MECHANIC_FLAGS_HEALTH)
+        EVENT_MANAGER:AddFilterForEvent(boss, EVENT_POWER_UPDATE, REGISTER_FILTER_UNIT_TAG_PREFIX, "boss", REGISTER_FILTER_POWER_TYPE,
+            COMBAT_MECHANIC_FLAGS_HEALTH)
     else
         EVENT_MANAGER:UnregisterForEvent(boss, EVENT_POWER_UPDATE)
     end
@@ -505,7 +511,9 @@ end
 
 local function RunTitle(r)
     local parts = {}
-    if r.diff and r.diff ~= DUNGEON_DIFFICULTY_NONE then parts[#parts + 1] = GetString("SI_DUNGEONDIFFICULTY", r.diff) end
+    if r.diff and r.diff ~= DUNGEON_DIFFICULTY_NONE then
+        parts[#parts + 1] = GetString("SI_DUNGEONDIFFICULTY", r.diff)
+    end
     parts[#parts + 1] = r.zone or ""
     return table.concat(parts, " ") .. " · " .. QOL.Theme.DateTime(r.started)
 end
@@ -594,7 +602,9 @@ local function Build(r)
     Add(left, { S_(SI_FURYSQUALITYOFLIFE_RUN_YOUR_NUMBERS) })
     Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_DAMAGE_DONE), QOL.Theme.Short(me.dmg)) }, "sub")
     if me.big > 0 then
-        Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_BIGGEST_HIT), QOL.Theme.Num(me.big), zo_strformat(SI_ABILITY_NAME, me.bigName)) }, "sub")
+        Add(left,
+            { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_BIGGEST_HIT), QOL.Theme.Num(me.big), zo_strformat(SI_ABILITY_NAME, me.bigName)) },
+            "sub")
     end
     if me.hits > 0 then
         Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_CRITS), Pct(me.crits * 100 / me.hits)) }, "sub")
@@ -602,7 +612,9 @@ local function Build(r)
     Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_TAKEN), QOL.Theme.Short(me.taken),
                 me.takenHits > 0 and Pct(me.blocked * 100 / me.takenHits) or Pct(0)) }, "sub")
     Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_TIME_DEAD), Clock(me.deadMs)) }, "sub")
-    if r.xp > 0 then Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_XP), QOL.Theme.Num(r.xp)) }, "sub") end
+    if r.xp > 0 then
+        Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_XP), QOL.Theme.Num(r.xp)) }, "sub")
+    end
     if r.cp > 0 then Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_CP), r.cp) }, "sub") end
 
     -- boss fights
@@ -665,8 +677,12 @@ local function Strip(r)
         zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_RUN_FIGHT_TIME), Clock(r.fightMs)),
         zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_RUN_DEATHS), deaths),
     }
-    if members > 1 then cells[#cells + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_RUN_SHARING), shared, members) end
-    if r.score then cells[#cells + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_RUN_SCORE), QOL.Theme.Num(r.score)) end
+    if members > 1 then
+        cells[#cells + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_RUN_SHARING), shared, members)
+    end
+    if r.score then
+        cells[#cells + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_RUN_SCORE), QOL.Theme.Num(r.score))
+    end
     if r.vitalityMax and r.vitalityMax > 0 then
         cells[#cells + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_RUN_VITALITY), r.vitality or 0, r.vitalityMax)
     end
@@ -773,7 +789,8 @@ local function FillRight(rows)
             EndPiece()
             local button = win.open[count]
             if not button then
-                button = T.Button(NAME .. "Open" .. count, child, row.cells[1], OpenReport, GetString(SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT_TIP))
+                button = T.Button(NAME .. "Open" .. count, child, row.cells[1], OpenReport,
+                    GetString(SI_FURYSQUALITYOFLIFE_RUN_OPEN_FIGHT_TIP))
                 T.FitButton(button)
                 button:SetAnchor(TOPLEFT, win.right[count], BOTTOMLEFT, BUTTON_IN, BUTTON_GAP)
                 win.open[count] = button

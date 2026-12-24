@@ -109,7 +109,9 @@ local function Picker(categoryType, title, noneIcon, noneText)
         ClearMenu()
         for _, item in ipairs(list) do
             local label = zo_iconTextFormat(GetCollectibleIcon(item.id), 24, 24, item.name)
-            if item.id == out then label = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NAME_SEND_AWAY), label) end
+            if item.id == out then
+                label = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NAME_SEND_AWAY), label)
+            end
             AddMenuItem(label, function() UseCollectible(item.id, PLAYER); BackToGame() end)
         end
         ShowMenu(control)
@@ -137,7 +139,8 @@ local function OwnedOfKind(kind)
     return nil
 end
 
-local ASSISTANT = Picker(COLLECTIBLE_CATEGORY_TYPE_ASSISTANT, GetString(SI_FURYSQUALITYOFLIFE_ASSISTANT), "/esoui/art/icons/mapkey/mapkey_bank.dds",
+local ASSISTANT = Picker(COLLECTIBLE_CATEGORY_TYPE_ASSISTANT, GetString(SI_FURYSQUALITYOFLIFE_ASSISTANT),
+    "/esoui/art/icons/mapkey/mapkey_bank.dds",
     GetString(SI_FURYSQUALITYOFLIFE_YOU_DON_T_OWN_AN_ASSISTANT))
 
 -- The menu: one line per kind you own, then any owned assistant that is in none of the kinds.
@@ -158,7 +161,9 @@ function ASSISTANT.Click(_, control)
     ClearMenu()
     for _, line in ipairs(lines) do
         local label = zo_iconTextFormat(GetCollectibleIcon(line.id), 24, 24, line.name)
-        if line.id == out then label = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NAME_SEND_AWAY), label) end
+        if line.id == out then
+            label = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NAME_SEND_AWAY), label)
+        end
         AddMenuItem(label, function() UseCollectible(line.id, PLAYER); BackToGame() end)
     end
     ShowMenu(control)
@@ -171,7 +176,8 @@ end
 
 -- The journal's companion icon (two figures) when none is out; the old one was the companion window's
 -- Character tab icon, a bag.
-local COMPANION = Picker(COLLECTIBLE_CATEGORY_TYPE_COMPANION, GetString(SI_COLLECTIBLECATEGORYTYPE27), "EsoUI/Art/Journal/journal_Quest_Companion.dds",
+local COMPANION = Picker(COLLECTIBLE_CATEGORY_TYPE_COMPANION, GetString(SI_COLLECTIBLECATEGORYTYPE27),
+    "EsoUI/Art/Journal/journal_Quest_Companion.dds",
     GetString(SI_FURYSQUALITYOFLIFE_YOU_DON_T_HAVE_A_COMPANION))
 
 -- Tools button: the tools you own from the game's Collections > Tools page (Antiquarian's Eye and the
@@ -205,7 +211,9 @@ end
 
 local function ToolsTip()
     local text = Bold(GetString(SI_HOTBARCATEGORY14))
-    if #OwnedTools() == 0 then return text .. GetString(SI_FURYSQUALITYOFLIFE_YOUR_TOOLS_FROM_COLLECTIONS_NONE_YET) end
+    if #OwnedTools() == 0 then
+        return text .. GetString(SI_FURYSQUALITYOFLIFE_YOUR_TOOLS_FROM_COLLECTIONS_NONE_YET)
+    end
     return text .. GetString(SI_FURYSQUALITYOFLIFE_YOUR_TOOLS_FROM_COLLECTIONS_CLICK_TO_PICK)
 end
 
@@ -355,7 +363,9 @@ local function HookEmotes()
     emoteHooked = true
     -- Our menu: right-click a favorite takes it off, then the menu opens again so you see it go.
     SecurePostHook(_G, "ZO_Menu_ClickItem", function(control, button)
-        if button ~= MOUSE_BUTTON_INDEX_RIGHT or not emotesControl or ZO_Menu.owner ~= emotesControl then return end
+        if button ~= MOUSE_BUTTON_INDEX_RIGHT or not emotesControl or ZO_Menu.owner ~= emotesControl then
+            return
+        end
         local emoteId = emoteMenuLines[control.menuIndex]
         if not emoteId then return end
         Favs()[emoteId] = nil
@@ -366,7 +376,8 @@ local function HookEmotes()
         if button ~= MOUSE_BUTTON_INDEX_RIGHT or not upInside or not QOL.SV().panelOn then return end
         local data = control and control.data
         if not (data and data.emoteId) then return end
-        local label = Favs()[data.emoteId] and (GetString(SI_FURYSQUALITYOFLIFE_REMOVE_FROM_SIDE_PANEL_FAVORITES)) or GetString(SI_FURYSQUALITYOFLIFE_ADD_TO_SIDE_PANEL_FAVORITES)
+        local label = Favs()[data.emoteId] and (GetString(SI_FURYSQUALITYOFLIFE_REMOVE_FROM_SIDE_PANEL_FAVORITES))
+            or GetString(SI_FURYSQUALITYOFLIFE_ADD_TO_SIDE_PANEL_FAVORITES)
         AddMenuItem(label, function() ToggleFav(data.emoteId) end)
         ShowMenu(control)
     end)
@@ -396,7 +407,8 @@ end
 
 local function HouseTip()
     local all, on, total = AllOn()
-    local text = Bold(GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS)) .. "\n" .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON), on, total)
+    local text = Bold(GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS)) .. "\n"
+        .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON), on, total)
     if total == 0 then return text end
     if all then return text .. "\n" .. GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_OFF) end
     return text .. "\n" .. GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON)
@@ -418,8 +430,11 @@ local function PaintRole(entry)
 end
 
 local function RoleTip()
-    local text = Bold(GetString(SI_FURYSQUALITYOFLIFE_GROUP_FINDER_ROLE_2)) .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NOW_ROLE_CLICK_TO_PICK_ANOTHER), GetString("SI_LFGROLE", GetSelectedLFGRole()))
-    if not CanUpdateSelectedLFGRole() then text = text .. GetString(SI_FURYSQUALITYOFLIFE_IT_CAN_T_BE_CHANGED_RIGHT) end
+    local text = Bold(GetString(SI_FURYSQUALITYOFLIFE_GROUP_FINDER_ROLE_2))
+        .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NOW_ROLE_CLICK_TO_PICK_ANOTHER), GetString("SI_LFGROLE", GetSelectedLFGRole()))
+    if not CanUpdateSelectedLFGRole() then
+        text = text .. GetString(SI_FURYSQUALITYOFLIFE_IT_CAN_T_BE_CHANGED_RIGHT)
+    end
     return text
 end
 
@@ -456,7 +471,8 @@ end
 local function DifficultyTip()
     local now = IsVeteran() and (GetString(SI_DUNGEONDIFFICULTY2)) or GetString(SI_DUNGEONDIFFICULTY1)
     local other = IsVeteran() and (GetString(SI_DUNGEONDIFFICULTY1)) or GetString(SI_DUNGEONDIFFICULTY2)
-    local text = Bold(GetString(SI_FURYSQUALITYOFLIFE_DUNGEON_DIFFICULTY)) .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NOW_DIFFICULTY_CLICK_FOR_OTHER), now, other)
+    local text = Bold(GetString(SI_FURYSQUALITYOFLIFE_DUNGEON_DIFFICULTY))
+        .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NOW_DIFFICULTY_CLICK_FOR_OTHER), now, other)
     if not CanUnitGainChampionPoints("player") then
         text = text .. GetString(SI_FURYSQUALITYOFLIFE_VETERAN_NEEDS_LEVEL_50)
     elseif not CanPlayerChangeGroupDifficulty() then

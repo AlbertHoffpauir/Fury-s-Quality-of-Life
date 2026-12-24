@@ -8,7 +8,8 @@ local WATERS = {
     { id = "foul", name = GetString(SI_FURYSQUALITYOFLIFE_FOUL), holes = { "foul", "oily" }, baits = { "crawlers", "fish roe" } },
     { id = "river", name = GetString(SI_FURYSQUALITYOFLIFE_RIVER), holes = { "river" }, baits = { "insect parts", "shad" } },
     { id = "lake", name = GetString(SI_FURYSQUALITYOFLIFE_LAKE), holes = { "lake" }, baits = { "guts", "minnow" } },
-    { id = "salt", name = GetString(SI_FURYSQUALITYOFLIFE_SALT), holes = { "saltwater", "salt water", "ocean" }, baits = { "worms", "chub" } },
+    { id = "salt", name = GetString(SI_FURYSQUALITYOFLIFE_SALT), holes = { "saltwater", "salt water", "ocean" },
+        baits = { "worms", "chub" } },
     -- The New Life Festival holes in Shadowfen take any bait, so Simple Bait is used to save the good
     -- bait; without it, the bait you have the most of.
     { id = "newlife", name = GetString(SI_FURYSQUALITYOFLIFE_NEW_LIFE), holes = { "new life" }, baits = {}, anyBait = true },
@@ -73,10 +74,12 @@ local function ChooseBait(holeName)
     if not water then
         local index, name, count = BestBait(UNKNOWN_WATER)
         if not index then
-            TellOnce("hole:" .. holeName, zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_I_DON_T_KNOW_WHICH_BAIT_FITS_NO_SIMPLE_BAIT), holeName))
+            TellOnce("hole:" .. holeName,
+                zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_I_DON_T_KNOW_WHICH_BAIT_FITS_NO_SIMPLE_BAIT), holeName))
         elseif GetFishingLure() ~= index then
             SetFishingLure(index)
-            QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_I_DON_T_KNOW_THE_WATER_BAIT_SET_TO), holeName, name, tostring(count)), "fishing", "minor")
+            QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_I_DON_T_KNOW_THE_WATER_BAIT_SET_TO), holeName, name, tostring(count)),
+                "fishing", "minor")
         end
         return
     end
@@ -86,11 +89,13 @@ local function ChooseBait(holeName)
         return
     end
     if isSimple then
-        TellOnce("simple:" .. water.id, zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NO_WATER_BAIT_IN_YOUR_BAG_SO_SIMPLE_BAIT), QOL.Lower(water.name)))
+        TellOnce("simple:" .. water.id,
+            zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NO_WATER_BAIT_IN_YOUR_BAG_SO_SIMPLE_BAIT), QOL.Lower(water.name)))
     end
     if GetFishingLure() ~= index then
         SetFishingLure(index)
-        QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_WATER_BAIT_SET_TO_N_LEFT), water.name, name, tostring(count)), "fishing", "minor")
+        QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_WATER_BAIT_SET_TO_N_LEFT), water.name, name, tostring(count)), "fishing",
+            "minor")
     end
 end
 
@@ -158,7 +163,8 @@ local function Bite()
             elseif free == 1 then
                 QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_YOUR_BAG_IS_NEARLY_FULL_1), "fishing", "imp")
             else
-                QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_YOUR_BAG_IS_NEARLY_FULL_N_SLOTS_LEFT), tostring(free)), "fishing", "imp")
+                QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_YOUR_BAG_IS_NEARLY_FULL_N_SLOTS_LEFT), tostring(free)), "fishing",
+                    "imp")
             end
             PlaySound(SOUNDS.NEW_NOTIFICATION)
         end
@@ -181,7 +187,8 @@ local function OnSlotUpdate(_, bag, slot, isNew, _, reason, stackCountChange)
         RareFish(bag, slot)
     end
     if debugOn then
-        QOL.Msg("Bag change: bag " .. bag .. ", item type " .. itemType .. ", count " .. tostring(stackCountChange) .. ", reason " .. tostring(reason)
+        QOL.Msg("Bag change: bag " .. bag .. ", item type " .. itemType .. ", count " .. tostring(stackCountChange) .. ", reason "
+            .. tostring(reason)
             .. ", new " .. tostring(isNew) .. ", interaction " .. GetInteractionType() .. ", in world " .. tostring(inWorld))
     end
     if stackCountChange ~= -1 or not inWorld or not AtFishingHole() then return end
@@ -214,7 +221,8 @@ local function WatchLure()
         if count ~= watchedCount then
             local inWorld, atHole = InWorld(), AtFishingHole()
             if debugOn then
-                QOL.Msg("Bait count: " .. watchedCount .. " to " .. count .. ", interaction " .. GetInteractionType() .. ", in world " .. tostring(inWorld)
+                QOL.Msg("Bait count: " .. watchedCount .. " to " .. count .. ", interaction " .. GetInteractionType() .. ", in world "
+                    .. tostring(inWorld)
                     .. ", at a fishing hole " .. tostring(atHole))
             end
             if count == watchedCount - 1 and inWorld and atHole then Bite() end

@@ -22,7 +22,9 @@ end
 -- Crown soul gems come from the Crown Store, crown crates and rewards. The name check is a
 -- fallback for the English game in case a reward gem is not marked as a Crown Store item.
 local function IsCrown(slot)
-    if IsItemFromCrownStore(BAG_BACKPACK, slot) or IsItemFromCrownCrate(BAG_BACKPACK, slot) then return true end
+    if IsItemFromCrownStore(BAG_BACKPACK, slot) or IsItemFromCrownCrate(BAG_BACKPACK, slot) then
+        return true
+    end
     return zo_strfind(zo_strlower(GetItemName(BAG_BACKPACK, slot)), "crown", 1, true) ~= nil
 end
 
@@ -127,8 +129,11 @@ local function Run()
     end
     busyUntil = GetGameTimeMilliseconds() + BUSY_MS
     if charged > 0 then
-        local ids = usedCrown == charged and { SI_FURYSQUALITYOFLIFE_CHARGED_1_WEAPON_WITH_CROWN_SOUL_GEMS, SI_FURYSQUALITYOFLIFE_CHARGED_N_WEAPONS_WITH_CROWN_SOUL_GEMS }
-            or usedCrown > 0 and { SI_FURYSQUALITYOFLIFE_CHARGED_1_WEAPON_WITH_SOUL_GEMS_CROWN_TOO, SI_FURYSQUALITYOFLIFE_CHARGED_N_WEAPONS_WITH_SOUL_GEMS_CROWN_TOO }
+        local ids = usedCrown == charged
+            and { SI_FURYSQUALITYOFLIFE_CHARGED_1_WEAPON_WITH_CROWN_SOUL_GEMS, SI_FURYSQUALITYOFLIFE_CHARGED_N_WEAPONS_WITH_CROWN_SOUL_GEMS }
+            or usedCrown > 0
+                and { SI_FURYSQUALITYOFLIFE_CHARGED_1_WEAPON_WITH_SOUL_GEMS_CROWN_TOO,
+                    SI_FURYSQUALITYOFLIFE_CHARGED_N_WEAPONS_WITH_SOUL_GEMS_CROWN_TOO }
             or { SI_FURYSQUALITYOFLIFE_CHARGED_1_WEAPON_WITH_SOUL_GEMS, SI_FURYSQUALITYOFLIFE_CHARGED_N_WEAPONS_WITH_SOUL_GEMS }
         local plainLeft, crownLeft = tostring(CountGems(plain)), tostring(CountGems(crown))
         if charged == 1 then

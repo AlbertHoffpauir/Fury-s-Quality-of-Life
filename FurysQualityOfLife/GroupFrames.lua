@@ -177,19 +177,26 @@ function MemberTip(row)
     local display = GetUnitDisplayName(tag)
     local character = zo_strformat("<<1>>", GetUnitName(tag))
     local lines = { "|cFFFFFF" .. ((display and display ~= "") and display or character) .. "|r" }
-    if display and display ~= "" then lines[#lines + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CHARACTER_NAME_LINE), character) end
+    if display and display ~= "" then
+        lines[#lines + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CHARACTER_NAME_LINE), character)
+    end
     local class = zo_strformat("<<1>>", GetUnitClass(tag))
     local role = GetString("SI_LFGROLE", GetGroupMemberSelectedRole(tag))
     lines[#lines + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CLASS_ROLE_LINE), class, role)
     local cp = GetUnitChampionPoints(tag)
-    lines[#lines + 1] = (cp and cp > 0) and zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CHAMPION_POINTS_LINE), tostring(cp)) or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_LEVEL_LINE), tostring(GetUnitLevel(tag)))
+    lines[#lines + 1] = (cp and cp > 0) and zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CHAMPION_POINTS_LINE), tostring(cp))
+        or zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_LEVEL_LINE), tostring(GetUnitLevel(tag)))
     local current, max = GetUnitPower(tag, COMBAT_MECHANIC_FLAGS_HEALTH)
     if max and max > 0 then
         lines[#lines + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_HEALTH_LINE), LibFury.Num(current or 0), LibFury.Num(max))
     end
     local zone = GetUnitZone(tag)
-    if zone and zone ~= "" then lines[#lines + 1] = GetString(SI_FURYSQUALITYOFLIFE_ZONE) .. zo_strformat("<<1>>", zone) end
-    if IsUnitGrouped("player") and IsUnitGroupLeader(tag) then lines[#lines + 1] = GetString(SI_FURYSQUALITYOFLIFE_GROUP_LEADER) end
+    if zone and zone ~= "" then
+        lines[#lines + 1] = GetString(SI_FURYSQUALITYOFLIFE_ZONE) .. zo_strformat("<<1>>", zone)
+    end
+    if IsUnitGrouped("player") and IsUnitGroupLeader(tag) then
+        lines[#lines + 1] = GetString(SI_FURYSQUALITYOFLIFE_GROUP_LEADER)
+    end
     if HasHorn(tag) then lines[#lines + 1] = GetString(SI_FURYSQUALITYOFLIFE_HAS_HORN_RIGHT_NOW) end
     if row.offline then lines[#lines + 1] = GetString(SI_FURYSQUALITYOFLIFE_OFFLINE) end
     return table.concat(lines, "\n")
@@ -224,7 +231,8 @@ function MemberMenu(row, control)
         AddMenuItem(GetString(SI_SOCIAL_MENU_JUMP_TO_PLAYER), function() JumpToGroupMember(data.characterName) end)
     end
     if not data.isPlayer and not IsFriend(data.displayName) and not IsIgnored(data.displayName) then
-        AddMenuItem(GetString(SI_SOCIAL_MENU_ADD_FRIEND), function() ZO_Dialogs_ShowDialog("REQUEST_FRIEND", { name = data.displayName }) end)
+        AddMenuItem(GetString(SI_SOCIAL_MENU_ADD_FRIEND),
+            function() ZO_Dialogs_ShowDialog("REQUEST_FRIEND", { name = data.displayName }) end)
     end
     if IsGroupModificationAvailable() then
         local needsVote = DoesGroupModificationRequireVote()
@@ -344,13 +352,15 @@ do
         for n = 1, kind[3] do
             local k = #SAMPLE_MEMBERS + 1
             SAMPLE_MEMBERS[k] = { sample = true, role = kind[1], name = "@Sample" .. kind[2] .. n,
-                level = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CP_N), tostring(2400 - k * 37)), pct = health[k], dead = health[k] == 0, leader = k == 1, horn = k == 2 or k == 6,
+                level = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CP_N), tostring(2400 - k * 37)), pct = health[k], dead = health[k] == 0,
+                    leader = k == 1, horn = k == 2 or k == 6,
                 max = kind[1] == LFG_ROLE_TANK and 46800 or kind[1] == LFG_ROLE_HEAL and 27400 or 23900 }
         end
     end
     local companions = { { "Bastian", "@SampleTank1", 0.9 }, { "Mirri", "@SampleDamage3", 0.6 }, { "Isobel", "@SampleHealer2", 1 } }
     for k, c in ipairs(companions) do
-        SAMPLE_COMPANIONS[k] = { sample = true, name = c[1], owner = c[2], level = GetString(SI_FURYSQUALITYOFLIFE_LV_20), pct = c[3], max = 15200 }
+        SAMPLE_COMPANIONS[k] = { sample = true, name = c[1], owner = c[2], level = GetString(SI_FURYSQUALITYOFLIFE_LV_20), pct = c[3],
+            max = 15200 }
     end
 end
 
@@ -477,7 +487,8 @@ local function LayoutCompanions()
     local sv = QOL.SV()
     if not sv.groupCompanions then return end
     if not companionPiece then
-        companionPiece = QOL.HudPiece(COMPANION_PREFIX, { x = "companionX", y = "companionY", move = "companionMove" }, { TOPLEFT, TOPLEFT, 20, 560 })
+        companionPiece = QOL.HudPiece(COMPANION_PREFIX, { x = "companionX", y = "companionY", move = "companionMove" },
+            { TOPLEFT, TOPLEFT, 20, 560 })
         QOL.Theme.Tip(companionPiece.win, GetString(SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_GROUP_2))
     end
     local list = Companions()
@@ -577,7 +588,9 @@ local function OnUnitChanged(_, tag)
 end
 
 local function OnUnitCreatedOrDestroyed(_, tag)
-    if tag == "companion" or IsGroupCompanionUnitTag(tag) or ZO_Group_IsGroupUnitTag(tag) then LayoutLater() end
+    if tag == "companion" or IsGroupCompanionUnitTag(tag) or ZO_Group_IsGroupUnitTag(tag) then
+        LayoutLater()
+    end
 end
 
 -- The game has no event when you change your own role while not in a group, so the call that changes

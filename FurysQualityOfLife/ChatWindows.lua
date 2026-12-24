@@ -98,7 +98,8 @@ end
 local function Remember(tabName, text, r, g, b)
     if S.chatWinHours <= 0 then return end
     local list = History(tabName)
-    list[#list + 1] = { t = GetTimeStamp(), m = text, r = zo_roundToNearest(r, 0.001), g = zo_roundToNearest(g, 0.001), b = zo_roundToNearest(b, 0.001) }
+    list[#list + 1] = { t = GetTimeStamp(), m = text, r = zo_roundToNearest(r, 0.001), g = zo_roundToNearest(g, 0.001),
+        b = zo_roundToNearest(b, 0.001) }
     if #list > MAX_LINES + TRIM_SLACK then Trim(list) end
 end
 
@@ -219,7 +220,11 @@ end
 -- Mouse wheel over the text or the bar: one line, Shift a page, Ctrl all the way.
 local function OnWheel(win, delta, ctrl, shift)
     local buffer = win.buffer
-    if shift then delta = delta * buffer:GetNumVisibleLines() elseif ctrl then delta = delta * buffer:GetNumHistoryLines() end
+    if shift then
+        delta = delta * buffer:GetNumVisibleLines()
+    elseif ctrl then
+        delta = delta * buffer:GetNumHistoryLines()
+    end
     SetScroll(win, win.scroll:GetValue() - delta)
 end
 
@@ -398,7 +403,11 @@ end
 local function OnLine(message, category, _, _, _, _, overrideColorDef)
     if not category or not message or message == "" then return end   -- lines with no channel go nowhere
     local r, g, b
-    if overrideColorDef then r, g, b = overrideColorDef:UnpackRGB() else r, g, b = GetChatCategoryColor(category) end
+    if overrideColorDef then
+        r, g, b = overrideColorDef:UnpackRGB()
+    else
+        r, g, b = GetChatCategoryColor(category)
+    end
     local done = {}
     for slot = 1, SLOTS do
         local tabName = S.chatWinTabs[slot]

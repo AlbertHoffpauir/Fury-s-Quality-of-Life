@@ -194,7 +194,9 @@ local function ReadListing(i)
         local want, have = GetGroupFinderSearchListingRoleStatusCount(i, role)
         d.roles[role] = { want = want, have = have }
     end
-    if DoesGroupFinderSearchListingRequireChampion(i) then d.needsCP = GetGroupFinderSearchListingChampionPointsByIndex(i) end
+    if DoesGroupFinderSearchListingRequireChampion(i) then
+        d.needsCP = GetGroupFinderSearchListingChampionPointsByIndex(i)
+    end
     d.key = d.leader .. "\t" .. d.title
     d.short = ShortCode(d.place)
     d.lowCP = d.needsCP > MyCP()
@@ -226,7 +228,8 @@ local function Current(d)
     if d.index <= GetGroupFinderSearchNumListings() and GetGroupFinderSearchListingLeaderDisplayNameByIndex(d.index) == d.leader then
         return true
     end
-    ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.GENERAL_ALERT_ERROR, GetString("SI_GROUPFINDERACTIONRESULT", GROUP_FINDER_ACTION_RESULT_FAILED_LISTING_NOT_AVAILABLE))
+    ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.GENERAL_ALERT_ERROR,
+        GetString("SI_GROUPFINDERACTIONRESULT", GROUP_FINDER_ACTION_RESULT_FAILED_LISTING_NOT_AVAILABLE))
     return false
 end
 
@@ -348,7 +351,9 @@ local function RowTip(d)
     local lines = {}
     if S.gfTipName and d.place ~= "" then
         local place = d.place
-        if d.primary ~= "" and HasDifficulty(d.category) then place = string.format("%s (%s)", place, d.primary) end
+        if d.primary ~= "" and HasDifficulty(d.category) then
+            place = string.format("%s (%s)", place, d.primary)
+        end
         lines[#lines + 1] = QOL.Theme.VIOLET:Colorize(place)
     end
     lines[#lines + 1] = QOL.Theme.SUB:Colorize(string.format("%s \194\183 %s", d.leader, zo_strformat(SI_UNIT_NAME, d.char)))
@@ -358,7 +363,8 @@ local function RowTip(d)
         local id = GetAchievementIdFromLink(link)
         if id and id ~= 0 then
             local name, description = GetAchievementInfo(id)
-            lines[#lines + 1] = string.format("%s %s", QOL.Theme.VIOLET:Colorize(zo_strformat("<<1>>:", name)), zo_strformat("<<1>>", description))
+            lines[#lines + 1] = string.format("%s %s", QOL.Theme.VIOLET:Colorize(zo_strformat("<<1>>:", name)),
+                zo_strformat("<<1>>", description))
         end
     end
     if d.needsCP > 0 then
@@ -367,8 +373,12 @@ local function RowTip(d)
     end
     if d.auto then lines[#lines + 1] = GetString(SI_GROUP_FINDER_FILTERS_AUTO_ACCEPT) end
     if d.code then lines[#lines + 1] = GetString(SI_GROUP_FINDER_FILTERS_INVITE_CODE) end
-    if d.pledge then lines[#lines + 1] = zo_iconFormat(PLEDGE_ICON, 16, 16) .. " " .. GetString(SI_FURYSQUALITYOFLIFE_GF_PLEDGE_TODAY) end
-    if d.sticker then lines[#lines + 1] = zo_iconFormat(STICKER_ICON, 16, 16) .. " " .. GetString(SI_FURYSQUALITYOFLIFE_GF_STICKER_MISSING) end
+    if d.pledge then
+        lines[#lines + 1] = zo_iconFormat(PLEDGE_ICON, 16, 16) .. " " .. GetString(SI_FURYSQUALITYOFLIFE_GF_PLEDGE_TODAY)
+    end
+    if d.sticker then
+        lines[#lines + 1] = zo_iconFormat(STICKER_ICON, 16, 16) .. " " .. GetString(SI_FURYSQUALITYOFLIFE_GF_STICKER_MISSING)
+    end
     if d.joined then
         lines[#lines + 1] = QOL.Theme.GOOD:Colorize(GetString(SI_FURYSQUALITYOFLIFE_GF_YOUR_GROUP))
     elseif d.applied then
@@ -538,7 +548,8 @@ local function Make()
         if upInside and button == MOUSE_BUTTON_INDEX_LEFT then QOL.GroupFinderDifficulty() end
     end)
     T.Tip(vet, function()
-        return Text(SI_FURYSQUALITYOFLIFE_GF_DIFFICULTY_TIP, GetString("SI_DUNGEONDIFFICULTY", S.gfVet and DUNGEON_DIFFICULTY_VETERAN or DUNGEON_DIFFICULTY_NORMAL))
+        return Text(SI_FURYSQUALITYOFLIFE_GF_DIFFICULTY_TIP,
+            GetString("SI_DUNGEONDIFFICULTY", S.gfVet and DUNGEON_DIFFICULTY_VETERAN or DUNGEON_DIFFICULTY_NORMAL))
     end)
     Hover(vet)
     win.vet = vet
@@ -549,7 +560,9 @@ local function Make()
     end)
     T.Tip(role, function()
         local text = Text(SI_FURYSQUALITYOFLIFE_GF_ROLE_TIP, GetString("SI_LFGROLE", GetSelectedLFGRole()))
-        if not CanUpdateSelectedLFGRole() then text = text .. "\n" .. GetString(SI_FURYSQUALITYOFLIFE_GF_ROLE_LOCKED) end
+        if not CanUpdateSelectedLFGRole() then
+            text = text .. "\n" .. GetString(SI_FURYSQUALITYOFLIFE_GF_ROLE_LOCKED)
+        end
         return text
     end)
     Hover(role)
@@ -762,7 +775,9 @@ end
 -- battleground, level 10 or more, and (if picked) not inside a dungeon or trial.
 local function Allowed()
     if not S.gf or not S.gfShown then return false end
-    if HasGroupListingForUserType(GROUP_FINDER_GROUP_LISTING_USER_TYPE_CREATED_GROUP_LISTING) then return false end
+    if HasGroupListingForUserType(GROUP_FINDER_GROUP_LISTING_USER_TYPE_CREATED_GROUP_LISTING) then
+        return false
+    end
     if GetCurrentBattlegroundId() ~= 0 then return false end
     if GetUnitLevel("player") < 10 then return false end
     if S.gfHideInstance and (IsUnitInDungeon("player") or IsPlayerInRaid()) then return false end
@@ -1072,7 +1087,8 @@ end
 local function DeletePicked()
     if toolsPick == LAST or not S.gfSaved[toolsPick] then return end
     local name = toolsPick
-    QOL.Theme.Confirm(GetString(SI_LIBFURY_W_DELETE), Text(SI_FURYSQUALITYOFLIFE_GF_LT_DELETE_ASK, name), GetString(SI_LIBFURY_W_DELETE), function()
+    QOL.Theme.Confirm(GetString(SI_LIBFURY_W_DELETE), Text(SI_FURYSQUALITYOFLIFE_GF_LT_DELETE_ASK, name), GetString(SI_LIBFURY_W_DELETE),
+        function()
         S.gfSaved[name] = nil
         toolsPick = LAST
         PaintTools()
@@ -1171,17 +1187,23 @@ local function MakeTools()
     end
     tools.drop = T.DropDown(name .. "Pick", top)
     Place(tools.drop, 34)
-    tools.fill = T.Button(name .. "Fill", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_FILL), FillIn, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_FILL_TIP))
+    tools.fill = T.Button(name .. "Fill", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_FILL), FillIn,
+        GetString(SI_FURYSQUALITYOFLIFE_GF_LT_FILL_TIP))
     Place(tools.fill)
-    tools.repost = T.Button(name .. "Repost", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_REPOST), function() Repost(Picked()) end, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_REPOST_TIP))
+    tools.repost = T.Button(name .. "Repost", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_REPOST), function() Repost(Picked()) end,
+        GetString(SI_FURYSQUALITYOFLIFE_GF_LT_REPOST_TIP))
     Place(tools.repost)
-    tools.save = T.Button(name .. "Save", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_SAVE), SaveForm, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_SAVE_TIP))
+    tools.save = T.Button(name .. "Save", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_SAVE), SaveForm,
+        GetString(SI_FURYSQUALITYOFLIFE_GF_LT_SAVE_TIP))
     Place(tools.save)
-    tools.delete = T.Button(name .. "Delete", top, GetString(SI_LIBFURY_W_DELETE), DeletePicked, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_DELETE_TIP))
+    tools.delete = T.Button(name .. "Delete", top, GetString(SI_LIBFURY_W_DELETE), DeletePicked,
+        GetString(SI_FURYSQUALITYOFLIFE_GF_LT_DELETE_TIP))
     Place(tools.delete, 40)
-    tools.titleColor = T.Button(name .. "TitleColor", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_TITLE_COLOR), function() ColorText("title") end, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_COLOR_TIP))
+    tools.titleColor = T.Button(name .. "TitleColor", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_TITLE_COLOR),
+        function() ColorText("title") end, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_COLOR_TIP))
     Place(tools.titleColor)
-    tools.descColor = T.Button(name .. "DescColor", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_DESC_COLOR), function() ColorText("desc") end, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_COLOR_TIP))
+    tools.descColor = T.Button(name .. "DescColor", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_DESC_COLOR), function() ColorText("desc") end,
+        GetString(SI_FURYSQUALITYOFLIFE_GF_LT_COLOR_TIP))
     Place(tools.descColor)
     tools.clear = T.Button(name .. "Clear", top, GetString(SI_FURYSQUALITYOFLIFE_GF_LT_CLEAR_COLOR), function()
         ClearColor("title")

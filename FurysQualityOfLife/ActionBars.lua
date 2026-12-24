@@ -198,7 +198,9 @@ local function Make()
         rows[r] = { y = y }
         for i = 1, 5 do
             local slot = MakeSlot(PREFIX .. r .. "_" .. i, skillsX + (i - 1) * (SIZE + GAP), y)
-            if r == 2 then slot.key = KeyLabel(PREFIX .. r .. "_" .. i, slot, "ACTION_BUTTON_" .. (FIRST + i - 1)) end
+            if r == 2 then
+                slot.key = KeyLabel(PREFIX .. r .. "_" .. i, slot, "ACTION_BUTTON_" .. (FIRST + i - 1))
+            end
             slot.index, slot.bar = FIRST + i - 1, BARS[r]
             rows[r][i] = slot
         end
@@ -460,7 +462,9 @@ local function RefreshSkills(r, bar, active)
         ShowTimer(slot, timeLeft)
         -- the crux count on skills that use crux (Crux.lua), else nothing
         local abilityId = 0
-        if used and GetSlotType(index, bar) == ACTION_TYPE_ABILITY then abilityId = GetSlotBoundId(index, bar) end
+        if used and GetSlotType(index, bar) == ACTION_TYPE_ABILITY then
+            abilityId = GetSlotBoundId(index, bar)
+        end
         QOL.ShowCrux(slot.number, abilityId)
     end
 end

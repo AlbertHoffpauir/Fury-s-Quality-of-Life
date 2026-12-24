@@ -82,7 +82,9 @@ CC:RegisterTile({
         return 0
     end,
     line = function()
-        if IsEncounterLogEnabled() then return GetString(SI_FURYSQUALITYOFLIFE_THE_COMBAT_LOG_IS_RECORDING) end
+        if IsEncounterLogEnabled() then
+            return GetString(SI_FURYSQUALITYOFLIFE_THE_COMBAT_LOG_IS_RECORDING)
+        end
         return GetString(SI_FURYSQUALITYOFLIFE_THE_COMBAT_LOG_IS_OFF)
     end,
     tip = GetString(SI_FURYSQUALITYOFLIFE_LIGHTS_WHILE_THE_GAME_S_COMBAT),

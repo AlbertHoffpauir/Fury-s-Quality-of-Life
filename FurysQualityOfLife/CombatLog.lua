@@ -171,7 +171,9 @@ local function OnPlayerActivated()
         if IsEncounterLogEnabled() then
             RefreshMarker()
         elseif sv.logAsk then
-            QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_COMBAT_LOG), zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_START_THE_COMBAT_LOG_IN_PLACE), PlaceWords(switch)), GetString(SI_FURYSQUALITYOFLIFE_START_IT),
+            QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_COMBAT_LOG),
+                zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_START_THE_COMBAT_LOG_IN_PLACE), PlaceWords(switch)),
+                GetString(SI_FURYSQUALITYOFLIFE_START_IT),
                 function() SetLog(true, true) end, nil)
         else
             SetLog(true, true)

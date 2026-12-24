@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.15
+- Code tidy only: long lines wrapped and crammed lines opened up. Line breaks only; the compiled code is the same. Nothing changes in game.
+
 ## 2026.12.23.14
 - Pets and companions away: a pet or companion that could not come back out in the first place after a dungeon (a house, Cyrodiil) stayed away until after your next dungeon. It comes back now at the next place that allows it. Thanks to void for the report.
 

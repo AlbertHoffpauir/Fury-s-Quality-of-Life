@@ -227,7 +227,8 @@ local function Tick()
     end
     local slot = FindInBag(itemId)
     if not slot then
-        SayOnce("out" .. itemId, zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_AUTO_EAT_NO_FOOD_LEFT_IN_YOUR_BAG), sv.foodLinks[itemId] or NiceName(abilityId)))
+        SayOnce("out" .. itemId,
+            zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_AUTO_EAT_NO_FOOD_LEFT_IN_YOUR_BAG), sv.foodLinks[itemId] or NiceName(abilityId)))
         return
     end
     triedAt = now
@@ -262,7 +263,8 @@ function QOL.FoodDebug()
         local keep = Keep()
         if keep then
             local itemId = sv.foodLearned[keep.buff]
-            QOL.Msg("Auto eat keeps up: " .. NiceName(keep.buff) .. " with " .. (itemId and (sv.foodLinks[itemId] or itemId) or "a food it hasn't seen you eat") ..
+            QOL.Msg("Auto eat keeps up: " .. NiceName(keep.buff) .. " with "
+                .. (itemId and (sv.foodLinks[itemId] or itemId) or "a food it hasn't seen you eat") ..
                 (sv.foodWhere == "instance" and ", until you leave this place." or ", until you eat something else."))
         else
             QOL.Msg("Auto eat keeps up: nothing yet. Eat a food and it keeps that one going.")
@@ -317,7 +319,8 @@ local function Remind()
     remindLeft = remindLeft - 1
     warnedAt = GetGameTimeMilliseconds()
     if warn then QOL.NoFoodAlert() end
-    QOL.Msg(GetString(eat and SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FOOD_OR_DRINK_EAT_ONE or SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FOOD_OR_DRINK), "food", "imp")
+    QOL.Msg(GetString(eat and SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FOOD_OR_DRINK_EAT_ONE or SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FOOD_OR_DRINK),
+        "food", "imp")
     return true
 end
 
