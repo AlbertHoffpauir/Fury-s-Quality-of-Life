@@ -140,6 +140,10 @@ try {
         }
     }
     $two = Invoke-AddonCheck -Path (Join-Path $addons 'MyFirstAddon'), (Join-Path $addons 'StrayFiles') -NoUserRules
+    # Stop: a step that answers $false after the first addon ends the check there.
+    $cut = Invoke-AddonCheck -Path (Join-Path $addons 'MyFirstAddon'), (Join-Path $addons 'StrayFiles') -NoUserRules -AfterEach { param($done, $all) $false }
+    if ($cut.Reports.Count -ne 1 -or -not $cut.Stopped -or $cut.Asked -ne 2) { Fail ('Stop: {0} reports, stopped {1}' -f $cut.Reports.Count, $cut.Stopped) }
+    else { Write-Output '  ok   Stop after the first addon keeps that one report' }
     if (-not (@(Get-CheckerRows $two) | Where-Object { $_.File -like 'StrayFiles/*' })) { Fail 'window rows: with several addons the file does not name its addon' }
     if ((Get-CheckerShortPath (Join-Path (Join-Path $tests 'AddOns') 'MyFirstAddon')) -ne ('...' + [IO.Path]::DirectorySeparatorChar + 'AddOns' + [IO.Path]::DirectorySeparatorChar + 'MyFirstAddon')) { Fail 'short path for the log' }
 

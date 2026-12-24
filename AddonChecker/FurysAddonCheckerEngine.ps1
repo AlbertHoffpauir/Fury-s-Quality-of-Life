@@ -5,7 +5,7 @@
 # Works in Windows PowerShell 5.1 and in PowerShell 7 (Windows, Linux, Mac).
 
 $CheckerHome = $PSScriptRoot
-$CheckerVersion = '1.0.4'
+$CheckerVersion = '1.0.5'
 
 # Where the game reads the results: an addon folder inside AddOns, a file in it, and the Lua name of the table.
 # Nothing is written when that folder is not installed.
@@ -106,7 +106,8 @@ function Invoke-AddonCheck {
         [Parameter(Mandatory = $true)][string[]]$Path,
         [string]$Rules,
         [switch]$NoUserRules,
-        [string[]]$Only
+        [string[]]$Only,
+        [scriptblock]$AfterEach
     )
     $setup = Get-CheckerSetup -Rules $Rules -NoUserRules:$NoUserRules
     if ($Only) { $setup.Catalog.OnlyGroups([string[]]$Only) }
@@ -115,6 +116,8 @@ function Invoke-AddonCheck {
     foreach ($p in $Path) {
         if (-not (Test-Path -LiteralPath $p -PathType Container)) { throw "Not a folder: $p" }
         $reports.Add($checker.Check((Resolve-Path -LiteralPath $p).ProviderPath))
+        # The window passes a step that runs after each addon; it answers $false when Stop was pressed.
+        if ($AfterEach -and $reports.Count -lt $Path.Count -and -not (& $AfterEach $reports.Count $Path.Count)) { break }
     }
     return [pscustomobject]@{
         Reports = $reports
@@ -123,6 +126,8 @@ function Invoke-AddonCheck {
         RulesFolder = $setup.RulesFolder
         UserRules = $setup.UserRules
         Checked = Get-Date
+        Stopped = ($reports.Count -lt $Path.Count)
+        Asked = $Path.Count
     }
 }
 

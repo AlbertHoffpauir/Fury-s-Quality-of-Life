@@ -49,6 +49,7 @@ $script:addonRows = New-Object System.Collections.Generic.List[object]
 $script:sortColumn = -1
 $script:sortBack = $false
 $script:busy = $false
+$script:stopAsked = $false
 $script:filling = $false
 $script:watchers = New-Object System.Collections.Generic.List[object]
 $script:changed = ''
@@ -624,13 +625,15 @@ function Invoke-Check([switch]$Quiet, [string]$Reason) {
     $only = $null
     if ($groups.Count -lt $checksList.Items.Count) { $only = [string[]]$groups.ToArray() }
     $script:busy = $true
+    $script:stopAsked = $false
     $form.Cursor = $cursorWait
-    $btnCheck.Enabled = $false
+    Set-Running $true $paths.Count
     try {
         if ($Reason) { Log $Reason }
         $form.Refresh()
         [void](Get-WindowSetup)
-        $result = Invoke-AddonCheck -Path $paths.ToArray() -Only $only -NoUserRules:($script:rulesProblem -ne '')
+        $afterEach = { param($done, $all) Show-Progress $done $all (Split-Path -Leaf $paths[$done]); -not $script:stopAsked }
+        $result = Invoke-AddonCheck -Path $paths.ToArray() -Only $only -NoUserRules:($script:rulesProblem -ne '') -AfterEach $afterEach
         $script:result = $result
         foreach ($r in $result.Reports) {
             Log ('Reading {0}: {1:N0} files, {2:N0} lines.' -f (Get-CheckerShortPath $r.Folder), $r.Files, $r.Lines)
@@ -644,6 +647,7 @@ function Invoke-Check([switch]$Quiet, [string]$Reason) {
             $c = Get-CheckerCounts $r
             $must += $c['must']; $should += $c['should']; $tidy += $c['tidy']
         }
+        if ($result.Stopped) { Log ('Stopped after {0} of {1} addons. The list shows those {0}.' -f $result.Reports.Count, $result.Asked) }
         Log ('Found {0} must fix, {1} should fix, {2} tidy.' -f $must, $should, $tidy)
         foreach ($r in $result.Reports) {
             foreach ($n in $r.Notes) { Log ($r.Name + ': ' + $n) }
@@ -657,7 +661,9 @@ function Invoke-Check([switch]$Quiet, [string]$Reason) {
         if ($script:rows.Count -gt $maxRows) {
             Log ('The list shows the first {0:N0} of {1:N0} rows. The fix list has all of them.' -f $maxRows, $script:rows.Count)
         }
-        if (-not $script:testing) {
+        if (-not $script:testing -and $result.Stopped) {
+            Log 'A stopped check saves nothing for the game; the last full check stays there.'
+        } elseif (-not $script:testing) {
             $said = Write-CheckerGameResults -Result $result -AddOns $script:folder
             if ($said -like 'Saved*') {
                 Log $said
@@ -670,8 +676,36 @@ function Invoke-Check([switch]$Quiet, [string]$Reason) {
     } finally {
         $script:busy = $false
         $form.Cursor = $cursorNormal
-        $btnCheck.Enabled = $true
+        Set-Running $false 0
     }
+}
+
+# While a check of more than one addon runs, Check turns into Stop and shows how far it is. The window
+# answers between two addons, so Stop takes effect once the addon being read is done. The parts that
+# would change what is being checked wait until it ends.
+function Set-Running([bool]$on, [int]$count) {
+    foreach ($c in @($addonList, $checksList, $btnAll, $btnBrowse, $folderBox, $btnCopy, $btnSave)) { $c.Enabled = -not $on }
+    if ($on -and $count -gt 1) {
+        $btnCheck.Text = ('Stop (0/{0})' -f $count)
+        $tip.SetToolTip($btnCheck, 'Stops the check after the addon being read. The list shows the addons checked so far.')
+    } else {
+        $btnCheck.Text = 'Check'
+        $btnCheck.Enabled = -not $on
+        $tip.SetToolTip($btnCheck, 'Checks the ticked addons with the ticked checks (F5). It only reads the files.')
+    }
+}
+
+function Show-Progress([int]$done, [int]$all, [string]$next) {
+    if (-not $script:stopAsked) {
+        $btnCheck.Text = ('Stop ({0}/{1})' -f $done, $all)
+        $tip.SetToolTip($btnCheck, ('Reading {0} now. Stops the check after it; the list shows the addons checked so far.' -f $next))
+    }
+    [System.Windows.Forms.Application]::DoEvents()
+}
+
+function Request-Stop {
+    $script:stopAsked = $true
+    $btnCheck.Text = 'Stopping...'
 }
 
 function Copy-FixList {
@@ -814,7 +848,7 @@ $results.Add_KeyDown({
     param($sender, $e)
     if ($e.KeyCode -eq [System.Windows.Forms.Keys]::Enter) { $e.Handled = $true; Guard { Open-Row (Get-SelectedRow) } }
 })
-$btnCheck.Add_Click({ Guard { Invoke-Check } })
+$btnCheck.Add_Click({ if ($script:busy) { Request-Stop } else { Guard { Invoke-Check } } })
 $btnCopy.Add_Click({ Guard { Copy-FixList } })
 $btnSave.Add_Click({ Guard { Save-FixList } })
 $btnFolder.Add_Click({ Guard { Open-AddonFolder } })
@@ -898,6 +932,7 @@ $form.Add_Shown({
 })
 
 $form.Add_FormClosing({
+    $script:stopAsked = $true
     try { Save-Choices } catch { }
     try { $settle.Stop() } catch { }
     foreach ($w in $script:watchers) { try { $w.EnableRaisingEvents = $false; $w.Dispose() } catch { } }
