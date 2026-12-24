@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.24.06
+- House lights: a Dueling Mat that is not at the range you picked counts as off, on the side panel light switch and in its "N of M on". One click then turns everything on and puts the mat at your range.
+
 ## 2026.12.24.05
 - House lights: pick the range your Dueling Mats go to when turned on (All Ranges, Close Range, Mid Range or Far Range), in the House lights settings. Turning the lights on also moves mats that are on at another range. All Ranges until you change it.
 

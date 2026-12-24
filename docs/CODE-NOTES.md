@@ -923,7 +923,7 @@ game shows when you preview it). A state named like the game's own "On" is on, o
 "Off" is off. A furnishing with exactly two states and other names (Lit/Extinguished, Turned
 Up/Turned Down) is on in its first state. With three or more states: when all but one share a
 name (Inactive, Active, Active) the odd one is off; a Dueling Mat is on at the range
-picked in the settings (sv.houseMatRange) and off at Inactive; anything else (weather, time of day) goes back to its first state either way. Needs the owner's or a decorator's rights; the game's own words say why when not.
+picked in the settings (sv.houseMatRange) and off at Inactive (at any other range the light switch counts it as off); anything else (weather, time of day) goes back to its first state either way. Needs the owner's or a decorator's rights; the game's own words say why when not.
 Nothing runs until you press a button, a key or type the command.
 ```
 

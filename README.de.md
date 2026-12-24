@@ -589,7 +589,7 @@ Verschiebt platzierte Einrichtung genau: einen Gegenstand per Zahlen oder kleine
 *Zwei Schaltflächen und zwei Tasten. Nichts läuft, bis du eine drückst.*  
 Ein Druck schaltet jedes Licht und jedes andere Einrichtungsstück mit An/Aus im Haus, in dem du bist, ein: Lampen, Kerzen, Kohlebecken, Laternen und Ähnliches. Der andere schaltet alle wieder aus. Funktioniert in deinen eigenen Häusern und dort, wo du Dekorateur bist.  
 
-- Lichter mit mehreren Stufen (wie die Null Arca) gehen auf ihre erste leuchtende Stufe und wieder aus. Eine Duellmatte geht beim Ausschalten auf inaktiv und beim Einschalten auf die Reichweite, die du in den Einstellungen wählst (alle, nahe, mittlere oder weite; alle, bis du es änderst).
+- Lichter mit mehreren Stufen (wie die Null Arca) gehen auf ihre erste leuchtende Stufe und wieder aus. Eine Duellmatte geht beim Ausschalten auf inaktiv und beim Einschalten auf die Reichweite, die du in den Einstellungen wählst (alle, nahe, mittlere oder weite; alle, bis du es änderst). Eine Matte auf einer anderen Reichweite zählt beim Lichtschalter als aus.
 - Spieluhren werden auch geschaltet. Einrichtungsstücke mit anderen Zuständen, wie farbige Banner, Wetter oder Tageszeit, gehen auf ihren ersten Zustand.
 - Sie wechseln eins nach dem anderen, ein großes Haus dauert also ein paar Sekunden. Eine Chatzeile sagt, wie viele umgeschaltet wurden und warum welche nicht. Bei höchstens 10 nennt sie auch die Namen.
 - **Lichtschalter in der Seitenleiste:** Ist die Seitenleiste an, zeigt sie in Häusern, in denen du die Lichter ändern darfst, einen Lichtschalter. Hebel oben und hell: alle Lichter sind an; unten und matt: einige sind aus. Klick schaltet alle ein, oder alle aus, wenn sie schon an sind. Beim Darüberfahren steht, wie viele an sind.
