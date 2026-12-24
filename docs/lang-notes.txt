@@ -1173,6 +1173,8 @@ SI_FURYSQUALITYOFLIFE_TRAVEL_FROM_THE_MAP_AWAY_FROM_2	settings tooltip | long, w
 SI_FURYSQUALITYOFLIFE_WHEN_YOU_IMPROVE_RETRAIT_OR_ENCHANT_2	settings description text | no limit | locked item CONFIRM prompt (crafting)
 SI_FURYSQUALITYOFLIFE_TYPE_CONFIRM_FOR_ME	settings checkbox label | ~45 chars, wraps | locked item CONFIRM prompt
 SI_FURYSQUALITYOFLIFE_FILLS_IN_CONFIRM_IN_THE_GAME	settings tooltip | long, wraps | locked item CONFIRM prompt
+SI_FURYSQUALITYOFLIFE_TYPE_DESTROY_FOR_ME	settings checkbox label, Start here guide | ~45 chars, wraps | destroy item prompt, use the word the game asks for
+SI_FURYSQUALITYOFLIFE_FILLS_IN_DESTROY	settings tooltip, feature page text | long, wraps | destroy item prompt
 SI_FURYSQUALITYOFLIFE_WHILE_YOU_ARE_HIDDEN_CROUCHED_WITH_2	settings description text | no limit | auto loot stolen items while hidden (thievery)
 SI_FURYSQUALITYOFLIFE_TAKE_STOLEN_ITEMS_WHILE_HIDDEN	walkthrough checkbox label (LAM) | ~45 chars, wraps | stealing while sneaking
 SI_FURYSQUALITYOFLIFE_TURNS_THE_GAME_S_AUTO_LOOT	settings tooltip | long, wraps | auto loot stolen items while hidden

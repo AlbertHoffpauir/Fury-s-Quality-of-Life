@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.24.01"
+QOL.version = "2026.12.24.02"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -275,6 +275,7 @@ local defaults = {
     wayshrineNoAsk = false,    -- travel at once from a wayshrine
     wayshrineRecall = false,   -- ...and from the map anywhere (costs gold)
     lockedConfirm = false,     -- type CONFIRM for locked items
+    destroyConfirm = false,    -- type DESTROY for valuable items
     stolenSneak = false,       -- take stolen items too while hidden
     booksClose = false,        -- close books found in the world at once
     motifBooksClose = false,   -- close the book page of a motif you learn
@@ -673,6 +674,7 @@ local START_SECTIONS = {
     { box = GetString(SI_FURYSQUALITYOFLIFE_AUTO_CONFIRM),
       lines = {
           GetString(SI_FURYSQUALITYOFLIFE_WHEN_YOU_IMPROVE_RETRAIT_OR_ENCHANT),
+          GetString(SI_FURYSQUALITYOFLIFE_FILLS_IN_DESTROY),
           GetString(SI_FURYSQUALITYOFLIFE_KEYBOARD_INTERFACE_ONLY),
       } },
     { box = GetString(SI_FURYSQUALITYOFLIFE_SNEAK_AUTO_LOOT),

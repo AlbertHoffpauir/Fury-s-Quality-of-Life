@@ -425,6 +425,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 *Startet ausgeschaltet.*  
 
 - Wenn du einen gesperrten Gegenstand verbesserst, umwandelst oder verzauberst, lässt dich das Spiel CONFIRM tippen. Dies tippt es für dich ein. Akzeptieren drückst du weiterhin selbst. Nur Tastatur-Oberfläche.
+- **ZERSTÖREN für mich eintippen:** Trägt das Wort ein, wenn das Spiel es vor dem Zerstören eines wertvollen Gegenstands verlangt. Den Knopf drückst du weiterhin selbst. Zerstörte Gegenstände sind endgültig weg.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
 ## Schleichen-Auto-Plündern

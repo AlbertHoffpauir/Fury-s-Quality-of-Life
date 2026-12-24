@@ -425,6 +425,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 *Empieza desactivado.*  
 
 - Cuando mejoras, transmutas o encantas un objeto bloqueado, el juego te hace escribir CONFIRM. Esto lo escribe por ti. Sigues pulsando Aceptar tú. Solo en la interfaz de teclado.
+- **Escribir DESTRUIR por mí:** Escribe la palabra cuando el juego la pide antes de destruir un objeto valioso. Tú sigues pulsando el botón. Lo destruido se pierde para siempre.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
 ## Botín automático en sigilo

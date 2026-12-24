@@ -1200,11 +1200,13 @@ function QOL.InitSettings()
         { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS),
             text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 
-        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_AUTO_CONFIRM), state = On("lockedConfirm") },
+        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_AUTO_CONFIRM), state = On("lockedConfirm", "destroyConfirm") },
         { type = "description",
           text = GetString(SI_FURYSQUALITYOFLIFE_WHEN_YOU_IMPROVE_RETRAIT_OR_ENCHANT_2) },
         Switch("lockedConfirm", GetString(SI_FURYSQUALITYOFLIFE_TYPE_CONFIRM_FOR_ME),
             GetString(SI_FURYSQUALITYOFLIFE_FILLS_IN_CONFIRM_IN_THE_GAME), QOL.RefreshPopups),
+        Switch("destroyConfirm", GetString(SI_FURYSQUALITYOFLIFE_TYPE_DESTROY_FOR_ME),
+            GetString(SI_FURYSQUALITYOFLIFE_FILLS_IN_DESTROY), QOL.RefreshPopups),
         { type = "description", title = GetString(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS),
             text = GetString(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT) },
 

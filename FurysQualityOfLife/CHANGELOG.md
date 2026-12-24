@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.24.02
+- New switch "Type DESTROY for me", in the "Type CONFIRM for me" box: when you destroy a valuable item, or one saved in an Armory build, the word the game asks for is filled in, in your game's language. You still press the button yourself. Off until you turn it on.
+
 ## 2026.12.24.01
 - Pets and companions away: after a trial or dungeon, a stop in a house lost your pet and companion for good. The game said they could be used there, refused, and the addon had already forgotten them. They are remembered now until they are really out, and the house is skipped without the "cannot be used here" alert.
 

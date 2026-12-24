@@ -425,6 +425,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 *Désactivé au départ.*  
 
 - Quand vous améliorez, changez le trait ou enchantez un objet verrouillé, le jeu vous fait taper CONFIRM. Ceci le tape pour vous. Vous appuyez toujours vous-même sur Accepter. Interface clavier uniquement.
+- **Taper DETRUIRE à ma place:** Écrit le mot quand le jeu le demande avant de détruire un objet de valeur. Vous appuyez toujours sur le bouton. Un objet détruit est perdu pour de bon.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
 ## Butin auto en furtivité

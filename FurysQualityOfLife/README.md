@@ -425,6 +425,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 *Starts turned off.*  
 
 - When you improve, retrait or enchant a locked item, the game makes you type CONFIRM. This types it in for you. You still press Accept yourself. Keyboard interface only.
+- **Type DESTROY for me:** Fills in the word when the game asks you to type it before a valuable item is destroyed. You still press the button. Destroyed items are gone for good.
 - If any other addons have this turned on, turn it off there so only one of them does it.
 
 ## Sneak auto loot

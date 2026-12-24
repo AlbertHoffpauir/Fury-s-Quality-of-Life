@@ -121,7 +121,7 @@ The last step counts the features that have an on/off switch: 47 of the 49 (Hous
 [*][B]Skip the first dialog:[/B] bankers, merchants and others open at once, without the greeting.
 [*][B]Tome challenges:[/B] claims finished Tamriel Tomes challenges for you.
 [*][B]Travel to group leader:[/B] hides the "Travel to group leader?" prompt.
-[*][B]Type CONFIRM for me:[/B] types CONFIRM for you when you improve a locked item.
+[*][B]Type CONFIRM for me:[/B] types CONFIRM for you when you improve a locked item. A second switch types DESTROY when you destroy a valuable one. You still press the button yourself.
 [*][B]Wayshrine travel without asking:[/B] travel at a wayshrine without the "Travel to?" box.
 [/LIST]
 

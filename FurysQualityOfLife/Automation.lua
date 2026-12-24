@@ -13,6 +13,10 @@ local LOCKED_DIALOGS = {
     CONFIRM_RETRAIT_LOCKED_ITEM = true,
     CONFIRM_ENCHANT_LOCKED_ITEM = true,
 }
+local DESTROY_DIALOGS = {
+    CONFIRM_DESTROY_ITEM_PROMPT = true,
+    CONFIRM_DESTROY_ARMORY_ITEM_PROMPT = true,
+}
 
 -- Leaving inside a dungeon, trial or battleground throws you out of it: the same test the game's
 -- own "Leave group?" text uses.
@@ -75,14 +79,13 @@ local SKIP = {
     RECALL_CONFIRM = SkipRecall,
 }
 
--- Locked items: after the game shows its "type CONFIRM" box, the word is typed in. You still
--- press Accept. Keyboard interface only (the gamepad boxes are built another way).
-local function FillConfirm(name)
-    if not (QOL.SV().lockedConfirm and LOCKED_DIALOGS[name]) then return end
+-- After the game shows a box that wants a word, the word is typed in. You still press the button.
+-- Keyboard interface only (the gamepad boxes are built another way).
+local function FillWord(name, wordId)
     local dialog = ZO_Dialogs_FindDialog(name)
     local edit = dialog and dialog:GetNamedChild("EditBox")
     if edit and not edit:IsHidden() then
-        edit:SetText(GetString(SI_PERFORM_ACTION_CONFIRMATION))
+        edit:SetText(GetString(wordId))
     end
 end
 
@@ -91,7 +94,11 @@ end
 -- preview: "private function 'OpenMarket'").
 local function OnDialogShown(name, data)
     if LOCKED_DIALOGS[name] then
-        FillConfirm(name)
+        if QOL.SV().lockedConfirm then FillWord(name, SI_PERFORM_ACTION_CONFIRMATION) end
+        return
+    end
+    if DESTROY_DIALOGS[name] then
+        if QOL.SV().destroyConfirm then FillWord(name, SI_DESTROY_ITEM_CONFIRMATION) end
         return
     end
     local skip = SKIP[name]
@@ -680,7 +687,8 @@ end
 -- Turning things on and off. Each Refresh does nothing until its switch is first turned on.
 function QOL.RefreshPopups()
     local sv = QOL.SV()
-    if sv.mailNoAsk or sv.leaveNoAsk or sv.largeNoAsk or sv.wayshrineNoAsk or sv.lockedConfirm then
+    if sv.mailNoAsk or sv.leaveNoAsk or sv.largeNoAsk or sv.wayshrineNoAsk or sv.lockedConfirm
+        or sv.destroyConfirm then
         HookDialogs()
     end
 end
