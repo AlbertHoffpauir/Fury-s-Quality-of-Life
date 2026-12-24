@@ -454,6 +454,8 @@ local function BuildBars(view)
     drops.length = T.DropDown(NAME .. "Length", bar2)
     search = T.SearchBox(NAME .. "Search", bar2, 180, GetString(SI_LIBFURY_W_SEARCH), function() C.Refresh() end,
         S.ROWS_SEARCH_TIP)
+    buttons.fixList = T.Button(NAME .. "FixList", bar2, S.COPY_FIX_LIST, C.CopySpeedFixList, S.SPEED_FIX_LIST_TIP)
+    T.FitButton(buttons.fixList)
     statusLabel = Label(NAME .. "Status", bar2, T.FONT_SMALL, T.WARN)
     statusLabel:SetAnchor(RIGHT, bar2, RIGHT, 0, 0)
 end
@@ -732,6 +734,8 @@ function C.SpeedStatus()
     T.FitButton(buttons.record)
     statusLabel:SetText(text)
     statusLabel:SetHidden(text == "")
+    -- while it records or counts, the status line takes the place of Copy fix list
+    buttons.fixList:SetHidden(state ~= "idle" or not R.Shown())
 end
 
 local function Tick()
@@ -790,6 +794,7 @@ local function ShowParts(hasRun, show)
     for _, d in pairs(drops) do d:SetHidden(not hasRun) end
     drops.length:SetHidden(false)
     buttons.copy:SetHidden(not hasRun)
+    buttons.fixList:SetHidden(not hasRun or R.State() ~= "idle")
     search:SetHidden(not hasRun)
     summary:SetHidden(not hasRun)
     header:SetHidden(not hasRun)
@@ -825,7 +830,7 @@ local function Refresh(view)
     cols = Columns(show, before ~= nil)
     PlaceList(show)
     C.LayoutBar(view, { drops.show, drops.run }, { buttons.record, buttons.reload, buttons.copy })
-    T.LayoutBar(bar2, { drops.compare, drops.addon, drops.length, search }, {})
+    T.LayoutBar(bar2, { drops.compare, drops.addon, drops.length, search }, { buttons.fixList })
     if show == "seconds" then DrawChart(run) end
     shownRows = Filtered(run, show)
 
@@ -883,3 +888,24 @@ function C.CopySpeed()
 end
 
 C.AddView({ id = "speed", label = "VIEW_SPEED", build = Build, refresh = Refresh, layout = Layout })
+
+-- Copy fix list: for the addon picked in Addon, else for the one whose functions the pane shows.
+function C.CopySpeedFixList()
+    local sv = C.SV()
+    local key = sv.speedAddon
+    if key == "all" then key = ShowOf() == "addons" and chosenKey or nil end
+    if not key or string.sub(key, 1, 1) == "@" then
+        C.Theme.Note(S.FIX_LIST_PICK)
+        return
+    end
+    local rows, results = {}, C.Results()
+    for _, row in ipairs(results and C.CodeRows(results) or {}) do
+        if zo_strlower(row.addon) == zo_strlower(key) then rows[#rows + 1] = row end
+    end
+    table.sort(rows, function(a, b)
+        if a.level ~= b.level then return a.level < b.level end
+        if a.file ~= b.file then return a.file < b.file end
+        return a.line < b.line
+    end)
+    C.CopyFixList(rows, { key })
+end

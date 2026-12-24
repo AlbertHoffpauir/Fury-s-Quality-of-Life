@@ -1,6 +1,7 @@
 -- Fury's Addon Checker: the texts to copy. Copy fix list = the same text as the helper's fix list (always English,
--- tabs between the columns) for the rows the list shows now. Copy errors = the errors shown, with their stacks, with
--- account and character names left out. A long text comes in parts: the game's text box holds only so much.
+-- tabs between the columns) for the rows the list shows now, then what was seen in game for those addons. Copy
+-- errors = the errors shown, with their stacks, with names left out. A long text comes in parts: the game's text box
+-- holds only so much.
 
 local C = FurysQualityOfLifeChecker
 local S = C.S
@@ -13,6 +14,14 @@ local INTRO = {
     "When done, list what you changed per file. This list comes from reading the code, not from running it:",
     "the addon still has to be tried in game.",
 }
+-- Seen in game: errors per addon, the slowest functions of the recording shown in Speed (at least this share of the
+-- time all addons took), and a load slower than LOAD_MS. Freezes stay out: they belong to no addon.
+local ERROR_ROWS = 10
+local SLOW_ROWS = 5
+local SLOW_SHARE = 0.01
+local LOAD_MS = 100
+local ERROR_TEXT = 240
+local LOAD_FIX = "Make windows and lists the first time they are opened, not at load."
 
 local function Cell(text) return (string.gsub(text or "", "[\t\r\n]", " ")) end
 
@@ -29,30 +38,219 @@ local function Row(row, several)
         row.rule, Cell(found), Cell(fix) }, "\t")
 end
 
-function C.FixListText(rows)
+local function When(ts) return os.date("%Y-%m-%d %H:%M", ts) end
+
+-- 1310.4 gives "1,310": the fix list is English.
+local function Number(n)
+    local text = tostring(math.floor((n or 0) + 0.5))
+    while true do
+        local changed
+        text, changed = string.gsub(text, "^(-?%d+)(%d%d%d)", "%1,%2")
+        if changed == 0 then return text end
+    end
+end
+
+local function Key(name) return zo_strlower(tostring(name or "")) end
+
+-- The findings the helper wrote for one addon.
+local function FindingsOf(results, addon)
+    for _, a in ipairs(results and results.addons or {}) do
+        if Key(a.name) == Key(addon) then return type(a.findings) == "table" and a.findings or {} end
+    end
+    return {}
+end
+
+-- The most serious Code check finding of an addon's file on one line, for an error row.
+local function FindingOnLine(results, addon, file, line)
+    local best
+    for _, f in ipairs(line > 0 and FindingsOf(results, addon) or {}) do
+        local level = tonumber(f[2]) or 3
+        if tonumber(f[4]) == line and Key(f[3]) == Key(file) and (not best or level < best.level) then
+            best = { rule = tostring(f[1]), file = tostring(f[3]), line = line, level = level }
+        end
+    end
+    return best
+end
+
+local function SeeRow(finding)
+    return string.format("See the %s row for %s line %d.", finding.rule, finding.file, finding.line)
+end
+
+-- "Name (path:line)" gives Name, path, line; a game function an addon called has no place.
+local function Place(n)
+    local name, file, line = string.match(n or "", "^(.-) %(([^()]+):(%d+)%)$")
+    if name then return name, file, tonumber(line) end
+    return n or "?", nil, nil
+end
+
+-- seen.rows hold the six cells with the addon in front; seen.facts say what they come from; seen.stacks the
+-- errors' stacks.
+local function ErrorRow(seen, e, results)
+    local finding = FindingOnLine(results, e.addon, e.file, e.line)
+    local hasStack = #(e.stack or {}) > 0
+    local fix = "-"
+    if finding then
+        fix = SeeRow(finding)
+    elseif hasStack then
+        fix = "Read its stack under STACKS below."
+    end
+    local text = C.Short(Cell(e.text), ERROR_TEXT)
+    local found = e.n == 1 and text .. ", seen once." or string.format("%s, seen %s times.", text, Number(e.n))
+    seen.rows[#seen.rows + 1] = { e.addon, "ERROR", e.file ~= "" and e.file or "(folder)", e.line, "lua-error",
+        found, fix }
+    if hasStack then
+        seen.stacks[#seen.stacks + 1] = { e = e, where = e.addon .. "/" .. e.file .. ":" .. e.line }
+    end
+end
+
+-- The errors of these addons, the most frequent first.
+local function AddErrors(seen, wanted, results)
+    local errors, perAddon, first, last = {}, {}, nil, nil
+    for _, e in ipairs(C.SV().errors or {}) do
+        if wanted[Key(e.addon)] then errors[#errors + 1] = e end
+    end
+    table.sort(errors, function(a, b) return a.n > b.n end)
+    for _, e in ipairs(errors) do
+        perAddon[e.addon] = (perAddon[e.addon] or 0) + 1
+        if perAddon[e.addon] <= ERROR_ROWS then
+            ErrorRow(seen, e, results)
+            first = math.min(first or e.first, e.first)
+            last = math.max(last or e.last, e.last)
+        end
+    end
+    if first and When(first) == When(last) then
+        seen.facts[#seen.facts + 1] = "errors noted " .. When(first)
+    elseif first then
+        seen.facts[#seen.facts + 1] = string.format("errors noted %s to %s", When(first), When(last))
+    end
+end
+
+local function SlowRow(seen, run, f)
+    local name, file, line = Place(f.n)
+    local link = file and C.FindingFor(run, f)
+    local what = file and name or ("Game function " .. name .. ", called by this addon")
+    local found = string.format("%s: %s ms in a %d s recording, %s calls.", what, Number(f.own), run.seconds or 0,
+        Number(f.calls))
+    seen.rows[#seen.rows + 1] = { f.k, "SLOW", file or "(folder)", line or 0, "slow-function", found,
+        link and SeeRow(link) or "-" }
+end
+
+-- The slowest functions of these addons in the recording shown in Speed.
+local function AddSlow(seen, wanted, run)
+    if not run then return end
+    local slow, least = {}, (run.total or 0) * SLOW_SHARE
+    for _, f in ipairs(run.funcs) do
+        if wanted[Key(f.k)] and f.own >= least then
+            slow[f.k] = (slow[f.k] or 0) + 1
+            if slow[f.k] <= SLOW_ROWS then SlowRow(seen, run, f) end
+        end
+    end
+    for _, a in ipairs(run.addons) do
+        if wanted[Key(a.k)] then
+            seen.facts[#seen.facts + 1] = string.format("one %d second recording, %s", run.seconds or 0, When(run.time))
+            return
+        end
+    end
+end
+
+-- A slow load of these addons in the load shown in Load times.
+local function AddLoad(seen, wanted, load)
+    if not load then return end
+    local covered = false
+    for _, a in ipairs(load.addons) do
+        if wanted[Key(a.k)] and a.ms > LOAD_MS then
+            local title = C.Theme.PlainText(load.titles and load.titles[a.k] or a.k)
+            seen.rows[#seen.rows + 1] = { a.k, "LOAD", "(folder)", 0, "load-time",
+                string.format("%s took %s ms to load.", title, Number(a.ms)), LOAD_FIX }
+        end
+        covered = covered or wanted[Key(a.k)] == true
+    end
+    if covered then seen.facts[#seen.facts + 1] = "load timed " .. When(load.time) end
+end
+
+-- What was seen in game for the addons in `wanted` (folder in lower case -> true).
+local function SeenInGame(wanted, results)
+    local seen = { rows = {}, facts = {}, stacks = {} }
+    AddErrors(seen, wanted, results)
+    AddSlow(seen, wanted, C.Rec.Shown())
+    AddLoad(seen, wanted, C.ShownLoad())
+    return seen
+end
+
+-- The SEEN IN GAME lines, or none when nothing was measured for these addons.
+local function SeenLines(wanted, results, several)
+    local seen = SeenInGame(wanted, results)
+    if #seen.facts == 0 then return {} end
+    local out = { "", "SEEN IN GAME: " .. table.concat(seen.facts, "; ") .. ".",
+        "These come from running the addon in game, not from reading its code." }
+    if #seen.rows == 0 then
+        out[#out + 1] = "No errors, slow functions or slow load were seen."
+        return out
+    end
+    for _, r in ipairs(seen.rows) do
+        local file = FileName({ addon = r[1], file = r[3] }, several)
+        out[#out + 1] = table.concat({ r[2], Cell(file), r[4] > 0 and tostring(r[4]) or "-", r[5], r[6], r[7] }, "\t")
+    end
+    if #seen.stacks > 0 then
+        out[#out + 1] = ""
+        out[#out + 1] = "STACKS"
+        for _, st in ipairs(seen.stacks) do
+            out[#out + 1] = st.where .. "  " .. st.e.text
+            for _, line in ipairs(st.e.stack or {}) do out[#out + 1] = line end
+            out[#out + 1] = ""
+        end
+    end
+    return out
+end
+
+-- rows: the Code check rows to list. addons: the addon folders the list is for; the seen-in-game part covers these
+-- and the addons of the rows. "" when there is no addon to list.
+function C.FixListText(rows, addons)
     local results = C.Results()
-    if not results then return "" end
-    local several = #results.addons > 1
-    local versions, names, seen = {}, {}, {}
-    for _, addon in ipairs(results.addons) do versions[tostring(addon.name)] = tostring(addon.version or "") end
+    local versions, checked, order, wanted = {}, {}, {}, {}
+    for _, addon in ipairs(results and results.addons or {}) do
+        versions[Key(addon.name)] = tostring(addon.version or "")
+        checked[Key(addon.name)] = true
+    end
+    local function Want(addon)
+        if wanted[Key(addon)] then return end
+        wanted[Key(addon)] = true
+        order[#order + 1] = addon
+    end
     local n, lines = { 0, 0, 0 }, {}
     for _, row in ipairs(rows) do
         n[row.level] = n[row.level] + 1
-        if not seen[row.addon] then
-            seen[row.addon] = true
-            names[#names + 1] = zo_strtrim(row.addon .. " " .. (versions[row.addon] or ""))
-        end
-        lines[#lines + 1] = Row(row, several)
+        Want(row.addon)
     end
-    local checked = tonumber(results.checked) and os.date("%Y-%m-%d %H:%M", tonumber(results.checked)) or "?"
-    local out = { "FIX LIST: " .. table.concat(names, ", "),
-        string.format("Checked %s by Fury's Addon Checker %s, rules %s. %d must fix, %d should fix, %d tidy.", checked,
-            tostring(results.helper or "?"), tostring(results.rules or "?"), n[1], n[2], n[3]), "" }
+    for _, addon in ipairs(addons or {}) do Want(addon) end
+    if #order == 0 then return "" end
+    local several = #order > 1
+    for _, row in ipairs(rows) do lines[#lines + 1] = Row(row, several) end
+    local names, notChecked = {}, {}
+    for _, addon in ipairs(order) do
+        names[#names + 1] = zo_strtrim(addon .. " " .. (versions[Key(addon)] or ""))
+        if not checked[Key(addon)] then notChecked[#notChecked + 1] = addon end
+    end
+    local out = { "FIX LIST: " .. table.concat(names, ", ") }
+    if #notChecked < #order then
+        local when = tonumber(results.checked) and When(tonumber(results.checked)) or "?"
+        local line = string.format("Checked %s by Fury's Addon Checker %s, rules %s.", when,
+            tostring(results.helper or "?"), tostring(results.rules or "?"))
+            .. string.format(" %d must fix, %d should fix, %d tidy.", n[1], n[2], n[3])
+        if #notChecked > 0 then line = line .. " Not checked: " .. table.concat(notChecked, ", ") .. "." end
+        out[#out + 1] = line
+    else
+        out[#out + 1] = "The code was not checked by the helper yet: only what was seen in game is below."
+    end
+    out[#out + 1] = ""
     for _, line in ipairs(INTRO) do out[#out + 1] = line end
     out[#out + 1] = ""
     out[#out + 1] = "LEVEL\tFILE\tLINE\tRULE\tFOUND\tFIX"
     for _, line in ipairs(lines) do out[#out + 1] = line end
-    return table.concat(out, "\n") .. "\n"
+    local seen = SeenLines(wanted, results, several)
+    local text = table.concat(out, "\n") .. "\n"
+    if #seen > 0 then text = text .. C.NoNames(table.concat(seen, "\n") .. "\n") end
+    return text
 end
 
 -- Names stay out of copied errors: every @account name, and the character names of this account.
@@ -66,8 +264,6 @@ function C.NoNames(text)
     end
     return C.Theme.Scrub(text)
 end
-
-local function When(ts) return os.date("%Y-%m-%d %H:%M", ts) end
 
 function C.ErrorsText(rows)
     local times = 0
@@ -171,8 +367,13 @@ function C.ShowCopy(title, text)
     ShowPart()
 end
 
-function C.CopyFixList(rows)
-    C.ShowCopy(S.COPY_FIX_LIST, C.FixListText(rows or {}))
+function C.CopyFixList(rows, addons)
+    local text = C.FixListText(rows or {}, addons)
+    if text == "" then
+        C.Theme.Note(S.FIX_LIST_PICK)
+        return
+    end
+    C.ShowCopy(S.COPY_FIX_LIST, text)
 end
 
 function C.CopyErrors(rows)

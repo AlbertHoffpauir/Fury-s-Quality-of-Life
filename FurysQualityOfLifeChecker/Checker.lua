@@ -13,7 +13,7 @@ ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFECHECKER_RECORD", S.BINDING_
 
 C.name = "FurysQualityOfLifeChecker"
 C.title = "Fury's Addon Checker"
-C.version = "2026.12.24.04"
+C.version = "2026.12.24.05"
 -- The newest helper on GitHub (the helper's tests hold it to AddonChecker/version.json), so results from an
 -- older helper get a line that a newer one is out.
 C.NEWEST_HELPER = "1.0.2"
@@ -128,6 +128,17 @@ function C.Ms(ms)
 end
 
 function C.Sec(ms) return C.Theme.Fmt("%.1f s", (ms or 0) / 1000) end
+
+-- Text no longer than n bytes, never cut inside a letter.
+function C.Short(text, n)
+    if #text <= n then return text end
+    while n > 0 do
+        local nextByte = string.byte(text, n + 1)
+        if nextByte < 128 or nextByte >= 192 then break end
+        n = n - 1
+    end
+    return string.sub(text, 1, n)
+end
 
 -- The login pop-up comes once per login, not after every reload: ReloadUI marks the time it was called. The mark
 -- only goes in while something is measured.

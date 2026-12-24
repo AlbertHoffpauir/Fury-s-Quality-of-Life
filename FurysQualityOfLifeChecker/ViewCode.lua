@@ -66,6 +66,14 @@ local function MakeRows(results)
     return rows
 end
 
+-- Every row of the results file, made once for it (Copy fix list in Speed uses them too).
+function C.CodeRows(results)
+    if builtFor ~= results then
+        allRows, builtFor, chosen = MakeRows(results), results, nil
+    end
+    return allRows
+end
+
 local function Cell(row, id)
     if id == "level" then return LevelWord(row.level) end
     if id == "line" then return row.line > 0 and tostring(row.line) or "-" end
@@ -204,8 +212,10 @@ local function BuildBars(view)
     drops.level = T.DropDown(NAME .. "Level", bar)
     drops.rule = T.DropDown(NAME .. "Rule", bar)
     buttons.read = T.Button(NAME .. "Read", bar, S.READ_NEW, C.ReadNewResults, S.READ_NEW_TIP)
-    buttons.copy = T.Button(NAME .. "Copy", bar, S.COPY_FIX_LIST, function() C.CopyFixList(shownRows) end,
-        S.COPY_FIX_LIST_TIP, "main")
+    buttons.copy = T.Button(NAME .. "Copy", bar, S.COPY_FIX_LIST, function()
+        local sv = C.SV()
+        C.CopyFixList(shownRows, sv.addon == "all" and Addons(C.Results()) or { sv.addon })
+    end, S.COPY_FIX_LIST_TIP, "main")
     T.FitButton(buttons.read)
     T.FitButton(buttons.copy)
 
@@ -402,9 +412,7 @@ local function Refresh(view)
         return
     end
     T.ShowEmpty(emptyNone, nil)
-    if builtFor ~= results then
-        allRows, builtFor, chosen = MakeRows(results), results, nil
-    end
+    C.CodeRows(results)
     local sv = C.SV()
     if sv.addon ~= "all" and not ZO_IsElementInNumericallyIndexedTable(Addons(results), sv.addon) then
         sv.addon = "all"

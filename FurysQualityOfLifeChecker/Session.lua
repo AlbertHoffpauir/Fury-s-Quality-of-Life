@@ -67,17 +67,6 @@ local function SaveSoon()
     if GetTimeStamp() - lastSave >= SAVE_GAP_S then Save() end
 end
 
--- Text no longer than n bytes, never cut inside a letter.
-local function Short(text, n)
-    if #text <= n then return text end
-    while n > 0 do
-        local nextByte = string.byte(text, n + 1)
-        if nextByte < 128 or nextByte >= 192 then break end
-        n = n - 1
-    end
-    return string.sub(text, 1, n)
-end
-
 -- Were you at the keyboard: the last moment you moved, turned the camera, clicked, or opened or used something.
 -- When that comes after a long still time, the still time is kept: if the session then ends at a loading screen
 -- within a few seconds, the idle timeout closed what was open, and the end reads as that timeout.
@@ -394,7 +383,7 @@ end
 
 local function OnError(_, text)
     cur.errors = (cur.errors or 0) + 1
-    Trail("error", Short(tostring(text), ERROR_TEXT))
+    Trail("error", C.Short(tostring(text), ERROR_TEXT))
     SaveSoon()
 end
 

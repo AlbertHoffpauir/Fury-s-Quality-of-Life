@@ -1494,3 +1494,12 @@ function) and ReloadUI (before it); these stay for that session of the UI but do
 Recorder.lua runs the game's script profiler only between Record and its stop, then counts the frames a little
 every frame (12 ms at most) and waits while the Performance Toolset's own recorder runs. It does not hide or change the game's own error pop-up and reads no other addon's data.
 Copy errors leaves out every @account name and this account's character names.
+
+Copy fix list (Code check: the rows shown, for the addon picked or every checked addon; Speed: the addon picked in
+Addon, else the one in the pane) gives the helper's fix list text, always English with tabs, then a SEEN IN GAME
+part for the same addons when anything was measured for them: ERROR rows (up to 10 per addon, most frequent first,
+with a STACKS block after the table), SLOW rows (up to 5 functions per addon from the recording shown in Speed, each
+at least 1% of all addon time), a LOAD row (the load shown in Load times, over 100 ms). An ERROR row names the
+Code check finding on its line, a SLOW row the one inside its function (start line to the next recorded function of
+that file); no advice is made up without one. Freezes stay out (they belong to no addon). Names are left out of the
+SEEN IN GAME part. The helper does not write this part yet.
