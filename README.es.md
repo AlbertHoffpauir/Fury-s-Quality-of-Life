@@ -53,7 +53,7 @@ Los 12 pasos:
 
 1. **Bienvenida.** Cómo funciona la guía. Si ya usas el addon, dice cuántas funciones tienes activadas.
 2. **Desmantelar equipo.** Seleccionar todo (recomendado), Refinar todo, Bloquear lo que llevo puesto (recomendado). Tres líneas numeradas muestran cómo usar Seleccionar todo.
-3. **Bolsas y botín.** Abrir todo, contenedores de bonificación, Filetear todo, ligar piezas de conjunto sin coleccionar, escribir CONFIRM por mí.
+3. **Bolsas y botín.** Abrir todo, contenedores de bonificación, Filetear todo, ligar piezas de conjunto sin coleccionar, escribir CONFIRMAR por mí.
 4. **Encontrar un grupo.** Alerta de cola (recomendado) con un botón para probarla, mazmorras de la A a la Z (recomendado), cola del Stickerbook, ventana del buscador de grupo.
 5. **En grupo.** @nombres (recomendado), revisión de equipo con el botón **Revisar ahora**, guardar mascota y compañero, aviso de cofre, Quién inició el combate.
 6. **Después de la partida: tarjeta de puntuación.** Guardar tarjetas de puntuación de partida, con un botón para abrir la última partida, y el registro de combate en mazmorras y pruebas.
@@ -420,11 +420,11 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Viajar desde el mapa lejos de una ermita cuesta oro, así que sigue preguntando salvo que actives "También desde el mapa en cualquier sitio". Con un tiempo de espera de viaje, o sin oro suficiente, el cuadro propio del juego se muestra como siempre.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
-## Escribir CONFIRM por mí
+## Escribir CONFIRMAR por mí
 
 *Empieza desactivado.*  
 
-- Cuando mejoras, transmutas o encantas un objeto bloqueado, el juego te hace escribir CONFIRM. Esto lo escribe por ti. Sigues pulsando Aceptar tú. Solo en la interfaz de teclado.
+- Cuando mejoras, transmutas o encantas un objeto bloqueado, el juego te hace escribir CONFIRMAR. Esto lo escribe por ti. Sigues pulsando Aceptar tú. Solo en la interfaz de teclado.
 - **Escribir DESTRUIR por mí:** Escribe la palabra cuando el juego la pide antes de destruir un objeto valioso. Tú sigues pulsando el botón. Lo destruido se pierde para siempre.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 

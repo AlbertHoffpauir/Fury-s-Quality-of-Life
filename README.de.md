@@ -53,7 +53,7 @@ Die 12 Schritte:
 
 1. **Willkommen.** Wie die Anleitung funktioniert. Wenn du das Addon schon nutzt, sagt sie, wie viele Funktionen eingeschaltet sind.
 2. **Ausrüstung verwerten.** Alles auswählen (empfohlen), Alles veredeln, Getragenes sperren (empfohlen). Drei nummerierte Zeilen zeigen, wie Alles auswählen geht.
-3. **Taschen und Beute.** Alle öffnen, Bonusbehälter, Alle filetieren, ungesammelte Setteile binden, CONFIRM für mich eintippen.
+3. **Taschen und Beute.** Alle öffnen, Bonusbehälter, Alle filetieren, ungesammelte Setteile binden, BESTÄTIGEN für mich eintippen.
 4. **Eine Gruppe finden.** Warteschlangen-Alarm (empfohlen) mit einem Knopf zum Testen, Verliese A bis Z (empfohlen), Stickerbuch-Warteschlange, Gruppensuche-Fenster.
 5. **In einer Gruppe.** @Namen (empfohlen), Ausrüstungsprüfung mit dem Knopf **Jetzt prüfen**, Begleiter und Gefährte wegschicken, Truhen-Ansage, Wer hat gepullt.
 6. **Nach dem Lauf: Lauf-Punktekarte.** Lauf-Punktekarten behalten mit einem Knopf für den letzten Lauf, dazu das Kampfprotokoll in Verliesen und Prüfungen.
@@ -420,11 +420,11 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Reisen von der Karte fern von einem Wegschrein kostet Gold, daher fragt es dort weiterhin, außer du schaltest „Auch überall von der Karte“ ein. Bei einer Reiseabklingzeit oder zu wenig Gold erscheint wie immer das eigene Feld des Spiels.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
-## CONFIRM für mich tippen
+## BESTÄTIGEN für mich tippen
 
 *Startet ausgeschaltet.*  
 
-- Wenn du einen gesperrten Gegenstand verbesserst, umwandelst oder verzauberst, lässt dich das Spiel CONFIRM tippen. Dies tippt es für dich ein. Akzeptieren drückst du weiterhin selbst. Nur Tastatur-Oberfläche.
+- Wenn du einen gesperrten Gegenstand verbesserst, umwandelst oder verzauberst, lässt dich das Spiel BESTÄTIGEN tippen. Dies tippt es für dich ein. Akzeptieren drückst du weiterhin selbst. Nur Tastatur-Oberfläche.
 - **ZERSTÖREN für mich eintippen:** Trägt das Wort ein, wenn das Spiel es vor dem Zerstören eines wertvollen Gegenstands verlangt. Den Knopf drückst du weiterhin selbst. Zerstörte Gegenstände sind endgültig weg.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 

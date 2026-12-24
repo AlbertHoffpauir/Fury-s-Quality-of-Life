@@ -53,7 +53,7 @@ Les 12 étapes :
 
 1. **Bienvenue.** Comment marche le guide. Si vous utilisez déjà l'addon, il dit combien de fonctions sont activées.
 2. **Démonter l'équipement.** Tout sélectionner (conseillé), Tout raffiner, Verrouiller ce que je porte (conseillé). Trois lignes numérotées montrent comment utiliser Tout sélectionner.
-3. **Sacs et butin.** Tout ouvrir, conteneurs bonus, Tout lever en filets, lier les pièces d'ensemble non collectionnées, taper CONFIRM pour moi.
+3. **Sacs et butin.** Tout ouvrir, conteneurs bonus, Tout lever en filets, lier les pièces d'ensemble non collectionnées, taper CONFIRMER pour moi.
 4. **Trouver un groupe.** Alerte de file (conseillé) avec un bouton pour l'essayer, donjons de A à Z (conseillé), file du Stickerbook, fenêtre de recherche de groupe.
 5. **En groupe.** @noms (conseillé), vérification de l'équipement avec le bouton **Vérifier maintenant**, familier et compagnon renvoyés, annonce de coffre, Qui a lancé le combat.
 6. **Après la partie : carte de score de partie.** Garder les cartes de score, avec un bouton pour ouvrir la dernière partie, et le journal de combat dans les donjons et les épreuves.
@@ -420,11 +420,11 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Voyager depuis la carte loin d'un oratoire coûte de l'or, donc il demande encore, sauf si vous activez « Aussi depuis la carte partout ». Avec un temps de recharge de voyage, ou pas assez d'or, la fenêtre du jeu s'affiche comme toujours.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
-## Taper CONFIRM pour moi
+## Taper CONFIRMER pour moi
 
 *Désactivé au départ.*  
 
-- Quand vous améliorez, changez le trait ou enchantez un objet verrouillé, le jeu vous fait taper CONFIRM. Ceci le tape pour vous. Vous appuyez toujours vous-même sur Accepter. Interface clavier uniquement.
+- Quand vous améliorez, changez le trait ou enchantez un objet verrouillé, le jeu vous fait taper CONFIRMER. Ceci le tape pour vous. Vous appuyez toujours vous-même sur Accepter. Interface clavier uniquement.
 - **Taper DETRUIRE à ma place:** Écrit le mot quand le jeu le demande avant de détruire un objet de valeur. Vous appuyez toujours sur le bouton. Un objet détruit est perdu pour de bon.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 

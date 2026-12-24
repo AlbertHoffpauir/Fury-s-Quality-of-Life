@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.24.03
+- German, French, Spanish, Russian and Chinese: the "Type CONFIRM for me" texts now name the word your game really asks for. What gets typed was already right.
+
 ## 2026.12.24.02
 - New switch "Type DESTROY for me", in the "Type CONFIRM for me" box: when you destroy a valuable item, or one saved in an Armory build, the word the game asks for is filled in, in your game's language. You still press the button yourself. Off until you turn it on.
 
