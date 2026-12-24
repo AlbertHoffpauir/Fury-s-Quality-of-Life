@@ -1,5 +1,6 @@
--- Fury's Addon Checker: Copy fix list. The same text as the helper's fix list (always English, tabs between the
--- columns) for the rows the list shows now. A long list comes in parts: the game's text box holds only so much.
+-- Fury's Addon Checker: the texts to copy. Copy fix list = the same text as the helper's fix list (always English,
+-- tabs between the columns) for the rows the list shows now. Copy errors = the errors shown, with their stacks, with
+-- account and character names left out. A long text comes in parts: the game's text box holds only so much.
 
 local C = FurysQualityOfLifeChecker
 local S = C.S
@@ -54,6 +55,40 @@ function C.FixListText(rows)
     return table.concat(out, "\n") .. "\n"
 end
 
+-- Names stay out of copied errors: every @account name, and the character names of this account.
+function C.NoNames(text)
+    text = string.gsub(text, "@[%w_%.%-']+", "@account")
+    for i = 1, GetNumCharacters() do
+        local name = zo_strformat(SI_UNIT_NAME, (GetCharacterInfo(i)))
+        if name and #name > 2 then
+            text = string.gsub(text, (string.gsub(name, "%p", "%%%0")), "(character)")
+        end
+    end
+    return C.Theme.Scrub(text)
+end
+
+local function When(ts) return os.date("%Y-%m-%d %H:%M", ts) end
+
+function C.ErrorsText(rows)
+    local times = 0
+    for _, row in ipairs(rows) do times = times + row.e.n end
+    local out = { string.format("ERRORS SEEN IN GAME: %d different, %d times, caught by Fury's Addon Checker %s.", #rows,
+            times, C.version),
+        "Copied " .. When(GetTimeStamp()) .. ". Account and character names are left out.", "",
+        "For an AI assistant: each block is one error the game reported, with the addon folder, the file and line,",
+        "how often it came and when, then the error and its stack. Fix the cause at that line. Change nothing else.", "",
+        "ADDON\tFILE\tLINE\tTIMES\tFIRST\tLAST" }
+    for _, row in ipairs(rows) do
+        local e = row.e
+        out[#out + 1] = table.concat({ e.addon ~= "" and e.addon or "-", e.file ~= "" and e.file or "-",
+            e.line > 0 and tostring(e.line) or "-", tostring(e.n), When(e.first), When(e.last) }, "\t")
+        out[#out + 1] = e.text
+        for _, line in ipairs(e.stack or {}) do out[#out + 1] = line end
+        out[#out + 1] = ""
+    end
+    return C.NoNames(table.concat(out, "\n") .. "\n")
+end
+
 -- Whole lines, at most PART_CHARS in a part.
 local function Parts(text)
     local parts, current, size = {}, {}, 0
@@ -95,7 +130,6 @@ local function BuildCopy()
     T.Window(cw, { small = true })
     T.CloseTip(cw:GetNamedChild("Close"))
     SCENE_MANAGER:RegisterTopLevel(cw, false)
-    cw:GetNamedChild("Title"):SetText(S.COPY_FIX_LIST)
     local back = WINDOW_MANAGER:CreateControlFromVirtual(cw:GetName() .. "TextBack", cw, "ZO_EditBackdrop")
     back:SetAnchor(TOPLEFT, cw, TOPLEFT, 20, 56)
     back:SetAnchor(BOTTOMRIGHT, cw, BOTTOMRIGHT, -20, -56)
@@ -126,12 +160,21 @@ local function BuildCopy()
     T.KeepSize(cw)
 end
 
-function C.CopyFixList(rows)
-    local text = C.FixListText(rows or {})
+-- The copy window with `text`, selected for Ctrl+C.
+function C.ShowCopy(title, text)
     if text == "" then return end
     if not copy then BuildCopy() end
+    copy.win:GetNamedChild("Title"):SetText(title)
     copy.parts, copy.index = Parts(text), 1
     SCENE_MANAGER:ShowTopLevel(copy.win)
     C.Theme.OnTop(copy.win)
     ShowPart()
+end
+
+function C.CopyFixList(rows)
+    C.ShowCopy(S.COPY_FIX_LIST, C.FixListText(rows or {}))
+end
+
+function C.CopyErrors(rows)
+    if #rows > 0 then C.ShowCopy(S.COPY_ERRORS, C.ErrorsText(rows)) end
 end

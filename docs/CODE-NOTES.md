@@ -1427,3 +1427,29 @@ How it works, in group dungeons, trials and arenas:
 Switches: only boss fights, skip it when a tank pulled, hide "couldn't tell". The answer is
 whoever's report arrived first (about every two seconds), so it is close, not a referee.
 ```
+
+## FurysQualityOfLifeChecker (the addon checker in game)
+
+A folder of its own inside the Quality of Life download, with its own saved file
+(SavedVariables\FurysQualityOfLifeChecker.lua, one set for the whole PC like every Fury addon). The Windows
+helper (AddonChecker/) will read that file, so its shapes stay flat and are listed here:
+
+- `view`: the window's view, "code", "errors" or "measure".
+- `addon`, `level`, `rule`, `sort`: the Code check filters. `errAddon`, `errSort`: the Errors view's.
+- `on`: `{ errors = true }` while a switch in What is measured is on. A switch that is off has no key.
+- `offAfter`: days until everything turns off again (1, 7, 30; 0 = never). `offAt`: that time (GetTimeStamp),
+  nil while nothing is on. It counts from the last switch turned on. Checked at each load: once passed, every
+  switch goes off before anything starts, and one small pop-up says so.
+- `reloadAt`: set by a hook on ReloadUI, put in only while something is on. A load within 5 minutes of it is
+  that reload, so the "measuring now" pop-up shows once per login, not after every reload.
+- `errors`: the newest 100 different errors, a list of
+  `{ text, addon, file, line, n, first, last, stack }`: text = the error's first line (the key: the same text
+  again counts n + 1), addon = the folder of the first `user:/AddOns/<folder>/` path in the error ("" when
+  none), file = the path inside that folder, line = 0 when none, first and last = GetTimeStamp, stack = up to
+  30 lines without the `<Locals>` parts (long, and they can hold names). Every string is cut under 1,990
+  bytes; the saved file cuts strings at 1,999.
+
+With every switch off the addon registers its own add-on loaded event and nothing else (the one-time welcome
+adds player activated once). Errors.lua registers the game's Lua error event (error text, error code) only
+while Errors is on. It does not hide or change the game's own error pop-up and reads no other addon's data.
+Copy errors leaves out every @account name and this account's character names.

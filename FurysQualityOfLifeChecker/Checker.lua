@@ -1,6 +1,7 @@
 -- Fury's Addon Checker: the in-game part of the addon checker in Fury's Quality of Life. It shows what the
--- Windows helper found in addon files (Data/Results.lua, written by the helper). This addon's code was written
--- with the assistance of AI, working from my designs and direction. License: PolyForm Noncommercial 1.0.0.
+-- Windows helper found in addon files (Data/Results.lua, written by the helper) and what it measures in game while
+-- a switch in What is measured is on. This addon's code was written with the assistance of AI, working from my
+-- designs and direction. License: PolyForm Noncommercial 1.0.0.
 
 FurysQualityOfLifeChecker = {}
 local C = FurysQualityOfLifeChecker
@@ -11,18 +12,31 @@ ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFECHECKER_WINDOW", S.BINDING_
 
 C.name = "FurysQualityOfLifeChecker"
 C.title = "Fury's Addon Checker"
-C.version = "2026.12.24.01"
--- The newest helper on GitHub. The push gate checks it against AddonChecker/version.json, so results from
--- an older helper get a line that a newer one is out.
+C.version = "2026.12.24.02"
+-- The newest helper on GitHub (the helper's tests hold it to AddonChecker/version.json), so results from an
+-- older helper get a line that a newer one is out.
 C.NEWEST_HELPER = "1.0.1"
 C.HELPER_URL = "https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/tree/main/AddonChecker"
 
+local DAY = 86400
+-- A load that comes this many seconds or less after ReloadUI was called is that reload, not a login.
+local RELOAD_GAP = 300
+
 local defaults = {
     welcomed = false,
+    view = "code",
+    -- Code check
     addon = "all",
     level = 0,       -- 0 every level, else 1 must fix, 2 should fix, 3 tidy
     rule = "all",
     sort = { col = "level", desc = false },
+    -- What is measured: on[id] = true while a switch is on (all off on a new install). Everything turns off
+    -- again offAfter days after a switch was last turned on (0 = never); offAt is that time.
+    on = {},
+    offAfter = 7,
+    -- Errors
+    errAddon = "all",
+    errSort = { col = "last", desc = true },
 }
 
 local sv
@@ -69,10 +83,87 @@ function C.Fill(text, args)
     return (string.gsub(text or "", "{(%d)}", function(n) return args[tonumber(n)] or "" end))
 end
 
+-- What is measured: the switches. Each measure's file adds itself here: C.measures[id] = { start =, stop = }.
+-- Nothing runs while its switch is off.
+C.measures = {}
+
+function C.IsOn(id) return sv.on[id] == true end
+
+function C.AnyOn() return next(sv.on) ~= nil end
+
+-- What is on now, A to Z by name, for the pop-ups and the window ("Errors, Freezes").
+function C.OnNames()
+    local names = {}
+    for id in pairs(sv.on) do names[#names + 1] = S["M_" .. string.upper(id)] or id end
+    table.sort(names)
+    return table.concat(names, ", ")
+end
+
+-- The login pop-up comes once per login, not after every reload: ReloadUI marks the time it was called. The mark
+-- only goes in while something is measured.
+local watchingReloads
+local function WatchReloads()
+    if watchingReloads then return end
+    watchingReloads = true
+    ZO_PreHook("ReloadUI", function()
+        if C.AnyOn() then sv.reloadAt = GetTimeStamp() end
+    end)
+end
+
+-- The days count again from the last switch turned on.
+local function SetOffAt()
+    sv.offAt = (C.AnyOn() and sv.offAfter > 0) and GetTimeStamp() + sv.offAfter * DAY or nil
+end
+
+function C.SetOn(id, on)
+    local measure = C.measures[id]
+    if not measure or C.IsOn(id) == (on == true) then return end
+    if on then
+        sv.on[id] = true
+        WatchReloads()
+        measure.start()
+        SetOffAt()
+    else
+        sv.on[id] = nil
+        measure.stop()
+        if not C.AnyOn() then sv.offAt = nil end
+    end
+    C.Refresh()
+end
+
+function C.AllOff()
+    local ids = {}
+    for id in pairs(sv.on) do ids[#ids + 1] = id end
+    for _, id in ipairs(ids) do C.SetOn(id, false) end
+end
+
+function C.SetOffAfter(days)
+    sv.offAfter = days
+    SetOffAt()
+    C.Refresh()
+end
+
+-- "It all turns off by itself on Dec 31." or "It stays on until you turn it off."
+function C.OffText()
+    if sv.offAt then return string.format(S.OFF_ON_DATE, C.Theme.Date(sv.offAt)) end
+    return S.OFF_NEVER
+end
+
 local function Help()
     C.Theme.Chat(string.format(GetString(SI_LIBFURY_W_N_VN_COMMANDS_2), C.title, C.version))
     C.Theme.Chat(S.HELP_OPEN)
+    C.Theme.Chat(S.HELP_OFF)
     C.Theme.SlashHelp("/fchecker", "start", "move")
+end
+
+local function TurnAllOff()
+    if not C.AnyOn() then
+        C.Theme.Chat(S.NOTHING_ON)
+        return
+    end
+    local names = C.OnNames()
+    C.AllOff()
+    C.Theme.Chat(string.format(S.ALL_OFF_DONE, names))
 end
 
 local function Slash(args)
@@ -81,14 +172,43 @@ local function Slash(args)
         C.ToggleWindow()
     elseif word == "start" or word == "guide" then
         C.ShowGuide()
+    elseif word == "off" then
+        TurnAllOff()
     elseif not C.Theme.SlashWord(word) then
         Help()
     end
 end
 
+local loginNote   -- the pop-up for this login, if there is one
+
 local function OnPlayerActivated()
     EVENT_MANAGER:UnregisterForEvent(C.name, EVENT_PLAYER_ACTIVATED)
     C.Theme.Welcome(sv, "welcomed", S.WELCOME)
+    if loginNote then C.Theme.Note(loginNote, "warn", 8000) end
+    loginNote = nil
+end
+
+-- At load: everything off once its days have passed (with a pop-up that says so), else whatever is on starts again,
+-- with a pop-up at a login (not at a reload) that says what runs.
+local function StartMeasures()
+    local now = GetTimeStamp()
+    local reload = sv.reloadAt ~= nil and now >= sv.reloadAt and now - sv.reloadAt <= RELOAD_GAP
+    sv.reloadAt = nil
+    for id in pairs(sv.on) do
+        if not C.measures[id] then sv.on[id] = nil end   -- a measure an older or newer version had
+    end
+    if not C.AnyOn() then
+        sv.offAt = nil
+        return
+    end
+    if sv.offAt and now >= sv.offAt then
+        loginNote = string.format(S.TURNED_OFF, C.OnNames())
+        sv.on, sv.offAt = {}, nil
+        return
+    end
+    WatchReloads()
+    for id in pairs(sv.on) do C.measures[id].start() end
+    if not reload then loginNote = string.format(S.MEASURING, C.OnNames()) .. " " .. C.OffText() end
 end
 
 local function OnAddOnLoaded(_, name)
@@ -99,7 +219,8 @@ local function OnAddOnLoaded(_, name)
         if sv[key] == nil then sv[key] = type(value) == "table" and ZO_ShallowTableCopy(value) or value end
     end
     C.Theme.Slash(Slash, "/furychecker", "/fchecker")
-    if not sv.welcomed then
+    StartMeasures()
+    if not sv.welcomed or loginNote then
         EVENT_MANAGER:RegisterForEvent(C.name, EVENT_PLAYER_ACTIVATED, OnPlayerActivated)
     end
 end
