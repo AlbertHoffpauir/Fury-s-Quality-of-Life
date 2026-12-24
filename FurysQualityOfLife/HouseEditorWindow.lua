@@ -300,7 +300,14 @@ local function MakeItemTab(tab)
         function() PickItem(HE.Target()) end)
     local last = Btn(NAME .. "ItemLast", p, G(SI_FURYSQUALITYOFLIFE_HE_PICK_LAST), G(SI_FURYSQUALITYOFLIFE_HE_PICK_LAST_TIP),
         function() PickItem(HE.Placed(lastPlaced) and lastPlaced or nil) end)
-    Row(p, 0, 0, look, last)
+    local clear = Btn(NAME .. "ItemClear", p, G(SI_FURYSQUALITYOFLIFE_HE_CLEAR_ITEM), G(SI_FURYSQUALITYOFLIFE_HE_CLEAR_ITEM_TIP),
+        function()
+            item = nil
+            Status("")
+            HE.Marks.Focus(nil)
+            FillItem()
+        end)
+    Row(p, 0, 0, look, last, clear)
     tab.name = Label(NAME .. "ItemName", p, T.FONT_TITLE, T.TEXT)
     tab.name:SetAnchor(TOPLEFT, p, TOPLEFT, 0, 42)
     tab.name:SetAnchor(TOPRIGHT, p, TOPRIGHT, 0, 42)

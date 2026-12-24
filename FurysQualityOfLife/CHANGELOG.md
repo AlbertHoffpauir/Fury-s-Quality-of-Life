@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.18
+- House editor, Item tab: a Clear selected button. It unpicks the item; nothing moves and the group stays as it is.
+
 ## 2026.12.23.17
 - Group frame companion owner and survey place notes take their color from the theme (same colors in Fury Night; they follow Plain ESO now).
 
