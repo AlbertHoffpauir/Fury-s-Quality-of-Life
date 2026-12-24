@@ -170,16 +170,15 @@ Exit code: 0 when there is nothing to fix first, 1 when there is at least one Mu
 
 - Names made while the addon runs (`_G[name]`, `setfenv`, `loadstring`) are out of its sight. It never reports what it cannot prove.
 - Functions that come from a library: when a library the manifest lists is not installed next to the addon, calls it cannot place are one note, not findings. Check the addon in your AddOns folder with everything it lists installed.
-- The list of game functions is for game version 101051. For an addon made for a newer game version, the game function check becomes a note until newer rules are out.
-- Lua syntax: with a Lua 5.1 compiler (luac) next to the helper or on the PATH, the message is the compiler's own; without one, the helper's own reader gives it.
+- The list of game functions is for game version 101051. For an addon made for a newer game version, the game function check becomes a note until a newer helper is out.
 
 ## Files it reads and writes
 
 - It reads the files of the addons you tick, and nothing else of them. It never changes an addon's files and never runs them.
-- Its own folder, %LOCALAPPDATA%\Fury's Addon Checker: settings.json (your choices), log.txt (the lines from the box at the bottom), rules\ (newer rules when you download them), and the checks built for your PC (Checks-*.dll; safe to delete).
+- Its own folder, %LOCALAPPDATA%\Fury's Addon Checker: settings.json (your choices), log.txt (the lines from the box at the bottom), and the checks built for your PC (Checks-*.dll; safe to delete).
 - The results for the game: AddOns\FurysQualityOfLifeChecker\Data\Results.lua, only when that addon is installed. An addon manager's update of Quality of Life empties it; press Check again.
 - A fix list, where you save one.
-- When the window opens it reads one small file from this repository on GitHub, to say at the top right whether a newer helper or newer rules are out. It gives up after 3 seconds and works the same without. It never updates itself: a newer helper is a new download, and newer rules are downloaded only after you click "New rules are out" and say yes.
+- It never goes online. Newer rules come with a newer helper: a new download from this page.
 
 The window takes the look of Fury's addons, and their ESO theme when you picked it in game.
 

@@ -3,11 +3,9 @@
 # assistant. It only reads addon files: it never changes them and never runs them. Start it with
 # "Fury's Addon Checker.cmd".
 #
-# Files it writes: its own folder %LOCALAPPDATA%\Fury's Addon Checker (settings, log, newer rules, the
-# checks built once for this PC), a fix list where you save one, and the results file for the game in
-# AddOns\FurysQualityOfLifeChecker\Data\Results.lua when that addon is installed.
-# It goes online only to read version.json from GitHub at start, and to download newer rules when you
-# click "New rules are out".
+# Files it writes: its own folder %LOCALAPPDATA%\Fury's Addon Checker (settings, log, the checks built
+# once for this PC), a fix list where you save one, and the results file for the game in
+# AddOns\FurysQualityOfLifeChecker\Data\Results.lua when that addon is installed. It never goes online.
 #
 #   -AddOns <folder>    open on this AddOns folder (or one addon's own folder)
 #   -SelfTest <folder>  for troubleshooting: opens the window, checks the ticked addons (or the first one),
@@ -59,11 +57,6 @@ $script:filling = $false
 $script:watchers = New-Object System.Collections.Generic.List[object]
 $script:changed = ''
 $script:gameNoteShown = $false
-$script:update = $null
-$script:statusAction = ''
-$script:versionTask = $null
-$script:versionClient = $null
-$script:versionStarted = $null
 $maxRows = 2000
 
 # The AddOns folder: -AddOns, else the one used last time, else the game's own (live first).
@@ -117,7 +110,6 @@ if ($theme -eq 'eso') {
 $levelColor = @{ must = $col.Bad; should = $col.Warn; tidy = $col.Tidy }
 $cursorWait   = [System.Windows.Forms.Cursors]::WaitCursor
 $cursorNormal = [System.Windows.Forms.Cursors]::Default
-$cursorHand   = [System.Windows.Forms.Cursors]::Hand
 
 # Hover tips in the same colors: near-black with an indigo edge.
 $tip = New-Object System.Windows.Forms.ToolTip
@@ -189,10 +181,6 @@ $form.BackColor = $col.Panel; $form.ForeColor = $col.Text; $form.Font = $fontBod
 $form.KeyPreview = $true
 
 $form.Controls.Add((New-Label "Fury's Addon Checker" 20 10 480 40 $col.Text $fontTitle))
-$statusLabel = New-Label '' 520 20 580 24 $col.Good $fontBold
-$statusLabel.TextAlign = [System.Drawing.ContentAlignment]::MiddleRight
-$statusLabel.Anchor = $anchorTopRight
-$form.Controls.Add($statusLabel)
 $line = New-Object System.Windows.Forms.Panel
 $line.Left = 20; $line.Top = 54; $line.Width = 1080; $line.Height = 2; $line.BackColor = $col.Violet
 $line.Anchor = $anchorTopWide
@@ -769,85 +757,6 @@ function Set-Watchers {
     }
 }
 
-# ---- newer helper or rules on GitHub (top right) ----
-
-function Set-Status($update) {
-    $script:update = $update
-    $script:statusAction = ''
-    $statusLabel.Text = $update.Text
-    $statusLabel.Cursor = $cursorNormal
-    $tip.SetToolTip($statusLabel, '')
-    if ($update.Kind -eq 'current') {
-        $statusLabel.ForeColor = $col.Good
-    } elseif ($update.Kind -eq 'helper') {
-        $statusLabel.ForeColor = $col.Blue
-        $statusLabel.Cursor = $cursorHand
-        $script:statusAction = 'helper'
-        $tip.SetToolTip($statusLabel, 'Opens the download page on GitHub in your browser. The helper never updates itself.')
-    } elseif ($update.Kind -eq 'rules') {
-        $statusLabel.ForeColor = $col.Blue
-        $statusLabel.Cursor = $cursorHand
-        $script:statusAction = 'rules'
-        $tip.SetToolTip($statusLabel, "Downloads the new rules into the helper's own folder, after a yes or no.")
-    }
-}
-
-# version.json is read in the background; a timer looks for the answer, and gives up after 3 seconds.
-$versionTimer = New-Object System.Windows.Forms.Timer
-$versionTimer.Interval = 150
-$versionTimer.Add_Tick({
-    Guard {
-        $task = $script:versionTask
-        if (-not $task) { $versionTimer.Stop(); return }
-        if (-not $task.IsCompleted) {
-            if (((Get-Date) - $script:versionStarted).TotalSeconds -lt 3) { return }
-            try { $script:versionClient.CancelAsync() } catch { }
-        }
-        $versionTimer.Stop()
-        $script:versionTask = $null
-        if ($task.IsCompleted -and -not $task.IsFaulted -and -not $task.IsCanceled) {
-            $rulesNow = '0'
-            if ($script:setup) { $rulesNow = $script:setup.Catalog.Version }
-            $update = Get-CheckerUpdate $task.Result $rulesNow
-            if ($update.Kind -ne 'none') { Set-Status $update; return }
-        }
-        Log 'GitHub could not be reached, so the helper could not look for a newer version. It works the same without.'
-    }
-})
-
-function Start-VersionCheck {
-    try {
-        Enable-CheckerTls
-        $script:versionClient = New-Object System.Net.WebClient
-        $script:versionClient.Encoding = [System.Text.Encoding]::UTF8
-        $script:versionStarted = Get-Date
-        $script:versionTask = $script:versionClient.DownloadStringTaskAsync((New-Object System.Uri($CheckerVersionUrl)))
-        $versionTimer.Start()
-    } catch {
-        Log 'GitHub could not be reached, so the helper could not look for a newer version. It works the same without.'
-    }
-}
-
-function Get-NewRules {
-    $v = $script:update.Answer
-    $ask = ("Rules {0} for game version {1} are out. Download them now?`n`n" +
-        "They are data files: the rule texts and the game's function names. They are saved in the helper's own folder. " +
-        "The helper itself does not change.") -f $v.rules, $v.api
-    $answer = [System.Windows.Forms.MessageBox]::Show($ask, "Fury's Addon Checker", [System.Windows.Forms.MessageBoxButtons]::YesNo, [System.Windows.Forms.MessageBoxIcon]::Question)
-    if ($answer -ne [System.Windows.Forms.DialogResult]::Yes) { return }
-    $form.Cursor = $cursorWait
-    try {
-        $new = Save-CheckerNewRules
-    } finally {
-        $form.Cursor = $cursorNormal
-    }
-    $script:setup = Get-WindowSetup
-    Fill-Checks $script:setup.Catalog
-    Set-RulesLine $script:setup
-    Set-Status ([pscustomobject]@{ Kind = 'current'; Text = 'Helper and rules are up to date'; Answer = $new })
-    Log ('New rules saved: rules {0} for game version {1}. Press Check to use them.' -f $new.rules, $new.api)
-}
-
 # ---- buttons and lists ----
 
 $btnBrowse.Add_Click({
@@ -900,12 +809,6 @@ $watchTick.Add_CheckedChanged({
         } else {
             Log 'Stopped watching for changes.'
         }
-    }
-})
-$statusLabel.Add_Click({
-    Guard {
-        if ($script:statusAction -eq 'helper') { Start-Process $CheckerDownloadUrl }
-        elseif ($script:statusAction -eq 'rules') { Get-NewRules }
     }
 })
 $form.Add_KeyDown({
@@ -998,14 +901,13 @@ $form.Add_Shown({
             Log 'Press Check to check the ticked addons.'
         }
         $form.ActiveControl = $btnCheck
-        Start-VersionCheck
         if ($script:testing) { $tester.Start() }
     }
 })
 
 $form.Add_FormClosing({
     try { Save-Choices } catch { }
-    try { $settle.Stop(); $versionTimer.Stop() } catch { }
+    try { $settle.Stop() } catch { }
     foreach ($w in $script:watchers) { try { $w.EnableRaisingEvents = $false; $w.Dispose() } catch { } }
 })
 
@@ -1032,18 +934,18 @@ if ($script:testing) {
     $stopper.Interval = 120000
     $stopper.Add_Tick({ $script:problems++; $script:logLines.Add('SELF TEST: took too long, closing'); $form.Close() })
     $stopper.Start()
-    # Starts after the window has opened and GitHub has had its 3 seconds.
+    # Starts once the window has opened and settled.
     $tester = New-Object System.Windows.Forms.Timer
     $tester.Interval = 3500
     $tester.Add_Tick({
         $tester.Stop()
         try {
             Guard {
-                Log ('SELF TEST: helper {0}, PowerShell {1}, {2} addons listed, {3} ticked, {4} check groups, top right: "{5}"' -f `
-                    $CheckerVersion, $PSVersionTable.PSVersion, $addonList.Items.Count, $addonList.CheckedItems.Count, $checksList.Items.Count, $statusLabel.Text)
+                Log ('SELF TEST: helper {0}, PowerShell {1}, {2} addons listed, {3} ticked, {4} check groups' -f `
+                    $CheckerVersion, $PSVersionTable.PSVersion, $addonList.Items.Count, $addonList.CheckedItems.Count, $checksList.Items.Count)
                 if ($addonList.CheckedItems.Count -eq 0 -and $addonList.Items.Count -gt 0) { $addonList.SetItemChecked(0, $true) }
                 Invoke-Check -Quiet
-                Log ('SELF TEST: {0} rows in the list, luac: {1}' -f $results.Items.Count, [bool]($script:result -and $script:result.Luac))
+                Log ('SELF TEST: {0} rows in the list' -f $results.Items.Count)
                 if (-not (Test-Path -LiteralPath $SelfTest)) { [void][IO.Directory]::CreateDirectory($SelfTest) }
                 if ($script:result) { Write-CheckerFile (Join-Path $SelfTest 'selftest-fixlist.txt') (Get-CheckerFixList $script:result) }
                 [System.Windows.Forms.Application]::DoEvents()
