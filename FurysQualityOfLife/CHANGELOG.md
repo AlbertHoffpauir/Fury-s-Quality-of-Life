@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.24.01
+- Pets and companions away: after a trial or dungeon, a stop in a house lost your pet and companion for good. The game said they could be used there, refused, and the addon had already forgotten them. They are remembered now until they are really out, and the house is skipped without the "cannot be used here" alert.
+
 ## 2026.12.23.18
 - House editor, Item tab: a Clear selected button. It unpicks the item; nothing moves and the group stays as it is.
 
