@@ -434,6 +434,34 @@ end
 
 local REFINE_TIP = GetString(SI_FURYSQUALITYOFLIFE_PUTS_EVERY_RAW_MATERIAL_YOU_HAVE_ENOUGH) 
 
+local built, listening = false, false
+local OnCraftStarted, OnCraftStopped
+
+-- 1.0.29 (ESOUI best practice, Baertram): the two crafting listeners run only while a
+-- deconstruct screen with our buttons is open, and stop the moment it closes. The buttons
+-- tell us: they are on screen only on those screens and only while the switch is on.
+local function Listen(on)
+    if on == listening then return end
+    listening = on
+    if on then
+        CALLBACK_MANAGER:RegisterCallback("CraftingAnimationsStarted", OnCraftStarted)
+        CALLBACK_MANAGER:RegisterCallback("CraftingAnimationsStopped", OnCraftStopped)
+    else
+        CALLBACK_MANAGER:UnregisterCallback("CraftingAnimationsStarted", OnCraftStarted)
+        CALLBACK_MANAGER:UnregisterCallback("CraftingAnimationsStopped", OnCraftStopped)
+        keepFilling = nil   -- the screen closed: stop keeping the slot filled
+    end
+end
+
+local function OnScreen(place, shown)
+    place.onScreen = shown
+    local any = false
+    for _, p in ipairs(places) do
+        if p.onScreen then any = true end
+    end
+    Listen(any)
+end
+
 local function MakeButton(place)
     local slotControl = place.panel().extractionSlot.control
     local button = LibFury.Make("FurysQualityOfLife_SelectAll" .. place.id, slotControl:GetParent(), "DefaultButton", {
@@ -462,34 +490,6 @@ local function MakeButton(place)
     QOL.Theme.Tip(none, NONE_TIP)
     none:SetHidden(true)
     place.none = none
-end
-
-local built, listening = false, false
-local OnCraftStarted, OnCraftStopped
-
--- 1.0.29 (ESOUI best practice, Baertram): the two crafting listeners run only while a
--- deconstruct screen with our buttons is open, and stop the moment it closes. The buttons
--- tell us: they are on screen only on those screens and only while the switch is on.
-local function Listen(on)
-    if on == listening then return end
-    listening = on
-    if on then
-        CALLBACK_MANAGER:RegisterCallback("CraftingAnimationsStarted", OnCraftStarted)
-        CALLBACK_MANAGER:RegisterCallback("CraftingAnimationsStopped", OnCraftStopped)
-    else
-        CALLBACK_MANAGER:UnregisterCallback("CraftingAnimationsStarted", OnCraftStarted)
-        CALLBACK_MANAGER:UnregisterCallback("CraftingAnimationsStopped", OnCraftStopped)
-        keepFilling = nil   -- the screen closed: stop keeping the slot filled
-    end
-end
-
-local function OnScreen(place, shown)
-    place.onScreen = shown
-    local any = false
-    for _, p in ipairs(places) do
-        if p.onScreen then any = true end
-    end
-    Listen(any)
 end
 
 -- The buttons are made the first time the switch is turned on.

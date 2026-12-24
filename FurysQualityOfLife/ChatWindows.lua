@@ -228,25 +228,28 @@ local function OnWheel(win, delta, ctrl, shift)
     SetScroll(win, win.scroll:GetValue() - delta)
 end
 
--- The scroll bar's handlers (ChatWindows.xml); bar.furyWin is its window.
+-- The scroll bar's handlers (ChatWindows.xml); bar.furyWin is its window. The loot history window
+-- uses the same bar with its own handlers and no furyWin, so a bar without one is left alone.
 function QOL.ChatBarMoved(bar, value, eventReason)
-    if eventReason == EVENT_REASON_HARDWARE then SetScroll(bar.furyWin, value) end
+    if bar.furyWin and eventReason == EVENT_REASON_HARDWARE then SetScroll(bar.furyWin, value) end
 end
 
 function QOL.ChatBarWheel(bar, delta, ctrl, shift)
-    OnWheel(bar.furyWin, delta, ctrl, shift)
+    if bar.furyWin then OnWheel(bar.furyWin, delta, ctrl, shift) end
 end
 
 function QOL.ChatBarHover(bar, inside)
-    if inside then FadeIn(bar.furyWin) else FadeOut(bar.furyWin) end
+    local win = bar.furyWin
+    if not win then return end
+    if inside then FadeIn(win) else FadeOut(win) end
 end
 
 function QOL.ChatBarStep(bar, step)
-    SetScroll(bar.furyWin, bar:GetValue() + step)
+    if bar.furyWin then SetScroll(bar.furyWin, bar:GetValue() + step) end
 end
 
 function QOL.ChatBarEnd(bar)
-    ScrollToBottom(bar.furyWin)
+    if bar.furyWin then ScrollToBottom(bar.furyWin) end
 end
 
 local function MakeScrollbar(win, slot)
