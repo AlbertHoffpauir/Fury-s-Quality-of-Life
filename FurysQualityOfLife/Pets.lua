@@ -117,6 +117,12 @@ local function BringBack()
     Report(petName, companionName, SI_FURYSQUALITYOFLIFE_BROUGHT_BACK_YOUR_PET, SI_FURYSQUALITYOFLIFE_BROUGHT_BACK_YOUR_COMPANION, SI_FURYSQUALITYOFLIFE_BROUGHT_BACK_YOUR_PET_AND_COMPANION)
 end
 
+-- Something is still owed: you just left, or the last place would not let one come back out.
+local function Waiting()
+    local saved = Saved()
+    return saved.inside or saved.pet ~= nil or saved.companion ~= nil
+end
+
 function QOL.CheckPets()
     local sv = QOL.SV()
     if not sv.petsAway and not sv.companionAway then return end
@@ -132,7 +138,7 @@ function QOL.CheckPets()
         end
     else
         arrivedAt = nil
-        if saved.inside then BringBack() end   -- part of the switch: what was out on arrival comes back
+        if Waiting() then BringBack() end   -- part of the switch: what was out on arrival comes back
         saved.inside = nil
     end
 end
@@ -140,7 +146,7 @@ end
 -- Inside, only the arrival counts: a check is wanted while the arrival is still to be done
 -- (arrived during a fight) or within the first seconds after it.
 local function Wanted()
-    if not InChosenPlace() then return Saved().inside end
+    if not InChosenPlace() then return Waiting() end
     return not Saved().inside or (arrivedAt ~= nil and GetFrameTimeSeconds() - arrivedAt <= GRACE_S)
 end
 
