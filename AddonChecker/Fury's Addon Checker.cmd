@@ -3,11 +3,8 @@ title Fury's Addon Checker
 if not exist "%~dp0FurysAddonCheckerWindow.ps1" goto missing
 if not exist "%~dp0FurysAddonCheckerEngine.ps1" goto missing
 if not exist "%~dp0FurysAddonCheckerEngine.cs" goto missing
-powershell -NoProfile -ExecutionPolicy Bypass -STA -File "%~dp0FurysAddonCheckerWindow.ps1" %*
-if "%errorlevel%"=="0" goto done
-echo.
-echo Fury's Addon Checker stopped with a problem, code %errorlevel%. The lines above say why.
-pause
+rem Start the window without a console window. A problem while it starts shows in a message box.
+start "" /min powershell -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File "%~dp0FurysAddonCheckerWindow.ps1" %*
 goto done
 :missing
 echo The helper's other files are not next to this file.

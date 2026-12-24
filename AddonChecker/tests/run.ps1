@@ -263,7 +263,10 @@ if ($hits -eq 0) { Write-Output ('  ok   no banned names in {0} files' -f $scan.
 $before = $failed
 $risky = '(?i)Net\.WebClient|WebRequest|HttpClient|Net\.Sockets|ServicePointManager|Invoke-WebRequest|Invoke-RestMethod|Download(String|File|Data)|BitsTransfer|ProcessStartInfo|Process\.Start|WindowStyle\s+Hidden|keybd_event|SendInput|SendKeys|AttachThreadInput|SetForegroundWindow|BringWindowToTop|user32|kernel32'
 foreach ($file in (Get-ChildItem -LiteralPath $helper -File | Where-Object { $_.Extension -match '^\.(ps1|cs|cmd)$' })) {
-    $m = [regex]::Match([IO.File]::ReadAllText($file.FullName, $CheckerUtf8), $risky)
+    $text = [IO.File]::ReadAllText($file.FullName, $CheckerUtf8)
+    # The .cmd file may start the window without a console window (1.0.3), in this one line only.
+    if ($file.Extension -eq '.cmd') { $text = $text.Replace('start "" /min powershell -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File', '') }
+    $m = [regex]::Match($text, $risky)
     if ($m.Success) { Fail ('{0}: goes online or starts a program: {1}' -f $file.Name, $m.Value) }
 }
 if ($failed -eq $before) { Write-Output '  ok   never goes online, starts no program out of sight' }

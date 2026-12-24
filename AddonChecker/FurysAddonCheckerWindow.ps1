@@ -12,7 +12,11 @@
 #                       saves a log, the fix list and a picture of the window into <folder>, and closes.
 #                       It writes nothing for the game and changes no setting.
 #
-# The black window of the .cmd file stays open behind the helper's window and closes with it.
+# The .cmd file starts this window without a console window and closes at once. A problem while the
+# window starts is shown in a message box.
+#
+# 1.0.3: the addon list is $script:addonRows. PowerShell names ignore case, so a list named $script:addons
+# was the -AddOns parameter itself, a string, and the list came out empty.
 
 param([string]$AddOns, [string]$SelfTest)
 
@@ -41,7 +45,7 @@ $script:settings = Read-CheckerSettings
 $script:setup = $null
 $script:result = $null
 $script:rows = New-Object System.Collections.Generic.List[object]
-$script:addons = New-Object System.Collections.Generic.List[object]
+$script:addonRows = New-Object System.Collections.Generic.List[object]
 $script:sortColumn = -1
 $script:sortBack = $false
 $script:busy = $false
@@ -356,17 +360,17 @@ function Fill-Addons([string]$alsoTick) {
         foreach ($name in $script:settings['ticked']) { $ticked[$name] = $true }
     }
     if ($alsoTick) { $ticked[$alsoTick] = $true }
-    $script:addons = Get-CheckerAddons $script:folder
+    $script:addonRows = Get-CheckerAddons $script:folder
     $script:filling = $true
     $addonList.BeginUpdate()
     try {
         $addonList.Items.Clear()
-        foreach ($a in $script:addons) { [void]$addonList.Items.Add($a.Name, [bool]$ticked[$a.Name]) }
+        foreach ($a in $script:addonRows) { [void]$addonList.Items.Add($a.Name, [bool]$ticked[$a.Name]) }
     } finally {
         $addonList.EndUpdate()
         $script:filling = $false
     }
-    if ($script:addons.Count -eq 0) { Log ('No addons in ' + $script:folder + '. Press Browse... and pick your AddOns folder.') }
+    if ($script:addonRows.Count -eq 0) { Log ('No addons in ' + $script:folder + '. Press Browse... and pick your AddOns folder.') }
 }
 
 # The check groups, A to Z. A group is ticked unless it was unticked before.
