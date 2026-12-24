@@ -599,6 +599,24 @@ Un appui allume chaque lumière et tout autre mobilier allumé/éteint de la mai
 
 Quelques paramètres du jeu lui-même que ses menus n'affichent pas : la limite d'images par seconde (prend pleinement effet après une déconnexion vers la sélection de personnage), passer les logos au démarrage, les textures de détail et la langue du jeu (demande d'abord, puis recharge l'interface). Ils sont enregistrés par le jeu pour chaque personnage et restent comme vous les avez réglés même sans cet addon. Rien ne change tant que vous ne le changez pas.  
 
+## Vérificateur d'addons
+
+*Pour les auteurs d'addons. Un second addon dans le même téléchargement : Fury's Addon Checker. Rien ne tourne tant que vous ne l'activez pas.*  
+Il lit les fichiers d'un addon et liste ce qu'il faut corriger, avec le fichier, la ligne et la raison, en trois niveaux : **À corriger**, **Conseillé** et **Ménage**. En jeu, il peut aussi capturer les erreurs des addons, enregistrer quel addon prend le temps, chronométrer le chargement de chaque addon et noter les gels. Il s'adresse aux auteurs d'addons, y compris ceux qui écrivent leur code avec un assistant IA. Tapez `/fchecker` pour l'ouvrir.  
+
+- **L'utilitaire Windows :** le jeu ne peut pas lire de fichiers lui-même, alors un petit utilitaire Windows s'en charge. Choisissez votre dossier AddOns, cochez les addons à vérifier et appuyez sur **Check**. Il ne fait que lire des fichiers, et il écrit un seul fichier de résultats dans le dossier du vérificateur d'addons. Comment l'obtenir, ses règles et votre propre fichier de règles : [AddonChecker/README.md](AddonChecker/README.md) (en anglais).
+- **Vérification du code :** appuyez sur **Lire les nouveaux résultats** : l'interface se recharge et la liste montre chaque résultat, À corriger d'abord. Cliquez sur une ligne pour voir la ligne de code, pourquoi elle compte et comment la corriger. Filtrez par addon, niveau et règle, ou faites une recherche. **Copier la liste de corrections** donne les lignes affichées en texte anglais, pour vous ou un assistant IA, suivies de ce qui a été vu en jeu pour les mêmes addons.
+- **Ce qui est mesuré :** les interrupteurs pour ce que seul le jeu voit pendant que vous jouez. Ce qui est actif se désactive tout seul après 7 jours (ou 1 jour, 30 jours, jamais), et une petite fenêtre à la connexion indique ce qui tourne encore. **Préparer pour** active ceux qu'il faut pour une **Vérification avant sortie**, l'**Optimisation** ou une **Chasse aux bugs**.
+- **Erreurs :** chaque erreur d'un addon, avec l'addon et la ligne d'où elle vient, gardée jusqu'à ce que vous les effaciez. **Copier les erreurs** les donne en texte, sans noms de compte ni de personnage.
+- **Vitesse :** appuyez sur **Enregistrer** et jouez comme d'habitude. Elle montre quel addon et quelle fonction ont pris le temps. Le jeu tourne à environ la moitié de sa vitesse pendant l'enregistrement. **Enregistrer un rechargement** recharge d'abord l'interface, chronomètre le chargement de chaque addon et enregistre dès que vous êtes de retour dans le monde. Une fonction lente indique ce que la Vérification du code a trouvé dans ses lignes.
+- **Temps de chargement :** le temps de chargement de chaque addon, chronométré au prochain rechargement ou à la prochaine connexion. Ensuite, cette mesure se désactive toute seule.
+- **Gels et plantages :** **Gels** note chaque fois que le jeu se fige une seconde ou plus, et les coupures de connexion en combat. **Journal de session** garde une ligne par minute et les derniers événements : après un plantage, vous voyez ce qui s'est passé en dernier et s'il s'agissait d'un plantage, d'un délai d'inactivité ou d'une éjection.
+- **Commandes :** `/fchecker` ouvre ou ferme la fenêtre, `/fchecker start` son guide **Commencer ici**, `/fchecker record` enregistre maintenant (ajoutez un nombre de secondes si vous voulez), `/fchecker stop` arrête l'enregistrement plus tôt, `/fchecker reload` fait Enregistrer un rechargement, et `/fchecker off` désactive tout d'un coup. `/furychecker` fait la même chose.
+- **Touches :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Addon Checker**, il y a des touches pour ouvrir ou fermer la fenêtre et pour enregistrer ou arrêter l'enregistrement. Elles démarrent sans touche.
+- **Ce qu'il coûte :** avec tous les interrupteurs désactivés, il ne fait aucun travail pendant que vous jouez, et il ne crée aucune fenêtre avant que vous en ouvriez une. Désactivez Fury's Addon Checker dans la liste des Extensions quand vous avez fini ; Quality of Life fonctionne sans lui.
+- **Ce qu'il ne voit pas :** il lit le code, il ne l'exécute pas. Une liste propre ne garantit pas qu'un addon fonctionne ou passe une vérification : essayez-le dans le jeu.
+- Vitesse et Temps de chargement étaient Fury's Performance Toolset, Gels et Journal de session étaient Fury's Crash Recorder. Les deux font maintenant partie du vérificateur d'addons, vous pouvez donc les retirer. Ce qu'ils ont enregistré n'est pas repris.
+
 ## Paramètres, commandes et touches
 
 **Fenêtre principale :** `/fqol` ou sa touche. Les fonctions sont listées à gauche en six groupes (Combat, Équipement et sacs, Groupes et donjons, Fenêtres et confirmations, Entretien, Monde et jeu), chacune marquée Activé ou Désactivé ; choisissez-en une et ce qu'elle fait vient en premier, avec ses paramètres juste en dessous. Un champ de recherche trouve une fonction par n'importe quel mot de son texte, de ses paramètres ou de ses infobulles. **Aller à**, sous le champ de recherche, déplace la liste vers un groupe, et **Retour en haut** sur chaque en-tête de groupe la remonte. **Page de paramètres :** l'engrenage en haut à droite de la fenêtre, ou `/fqol settings`, ouvre les mêmes paramètres dans Réglages > Extensions > Fury's Quality of Life. Un changement dans l'un apparaît dans l'autre. En haut de cette page, les liens **Aller à** vous mènent directement à un groupe, et chaque en-tête de groupe a un lien **Retour en haut**.  
@@ -628,6 +646,7 @@ Quelques paramètres du jeu lui-même que ses menus n'affichent pas : la limite 
 - `/fqol armorycheck` dire pourquoi chaque archétype d'armurerie correspond ou non à ce que vous portez
 - `/fqol help` lister les commandes
 - `/furyqol` fait la même chose, au cas où un autre addon utilise /fqol
+- `/fchecker` le vérificateur d'addons, pour les auteurs d'addons (ses commandes sont plus haut, sous Vérificateur d'addons)
 
 ## Questions
 
@@ -677,6 +696,8 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 | --- | --- |
 | `FurysQualityOfLife/` | L'addon, exactement tel qu'il est installé dans le dossier AddOns. |
 | `downloads/` | Un zip prêt à l'emploi pour chaque version. |
+| `FurysQualityOfLifeChecker/` | Le vérificateur d'addons en jeu (Fury's Addon Checker), installé à côté de Quality of Life dans le dossier AddOns. |
+| `AddonChecker/` | L'utilitaire Windows du vérificateur d'addons. Son zip est dans `downloads/`. |
 
 ## Licence
 
