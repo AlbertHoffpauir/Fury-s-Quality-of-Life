@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.24.04
+- House lights: when 10 or fewer furnishings change, the chat line names them, for on and for off. With more than 10 it only says how many, as before.
+- House lights: the guide text and README said music boxes are left alone. They switch with the lights, and so does the Dueling Mat (All Ranges when on, Inactive when off). The texts say so now.
+
 ## 2026.12.24.03
 - German, French, Spanish, Russian and Chinese: the "Type CONFIRM for me" texts now name the word your game really asks for. What gets typed was already right.
 

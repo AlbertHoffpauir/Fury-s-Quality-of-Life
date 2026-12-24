@@ -590,8 +590,8 @@ Mueve el mobiliario colocado con precisión: un objeto con números o pequeños 
 Una pulsación enciende cada luz y cualquier otro mobiliario de encendido/apagado de la casa en la que estás: lámparas, velas, braseros, faroles y demás. La otra los apaga todos. Funciona en tus casas y donde eres decorador.  
 
 - Las luces con varias fases (como la Null Arca) pasan a su primera fase encendida, y de nuevo a apagada. Una alfombra de duelo pasa a todos los alcances al encender e inactiva al apagar.
-- El mobiliario con otros estados, como cajas de música, estandartes de colores, el clima o la hora del día, se deja como está, para que la casa conserve su aspecto.
-- Cambian de uno en uno, así que una casa grande tarda unos segundos. Una línea de chat dice cuántos cambiaron y por qué alguno no.
+- Las cajas de música también cambian. El mobiliario con otros estados, como estandartes de colores, el clima o la hora del día, pasa a su primer estado.
+- Cambian de uno en uno, así que una casa grande tarda unos segundos. Una línea de chat dice cuántos cambiaron y por qué alguno no. Si son 10 o menos, dice sus nombres.
 - **Interruptor en el panel lateral:** con el panel lateral activado, aparece un botón interruptor en las casas donde puedes cambiar las luces. Palanca arriba y brillante: todas encendidas; abajo y apagada: algunas están apagadas. Haz clic para encenderlas todas, o apagarlas todas si ya lo están. Pasa el ratón por encima para ver cuántas están encendidas.
 - `/fqol lights` y `/fqol lightsoff` hacen lo mismo. `/fqol lightsdebug` lista cada mobiliario de aquí que tiene estados, con sus nombres.
 

@@ -590,8 +590,8 @@ Déplace le mobilier placé avec précision : un objet par des nombres ou de pet
 Un appui allume chaque lumière et tout autre mobilier allumé/éteint de la maison où vous êtes : lampes, bougies, braseros, lanternes et autres. L'autre les éteint tous. Fonctionne dans vos maisons et là où vous êtes décorateur.  
 
 - Les lumières à plusieurs étapes (comme la Null Arca) passent à leur première étape allumée, puis de nouveau à éteint. Un tapis de duel passe à toutes les portées à l'allumage et à inactif à l'extinction.
-- Le mobilier à d'autres états, comme les boîtes à musique, les bannières colorées, la météo ou l'heure du jour, reste tel quel, pour que la maison garde son aspect.
-- Ils changent un par un, une grande maison prend donc quelques secondes. Une ligne de discussion dit combien ont changé, et pourquoi certains non.
+- Les boîtes à musique changent aussi. Le mobilier à d'autres états, comme les bannières colorées, la météo ou l'heure du jour, passe à son premier état.
+- Ils changent un par un, une grande maison prend donc quelques secondes. Une ligne de discussion dit combien ont changé, et pourquoi certains non. Pour 10 ou moins, elle donne leurs noms.
 - **Interrupteur sur le panneau latéral :** avec le panneau latéral activé, un bouton interrupteur s'affiche dans les maisons où vous pouvez changer les lumières. Levier en haut et clair : tout est allumé ; en bas et terne : certaines sont éteintes. Cliquez pour tout allumer, ou tout éteindre si tout est déjà allumé. Survolez-le pour voir combien sont allumées.
 - `/fqol lights` et `/fqol lightsoff` font de même. `/fqol lightsdebug` liste chaque mobilier ici qui a des états, avec leurs noms.
 
