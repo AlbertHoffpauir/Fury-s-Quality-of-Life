@@ -199,7 +199,7 @@ local function WhereText(z)
         end
         parts[#parts + 1] = name
     end
-    return "  |c8A86B0(" .. table.concat(parts, ", ") .. ")|r"
+    return "  " .. QOL.Theme.MUTED:Colorize("(" .. table.concat(parts, ", ") .. ")")
 end
 
 local function LineText(z)

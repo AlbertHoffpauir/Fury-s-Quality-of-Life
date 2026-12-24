@@ -303,7 +303,7 @@ local function PaintRow(row)
     row.levelText = LevelText(tag)
     row.shownText = nil
     if row.isCompanion then
-        row.name:SetText(GetUnitName(tag) .. "  |cB4B0D8" .. (row.owner or "") .. "|r")
+        row.name:SetText(GetUnitName(tag) .. "  " .. QOL.Theme.SUB:Colorize(row.owner or ""))
     else
         local name = GetUnitDisplayName(tag)
         if not name or name == "" then name = GetUnitName(tag) end
@@ -367,7 +367,7 @@ end
 local function PaintSample(row, sample)
     row.dead, row.offline = sample.dead, false
     if row.isCompanion then
-        row.name:SetText(sample.name .. "  |cB4B0D8" .. sample.owner .. "|r")
+        row.name:SetText(sample.name .. "  " .. QOL.Theme.SUB:Colorize(sample.owner))
     else
         row.name:SetText(sample.name)
     end

@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.17
+- Group frame companion owner and survey place notes take their color from the theme (same colors in Fury Night; they follow Plain ESO now).
+
 ## 2026.12.23.16
 - Code tidy: nine checks for functions that are always there removed, two hand-written color codes made with the game's color object (same colors). README: the ZeniMax disclaimer the Add-On Terms ask for. Nothing changes in game.
 
