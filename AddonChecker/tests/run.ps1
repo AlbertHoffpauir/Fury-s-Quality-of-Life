@@ -267,6 +267,17 @@ foreach ($file in (Get-ChildItem -LiteralPath $helper -File | Where-Object { $_.
 }
 if ($failed -eq $before) { Write-Output '  ok   never goes online, starts no program out of sight' }
 
+# ---- I. the in-game part names this helper as the newest one, so results from an older helper get a line
+# that a newer one is out.
+$before = $failed
+$gameCode = Join-Path (Join-Path (Split-Path -Parent $helper) 'FurysQualityOfLifeChecker') 'Checker.lua'
+if (Test-Path -LiteralPath $gameCode) {
+    $m = [regex]::Match([IO.File]::ReadAllText($gameCode, $CheckerUtf8), 'C\.NEWEST_HELPER\s*=\s*"([^"]*)"')
+    if (-not $m.Success) { Fail 'Checker.lua: C.NEWEST_HELPER not found' }
+    elseif ($m.Groups[1].Value -ne $CheckerVersion) { Fail ('Checker.lua says the newest helper is {0}, this is {1}' -f $m.Groups[1].Value, $CheckerVersion) }
+    if ($failed -eq $before) { Write-Output ('  ok   the in-game part knows helper {0}' -f $CheckerVersion) }
+}
+
 Write-Output ''
 if ($failed -gt 0) {
     Write-Output ('FAILED: {0} differences' -f $failed)
