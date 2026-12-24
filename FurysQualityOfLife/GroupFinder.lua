@@ -1,16 +1,7 @@
--- Fury's Quality of Life - Group finder window (2026.12.20.01)
--- Albert 2026-12-20: "give me the works", fit to QoL and Fury's theme. Idea from GroupFinder+ by
--- @Atharti (credited on the ESOUI page only). Our own code, written from the game's own API.
---
--- A tiny window on the HUD that lists the game's group finder listings as they post, so you can
--- join without opening the group finder. No title bar, no backdrop: a top row of icons (category,
--- Normal/Veteran, your role, groups found, role column heads) and one 18 px row per group.
--- Double-click a row to apply (the game's own apply dialog), right-click for more.
---
--- The search is the game's own: the same filter and the same search manager the game's Group
--- Finder uses (nothing of the game's is hooked). While the game's Group Finder is open we leave the
--- search alone; when it closes we put our category back and search again.
--- Off means off: nothing is made or registered until the switch is first turned on.
+-- Fury's Quality of Life - Group finder window fit to QoL and Fury's theme. Idea from GroupFinder+ by
+-- @Atharti (credited on the ESOUI page only). Our own code, written from the game's own API. A tiny
+-- window on the HUD that lists the game's group finder listings as they post, so you can join without
+-- opening the group finder.
 
 local QOL = FurysQualityOfLife
 
@@ -72,9 +63,7 @@ local hiddenNow = {}         -- "Hide this listing", until the next reload
 local lastApply = 0
 local stickerCache, stickerAt = nil, 0
 
-------------------------------------------------------------------------------
 -- Small helpers
-------------------------------------------------------------------------------
 local function Text(id, ...)
     if select("#", ...) > 0 then return zo_strformat(GetString(id), ...) end
     return GetString(id)
@@ -182,9 +171,7 @@ local function IsPledge(place)
     return false
 end
 
-------------------------------------------------------------------------------
 -- Reading the listings
-------------------------------------------------------------------------------
 local function ReadListing(i)
     local primary, place = GetGroupFinderSearchListingOptionsSelectionTextByIndex(i)
     local d = {
@@ -233,9 +220,7 @@ local function Shows(d)
     return true
 end
 
-------------------------------------------------------------------------------
 -- Applying, whispering
-------------------------------------------------------------------------------
 local function Current(d)
     -- Listing numbers change with each search: make sure the row still means the same group.
     if d.index <= GetGroupFinderSearchNumListings() and GetGroupFinderSearchListingLeaderDisplayNameByIndex(d.index) == d.leader then
@@ -278,9 +263,7 @@ local function Whisper(d)
     StartChatInput(text, CHAT_CHANNEL_WHISPER, d.leader)
 end
 
-------------------------------------------------------------------------------
 -- The window
-------------------------------------------------------------------------------
 local Refresh, Search, ApplyFilter, Paint  -- below
 
 local function Label(parent, color)
@@ -370,7 +353,7 @@ local function RowTip(d)
     end
     lines[#lines + 1] = QOL.Theme.SUB:Colorize(string.format("%s \194\183 %s", d.leader, zo_strformat(SI_UNIT_NAME, d.char)))
     if d.desc ~= "" then lines[#lines + 1] = d.desc end
-    -- 2026.12.20.04: what each linked achievement asks for, in full
+    -- What each linked achievement asks for, in full
     for _, link in ipairs(Achievements(d.title .. " " .. d.desc)) do
         local id = GetAchievementIdFromLink(link)
         if id and id ~= 0 then
@@ -504,8 +487,8 @@ local function Make()
     local top = WINDOW_MANAGER:CreateTopLevelWindow(NAME)
     win.top = top
     top:SetClampedToScreen(true)
-    -- 2026.12.20.04: the window and the top row take no mouse; only the drag grip (below) and the
-    -- icons do, side by side, so nothing sits under an icon to catch its clicks.
+    -- The window and the top row take no mouse; only the drag grip (below) and the icons do, side by
+    -- side, so nothing sits under an icon to catch its clicks.
     top:SetMouseEnabled(false)
     top:SetDrawTier(DT_LOW)
     top:SetDrawLayer(DL_BACKGROUND)
@@ -540,7 +523,7 @@ local function Make()
     T.Tip(cat, function() return Text(SI_FURYSQUALITYOFLIFE_GF_CATEGORY_TIP, CategoryName(S.gfCategory)) end)
     Hover(cat)
     win.cat = cat
-    -- 2026.12.20.03: a texture, not a text arrow (Prose Antique has no ▼: it drew an empty box).
+    -- A texture, not a text arrow (Prose Antique has no ▼: it drew an empty box).
     local arrow = Icon(head, "EsoUI/Art/Miscellaneous/list_sortDown.dds", 12)
     arrow:SetAnchor(LEFT, cat, RIGHT, 0, 1)
     arrow:SetHandler("OnMouseUp", function(_, button, upInside)
@@ -751,9 +734,7 @@ local function Draw()
     Paint()
 end
 
-------------------------------------------------------------------------------
 -- Watch list
-------------------------------------------------------------------------------
 local function HideToast()
     EVENT_MANAGER:UnregisterForUpdate(NAME .. "Toast")
     if win.toast then
@@ -776,9 +757,7 @@ local function Watch(d)
     EVENT_MANAGER:RegisterForUpdate(NAME .. "Toast", TOAST_MS, HideToast)
 end
 
-------------------------------------------------------------------------------
 -- Searching
-------------------------------------------------------------------------------
 -- When the window may show: the switch, not hidden by key, not hosting a listing, not in a
 -- battleground, level 10 or more, and (if picked) not inside a dungeon or trial.
 local function Allowed()
@@ -794,10 +773,8 @@ local function GameFinderOpen()
     return GROUP_FINDER_KEYBOARD_FRAGMENT:IsShowing()
 end
 
--- 2026.12.23.04 (Albert, Q271): the board searches at login and every 30 seconds. When the server
--- answers one slowly, the game puts "This is an unusually long search." in its corner alerts, though
--- you never opened its Group Finder. While the board is on, that one line stays quiet unless the
--- game's own Group Finder is open. The game's handler is put back when the board is turned off.
+-- The board searches at login and every 30 seconds. When the server answers one slowly, the game puts
+-- "This is an unusually long search." in its corner alerts, though you never opened its Group Finder.
 local gameLongSearch
 local function QuietLongSearch(on)
     local handlers = ZO_AlertText_GetHandlers()
@@ -944,12 +921,8 @@ local function Update()
     end
 end
 
-------------------------------------------------------------------------------
--- Listing tools (2026.12.20.04): a strip that floats beside the game's own Create / Edit panel of
--- the Group Finder (left of it, nothing put inside the game's window). Saved listings with
--- "Last listing" first, Fill in, Repost, Save, Delete, and color buttons for the title and the
--- description. Every listing you post is kept as the last listing; the Repost key posts it again.
-------------------------------------------------------------------------------
+-- Listing tools: a strip that floats beside the game's own Create / Edit panel of the Group Finder
+-- (left of it, nothing put inside the game's window).
 local DRAFT = GROUP_FINDER_GROUP_LISTING_USER_TYPE_GROUP_LISTING_DRAFT
 local CREATED = GROUP_FINDER_GROUP_LISTING_USER_TYPE_CREATED_GROUP_LISTING
 local LAST = "\1last"     -- the drop-down id of "Last listing"
@@ -991,7 +964,7 @@ local function Snap(userType)
     snap.secondary = Chosen(GetGroupFinderUserTypeGroupListingNumSecondaryOptions(userType), function(i)
         return GetGroupFinderUserTypeGroupListingSecondaryOptionByIndex(userType, i)
     end)
-    -- 2026.12.20.07: the picked place (a trial, a dungeon) by its name too: indexes can move.
+    -- The picked place (a trial, a dungeon) by its name too: indexes can move.
     local _, secondaryName = GetGroupFinderUserTypeGroupListingOptionsSelectionText(userType)
     snap.secondaryName = secondaryName
     for _, role in ipairs(ROLES) do
@@ -1010,8 +983,8 @@ local function Put(snap, userType)
     UpdateGroupFinderUserTypeGroupListingOptions(userType)
     SetGroupFinderUserTypeGroupListingGroupSize(userType, snap.size)
     UpdateGroupFinderUserTypeGroupListingOptions(userType)
-    -- 2026.12.20.07: the place goes in last; setting the size and updating the options put it
-    -- back to "Any Trial". Matched by name first, then by the kept index.
+    -- The place goes in last; setting the size and updating the options put it back to "Any Trial".
+    -- Matched by name first, then by the kept index.
     local secondary = snap.secondary
     if snap.secondaryName and snap.secondaryName ~= "" then
         for i = 1, GetGroupFinderUserTypeGroupListingNumSecondaryOptions(userType) do
@@ -1113,8 +1086,8 @@ local function Plain(text)
     return (string.gsub(text, "|r", ""))
 end
 
--- 2026.12.20.06: colors go through the game's own edit boxes (SetText fires their OnTextChanged,
--- so the game stores the text itself), and an empty box says so instead of doing nothing.
+-- Colors go through the game's own edit boxes (SetText fires their OnTextChanged, so the game stores
+-- the text itself), and an empty box says so instead of doing nothing.
 local function FormEdit(which)
     local panel = Panel()
     if which == "title" then return panel.groupTitleEditControl end
@@ -1303,9 +1276,7 @@ local function WatchState(on)
     end
 end
 
-------------------------------------------------------------------------------
 -- Switches, buttons and keys
-------------------------------------------------------------------------------
 function QOL.RefreshGroupFinder()
     if not S.gf and not watching and not win then return end   -- never turned on: nothing made
     WatchState(S.gf)
@@ -1357,8 +1328,8 @@ function QOL.GroupFinderDifficulty()
     if active then Search() end
 end
 
--- Key and /fgroupfinder: show or hide the window (turns the feature on if it was off).
--- 2026.12.21.07 (Albert): turning it on this way says so in chat, with where to turn it off.
+-- Key and /fgroupfinder: show or hide the window (turns the feature on if it was off). Turning it on
+-- this way says so in chat, with where to turn it off.
 function QOL.ToggleGroupFinder()
     if not S.gf then
         S.gf = true

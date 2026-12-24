@@ -1,4 +1,4 @@
--- Fury's Quality of Life: Leads window (2026.12.08.23; reward item tooltip .24; where to find .26 from LeadSources.lua; groups .27)
+-- Fury's Quality of Life: Leads window (reward item tooltip .24, where to find .26 from LeadSources.lua, groups .27)
 --   Every antiquity lead on one list: zone, lore entries still missing, times dug, type and when
 --   your lead runs out. Filters: what to show, zone, types to show, hide treasure, hide finished
 --   lore, hide one-time leads already dug. Click a heading to sort. /qol leads or a key.
@@ -27,7 +27,7 @@ local COLUMNS = {
     { key = "expires", text = GetString(SI_FURYSQUALITYOFLIFE_EXPIRES),   x = 988, w = 80,  tip = GetString(SI_FURYSQUALITYOFLIFE_WHEN_THE_LEAD_YOU_HOLD_RUNS), right = true },
 }
 
-local SHOW = {   -- 2026.12.11.01: All first, then A to Z
+local SHOW = {   -- All first, then A to Z
     { value = "all",   name = GetString(SI_FURYSQUALITYOFLIFE_ALL),             tip = GetString(SI_FURYSQUALITYOFLIFE_EVERY_LEAD) },
     { value = "find",  name = GetString(SI_FURYSQUALITYOFLIFE_CAN_STILL_FIND),  tip = GetString(SI_FURYSQUALITYOFLIFE_LEADS_YOU_DON_T_HOLD_YET) },
     { value = "held",  name = GetString(SI_FURYSQUALITYOFLIFE_LEADS_I_HOLD),    tip = GetString(SI_FURYSQUALITYOFLIFE_LEADS_YOU_HOLD_NOW_WITH_THE) },
@@ -37,13 +37,11 @@ local SHOW = {   -- 2026.12.11.01: All first, then A to Z
 
 local function S() return QOL.SV() end
 
-------------------------------------------------------------------------------
 -- Reading the game's leads
-------------------------------------------------------------------------------
 local function Clean(text) return ZO_CachedStrFormat("<<C:1>>", text or "") end
 
--- 2026.12.08.27: groups at the top of Show types (Albert's list, A to Z). Each lead's group comes
--- from what it gives you; leads that fit none show only under their own type.
+-- Groups at the top of Show types. Each lead's group comes from what it gives you; leads that fit none
+-- show only under their own type.
 local GROUPS = {
     { key = "maps",      name = GetString(SI_FURYSQUALITYOFLIFE_ANTIQUE_MAPS) },
     { key = "furniture", name = GetString(SI_FURYSQUALITYOFLIFE_FURNITURE) },
@@ -133,7 +131,7 @@ local function ReadLeads()
                 repeatable = IsAntiquityRepeatable(id),
                 have = have,
             }
-            if have then lead.left = GetAntiquityLeadTimeRemainingSeconds(id) end   -- 2026.12.17.07: plain if (checker)
+            if have then lead.left = GetAntiquityLeadTimeRemainingSeconds(id) end   -- plain if (checker)
             leads[#leads + 1] = lead
             zones[zone] = true
             types[typeName] = true
@@ -148,9 +146,7 @@ local function ReadLeads()
     return leads
 end
 
-------------------------------------------------------------------------------
 -- Filters and sorting
-------------------------------------------------------------------------------
 local function OneTimeDug(lead) return not lead.repeatable and lead.dug > 0 end
 
 local function CurrentZone()
@@ -200,16 +196,14 @@ local function SortRows(rows)
     end)
 end
 
-------------------------------------------------------------------------------
 -- The window
-------------------------------------------------------------------------------
 local function PaintHeads()
     local T = QOL.Theme
     local key, up = S().leadsSort or "name", S().leadsSortUp ~= false
     for _, col in ipairs(COLUMNS) do
         local b = heads[col.key]
         local text = col.text
-        b:SetText(T.HeadText(text, col.key == key, not up))   -- 2026.12.11.01: the arrow every Fury list uses
+        b:SetText(T.HeadText(text, col.key == key, not up))   -- the arrow every Fury list uses
         b:SetNormalFontColor((col.key == key and T.VIOLET or T.BLUE):UnpackRGBA())
         b:SetMouseOverFontColor(T.TEXT:UnpackRGBA())
     end
@@ -217,7 +211,7 @@ end
 
 local function Filters()
     local sv = S()
-    -- 2026.12.08.25: Show types (Albert): ticked types are shown; none ticked shows every type
+    -- Show types: ticked types are shown; none ticked shows every type
     local types, groups, picked = {}, {}, false
     for name in pairs(sv.leadsShowTypes or {}) do types[name] = true; picked = true end
     for key in pairs(sv.leadsShowGroups or {}) do groups[key] = true; picked = true end
@@ -229,7 +223,7 @@ local function Filters()
     }
 end
 
--- 2026.12.19.05: the ESO theme's fonts and colors for the parts written in Leads.xml
+-- The ESO theme's fonts and colors for the parts written in Leads.xml
 local ROW_STYLES = { Lead = { "FONT_BODY", false }, Zone = { "FONT_BODY", "SUB" }, Where = { "FONT_BODY", "TEXT" },
     Lore = { "FONT_BODY", "TEXT" }, Dug = { "FONT_BODY", "TEXT" }, Type = { "FONT_BODY", "SUB" }, Expires = { "FONT_BODY", "TEXT" } }
 local WINDOW_STYLES = { ObviousLabel = { "FONT_BODY", "SUB" }, LoreLabel = { "FONT_BODY", "SUB" },
@@ -250,7 +244,7 @@ local function SetupRow(row, lead)
 end
 
 local FillTypes, FillZones
-local search                                -- the search box (2026.12.11.01)
+local search                                -- the search box
 local filledTypes, filledZones = nil, nil   -- what the drop-downs hold now, so they are only refilled on change
 
 function QOL.RefreshLeads()
@@ -269,7 +263,7 @@ function QOL.RefreshLeads()
         end
         if Passes(lead, f) then rows[#rows + 1] = lead end
     end
-    -- 2026.12.11.01: the search box looks at the lead, zone, where it drops and type
+    -- The search box looks at the lead, zone, where it drops and type
     if search then
         rows = QOL.Theme.SearchRows(rows, search:GetSearch(), function(lead)
             return table.concat({ lead.name or "", lead.zone or "", lead.where or "", lead.type or "" }, " ")
@@ -286,8 +280,8 @@ function QOL.RefreshLeads()
         #rows, day, week, LibFury.Num(missing)))
 end
 
--- 2026.12.11.01 (list standard): Show, Zone and Types are Fury drop-downs (LibFury): the button
--- reads "Show: Can still find" with an arrow, and the menu has a ticked box in front of the pick.
+-- Show, Zone and Types are Fury drop-downs (LibFury): the button reads "Show: Can still find" with an
+-- arrow, and the menu has a ticked box in front of the pick.
 local function Drop(name)
     local T = QOL.Theme
     local button = win:GetNamedChild(name)
@@ -419,12 +413,12 @@ local function LeadTip(lead)
     return { title = lead.name, text = table.concat(lines, "\n") }
 end
 
--- 2026.12.08.24: the item the lead gives (a mythic, a furnishing, a motif chapter), so hovering a
--- mythic shows what it does. A set of fragments gives its item through the set's reward.
+-- The item the lead gives (a mythic, a furnishing, a motif chapter), so hovering a mythic shows what
+-- it does. A set of fragments gives its item through the set's reward.
 local function RewardLink(lead)
     if lead.link == nil then
         local setId = GetAntiquitySetId(lead.id)
-        local rewardId   -- 2026.12.17.07: plain if (checker)
+        local rewardId   -- plain if (checker)
         if setId > 0 then rewardId = GetAntiquitySetRewardId(setId) else rewardId = GetAntiquityRewardId(lead.id) end
         lead.link = false
         if rewardId and rewardId > 0 and GetRewardType(rewardId) == REWARD_ENTRY_TYPE_ITEM then
@@ -446,7 +440,7 @@ function QOL.LeadRowEnter(row)
         ItemTooltip:SetLink(link)
         local tip = LeadTip(lead)
         ItemTooltip:AddVerticalPadding(12)
-        local vr, vg, vb = QOL.Theme.VIOLET:UnpackRGB()   -- 2026.12.19.05: the theme's accent
+        local vr, vg, vb = QOL.Theme.VIOLET:UnpackRGB()   -- the theme's accent
         ItemTooltip:AddLine(GetString(SI_FURYSQUALITYOFLIFE_LEAD_2) .. tip.title, "ZoFontGameBold", vr, vg, vb, TOPLEFT, MODIFY_TEXT_TYPE_NONE, TEXT_ALIGN_CENTER, true)
         for line in tip.text:gmatch("[^\n]+") do
             ItemTooltip:AddLine(line, "ZoFontGame", 0.93, 0.92, 0.97, TOPLEFT, MODIFY_TEXT_TYPE_NONE, TEXT_ALIGN_CENTER, true)
@@ -512,8 +506,8 @@ local function Build()
     T.Window(win)
     T.SetTitle(win, GetString(SI_FURYSQUALITYOFLIFE_LEADS), QOL.version)
     T.CloseTip(win:GetNamedChild("Close"))
-    if T.NotMain then T.NotMain(win) end   -- 2026.12.21.10: a side window, not a main window (One window at a time)
-    T.TitleIcons(win, win:GetNamedChild("Close"))   -- 2026.12.21.08 (one-product review, A2): the other Fury addons' icons in the title bar, like every Fury window
+    if T.NotMain then T.NotMain(win) end   -- a side window, not a main window (One window at a time)
+    T.TitleIcons(win, win:GetNamedChild("Close"))   -- the other Fury addons' icons in the title bar, like every Fury window
     T.Resizable(win, { minW = WIDTH, minH = MIN_H, sides = "height", save = SaveSpot, moved = SaveSpot })
 
     list = win:GetNamedChild("List")

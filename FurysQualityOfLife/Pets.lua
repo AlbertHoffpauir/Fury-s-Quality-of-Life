@@ -1,13 +1,6 @@
--- Fury's Quality of Life - pets and companions away
--- In the places you pick (trials, group dungeons, arenas, the Endless Archive), your vanity pet
--- and your companion are put away when you ARRIVE. They come back out when you leave for anywhere
--- else. Pets wait for the end of a fight.
---
--- 1.0.56 (Albert: "If I summon a companion/pet after I am in a dungeon or trial, let it stay up,
--- I only want that checked when entering"): only on arrival. For 10 seconds after arriving, one
--- the game brings out by itself while loading is put away too; after that, what you summon
--- stays. Dismissing really dismisses, so a companion the game only hid in a full group can't
--- pop back out on its own. Only your own companion: addons can't touch other players'.
+-- Fury's Quality of Life - pets and companions away. In the places you pick (trials, group dungeons,
+-- arenas, the Endless Archive), your vanity pet and your companion are put away when you ARRIVE. They
+-- come back out when you leave for anywhere else. Pets wait for the end of a fight.
 
 local QOL = FurysQualityOfLife
 

@@ -1,26 +1,6 @@
--- Fury's Quality of Life - Crafting order (2026.12.22.04, Albert's ask)
--- Reads the one-line order code that the Fury's Crafting Discord bot posts and puts each piece in
--- Dolgubon's Lazy Set Crafter's queue. Paste the Discord message into the box, press Add.
---
--- The code: LSC1;@name;CP160;quality;style;tip|piece|piece...
---   w1-w3 = slot,weapon,set,trait,enchant[,quality,style]   weapon 1 axe ... 7 dagger, 8 bow,
---           9 inferno, 10 ice, 11 lightning, 12 resto, 13 shield
---   a0-a6 = slot,weight,set,trait,enchant[,quality,style]   head, shoulders, chest, hands, waist,
---           legs, feet; weight 1 light, 2 medium, 3 heavy
---   j0-j2 = slot,set,trait,enchant[,quality]                necklace, ring, ring
--- set = game set id (= LibLazyCrafting set index), trait = ITEM_TRAIT_TYPE, enchant = the enchant
--- id of LibLazyCrafting's glyph list, quality 1-5, style = game style id (0 = crafter's choice).
--- A piece's own quality/style win over the header's. Level "CP160" or a plain level ("50").
---
--- How: LibLazyCrafting makes the item link of each piece (getItemLinkFromParticulars), and Lazy
--- Set Crafter's own addByItemLinkToQueue reads it, as its mail import does. Neither addon is
--- required: without them the window says what is missing. Nothing is built or registered until
--- the window opens (only the slash command and the key exist before).
---
--- Accepted orders (2026.12.23.09, Albert's ask): Add also keeps the order in the window's second
--- tab, so a crafter can take several at once. Each order shows how many of its pieces are done
--- (found in the backpack or already mailed). Right-click: mail it (the pieces are attached, the
--- crafter presses Send), mail it with the tip as COD, mark it done, queue it again, remove it.
+-- Fury's Quality of Life - Crafting order. Reads the one-line order code that the Fury's Crafting
+-- Discord bot posts and puts each piece in Dolgubon's Lazy Set Crafter's queue. Paste the Discord
+-- message into the box, press Add. The code: LSC1;@name;CP160;quality;style;tip|piece|piece...
 
 local QOL = FurysQualityOfLife
 
@@ -87,9 +67,9 @@ local function MakeLink(station, pattern, isCP, level, style, trait, set, qualit
         station, set, quality, potency, essence, aspect)
 end
 
--- One piece of the code -> { link } or { problem }.
--- 2026.12.22.06 (Q220): gear is made at level 1, at every even level from 4 to 50, and at CP10
--- to CP160 in tens. Any other level in a hand-edited order gave a Lua error in the link builder.
+-- One piece of the code -> { link } or { problem }. Gear is made at level 1, at every even level from
+-- 4 to 50, and at CP10 to CP160 in tens. Any other level in a hand-edited order gave a Lua error in
+-- the link builder.
 local function LevelOK(order)
     local level = order.level
     if level ~= zo_floor(level) then return false end
@@ -157,7 +137,7 @@ end
 local function Read(text)
     pieces, who, orderName, orderLevel, orderTip = {}, "", "", "", 0
     text = string.gsub(text or "", "||", "|")   -- a game text box may double each pipe
-    -- the whole line: an @name may hold a space (2026.12.22.05, Albert's "@TESTING ONLY" test)
+    -- the whole line: an @name may hold a space
     local code = string.match(text, "LSC1;[^\r\n]+")
     if not code then return nil end
     code = zo_strtrim(code)
@@ -227,10 +207,8 @@ local function Refresh()
     win.add:SetEnabled(n > 0)
 end
 
-------------------------------------------------------------------------------
 -- Accepted orders: the saved list
 --   sv.craftOrders = { { name, level, tip, time, links = { ... }, sent = { [n] = true }, mails, done } }
-------------------------------------------------------------------------------
 local function Orders()
     local sv = QOL.SV()
     if not sv.craftOrders then sv.craftOrders = {} end
@@ -348,9 +326,7 @@ local function Add()
     Accept(links)
 end
 
-------------------------------------------------------------------------------
 -- Mailing an order
-------------------------------------------------------------------------------
 local mailing   -- the mail that waits for Send: { order, items = { { piece, id } } }
 
 local FillMail
@@ -503,9 +479,7 @@ local function PieceList(name, page, font)
     return label
 end
 
-------------------------------------------------------------------------------
 -- The Accepted orders tab
-------------------------------------------------------------------------------
 local ROW_H = 28
 local COLUMNS = {
     { key = "name", width = 210, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_FOR },
@@ -579,8 +553,8 @@ local function Pick(order)
     ZO_Scroll_ResetToTop(win.pieces.scroll)
 end
 
--- Marks an order done. Pieces that are neither mailed nor in the backpack are named first
--- (Albert's ask), with a word when one is in the bank.
+-- Marks an order done. Pieces that are neither mailed nor in the backpack are named first,
+--  with a word when one is in the bank.
 local function MarkDone(order)
     local function Close()
         order.done = true
@@ -788,9 +762,7 @@ local function MakeOrdersPage(page)
     win.pieces.scroll:SetAnchor(BOTTOMRIGHT, page, BOTTOMRIGHT, 0, 0)
 end
 
-------------------------------------------------------------------------------
 -- The window
-------------------------------------------------------------------------------
 local function ShowTab(key)
     for name, tab in pairs(win.tabs) do
         QOL.Theme.TabActive(tab.button, name == key)

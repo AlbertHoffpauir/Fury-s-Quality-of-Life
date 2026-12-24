@@ -1,30 +1,13 @@
--- Fury's Quality of Life - fewer pop-ups and small chores (1.0.52)
+-- Fury's Quality of Life - fewer pop-ups and small chores.
 -- Ideas from Bandits User Interface (secretrob and Hoft), "Automation". Our code is written from
 -- scratch; none of theirs is used. Ten features, each with its own switch, all off to begin with:
 --   Delete mail notification       delete an empty mail without "Delete this mail?"
---   Leave group notification        leave a group without "Leave group?" (still asks in instances, its own switch)
---   Large group notification        invite a fifth player without the warning; hide the large/small group chat line
---   Travel to group leader          no "Travel to group leader?" prompt when you join a group
---   Friends notification            no "has logged on/off" chat lines for friends
---   Wayshrine confirmation          travel at once from a wayshrine (from the map too, its own switch)
---   Locked item confirmation        CONFIRM typed in for you when you improve, retrait or enchant a locked item
---   Looting while sneaking          the game's Auto Loot Stolen is on only while you are hidden
---   Close books                     books, notes and letters you find in the world close at once
---   Close motif books               the book page of a crafting motif you learn closes at once
---   Open all and Fillet all         two buttons on the inventory screen; Auto fillet (1.0.53)
---   Destroy event writs             a third button there (2026.12.18.08)
---
--- Off means off: nothing is hooked or registered until a switch is first turned on. The game's
--- dialog functions can't be unhooked again, so the one shared hook only looks the dialog's name up
--- in a small table and lets everything else through.
 
 local QOL = FurysQualityOfLife
 local EVENT_NAME = QOL.name .. "Automation"
 
-------------------------------------------------------------------------------
 -- Pop-ups skipped: one shared secure post-hook on the game's dialog function, made the first time any of
 -- these switches is turned on. Each entry answers true when it handled the dialog itself.
-------------------------------------------------------------------------------
 local LOCKED_DIALOGS = {
     CONFIRM_IMPROVE_LOCKED_ITEM = true,
     CONFIRM_RETRAIT_LOCKED_ITEM = true,
@@ -37,8 +20,8 @@ local function InInstance()
     return IsActiveWorldBattleground() or IsActiveWorldGroupOwnable()
 end
 
--- 2026.12.15 (ESOUI checker): named local functions, then a table of one-line fields (the
--- checker reads multi-line `DIALOG_NAME = function(` fields as globals).
+-- Named local functions, then a table of one-line fields (the checker reads multi-line `DIALOG_NAME =
+-- function(` fields as globals).
 local function SkipDeleteMail(data)
     if not QOL.SV().mailNoAsk or not (data and data.confirmationCallback) then return false end
     data.confirmationCallback(data.mailId)
@@ -100,11 +83,9 @@ local function FillConfirm(name)
     end
 end
 
--- 2026.12.19.25: a SECURE post-hook. The old ZO_PreHook/ZO_PostHook replaced the game's
--- ZO_Dialogs_ShowDialog with addon code, so every game dialog ran "untrusted" and protected
--- calls inside them failed (house preview: "private function 'OpenMarket'"). Now the game's
--- function stays its own: after a box we skip has opened, we do the action and close it again
--- in the same frame (no choice callback), so it is never drawn.
+-- A SECURE post-hook. The old ZO_PreHook/ZO_PostHook replaced the game's ZO_Dialogs_ShowDialog with
+-- addon code, so every game dialog ran "untrusted" and protected calls inside them failed (house
+-- preview: "private function 'OpenMarket'").
 local function OnDialogShown(name, data)
     if LOCKED_DIALOGS[name] then
         FillConfirm(name)
@@ -123,13 +104,8 @@ local function HookDialogs()
     SecurePostHook(_G, "ZO_Dialogs_ShowDialog", OnDialogShown)
 end
 
-------------------------------------------------------------------------------
--- Chat lines hidden. 1.0.55: the line is stopped where the game hands an event to whatever chat
--- formatter is registered, not by wrapping the game's own formatter. Chat addons such as pChat
--- put in their own formatter after login (they replaced our wrap, so the lines came back), and
--- this way it works whoever formats the line. One pre-hook, made the first time a switch is on;
--- with the switch off it lets everything through.
-------------------------------------------------------------------------------
+-- Chat lines hidden. The line is stopped where the game hands an event to whatever chat formatter is
+-- registered, not by wrapping the game's own formatter.
 local hiders, chatHooked = {}, false
 local function WrapChatLine(eventCode, hide)
     hiders[eventCode] = hide
@@ -141,10 +117,8 @@ local function WrapChatLine(eventCode, hide)
     end)
 end
 
-------------------------------------------------------------------------------
 -- No "Travel to group leader?" prompt: the game adds it to its queue of player prompts; it is
 -- taken out again right after. Group finder groups use the game's own jump and never get it.
-------------------------------------------------------------------------------
 local leaderHooked = false
 local function HookLeaderPrompt()
     if leaderHooked then return end
@@ -156,11 +130,9 @@ local function HookLeaderPrompt()
     end)
 end
 
-------------------------------------------------------------------------------
 -- Close books: a book you open in the world closes at once (the game counts it as read when it
 -- opens). Open the same book again within 10 seconds and it stays open. Books read from the
 -- Lore Library or the inventory are left alone.
-------------------------------------------------------------------------------
 local READ_AGAIN_MS = 10000
 local lastBookId, lastBookAt = nil, 0
 
@@ -181,12 +153,9 @@ local function OnShowBook(_, _, _, _, _, bookId)
     end, 50)
 end
 
-------------------------------------------------------------------------------
--- Close motif books (2026.12.12.32): learning a crafting motif from the bag opens its book page.
--- The game also sends EVENT_STYLE_LEARNED for it. A book that opens within 2 seconds of that (in
--- either order) is closed the way the game's own Exit key does it, back to the bag. Every other
--- book from the bag stays open. Goes by the event, not the title, so any language works.
-------------------------------------------------------------------------------
+-- Close motif books: learning a crafting motif from the bag opens its book page. The game also sends
+-- EVENT_STYLE_LEARNED for it. A book that opens within 2 seconds of that (in either order) is closed
+-- the way the game's own Exit key does it, back to the bag.
 local MOTIF_WINDOW_MS = 2000
 local motifLearnedAt, motifBookAt = nil, nil
 local READER_SCENES = {
@@ -222,13 +191,8 @@ local function OnMotifBook()
     end
 end
 
-------------------------------------------------------------------------------
--- Looting while sneaking (1.0.57, the way Bandits does it, at Albert's ask): the game's own
--- "Auto Loot Stolen" setting is turned on while you are hidden (crouched with the eye closed, or
--- invisible) and off again the moment you are not. Unlike Bandits it is also put back to off when
--- the switch is turned off, at every load (fixing one left on by any addon) and at logout, so it
--- can't stay stuck on. With the switch on, the game setting is ours: on only while hidden.
-------------------------------------------------------------------------------
+-- Looting while sneaking: the game's own "Auto Loot Stolen" setting is turned on while you are hidden
+-- (crouched with the eye closed, or invisible) and off again the moment you are not.
 local HIDDEN = {
     [STEALTH_STATE_HIDDEN] = true,
     [STEALTH_STATE_HIDDEN_ALMOST_DETECTED] = true,
@@ -255,19 +219,15 @@ local function OnActivated()
     SetStolenLoot(HIDDEN[GetUnitStealthState("player")] == true)
 end
 
-------------------------------------------------------------------------------
--- Open all and Fillet all: one item at a time, waiting until the game has handled each one.
--- Addons can only use items outside combat. Stops in combat, at the free bag slots you pick, or
--- when the button is pressed again. 2026.12.17.03: an item that doesn't open is skipped (named in
--- the last line) instead of stopping the run, and a runebox whose collectible you already own is
--- left alone, like the game's tooltip "Already in your collection".
-------------------------------------------------------------------------------
+-- Open all and Fillet all: one item at a time, waiting until the game has handled each one. Addons can
+-- only use items outside combat. Stops in combat, at the free bag slots you pick, or when the button
+-- is pressed again.
 local RUN_NAME = EVENT_NAME .. "Run"
 local STEP_MS = 250
 local GIVE_UP_MS = 4000
--- 2026.12.08.04: after a container's loot window closes, the game quietly ignores the next use
--- for a moment, so the run stopped after the first container. Now it pauses after each item and
--- uses an item again if it hasn't opened yet.
+-- After a container's loot window closes, the game quietly ignores the next use for a moment, so the
+-- run stopped after the first container. Now it pauses after each item and uses an item again if it
+-- hasn't opened yet.
 local SETTLE_MS = 1000
 local RETRY_MS = 1500
 
@@ -279,8 +239,8 @@ local CONTAINER_TYPES = {
 
 local run   -- { kind, done, slot, count, startedAt, usedAt, readyAt, quiet, skip, skipped }
 
--- 2026.12.14.10: bonus containers opened as they land (idea from Kyzderp's Derps by Kyzeragon,
--- credited on the ESOUI page only). By their English names, A to Z; each has its own tick (on).
+-- Bonus containers opened as they land (idea from Kyzderp's Derps by Kyzeragon, credited on the ESOUI
+-- page only). By their English names, A to Z; each has its own tick (on).
 QOL.BONUS_CONTAINERS = {
     { key = "bonusCrow",    name = "Crow-Touched Clockwork Coffer" },
     { key = "bonusMirri",   name = "Mirri's Hidden Treasure Bag" },
@@ -298,8 +258,8 @@ local function IsBonus(slot)
     return key ~= nil and QOL.SV()[key] ~= false
 end
 
--- 2026.12.17.03: a runebox (or other container that grants a collectible) you already own can't
--- be opened ("You've already unlocked that collectible."). Same check as the game's item tooltip.
+-- A runebox (or other container that grants a collectible) you already own can't be opened ("You've
+-- already unlocked that collectible."). Same check as the game's item tooltip.
 local function AlreadyOwned(slot)
     local collectibleId = GetItemLinkContainerCollectibleId(GetItemLink(BAG_BACKPACK, slot))
     if collectibleId == 0 then return false end
@@ -349,10 +309,10 @@ local function Stop(reason)
     local text = DoneText(run.kind, run.done)
     if #run.skipped > 0 then text = text .. " " .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_SKIPPED_DIDN_T_OPEN_LIST), table.concat(run.skipped, ", ")) end
     if reason then text = text .. " " .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_STOPPED_REASON), reason) end
-    -- Auto fillet stays quiet unless something stopped it. 2026.12.13.19: that line follows the chat
-    -- levels (important); Open all and Fillet all are answers to a click and always show.
+    -- Auto fillet stays quiet unless something stopped it. That line follows the chat levels
+    -- (important); Open all and Fillet all are answers to a click and always show.
     if run.kind == "bonus" then
-        -- 2026.12.14.10: bonus containers say what they opened as a normal line, a stop as important
+        -- Bonus containers say what they opened as a normal line, a stop as important
         if reason then QOL.Msg(text, "bonus", "imp") elseif run.done > 0 then QOL.Msg(text, "bonus", "minor") end
     elseif not run.quiet then
         QOL.Msg(text)
@@ -371,9 +331,9 @@ local function Step()
     -- waiting for the item we used
     if run.slot then
         local waited = GetGameTimeMilliseconds() - run.startedAt
-        -- 2026.12.23.06 (full review A6): filleting a fish opens no loot window, so a loot window
-        -- that is open during a fillet run is one you opened yourself and is left alone. In the
-        -- other runs stolen items are never taken for you (LootAll(true) leaves them).
+        -- Filleting a fish opens no loot window, so a loot window that is open during a fillet run is
+        -- one you opened yourself and is left alone. In the other runs stolen items are never taken
+        -- for you (LootAll(true) leaves them).
         if run.kind ~= "fillet" and IsLooting() then
             if waited > GIVE_UP_MS then
                 EndLooting()
@@ -383,14 +343,14 @@ local function Step()
             LootAll(true)
             return
         end
-        local left = 0   -- 2026.12.17.07: plain if (checker)
+        local left = 0   -- plain if (checker)
         if Wanted(run.kind, run.slot) then left = GetSlotStackSize(BAG_BACKPACK, run.slot) end
         if left < run.count then
             run.done = run.done + run.count - left
             run.slot = nil
             run.readyAt = GetGameTimeMilliseconds() + SETTLE_MS   -- let the game catch up
         elseif waited > GIVE_UP_MS then
-            -- 2026.12.17.03: skip it and go on with the rest (it used to stop the whole run)
+            -- Skip it and go on with the rest (it used to stop the whole run)
             run.skip[run.slot] = true
             table.insert(run.skipped, zo_strformat("<<1>>", GetItemName(BAG_BACKPACK, run.slot)))
             run.slot = nil
@@ -433,11 +393,9 @@ end
 function QOL.OpenAll() Start("open") end
 function QOL.FilletAll() Start("fillet") end
 
-------------------------------------------------------------------------------
--- Auto fillet (1.0.53): a fish landing in the bag is filleted, no button needed. It waits until
--- you stop fishing (or anything else you are interacting with) and are out of combat, then fillets
--- every fish in the bag quietly. Registered only while the switch is on.
-------------------------------------------------------------------------------
+-- Auto fillet: a fish landing in the bag is filleted, no button needed. It waits until you stop
+-- fishing (or anything else you are interacting with) and are out of combat, then fillets every fish
+-- in the bag quietly. Registered only while the switch is on.
 local AUTO_NAME = EVENT_NAME .. "AutoFillet"
 local AUTO_WAIT_MS = 1000
 
@@ -465,12 +423,9 @@ function QOL.RefreshAutoFillet()
     end
 end
 
-------------------------------------------------------------------------------
--- Bonus containers (2026.12.14.10): one of the ticked containers landing in the bag is opened a
--- second later, once you are out of combat and not talking to anyone or using a station, and only
--- while the bag has more free slots than "Stop when free bag slots drop to". Registered only while
--- the switch is on.
-------------------------------------------------------------------------------
+-- Bonus containers: one of the ticked containers landing in the bag is opened a second later, once you
+-- are out of combat and not talking to anyone or using a station, and only while the bag has more free
+-- slots than "Stop when free bag slots drop to".
 local BONUS_NAME = EVENT_NAME .. "AutoBonus"
 local bonusToldFull = false
 
@@ -512,12 +467,8 @@ function QOL.OpenBonusNow()
     Start("bonus")
 end
 
-------------------------------------------------------------------------------
--- Destroy event writs (2026.12.18.08, Albert's ask): one press destroys every holiday charity writ
--- in your bag (Deep Winter, Imperial, New Life, Witches Festival). Known by item id (the ids as
--- WritWorthy lists them, credited on the ESOUI page only); a master writ whose English name says
--- "Charity Writ" counts too, for new ones. Locked items are left alone. Bag only, never the bank.
-------------------------------------------------------------------------------
+-- Destroy event writs: one press destroys every holiday charity writ in your bag (Deep Winter,
+-- Imperial, New Life, Witches Festival).
 local EVENT_WRIT_IDS = {
     [145531] = true, [145545] = true, [145569] = true, [145570] = true, [145572] = true, [145574] = true,   -- New Life
     [153482] = true, [153510] = true, [153748] = true, [153749] = true,                                    -- Witches Festival
@@ -584,11 +535,11 @@ function QOL.DestroyEventWrits()
     DestroyStep()
 end
 
--- The buttons on the inventory screen, on a small window of their own like the lock buttons,
--- under them so both pairs fit. 2026.12.18.08: Destroy event writs is the third; they stack in
--- order, the ones switched off leave no gap.
+-- The buttons on the inventory screen, on a small window of their own like the lock buttons, under
+-- them so both pairs fit. Destroy event writs is the third; they stack in order, the ones switched off
+-- leave no gap.
 local holder, fragment, openButton, filletButton, writButton
-local BUTTON_WIDTH = 200   -- 2026.12.18.08: 172 -> 200 so "Destroy event writs (99)" fits
+local BUTTON_WIDTH = 200   -- 172 -> 200 so "Destroy event writs (99)" fits
 local INVENTORY_SCENE_NAME = "inventory"
 
 local function MakeButton(name, onClick, tip)
@@ -658,7 +609,7 @@ function QOL.RefreshOpenAllButtons()
         openButton:SetText(ButtonText("open"))
         filletButton:SetText(ButtonText("fillet"))
         writButton:SetText(WritButtonText())
-        -- 2026.12.22.02: right under the weapons when the Lock and Unlock buttons are off (it left their room empty)
+        -- Right under the weapons when the Lock and Unlock buttons are off (it left their room empty)
         holder:ClearAnchors()
         holder:SetAnchor(TOPLEFT, ZO_CharacterEquipmentSlotsBackupMain, BOTTOMLEFT, 0, sv.lockButtons and 84 or 14)
         -- stack the switched-on buttons from the top, no gaps
@@ -684,9 +635,7 @@ function QOL.RefreshOpenAllButtons()
     end
 end
 
-------------------------------------------------------------------------------
 -- Leave group key: shows the game's own "Leave group?" box, which the switch above may skip.
-------------------------------------------------------------------------------
 function QOL.LeaveGroupKey()
     if not IsUnitGrouped("player") then
         QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_YOU_ARE_NOT_IN_A_GROUP))
@@ -695,9 +644,7 @@ function QOL.LeaveGroupKey()
     ZO_Dialogs_ShowPlatformDialog("GROUP_LEAVE_DIALOG")
 end
 
-------------------------------------------------------------------------------
 -- Turning things on and off. Each Refresh does nothing until its switch is first turned on.
-------------------------------------------------------------------------------
 function QOL.RefreshPopups()
     local sv = QOL.SV()
     if sv.mailNoAsk or sv.leaveNoAsk or sv.largeNoAsk or sv.wayshrineNoAsk or sv.lockedConfirm then
@@ -758,13 +705,9 @@ function QOL.RefreshStolenLoot()
     end
 end
 
-------------------------------------------------------------------------------
--- Skip the first dialog (2026.12.17.04; .05 Deconstruct in, Guild bank + Guild store out; .06 Fence
--- and Launder in): talking to a banker, merchant and so on opens what they offer at once, one switch
--- per service (all off to begin with). Not when they have a quest for you, and never while Shift is
--- held. When a person offers more than one switched-on service, the first in this list wins.
--- Registered only while at least one switch is on.
-------------------------------------------------------------------------------
+-- Skip the first dialog (.05 Deconstruct in, Guild bank + Guild store out, .06 Fence and Launder in): talking to a banker, merchant and
+-- so on opens what they offer at once, one switch per service (all off to begin with). Not when they have a quest for you, and never
+-- while Shift is held. When a person offers more than one switched-on service, the first in this list wins.
 local SKIP_NAME = EVENT_NAME .. "SkipDialog"
 QOL.SKIP_DIALOG = { "skipBank", "skipMerchant", "skipFence", "skipLaunder", "skipArmory", "skipDecon", "skipStable" }   -- the order they win
 local QUEST_CHATTER = {
@@ -774,11 +717,9 @@ local QUEST_CHATTER = {
     [CHATTER_START_GIVE_ITEM] = true,
 }
 
--- Which switched-on services this person offers, as switch -> option number.
--- 2026.12.18.07: a fence (the assistant too) has ONE store option, "Store (Fence)", that opens the
--- fence window with Sell and Launder tabs (option type 600 = shop, caption "Fence", seen in game).
--- A store whose text or the person's caption names a fence (word per game language), or that sits
--- next to a Launder option, is a fence: the Merchant switch stays out, Fence opens it on Sell, Launder opens it on the Launder tab (or picks a separate Launder option where there is one).
+-- Which switched-on services this person offers, as switch -> option number. A fence (the assistant
+-- too) has ONE store option, "Store (Fence)", that opens the fence window with Sell and Launder tabs
+-- (option type 600 = shop, caption "Fence", seen in game).
 local FENCE_WORDS = { "fence", "hehler", "perista", "receleu", "купщик", "盗品商", "销赃" }
 local function NamesFence(lowerText)
     for _, word in ipairs(FENCE_WORDS) do
@@ -840,8 +781,8 @@ local function OnChatterBegin(_, optionCount)
         if sv[key] and found[key] then
             local index = found[key]
             if key == "skipArmory" then
-                -- 2026.12.17.10: picked at once, the first Armory of a session answered "You are busy";
-                -- a short wait lets the game finish starting the talk first
+                -- Picked at once, the first Armory of a session answered "You are busy"; a short wait
+                -- lets the game finish starting the talk first
                 zo_callLater(function() SelectChatterOption(index) end, 250)
             else
                 if key == "skipLaunder" and found.launderTab then OpenLaunderTab() end
@@ -873,6 +814,6 @@ function QOL.InitAutomation()
     QOL.RefreshStolenLoot()
     QOL.RefreshOpenAllButtons()
     QOL.RefreshAutoFillet()
-    QOL.RefreshAutoBonus()   -- 2026.12.14.10
-    QOL.RefreshSkipDialog()  -- 2026.12.17.04
+    QOL.RefreshAutoBonus()
+    QOL.RefreshSkipDialog()
 end

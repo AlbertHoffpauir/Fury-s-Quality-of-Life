@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.23.12
+- Nothing changes in game. The comments in the code were shortened and tidied; the longer explanations moved to docs/CODE-NOTES.md on GitHub.
+
 ## 2026.12.23.11
 - House editor, Item tab: the "No item picked" sentence was written in the title font, ran to a second line and sat on the X / Y / Z row. It is one line in the small text font now, and a long item name ends in "..." instead of wrapping.
 

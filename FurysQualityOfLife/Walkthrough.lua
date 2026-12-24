@@ -1,13 +1,8 @@
 -- Fury's Quality of Life - Start here: a first-time walkthrough with the real switches in it
 -- (LibFury). It opens the first time you type /fqol on a new install; the Start here button on the
--- main window, the settings page and /fqol start bring it back.
--- 1.0.49: nothing here turns itself on: a few switches carry the word "suggested", and each one is
--- your own click. The last step names everything that is on.
--- 2026.12.21.06: rebuilt around what a player wants to do, not around the settings list: one need
--- per step, a few switches and a try-it button each, and one closing line that says where the rest
--- is. Every step names the main window group its features live in, so the guide and the window
--- match. New: Run scorecard, the Group finder window, try-it buttons, the game's own pop-ups in
--- Move my windows. The last step lists what is on and what is still off.
+-- main window, the settings page and /fqol start bring it back. Nothing here turns itself on: a few
+-- switches carry the word "suggested", and each one is your own click. The last step names everything
+-- that is on.
 
 local QOL = FurysQualityOfLife
 
@@ -295,7 +290,7 @@ end
 
 function QOL.ShowWalkthrough()
     QOL.SV().walkthroughPending = nil
-    -- 1.0.51: the main window stays open behind the guide, as in the other Fury addons.
+    -- The main window stays open behind the guide, as in the other Fury addons.
     if not walk then
         local steps = { StepWelcome(), StepDecon(), StepBags(), StepFindGroup(), StepInGroup(), StepRun(), StepBars(),
             StepMove(), StepUpkeep(), StepFewerClicks(), StepWorld(), StepDone() }

@@ -1,17 +1,7 @@
--- Fury's Quality of Life - reminders (1.0.54): research and riding lessons, for the character you
--- are on. Albert: "so everyone, even people with one toon, can use them". Fury's Character Toolset
--- keeps its own alerts for all characters; these are the small one-character version.
---
--- Research: a craft is named when it has an empty research slot AND traits still to learn, so a
--- craft with every trait learned is never named. Riding: a lesson is ready when the wait is over
--- and speed, stamina and carry are not all maxed yet.
---
--- When: once at login (a few seconds after the loading screen), when research finishes while you
--- play (the game's own event), and when the riding wait runs out (one timer for that moment).
--- How: each box has "Show it on screen as a pop-up" (on to begin with): a small game pop-up with
--- an OK button. Unticked, a chat line instead. Never shown in combat: it waits for the fight to end.
---
--- Off means off: nothing is registered until one of the two switches is on.
+-- Fury's Quality of Life - reminders: research and riding lessons, for the character you are on.
+-- Fury's Character Toolset keeps its own alerts for all characters; these are the small one-character
+-- version. Research: a craft is named when it has an empty research slot AND traits still to learn, so
+-- a craft with every trait learned is never named.
 
 local QOL = FurysQualityOfLife
 
@@ -26,9 +16,7 @@ local CRAFTS = { CRAFTING_TYPE_BLACKSMITHING, CRAFTING_TYPE_CLOTHIER, CRAFTING_T
 local registered, loginDone = false, false
 local pending = { popup = {}, chat = {} }
 
-------------------------------------------------------------------------------
 -- What is due
-------------------------------------------------------------------------------
 
 -- Empty research slots that can still be used, per craft: "Blacksmithing 1, Jewelry Crafting 1".
 local function EmptySlots()
@@ -68,9 +56,7 @@ local function ResearchText(prefix)
     return string.format(GetString(SI_FURYSQUALITYOFLIFE_RESEARCH_N_EMPTY_SLOTS), prefix or "", total, list)
 end
 
-------------------------------------------------------------------------------
 -- Showing it
-------------------------------------------------------------------------------
 
 local function Dialog()
     if not ESO_Dialogs[DIALOG] then
@@ -112,9 +98,7 @@ local function Show()
     Flush()
 end
 
-------------------------------------------------------------------------------
 -- Riding: one timer for the moment the wait is over
-------------------------------------------------------------------------------
 
 local function ScheduleRiding()
     EVENT_MANAGER:UnregisterForUpdate(RIDING_TIMER)
@@ -132,9 +116,7 @@ local function ScheduleRiding()
     end)
 end
 
-------------------------------------------------------------------------------
 -- Login and events
-------------------------------------------------------------------------------
 
 local function LoginCheck()
     EVENT_MANAGER:UnregisterForUpdate(LOGIN_TIMER)

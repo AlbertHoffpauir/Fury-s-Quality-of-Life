@@ -1,16 +1,6 @@
--- Fury's Quality of Life - Cloudrest bar swap (2026.12.08.11)
--- Idea from AdvancedLockWeaponSwap by andy.s and Immortalized007 (credited in the
--- README and ESOUI page). Our own code.
---
--- In Cloudrest, Voltaic Overload punishes every bar swap while it lasts. When it lands you swap
--- once, to your less important bar; after that one swap, the bar swap is locked until Voltaic
--- Overload fades, so a second swap by habit can't happen.
---
--- How the lock works: the swap key asks whether the skills window is open; there it only flips
--- the bar being edited, and that flip asks ACTION_BAR_ASSIGNMENT_MANAGER:CanCycleHotbars().
--- While locked, both answer so the key does nothing. The skills window answer is only changed
--- for the few seconds of the lock and put back right after.
--- Off means off: events only inside Cloudrest with the switch on; the hook is made on first use.
+-- Fury's Quality of Life - Cloudrest bar swap. Idea from AdvancedLockWeaponSwap by andy.s and
+-- Immortalized007 (credited in the README and ESOUI page). Our own code. In Cloudrest, Voltaic
+-- Overload punishes every bar swap while it lasts.
 
 local QOL = FurysQualityOfLife
 

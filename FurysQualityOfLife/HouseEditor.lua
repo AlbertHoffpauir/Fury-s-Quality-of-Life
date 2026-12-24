@@ -1,21 +1,7 @@
--- Fury's Quality of Life - House editor, the work (2026.12.22.11; round 2 in 2026.12.23.01)
--- Moves placed furniture exactly: one item, a group, a layout pattern, the helpers quick setup,
--- and backups of where everything stands. The window is in HouseEditorWindow.lua.
--- Nothing here runs or is registered until the feature is on and you are in a house where you
--- may edit (HouseEditorWindow.lua starts it).
---
--- Game facts used:
---   HousingEditorGetFurnitureWorldPosition(id) -> x, y, z in cm, y is up
---   HousingEditorGetFurnitureOrientation(id) -> pitch, yaw, roll in radians
---   HousingEditorGetFurnitureLocalBounds(id) -> min/max x, y, z in METERS, from the item's own spot
---   HousingEditorRequestChangePositionAndOrientation(id, x, y, z, pitch, yaw, roll)
---   HousingEditorRequestItemPlacement(bag, slot, x, y, z, pitch, yaw, roll) places from a bag
---   HousingEditorRequestCollectiblePlacement(collectibleId, x, y, z, pitch, yaw, roll)
---   HousingEditorRequestRemoveFurniture(id) puts an item away
---   EVENT_HOUSING_FURNITURE_MOVED / _PLACED / _REMOVED tell when the game has done it
--- Yaw turns around the up axis: a spot (x, z) turned by a becomes
--- (x cos a + z sin a, -x sin a + z cos a), and an item turned with it gets yaw + a. Your view
--- heading h looks toward (-sin h, -cos h); your right is (cos h, -sin h).
+-- Fury's Quality of Life - House editor, the work (round 2). Moves placed furniture exactly: one item,
+-- a group, a layout pattern, the helpers quick setup, and backups of where everything stands. The
+-- window is in HouseEditorWindow.lua. Nothing here runs or is registered until the feature is on and
+-- you are in a house where you may edit (HouseEditorWindow.lua starts it).
 
 local QOL = FurysQualityOfLife
 local HE = {}
@@ -39,9 +25,7 @@ HE.group = {}               -- furniture ids, in the order picked
 HE.undo, HE.redo = {}, {}
 HE.known = {}               -- where every item stood when last seen (for undoing hand moves)
 
-------------------------------------------------------------------------------
 -- Items
-------------------------------------------------------------------------------
 function HE.Key(id) return Id64ToString(id) end
 
 function HE.HouseKey()
@@ -118,12 +102,9 @@ local function InPlace(now, to)
         and SameAngle(now.yw, to.yw) and SameAngle(now.r, to.r)
 end
 
-------------------------------------------------------------------------------
--- Requests: one at a time. The next one goes out when the game says the last one is done (or
--- after WAIT), never sooner than PACE. A refused request is tried again. Every batch can be undone.
--- A request m: a move { id, x, y, z, p, yw, r }; kind = "place" { itemId or collectible, x .. r }
--- (the item comes out of a bag; m.newId is its id once it stands); kind = "remove" { id }.
-------------------------------------------------------------------------------
+-- Requests: one at a time. The next one goes out when the game says the last one is done (or after
+-- WAIT), never sooner than PACE. A refused request is tried again. Every batch can be undone. A
+-- request m: a move { id, x, y, z, p, yw, r }; kind = "place" { itemId or collectible, x ..
 local queue, at, moved, failed, missing, onFinish
 local waiting, confirmed, sentAt, pace, tries
 local mine = {}             -- items we asked the game to move -> until when a "moved" is ours
@@ -273,11 +254,9 @@ function HE.Redo(finished)
     return HE.Run(moves, "redo", finished)
 end
 
-------------------------------------------------------------------------------
 -- Watching the house (from the first time the window shows in it): the game tells when an item
 -- has moved, was placed or was put away. That confirms our own requests, and a move made by
 -- hand in the game's editor becomes an undo step too.
-------------------------------------------------------------------------------
 local watching = false
 
 local function OnMoved(_, id)
@@ -341,9 +320,7 @@ function HE.Forget()
     HE.group, HE.undo, HE.redo = {}, {}, {}
 end
 
-------------------------------------------------------------------------------
 -- Furnishings that are not placed: your bags, the bank, storage chests and the Furniture Vault.
-------------------------------------------------------------------------------
 local BAGS = { BAG_BACKPACK, BAG_BANK, BAG_SUBSCRIBER_BANK, BAG_HOUSE_BANK_ONE, BAG_HOUSE_BANK_TWO,
     BAG_HOUSE_BANK_THREE, BAG_HOUSE_BANK_FOUR, BAG_HOUSE_BANK_FIVE, BAG_HOUSE_BANK_SIX, BAG_HOUSE_BANK_SEVEN,
     BAG_HOUSE_BANK_EIGHT, BAG_HOUSE_BANK_NINE, BAG_HOUSE_BANK_TEN, BAG_FURNITURE_VAULT }
@@ -412,13 +389,8 @@ function HE.SizeInBag(bag, slot)
     return nil
 end
 
-------------------------------------------------------------------------------
 -- Backups: one packed text per backup, so they load fast:
--- "id,x,y,z,pitch,yaw,roll,itemId,collectibleId;...". The last two tell what the item is, so a
--- backup still knows an item that was picked up and placed again (its id changes then), and can
--- take a picked-up one out of your bags. Backups from 2026.12.22.11 have no such fields.
--- The last KEEP_AUTO automatic ones per house, plus the ones you save with a name.
-------------------------------------------------------------------------------
+-- "id,x,y,z,pitch,yaw,roll,itemId,collectibleId;...".
 local function Store()
     local sv = QOL.SV()
     sv.heBackups = sv.heBackups or {}
@@ -428,9 +400,9 @@ local function Store()
     return sv.heBackups[key]
 end
 
--- 2026.12.23.06 (full review A7): the game cuts a saved text at about 2,000 bytes. A backup was
--- one long text (about 75 bytes per item), so after a reload only its first 25 or so items were
--- left. It is saved as a list of short texts now, each well under the limit, cut between items.
+-- The game cuts a saved text at about 2,000 bytes. A backup was one long text (about 75 bytes per
+-- item), so after a reload only its first 25 or so items were left. It is saved as a list of short
+-- texts now, each well under the limit, cut between items.
 local PACK_BYTES = 1500
 local function Pack()
     local chunks, parts, bytes, count = {}, {}, 0, 0
@@ -499,16 +471,12 @@ local function KindName(itemId, collectible)
 end
 
 -- What a restore would do. place = false leaves picked-up items out instead of placing them.
--- Returns { moves, back, again, fromBags, lost, lostNames }:
---   back = items still placed that return to their spot; again = items that were picked up and
---   placed again since (found by what they are, the nearest one first); fromBags = items that
---   come out of your bags, bank or chests; lost = items found nowhere (lostNames says which).
 function HE.RestorePlan(entry, place)
     local plan = { moves = {}, back = 0, again = 0, fromBags = 0, lost = 0, lostNames = "" }
     local records, inBackup = {}, {}
-    -- 2026.12.23.06: a list of short texts; a backup saved before that is one text (and was cut
-    -- by the game if it was long). A record cut in the middle is left out: every number must be
-    -- there, and a record saved with its item id needs all nine fields.
+    -- A list of short texts; a backup saved before that is one text (and was cut by the game if it was
+    -- long). A record cut in the middle is left out: every number must be there, and a record saved
+    -- with its item id needs all nine fields.
     local chunks = type(entry.d) == "table" and entry.d or { entry.d }
     for _, chunk in ipairs(chunks) do
         for record in string.gmatch(chunk, "[^;]+") do
@@ -601,9 +569,7 @@ function HE.RestorePlan(entry, place)
     return plan
 end
 
-------------------------------------------------------------------------------
 -- The group
-------------------------------------------------------------------------------
 function HE.InGroup(id)
     for i, other in ipairs(HE.group) do
         if AreId64sEqual(other, id) then return i end
@@ -687,9 +653,7 @@ function HE.Center(list)
     return sx / n, low, sz / n
 end
 
-------------------------------------------------------------------------------
 -- Moving relative to your view
-------------------------------------------------------------------------------
 function HE.Heading()
     return GetPlayerCameraHeading()
 end
@@ -859,11 +823,9 @@ function HE.SnapMove(id)
     return spot
 end
 
-------------------------------------------------------------------------------
 -- Layout patterns. Each one gives, per item, a spot in "your frame": x to your right, z away
 -- from you, y up (the item's bottom), a = its turn (0 = facing you, like the game's own
 -- placement), p = tilt (bridge only).
-------------------------------------------------------------------------------
 HE.PATTERNS = { "floor", "wall", "room", "row", "stairs", "circle", "spiral", "stack", "scatter", "arc" }
 HE.MORE = { "bridge", "cube", "pyramid", "cone", "dome", "sphere" }
 -- which boxes each pattern shows
@@ -1163,11 +1125,9 @@ function HE.LayoutBagMoves(kind, opt, itemId, count, size)
     return moves
 end
 
-------------------------------------------------------------------------------
 -- Helpers quick setup: every placed assistant (banker, merchant, fence, armory and the rest),
 -- every storage chest and coffer, the Furniture Vault, and any kind you added yourself (an
 -- Armory station, ...), in a horseshoe around you. They stay there (Undo puts them back).
-------------------------------------------------------------------------------
 function HE.FindHelpers()
     local vault = GetFurnitureVaultCollectibleId()
     local extra = QOL.SV().heHelperKinds or {}

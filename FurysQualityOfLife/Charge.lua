@@ -1,13 +1,7 @@
--- Fury's Quality of Life - auto charge weapons with soul gems
--- Idea from Auto Recharge (and repair) by XanDDemoX and Baertram (credited in the
--- README and ESOUI page). Our own code.
---
--- When an enchanted weapon you have on (front bar or back bar) drops to the charge you pick
--- (20% unless you change it), it is charged with a filled soul gem from your bag. Ordinary filled
--- soul gems go first, the smallest one that fills it; "Crown soul gems first" turns that around.
--- Nothing happens in combat or while dead: it waits until the fight is over or you are back on
--- your feet. When a weapon needs a charge and there is no filled soul gem, an optional warning
--- says so (once, until you have gems again or change zones).
+-- Fury's Quality of Life - auto charge weapons with soul gems. Idea from Auto Recharge (and repair) by
+-- XanDDemoX and Baertram (credited in the README and ESOUI page). Our own code. When an enchanted
+-- weapon you have on (front bar or back bar) drops to the charge you pick (20% unless you change it),
+-- it is charged with a filled soul gem from your bag.
 
 local QOL = FurysQualityOfLife
 

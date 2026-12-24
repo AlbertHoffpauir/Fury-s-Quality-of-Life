@@ -1,19 +1,12 @@
--- Fury's Quality of Life - resource bars (2026.12.12.01)
--- Idea from Bandits User Interface by secretrob and Hoft (credited on the ESOUI page and in the
--- README). Our own code.
---
--- Your own frame: class icon, character name and champion points (gold) on top; then health,
--- magicka and stamina, always in that order, each with "current / max" on the left and the
--- percent on the right; under them a thin bar for your progress to the next champion point
--- (below level 50: to the next level). With "Hide the game's resource bars" on, ours are the only
--- ones on screen. Nothing runs while it is off.
+-- Fury's Quality of Life - resource bars. Idea from Bandits User Interface by secretrob and Hoft
+-- (credited on the ESOUI page and in the README). Our own code.
 
 local QOL = FurysQualityOfLife
 
 local NAME = QOL.name .. "Resources"
 local PREFIX = "FurysQualityOfLife_Resources"
 
--- 2026.12.12.24 (Albert: "the attribute bars need to be 25% smaller"): every size is 3/4 of before.
+-- Every size is 3/4 of before.
 local W = 315
 local HEAD_H = 20
 local BAR_H = 22
@@ -111,9 +104,7 @@ local function Make()
     piece.DragFrom(tip)
 end
 
-------------------------------------------------------------------------------
 -- Painting
-------------------------------------------------------------------------------
 local function PaintPower(powerType, current, max)
     local bar = bars[powerType]
     if not bar then return end
@@ -157,9 +148,7 @@ local function PaintAll()
     PaintProgress()
 end
 
-------------------------------------------------------------------------------
 -- Events (only while it is on)
-------------------------------------------------------------------------------
 local function OnPower(_, _, _, powerType, value, max)
     PaintPower(powerType, value, max)
 end

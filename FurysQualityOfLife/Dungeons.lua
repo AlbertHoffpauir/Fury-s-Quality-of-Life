@@ -1,12 +1,7 @@
--- Fury's Quality of Life - Dungeon A to Z
--- Idea from DungeonOrder by KrykiZZ (credited in the README and on the ESOUI page). Our own code.
---
--- The game sorts the dungeon list of the group finder once, when the UI loads. With the switch
--- on, the normal and veteran dungeon lists are put in A to Z order by the game's own dungeon
--- names, so it works in every game language. Random dungeon entries stay at the top, as they
--- are now. With the switch off again, the game's own order comes back.
--- A second switch shows dungeons that come with a DLC or chapter in gold.
--- A third (2026.12.08.15) adds "(daily)" after today's three pledges (Pledges.lua).
+-- Fury's Quality of Life - Dungeon A to Z. Idea from DungeonOrder by KrykiZZ (credited in the README
+-- and on the ESOUI page). Our own code. The game sorts the dungeon list of the group finder once, when
+-- the UI loads. With the switch on, the normal and veteran dungeon lists are put in A to Z order by
+-- the game's own dungeon names, so it works in every game language.
 
 local QOL = FurysQualityOfLife
 

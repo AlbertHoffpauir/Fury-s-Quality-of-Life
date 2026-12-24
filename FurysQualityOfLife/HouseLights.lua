@@ -1,14 +1,7 @@
--- Fury's Quality of Life - House lights (2026.12.20.01, Albert's ask)
--- Turns every light and other on/off furnishing in the house you are in on (or off), one at a
--- time, paced so the server keeps up. Our own code.
---
--- How it knows "on": a furnishing with more than one state names each state (the same names the
--- game shows when you preview it). A state named like the game's own "On" is on, one named like
--- "Off" is off. A furnishing with exactly two states and other names (Lit/Extinguished, Turned
--- Up/Turned Down) is on in its first state. With three or more states: when all but one share a
--- name (Inactive, Active, Active) the odd one is off; a Dueling Mat is on at All Ranges and off at
--- Inactive; anything else (weather, time of day) goes back to its first state either way. Needs the owner's or a decorator's rights; the game's own words say why when not.
--- Nothing runs until you press a button, a key or type the command.
+-- Fury's Quality of Life - House lights. Turns every light and other on/off furnishing in the house
+-- you are in on (or off), one at a time, paced so the server keeps up. Our own code. How it knows
+-- "on": a furnishing with more than one state names each state (the same names the game shows when you
+-- preview it).
 
 local QOL = FurysQualityOfLife
 
@@ -36,10 +29,9 @@ local function IsWord(name, words)
     return false
 end
 
--- The on and off state indexes (0-based, as the game counts states); off is nil when the
--- furnishing has no plain off state. "On" counts as any state that isn't off, so a light with
--- several on stages (dim, bright...) counts as on in each of them.
--- Dueling Mat, by its furniture data id (the same in every language; from Albert's lightsdebug).
+-- The on and off state indexes (0-based, as the game counts states); off is nil when the furnishing
+-- has no plain off state. "On" counts as any state that isn't off, so a light with several on stages
+-- (dim, bright...) counts as on in each of them.
 local DUELING_MAT_IDS = { [10589] = true }
 local function IsDuelingMat(furnitureId)
     local _, _, dataId = GetPlacedHousingFurnitureInfo(furnitureId)
@@ -56,17 +48,17 @@ local function States(furnitureId)
     if numStates == 2 then
         local onWords, offWords = Words()
         -- a state named like the game's On or Off decides; otherwise (Lit/Extinguished, Turned Up/
-        -- Turned Down) Albert's lightsdebug showed the lit state is always state 0 (2026.12.19.14)
+        -- Turned Down) lightsdebug output showed the lit state is always state 0
         if IsWord(names[1], onWords) or IsWord(names[0], offWords) then return 1, 0 end
-        -- 2026.12.21.14: a first state named like the second with a bit in front is the off one
-        -- (music box: Inactive/Active; in German Inaktiv/Aktiv), so it plays when switched on.
+        -- A first state named like the second with a bit in front is the off one (music box:
+        -- Inactive/Active; in German Inaktiv/Aktiv), so it plays when switched on.
         if #names[0] > #names[1] and names[1] ~= "" and string.sub(names[0], -#names[1]) == names[1] then
             return 1, 0
         end
         return 0, 1
     end
-    -- 2026.12.19.17: three or more states. A light with one off state and several on stages that
-    -- all share one name (Null Arca, Replica: Inactive, Active, Active): the odd one is off.
+    -- Three or more states. A light with one off state and several on stages that all share one name
+    -- (Null Arca, Replica: Inactive, Active, Active): the odd one is off.
     for off = 0, numStates - 1 do
         local onName, same = nil, true
         for state = 0, numStates - 1 do
@@ -79,10 +71,8 @@ local function States(furnitureId)
             return (off == 0) and 1 or 0, off
         end
     end
-    -- 2026.12.19.18 (Albert's picks): stages that all differ. Dueling Mat: on = All Ranges (0),
-    -- off = Inactive (last). Everything else (Sacred Hourglass of Alkosh, Kynareth's Icon of Storm
-    -- Control): back to its first state for both on and off, so the house keeps its own weather
-    -- and time of day.
+    -- Stages that all differ. Dueling Mat: on = All Ranges (0),
+    -- off = Inactive (last).
     if IsDuelingMat(furnitureId) then return 0, numStates - 1 end
     return 0, 0
 end
@@ -149,7 +139,7 @@ local function Step()
     Finish()
 end
 
--- 2026.12.19.10: for the side panel button. True in a house where you may change the lights.
+-- For the side panel button. True in a house where you may change the lights.
 function QOL.CanChangeHouseLights()
     if GetCurrentZoneHouseId() == 0 then return false end
     return IsOwnerOfCurrentHouse() or HasAnyEditingPermissionsForCurrentHouse()
@@ -194,10 +184,8 @@ end
 function QOL.HouseLightsOn() QOL.HouseLights(true) end
 function QOL.HouseLightsOff() QOL.HouseLights(false) end
 
--- /fqol lightsdebug: every furnishing here with more than one state, its state names, which one
--- it is in now and the on/off states House lights picked, so a furnishing that misbehaves can be
--- looked at. 2026.12.19.16: furnishings with three or more states come first and all show; two-state
--- ones fill up to 30 lines.
+-- /fqol lightsdebug: every furnishing here with more than one state, its state names and the on/off
+-- states House lights picked, so a furnishing that misbehaves can be looked at.
 local function DebugLine(id, numStates)
     local names = {}
     for state = 0, numStates - 1 do
@@ -211,7 +199,7 @@ local function DebugLine(id, numStates)
         GetPlacedHousingFurnitureCurrentObjectStateIndex(id), tostring(onState) .. "/" .. tostring(offState), dataId))
 end
 
--- 2026.12.19.20: /fqol lightsdebug <words> lists only furnishings whose name holds those words.
+-- /fqol lightsdebug <words> lists only furnishings whose name holds those words.
 function QOL.HouseLightsDebug(filter)
     if GetCurrentZoneHouseId() == 0 then
         QOL.Msg(GetString(SI_HOUSINGREQUESTRESULT28))

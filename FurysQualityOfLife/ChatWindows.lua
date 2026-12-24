@@ -1,24 +1,7 @@
--- Fury's Quality of Life - Chat windows (2026.12.11.05; 2026.12.11.07: torn-off look, tab menu)
--- Up to three extra windows, each showing one of your chat tabs, that you can move and resize.
--- A window COPIES its tab: it listens to the finished chat lines the game hands out (the same lines
--- the main chat gets, already formatted by the game or by a chat addon) and adds the ones whose
--- channel that tab shows. Nothing in the game's own chat is moved, hooked or changed, so the main
--- chat and any chat addon keep working as they are.
--- History: each tab's lines are kept for the hours you pick (1,000 lines at most per tab, per account)
--- and put back in the window after a reload or login.
--- 2026.12.14.02 (Albert: "add a scroll bar and a jump to bottom button"): the game's own chat scroll bar
--- (ChatWindows.xml, same art and sizes), with its jump to bottom arrow. Like the main chat, the tab turns
--- gold when lines come in while you are scrolled up, and the bar hides when every line fits.
--- 2026.12.11.07 (Albert: "look torn off the game's main window"): the game's own tab button on top,
--- the main chat's background color, opacity and font size, read again each time you hover a window.
--- Right-click the tab for the game's own tab menu (Create New Tab, Options...) for that tab.
--- Off means off: nothing is made or registered until the switch is first turned on.
--- 2026.12.12.09 (Albert: "make them stay in the background when other windows are opened like the
--- main chat window does"): the windows no longer belong to the game screen only. Like the main
--- chat they stay up behind menus (inventory, map, settings), and hide only while the main chat is
--- minimized. 2026.12.12.15: they followed the game's "minimize the chat" scenes (the Esc menu is
--- one), but Albert's main chat stays up there, so they now follow the main chat itself: hidden
--- while it is minimized, back when it comes back.
+-- Fury's Quality of Life - Chat windows (torn-off look, tab menu). Up to three extra windows, each
+-- showing one of your chat tabs, that you can move and resize. A window COPIES its tab: it listens to
+-- the finished chat lines the game hands out (the same lines the main chat gets, already formatted by
+-- the game or by a chat addon) and adds the ones whose channel that tab shows.
 
 local QOL = FurysQualityOfLife
 
@@ -44,9 +27,7 @@ local watching = false
 QOL.chatTabChoices = { GetString(SI_FURYSQUALITYOFLIFE_NONE) }
 QOL.chatTabValues = { "" }
 
-------------------------------------------------------------------------------
 -- The chat tabs
-------------------------------------------------------------------------------
 local function TabIndex(name)
     for i = 1, GetNumChatContainerTabs(PRIMARY) do
         local tabName, _, _, isCombatLog = GetChatContainerTabInfo(PRIMARY, i)
@@ -69,9 +50,7 @@ function QOL.FillChatTabChoices()
     end
 end
 
-------------------------------------------------------------------------------
 -- History, per account and per tab: { t = time, m = text, r, g, b }
-------------------------------------------------------------------------------
 local function History(tabName)
     S.chatHistory = S.chatHistory or {}
     local account = GetDisplayName()
@@ -99,9 +78,9 @@ local function Trim(list)
     end
 end
 
--- 2026.12.21.05: the saved history of every tab is tidied at login and when the windows change, not
--- only for the tabs on show: lines past the hours you keep go, and so does the history of a tab that
--- no window copies any more (a renamed or unpicked tab kept its lines for good before).
+-- The saved history of every tab is tidied at login and when the windows change, not only for the tabs
+-- on show: lines past the hours you keep go, and so does the history of a tab that no window copies
+-- any more (a renamed or unpicked tab kept its lines for good before).
 local function Prune()
     local all = S.chatHistory and S.chatHistory[GetDisplayName()]
     if not all then return end
@@ -123,9 +102,7 @@ local function Remember(tabName, text, r, g, b)
     if #list > MAX_LINES + TRIM_SLACK then Trim(list) end
 end
 
-------------------------------------------------------------------------------
 -- The windows
-------------------------------------------------------------------------------
 local function DefaultSpot(slot)
     return GuiRoot:GetWidth() - W - 40, 120 + (slot - 1) * (H + 40)
 end
@@ -186,9 +163,7 @@ local function TabMenu(win)
     if index then CHAT_SYSTEM.primaryContainer:ShowContextMenu(index) end
 end
 
-------------------------------------------------------------------------------
 -- Scroll bar (works like the main chat's: the bar runs 1 to the line count, the bottom is the top value)
-------------------------------------------------------------------------------
 local function ButtonState(button, disabled)
     if disabled then return BSTATE_DISABLED, true end
     local state = button:GetState()
@@ -222,8 +197,8 @@ local function SyncScroll(win)
     local max = buffer:GetNumHistoryLines()
     win.scroll:SetMinMax(1, max)
     win.scroll:SetValue(max - buffer:GetScrollPosition())
-    -- 2026.12.14.09: shown from 2 lines on. Counting "fits" by lines missed long lines that wrap onto
-    -- several rows (Albert's Tells window had no bar); the arrows grey out when there is nothing to scroll.
+    -- Shown from 2 lines on. Counting "fits" by lines missed long lines that wrap onto several rows;
+    -- the arrows grey out when there is nothing to scroll.
     win.scroll:SetHidden(max < 2)
     UpdateScrollButtons(win)
 end
@@ -407,9 +382,7 @@ local function Fill(slot)
     SyncScroll(win)
 end
 
-------------------------------------------------------------------------------
 -- New chat lines
-------------------------------------------------------------------------------
 local function OnLine(message, category, _, _, _, _, overrideColorDef)
     if not category or not message or message == "" then return end   -- lines with no channel go nowhere
     local r, g, b
@@ -448,9 +421,7 @@ local function Listen(on)
     end
 end
 
-------------------------------------------------------------------------------
 -- Switches and buttons
-------------------------------------------------------------------------------
 function QOL.RefreshChatWindows()
     local any = false
     for slot = 1, SLOTS do

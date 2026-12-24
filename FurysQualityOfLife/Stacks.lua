@@ -1,12 +1,7 @@
--- Fury's Quality of Life - stack tracker
--- Idea from the Stack Tracker of Combat Metronome by Darianopolis and barny (credited in the
--- settings, README and ESOUI page). Our own code.
---
--- One small row per class stack you turned on: a square box per stack that lights up with the
--- skill's icon, filling in from the bottom as the stack comes in, framed gold when all are full.
--- A row shows while its skill is slotted on either bar (or while you have stacks). Optional:
--- the time left as a number and as a bar, a warning (red, pulsing, a sound) when it is about to
--- run out, and a pulse or a sound when the stacks are full. Movable and sizable.
+-- Fury's Quality of Life - stack tracker. Idea from the Stack Tracker of Combat Metronome by
+-- Darianopolis and barny (credited in the settings, README and ESOUI page). Our own code. One small
+-- row per class stack you turned on: a square box per stack that lights up with the skill's icon,
+-- filling in from the bottom as the stack comes in, framed gold when all are full.
 
 local QOL = FurysQualityOfLife
 
@@ -65,9 +60,7 @@ local function Paint(control, color)
     control:SetColor(color:UnpackRGBA())
 end
 
-------------------------------------------------------------------------------
 -- Drawing
-------------------------------------------------------------------------------
 
 -- A square box: a frame, a dark inside, and the skill's icon that fills it in from the bottom
 -- when the stack is there (a faint copy shows while it is empty).
@@ -132,7 +125,7 @@ local function MakeRow(t)
     row.holder:SetDimensions(MOST * (SIZE + GAP), SIZE)
     row.holder:SetAnchor(TOPLEFT, row.control, TOPLEFT, 0, 0)
     row.boxes = {}
-    -- 2026.12.23.06: only as many boxes as this tracker can ever show (it made five for each)
+    -- Only as many boxes as this tracker can ever show (it made five for each)
     for n = 1, t.most do row.boxes[n] = MakeBox(name .. "Box" .. n, row.holder, (n - 1) * (SIZE + GAP)) end
     row.timer = WINDOW_MANAGER:CreateControl(name .. "Timer", row.control, CT_LABEL)
     row.timer:SetFont(QOL.Theme.Font("$(ANTIQUE_FONT)|18|thick-outline"))
@@ -163,13 +156,12 @@ local function Make()
     win:SetDimensions(MOST * (SIZE + GAP) + TIMER_W, SIZE)
     win:SetClampedToScreen(true)
     win:SetHandler("OnMoveStop", OnMoveStop)
-    -- 2026.12.23.06 (full review B11): a row is made the first time it has something to show
-    -- (Layout). All six class rows were made at login, about 188 controls, though a character
-    -- shows one.
+    -- A row is made the first time it has something to show (Layout). All six class rows were made at
+    -- login, about 188 controls, though a character shows one.
     for _, t in ipairs(TRACKERS) do
         t.count, t.ending, t.shown = 0, 0, 0
     end
-    -- 1.0.19: while it is unlocked, the shared "Unlocked: drag to move" frame (LibFury, T.Hud)
+    -- While it is unlocked, the shared "Unlocked: drag to move" frame (LibFury, T.Hud)
     local moveBox = WINDOW_MANAGER:CreateControl(PREFIX .. "MoveBox", win, CT_CONTROL)
     moveBox:SetAnchor(TOPLEFT, win, TOPLEFT, -4, -4)
     moveBox:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, 4, 4)
@@ -181,9 +173,7 @@ local function Make()
     HUD_UI_SCENE:AddFragment(fragment)
 end
 
-------------------------------------------------------------------------------
 -- What is slotted, and what shows
-------------------------------------------------------------------------------
 
 -- The most stacks for the slotted morph, or 0 when none of its skills is slotted.
 local function Slotted(t)
@@ -276,7 +266,7 @@ local function Layout()
     return any
 end
 
--- 1.0.10: what the pass below last sent to a row, so a row that looks the same sends nothing.
+-- What the pass below last sent to a row, so a row that looks the same sends nothing.
 local function Seen(row)
     local seen = row.seen
     if not seen then
@@ -414,9 +404,7 @@ local function Refresh()
     end
 end
 
-------------------------------------------------------------------------------
 -- Keeping count
-------------------------------------------------------------------------------
 
 local function Count(t, buffId, stacks)
     if t.single then return 1 end

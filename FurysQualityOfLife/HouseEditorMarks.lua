@@ -1,14 +1,7 @@
--- Fury's Quality of Life - House editor, marks in the world (2026.12.23.01)
--- A ring on the floor around every picked item with its number above it, a gold ring around the
--- item the Item tab works on, and dashed rings that show where a layout would put things before
--- anything moves. Own textures (Art/HERing, HEDash, HENumbers). Nothing is built until the first
--- mark is asked for, and the small timer that turns the numbers toward you runs only while a
--- number shows.
---
--- Game facts used: a texture control with Create3DRenderSpace() is drawn in the world;
--- Set3DRenderSpaceOrigin takes WorldPositionToGuiRender3DPosition(x, y, z) (world cm in, meters
--- out); Set3DLocalDimensions is its size in meters; a pitch of 90 degrees lays it flat. Labels
--- cannot be drawn in the world, which is why the numbers are a picture (1 to 64, 8 by 8).
+-- Fury's Quality of Life - House editor, marks in the world. A ring on the floor around every picked
+-- item with its number above it, a gold ring around the item the Item tab works on, and dashed rings
+-- that show where a layout would put things before anything moves. Own textures (Art/HERing, HEDash,
+-- HENumbers).
 
 local QOL = FurysQualityOfLife
 local HE = QOL.HE

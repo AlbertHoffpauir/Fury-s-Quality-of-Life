@@ -1,9 +1,8 @@
--- Fury's Quality of Life - Auto deconstruct (2026.12.13.05; bank and crafted gear 2026.12.13.06)
--- When the player opens a deconstruct screen (a smithing station, an enchanting table or a
--- deconstruction assistant) whose Select all tick is on, everything Select all would pick from
--- the backpack is deconstructed, a batch at a time within the game's limits, through the game's
--- own deconstruct call. By default a pop-up asks first. It has its own best quality (Fine to
--- start), never above Select all's. Auto refine, when it runs too, goes first.
+-- Fury's Quality of Life - Auto deconstruct (bank and crafted gear). When the player opens a
+-- deconstruct screen (a smithing station, an enchanting table or a deconstruction assistant) whose
+-- Select all tick is on, everything Select all would pick from the backpack is deconstructed, a batch
+-- at a time within the game's limits, through the game's own deconstruct call. By default a pop-up
+-- asks first.
 
 local QOL = FurysQualityOfLife
 
@@ -26,13 +25,13 @@ local function Say(text, kind)
     QOL.Msg(text, "decon", kind)
 end
 
--- 2026.12.13.12 (Albert: say if it ran and, if not, why): every visit ends with a colored line.
+-- Every visit ends with a colored line.
 -- Green = ran, yellow = waiting, red = didn't run (important, so chat levels and pop-ups apply).
 local function Ran(text) Say("|c" .. QOL.Theme.HEX.GOOD .. text .. "|r", "minor") end
 local function Waiting(text) Say("|c" .. QOL.Theme.HEX.WARN .. text .. "|r", "minor") end
 local function DidNot(text) Say("|c" .. QOL.Theme.HEX.BAD .. text .. "|r", "imp") end
--- 2026.12.13.19 (Albert: Important = you need to act or something broke): red too, but informational
--- when it didn't run because of your own setting or choice (passive not maxed, Not now, you left)
+-- Red too, but informational when it didn't run because of your own setting or choice (passive not
+-- maxed, Not now, you left)
 local function Skipped(text) Say("|c" .. QOL.Theme.HEX.BAD .. text .. "|r", "minor") end
 local writWaitingDecon = false
 local refineOnWrit = false   -- auto refine, which goes first, was waiting for a writ
@@ -51,8 +50,8 @@ end
 local function BlockedBecause()
     local sv = QOL.SV()
     local C = QOL.CraftChecks
-    -- 2026.12.13.15: enchanting tables are checked too (Meticulous Disassembly, Runestone Extraction);
-    -- at the assistant each item is checked against its own craft in Collect
+    -- Enchanting tables are checked too (Meticulous Disassembly, Runestone Extraction); at the
+    -- assistant each item is checked against its own craft in Collect
     if sv.deconNeedMeticulous then
         local why = C.MeticulousShort()
         if why then return why end
@@ -74,7 +73,7 @@ local function KeyOf(bag, slot)
     return Id64ToString(id)
 end
 
--- 2026.12.13.06: the bags to look in; the bank (and ESO Plus bank) only with its switch on
+-- The bags to look in; the bank (and ESO Plus bank) only with its switch on
 local function Bags()
     if QOL.SV().deconBank then return { BAG_BACKPACK, BAG_BANK, BAG_SUBSCRIBER_BANK } end
     return { BAG_BACKPACK }
@@ -91,10 +90,10 @@ local function Collect(left)
                 and not (run and run.tried[KeyOf(bag, slot)])
                 and not (run and run.only and not run.only[KeyOf(bag, slot)]) then
                 local reason = QOL.LeftOutBecause(bag, slot)
-                -- 2026.12.13.06: crafted gear stays out of auto deconstruct even when Select all takes it,
-                -- so items made for a writ are never deconstructed before they are handed in
+                -- Crafted gear stays out of auto deconstruct even when Select all takes it, so items
+                -- made for a writ are never deconstructed before they are handed in
                 if not reason and skipCrafted and IsItemLinkCrafted(GetItemLink(bag, slot)) then reason = "crafted" end
-                -- 2026.12.13.15: at the assistant, an item whose craft's extraction passive isn't maxed stays
+                -- At the assistant, an item whose craft's extraction passive isn't maxed stays
                 if not reason and needExtraction and not here.craft then
                     local c = QOL.CraftChecks.CraftOfItem(bag, slot)
                     if c and not QOL.CraftChecks.ExtractionMaxed(c) then reason = "extraction" end
@@ -159,8 +158,7 @@ local function Finish()
     run = nil
 end
 
--- 2026.12.23.06 (full review A6): a batch the game refused. Its items are still in the bag, so
--- they come off the count again.
+-- A batch the game refused. Its items are still in the bag, so they come off the count again.
 local function UncountBatch()
     local sent = run and run.sent
     if not sent then return end
@@ -171,9 +169,9 @@ local function UncountBatch()
     end
 end
 
--- One batch: as much as the game takes in one go. Returns true when a batch was sent.
--- 2026.12.13.15: "busy" while crafting is still going (was false, which ended the run with
--- "nothing was deconstructed" right after a writ finished).
+-- One batch: as much as the game takes in one go. Returns true when a batch was sent. "busy" while
+-- crafting is still going (was false, which ended the run with "nothing was deconstructed" right after
+-- a writ finished).
 local function NextBatch()
     if not here or not run then return false end
     if QOL.CraftChecks.CraftBusy() then return "busy" end
@@ -212,7 +210,7 @@ local function NextBatch()
     end
     if any then
         run.sent = sent
-        -- 2026.12.23.06: the game says at once when it does not take the batch
+        -- The game says at once when it does not take the batch
         if not SendDeconstructMessage() then
             UncountBatch()
             return false
@@ -222,8 +220,8 @@ local function NextBatch()
     return any
 end
 
--- 2026.12.13.15: one step at a time; a newer Schedule replaces an older one, so crafts from
--- other addons can't start a second chain. While crafting is busy it tries again every half second.
+-- One step at a time; a newer Schedule replaces an older one, so crafts from other addons can't start
+-- a second chain. While crafting is busy it tries again every half second.
 local tick = 0
 local Schedule
 local function Step()
@@ -266,9 +264,9 @@ local function OnCraftCompleted()
     Schedule(300)
 end
 
--- 2026.12.23.06 (full review A6): the game refused the batch after it was sent. No "craft
--- completed" follows, so the run used to hang until the station closed, and the closing line
--- counted items that were never deconstructed. The run ends here with the right count.
+-- The game refused the batch after it was sent. No "craft completed" follows, so the run used to hang
+-- until the station closed, and the closing line counted items that were never deconstructed. The run
+-- ends here with the right count.
 local function OnCraftFailed()
     if not run or not run.sent then return end   -- not our batch (another craft at this station)
     UncountBatch()
@@ -276,8 +274,8 @@ local function OnCraftFailed()
     Finish()
 end
 
--- `approved`: the keys of the items ticked in the pop-up (2026.12.13.09); nothing else is touched.
--- nil when no pop-up was asked.
+-- `approved`: the keys of the items ticked in the pop-up; nothing else is touched. nil when no pop-up
+-- was asked.
 local function Go(approved, kept)
     if not here then return end
     run = { counts = {}, tried = {}, left = run and run.left or {}, done = 0, only = approved, kept = kept, batches = 0 }
@@ -286,11 +284,9 @@ local function Go(approved, kept)
     Step()
 end
 
-------------------------------------------------------------------------------
--- 2026.12.13.09 (Albert: "I can't figure out what these things are"): the pop-up names every item.
--- One row per item: tick, icon, name in its quality color, type and trait, set name. Hover a row
--- for the game's item tooltip. About 8 rows show at once; more scroll. Not now / Deconstruct N.
-------------------------------------------------------------------------------
+-- The pop-up names every item. One row per item: tick, icon, name in its quality color, type and
+-- trait, set name. Hover a row for the game's item tooltip. About 8 rows show at once; more scroll.
+-- Not now / Deconstruct N.
 local POP_W, POP_PAD, ROW_H, ROWS_SHOWN = 600, 20, 44, 8
 local pop = nil
 
@@ -429,7 +425,7 @@ local function BuildPop()
     local T = QOL.Theme
     local name = "FurysQualityOfLife_DeconPop"
     local win = WINDOW_MANAGER:CreateTopLevelWindow(name)
-    -- 2026.12.17.01: the game's pop-up layer (LibFury), not DT_HIGH, so game pop-ups show over it
+    -- The game's pop-up layer (LibFury), not DT_HIGH, so game pop-ups show over it
     win:SetDrawTier(T.POPUP_TIER)
     win:SetDrawLevel(T.POPUP_LEVEL)
     win:SetDrawLayer(DL_OVERLAY)
@@ -544,9 +540,9 @@ end
 local function Start()
     waitingForRefine = false
     if not here then return end
-    -- 2026.12.13.06: a writ for this station goes first; auto deconstruct starts once its items are made
-    -- (not at a deconstruction assistant, where nothing is crafted)
-    -- 2026.12.13.14: the checks come first, then the writ wait (only "craft this" steps count)
+    -- A writ for this station goes first; auto deconstruct starts once its items are made (not at a
+    -- deconstruction assistant, where nothing is crafted) The checks come first, then the writ wait
+    -- (only "craft this" steps count)
     local reason, room = BlockedBecause()
     if reason then
         writWaitingDecon = false

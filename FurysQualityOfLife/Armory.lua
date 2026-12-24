@@ -1,31 +1,10 @@
--- Fury's Quality of Life - armory style
--- Idea from Armory Style Manager by @CyberOnEso, @Dekakaruk and loosej (credited in the
--- README and ESOUI page). Our own code.
---
--- The game's Armory saves your gear, skills, champion points and outfit, but not the rest of
--- your look. With this on, saving an armory build also saves (for this character) what you have
--- out: costume, hat, hair, skin, polymorph, markings, jewelry, personality, mount (and random
--- mount), non-combat pet, and with their own switches your title, group finder role and the
--- skill styles on the skills slotted on both bars.
--- Loading that build puts them back one at a time: each waits until the game confirms it, and
--- nothing is changed while you are in combat. A pet or mount you can't use where you are (a
--- house, Cyrodiil) goes back when you next arrive where you can. A build saved where the game
--- hides your pet still keeps that pet.
--- A chat line says what was saved or put back. With their own switches, the armory screen
--- (keyboard) shows icons of what the open build keeps, and a lock so it can't be saved over.
--- The title is saved by its name, so unlocking a new title can't shift it.
--- Its own switch shows "Current build: <build>" at the top of the armory screen (keyboard):
--- the build whose skills and gear match what you have on now, or UNK when none does. It is one label laid over the screen's empty strip under the
--- title, made by us and anchored to the game's window: nothing of the game's is replaced.
+-- Fury's Quality of Life - armory style. Idea from Armory Style Manager by @CyberOnEso, @Dekakaruk and
+-- loosej (credited in the README and ESOUI page). Our own code.
 
 local QOL = FurysQualityOfLife
 
--- 2026.12.22.02 (Albert: "I don't want people to have to get the armory toolset just for that"):
--- Armory style lives here, in Quality of Life, and nowhere else. Fury's Armory Toolset had its
--- own copy from 2026.12.16 until 2026.12.22.01; from .02 on it has none.
---   An OLDER Armory Toolset that still runs its copy (it has RefreshStyle): this steps aside as
---   before, so the two never run at once. Every switch reads as off and nothing is written.
---   A newer one: this runs. Its settings and saved looks are brought back once (ArmoryBringBack).
+-- Armory style lives here, in Quality of Life, and nowhere else. Fury's Armory Toolset had its own
+-- copy for a few days and has none now.
 function QOL.ArmoryMoved()
     local fa = FurysArmory
     return fa ~= nil and fa.RefreshStyle ~= nil and fa.SV ~= nil and fa.SV() ~= nil and fa.IsOn ~= nil and fa.IsOn()
@@ -104,9 +83,7 @@ local function SelectTitleByName(name)
     end
 end
 
-------------------------------------------------------------------------------
 -- Saving
-------------------------------------------------------------------------------
 -- The skill styles on the skills slotted on both bars: { [progressionId] = style collectible
 -- id, 0 when the skill has no style on }.
 local function SkillStyles()
@@ -126,10 +103,9 @@ local function SkillStyles()
     return styles
 end
 
--- 2026.12.14.21: in a house (and Cyrodiil/Imperial City) the game hides your non-combat pet,
--- and GetActiveCollectibleByType then answers "no pet". The pet still counts as active: the
--- game's Collections window shows its check mark from IsActive (collectibletile_keyboard.lua).
--- So when the quick read says none, ask each owned pet (or mount) the same way.
+-- In a house (and Cyrodiil/Imperial City) the game hides your non-combat pet, and
+-- GetActiveCollectibleByType then answers "no pet". The pet still counts as active: the game's
+-- Collections window shows its check mark from IsActive (collectibletile_keyboard.lua).
 local function ActiveHidden(kindType)
     for _, data in ZO_COLLECTIBLE_DATA_MANAGER:CollectibleIterator({ function(d)
         return d:IsCategoryType(kindType) and d:IsUnlocked() and d:IsActive(PLAYER)
@@ -168,9 +144,7 @@ local function BuildName(buildIndex)
     return name
 end
 
-------------------------------------------------------------------------------
 -- Current build (armory screen, keyboard)
-------------------------------------------------------------------------------
 local loadedLabel
 local RefreshEntries   -- the armory screen parts (defined further down)
 
@@ -193,9 +167,9 @@ local function SameSkill(a, b)
     if a == b then return true end
     if a ~= 0 and GetAbilityIdForCraftedAbilityId(a) == b then return true end
     if b ~= 0 and GetAbilityIdForCraftedAbilityId(b) == a then return true end
-    -- 2026.12.14.22: some skills report another id while they change form (the Arcanist's
-    -- Fatecarver with Crux up): the build has one id, the bar another, same skill and morph.
-    -- The same skill data (skill + morph) or the very same skill name counts as the same skill.
+    -- Some skills report another id while they change form (the Arcanist's Fatecarver with Crux up):
+    -- the build has one id, the bar another, same skill and morph. The same skill data (skill + morph)
+    -- or the very same skill name counts as the same skill.
     if a == 0 or b == 0 then return false end
     local pa = SKILLS_DATA_MANAGER:GetProgressionDataByAbilityId(a)
     if pa and pa == SKILLS_DATA_MANAGER:GetProgressionDataByAbilityId(b) then return true end
@@ -370,12 +344,8 @@ local function OnSaved(_, result, buildIndex)
 end
 
 
-------------------------------------------------------------------------------
--- On the armory screen (keyboard): what each build saved, and a lock
--- Idea from Armory Style Manager (icons for the saved look, lock against overwriting).
--- Our own controls are laid over the empty right side of the open build's header; the
--- game's controls are not moved, hidden or replaced.
-------------------------------------------------------------------------------
+-- On the armory screen (keyboard): what each build saved, and a lock Idea from Armory Style Manager
+-- (icons for the saved look, lock against overwriting).
 local ICON_SIZE = 30
 local ICON_MIN = 22
 local ICON_GAP = 4
@@ -625,11 +595,9 @@ RefreshEntries = function()
     end
 end
 
-------------------------------------------------------------------------------
 -- Sorting the build list (armory screen, keyboard)
 -- Only the order the builds are listed in changes: build numbers, names and what each
 -- build holds stay as the game has them.
-------------------------------------------------------------------------------
 local SORTS = {
     { key = "game",   words = GetString(SI_LIBFURY_W_GAME_ORDER),          tip = GetString(SI_FURYSQUALITYOFLIFE_THE_GAME_S_OWN_ORDER_BUILD) },
     { key = "name",   words = GetString(SI_LIBFURY_W_NAME_A_TO_Z),         tip = GetString(SI_FURYSQUALITYOFLIFE_BY_THE_BUILD_S_NAME_A) },
@@ -748,12 +716,8 @@ local function OnBuildsRefreshed(_, scrollToSelected)
     RefreshEntries()
 end
 
-------------------------------------------------------------------------------
--- Name suggestions (the keyboard armory build settings dialog)
--- Made from what the build holds, in the short forms players use: its role (Tank, Heal, DPS),
--- the classes its slotted skills come from (Arc/DK/NB) and its main gear sets by their
--- nicknames (Null/Spat/Slime), cut down to fit the game's name limit.
-------------------------------------------------------------------------------
+-- Name suggestions for the armory build dialog, made from what the build holds: role, classes and main
+-- gear sets by their nicknames, cut to the game's name limit.
 local ROLE_WORD = { [LFG_ROLE_TANK] = "Tank", [LFG_ROLE_HEAL] = "Heal", [LFG_ROLE_DPS] = "DPS" }
 local CLASS_SHORT = { [1] = "DK", [2] = "Sorc", [3] = "NB", [4] = "Den", [5] = "Necro", [6] = "Plar", [117] = "Arc" }
 -- common nicknames by English set name (lower case, without "Perfected"); others use the fallback
@@ -924,7 +888,7 @@ local function MakeNameLink()
         if not upInside then return end
         local buildData = dialog.object and dialog.object.selectedBuildData
         if not buildData then return end
-        -- 2026.12.22.02: with Fury's Armory Toolset on, armory slots hold bases, so it names them
+        -- With Fury's Armory Toolset on, armory slots hold bases, so it names them
         local fa = FurysArmory
         local text
         if fa ~= nil and fa.SuggestBuildName ~= nil and fa.SV() ~= nil and fa.IsOn() then
@@ -987,9 +951,7 @@ local function RefreshScreen()
     end
 end
 
-------------------------------------------------------------------------------
 -- Loading
-------------------------------------------------------------------------------
 local NextStep
 
 local function KindWords(kindType)
@@ -1007,7 +969,7 @@ local function IsDone(step)
     if step.style then
         return (GetActiveProgressionSkillAbilityFxOverrideCollectibleId(step.style)) == step.id
     end
-    -- 2026.12.14.21: a pet the game hides (house) still counts as out: using it again would put it away
+    -- A pet the game hides (house) still counts as out: using it again would put it away
     if step.id ~= 0 and IsCollectibleActive(step.id, PLAYER) then return true end
     return (GetActiveCollectibleByType(step.type, PLAYER)) == step.id
 end
@@ -1128,7 +1090,7 @@ NextStep = function()
             Later(GAP_MS)
             return
         end
-        if (data:GetCooldownAndDurationMs()) > 0 then   -- 2026.12.10.01: was data:IsOnCooldown(), which the game doesn't have
+        if (data:GetCooldownAndDurationMs()) > 0 then   -- was data:IsOnCooldown(), which the game doesn't have
             table.insert(queue, 1, step)
             Later(1000)
             return
@@ -1203,9 +1165,7 @@ local function OnPlayerActivated()
     Start()
 end
 
-------------------------------------------------------------------------------
 -- Settings: what each build of this character saves
-------------------------------------------------------------------------------
 
 function QOL.ShowArmoryLooks()
     local store = Store()
@@ -1262,14 +1222,9 @@ end
 -- Toolset asks before it calls the banker assistant (the game refuses an assistant meanwhile).
 function QOL.ArmoryBusy() return current ~= nil or #queue > 0 end
 
-------------------------------------------------------------------------------
--- Back from Fury's Armory Toolset (2026.12.22.02). From 2026.12.16 to 2026.12.22 Armory Toolset
--- ran Armory style with its own copy of these settings (FurysArmory_SV.style, the same field
--- names), so what was changed there since is newer than what is here. Once, the first time both
--- addons are on and Armory Toolset no longer has its copy running, its values are copied back.
--- Armory Toolset's saved file is only read. Called when the player arrives (every addon has
--- loaded by then).
-------------------------------------------------------------------------------
+-- Back from Fury's Armory Toolset. For a few days Armory Toolset ran Armory style with
+-- its own copy of these settings (FurysArmory_SV.style, the same field names), so what was changed
+-- there since is newer than what is here.
 local BACK_FIELDS = {
     "armory", "armoryLastLoaded", "armoryLoaded", "armoryLock", "armoryLocks", "armoryNames",
     "armoryRole", "armoryShowLook", "armorySkillStyles", "armorySort", "armorySortBy", "armoryStyle",

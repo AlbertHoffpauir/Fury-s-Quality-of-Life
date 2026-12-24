@@ -1,24 +1,15 @@
--- Fury's Quality of Life - side panel (2026.12.12.01, one Assistant and one Companion button 2026.12.12.02,
--- load fix 2026.12.12.03, Tools button 2026.12.14.04, Emotes button 2026.12.14.05, buttons A to Z 2026.12.14.08)
+-- Fury's Quality of Life - side panel (one Assistant and one Companion button, load fix, Tools button, Emotes button, buttons A to Z).
 -- Idea from Bandits User Interface by secretrob and Hoft (credited on the ESOUI page and in the
 -- README). Our own code.
---
--- 2026.12.19.10: a seventh, House lights, between Emotes and Role, only in a house where you may
--- change the lights. 2026.12.22.08: an eighth, QoL Features (a menu of this addon's windows).
--- A small upright bar of six buttons on the game screen, A to Z: Assistant (a menu of the kinds
--- you own: banker, merchant, ragpicker, armorer, smuggler), Companion (a menu of the companions you
--- own), Difficulty (normal or veteran; click to switch, when you are allowed to), Emotes (your
--- favorite emotes), Role (your group finder role; click to pick another) and Tools (a menu of the
--- tools you own from Collections > Tools).
--- The buttons work with the mouse cursor out (the game's "show cursor" key, or any menu key).
--- Nothing runs while it is off.
+-- A seventh, House lights, between Emotes and Role, only in a house where you may
+-- change the lights. An eighth, QoL Features (a menu of this addon's windows).
 
 local QOL = FurysQualityOfLife
 
 local NAME = QOL.name .. "SidePanel"
 local PREFIX = "FurysQualityOfLife_SidePanel"
 
-local SIZE = 31                  -- 2026.12.12.06: 30% smaller (was 44, gap 6, pad 7)
+local SIZE = 31                  -- 30% smaller (was 44, gap 6, pad 7)
 local GAP = 4
 local PAD = 5
 local DIM = 0.35
@@ -32,14 +23,12 @@ local function Bold(text)
     return "|c" .. QOL.Theme.HEX.BLUE .. text .. "|r"
 end
 
-------------------------------------------------------------------------------
 -- Buttons
-------------------------------------------------------------------------------
 local function MakeButton(index, onClick, tip)
     local T = QOL.Theme
     local name = PREFIX .. "Button" .. index
     local button = WINDOW_MANAGER:CreateControl(name, piece.body, CT_BUTTON)
-    button:SetDimensions(SIZE, SIZE)   -- placed by Layout (2026.12.19.10: a button can be hidden)
+    button:SetDimensions(SIZE, SIZE)   -- placed by Layout (a button can be hidden)
     local frame = T.Rect(name .. "Frame", button, T.EDGE, DL_BACKGROUND, 1)
     frame:SetAnchorFill(button)
     local back = T.Rect(name .. "Back", button, T.PANEL, DL_BACKGROUND, 2)
@@ -67,12 +56,9 @@ local function MakeButton(index, onClick, tip)
     return entry
 end
 
--- Assistant and Companion buttons (2026.12.12.02): the icon of the one you have out; click for a
--- menu of every one you own (read from the game's collections, so new ones show up by
--- themselves). Pick one to summon it; picking the one that is out sends it away. The game says
--- why when one can't be summoned where you are.
--- After a pick, put the cursor away and go back to the game (as the game's own summon does).
--- Not while Move my windows is on: that keeps the cursor for dragging.
+-- Assistant and Companion buttons: the icon of the one you have out; click for a menu of every one you
+-- own (read from the game's collections, so new ones show up by themselves). Pick one to summon it;
+-- picking the one that is out sends it away.
 local function BackToGame()
     if QOL.IsMoving and QOL.IsMoving() then return end
     QOL.Theme.BackToGame()
@@ -131,11 +117,10 @@ local function Picker(categoryType, title, noneIcon, noneText)
     return picker
 end
 
--- Assistant button: the menu lists the KINDS you own (banker, merchant, ...). Picking a kind
--- summons your assistant of that kind (the one picked in the settings, else the first you own);
--- picking the kind that is out sends it away. An assistant the game added after these lists
--- were made still shows, under its own name.
-QOL.ASSISTANTS = {   -- A to Z (2026.12.12.07)
+-- Assistant button: the menu lists the KINDS you own (banker, merchant, ...). Picking a kind summons
+-- your assistant of that kind (the one picked in the settings, else the first you own); picking the
+-- kind that is out sends it away.
+QOL.ASSISTANTS = {   -- A to Z
     { key = "armorer",   title = GetString(SI_FURYSQUALITYOFLIFE_ARMORER),   ids = { 9745, 10618, 11876, 13518 } },
     { key = "banker",    title = GetString(SI_FURYSQUALITYOFLIFE_BANKER),    ids = { 267, 6376, 8994, 9743, 11097, 12413 } },
     { key = "merchant",  title = GetString(SI_FURYSQUALITYOFLIFE_MERCHANT),  ids = { 301, 6378, 8995, 9744, 11059, 12414 } },
@@ -184,16 +169,14 @@ function ASSISTANT.Tip()
     return assistantTip() .. GetString(SI_FURYSQUALITYOFLIFE_WHICH_BANKER_MERCHANT_AND_SO_ON)
 end
 
--- 2026.12.14.03: the journal's companion icon (two figures) when none is out; the old one was the
--- companion window's Character tab icon, a bag.
+-- The journal's companion icon (two figures) when none is out; the old one was the companion window's
+-- Character tab icon, a bag.
 local COMPANION = Picker(COLLECTIBLE_CATEGORY_TYPE_COMPANION, GetString(SI_COLLECTIBLECATEGORYTYPE27), "EsoUI/Art/Journal/journal_Quest_Companion.dds",
     GetString(SI_FURYSQUALITYOFLIFE_YOU_DON_T_HAVE_A_COMPANION))
 
--- Tools button (2026.12.14.04): the tools you own from the game's Collections > Tools page
--- (Antiquarian's Eye and the like), A to Z with their own pictures. Pick one to use it; the game
--- says why when one can't be used (cooldown, wrong place). Tools is a page of the collections
--- book, not a collectible type, so the page is found through the Antiquarian's Eye, which is
--- always on it (the page exists whether you own the Eye or not). New tools show up by themselves.
+-- Tools button: the tools you own from the game's Collections > Tools page (Antiquarian's Eye and the
+-- like), A to Z with their own pictures. Pick one to use it; the game says why when one can't be used
+-- (cooldown, wrong place).
 local TOOLS_FALLBACK_ICON = "EsoUI/Art/Inventory/inventory_tabIcon_tool_up.dds"
 
 local function ToolsPage()
@@ -240,12 +223,11 @@ local function ClickTools(_, control)
     ShowMenu(control)
 end
 
--- QoL Features button (2026.12.22.08, Albert Q225/Q226): one menu of Quality of Life's own windows,
--- A to Z, so nobody needs to know a slash command. A window shows only while its feature is on.
--- The combat log line says whether the log is on now; picking it switches it. The tip also has
--- today's and tomorrow's Undaunted pledges.
+-- QoL Features button: one menu of Quality of Life's own windows, A to Z, so nobody needs to know a
+-- slash command. A window shows only while its feature is on. The combat log line says whether the log
+-- is on now; picking it switches it.
 local FEATURES_ICON = "FurysQualityOfLife/Art/Icon.dds"
-local EDITOR_ICON = "EsoUI/Art/Housing/Keyboard/furniture_tabIcon_place_up.dds"   -- 2026.12.22.11
+local EDITOR_ICON = "EsoUI/Art/Housing/Keyboard/furniture_tabIcon_place_up.dds"
 
 local function FeatureLines()
     local sv = QOL.SV()
@@ -292,11 +274,9 @@ local function ClickFeatures(_, control)
     ShowMenu(control)
 end
 
--- Emotes button (2026.12.14.05): there are far too many emotes for one menu, so the menu holds
--- only your favorites, A to Z, then "All emotes..." which opens the game's own Emotes window
--- (Help > Emotes, every emote by category). Right-click an emote there for "Add to side panel
--- favorites" (or "Remove ..."). Right-click a favorite in our menu to take it off.
--- Favorites are saved by emote id (sv.emoteFavs), one list for all characters.
+-- Emotes button: there are far too many emotes for one menu, so the menu holds only your favorites, A
+-- to Z, then "All emotes..." which opens the game's own Emotes window (Help > Emotes, every emote by
+-- category).
 local EMOTES_ICON = "EsoUI/Art/Help/help_tabIcon_emotes_down.dds"
 local emotesControl            -- the button, to know when the open menu is ours
 local emoteMenuLines = {}      -- menu line -> emote id, for right-click
@@ -392,9 +372,9 @@ local function HookEmotes()
     end)
 end
 
--- House lights (2026.12.19.10, Albert's ask): only in a house where you may change the lights.
--- A light switch: lever up and bright when every light is on, lever down and dim when any is off.
--- Click: all on, or all off when they already are (HouseLights.lua does the work).
+-- House lights: only in a house where you may change the lights. A light switch: lever up and bright
+-- when every light is on, lever down and dim when any is off. Click: all on, or all off when they
+-- already are (HouseLights.lua does the work).
 local SWITCH_ON = "FurysQualityOfLife/Art/LightSwitchOn.dds"
 local SWITCH_OFF = "FurysQualityOfLife/Art/LightSwitchOff.dds"
 
@@ -492,10 +472,8 @@ local function ClickDifficulty(entry)
     BackToGame()
 end
 
-------------------------------------------------------------------------------
 -- The panel
-------------------------------------------------------------------------------
--- 2026.12.19.10: the shown buttons stack from the top with no gaps; the bar fits them.
+-- The shown buttons stack from the top with no gaps; the bar fits them.
 local function Layout()
     local shown = 0
     for _, entry in ipairs(buttons) do
@@ -533,22 +511,22 @@ local function Make()
     assistant.paint = ASSISTANT.Paint
     local companion = MakeButton(2, COMPANION.Click, COMPANION.Tip)
     companion.paint = COMPANION.Paint
-    -- 2026.12.14.08: buttons A to Z (Assistant, Companion, Difficulty, Emotes, Role, Tools)
+    -- Buttons A to Z (Assistant, Companion, Difficulty, Emotes, Role, Tools)
     local difficulty = MakeButton(3, ClickDifficulty, DifficultyTip)
     difficulty.paint = PaintDifficulty
     local emotes = MakeButton(4, ClickEmotes, EmotesTip)
     emotes.paint = PaintEmotes
     emotesControl = emotes.control
-    -- 2026.12.22.11: House editor, only in a house you own while the feature is on (A to Z: before House lights)
+    -- House editor, only in a house you own while the feature is on (A to Z: before House lights)
     local editor = MakeButton(9, function() if QOL.ToggleHouseEditor then QOL.ToggleHouseEditor() end end,
         function() return Bold(GetString(SI_FURYSQUALITYOFLIFE_HE_TITLE)) .. GetString(SI_FURYSQUALITYOFLIFE_HE_PANEL_TIP) end)
     editor.paint = function(entry) entry.icon:SetTexture(EDITOR_ICON) end
     editor.shown = function() return QOL.HouseEditorButtonShown ~= nil and QOL.HouseEditorButtonShown() end
-    -- 2026.12.19.10: House lights, only in a house where you may change the lights
+    -- House lights, only in a house where you may change the lights
     local house = MakeButton(5, ClickHouse, HouseTip)
     house.paint = PaintHouse
     house.shown = QOL.CanChangeHouseLights
-    -- 2026.12.22.08: QoL Features, between House lights and Role (A to Z)
+    -- QoL Features, between House lights and Role (A to Z)
     local features = MakeButton(6, ClickFeatures, FeaturesTip)
     features.paint = PaintFeatures
     local role = MakeButton(7, ClickRole, RoleTip)
@@ -561,8 +539,8 @@ local function Make()
     back:SetAlpha(0.6)
 end
 
--- 2026.12.12.08: no event fires when you change your role outside a group, so the call that
--- changes it is watched (once, the first time this turns on; it does nothing while off).
+-- No event fires when you change your role outside a group, so the call that changes it is watched
+-- (once, the first time this turns on; it does nothing while off).
 local roleHooked = false
 
 local function Listen(on)
@@ -585,7 +563,7 @@ local function Listen(on)
         E:RegisterForEvent(NAME, EVENT_PLAYER_ACTIVATED, PaintAll)
         E:RegisterForEvent(NAME, EVENT_ACTIVE_COMPANION_STATE_CHANGED, PaintAll)
         ZO_ACTIVITY_FINDER_ROOT_MANAGER:RegisterCallback("OnActivityFinderStatusUpdate", PaintAll)
-        -- 2026.12.19.10: House lights
+        -- House lights
         E:RegisterForEvent(NAME, EVENT_HOUSING_FURNITURE_STATE_CHANGED, PaintSoon)
         E:RegisterForEvent(NAME, EVENT_HOUSING_FURNITURE_PLACED, PaintSoon)
         E:RegisterForEvent(NAME, EVENT_HOUSING_FURNITURE_REMOVED, PaintSoon)
@@ -621,9 +599,9 @@ function QOL.InitSidePanel()
     if QOL.SV().panelOn then QOL.RefreshSidePanel() end
 end
 
--- The settings' "which one" lists (2026.12.12.05): only the ones you own. The lists are shared
--- tables, filled again each time the settings open (the game only knows what you own after login).
--- With one or none of a kind, its list is greyed out: there is nothing to choose.
+-- The settings' "which one" lists: only the ones you own. The lists are shared tables, filled again
+-- each time the settings open (the game only knows what you own after login). With one or none of a
+-- kind, its list is greyed out: there is nothing to choose.
 QOL.assistantChoices = {}
 for _, kind in ipairs(QOL.ASSISTANTS) do
     QOL.assistantChoices[kind.key] = { names = { GetString(SI_FURYSQUALITYOFLIFE_FIRST_ONE_I_OWN) }, values = { 0 } }

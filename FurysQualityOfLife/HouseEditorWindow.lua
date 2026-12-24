@@ -1,14 +1,8 @@
--- Fury's Quality of Life - House editor window (2026.12.22.11; round 2 in 2026.12.23.01)
--- Six tabs: How do I (what to press for the common jobs), Item (one item, exact numbers and
--- nudges), Group (pick many, move them together), Layout (lay the group, or items straight from
--- your bags, out in a pattern), Helpers (assistants and storage in front of you) and Backups.
--- A small window with only the nudges takes its place when you want to see the house.
--- Works in any house where you may edit furniture. It opens beside the game's housing editor
--- (when that choice is on), from its key, /fhouseeditor, and the side panel button in houses you
--- own. It shows only on the game screen and the housing editor, never over menus.
--- Nothing is built or registered while the feature is off; while on, only a zone check runs
--- until you enter a house where you may edit. The work itself is in HouseEditor.lua, the marks
--- in the world in HouseEditorMarks.lua.
+-- Fury's Quality of Life - House editor window (round 2). Six tabs: How do I (what to press for the
+-- common jobs), Item (one item, exact numbers and nudges), Group (pick many, move them together),
+-- Layout (lay the group, or items straight from your bags, out in a pattern), Helpers (assistants and
+-- storage in front of you) and Backups. A small window with only the nudges takes its place when you
+-- want to see the house.
 
 local QOL = FurysQualityOfLife
 local HE = QOL.HE
@@ -104,9 +98,7 @@ function HE.OnChange()
     if not HE.Busy() then Changed() end
 end
 
-------------------------------------------------------------------------------
 -- Building blocks
-------------------------------------------------------------------------------
 local function Label(name, parent, font, color, text)
     local label = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
     label:SetFont(QOL.Theme.Font(font))
@@ -165,9 +157,7 @@ local function YesNo()
     return { { id = true, label = G(SI_YES) }, { id = false, label = G(SI_NO) } }
 end
 
-------------------------------------------------------------------------------
 -- Nudges (Item and Group tabs): steps relative to your view
-------------------------------------------------------------------------------
 local function StepChoices()
     local list = {}
     for _, cm in ipairs(STEPS) do list[#list + 1] = { id = cm, label = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_CM), cm) } end
@@ -228,9 +218,7 @@ local function NudgePad(prefix, parent, y, getList, group)
     return pad
 end
 
-------------------------------------------------------------------------------
 -- Item tab
-------------------------------------------------------------------------------
 local FIELDS = { "x", "y", "z", "p", "yw", "r" }
 
 local function FillItem()
@@ -309,9 +297,8 @@ local function MakeItemTab(tab)
     tab.name = Label(NAME .. "ItemName", p, T.FONT_TITLE, T.TEXT)
     tab.name:SetAnchor(TOPLEFT, p, TOPLEFT, 0, 42)
     tab.name:SetAnchor(TOPRIGHT, p, TOPRIGHT, 0, 42)
-    -- 2026.12.23.11 (Albert's screenshot: the "No item picked..." sentence stood here in the title
-    -- font, ran to a second line and sat on the X / Y / Z row): this line is one line, always.
-    -- A name that is too long ends in "..."; the sentence is written in the small text font.
+    -- This line is one line, always. A name that is too long ends in "..."; the sentence is written in
+    -- the small text font.
     tab.name:SetMaxLineCount(1)
     tab.name:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
     tab.boxes = {}
@@ -359,9 +346,7 @@ local function MakeItemTab(tab)
     tab.Fill = FillItem
 end
 
-------------------------------------------------------------------------------
 -- Group tab
-------------------------------------------------------------------------------
 local function GroupRow(tab, i)
     local T = QOL.Theme
     local row = tab.rows[i]
@@ -477,9 +462,7 @@ local function MakeGroupTab(tab)
     tab.Fill = FillGroup
 end
 
-------------------------------------------------------------------------------
 -- Layout tab
-------------------------------------------------------------------------------
 local PATTERN_NAMES = {
     floor = SI_FURYSQUALITYOFLIFE_HE_P_FLOOR, wall = SI_FURYSQUALITYOFLIFE_HE_P_WALL, room = SI_FURYSQUALITYOFLIFE_HE_P_ROOM,
     row = SI_FURYSQUALITYOFLIFE_HE_P_ROW, stairs = SI_FURYSQUALITYOFLIFE_HE_P_STAIRS, circle = SI_FURYSQUALITYOFLIFE_HE_P_CIRCLE,
@@ -793,9 +776,7 @@ local function MakeLayoutTab(tab)
     tab.Fill = function() FillLayout(bagsStale) end
 end
 
-------------------------------------------------------------------------------
 -- Helpers tab
-------------------------------------------------------------------------------
 local function FillHelpers()
     local tab = win.tabs.helpers
     local assistants, storage = HE.FindHelpers()
@@ -845,9 +826,7 @@ local function MakeHelpersTab(tab)
     tab.Fill = FillHelpers
 end
 
-------------------------------------------------------------------------------
 -- Backups tab
-------------------------------------------------------------------------------
 local function BackupText(b)
     local e = b.entry
     local name = b.auto and G(SI_FURYSQUALITYOFLIFE_HE_AUTO) or e.name
@@ -916,12 +895,8 @@ local function MakeBackupsTab(tab)
     tab.Fill = FillBackups
 end
 
-------------------------------------------------------------------------------
 -- The window
-------------------------------------------------------------------------------
-------------------------------------------------------------------------------
 -- How do I tab: the common jobs, each with the few steps it takes and a button that goes there
-------------------------------------------------------------------------------
 local HOW = {
     { "item", SI_FURYSQUALITYOFLIFE_HE_HOW_ITEM, SI_FURYSQUALITYOFLIFE_HE_HOW_ITEM_TEXT },
     { "group", SI_FURYSQUALITYOFLIFE_HE_HOW_GROUP, SI_FURYSQUALITYOFLIFE_HE_HOW_GROUP_TEXT },
@@ -949,9 +924,7 @@ local function MakeHowTab(tab)
     keys:SetAnchor(BOTTOMRIGHT, p, BOTTOMRIGHT, 0, 0)
 end
 
-------------------------------------------------------------------------------
 -- The window
-------------------------------------------------------------------------------
 local TAB_NAMES = {
     how = SI_FURYSQUALITYOFLIFE_HE_TAB_HOW,
     item = SI_FURYSQUALITYOFLIFE_HE_TAB_ITEM, group = SI_FURYSQUALITYOFLIFE_HE_TAB_GROUP, layout = SI_FURYSQUALITYOFLIFE_HE_TAB_LAYOUT,
@@ -1113,9 +1086,7 @@ local function Make()
     ShowTab(first)
 end
 
-------------------------------------------------------------------------------
 -- The small window: only the nudges, Snap and Undo, so the house stays in view
-------------------------------------------------------------------------------
 -- What the small window and the nudge keys move: the group, or the picked item (when none is
 -- picked, the item you look at).
 local function NudgeGroup() return S().heStripGroup == true end
@@ -1194,9 +1165,7 @@ SetStrip = function(on)
     UpdateShown()
 end
 
-------------------------------------------------------------------------------
 -- Opening, the housing editor, and the house you are in
-------------------------------------------------------------------------------
 local function OnScene(_, _, newState)
     if newState == SCENE_SHOWN then UpdateShown() end
 end
@@ -1237,9 +1206,8 @@ local function House(on)
     UpdateShown()
 end
 
--- 2026.12.23.06 (full review A7): going straight from one house to another kept the first
--- house's group, undo history, watch list and marks, because the editor was "on" both times.
--- A change of house turns it off and on again.
+-- Going straight from one house to another kept the first house's group, undo history, watch list and
+-- marks, because the editor was "on" both times. A change of house turns it off and on again.
 local houseKey
 local function CheckHouse()
     local key = S().houseEditor and HE.CanEdit() and HE.HouseKey() or nil
@@ -1287,10 +1255,8 @@ function QOL.ToggleHouseEditor()
     if wanted and Showing() then SetGameCameraUIMode(true) end
 end
 
-------------------------------------------------------------------------------
 -- Keys (Controls > Housing Editor > Fury's Quality of Life): they work in the housing editor,
 -- with or without a House editor window on screen.
-------------------------------------------------------------------------------
 local function Ready()
     if not S().houseEditor then
         QOL.Msg(G(SI_FURYSQUALITYOFLIFE_HE_KEY_OFF))

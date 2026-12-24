@@ -1,14 +1,8 @@
--- Fury's Quality of Life - hidden game settings
+-- Fury's Quality of Life - hidden game settings.
 -- Idea from Advanced Game Settings by @code65536 (credited in the README and on the ESOUI
 -- page). Our own code.
---
 -- A few of the game's own settings that its menus don't show on PC: the frame rate limit,
--- skipping the logos at start-up, detail texture maps and the game language. They live in the
--- game's UserSettings.txt, so they are the same for every character and stay set even if this
--- addon is turned off. Nothing here changes until you change it: the settings page shows what
--- the game has now.
--- (The background frame rate limit and the energy-saving screen dim used to be hidden too; the
--- game now has them under Settings > Video > Display.)
+-- skipping the logos at start-up, detail texture maps and the game language.
 
 local QOL = FurysQualityOfLife
 

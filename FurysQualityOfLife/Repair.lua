@@ -1,19 +1,7 @@
--- Fury's Quality of Life - auto repair with repair kits
--- Idea from Wizard's Wardrobe by STUDLETON, ownedbynico and JN_Slevin (credited in the
--- settings, README and ESOUI page). Our own code.
---
--- When a piece of gear you have on drops to the durability you pick (25% unless you change it),
--- it is repaired with a repair kit from your bag. A Crown Repair Kit (from the Crown Store)
--- repairs everything you have on at once; the ordinary kits (Petty to Grand) repair one piece
--- each. You choose whether Crown Repair Kits go first or only when the ordinary kits are gone.
--- Group repair kits are never used. Nothing happens in combat or while dead: it waits until the
--- fight is over or you are back on your feet. When gear needs a repair and there is no kit, an
--- optional warning says so (once, until you have kits again or change zones).
---
--- With "Gear in your bag too", damaged gear in your backpack (gear you took off) is repaired
--- with ordinary kits as well; a Crown Repair Kit only repairs what you have on.
--- With "Repair at merchants", talking to a merchant who repairs pays gold to repair everything,
--- worn and in your bag, at any durability, and a chat line says what it cost.
+-- Fury's Quality of Life - auto repair with repair kits. Idea from Wizard's Wardrobe by STUDLETON,
+-- ownedbynico and JN_Slevin (credited in the settings, README and ESOUI page). Our own code. When a
+-- piece of gear you have on drops to the durability you pick (25% unless you change it), it is
+-- repaired with a repair kit from your bag.
 
 local QOL = FurysQualityOfLife
 
@@ -155,9 +143,7 @@ local function Run()
     end
 end
 
-------------------------------------------------------------------------------
 -- Repair at merchants: pay gold to repair everything, worn and in the bag.
-------------------------------------------------------------------------------
 local function OnOpenStore()
     if not QOL.SV().repairMerchant or not CanStoreRepair() then return end
     local cost = GetRepairAllCost()
