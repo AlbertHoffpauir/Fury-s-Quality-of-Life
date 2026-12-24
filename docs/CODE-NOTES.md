@@ -922,8 +922,8 @@ How it knows "on": a furnishing with more than one state names each state (the s
 game shows when you preview it). A state named like the game's own "On" is on, one named like
 "Off" is off. A furnishing with exactly two states and other names (Lit/Extinguished, Turned
 Up/Turned Down) is on in its first state. With three or more states: when all but one share a
-name (Inactive, Active, Active) the odd one is off; a Dueling Mat is on at All Ranges and off at
-Inactive; anything else (weather, time of day) goes back to its first state either way. Needs the owner's or a decorator's rights; the game's own words say why when not.
+name (Inactive, Active, Active) the odd one is off; a Dueling Mat is on at the range
+picked in the settings (sv.houseMatRange) and off at Inactive; anything else (weather, time of day) goes back to its first state either way. Needs the owner's or a decorator's rights; the game's own words say why when not.
 Nothing runs until you press a button, a key or type the command.
 ```
 
@@ -936,11 +936,11 @@ several on stages (dim, bright...) counts as on in each of them.
 Dueling Mat, by its furniture data id.
 ```
 
-Above `if IsDuelingMat(furnitureId) then return 0, numStates - 1 end`:
+Above `if IsDuelingMat(furnitureId) then return QOL.SV().houseMatRange, numStates - 1 end`:
 
 ```text
-Stages that all differ. Dueling Mat: on = All Ranges (0),
-off = Inactive (last). Everything else (Sacred Hourglass of Alkosh, Kynareth's Icon of Storm
+Stages that all differ. Dueling Mat: on = the picked range
+(0 all, 1 close, 2 mid, 3 far), off = Inactive (4, last). Everything else (Sacred Hourglass of Alkosh, Kynareth's Icon of Storm
 Control): back to its first state for both on and off, so the house keeps its own weather
 and time of day.
 ```

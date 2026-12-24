@@ -592,7 +592,7 @@ Moves placed furniture exactly: one item by numbers or small nudges, a group of 
 *Two buttons and two keys. Nothing runs until you press one.*  
 One press turns on every light and other on/off furnishing in the house you are in: lamps, candles, braziers, lanterns and the like. The other turns them all off. Works in your own houses and where you are a decorator.  
 
-- Lights with several stages (like the Null Arca) go to their first lit stage, and back to off. A Dueling Mat goes to All Ranges when turned on and Inactive when turned off.
+- Lights with several stages (like the Null Arca) go to their first lit stage, and back to off. A Dueling Mat goes to Inactive when turned off, and when turned on to the range you pick in the settings (All, Close, Mid or Far; All Ranges until you change it).
 - Music boxes switch too. Furnishings with other kinds of states, like colored banners, weather (Kynareth's Icon of Storm Control) or time of day (Sacred Hourglass of Alkosh), go to their first state.
 - They change one at a time, so a big house takes a few seconds. A chat line says how many changed, and why any could not. When 10 or fewer change, it names them.
 - **Light switch on the side panel:** with the Side panel turned on, a light switch button shows on it in houses where you can change the lights. Lever up and bright when every light is on, down and dim when some are off. Click it to turn them all on, or all off when they already are. Hover over it for how many are on.

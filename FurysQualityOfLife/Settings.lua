@@ -1690,6 +1690,13 @@ function QOL.InitSettings()
         { type = "button", name = GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_OFF_NOW),
           tooltip = GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_OFF_TIP),
           func = function() QOL.HouseLightsOff() end },
+        { type = "dropdown", name = GetString(SI_FURYSQUALITYOFLIFE_HOUSE_MAT_RANGE),
+          tooltip = GetString(SI_FURYSQUALITYOFLIFE_HOUSE_MAT_RANGE_TIP),
+          choices = { GetString(SI_FURYSQUALITYOFLIFE_HOUSE_MAT_ALL), GetString(SI_FURYSQUALITYOFLIFE_HOUSE_MAT_CLOSE),
+              GetString(SI_FURYSQUALITYOFLIFE_HOUSE_MAT_MID), GetString(SI_FURYSQUALITYOFLIFE_HOUSE_MAT_FAR) },
+          choicesValues = { 0, 1, 2, 3 }, default = 0,
+          getFunc = function() return QOL.SV().houseMatRange end,
+          setFunc = function(value) QOL.SV().houseMatRange = value end },
 
         -- Ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only)
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_COMPANION_RAPPORT), state = On("rapportLines") },

@@ -2014,7 +2014,7 @@ SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_OFF_TIP = "Снова выключает их
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_ON = "Свет в доме: включено <<1>>.",
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_TURNED_OFF = "Свет в доме: выключено <<1>>.",
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_FAILED = "Не удалось изменить <<1>>: <<2>>",
-SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2 = "Музыкальные шкатулки и дуэльный коврик тоже переключаются: коврик при включении переходит на все дистанции, при выключении — в неактивное состояние. Предметы обстановки с другими состояниями, например цветные знамёна, погода или время суток, переходят в первое состояние. Они переключаются по одному, поэтому большой дом занимает несколько секунд. Если изменилось не больше 10, чат называет их.",
+SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_GUIDE_2 = "Музыкальные шкатулки и дуэльный коврик тоже переключаются: коврик при включении переходит на выбранную здесь дистанцию, при выключении — в неактивное состояние. Предметы обстановки с другими состояниями, например цветные знамёна, погода или время суток, переходят в первое состояние. Они переключаются по одному, поэтому большой дом занимает несколько секунд. Если изменилось не больше 10, чат называет их.",
 SI_FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT = "/fqol lights  включить весь свет в доме, где вы находитесь (/fqol lightsoff: всё выключить)",
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_N_OF_N_ON = "Включено: <<1>> из <<2>>",
 SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_CLICK_ALL_ON = "Щелчок: включить всё.",
@@ -2618,5 +2618,11 @@ SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_DOWN = "Редактор дома: под�
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_LEFT = "Редактор дома: повернуть влево",
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HE_TURN_RIGHT = "Редактор дома: повернуть вправо",
 SI_FURYSQUALITYOFLIFE_HE_CHOSEN = "Выбрано: <<1>>",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_RANGE = "Дистанция дуэльного коврика при включении",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_RANGE_TIP = "Эта дистанция ставится на ваших дуэльных ковриках, когда вы включаете весь свет в доме. При выключении они становятся неактивными.",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_ALL = "Все дистанции",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_CLOSE = "Ближняя дистанция",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_MID = "Средняя дистанция",
+SI_FURYSQUALITYOFLIFE_HOUSE_MAT_FAR = "Дальняя дистанция",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

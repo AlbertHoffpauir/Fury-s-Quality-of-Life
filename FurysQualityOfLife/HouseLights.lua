@@ -79,9 +79,8 @@ local function States(furnitureId)
             return (off == 0) and 1 or 0, off
         end
     end
-    -- Stages that all differ. Dueling Mat: on = All Ranges (0),
-    -- off = Inactive (last).
-    if IsDuelingMat(furnitureId) then return 0, numStates - 1 end
+    -- Stages that all differ. Dueling Mat: on = the range picked in the settings, off = Inactive (last).
+    if IsDuelingMat(furnitureId) then return QOL.SV().houseMatRange, numStates - 1 end
     return 0, 0
 end
 
@@ -94,7 +93,8 @@ local function Target(furnitureId, want)
         -- one state for both (weather, time of day): only put it back there
         if current ~= onIndex then return onIndex end
     elseif want then
-        if current == offIndex then return onIndex end
+        -- a mat that is on at another range still goes to the picked one
+        if current == offIndex or (current ~= onIndex and IsDuelingMat(furnitureId)) then return onIndex end
     elseif current ~= offIndex then
         return offIndex
     end
