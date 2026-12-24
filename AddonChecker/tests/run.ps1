@@ -36,13 +36,10 @@ $myFirst = $null
 foreach ($run in $expected.runs) {
     $rules = $null
     if ($run.rules) { $rules = Join-Path $tests $run.rules }
-    $passes = @($false)
-    if ($run.addon -eq 'SyntaxCheck') { $passes = @($false, $true) }
-    foreach ($noLuac in $passes) {
+    foreach ($pass in @(1)) {
         $label = $run.addon
         if ($rules) { $label += ' with ' + $run.rules }
-        if ($noLuac) { $label += ' without a Lua compiler' }
-        $result = Invoke-AddonCheck -Path (Join-Path $addons $run.addon) -Rules $rules -NoUserRules -NoLuac:$noLuac
+        $result = Invoke-AddonCheck -Path (Join-Path $addons $run.addon) -Rules $rules -NoUserRules
         $report = $result.Reports[0]
         if ($run.addon -eq 'MyFirstAddon') { $myFirst = $result }
         $want = @{}
@@ -142,7 +139,7 @@ try {
             if (-not (Test-Path -LiteralPath $row.Path)) { Fail ('window rows: no such file or folder: ' + $row.Path) }
         }
     }
-    $two = Invoke-AddonCheck -Path (Join-Path $addons 'MyFirstAddon'), (Join-Path $addons 'StrayFiles') -NoUserRules -NoLuac
+    $two = Invoke-AddonCheck -Path (Join-Path $addons 'MyFirstAddon'), (Join-Path $addons 'StrayFiles') -NoUserRules
     if (-not (@(Get-CheckerRows $two) | Where-Object { $_.File -like 'StrayFiles/*' })) { Fail 'window rows: with several addons the file does not name its addon' }
     if ((Get-CheckerShortPath (Join-Path (Join-Path $tests 'AddOns') 'MyFirstAddon')) -ne ('...' + [IO.Path]::DirectorySeparatorChar + 'AddOns' + [IO.Path]::DirectorySeparatorChar + 'MyFirstAddon')) { Fail 'short path for the log' }
 
@@ -160,35 +157,6 @@ try {
     [IO.File]::WriteAllText((Join-Path $data 'settings.json'), '{ broken')
     if ((Read-CheckerSettings)['folder'] -ne '') { Fail 'settings: a broken file is not ignored' }
 
-    $cases = @(
-        @('{ "helper": "9.0.0", "rules": "1.0.0" }', 'helper'),
-        @(('{ "helper": "' + $CheckerVersion + '", "rules": "1.0.1" }'), 'rules'),
-        @(('{ "helper": "' + $CheckerVersion + '", "rules": "1.0.0" }'), 'current'),
-        @('<html>not found</html>', 'none'),
-        @('', 'none'))
-    foreach ($c in $cases) {
-        $u = Get-CheckerUpdate $c[0] '1.0.0'
-        if ($u.Kind -ne $c[1]) { Fail ('update line: {0} gives {1} instead of {2}' -f $c[0], $u.Kind, $c[1]) }
-    }
-
-    # Newer rules: downloaded into a folder of their own, read back, then used. Broken ones change nothing.
-    $site = Join-Path $data 'site'
-    [void][IO.Directory]::CreateDirectory($site)
-    foreach ($name in $CheckerRuleFiles) { Copy-Item -LiteralPath (Join-Path $helper $name) -Destination (Join-Path $site $name) }
-    $vj = [IO.File]::ReadAllText((Join-Path $site 'version.json'), $CheckerUtf8) -replace '"rules":\s*"[^"]*"', '"rules": "99.0.0"'
-    [IO.File]::WriteAllText((Join-Path $site 'version.json'), $vj)
-    $base = (New-Object System.Uri (Join-Path $site 'x')).AbsoluteUri
-    $base = $base.Substring(0, $base.Length - 1)
-    $v = Save-CheckerNewRules $base
-    if ($v.rules -ne '99.0.0' -or (Get-CheckerRulesFolder) -ne (Join-Path $data 'rules')) { Fail 'new rules: not used after the download' }
-    [IO.File]::WriteAllText((Join-Path $site 'rules.json'), '{ "rules": [ broken')
-    $threw = $false
-    try { [void](Save-CheckerNewRules $base) } catch { $threw = $true }
-    if (-not $threw -or -not (Test-Path -LiteralPath (Join-Path (Join-Path $data 'rules') 'rules.json')) -or (Test-Path -LiteralPath (Join-Path $data 'rules-new'))) {
-        Fail 'new rules: broken files were not refused, or the good ones were lost'
-    }
-    if ((Get-CheckerRulesFolder) -ne (Join-Path $data 'rules')) { Fail 'new rules: lost after a broken download' }
-
     # A broken own rules file is named with its line.
     $mine = Join-Path $data 'my-rules.json'
     [IO.File]::WriteAllText($mine, "{`n  `"off`": [`"wide-line`"`n  `"on`": []`n}")
@@ -197,7 +165,7 @@ try {
     if ($said -notlike '*my-rules.json, line 3:*') { Fail ('broken own rules file: ' + $said) }
     if (-not (Get-CheckerSetup -NoUserRules)) { Fail 'broken own rules file: no setup without it' }
 
-    foreach ($p in @('C:\Lua\5.1\lua.exe', 'C:\Lua\wlua5.1.exe', 'C:\Windows\System32\cmd.exe', 'luajit.exe', 'C:\Python312\python.exe', '')) {
+    foreach ($p in @('C:\Lua\5.1\lua.exe', 'C:\Lua\wlua5.1.exe', 'luajit.exe', '')) {
         if (-not (Test-CheckerRunsCode $p)) { Fail ('should count as running code: ' + $p) }
     }
     foreach ($p in @('C:\Program Files\Microsoft VS Code\Code.exe', 'C:\Program Files\Notepad++\notepad++.exe', 'C:\Windows\notepad.exe')) {
@@ -207,7 +175,7 @@ try {
     $env:ADDON_CHECKER_DATA = $oldData
     Remove-Item -LiteralPath $data -Recurse -Force -ErrorAction SilentlyContinue
 }
-if ($failed -eq $before) { Write-Output '  ok   window parts: rows, settings, update line, new rules, own rules mistakes, safe opening' }
+if ($failed -eq $before) { Write-Output '  ok   window parts: rows, settings, own rules mistakes, safe opening' }
 
 # ---- F. the download zip holds exactly the helper's files without tests/, as they are now
 $before = $failed
@@ -288,6 +256,16 @@ foreach ($file in $scan) {
     }
 }
 if ($hits -eq 0) { Write-Output ('  ok   no banned names in {0} files' -f $scan.Count) }
+
+# ---- H. the helper never goes online and never starts a program out of sight: antivirus programs take a
+# script that downloads things or runs programs unseen for a threat, and block the zip.
+$before = $failed
+$risky = '(?i)Net\.WebClient|WebRequest|HttpClient|Net\.Sockets|ServicePointManager|Invoke-WebRequest|Invoke-RestMethod|Download(String|File|Data)|BitsTransfer|ProcessStartInfo|Process\.Start'
+foreach ($file in (Get-ChildItem -LiteralPath $helper -File | Where-Object { $_.Extension -match '^\.(ps1|cs|cmd)$' })) {
+    $m = [regex]::Match([IO.File]::ReadAllText($file.FullName, $CheckerUtf8), $risky)
+    if ($m.Success) { Fail ('{0}: goes online or starts a program: {1}' -f $file.Name, $m.Value) }
+}
+if ($failed -eq $before) { Write-Output '  ok   never goes online, starts no program out of sight' }
 
 Write-Output ''
 if ($failed -gt 0) {

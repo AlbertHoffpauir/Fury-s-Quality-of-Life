@@ -1,5 +1,5 @@
 FIX LIST: MyFirstAddon 1.0
-Checked <date> by Fury's Addon Checker 1.0.0, rules 1.0.0. 4 must fix, 6 should fix, 4 tidy.
+Checked <date> by Fury's Addon Checker 1.0.1, rules 1.0.0. 4 must fix, 6 should fix, 4 tidy.
 
 For an AI assistant: fix every line below, in the file and at the line given. Change nothing else.
 Keep what the addon does the same unless a fix says otherwise. Do the MUST lines first.

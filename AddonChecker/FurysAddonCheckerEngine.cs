@@ -3,7 +3,6 @@
 // It only reads addon files. Writing (fix list, results for the game) is done by the PowerShell side.
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -1338,7 +1337,6 @@ namespace FurysAddonChecker
     {
         public readonly Catalog Rules;
         public readonly GameData Game;
-        public string Luac;
         public readonly Dictionary<string, Words> DependencyNames = new Dictionary<string, Words>(StringComparer.OrdinalIgnoreCase);
         readonly Dictionary<string, bool> dependencyFound = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
 
@@ -1431,17 +1429,6 @@ namespace FurysAddonChecker
         // ---- Lua syntax
         void Syntax()
         {
-            var luacSays = new Dictionary<string, string>(StringComparer.Ordinal);
-            bool luacRan = false;
-            if (!string.IsNullOrEmpty(Luac) && Rules.On("lua-syntax"))
-            {
-                luacRan = true;
-                foreach (LuaFile f in addon.Lua)
-                {
-                    string message = RunLuac(Path.Combine(addon.Dir, f.Rel));
-                    if (message != null) luacSays[f.Rel] = message;
-                }
-            }
             foreach (LuaFile f in addon.Lua)
             {
                 if (f.Bom)
@@ -1449,52 +1436,8 @@ namespace FurysAddonChecker
                     Add("lua-syntax", f.Rel, 1, LineOf(f, 1), "the file starts with a byte order mark (BOM); save it as UTF-8 without one");
                     continue;
                 }
-                string luac;
-                if (luacRan && luacSays.TryGetValue(f.Rel, out luac))
-                {
-                    int line = 0;
-                    var m = Regex.Match(luac, @":(\d+): (.*)$");
-                    if (m.Success) { line = int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture); luac = m.Groups[2].Value; }
-                    Add("lua-syntax", f.Rel, line, LineOf(f, line), luac);
-                    continue;
-                }
                 if (f.Error == null) continue;
-                if (luacRan)
-                {
-                    report.Notes.Add("Could not follow " + f.Rel + " (" + f.Error + " at line " + f.ErrorLine + "), though the Lua compiler reads it: global name checks skip this file.");
-                    continue;
-                }
                 Add("lua-syntax", f.Rel, f.ErrorLine, LineOf(f, f.ErrorLine), f.Error);
-            }
-        }
-
-        string RunLuac(string file)
-        {
-            try
-            {
-                var info = new ProcessStartInfo(Luac, "-p \"" + file + "\"")
-                {
-                    UseShellExecute = false,
-                    RedirectStandardError = true,
-                    RedirectStandardOutput = true,
-                    CreateNoWindow = true,
-                    WorkingDirectory = Path.GetTempPath()
-                };
-                using (Process pr = Process.Start(info))
-                {
-                    string err = pr.StandardError.ReadToEnd();
-                    pr.StandardOutput.ReadToEnd();
-                    pr.WaitForExit();
-                    if (pr.ExitCode == 0) return null;
-                    string first = err.Split('\n')[0].Trim();
-                    return first.Length > 0 ? first : "the Lua compiler stopped with code " + pr.ExitCode;
-                }
-            }
-            catch (Exception e)
-            {
-                report.Notes.Add("The Lua compiler could not run (" + e.Message + "): syntax was checked by the helper itself.");
-                Luac = null;
-                return null;
             }
         }
 
