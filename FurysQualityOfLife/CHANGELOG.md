@@ -6,6 +6,9 @@
 - It reads code, it does not run it: a clean list is no promise that an addon works or passes a review.
 - The game sees a new addon folder only after a full restart, not after a reload.
 
+## 2026.12.24.09
+- Fly in houses: the side panel button now opens a small menu beside it with three buttons: start or stop, climb (hold) and sink (hold). The keys and /fqol fly work as before.
+
 ## 2026.12.24.08
 - New: Fly in houses. One key puts a furnishing under your feet and keeps it there as you move, so you walk on air. Press again and it goes back where it came from. Works in your own houses and where you are a decorator.
 - It rides the Revolving Celestiodrome when you own it (straight from your Collections), else a High Elf Carpet or Rough Planks, Wide from the house, your bags or your bank.

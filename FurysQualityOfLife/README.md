@@ -582,7 +582,7 @@ Walk on air in a house. One press puts a furnishing under your feet and keeps it
 - The start waits for the game to say the ride is placed before it flies.
 - The ride moves when the server answers. On a slow connection you can drop through it.
 - **Safe fall:** in any house, a long fall (about 20 meters) moves you to the house's safe spot before you land. Works with or without flying.
-- **Fly button on the side panel:** with the Side panel turned on, it shows in houses where you can move furnishings. Click to start, click again to stop.
+- **Fly button on the side panel:** with the Side panel turned on, it shows in houses where you can move furnishings. Click it for a small menu: start or stop, climb (hold) and sink (hold).
 - `/fqol fly` starts and stops too.
 
 ## House editor

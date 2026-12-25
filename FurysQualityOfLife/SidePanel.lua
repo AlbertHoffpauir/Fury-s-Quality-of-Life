@@ -24,10 +24,11 @@ local function Bold(text)
 end
 
 -- Buttons
-local function MakeButton(index, onClick, tip)
+-- With a parent the button belongs to a little menu: the menu places it, and it is not one of the bar's own.
+local function MakeButton(index, onClick, tip, parent)
     local T = QOL.Theme
     local name = PREFIX .. "Button" .. index
-    local button = WINDOW_MANAGER:CreateControl(name, piece.body, CT_BUTTON)
+    local button = WINDOW_MANAGER:CreateControl(name, parent or piece.body, CT_BUTTON)
     button:SetDimensions(SIZE, SIZE)   -- placed by Layout (a button can be hidden)
     local frame = T.Rect(name .. "Frame", button, T.EDGE, DL_BACKGROUND, 1)
     frame:SetAnchorFill(button)
@@ -51,6 +52,7 @@ local function MakeButton(index, onClick, tip)
         if piece.Moving() then return end
         onClick(entry, self)
     end)
+    if parent then return entry end
     piece.DragFrom(button)
     buttons[#buttons + 1] = entry
     return entry
@@ -388,8 +390,14 @@ local function HookEmotes()
 end
 
 -- Fly in houses: only in a house where you may move furnishings. The first ride's own picture,
--- bright while you fly. Click: start, or stop and put the ride back (Fly.lua does the work).
+-- bright while you fly. Click: a little menu beside the button with start or stop, climb (hold)
+-- and sink (hold). Fly.lua does the work.
 local FLY_COLLECTIBLE = 4664
+local FLY_UP_ICON = "EsoUI/Art/Buttons/scrollbox_upArrow_up.dds"
+local FLY_DOWN_ICON = "EsoUI/Art/Buttons/scrollbox_downArrow_up.dds"
+local FLY_MENU_BUTTONS = 3
+local FLY_MENU_FIRST = 11        -- button numbers 11 to 13
+local flyMenu
 
 local function PaintFly(entry)
     local T = QOL.Theme
@@ -398,15 +406,79 @@ local function PaintFly(entry)
 end
 
 local function FlyTip()
-    local text = Bold(GetString(SI_FURYSQUALITYOFLIFE_FLY)) .. "\n"
-    if QOL.IsFlying() then return text .. GetString(SI_FURYSQUALITYOFLIFE_FLY_CLICK_STOP) end
-    return text .. GetString(SI_FURYSQUALITYOFLIFE_FLY_CLICK_START)
+    return Bold(GetString(SI_FURYSQUALITYOFLIFE_FLY)) .. "\n" .. GetString(SI_FURYSQUALITYOFLIFE_FLY_MENU_TIP)
 end
 
-local function ClickFly()
+local function FlyToggleTip()
+    if QOL.IsFlying() then return GetString(SI_FURYSQUALITYOFLIFE_FLY_CLICK_STOP) end
+    return GetString(SI_FURYSQUALITYOFLIFE_FLY_CLICK_START)
+end
+
+local function ClickFlyToggle()
     QOL.Theme.HideTip()
     QOL.ToggleFly()
-    BackToGame()
+end
+
+-- Climb and sink work while the mouse button is down, like their keys.
+local function FlyHoldButton(index, icon, tipId, held, released)
+    local entry = MakeButton(index, function() end, function() return GetString(tipId) end, flyMenu.box)
+    entry.icon:SetTexture(icon)
+    entry.control:SetHandler("OnMouseDown", function() held() end)
+    entry.control:SetHandler("OnMouseUp", function() released() end)
+    return entry
+end
+
+local function MakeFlyMenu()
+    local T = QOL.Theme
+    local box = WINDOW_MANAGER:CreateControl(PREFIX .. "FlyMenu", piece.body, CT_CONTROL)
+    box:SetDimensions(FLY_MENU_BUTTONS * SIZE + (FLY_MENU_BUTTONS - 1) * GAP + 2 * PAD, SIZE + 2 * PAD)
+    box:SetMouseEnabled(true)
+    box:SetHidden(true)
+    local back = T.Rect(PREFIX .. "FlyMenuBack", box, T.PANEL, DL_BACKGROUND, 0)
+    back:SetAnchorFill(box)
+    flyMenu = { box = box }
+    flyMenu.toggle = MakeButton(FLY_MENU_FIRST, ClickFlyToggle, FlyToggleTip, box)
+    flyMenu.up = FlyHoldButton(FLY_MENU_FIRST + 1, FLY_UP_ICON, SI_FURYSQUALITYOFLIFE_FLY_UP_TIP,
+        QOL.FlyUpHeld, QOL.FlyUpReleased)
+    flyMenu.down = FlyHoldButton(FLY_MENU_FIRST + 2, FLY_DOWN_ICON, SI_FURYSQUALITYOFLIFE_FLY_DOWN_TIP,
+        QOL.FlyDownHeld, QOL.FlyDownReleased)
+    for i, entry in ipairs({ flyMenu.toggle, flyMenu.up, flyMenu.down }) do
+        entry.control:SetAnchor(LEFT, box, LEFT, PAD + (i - 1) * (SIZE + GAP), 0)
+    end
+end
+
+-- Beside the Fly button, on the side that has room.
+local function PlaceFlyMenu()
+    local box = flyMenu.box
+    box:ClearAnchors()
+    if flyMenu.owner:GetLeft() < box:GetWidth() + PAD + GAP then
+        box:SetAnchor(LEFT, flyMenu.owner, RIGHT, PAD + GAP, 0)
+    else
+        box:SetAnchor(RIGHT, flyMenu.owner, LEFT, -(PAD + GAP), 0)
+    end
+end
+
+-- Start or stop is bright while you fly; climb and sink are dim until you do. The menu goes with
+-- its button (leaving the house hides both).
+local function PaintFlyMenu()
+    if not flyMenu or flyMenu.box:IsHidden() then return end
+    if flyMenu.owner:IsHidden() then
+        flyMenu.box:SetHidden(true)
+        return
+    end
+    PlaceFlyMenu()
+    PaintFly(flyMenu.toggle)
+    local alpha = QOL.IsFlying() and 1 or DIM
+    flyMenu.up.control:SetAlpha(alpha)
+    flyMenu.down.control:SetAlpha(alpha)
+end
+
+local function ClickFly(entry)
+    QOL.Theme.HideTip()
+    if not flyMenu then MakeFlyMenu() end
+    flyMenu.owner = entry.control
+    flyMenu.box:SetHidden(not flyMenu.box:IsHidden())
+    PaintFlyMenu()
 end
 
 -- House lights: only in a house where you may change the lights. A light switch: lever up and bright
@@ -535,6 +607,7 @@ local function PaintAll()
     for _, entry in ipairs(buttons) do
         if not entry.control:IsHidden() then entry.paint(entry) end
     end
+    PaintFlyMenu()
 end
 
 -- Many lights change at once during a run: paint once they settle.
