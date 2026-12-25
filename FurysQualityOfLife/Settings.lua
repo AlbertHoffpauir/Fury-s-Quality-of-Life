@@ -778,6 +778,7 @@ function QOL.InitSettings()
             QOL.RefreshActionBars),
         Switch("barHideGame", GetString(SI_FURYSQUALITYOFLIFE_HIDE_THE_GAME_S_ACTION_BAR),
             GetString(SI_FURYSQUALITYOFLIFE_ONLY_MATTERS_WHEN_SKILL_BARS_IS), QOL.RefreshActionBars),
+        Switch("barLock", GetString(SI_FURYSQUALITYOFLIFE_LOCK_BAR_SKILLS), GetString(SI_FURYSQUALITYOFLIFE_LOCK_BAR_SKILLS_TIP)),
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_WHAT_IT_SHOWS), sub = true },
         Switch("barQuickslot", GetString(SI_HOTBARCATEGORY10), GetString(SI_FURYSQUALITYOFLIFE_SHOWS_YOUR_QUICKSLOT_ON_THE_LEFT),
             QOL.RefreshActionBars),

@@ -265,7 +265,7 @@ Al terminar una mazmorra, prueba, arena u otra instancia, una tarjeta de puntuac
 - Con sus propios interruptores, las habilidades muestran el icono del estilo de habilidad que equipaste, y una habilidad conmutable que está activa (como un estandarte o un aura) recibe un marco dorado grueso con brillo y el remolino dorado animado del juego. Una habilidad máxima lista también puede reproducir la propia animación verde de habilidad máxima lista del juego. Aspecto del temporizador elige cómo se muestra el tiempo restante: Actual, Llamativo, Grande o Esquina pequeña.
 - En forma de hombre lobo (o con Volendrung, la forma de fuego fatuo de Lucent Citadel o cualquier otra barra que el juego ponga en su lugar) esa barra se muestra en la fila de arriba mientras dura.
 - La barra en la que no estás se atenúa, habilidad máxima incluida. Etiquetas de teclas, el acceso rápido y los puntos con coste tienen cada uno su propio interruptor. Ajusta su tamaño en los ajustes, muévela con **Mover mis ventanas** y oculta la propia barra de acciones del juego si quieres.
-- Con el cursor del ratón, arrastra una habilidad fuera de una ranura o a otra, o haz clic derecho para quitarla.
+- Con el cursor del ratón, arrastra una habilidad fuera de una ranura o a otra, o haz clic derecho para quitarla. **Bloquear las habilidades en las barras** en los ajustes lo desactiva.
 - Tus teclas siguen activando los botones propios del juego, así que una habilidad de la barra secundaria o la habilidad máxima de la barra secundaria necesita antes un cambio de barra.
 
 ## Marcos de grupo

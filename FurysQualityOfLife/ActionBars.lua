@@ -115,8 +115,14 @@ local function HoldsSomething()
     return GetCursorContentType() ~= MOUSE_CONTENT_EMPTY
 end
 
+-- No skill moves while you place the bar itself or have locked your skills.
+local function SkillsStay()
+    local sv = QOL.SV()
+    return sv.barMove or sv.barLock
+end
+
 local function PickUpSkill(slot)
-    if QOL.SV().barMove or HoldsSomething() or not IsSlotUsed(slot.index, slot.bar) then return end
+    if SkillsStay() or HoldsSomething() or not IsSlotUsed(slot.index, slot.bar) then return end
     if ZO_ActionBar_AreActionBarsLocked() or not CanChangeSlots() then return end
     HideTip()
     CallSecureProtected("PickupAction", slot.index, slot.bar)
@@ -124,13 +130,13 @@ end
 
 local function DropSkill(slot)
     slot.placeOnUp = false
-    if QOL.SV().barMove or not HoldsSomething() or not CanChangeSlots() then return end
+    if SkillsStay() or not HoldsSomething() or not CanChangeSlots() then return end
     CallSecureProtected("PlaceInActionBar", slot.index, slot.bar)
 end
 
 local function ShowSkillMenu(slot)
     local index, bar = slot.index, slot.bar
-    if QOL.SV().barMove or not IsSlotUsed(index, bar) or IsActionSlotRestricted(index, bar) then return end
+    if SkillsStay() or not IsSlotUsed(index, bar) or IsActionSlotRestricted(index, bar) then return end
     HideTip()
     ClearMenu()
     AddMenuItem(GetString(SI_ABILITY_ACTION_CLEAR_SLOT), function()

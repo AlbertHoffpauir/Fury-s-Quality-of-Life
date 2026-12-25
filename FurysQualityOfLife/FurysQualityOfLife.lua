@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.24.12"
+QOL.version = "2026.12.24.13"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -146,6 +146,7 @@ local defaults = {
     -- Both bars (our own two-row action bar)
     barWidget = false,
     barHideGame = false,       -- hide the game's own action bar
+    barLock = false,           -- the mouse can't move or remove skills on our bars
     barQuickslot = false,      -- the quickslot on the left
     barKeys = false,           -- key labels under the bottom row
     barUltPoints = false,      -- your ultimate points, once beside both ultimates

@@ -6,6 +6,9 @@
 - It reads code, it does not run it: a clean list is no promise that an addon works or passes a review.
 - The game sees a new addon folder only after a full restart, not after a reload.
 
+## 2026.12.24.13
+- Skill bars: new switch "Lock skills on the bars". While it is on, the mouse can't drag, drop or remove skills on them. Off until you turn it on.
+
 ## 2026.12.24.12
 - Skill bars take skills with the mouse, like the game's own bar. With the mouse cursor out, drag a skill off a slot or onto another one, on either bar, or right-click it to remove it. The game's Lock Action Bars setting stops dragging here too.
 

@@ -265,7 +265,7 @@ Une petite fenêtre à l'écran qui liste les groupes de la recherche de groupe 
 - Avec leurs propres interrupteurs, les compétences montrent l'icône du style de compétence que vous avez équipé, et une compétence activable qui est active (comme une bannière ou une aura) reçoit un épais cadre doré avec une lueur et le tourbillon doré animé du jeu. Un ultime prêt peut aussi jouer l'animation verte d'ultime prêt du jeu. Aspect du minuteur choisit comment s'affiche le temps restant : Actuel, Vif, Grand ou Petit coin.
 - En forme de loup-garou (ou avec Volendrung, la forme de feu follet de la Citadelle lucente ou toute autre barre que le jeu substitue), cette barre s'affiche dans la rangée du haut tant qu'elle est active.
 - La barre où vous n'êtes pas est assombrie, ultime compris. Les noms des touches, le raccourci et les points avec le coût ont chacun leur propre interrupteur. Réglez sa taille dans les paramètres, déplacez-la avec **Déplacer mes fenêtres**, et masquez la barre de compétences du jeu si vous le souhaitez.
-- Avec le curseur de la souris, faites glisser une compétence hors d'un emplacement ou vers un autre, ou faites un clic droit pour la retirer.
+- Avec le curseur de la souris, faites glisser une compétence hors d'un emplacement ou vers un autre, ou faites un clic droit pour la retirer. **Verrouiller les compétences sur les barres** dans les paramètres le désactive.
 - Vos touches déclenchent toujours les boutons du jeu, donc une compétence ou l'ultime de la barre secondaire demande d'abord un changement de barre.
 
 ## Cadres de groupe
