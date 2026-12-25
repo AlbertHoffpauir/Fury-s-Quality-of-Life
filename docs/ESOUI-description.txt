@@ -63,16 +63,21 @@ Type [FONT="Courier New"][B]/fcraftorder[/B][/FONT], paste the order code from D
 [*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] in the main window's title bar, or type [FONT="Courier New"][B]/fqol start[/B][/FONT].
 [/LIST]
-The 7 steps:
-[LIST=1]
-[*][B]Welcome to Fury's Quality of Life[/B]: Quality of Life is a box of small helpers. Each one saves you a click or a worry.
-[*][B]Tidy bags, quick crafting[/B]: Less clicking when you take gear apart or open loot.
-[*][B]Ready for groups[/B]: Helpers for dungeons, trials and the group finder.
-[*][B]Stay fed and repaired[/B]: Never start a fight hungry or with broken gear.
-[*][B]Fewer pop-ups[/B]: The game asks a lot of questions. These switches answer some for you.
-[*][B]Your own screen[/B]: Add bars and windows of your own, then put them where you like.
-[*][B]You're set[/B]: Good work. Here is what you turned on.
-[/LIST]
+The 7 steps. The pictures are examples, with the suggested switches clicked on.
+[B]1. Welcome to Fury's Quality of Life[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-1.jpg[/IMG]
+[B]2. Tidy bags, quick crafting[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-2.jpg[/IMG]
+[B]3. Ready for groups[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-3.jpg[/IMG]
+[B]4. Stay fed and repaired[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-4.jpg[/IMG]
+[B]5. Fewer pop-ups[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-5.jpg[/IMG]
+[B]6. Your own screen[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-6.jpg[/IMG]
+[B]7. You're set[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-7.jpg[/IMG]
 The guide shows the switches most people want first, not every one. Everything else is in the main window ([FONT="Courier New"][B]/fqol[/B][/FONT]).[/SPOILER]
 [B]Every feature[/B]
 [SPOILER][COLOR="#B4B0D8"][I]52 features in six groups, the same groups as the main window. The full text for each one is in the guide on GitHub.[/I][/COLOR]
