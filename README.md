@@ -275,7 +275,8 @@ At the end of a dungeon, trial, arena or other instance, a scorecard for the run
 - With their own switches, skills show the icon of the skill style you equipped, and a toggle that is on (like a banner or an aura) gets a thick gold frame with a glow and the game's animated gold swirl. A ready ultimate can also play the game's own green ready-ultimate animation. Timer look picks how the time left shows: Current, Bright, Big or Small corner.
 - In werewolf form (or with Volendrung, Lucent Citadel's wisp form or any other bar the game swaps in) that bar shows in the top row while it is up.
 - The bar you are not on is dimmed, ultimate included. Key labels, the quickslot and points with cost each have their own switch. Size it in the settings, move it with **Move my windows**, and hide the game's own action bar if you like.
-- It only shows: your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first.
+- With the mouse cursor out, drag a skill off a slot or onto another, or right-click it to remove it. This works on both bars.
+- Your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first.
 
 ## Group frames
 

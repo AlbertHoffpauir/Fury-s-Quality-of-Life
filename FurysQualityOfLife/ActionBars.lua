@@ -100,11 +100,68 @@ local function ShowTip(slot)
     shownTip = AbilityTooltip
 end
 
+-- The mouse on a slot, the way the game's own bar does it: drag a skill off or onto a slot, right-click
+-- to remove it. The game lets no addon use a skill from a click.
+local function CanChangeSlots()
+    local reason = GetActionBarLockedReason()
+    if reason == ACTION_BAR_LOCKED_REASON_NONE then return true end
+    local result = RESPEC_RESULT_ACTIVE_HOTBAR_NOT_RESPECCABLE
+    if reason == ACTION_BAR_LOCKED_REASON_COMBAT then result = RESPEC_RESULT_IS_IN_COMBAT end
+    ZO_Alert(UI_ALERT_CATEGORY_ERROR, SOUNDS.NEGATIVE_CLICK, GetString("SI_RESPECRESULT", result))
+    return false
+end
+
+local function HoldsSomething()
+    return GetCursorContentType() ~= MOUSE_CONTENT_EMPTY
+end
+
+local function PickUpSkill(slot)
+    if QOL.SV().barMove or HoldsSomething() or not IsSlotUsed(slot.index, slot.bar) then return end
+    if ZO_ActionBar_AreActionBarsLocked() or not CanChangeSlots() then return end
+    HideTip()
+    CallSecureProtected("PickupAction", slot.index, slot.bar)
+end
+
+local function DropSkill(slot)
+    slot.placeOnUp = false
+    if QOL.SV().barMove or not HoldsSomething() or not CanChangeSlots() then return end
+    CallSecureProtected("PlaceInActionBar", slot.index, slot.bar)
+end
+
+local function ShowSkillMenu(slot)
+    local index, bar = slot.index, slot.bar
+    if QOL.SV().barMove or not IsSlotUsed(index, bar) or IsActionSlotRestricted(index, bar) then return end
+    HideTip()
+    ClearMenu()
+    AddMenuItem(GetString(SI_ABILITY_ACTION_CLEAR_SLOT), function()
+        if CanChangeSlots() then CallSecureProtected("ClearSlot", index, bar) end
+    end)
+    ShowMenu(slot.control)
+end
+
+local function SlotMouseUp(slot, button, upInside)
+    if button == MOUSE_BUTTON_INDEX_LEFT and QOL.SV().barMove then
+        win:StopMovingOrResizing()
+        OnMoveStop()
+        return
+    end
+    if slot.isQuick or not upInside then return end
+    if button == MOUSE_BUTTON_INDEX_RIGHT then
+        ShowSkillMenu(slot)
+    elseif button == MOUSE_BUTTON_INDEX_LEFT and slot.placeOnUp then
+        DropSkill(slot)
+    end
+end
+
 -- Building the bar
 local function MakeSlot(name, x, y)
     local T = QOL.Theme
     local slot = {}
-    slot.control = WINDOW_MANAGER:CreateControl(name, body, CT_CONTROL)
+    slot.control = LibFury.Make(name, body, "Control", {
+        OnMouseEnter = function() ShowTip(slot) end,
+        OnMouseExit = HideTip,
+        OnMouseUp = function(_, button, upInside) SlotMouseUp(slot, button, upInside) end,
+    })
     slot.control:SetDimensions(SIZE, SIZE)
     slot.control:SetAnchor(TOPLEFT, body, TOPLEFT, x, y)
     slot.frame = T.Rect(name .. "Frame", slot.control, T.EDGE, DL_BACKGROUND, 1)
@@ -134,23 +191,26 @@ local function MakeSlot(name, x, y)
     slot.number:SetFont(QOL.Theme.Font("$(ANTIQUE_FONT)|" .. NUMBER_SIZE .. "|thick-outline"))
     slot.number:SetAnchor(BOTTOMRIGHT, slot.control, BOTTOMRIGHT, -3, 0)
     slot.number:SetDrawLevel(5)
-    slot.control:SetHandler("OnMouseEnter", function() ShowTip(slot) end)
-    slot.control:SetHandler("OnMouseExit", HideTip)
     -- the slots take the mouse for their tips, so while you move your windows a drag
     -- that starts on a slot moves the whole bar
     slot.control:SetHandler("OnMouseDown", function(_, button)
-        if button == MOUSE_BUTTON_INDEX_LEFT and QOL.SV().barMove then
+        if button ~= MOUSE_BUTTON_INDEX_LEFT then return end
+        -- A drop swaps the slot's old skill onto the cursor. Only a press that began with something
+        -- on the cursor may place on release, or that release would put the old skill back.
+        slot.placeOnUp = HoldsSomething()
+        if QOL.SV().barMove then
             HideTip()
             win:StartMoving()
         end
     end)
-    slot.control:SetHandler("OnMouseUp", function(_, button)
-        if button == MOUSE_BUTTON_INDEX_LEFT and QOL.SV().barMove then
-            win:StopMovingOrResizing()
-            OnMoveStop()
-        end
-    end)
     return slot
+end
+
+local function TakeSkills(slot)
+    slot.control:SetHandler("OnDragStart", function(_, button)
+        if button == MOUSE_BUTTON_INDEX_LEFT then PickUpSkill(slot) end
+    end)
+    slot.control:SetHandler("OnReceiveDrag", function() DropSkill(slot) end)
 end
 
 -- A key label under a slot, kept up to date by the game when you rebind.
@@ -205,9 +265,11 @@ local function Make()
             end
             slot.index, slot.bar = FIRST + i - 1, BARS[r]
             rows[r][i] = slot
+            TakeSkills(slot)
         end
         rows[r].ult = MakeSlot(PREFIX .. r .. "_Ult", ultX, y)
         rows[r].ult.index, rows[r].ult.bar = ULT, BARS[r]
+        TakeSkills(rows[r].ult)
     end
     -- No dark strip under the cost any more; the number's thick outline keeps it readable over bright
     -- art.

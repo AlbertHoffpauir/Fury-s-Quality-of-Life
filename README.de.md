@@ -265,7 +265,8 @@ Am Ende eines Verlieses, einer Prüfung, einer Arena oder einer anderen Instanz 
 - Mit eigenen Schaltern zeigen Fertigkeiten das Symbol des Fähigkeitenstils, den du ausgerüstet hast, und ein eingeschalteter Umschalter (etwa ein Banner oder eine Aura) bekommt einen dicken goldenen Rahmen mit Leuchten und dem animierten goldenen Wirbel des Spiels. Eine bereite ultimative Fähigkeit kann auch die eigene grüne Bereit-Animation des Spiels abspielen. Timer-Aussehen wählt, wie die verbleibende Zeit angezeigt wird: Aktuell, Hell, Groß oder Kleine Ecke.
 - In Werwolfgestalt (oder mit Volendrung, der Irrlichtgestalt in Lucent Citadel oder jeder anderen Leiste, die das Spiel einwechselt) erscheint diese Leiste in der oberen Reihe, solange sie aktiv ist.
 - Die Leiste, auf der du nicht bist, ist abgedunkelt, die ultimative Fähigkeit eingeschlossen. Tastenbeschriftung, der Schnellzugriff und ultimative Kraft mit Kosten haben jeweils einen eigenen Schalter. Stelle die Größe in den Einstellungen ein, verschiebe sie mit **Meine Fenster verschieben** und blende die Aktionsleiste des Spiels aus, wenn du willst.
-- Sie zeigt nur an: Deine Tasten lösen weiterhin die Knöpfe des Spiels aus, daher braucht eine Fertigkeit oder die ultimative Fähigkeit der hinteren Leiste zuerst einen Leistenwechsel.
+- Mit dem Mauszeiger ziehst du eine Fertigkeit von einem Platz herunter oder auf einen anderen, ein Rechtsklick entfernt sie.
+- Deine Tasten lösen weiterhin die Knöpfe des Spiels aus, daher braucht eine Fertigkeit oder die ultimative Fähigkeit der hinteren Leiste zuerst einen Leistenwechsel.
 
 ## Gruppenrahmen
 
