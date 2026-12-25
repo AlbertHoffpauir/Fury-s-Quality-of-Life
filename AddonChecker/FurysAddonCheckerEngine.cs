@@ -873,9 +873,20 @@ namespace FurysAddonChecker
 
         public static Catalog Load(string rulesFile, string userFile)
         {
+            return Build(rulesFile, ParseFile(rulesFile), userFile);
+        }
+
+        // The same from text, for the .exe, which carries its rules inside itself.
+        public static Catalog LoadText(string rulesText, string userFile)
+        {
+            return Build("rules.json", Json.Parse(rulesText), userFile);
+        }
+
+        static Catalog Build(string rulesName, object rules, string userFile)
+        {
             var c = new Catalog();
-            var root = ParseFile(rulesFile) as Dictionary<string, object>;
-            if (root == null) throw new FormatException(rulesFile + ": not a rules file");
+            var root = rules as Dictionary<string, object>;
+            if (root == null) throw new FormatException(rulesName + ": not a rules file");
             c.Version = Json.Text(root, "version", "0");
             foreach (object g in Json.List(root, "groups")) if (g is string) c.Groups.Add((string)g);
             var levels = Json.Obj(root, "levels");
@@ -1046,18 +1057,34 @@ namespace FurysAddonChecker
 
         public static GameData Load(string folder)
         {
+            return Load(name =>
+            {
+                string file = Path.Combine(folder, name);
+                return File.Exists(file) ? new StreamReader(file, Encoding.UTF8) : null;
+            });
+        }
+
+        // open = gives the text of one of the three lists, or null when there is none (the .exe carries them inside itself).
+        public static GameData Load(Func<string, TextReader> open)
+        {
             var g = new GameData();
-            g.Api = Read(Path.Combine(folder, "game-names.txt"), g.Names);
-            Read(Path.Combine(folder, "game-methods.txt"), g.Methods);
-            Read(Path.Combine(folder, "game-returns.txt"), g.Returns);
+            g.Api = Read(open("game-names.txt"), g.Names);
+            Read(open("game-methods.txt"), g.Methods);
+            Read(open("game-returns.txt"), g.Returns);
             return g;
         }
 
-        static int Read(string file, Words into)
+        static int Read(TextReader list, Words into)
+        {
+            if (list == null) return 0;
+            using (list) return ReadLines(list, into);
+        }
+
+        static int ReadLines(TextReader list, Words into)
         {
             int api = 0;
-            if (!File.Exists(file)) return 0;
-            foreach (string raw in File.ReadAllLines(file, Encoding.UTF8))
+            string raw;
+            while ((raw = list.ReadLine()) != null)
             {
                 string line = raw.Trim();
                 if (line.StartsWith("# api "))

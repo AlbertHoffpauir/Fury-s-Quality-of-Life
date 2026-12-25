@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Fury's Addon Checker as one .exe. It runs on the .NET Framework 4.8 that Windows 10 and 11 come with.
+       Build (any system with the .NET SDK 8 or newer):  dotnet build -c Release -o out
+       The checks and the rules are the ones in ../AddonChecker, so both helpers always find the same things. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>FurysAddonChecker</RootNamespace>
+    <AssemblyName>FurysAddonChecker</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.1.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>Fury's Addon Checker</AssemblyTitle>
+    <Product>Fury's Addon Checker</Product>
+    <Company>Furyous</Company>
+    <Description>Checks Elder Scrolls Online addon files and lists what to fix. Reads only, never goes online.</Description>
+    <Copyright>Source code: https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life</Copyright>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Drawing;System.Windows.Forms" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Compile Include="Program.cs;Helper.cs;Look.cs;MainWindow.cs;../AddonChecker/FurysAddonCheckerEngine.cs" />
+    <EmbeddedResource Include="../AddonChecker/rules.json" LogicalName="rules.json" />
+    <EmbeddedResource Include="../AddonChecker/game-names.txt" LogicalName="game-names.txt" />
+    <EmbeddedResource Include="../AddonChecker/game-methods.txt" LogicalName="game-methods.txt" />
+    <EmbeddedResource Include="../AddonChecker/game-returns.txt" LogicalName="game-returns.txt" />
+  </ItemGroup>
+</Project>
