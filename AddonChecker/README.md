@@ -15,7 +15,7 @@ Version 1.1.0, a public test version. Rules 1.0.1, for game version 101051.
 1. Download [FurysAddonChecker.exe](https://github.com/AlbertHoffpauir/fury-s-quality-of-life/raw/main/downloads/FurysAddonChecker.exe). It is one file; there is nothing to unzip or install.
 2. The file is new, so your browser may say it "isn't commonly downloaded". That is not a virus warning. In Edge, click the **...** next to it and pick **Keep**. If it does say a virus was detected, leave the file alone and please report it.
 3. Put it anywhere outside your AddOns folder: the Desktop, Documents or a tools folder. An addon manager may remove anything it finds inside AddOns.
-4. Double-click it. If a blue box says "Windows protected your PC", click **More info**, then **Run anyway**.
+4. Double-click it. The first time, Windows may show a blue box, "Windows protected your PC". It shows that for programs it has not seen often, from a publisher it does not know; it does not mean that something was found. To go on, click **More info**, then **Run anyway**. If you would rather look first, the next part says where the source code is.
 
 It needs Windows 10 or 11, and nothing else: it uses the .NET Framework that comes with Windows.
 
