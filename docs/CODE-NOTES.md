@@ -1403,16 +1403,13 @@ switch is off.
 Above `local QOL = FurysQualityOfLife`:
 
 ```text
-Fury's Quality of Life - Start here: a first-time walkthrough with the real switches in it
-(LibFury). It opens the first time you type /fqol on a new install; the Start here button on the
-main window, the settings page and /fqol start bring it back.
-Nothing here turns itself on: a few switches carry the word "suggested", and each one is
-your own click. The last step names everything that is on.
-Rebuilt around what a player wants to do, not around the settings list: one need
-per step, a few switches and a try-it button each, and one closing line that says where the rest
-is. Every step names the main window group its features live in, so the guide and the window
-match. New: Run scorecard, the Group finder window, try-it buttons, the game's own pop-ups in
-Move my windows. The last step lists what is on and what is still off.
+Start here in LibFury's guide window (opts.dots, T.Guide): short steps, one big idea each, at most six real
+switches with a plain line under each (hint), and a recap with three things to remember on the last step. It opens
+the first time /fqol is typed on a new install, with the Start here button, the settings page and /fqol start.
+Every switch reads and writes the same saved setting as the settings page; nothing turns itself on, and (suggested)
+is only a word. T.Guide is made with the theme, so the file-level G is filled in when the guide is first shown.
+The intro video's link is `video` in the window's options; no link, no button.
+Move my windows brings the guide back on the same step.
 ```
 
 ## WhoPulled.lua

@@ -41,30 +41,26 @@ ADDONS DE FURY   [Account Sync](https://www.esoui.com/downloads/info5106.html)  
 
 ### Configuration guidée : Commencer ici
 
-Pas besoin de lire toute cette page pour démarrer. Commencer ici est une courte visite avec les vrais interrupteurs : ce que vous réglez dans le guide est vraiment réglé.
+Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 7 étapes et prend environ 2 minutes.
 
-- Il s'ouvre tout seul la première fois que vous tapez `/fqol`. **Retour**, **Suivant** et **Passer** sont en bas.
+- Il s'ouvre tout seul la première fois que vous tapez `/fqol`.
+- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
 - Rien ne s'active tout seul. Quelques interrupteurs portent la mention **(conseillé)** comme bon premier essai ; chacun reste désactivé tant que vous ne cliquez pas dessus.
-- Chaque étape est une chose que vous voulez faire : quelques interrupteurs, un bouton pour essayer, et une dernière ligne qui dit où est le reste.
-- Chaque étape nomme le groupe de la fenêtre principale où se trouvent ses fonctions. Le guide et la fenêtre principale se correspondent donc.
+- La première et la dernière étape ont un bouton pour la vidéo d'introduction.
+- La dernière étape montre ce qui est activé et ce qui ne l'est pas.
 - Vous le voulez de nouveau ? Cliquez sur **Commencer ici** dans la barre de titre de la fenêtre principale, ou tapez `/fqol start`.
 
-Les 12 étapes :
+Les 7 étapes :
 
-1. **Bienvenue.** Comment marche le guide. Si vous utilisez déjà l'addon, il dit combien de fonctions sont activées.
-2. **Démonter l'équipement.** Tout sélectionner (conseillé), Tout raffiner, Verrouiller ce que je porte (conseillé). Trois lignes numérotées montrent comment utiliser Tout sélectionner.
-3. **Sacs et butin.** Tout ouvrir, conteneurs bonus, Tout lever en filets, lier les pièces d'ensemble non collectionnées, taper CONFIRMER pour moi.
-4. **Trouver un groupe.** Alerte de file (conseillé) avec un bouton pour l'essayer, donjons de A à Z (conseillé), file du Stickerbook, fenêtre de recherche de groupe.
-5. **En groupe.** @noms (conseillé), vérification de l'équipement avec le bouton **Vérifier maintenant**, familier et compagnon renvoyés, annonce de coffre, Qui a lancé le combat.
-6. **Après la partie : carte de score de partie.** Garder les cartes de score, avec un bouton pour ouvrir la dernière partie, et le journal de combat dans les donjons et les épreuves.
-7. **Vos propres barres et cadres.** Barres de compétences, barres de ressources, cadres de groupe, la ligne de charges de votre classe (et le compteur de Crux pour un Arcaniste), sélecteur de raccourci.
-8. **Placez-les où vous voulez.** Le bouton **Déplacer mes fenêtres** : faites glisser tout ce que vous avez activé, ainsi que les fenêtres du jeu (vérification de statut, votes, barre de résurrection, panneau de mort). Le guide revient quand vous avez fini.
-9. **Rester nourri et réparé.** Avertissement sans nourriture (conseillé) avec un bouton pour l'essayer, manger automatiquement, nécessaires de réparation, réparation chez les marchands, recharge des armes, rappels de recherche et d'équitation.
-10. **Moins de clics.** Oratoire, courrier vide, quitter le groupe et fermer les livres sans la boîte en plus ; passer la salutation des banquiers, des marchands et des écuries.
-11. **Dans le monde.** Alerte de touche à la pêche (conseillé) avec un bouton pour l'essayer, le bon appât, Historique du butin, Panneau latéral, Fenêtres de discussion.
-12. **C'est prêt.** Une liste de ce qui est activé et de ce qui est encore désactivé, avec les boutons de la fenêtre principale et des réglages.
+1. **Bienvenue dans Fury's Quality of Life** : Quality of Life est une boîte de petites aides. Chacune vous évite un clic ou un souci.
+2. **Sacs rangés, artisanat rapide** : Moins de clics pour déconstruire l'équipement ou ouvrir le butin.
+3. **Prêt pour les groupes** : Des aides pour les donjons, les épreuves et la recherche de groupe.
+4. **Restez nourri et réparé** : Ne commencez jamais un combat le ventre vide ou avec un équipement cassé.
+5. **Moins de questions** : Le jeu pose beaucoup de questions. Ces réglages répondent à certaines pour vous.
+6. **Votre écran à vous** : Ajoutez vos propres barres et fenêtres, puis placez-les où vous voulez.
+7. **C'est prêt** : Bravo. Voici ce que vous avez activé.
 
-Le guide montre d'abord les interrupteurs que la plupart des joueurs veulent, pas tous. La dernière étape compte les fonctions qui ont un interrupteur : 48 sur 50 (Lumières de la maison et Paramètres cachés du jeu n'en ont pas). Tout le reste est dans la fenêtre principale (`/fqol`).
+Le guide montre d'abord les interrupteurs que la plupart des joueurs veulent, pas tous. Tout le reste est dans la fenêtre principale (`/fqol`).
 
 ### Le confort phare : Tout sélectionner quand vous déconstruisez
 Un bouton **Tout sélectionner** à côté du grand emplacement d'objet place en un clic chaque objet de la liste que vous regardez dans l'emplacement. Il laisse de côté vos objets verrouillés, d'ensemble et à rechercher, et il ne fait que sélectionner : c'est toujours vous qui appuyez sur Démonter.  

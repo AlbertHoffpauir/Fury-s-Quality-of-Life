@@ -29,30 +29,26 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ### Guided setup: Start here
 
-You don't need to read this whole page to get going. Start here is a short tour with the real switches in it: what you set in the guide is really set.
+Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
 
-- It opens by itself the first time you type `/fqol`. **Back**, **Next** and **Skip** are at the bottom.
+- It opens by itself the first time you type `/fqol`.
+- **Back**, **Next** and **Skip** are at the bottom. **Skip** goes to the last step. Click a dot to jump to any step.
 - Nothing turns on by itself. A few switches are tagged **(suggested)** as a good first try; each one stays off until you click it.
-- Every step is one thing you want to do: a few switches, a button to try it, and a last line that says where the rest is.
-- Every step names the main window group its features are in, so the guide and the main window match.
+- The first and the last step have a button for the intro video.
+- The last step shows what is on and what is off.
 - Want it again? Click **Start here** in the main window's title bar, or type `/fqol start`.
 
-The 12 steps:
+The 7 steps:
 
-1. **Welcome.** How the guide works. If you already use the addon, it says how many features you have turned on.
-2. **Taking gear apart.** Select all (suggested), Refine all, Lock what I'm wearing (suggested). Three numbered lines show how to use Select all.
-3. **Bags and loot.** Open all, bonus containers, Fillet all, bind uncollected set pieces, type CONFIRM for me.
-4. **Finding a group.** Queue alert (suggested) with a **Try the queue alert** button, Dungeon A to Z (suggested), Stickerbook queue, Group finder window.
-5. **In a group.** @names (suggested), Gear check with a **Check now** button, pet and companion away, chest callout, Who pulled.
-6. **After the run: Run Scorecard.** Keep run scorecards with an **Open the last run** button, and the combat log in dungeons and trials.
-7. **Your own bars and frames.** Skill bars, resource bars, group frames, the stack row of your class (plus the Crux counter on an Arcanist), quickslot picker.
-8. **Put them where you want.** The **Move my windows** button: drag everything you turned on, and the game's own pop-ups (ready check, votes, revive bar, death panel). The guide comes back when you are done.
-9. **Staying fed and repaired.** No food warning (suggested) with a **Try the warning** button, auto eat, repair kits, repair at merchants, charge weapons, research and riding reminders.
-10. **Fewer clicks.** Wayshrine, empty mail, leave group and close books without the extra box; skip the greeting of bankers, merchants and stables.
-11. **Out in the world.** Fishing bite alert (suggested) with a **Try the alert** button, the right bait, Loot history, Side panel, Chat windows.
-12. **You're set.** A list of what is on and what is still off, with **Open the main window** and **Open settings**.
+1. **Welcome to Fury's Quality of Life**: Quality of Life is a box of small helpers. Each one saves you a click or a worry.
+2. **Tidy bags, quick crafting**: Less clicking when you take gear apart or open loot.
+3. **Ready for groups**: Helpers for dungeons, trials and the group finder.
+4. **Stay fed and repaired**: Never start a fight hungry or with broken gear.
+5. **Fewer pop-ups**: The game asks a lot of questions. These switches answer some for you.
+6. **Your own screen**: Add bars and windows of your own, then put them where you like.
+7. **You're set**: Good work. Here is what you turned on.
 
-The guide shows the switches most people want first, not every one. The last step counts the features that have an on/off switch: 49 of the 51 (House lights and Hidden game settings have none). Everything else is in the main window (`/fqol`).
+The guide shows the switches most people want first, not every one. Everything else is in the main window (`/fqol`).
 
 ### Headline comfort: Select all when you deconstruct
 A **Select all** button next to the big item slot puts every item of the list you are looking at into the slot with one click. It leaves your locked, set and researchable items alone, and it only selects: you still press Deconstruct yourself.  

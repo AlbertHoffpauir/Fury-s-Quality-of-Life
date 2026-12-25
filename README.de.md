@@ -41,30 +41,26 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ### Geführte Einrichtung: Hier starten
 
-Du musst nicht diese ganze Seite lesen, um loszulegen. Hier starten ist eine kurze Tour mit den echten Schaltern: Was du in der Anleitung einstellst, ist wirklich eingestellt.
+Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 7 Schritte und dauert etwa 2 Minuten.
 
-- Sie öffnet sich von selbst, wenn du zum ersten Mal `/fqol` eingibst. **Zurück**, **Weiter** und **Überspringen** sind unten.
+- Sie öffnet sich von selbst, wenn du zum ersten Mal `/fqol` eingibst.
+- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Nichts schaltet sich von selbst ein. Ein paar Schalter sind als guter erster Versuch mit **(empfohlen)** markiert; jeder bleibt aus, bis du ihn anklickst.
-- Jeder Schritt ist eine Sache, die du tun willst: ein paar Schalter, ein Knopf zum Ausprobieren und eine letzte Zeile, die sagt, wo der Rest ist.
-- Jeder Schritt nennt die Gruppe des Hauptfensters, in der seine Funktionen stehen. So passen Anleitung und Hauptfenster zusammen.
+- Der erste und der letzte Schritt haben einen Knopf für das Einführungsvideo.
+- Der letzte Schritt zeigt, was an und was aus ist.
 - Noch einmal? Klicke **Hier starten** in der Titelleiste des Hauptfensters oder gib `/fqol start` ein.
 
-Die 12 Schritte:
+Die 7 Schritte:
 
-1. **Willkommen.** Wie die Anleitung funktioniert. Wenn du das Addon schon nutzt, sagt sie, wie viele Funktionen eingeschaltet sind.
-2. **Ausrüstung verwerten.** Alles auswählen (empfohlen), Alles veredeln, Getragenes sperren (empfohlen). Drei nummerierte Zeilen zeigen, wie Alles auswählen geht.
-3. **Taschen und Beute.** Alle öffnen, Bonusbehälter, Alle filetieren, ungesammelte Setteile binden, BESTÄTIGEN für mich eintippen.
-4. **Eine Gruppe finden.** Warteschlangen-Alarm (empfohlen) mit einem Knopf zum Testen, Verliese A bis Z (empfohlen), Stickerbuch-Warteschlange, Gruppensuche-Fenster.
-5. **In einer Gruppe.** @Namen (empfohlen), Ausrüstungsprüfung mit dem Knopf **Jetzt prüfen**, Begleiter und Gefährte wegschicken, Truhen-Ansage, Wer hat gepullt.
-6. **Nach dem Lauf: Lauf-Punktekarte.** Lauf-Punktekarten behalten mit einem Knopf für den letzten Lauf, dazu das Kampfprotokoll in Verliesen und Prüfungen.
-7. **Deine eigenen Leisten und Rahmen.** Fertigkeitsleisten, Ressourcenleisten, Gruppenrahmen, die Stapelzeile deiner Klasse (beim Arkanisten auch der Crux-Zähler), Schnellplatz-Auswahl.
-8. **Setze sie dorthin, wo du willst.** Der Knopf **Meine Fenster verschieben**: Ziehe alles, was du eingeschaltet hast, und auch die Einblendungen des Spiels (Bereitschaftscheck, Abstimmungen, Wiederbelebungsleiste, Todesfenster). Danach kommt die Anleitung zurück.
-9. **Satt und repariert bleiben.** Warnung ohne Essen (empfohlen) mit einem Knopf zum Testen, automatisch essen, Reparatursets, Reparatur bei Händlern, Waffen aufladen, Erinnerungen an Analyse und Reitunterricht.
-10. **Weniger Klicks.** Wegschrein, leere Post, Gruppe verlassen und Bücher schließen ohne Nachfrage; die Begrüßung bei Bank, Händler und Stall überspringen.
-11. **Draußen in der Welt.** Anbiss-Alarm beim Angeln (empfohlen) mit einem Knopf zum Testen, der richtige Köder, Beuteverlauf, Seitenleiste, Chatfenster.
-12. **Alles bereit.** Eine Liste, was an ist und was noch aus ist, mit den Knöpfen für das Hauptfenster und die Einstellungen.
+1. **Willkommen bei Fury's Quality of Life**: Quality of Life ist eine Kiste voller kleiner Helfer. Jeder spart dir einen Klick oder eine Sorge.
+2. **Aufgeräumte Taschen, schnelles Handwerk**: Weniger Klicks, wenn du Ausrüstung verwertest oder Beute öffnest.
+3. **Bereit für Gruppen**: Helfer für Verliese, Prüfungen und die Gruppensuche.
+4. **Bleib satt und repariert**: Starte nie einen Kampf hungrig oder mit kaputter Ausrüstung.
+5. **Weniger Nachfragen**: Das Spiel stellt viele Fragen. Diese Schalter beantworten einige für dich.
+6. **Dein eigener Bildschirm**: Füge eigene Leisten und Fenster hinzu und stelle sie hin, wo du willst.
+7. **Alles bereit**: Gut gemacht. Das hast du eingeschaltet.
 
-Die Anleitung zeigt zuerst die Schalter, die die meisten wollen, nicht jeden. Der letzte Schritt zählt die Funktionen mit einem An/Aus-Schalter: 48 von 50 (Hauslichter und Versteckte Spieleinstellungen haben keinen). Alles andere steht im Hauptfenster (`/fqol`).
+Die Anleitung zeigt zuerst die Schalter, die die meisten wollen, nicht jeden. Alles andere steht im Hauptfenster (`/fqol`).
 
 ### Die wichtigste Annehmlichkeit: Alles auswählen beim Verwerten
 Ein Knopf **Alles auswählen** neben dem großen Gegenstandsplatz legt mit einem Klick jeden Gegenstand der Liste, die du gerade ansiehst, in den Platz. Er lässt deine gesperrten Gegenstände, Set-Gegenstände und analysierbaren Gegenstände in Ruhe, und er wählt nur aus: Verwerten drückst du weiterhin selbst.  

@@ -1416,53 +1416,20 @@ SI_FURYSQUALITYOFLIFE_CLAIMED_1_TOME_CHALLENGE_POINTS	chat line, %s = Tome Point
 SI_FURYSQUALITYOFLIFE_CLAIMED_N_TOME_CHALLENGES_POINTS	chat line, %d = number of challenges (2 or more), %s = Tome Points (number) | no limit | Tome challenges claimed
 SI_FURYSQUALITYOFLIFE_CLAIMED_1_TOME_CHALLENGE	chat line | no limit | Tome challenges claimed
 SI_FURYSQUALITYOFLIFE_CLAIMED_N_TOME_CHALLENGES	chat line, %d = number of challenges (2 or more) | no limit | Tome challenges claimed
-SI_FURYSQUALITYOFLIFE_YOU_CAN_OPEN_THIS_GUIDE_AGAIN	walkthrough note on the last step | no limit | first-setup guide
-SI_FURYSQUALITYOFLIFE_MOLTEN_WHIP	walkthrough stack row name, class skill name kept English | ~30 chars | combat stack tracker
-SI_FURYSQUALITYOFLIFE_BOUND_ARMAMENTS	walkthrough stack row name, class skill name kept English | ~30 chars | combat stack tracker
-SI_FURYSQUALITYOFLIFE_GRIM_FOCUS	walkthrough stack row name, class skill name kept English | ~30 chars | combat stack tracker
-SI_FURYSQUALITYOFLIFE_FETCHER_INFECTION	walkthrough stack row name, class skill name kept English | ~30 chars | combat stack tracker
-SI_FURYSQUALITYOFLIFE_FLAME_SKULL	walkthrough stack row name, class skill name kept English | ~30 chars | combat stack tracker
-SI_FURYSQUALITYOFLIFE_CRUX	walkthrough stack row name, class skill name kept English | ~30 chars | combat stack tracker
 SI_FURYSQUALITYOFLIFE_WELCOME_TO_FURY_S_QUALITY_OF	walkthrough step title | one line, ~40 chars | first-setup guide, welcome
-SI_FURYSQUALITYOFLIFE_CLICK_NEXT_TO_START	walkthrough guide text | no limit | first-setup guide
 SI_FURYSQUALITYOFLIFE_SELECT_ALL_AND_SELECT_NONE_BUTTONS_2	Start here guide: feature checkbox | ~40-45 chars, wraps | crafting station deconstruction
 SI_FURYSQUALITYOFLIFE_REFINE_ALL_BUTTON_AT_CRAFTING_STATIONS	Start here guide: feature checkbox | ~40-45 chars, wraps | crafting, refining raw materials
 SI_FURYSQUALITYOFLIFE_LOCK_WHAT_I_M_WEARING_BUTTONS	Start here guide: feature checkbox | ~40-45 chars, wraps | inventory, item locks on worn gear
 SI_FURYSQUALITYOFLIFE_OPEN_ALL_BUTTON_ON_THE_INVENTORY	Start here guide: feature checkbox | ~40-45 chars, wraps | inventory, opening containers
 SI_FURYSQUALITYOFLIFE_GEAR_CHECK_WHEN_I_ARRIVE_IN	Start here guide: feature checkbox | ~40-45 chars, wraps | group content, gear check
-SI_FURYSQUALITYOFLIFE_LOCKED_ITEMS_TYPE_CONFIRM_FOR_ME	Start here guide: feature checkbox | ~40-45 chars, wraps | crafting, CONFIRM dialog for locked items
-SI_FURYSQUALITYOFLIFE_BIND_UNCOLLECTED_SET_PIECES_WHEN_I	Start here guide: feature checkbox | ~40-45 chars, wraps | loot, item set collection
 SI_FURYSQUALITYOFLIFE_DUNGEON_FINDER_DUNGEONS_IN_A_TO	Start here guide: feature checkbox | ~40-45 chars, wraps | Dungeon Finder list sorting
-SI_FURYSQUALITYOFLIFE_SAY_IN_GROUP_CHAT_WHEN_I	Start here guide: feature checkbox | ~40-45 chars, wraps | groups, treasure chest callout
-SI_FURYSQUALITYOFLIFE_PUT_MY_PET_AWAY_IN_GROUPS	Start here guide: feature checkbox | ~40-45 chars, wraps | groups, non-combat pets
-SI_FURYSQUALITYOFLIFE_PUT_MY_COMPANION_AWAY_IN_GROUPS	Start here guide: feature checkbox | ~40-45 chars, wraps | groups, companions
 SI_FURYSQUALITYOFLIFE_SKILL_BARS_FRONT_AND_BACK_BAR	Start here guide: feature checkbox | ~40-45 chars, wraps | combat UI, skill bars
-SI_FURYSQUALITYOFLIFE_SKILL_BAR_TIMERS_NEED_THE_GAME	Start here guide: text line | long, wraps | combat UI, game settings path (Settings > Combat)
 SI_FURYSQUALITYOFLIFE_RESOURCE_BARS_HEALTH_MAGICKA_STAMINA	Start here guide: feature checkbox | ~40-45 chars, wraps | combat UI, health magicka stamina
-SI_FURYSQUALITYOFLIFE_STACK_TRACKER_THE_ROW_FOR_THIS_CLASS	checkbox label in the Start here guide, <<1>> = class stack name (Crux, Bound Armaments ...) | ~60 chars | stack tracker
-SI_FURYSQUALITYOFLIFE_QUICKSLOT_PICKER_CLICK_A_BOX_TO	Start here guide: feature checkbox | ~40-45 chars, wraps | quickslots
-SI_FURYSQUALITYOFLIFE_WHO_PULLED_SAY_WHO_STARTED_THE	Start here guide: feature checkbox | ~40-45 chars, wraps | combat, who pulled the boss
-SI_FURYSQUALITYOFLIFE_COMBAT_LOG_ON_BY_ITSELF_IN	Start here guide: feature checkbox | ~40-45 chars, wraps | combat log (encounter logging) in dungeons
-SI_FURYSQUALITYOFLIFE_COMBAT_LOG_ON_BY_ITSELF_IN_2	Start here guide: feature checkbox | ~40-45 chars, wraps | combat log (encounter logging) in trials
-SI_FURYSQUALITYOFLIFE_STAYING_FED_REPAIRED_AND_CHARGED_AND	Start here guide: step intro | long, wraps | upkeep: food, repair, weapon charge, research, riding
-SI_FURYSQUALITYOFLIFE_TURNED_ON_SKILL_BARS_GROUP_FRAMES	Start here guide: step intro | long, wraps | moving UI windows
 SI_FURYSQUALITYOFLIFE_PUTS_THIS_GUIDE_AWAY_AND_SHOWS	Start here guide: button tooltip | long, wraps | moving UI windows (Done, Edit HUD are UI names)
-SI_FURYSQUALITYOFLIFE_N1_DRAG_EACH_WINDOW_WITH_THE	Start here guide: text line | long, wraps | moving UI windows, numbered step
-SI_FURYSQUALITYOFLIFE_N2_WHEN_YOU_ARE_HAPPY_CLICK	Start here guide: text line | long, wraps | moving UI windows, numbered step (Done = button name)
-SI_FURYSQUALITYOFLIFE_N3_EVERYTHING_LOCKS_IN_PLACE_AND	Start here guide: text line | long, wraps | moving UI windows, numbered step
-SI_FURYSQUALITYOFLIFE_MADE_A_MESS_QUALITY_OF_LIFE	Start here guide: text line | long, wraps | moving UI windows, Reset places setting
 SI_FURYSQUALITYOFLIFE_FISHING_BITE_ALERT	Start here guide: feature checkbox | ~40-45 chars, wraps | fishing
-SI_FURYSQUALITYOFLIFE_FISHING_CHOOSE_THE_RIGHT_BAIT	Start here guide: feature checkbox | ~40-45 chars, wraps | fishing bait
-SI_FURYSQUALITYOFLIFE_SKIP_THE_QUESTIONS_YOU_ALWAYS_ANSWER	Start here guide: step intro | long, wraps | skipping confirmation dialogs
 SI_FURYSQUALITYOFLIFE_WAYSHRINE_TRAVEL_WITHOUT_ASKING	Start here guide: feature checkbox | ~40-45 chars, wraps | wayshrine fast travel
-SI_FURYSQUALITYOFLIFE_TALK_TO_SOMEONE_AND_GO_STRAIGHT	Start here guide: text line | long, wraps | NPC dialogs, skip greeting
-SI_FURYSQUALITYOFLIFE_CHAT_WINDOWS_OF_YOUR_OWN	Start here guide: feature checkbox | ~40-45 chars, wraps | chat windows
-SI_FURYSQUALITYOFLIFE_FURY_S_LOOT_HISTORY_WINDOW	Start here guide: feature checkbox | ~40-45 chars, wraps | loot history window (addon name)
 SI_FURYSQUALITYOFLIFE_SIDE_PANEL_BUTTONS_FOR_YOUR_ASSISTANTS	Start here guide: feature checkbox | ~40-45 chars, wraps | side panel, assistants, emotes
-SI_FURYSQUALITYOFLIFE_NOTHING_IS_TURNED_ON_YET_SO_2	Start here guide: last step description | long, wraps | no features on (Back = button name)
-SI_FURYSQUALITYOFLIFE_OPENS_QUALITY_OF_LIFE_S_MAIN_3	Start here guide: button tooltip | long, wraps | main window
 SI_FURYSQUALITYOFLIFE_OPENS_THE_SAME_SETTINGS_IN_THE	Start here guide: button tooltip | long, wraps | game settings page (LAM)
-SI_FURYSQUALITYOFLIFE_TYPE_FQOL_HELP_TO_SEE_EVERY	Start here guide: text line | long, wraps | chat commands
 SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_START	Start here guide window title | one line, ~45 chars | addon name plus Start here
 SI_FURYSQUALITYOFLIFE_HIDE_TREASURE	checkbox label in the Leads window top row, 3 labels share one row | ~20 chars | treasure antiquities
 SI_FURYSQUALITYOFLIFE_HIDE_FINISHED_LORE	checkbox label in the Leads window top row, 3 labels share one row | ~25 chars | antiquity codex
@@ -2080,7 +2047,6 @@ SI_FURYSQUALITYOFLIFE_GF_BOX	settings box name | ~30 chars | group finder window
 SI_FURYSQUALITYOFLIFE_GF_DESC	settings description | long, wraps | group finder window
 SI_FURYSQUALITYOFLIFE_GF_GUIDE_2	main window guide line | long, wraps | group finder window
 SI_FURYSQUALITYOFLIFE_GF_GUIDE_3	main window guide line | long, wraps | group finder window
-SI_FURYSQUALITYOFLIFE_GF_WALK	Start here guide switch | ~60 chars | group finder window
 SI_FURYSQUALITYOFLIFE_GF_SWITCH	settings checkbox | ~45 chars | group finder window
 SI_FURYSQUALITYOFLIFE_GF_SWITCH_TIP	settings tooltip | long, wraps | group finder window
 SI_FURYSQUALITYOFLIFE_GF_CATEGORIES_NOTE	settings description | long, wraps | group finder window
@@ -2186,55 +2152,7 @@ SI_FURYSQUALITYOFLIFE_GF_CC_NONE	Command Center tile line | one line | group fin
 SI_FURYSQUALITYOFLIFE_GF_CC_TIP	Command Center tile tooltip | long, wraps | group finder window
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_GF_REPOST	Controls > key name | ~40 chars | group finder listing tools
 SI_FURYSQUALITYOFLIFE_GF_LT_NO_TEXT	error alert | one line | group finder listing tools
-SI_FURYSQUALITYOFLIFE_WALK_NOTE_FIRST	Start here guide: warning-color line on step 1 | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_MAIN_WINDOW	Start here guide: put into other lines as <<1>> | short | the main window, with the addon name
-SI_FURYSQUALITYOFLIFE_WALK_GROUP	Start here guide: top line of a step; <<1>> = main window group names | one line | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_ALSO	Start here guide: closing line; <<1>> = main window, <<2>> = group, <<3>> = feature names | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_INTRO	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_ALL_OFF	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_SOME_ON	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_SUGGESTED	Start here guide | wraps | the word in brackets must match SI_LIBFURY_SUGGESTED of the language
-SI_FURYSQUALITYOFLIFE_WALK_TIP	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_ENDS	Start here guide: text line | wraps | first-setup guide
 SI_FURYSQUALITYOFLIFE_WALK_TRY_TIP	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_DECON_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_DECON_INTRO	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_DECON_1	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_DECON_2	Start here guide | one line | button name must match SI_FURYSQUALITYOFLIFE_SELECT_ALL
-SI_FURYSQUALITYOFLIFE_WALK_DECON_3	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_DECON_MORE	Start here guide; <<1>> = main window, <<2>> = feature names, <<3>> = box names | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_BAGS_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_BAGS_INTRO	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_FIND_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_FIND_INTRO	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_GF_HOW	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_SWITCH_FIRST	Start here guide; <<1>> = feature name, <<2>> = a chat command | wraps | Auto invite and Leads
-SI_FURYSQUALITYOFLIFE_WALK_PLEDGES	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_INGROUP_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_INGROUP_INTRO	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_RUN_TITLE	Start here guide: step title | one line | name must match SI_FURYSQUALITYOFLIFE_RUN_SUMMARY
-SI_FURYSQUALITYOFLIFE_WALK_RUN_INTRO	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_RUN_FIRST	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_LOG_MORE	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_BARS_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_BARS_INTRO	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_BARS_NEXT	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_BARS_HIDE	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_MOVE_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_MOVE_GAME	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_UPKEEP_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_UPKEEP_MORE	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_CLICKS_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_CLICKS_MORE	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_WORLD_TITLE	Start here guide: step title | one line, ~40 chars | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_WORLD_INTRO	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_FRAME_RATE	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_SURVEYS_ENGLISH	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_ON_LIST	Start here guide, last step; <<1>> of <<2>> features, <<3>> = their names | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_OFF_LIST	Start here guide, last step; <<1>> = feature names | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_DONE_MAIN	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_DONE_KEYS	Start here guide: text line | wraps | first-setup guide
-SI_FURYSQUALITYOFLIFE_WALK_DONE_LOOK	Start here guide, last step; <<1>> = Theme, Chat messages (LibFury names) | wraps | first-setup guide
 SI_FURYSQUALITYOFLIFE_ARMORY_OLD_TOOLSET	Settings > Armory style note | wraps | shown while an older Fury's Armory Toolset still runs Armory style; gold lead-in sentence
 SI_FURYSQUALITYOFLIFE_ARMORY_LOOK_RESTS	Settings > Armory style note | wraps | why the look switches are greyed out while Fury's Armory Toolset keeps a look per variation; switch names must match the settings
 SI_FURYSQUALITYOFLIFE_ARMORY_BACK	Pop-up, once | wraps, blank lines between paragraphs | Armory style settings and looks came back from Fury's Armory Toolset
@@ -2248,3 +2166,54 @@ SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_IN_THIS	Mail body, first line (goes to another 
 SI_FURYSQUALITYOFLIFE_HOUSE_MAT_RANGE	settings drop-down label | ~45 chars | House lights, the Dueling Mat furnishing
 SI_FURYSQUALITYOFLIFE_HOUSE_MAT_RANGE_TIP	hover tip | wraps | House lights, the Dueling Mat furnishing
 SI_FURYSQUALITYOFLIFE_HOUSE_MAT_ALL	drop-down choices (HOUSE_MAT_ALL, CLOSE, MID, FAR) | ~25 chars | the states the game names on a Dueling Mat
+SI_FURYSQUALITYOFLIFE_SH1_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH1_2_1	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH1_2_2	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH1_2_3	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH1_2_4	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH1_2_5	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH2_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH2_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH2_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH2_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH2_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH2_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH2_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH3_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH3_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH3_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH3_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH3_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH3_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH3_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH3_6	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH3_7	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH4_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH4_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH4_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH4_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH4_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH4_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH4_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH4_6	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH5_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH5_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH5_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH5_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH5_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH5_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH5_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH6_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH6_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH6_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH6_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH6_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH6_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH6_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH6_6	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH7_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH7_3_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH7_3_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH7_3_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH7_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences

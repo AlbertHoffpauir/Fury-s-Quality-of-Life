@@ -41,30 +41,26 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ### Configuración guiada: Empieza aquí
 
-No necesitas leer toda esta página para empezar. Empieza aquí es un recorrido corto con los interruptores reales: lo que ajustas en la guía queda ajustado de verdad.
+Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 7 pasos y lleva unos 2 minutos.
 
-- Se abre sola la primera vez que escribes `/fqol`. **Atrás**, **Siguiente** y **Saltar** están abajo.
+- Se abre sola la primera vez que escribes `/fqol`.
+- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
 - Nada se activa solo. Algunos interruptores llevan la etiqueta **(recomendado)** como buen primer intento; cada uno sigue desactivado hasta que haces clic en él.
-- Cada paso es una cosa que quieres hacer: unos pocos interruptores, un botón para probarla y una última línea que dice dónde está el resto.
-- Cada paso nombra el grupo de la ventana principal donde están sus funciones. Así la guía y la ventana principal coinciden.
+- El primer paso y el último tienen un botón para el vídeo de introducción.
+- El último paso muestra qué está activado y qué no.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título de la ventana principal, o escribe `/fqol start`.
 
-Los 12 pasos:
+Los 7 pasos:
 
-1. **Bienvenida.** Cómo funciona la guía. Si ya usas el addon, dice cuántas funciones tienes activadas.
-2. **Desmantelar equipo.** Seleccionar todo (recomendado), Refinar todo, Bloquear lo que llevo puesto (recomendado). Tres líneas numeradas muestran cómo usar Seleccionar todo.
-3. **Bolsas y botín.** Abrir todo, contenedores de bonificación, Filetear todo, ligar piezas de conjunto sin coleccionar, escribir CONFIRMAR por mí.
-4. **Encontrar un grupo.** Alerta de cola (recomendado) con un botón para probarla, mazmorras de la A a la Z (recomendado), cola del Stickerbook, ventana del buscador de grupo.
-5. **En grupo.** @nombres (recomendado), revisión de equipo con el botón **Revisar ahora**, guardar mascota y compañero, aviso de cofre, Quién inició el combate.
-6. **Después de la partida: tarjeta de puntuación.** Guardar tarjetas de puntuación de partida, con un botón para abrir la última partida, y el registro de combate en mazmorras y pruebas.
-7. **Tus propias barras y marcos.** Barras de habilidades, barras de recursos, marcos de grupo, la fila de acumulaciones de tu clase (y el contador de Crux en un Arcanista), selector de acceso rápido.
-8. **Ponlas donde quieras.** El botón **Mover mis ventanas**: arrastra todo lo que has activado y también las ventanas emergentes del juego (comprobación de estado, votaciones, barra de reanimación, panel de muerte). La guía vuelve cuando terminas.
-9. **Siempre comido y reparado.** Aviso de falta de comida (recomendado) con un botón para probarlo, comer automáticamente, kits de reparación, reparar en mercaderes, cargar armas, recordatorios de investigación y equitación.
-10. **Menos clics.** Santuario, correo vacío, salir del grupo y cerrar libros sin el cuadro extra; saltar el saludo de banqueros, mercaderes y establos.
-11. **Por el mundo.** Alerta de picada al pescar (recomendado) con un botón para probarla, el cebo correcto, Historial de botín, Panel lateral, Ventanas de chat.
-12. **Todo listo.** Una lista de lo que está activado y de lo que sigue desactivado, con los botones de la ventana principal y de los ajustes.
+1. **Te damos la bienvenida a Fury's Quality of Life**: Quality of Life es una caja de pequeñas ayudas. Cada una te ahorra un clic o una preocupación.
+2. **Bolsas ordenadas, artesanía rápida**: Menos clics al desmantelar equipo o abrir botín.
+3. **Listo para los grupos**: Ayudas para mazmorras, pruebas y el buscador de grupos.
+4. **Con comida y equipo reparado**: Nunca empieces un combate con hambre o con el equipo roto.
+5. **Menos avisos**: El juego hace muchas preguntas. Estos interruptores responden algunas por ti.
+6. **Tu propia pantalla**: Añade tus propias barras y ventanas y ponlas donde quieras.
+7. **Todo listo**: Buen trabajo. Esto es lo que has activado.
 
-La guía muestra primero los interruptores que casi todos quieren, no todos. El último paso cuenta las funciones que tienen un interruptor: 48 de 50 (Luces de la casa y Ajustes ocultos del juego no tienen). Todo lo demás está en la ventana principal (`/fqol`).
+La guía muestra primero los interruptores que casi todos quieren, no todos. Todo lo demás está en la ventana principal (`/fqol`).
 
 ### La comodidad estrella: Seleccionar todo al desmantelar
 Un botón **Seleccionar todo** junto a la ranura grande de objetos mete en la ranura, con un clic, todos los objetos de la lista que estás viendo. No toca tus objetos bloqueados, de conjunto ni investigables, y solo selecciona: sigues pulsando Desmantelar tú mismo.  

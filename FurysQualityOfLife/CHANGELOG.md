@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.02
+- New **Start here** guide: 7 steps in plain words instead of 12, about 2 minutes. Each step has one idea, the real switches with a short line under each, and a button to try things. Dots show where you are, and Skip goes to the last step. The last step shows what is on and what is off. The first and the last step have a button for the intro video. Nothing was removed: what left the guide is still in the settings.
+
 ## Addon checker (new, not on ESOUI yet)
 - New, for addon authors: Fury's Addon Checker, a second addon in the same download (folder FurysQualityOfLifeChecker, with its own version). A small Windows helper reads an addon's files and lists what to fix, with the file, the line and the reason, in three levels: Must fix, Should fix and Tidy. `/fchecker` shows that list in game. In game it can also catch the errors addons throw, record which addon and which function uses the time, time each addon's load, and note freezes and how a session ended. Copy fix list gives it all as text for you or an AI assistant.
 - Nothing in it runs until you turn it on, and what is on turns off again by itself after 7 days. With every switch off it does no work while you play. Turn it off in the game's addon list when you don't need it; Quality of Life works without it.
