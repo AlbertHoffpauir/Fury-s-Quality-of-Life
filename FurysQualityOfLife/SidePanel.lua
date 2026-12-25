@@ -390,8 +390,8 @@ local function HookEmotes()
 end
 
 -- Fly in houses: only in a house where you may move furnishings. The first ride's own picture,
--- bright while you fly. Click: a little menu beside the button with start or stop, climb (hold)
--- and sink (hold). Fly.lua does the work.
+-- bright while you fly. Click: a little menu beside the button with start or stop, climb and sink
+-- (each a toggle: click on, click off). Fly.lua does the work.
 local FLY_COLLECTIBLE = 4664
 local FLY_UP_ICON = "EsoUI/Art/Buttons/scrollbox_upArrow_up.dds"
 local FLY_DOWN_ICON = "EsoUI/Art/Buttons/scrollbox_downArrow_up.dds"
@@ -419,12 +419,14 @@ local function ClickFlyToggle()
     QOL.ToggleFly()
 end
 
--- Climb and sink work while the mouse button is down, like their keys.
-local function FlyHoldButton(index, icon, tipId, held, released)
-    local entry = MakeButton(index, function() end, function() return GetString(tipId) end, flyMenu.box)
+-- Climb and sink are toggles: a click turns one on, the next click turns it off.
+local function FlyArrowButton(index, icon, tipId, toggle)
+    local function Click()
+        toggle()
+        QOL.RefreshSidePanel()
+    end
+    local entry = MakeButton(index, Click, function() return GetString(tipId) end, flyMenu.box)
     entry.icon:SetTexture(icon)
-    entry.control:SetHandler("OnMouseDown", function() held() end)
-    entry.control:SetHandler("OnMouseUp", function() released() end)
     return entry
 end
 
@@ -438,10 +440,8 @@ local function MakeFlyMenu()
     back:SetAnchorFill(box)
     flyMenu = { box = box }
     flyMenu.toggle = MakeButton(FLY_MENU_FIRST, ClickFlyToggle, FlyToggleTip, box)
-    flyMenu.up = FlyHoldButton(FLY_MENU_FIRST + 1, FLY_UP_ICON, SI_FURYSQUALITYOFLIFE_FLY_UP_TIP,
-        QOL.FlyUpHeld, QOL.FlyUpReleased)
-    flyMenu.down = FlyHoldButton(FLY_MENU_FIRST + 2, FLY_DOWN_ICON, SI_FURYSQUALITYOFLIFE_FLY_DOWN_TIP,
-        QOL.FlyDownHeld, QOL.FlyDownReleased)
+    flyMenu.up = FlyArrowButton(FLY_MENU_FIRST + 1, FLY_UP_ICON, SI_FURYSQUALITYOFLIFE_FLY_UP_TIP, QOL.FlyUpToggle)
+    flyMenu.down = FlyArrowButton(FLY_MENU_FIRST + 2, FLY_DOWN_ICON, SI_FURYSQUALITYOFLIFE_FLY_DOWN_TIP, QOL.FlyDownToggle)
     for i, entry in ipairs({ flyMenu.toggle, flyMenu.up, flyMenu.down }) do
         entry.control:SetAnchor(LEFT, box, LEFT, PAD + (i - 1) * (SIZE + GAP), 0)
     end
@@ -458,8 +458,8 @@ local function PlaceFlyMenu()
     end
 end
 
--- Start or stop is bright while you fly; climb and sink are dim until you do. The menu goes with
--- its button (leaving the house hides both).
+-- Start or stop is bright while you fly; climb and sink are dim until you do, and the one that is
+-- on is violet. The menu goes with its button (leaving the house hides both).
 local function PaintFlyMenu()
     if not flyMenu or flyMenu.box:IsHidden() then return end
     if flyMenu.owner:IsHidden() then
@@ -469,8 +469,12 @@ local function PaintFlyMenu()
     PlaceFlyMenu()
     PaintFly(flyMenu.toggle)
     local alpha = QOL.IsFlying() and 1 or DIM
+    local T = QOL.Theme
+    local going = QOL.FlyGoing()
     flyMenu.up.control:SetAlpha(alpha)
     flyMenu.down.control:SetAlpha(alpha)
+    flyMenu.up.icon:SetColor((going == "up" and T.VIOLET or T.TEXT):UnpackRGBA())
+    flyMenu.down.icon:SetColor((going == "down" and T.VIOLET or T.TEXT):UnpackRGBA())
 end
 
 local function ClickFly(entry)

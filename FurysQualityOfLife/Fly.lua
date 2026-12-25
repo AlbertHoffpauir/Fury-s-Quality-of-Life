@@ -314,6 +314,25 @@ function QOL.FlyUpReleased() if fly then fly.up = nil end end
 function QOL.FlyDownHeld() if fly then fly.down = true end end
 function QOL.FlyDownReleased() if fly then fly.down = nil end end
 
+-- The side panel's little menu: a click turns climb or sink on, the next click turns it off.
+-- Turning one on turns the other off.
+function QOL.FlyUpToggle()
+    if not fly then return end
+    fly.up = not fly.up or nil
+    fly.down = nil
+end
+
+function QOL.FlyDownToggle()
+    if not fly then return end
+    fly.down = not fly.down or nil
+    fly.up = nil
+end
+
+function QOL.FlyGoing()
+    if not fly then return nil end
+    return (fly.up and "up") or (fly.down and "down") or nil
+end
+
 -- Safe fall: in any house, a long fall ends at the house's safe spot.
 local fall = {}
 

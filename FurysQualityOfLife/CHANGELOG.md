@@ -6,6 +6,9 @@
 - It reads code, it does not run it: a clean list is no promise that an addon works or passes a review.
 - The game sees a new addon folder only after a full restart, not after a reload.
 
+## 2026.12.24.10
+- Fly in houses: in the side panel menu, climb and sink are now toggles. Click one to turn it on, click again to turn it off. The keys still work while held.
+
 ## 2026.12.24.09
 - Fly in houses: the side panel button now opens a small menu beside it with three buttons: start or stop, climb (hold) and sink (hold). The keys and /fqol fly work as before.
 
