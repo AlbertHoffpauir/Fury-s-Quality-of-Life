@@ -39,6 +39,13 @@ local function IsDuelingMat(furnitureId)
     return DUELING_MAT_IDS[dataId] == true
 end
 
+-- Furnishings with an on and an off state that are no lights, by item id: never switched, never counted.
+local LEFT_ALONE_ITEM_IDS = { [165858] = true }   -- Coil of Satakal, a gong
+local function IsLeftAlone(furnitureId)
+    local link = GetPlacedFurnitureLink(furnitureId, LINK_STYLE_DEFAULT)
+    return LEFT_ALONE_ITEM_IDS[GetItemLinkItemId(link)] == true
+end
+
 -- Whether every state but this one has the same name, and that name.
 local function OthersShareName(names, numStates, off)
     local onName
@@ -54,7 +61,7 @@ end
 
 local function States(furnitureId)
     local numStates = GetPlacedHousingFurnitureNumObjectStates(furnitureId)
-    if numStates < 2 then return nil, nil end
+    if numStates < 2 or IsLeftAlone(furnitureId) then return nil, nil end
     local names = {}
     for state = 0, numStates - 1 do
         names[state] = zo_strlower(GetPlacedFurniturePreviewVariationDisplayName(furnitureId, state + 1))
