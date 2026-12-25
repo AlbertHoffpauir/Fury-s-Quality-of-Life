@@ -6,6 +6,13 @@
 - It reads code, it does not run it: a clean list is no promise that an addon works or passes a review.
 - The game sees a new addon folder only after a full restart, not after a reload.
 
+## 2026.12.25.01
+- House editor, new tab "Other house": copy a group of furnishings, or everything in a house, to another house. Save it with a name, go to the other house, look at the Preview and press Place it. It goes in front of you, around you the way it stood when you saved it, or on the very same spots when it is the same kind of house.
+- The furnishings come out of your bags, bank, storage chests, Furniture Vault or Collections. A list shows what you have and what is missing before anything is placed. Undo puts it all back.
+- House editor, fixed: a restore could not bring back items you had picked up since the backup, because backups did not know what those items were. New backups do. Save a new one in houses you care about; older backups still move back everything that is still placed.
+- House editor: when the game refuses to place or move something, the line at the bottom now says why, such as a full house.
+- House lights: the Coil of Satakal is a gong, not a light. It is left alone now.
+
 ## 2026.12.24.13
 - Skill bars: new switch "Lock skills on the bars". While it is on, the mouse can't drag, drop or remove skills on them. Off until you turn it on.
 

@@ -589,7 +589,7 @@ Walk on air in a house. One press puts a furnishing under your feet and keeps it
 ## House editor
 
 *Starts turned off.*  
-Moves placed furniture exactly: one item by numbers or small nudges, a group of items together, a group (or furnishings straight from your bags) laid out in a pattern (floor, wall, room, row, stairs, circle and more), your assistants and storage set up in front of you, and backups that put the house back. Works in your own houses and where you are a decorator.  
+Moves placed furniture exactly: one item by numbers or small nudges, a group of items together, a group (or furnishings straight from your bags) laid out in a pattern (floor, wall, room, row, stairs, circle and more), your assistants and storage set up in front of you, backups that put the house back, and copies of a group or a whole house to place in another house. Works in your own houses and where you are a decorator.  
 
 - How do I: the first tab lists the common jobs, each with the few steps it takes and a button that goes there.
 - Keys in the game's housing editor (Controls > Keybindings > Housing Editor > Fury's Quality of Life): Pick what I look at, Snap, Undo, open/close the window, and nudge keys.
@@ -599,6 +599,7 @@ Moves placed furniture exactly: one item by numbers or small nudges, a group of 
 - Layout: Floor, Wall, Room, Row, Stairs, Circle, Spiral, Stack, Scatter, Arc, Bridge, Cube, Pyramid, Cone, Dome, Sphere. Use the items you picked, or place a kind of furnishing straight from your bags, bank, storage chests or Furniture Vault. Which item goes where: in the order you picked them, A to Z by name (good for mundus stones), or at random.
 - Helpers: One press sets up your assistants (banker, merchant, fence, armory and the rest), storage chests and coffers and the Furniture Vault in a horseshoe around you, facing you. They stay there. Stand where you want them and look toward the middle first.
 - Backups: A backup is where every item in this house stands. One is saved by itself before each group move, layout, setup or restore (at most one every 5 minutes; the last 3 are kept). Save your own with a name to keep it for good. Restore shows what will happen first, moves items back (also ones picked up and placed again since), and can take picked-up items out of your bags; items it cannot find are skipped and listed.
+- Other house: save the group, or everything in the house, as a copy with a name. In another house, pick the copy, look at the Preview and press Place it. It goes in front of you, around you the way it stood when you saved it, or on the very same spots when it is the same kind of house. The furnishings come out of your bags, bank, storage chests, Furniture Vault or Collections; a list shows what you have and what is missing. What was placed becomes the group, and Undo puts it all back. Placing works in houses you own.
 - Small window: only the nudges, Snap and Undo, so the house stays in view.
 - Opens beside the game's housing editor (a switch in the box), from `/fhouseeditor` or `/fqol houseeditor`, a key in Controls, and a side panel button in houses you own. Undo, Redo and Stop on every tab; Undo also takes back items you moved by hand. Every move is paced one item at a time.
 

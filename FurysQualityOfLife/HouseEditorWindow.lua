@@ -1,8 +1,8 @@
--- Fury's Quality of Life - House editor window (round 2). Six tabs: How do I (what to press for the
+-- Fury's Quality of Life - House editor window (round 2). Seven tabs: How do I (what to press for the
 -- common jobs), Item (one item, exact numbers and nudges), Group (pick many, move them together),
 -- Layout (lay the group, or items straight from your bags, out in a pattern), Helpers (assistants and
--- storage in front of you) and Backups. A small window with only the nudges takes its place when you
--- want to see the house.
+-- storage in front of you), Backups and Other house (copies to place in another house). A small window
+-- with only the nudges takes its place when you want to see the house.
 
 local QOL = FurysQualityOfLife
 local HE = QOL.HE
@@ -19,7 +19,7 @@ local NAME = QOL.name .. "HouseEditor"
 local W, H = 740, 770
 local COL, BOX = 350, 150      -- Layout tab: a column's width, and where its box starts
 local PAGE_TOP = 150
-local TABS = { "how", "item", "group", "layout", "helpers", "backups" }
+local TABS = { "how", "item", "group", "layout", "helpers", "backups", "copies" }
 local ROWS = 60             -- group rows shown in the list
 local SCENES = { hud = true, hudui = true, housingEditorHud = true, housingEditorHudUI = true }
 local STEPS = { 1, 5, 10, 25, 50, 100 }       -- cm
@@ -64,9 +64,17 @@ local function Changed()
     if Fill then Fill() end
 end
 
+-- The game's reason for a refusal, as the end of a status line.
+local function RefusedWhy()
+    local why = HE.Refusal()
+    return why and (" " .. why) or ""
+end
+
 local function Done(moved, failed, missing)
     local text = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_DONE), moved)
-    if failed > 0 then text = text .. "  " .. zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_FAILED), failed) end
+    if failed > 0 then
+        text = text .. "  " .. zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_FAILED), failed) .. RefusedWhy()
+    end
     if missing > 0 then text = text .. "  " .. zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_GONE), missing) end
     Say(text)
     Changed()
@@ -923,6 +931,212 @@ local function MakeBackupsTab(tab)
     tab.Fill = FillBackups
 end
 
+-- Other house tab: save the group or the whole house as a copy, place a copy in any house
+local function HouseName(houseId)
+    return zo_strformat(SI_COLLECTIBLE_NAME_FORMATTER, GetCollectibleName(GetCollectibleIdForHouse(houseId)))
+end
+
+local function CopyText(entry)
+    return zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_BACKUP_LINE), entry.name, HouseName(entry.house), entry.n)
+end
+
+-- "The same spots" is only a choice in the kind of house the copy comes from.
+local function CopyWhereChoices(entry)
+    local list = { { id = "front", label = G(SI_FURYSQUALITYOFLIFE_HE_PLACE_FRONT) },
+        { id = "me", label = G(SI_FURYSQUALITYOFLIFE_HE_COPY_AROUND) } }
+    if entry and entry.house == GetCurrentZoneHouseId() then
+        list[3] = { id = "same", label = G(SI_FURYSQUALITYOFLIFE_HE_COPY_SAME) }
+    end
+    return list
+end
+
+-- The rings on the floor are a promise: while they show, the copy goes exactly there.
+local function CopySpots()
+    local tab = win.tabs.copies
+    if tab.spots and HE.Marks.HasPreview() then return tab.spots end
+    return HE.CopySpots(tab.pick, tab.where)
+end
+
+local function ShowCopyPreview()
+    local tab = win.tabs.copies
+    tab.spots = HE.CopySpots(tab.pick, tab.where)
+    HE.Marks.Preview(tab.spots)
+    Status(G(SI_FURYSQUALITYOFLIFE_HE_PREVIEW_ON))
+end
+
+-- What the picked copy needs, one line per kind, the missing ones first and in color.
+local function NeedsText(plan)
+    local lines = {}
+    for i = 1, math.min(#plan.needs, ROWS) do
+        local kind = plan.needs[i]
+        local line = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_COPY_NEED), kind.name, math.min(kind.have, kind.need), kind.need)
+        lines[i] = kind.have < kind.need and QOL.Theme.WARN:Colorize(line) or line
+    end
+    if #plan.needs > ROWS then
+        lines[#lines + 1] = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_AND_MORE), #plan.needs - ROWS)
+    end
+    return table.concat(lines, "\n")
+end
+
+local FillCopies
+
+local function PickCopy(entry)
+    win.tabs.copies.pick = entry
+    HE.Marks.Preview(nil)
+    FillCopies()
+end
+
+FillCopies = function()
+    local T = QOL.Theme
+    local tab = win.tabs.copies
+    local copies, choices, picked = HE.Copies(), {}, nil
+    for i, entry in ipairs(copies) do
+        choices[i] = { id = i, label = CopyText(entry) }
+        if entry == tab.pick then picked = i end
+    end
+    if not picked and #copies > 0 then picked = 1 end
+    tab.pick = copies[picked]
+    if #choices == 0 then choices[1] = { id = 0, label = G(SI_FURYSQUALITYOFLIFE_HE_COPY_NONE) } end
+    T.SetDrop(tab.what, { prefix = G(SI_FURYSQUALITYOFLIFE_HE_COPY_WHAT) .. " ",
+        choices = { { id = "group", label = G(SI_FURYSQUALITYOFLIFE_HE_MOVES_GROUP) },
+            { id = "house", label = G(SI_FURYSQUALITYOFLIFE_HE_COPY_HOUSE) } },
+        value = tab.source, tip = G(SI_FURYSQUALITYOFLIFE_HE_COPY_WHAT_TIP),
+        onPick = function(v) tab.source = v; FillCopies() end })
+    T.SetDrop(tab.drop, { choices = choices, value = picked or 0, tip = G(SI_FURYSQUALITYOFLIFE_HE_COPY_PICK_TIP),
+        onPick = function(v) PickCopy(copies[v]) end })
+    local places = CopyWhereChoices(tab.pick)
+    tab.where = Choice(places, tab.where).id
+    T.SetDrop(tab.place, { prefix = G(SI_FURYSQUALITYOFLIFE_HE_PLACE) .. ": ", choices = places, value = tab.where,
+        tip = G(SI_FURYSQUALITYOFLIFE_HE_COPY_WHERE_TIP),
+        onPick = function(v)
+            tab.where = v
+            if HE.Marks.HasPreview() then ShowCopyPreview() end
+            FillCopies()
+        end })
+    if not tab.pick then
+        tab.count:SetText("")
+        tab.list:SetText("")
+        return
+    end
+    if bagsStale or not tab.stock then
+        local _, stock = HE.BagKinds()
+        tab.stock, bagsStale = stock, false
+    end
+    local plan = HE.CopyPlan(CopySpots(), tab.stock)
+    tab.count:SetText(zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_COPY_READY), #plan.moves, tab.pick.n))
+    tab.list:SetText(NeedsText(plan))
+end
+
+local function SaveCopy()
+    local tab = win.tabs.copies
+    local list = HE.group
+    if tab.source == "house" then list = HE.AllPlaced() else HE.Clean() end
+    if #list == 0 then
+        Status(G(tab.source == "house" and SI_FURYSQUALITYOFLIFE_HE_COPY_EMPTY or SI_FURYSQUALITYOFLIFE_HE_NO_GROUP))
+        return
+    end
+    local name = zo_strtrim(tab.name:GetText())
+    if name == "" then name = QOL.Theme.DateTime(GetTimeStamp()) end
+    local entry = HE.SaveCopy(name, list)
+    tab.name:SetText("")
+    PickCopy(entry)
+    Status(zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_COPY_SAVED), entry.n))
+end
+
+-- What was placed is the group now, so the whole copy can be nudged or turned together.
+local function CopyDone(moves)
+    return function(_, failed)
+        HE.group = {}
+        for _, m in ipairs(moves) do
+            if HE.Placed(m.newId) then HE.group[#HE.group + 1] = m.newId end
+        end
+        local text = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_COPY_DONE), #HE.group, #moves)
+        if failed > 0 then text = text .. RefusedWhy() end
+        Say(text)
+        Changed()
+    end
+end
+
+local function PlaceCopy()
+    local tab = win.tabs.copies
+    if not tab.pick then
+        Status(G(SI_FURYSQUALITYOFLIFE_HE_COPY_NONE))
+        return
+    end
+    if not IsOwnerOfCurrentHouse() then
+        Status(G(SI_FURYSQUALITYOFLIFE_HE_COPY_OWNER))
+        return
+    end
+    local _, stock = HE.BagKinds()
+    local plan = HE.CopyPlan(CopySpots(), stock)
+    if #plan.moves == 0 then
+        Status(G(SI_FURYSQUALITYOFLIFE_HE_COPY_NOTHING))
+        return
+    end
+    local lines = { zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_COPY_ASK), CopyText(tab.pick)), "",
+        zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_COPY_COME), #plan.moves) }
+    if #plan.moves < tab.pick.n then
+        lines[#lines + 1] = zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_COPY_SKIPPED), tab.pick.n - #plan.moves)
+    end
+    QOL.Theme.Confirm(G(SI_FURYSQUALITYOFLIFE_HE_COPY_PLACE), table.concat(lines, "\n"),
+        G(SI_FURYSQUALITYOFLIFE_HE_COPY_PLACE), function() Start(plan.moves, true, CopyDone(plan.moves)) end)
+end
+
+local function ToggleCopyPreview()
+    if HE.Marks.HasPreview() then
+        HE.Marks.Preview(nil)
+        Status("")
+    elseif win.tabs.copies.pick then
+        ShowCopyPreview()
+    else
+        Status(G(SI_FURYSQUALITYOFLIFE_HE_COPY_NONE))
+    end
+end
+
+local function DeleteCopy()
+    local entry = win.tabs.copies.pick
+    if not entry then return end
+    QOL.Theme.Confirm(G(SI_FURYSQUALITYOFLIFE_HE_DELETE),
+        zo_strformat(G(SI_FURYSQUALITYOFLIFE_HE_COPY_DELETE_ASK), CopyText(entry)), G(SI_FURYSQUALITYOFLIFE_HE_DELETE), function()
+            HE.DeleteCopy(entry)
+            PickCopy(nil)
+        end)
+end
+
+local function MakeCopiesTab(tab)
+    local T = QOL.Theme
+    local p = tab.control
+    tab.source, tab.where = "group", "front"
+    local intro = Label(NAME .. "CopIntro", p, T.FONT_BODY, T.SUB, G(SI_FURYSQUALITYOFLIFE_HE_COPY_INTRO))
+    intro:SetAnchor(TOPLEFT, p, TOPLEFT, 0, 0)
+    intro:SetAnchor(TOPRIGHT, p, TOPRIGHT, 0, 0)
+    tab.what = T.DropDown(NAME .. "CopWhat", p)
+    tab.name = Num(NAME .. "CopName", p, 220, G(SI_FURYSQUALITYOFLIFE_HE_COPY_NAME_TIP))
+    tab.name:SetMaxInputChars(30)
+    Row(p, 0, 116, tab.what, tab.name)
+    local save = Btn(NAME .. "CopSave", p, G(SI_FURYSQUALITYOFLIFE_HE_COPY_SAVE), G(SI_FURYSQUALITYOFLIFE_HE_COPY_SAVE_TIP), SaveCopy)
+    Row(p, 0, 152, save)
+    tab.drop = T.DropDown(NAME .. "CopDrop", p)
+    Row(p, 0, 204, tab.drop)
+    tab.place = T.DropDown(NAME .. "CopWhere", p)
+    Row(p, 0, 240, tab.place)
+    local go = Btn(NAME .. "CopPlace", p, G(SI_FURYSQUALITYOFLIFE_HE_COPY_PLACE), G(SI_FURYSQUALITYOFLIFE_HE_COPY_PLACE_TIP), PlaceCopy)
+    local preview = Btn(NAME .. "CopPreview", p, G(SI_FURYSQUALITYOFLIFE_HE_PREVIEW), G(SI_FURYSQUALITYOFLIFE_HE_COPY_PREVIEW_TIP),
+        ToggleCopyPreview)
+    local delete = Btn(NAME .. "CopDelete", p, G(SI_FURYSQUALITYOFLIFE_HE_DELETE), G(SI_FURYSQUALITYOFLIFE_HE_COPY_DELETE_TIP), DeleteCopy)
+    Row(p, 0, 276, go, preview, delete)
+    tab.count = Label(NAME .. "CopCount", p, T.FONT_BOLD, T.TEXT)
+    tab.count:SetAnchor(TOPLEFT, p, TOPLEFT, 0, 322)
+    local scroll = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "CopScroll", p, "ZO_ScrollContainer")
+    scroll:SetAnchor(TOPLEFT, p, TOPLEFT, 0, 350)
+    scroll:SetAnchor(BOTTOMRIGHT, p, BOTTOMRIGHT, 0, 0)
+    local child = scroll:GetNamedChild("ScrollChild")
+    tab.list = Label(NAME .. "CopList", child, T.FONT_SMALL, T.SUB)
+    tab.list:SetAnchor(TOPLEFT, child, TOPLEFT, 4, 0)
+    tab.list:SetWidth(W - 80)
+    tab.Fill = FillCopies
+end
+
 -- The window
 -- How do I tab: the common jobs, each with the few steps it takes and a button that goes there
 local HOW = {
@@ -931,6 +1145,7 @@ local HOW = {
     { "layout", SI_FURYSQUALITYOFLIFE_HE_HOW_LAYOUT, SI_FURYSQUALITYOFLIFE_HE_HOW_LAYOUT_TEXT },
     { "helpers", SI_FURYSQUALITYOFLIFE_HE_HOW_HELPERS, SI_FURYSQUALITYOFLIFE_HE_HOW_HELPERS_TEXT },
     { "backups", SI_FURYSQUALITYOFLIFE_HE_HOW_BACKUPS, SI_FURYSQUALITYOFLIFE_HE_HOW_BACKUPS_TEXT },
+    { "copies", SI_FURYSQUALITYOFLIFE_HE_HOW_COPIES, SI_FURYSQUALITYOFLIFE_HE_HOW_COPIES_TEXT },
     { "strip", SI_FURYSQUALITYOFLIFE_HE_HOW_SMALL, SI_FURYSQUALITYOFLIFE_HE_HOW_SMALL_TEXT },
 }
 
@@ -938,7 +1153,7 @@ local function MakeHowTab(tab)
     local T = QOL.Theme
     local p = tab.control
     for i, how in ipairs(HOW) do
-        local y = (i - 1) * 78
+        local y = (i - 1) * 70
         local button = Btn(NAME .. "How" .. i, p, G(how[2]), G(SI_FURYSQUALITYOFLIFE_HE_HOW_TIP), function()
             if how[1] == "strip" then SetStrip(true) else ShowTab(how[1]) end
         end)
@@ -957,15 +1172,17 @@ local TAB_NAMES = {
     how = SI_FURYSQUALITYOFLIFE_HE_TAB_HOW,
     item = SI_FURYSQUALITYOFLIFE_HE_TAB_ITEM, group = SI_FURYSQUALITYOFLIFE_HE_TAB_GROUP, layout = SI_FURYSQUALITYOFLIFE_HE_TAB_LAYOUT,
     helpers = SI_FURYSQUALITYOFLIFE_HE_TAB_HELPERS, backups = SI_FURYSQUALITYOFLIFE_HE_TAB_BACKUPS,
+    copies = SI_FURYSQUALITYOFLIFE_HE_TAB_COPIES,
 }
 local ABOUT = {
     how = SI_FURYSQUALITYOFLIFE_HE_ABOUT_HOW,
     item = SI_FURYSQUALITYOFLIFE_HE_ABOUT_ITEM, group = SI_FURYSQUALITYOFLIFE_HE_ABOUT_GROUP,
         layout = SI_FURYSQUALITYOFLIFE_HE_ABOUT_LAYOUT,
     helpers = SI_FURYSQUALITYOFLIFE_HE_ABOUT_HELPERS, backups = SI_FURYSQUALITYOFLIFE_HE_ABOUT_BACKUPS,
+    copies = SI_FURYSQUALITYOFLIFE_HE_ABOUT_COPIES,
 }
 local MAKERS = { how = MakeHowTab, item = MakeItemTab, group = MakeGroupTab, layout = MakeLayoutTab, helpers = MakeHelpersTab,
-    backups = MakeBackupsTab }
+    backups = MakeBackupsTab, copies = MakeCopiesTab }
 
 Fill = function()
     if not win or win.top:IsHidden() then return end
@@ -985,8 +1202,8 @@ Paint = function()
 end
 
 ShowTab = function(key)
-    if win.current == "layout" and key ~= "layout" then HE.Marks.Preview(nil) end
-    if key == "layout" then bagsStale = true end
+    if win.current and key ~= win.current then HE.Marks.Preview(nil) end
+    if key == "layout" or key == "copies" then bagsStale = true end
     win.current = key
     S().heTab = key
     win.about:SetText(G(ABOUT[key]))
@@ -1069,10 +1286,11 @@ local function Make()
     bar:SetAnchor(TOPRIGHT, top, TOPRIGHT, -20, 58)
     bar:SetHeight(32)
     local last
+    local textWidth = 0
     for _, key in ipairs(TABS) do
         local button = T.Tab(NAME .. "Tab" .. key, bar, { OnClicked = function() ShowTab(key) end })
         button:SetText(G(TAB_NAMES[key]))
-        button:SetDimensions(button:GetLabelControl():GetTextWidth() + 28, 32)
+        textWidth = textWidth + button:GetLabelControl():GetTextWidth()
         if last then
             button:SetAnchor(LEFT, last, RIGHT, 4, 0)
         else
@@ -1083,6 +1301,12 @@ local function Make()
         control:SetAnchor(TOPLEFT, top, TOPLEFT, 20, PAGE_TOP)
         control:SetAnchor(BOTTOMRIGHT, top, BOTTOMRIGHT, -20, -92)
         win.tabs[key] = { button = button, control = control }
+    end
+    -- the room around each name shrinks when long names would push the last tab out of the window
+    local pad = math.min(28, zo_floor((W - 40 - 4 * (#TABS - 1) - textWidth) / #TABS))
+    for _, key in ipairs(TABS) do
+        local button = win.tabs[key].button
+        button:SetDimensions(button:GetLabelControl():GetTextWidth() + pad, 32)
     end
     T.TabLine(NAME .. "TabLine", bar)
     -- one plain sentence about the tab you are on

@@ -839,6 +839,9 @@ Game facts used:
   HousingEditorRequestCollectiblePlacement(collectibleId, x, y, z, pitch, yaw, roll)
   HousingEditorRequestRemoveFurniture(id) puts an item away
   EVENT_HOUSING_FURNITURE_MOVED / _PLACED / _REMOVED tell when the game has done it
+  GetPlacedFurnitureLink(id, style) -> item link, collectible link; the one that does not apply is ""
+  GetCollectibleIdFromFurnitureId(id) is only right for a collectible: for an item it gives the low
+  half of the furniture id (seen in a real saved backup: 384 of 408 items)
 Yaw turns around the up axis: a spot (x, z) turned by a becomes
 (x cos a + z sin a, -x sin a + z cos a), and an item turned with it gets yaw + a. Your view
 heading h looks toward (-sin h, -cos h); your right is (cos h, -sin h).
@@ -873,6 +876,17 @@ Returns { moves, back, again, fromBags, lost, lostNames }:
   come out of your bags, bank or chests; lost = items found nowhere (lostNames says which).
 ```
 
+Above `function HE.SaveCopy(name, list)`:
+
+```text
+Copies (sv.heCopies, one list for every house): packed like a backup, plus four numbers per item
+for the preview: the middle and bottom of its box seen from its own spot, and its widest side.
+mid = the middle and lowest bottom of the copy, reach = its farthest item, me + heading = where you
+stood and looked at saving. Placing turns the whole copy by how much your view differs from then.
+Only the owner may place (decorators only move what is there). A furniture limit or a missing
+permission is not asked for again; HE.Refusal() gives the game's words for the first refusal.
+```
+
 ## HouseEditorMarks.lua
 
 Above `local QOL = FurysQualityOfLife`:
@@ -897,9 +911,9 @@ Above `local QOL = FurysQualityOfLife`:
 
 ```text
 Fury's Quality of Life - House editor window (round 2)
-Six tabs: How do I (what to press for the common jobs), Item (one item, exact numbers and
+Seven tabs: How do I (what to press for the common jobs), Item (one item, exact numbers and
 nudges), Group (pick many, move them together), Layout (lay the group, or items straight from
-your bags, out in a pattern), Helpers (assistants and storage in front of you) and Backups.
+your bags, out in a pattern), Helpers (assistants and storage in front of you), Backups and Other house (copies).
 A small window with only the nudges takes its place when you want to see the house.
 Works in any house where you may edit furniture. It opens beside the game's housing editor
 (when that choice is on), from its key, /fhouseeditor, and the side panel button in houses you

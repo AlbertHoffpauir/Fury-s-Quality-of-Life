@@ -575,13 +575,14 @@ Activa primero su interruptor (ventana principal > Pistas). Hasta entonces, `/fq
 ## Editor de casa
 
 *Empieza desactivado.*  
-Mueve el mobiliario colocado con precisión: un objeto con números o pequeños pasos, un grupo de objetos a la vez, un grupo dispuesto en un patrón (suelo, pared, habitación, fila, escalera, círculo y más), tus asistentes y almacenes colocados delante de ti, y copias de seguridad de dónde está todo. Funciona en tus casas y donde eres decorador.  
+Mueve el mobiliario colocado con precisión: un objeto con números o pequeños pasos, un grupo de objetos a la vez, un grupo dispuesto en un patrón (suelo, pared, habitación, fila, escalera, círculo y más), tus asistentes y almacenes colocados delante de ti, copias de seguridad de dónde está todo, y duplicados de un grupo o una casa entera para otra casa. Funciona en tus casas y donde eres decorador.  
 
 - Objeto: Elige el objeto que miras en el editor de vivienda, o el que sostienes. Dónde está el objeto, en cm. Y es la altura. Escribe un número y pulsa Aplicar.
 - Grupo: Añade cada copia colocada del objeto que miras, como todos los paneles de pared iguales. Añade cada objeto colocado cuyo nombre contiene las palabras de la casilla, como mundus.
 - Patrón: Suelo, Pared, Habitación, Fila, Escalera, Círculo, Espiral, Pila, Dispersar, Arco, Puente, Cubo, Pirámide, Cono, Cúpula, Esfera. Qué objeto va dónde: en el orden en que los elegiste, de la A a la Z por nombre (bueno para piedras de mundus), o al azar.
 - Asistentes: Una pulsación coloca tus asistentes (banquero, mercader, perista, armería y los demás), cofres y arcones de almacenaje y la cámara del mobiliario en herradura a tu alrededor, mirándote. Se quedan ahí. Ponte primero donde los quieras y mira hacia el centro.
 - Copias: Una copia guarda dónde está cada objeto de esta casa. Se guarda una sola antes de cada movimiento de grupo, patrón, colocación o restauración (como mucho una cada 5 minutos; se guardan las 3 últimas). Guarda las tuyas con nombre para conservarlas siempre.
+- Otra casa: Guarda el grupo, o todo lo que hay en esta casa, como duplicado con un nombre. Luego ve a otra casa, elige aquí el duplicado y pulsa Colocar. Un duplicado recuerda dónde está cada cosa, no las cosas en sí: esas salen de tus bolsas, el banco, los cofres, la cámara de mobiliario o tus colecciones.
 - Abre la ventana del editor de casa junto al editor de vivienda del juego, y la cierra al salir de él. Abre la ventana del editor de casa. También /fhouseeditor, y una tecla en Controles.
 - Nuevo en 2026.12.23.01: la pestaña Cómo se hace, teclas dentro del editor de vivienda (Elegir, Pegar, Deshacer, ajustes), anillos y números en los objetos elegidos, vista previa de los patrones, patrones directamente desde tus bolsas, Alinear / Espaciar por igual / Voltear / Traer hasta mí, una ventana pequeña y copias que vuelven a colocar los objetos recogidos.
 

@@ -575,13 +575,14 @@ Schalte zuerst den Schalter ein (Hauptfenster > Hinweise). Bis dahin sagt `/fqol
 ## Haus-Editor
 
 *Startet ausgeschaltet.*  
-Verschiebt platzierte Einrichtung genau: einen Gegenstand per Zahlen oder kleinen Schritten, eine Gruppe von Gegenständen gemeinsam, eine Gruppe in einem Muster (Boden, Wand, Raum, Reihe, Treppe, Kreis und mehr), deine Assistenten und Lager vor dir aufgestellt, und Sicherungen davon, wo alles steht. Funktioniert in deinen eigenen Häusern und dort, wo du Dekorateur bist.  
+Verschiebt platzierte Einrichtung genau: einen Gegenstand per Zahlen oder kleinen Schritten, eine Gruppe von Gegenständen gemeinsam, eine Gruppe in einem Muster (Boden, Wand, Raum, Reihe, Treppe, Kreis und mehr), deine Assistenten und Lager vor dir aufgestellt, Sicherungen davon, wo alles steht, und Kopien einer Gruppe oder eines ganzen Hauses für ein anderes Haus. Funktioniert in deinen eigenen Häusern und dort, wo du Dekorateur bist.  
 
 - Gegenstand: Wählt den Gegenstand, den du im Wohnungseditor ansiehst, oder den, den du hältst. Wo der Gegenstand steht, in cm. Y ist die Höhe. Gib eine Zahl ein und drücke Übernehmen.
 - Gruppe: Fügt jede platzierte Kopie des Gegenstands hinzu, den du ansiehst, etwa alle gleichen Wandteile. Fügt jeden platzierten Gegenstand hinzu, dessen Name die Wörter im Feld enthält, etwa Mundus.
 - Muster: Boden, Wand, Raum, Reihe, Treppe, Kreis, Spirale, Stapel, Verstreuen, Bogen, Brücke, Würfel, Pyramide, Kegel, Kuppel, Kugel. Welcher Gegenstand wohin kommt: in der Reihenfolge, in der du sie gewählt hast, von A bis Z nach Name (gut für Mundussteine) oder zufällig.
 - Helfer: Ein Druck stellt deine Assistenten (Bankier, Händler, Hehler, Waffenkammer und die übrigen), Lagertruhen und -kisten und das Einrichtungsgewölbe in einem Hufeisen um dich auf, zu dir gerichtet. Sie bleiben dort. Stell dich vorher dorthin, wo du sie willst, und schau zur Mitte.
 - Sicherungen: Eine Sicherung hält fest, wo jeder Gegenstand in diesem Haus steht. Vor jeder Gruppenverschiebung, jedem Muster, Aufstellen oder Wiederherstellen wird von selbst eine gespeichert (höchstens eine alle 5 Minuten; die letzten 3 bleiben). Speichere eigene mit Namen, um sie dauerhaft zu behalten.
+- Anderes Haus: Speichere die Gruppe oder alles in diesem Haus als Kopie mit einem Namen. Geh dann in ein anderes Haus, wähle die Kopie hier und drücke Platzieren. Eine Kopie merkt sich, wo alles steht, nicht die Gegenstände selbst: Die kommen aus deinen Taschen, der Bank, Lagertruhen, der Einrichtungskammer oder deinen Sammlungen.
 - Öffnet das Haus-Editor-Fenster neben dem Wohnungseditor des Spiels und schließt es wieder, wenn du den Wohnungseditor verlässt. Öffnet das Haus-Editor-Fenster. Auch /fhouseeditor und eine Taste unter Steuerung.
 - Neu in 2026.12.23.01: der Reiter Wie geht das, Tasten im Wohnungseditor (Wählen, Andocken, Rückgängig, Schieben), Ringe und Nummern an gewählten Gegenständen, eine Vorschau für Muster, Muster direkt aus deinen Taschen, Ausrichten / Gleichmäßig verteilen / Spiegeln / Zu mir holen, ein kleines Fenster und Sicherungen, die aufgehobene Gegenstände neu platzieren.
 
