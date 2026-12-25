@@ -1,8 +1,8 @@
-# Fury's Addon Checker as one .exe (test)
+# Fury's Addon Checker: the Windows program
 
-A test build, not a release. The released helper is the script version in [AddonChecker](../AddonChecker).
-Same window, same rules, same results: both are built from `AddonChecker/FurysAddonCheckerEngine.cs` and
-`AddonChecker/rules.json`.
+The source of `FurysAddonChecker.exe`. How to get it and use it: [AddonChecker](../AddonChecker/README.md).
+The checks and the rules are the ones in that folder, `FurysAddonCheckerEngine.cs` and `rules.json`, so the
+program and the script version always find the same things.
 
 - It only reads addon files, never changes them and never runs them.
 - It never goes online and starts no program out of sight.
@@ -15,4 +15,5 @@ Build it yourself with the .NET SDK 8 or newer, on any system:
     cd AddonCheckerExe
     dotnet build -c Release -o out
 
-The files in `test-download/` were built this way. The signed ones carry a signature on top of the same program.
+Building the same source again gives the same program, byte for byte (with the same SDK version; the released
+one was built with SDK 8.0.134).

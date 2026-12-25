@@ -347,7 +347,7 @@
   "LOGIN_NOTE": "只要还有项目开着，登录时会有一个小弹窗提醒。",
   "GUIDE_INTRO": "插件检查器会读取插件的文件，列出需要修复的地方，并附上文件、行号和原因。在游戏中它还能记录插件抛出的错误。它面向插件作者，也适合借助 AI 助手写代码的人。",
   "GUIDE_GET_TITLE": "1. Windows 辅助程序",
-  "GUIDE_GET_1": "游戏本身无法读取文件，所以由一个小的 Windows 辅助程序来读取。用窗口里的按钮从 GitHub 获取它，解压到 AddOns 文件夹之外，然后启动 Fury's Addon Checker.cmd。",
+  "GUIDE_GET_1": "游戏本身无法读取文件，所以由一个小的 Windows 辅助程序来读取。用窗口里的按钮从 GitHub 获取它，保存到 AddOns 文件夹之外，然后启动 FurysAddonChecker.exe。",
   "GUIDE_GET_2": "在辅助程序中选择你的 AddOns 文件夹，勾选要检查的插件，然后按 Check。它只读取文件，并在本插件的文件夹中写入一个结果文件。",
   "GUIDE_READ_TITLE": "2. 游戏中的结果",
   "GUIDE_READ_1": "按“读取新结果”：界面会重新加载，列表显示每个问题，先是必须修复，然后是建议修复和整理。",

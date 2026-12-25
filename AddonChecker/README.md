@@ -8,18 +8,18 @@ It is part of Fury's Quality of Life, and works on its own too: it needs neither
 
 **AI disclosure:** This helper's code was written with the assistance of AI, working from my designs and direction. I test every release before it goes up, and I maintain it. Please report problems in the Quality of Life comments on ESOUI or here on GitHub.
 
-Version 1.0.7, a public test version. Rules 1.0.1, for game version 101051.
+Version 1.1.0, a public test version. Rules 1.0.1, for game version 101051.
 
 ## Get it
 
-1. Download [FurysAddonChecker.zip](https://github.com/AlbertHoffpauir/fury-s-quality-of-life/raw/main/downloads/FurysAddonChecker.zip).
-2. Windows marks files that come from the internet, and may then refuse to run them. Before you unzip: right-click the zip, pick **Properties**, tick **Unblock** at the bottom, and press **OK**. If there is no Unblock box, there is nothing to do.
-3. Unzip it anywhere outside your AddOns folder: the Desktop, Documents or a tools folder. An addon manager may remove anything it finds inside AddOns. You get a folder named FurysAddonChecker.
-4. Double-click **Fury's Addon Checker.cmd**. If a blue box says "Windows protected your PC", click **More info**, then **Run anyway**. The checker's window opens on its own; no black window stays open.
+1. Download [FurysAddonChecker.exe](https://github.com/AlbertHoffpauir/fury-s-quality-of-life/raw/main/downloads/FurysAddonChecker.exe). It is one file; there is nothing to unzip or install.
+2. The file is new, so your browser may say it "isn't commonly downloaded". That is not a virus warning. In Edge, click the **...** next to it and pick **Keep**. If it does say a virus was detected, leave the file alone and please report it.
+3. Put it anywhere outside your AddOns folder: the Desktop, Documents or a tools folder. An addon manager may remove anything it finds inside AddOns.
+4. Double-click it. If a blue box says "Windows protected your PC", click **More info**, then **Run anyway**.
 
-It needs Windows 10 or 11, and nothing else: it runs in Windows PowerShell, which comes with Windows. The first start takes a few seconds while it builds its checks for your PC; later starts are quick.
+It needs Windows 10 or 11, and nothing else: it uses the .NET Framework that comes with Windows.
 
-The .cmd and .ps1 files are plain text you can read in Notepad. The checks themselves are in FurysAddonCheckerEngine.cs (C#, also plain text), which Windows builds once into %LOCALAPPDATA%\Fury's Addon Checker so that big addons take seconds, not minutes.
+You don't have to take the .exe on trust. All of its source code is here: the window in [AddonCheckerExe](../AddonCheckerExe), the checks and the rules in this folder. The page in AddonCheckerExe says how to build the same program yourself. The checks also run as a plain PowerShell script, without the .exe: see [The command line](#the-command-line).
 
 ## Using it
 
@@ -150,7 +150,7 @@ The command line can use another file with `-Rules`, and both use the file named
 
 ## The command line
 
-The same checks without the window, also in PowerShell 7 on Linux and Mac:
+The same checks without the window, as a script you can read, also in PowerShell 7 on Linux and Mac. Get this repository with **Code > Download ZIP** on its first page; the script is in its AddonChecker folder.
 
 ```
 powershell -ExecutionPolicy Bypass -File FurysAddonChecker.ps1 -Path "C:\Users\you\Documents\Elder Scrolls Online\live\AddOns\MyFirstAddon"
@@ -175,7 +175,7 @@ Exit code: 0 when there is nothing to fix first, 1 when there is at least one Mu
 ## Files it reads and writes
 
 - It reads the files of the addons you tick, and nothing else of them. It never changes an addon's files and never runs them.
-- Its own folder, %LOCALAPPDATA%\Fury's Addon Checker: settings.json (your choices), log.txt (the lines from the box at the bottom), and the checks built for your PC (Checks-*.dll; safe to delete).
+- Its own folder, %LOCALAPPDATA%\Fury's Addon Checker: settings.json (your choices), and log.txt (the lines from the box at the bottom). The script version also keeps the checks it builds for your PC there (Checks-*.dll; safe to delete).
 - The results for the game: AddOns\FurysQualityOfLifeChecker\Data\Results.lua, only when that addon is installed. An addon manager's update of Quality of Life empties it; press Check again.
 - A fix list, where you save one.
 - It never goes online. Newer rules come with a newer helper: a new download from this page.
@@ -187,7 +187,7 @@ The window takes the look of Fury's addons, and their ESO theme when you picked 
 A problem is shown in a message and written in the box at the bottom of the window, and in log.txt. To send a report, run
 
 ```
-"Fury's Addon Checker.cmd" -SelfTest "%USERPROFILE%\Desktop\Checker-test"
+FurysAddonChecker.exe -SelfTest "%USERPROFILE%\Desktop\Checker-test"
 ```
 
 It opens the window, checks the ticked addons (or the first one), saves a log, the fix list and a picture of the window into that folder, and closes. It writes nothing for the game and changes no setting.

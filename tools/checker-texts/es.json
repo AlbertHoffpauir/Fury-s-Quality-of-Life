@@ -347,7 +347,7 @@
   "LOGIN_NOTE": "Mientras algo siga activado, una pequeña ventana al iniciar sesión lo avisa.",
   "GUIDE_INTRO": "El comprobador de addons lee los archivos de un addon y lista lo que hay que corregir, con el archivo, la línea y el motivo. En el juego también puede recoger los errores que dan los addons. Es para autores de addons, también para quienes escriben su código con un asistente de IA.",
   "GUIDE_GET_TITLE": "1. La herramienta de Windows",
-  "GUIDE_GET_1": "El juego no puede leer archivos por sí mismo, así que una pequeña herramienta de Windows hace la lectura. Descárgala de GitHub con el botón de la ventana, descomprímela fuera de tu carpeta AddOns y abre Fury's Addon Checker.cmd.",
+  "GUIDE_GET_1": "El juego no puede leer archivos por sí mismo, así que una pequeña herramienta de Windows hace la lectura. Descárgala de GitHub con el botón de la ventana, guárdala fuera de tu carpeta AddOns y abre FurysAddonChecker.exe.",
   "GUIDE_GET_2": "En la herramienta, elige tu carpeta AddOns, marca los addons que quieras revisar y pulsa Check. Solo lee archivos, y escribe un único archivo de resultados en la carpeta de este addon.",
   "GUIDE_READ_TITLE": "2. Los resultados en el juego",
   "GUIDE_READ_1": "Pulsa Leer resultados nuevos: la interfaz se recarga y la lista muestra cada hallazgo, primero Obligatorio, luego Recomendado y Limpieza.",

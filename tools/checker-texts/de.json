@@ -347,7 +347,7 @@
   "LOGIN_NOTE": "Solange noch etwas an ist, sagt ein kleines Pop-up beim Einloggen Bescheid.",
   "GUIDE_INTRO": "Der Addon-Checker liest die Dateien eines Addons und listet auf, was zu beheben ist, mit Datei, Zeile und Grund. Im Spiel kann er auch die Fehler fangen, die Addons werfen. Er ist für Addon-Autoren, auch für die, die ihren Code mit einem KI-Assistenten schreiben.",
   "GUIDE_GET_TITLE": "1. Der Windows-Helfer",
-  "GUIDE_GET_1": "Das Spiel kann selbst keine Dateien lesen, darum liest sie ein kleiner Windows-Helfer. Hol ihn mit dem Knopf im Fenster von GitHub, entpacke ihn außerhalb deines AddOns-Ordners und starte Fury's Addon Checker.cmd.",
+  "GUIDE_GET_1": "Das Spiel kann selbst keine Dateien lesen, darum liest sie ein kleiner Windows-Helfer. Hol ihn mit dem Knopf im Fenster von GitHub, speichere ihn außerhalb deines AddOns-Ordners und starte FurysAddonChecker.exe.",
   "GUIDE_GET_2": "Wähle im Helfer deinen AddOns-Ordner, hake die zu prüfenden Addons an und drücke Check. Er liest nur Dateien und schreibt eine Ergebnisdatei in den Ordner dieses Addons.",
   "GUIDE_READ_TITLE": "2. Die Ergebnisse im Spiel",
   "GUIDE_READ_1": "Drücke Neue Ergebnisse lesen: Die Oberfläche lädt neu, und die Liste zeigt jeden Befund, zuerst Muss behoben, dann Sollte behoben und Aufräumen.",

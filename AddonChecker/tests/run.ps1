@@ -4,7 +4,7 @@
 # B. The fix list of MyFirstAddon matches MyFirstAddon-fixlist.txt; the JSON output reads back.
 # C. The results file for the game loads in Lua 5.1 with odd strings intact (when lua5.1 is installed).
 # D. The helper's own files name no person, no private addon and no user's own folder.
-# E. The parts the window uses work without a window. F. The download zip matches the folder.
+# E. The parts the window uses work without a window. F. The .exe in downloads/ matches the folder.
 # G. The README lists every rule.
 # Exit code 0 when all pass, 1 when anything differs.
 
@@ -181,38 +181,23 @@ try {
 }
 if ($failed -eq $before) { Write-Output '  ok   window parts: rows, settings, own rules mistakes, safe opening' }
 
-# ---- F. the download zip holds exactly the helper's files without tests/, as they are now
+# ---- F. the program in downloads/ carries this folder's rules and game names, and has this version
 $before = $failed
-$zip = Join-Path (Join-Path (Split-Path -Parent $helper) 'downloads') 'FurysAddonChecker.zip'
-if (-not (Test-Path -LiteralPath $zip)) {
-    Fail 'downloads/FurysAddonChecker.zip is missing: run python3 tools/build_zip.py'
+$exe = Join-Path (Join-Path (Split-Path -Parent $helper) 'downloads') 'FurysAddonChecker.exe'
+if (-not (Test-Path -LiteralPath $exe)) {
+    Fail 'downloads/FurysAddonChecker.exe is missing: build it as AddonCheckerExe/README.md says'
 } else {
-    Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $want = @{}
-    foreach ($f in (Get-ChildItem -LiteralPath $helper -Recurse -File)) {
-        $rel = $f.FullName.Substring($helper.Length + 1).Replace('\', '/')
-        if ($rel -like 'tests/*' -or $f.Name.StartsWith('.')) { continue }
-        $want['FurysAddonChecker/' + $rel] = $f.FullName
+    $bytes = [IO.File]::ReadAllBytes($exe)
+    $latin = [Text.Encoding]::GetEncoding(28591)
+    $inExe = $latin.GetString($bytes)
+    foreach ($name in @('rules.json', 'game-names.txt', 'game-methods.txt', 'game-returns.txt')) {
+        $own = $latin.GetString([IO.File]::ReadAllBytes((Join-Path $helper $name)))
+        if ($inExe.IndexOf($own, [StringComparison]::Ordinal) -lt 0) { Fail ('the .exe is older than ' + $name + ': build it again') }
     }
-    $hasher = [Security.Cryptography.SHA256]::Create()
-    $archive = [IO.Compression.ZipFile]::OpenRead($zip)
-    try {
-        $seen = @{}
-        foreach ($entry in $archive.Entries) {
-            if ($entry.FullName.EndsWith('/')) { continue }
-            $seen[$entry.FullName] = $true
-            if (-not $want.ContainsKey($entry.FullName)) { Fail ('the zip holds a file the folder does not: ' + $entry.FullName); continue }
-            $stream = $entry.Open()
-            try { $inZip = [BitConverter]::ToString($hasher.ComputeHash($stream)) } finally { $stream.Close() }
-            $onDisk = [BitConverter]::ToString($hasher.ComputeHash([IO.File]::ReadAllBytes($want[$entry.FullName])))
-            if ($inZip -ne $onDisk) { Fail ('the zip is older than ' + $entry.FullName + ': run python3 tools/build_zip.py') }
-        }
-        foreach ($k in $want.Keys) { if (-not $seen.ContainsKey($k)) { Fail ('the zip lacks ' + $k + ': run python3 tools/build_zip.py') } }
-    } finally {
-        $archive.Dispose()
-    }
+    $version = [Diagnostics.FileVersionInfo]::GetVersionInfo($exe).ProductVersion
+    if ($version -ne $CheckerVersion) { Fail ('the .exe is version {0}, this folder is {1}' -f $version, $CheckerVersion) }
 }
-if ($failed -eq $before) { Write-Output '  ok   download zip matches the folder' }
+if ($failed -eq $before) { Write-Output '  ok   the .exe has these rules and this version' }
 
 # ---- G. the README lists every rule
 $readme = [IO.File]::ReadAllText((Join-Path $helper 'README.md'), $CheckerUtf8)
@@ -241,10 +226,14 @@ $bannedSet = @{}
 foreach ($b in $banned) { $bannedSet[$b] = $true }
 $scan = @(Get-ChildItem -LiteralPath $helper -Recurse -File | Where-Object { $_.Extension -match '^\.(ps1|cs|json|md|txt|cmd|lua)$' -and $_.Name -ne 'banned-words.txt' })
 $toolFolder = Join-Path (Split-Path -Parent $helper) 'tools'
-foreach ($t in @('build_names.py', 'build_zip.py', 'extra-names.txt')) {
+foreach ($t in @('build_names.py', 'extra-names.txt')) {
     $p = Join-Path $toolFolder $t
     if (Test-Path -LiteralPath $p) { $scan += Get-Item -LiteralPath $p }
 }
+$program = Join-Path (Split-Path -Parent $helper) 'AddonCheckerExe'
+# Not the .csproj: the program's file properties name its author.
+$programFiles = @(Get-ChildItem -LiteralPath $program -File | Where-Object { $_.Extension -match '^\.(cs|md|manifest)$' })
+$scan += $programFiles
 $hits = 0
 foreach ($file in $scan) {
     if ($file.Name -like 'game-*.txt') { continue }
@@ -266,8 +255,10 @@ if ($hits -eq 0) { Write-Output ('  ok   no banned names in {0} files' -f $scan.
 # and block the zip.
 $before = $failed
 $risky = '(?i)Net\.WebClient|WebRequest|HttpClient|Net\.Sockets|ServicePointManager|Invoke-WebRequest|Invoke-RestMethod|Download(String|File|Data)|BitsTransfer|ProcessStartInfo|Process\.Start|WindowStyle\s+Hidden|keybd_event|SendInput|SendKeys|AttachThreadInput|SetForegroundWindow|BringWindowToTop|user32|kernel32'
-foreach ($file in (Get-ChildItem -LiteralPath $helper -File | Where-Object { $_.Extension -match '^\.(ps1|cs|cmd)$' })) {
+foreach ($file in @(Get-ChildItem -LiteralPath $helper -File | Where-Object { $_.Extension -match '^\.(ps1|cs|cmd)$' }) + $programFiles) {
     $text = [IO.File]::ReadAllText($file.FullName, $CheckerUtf8)
+    # The program opens a file or folder you clicked, in a window you see, and nothing else.
+    if ($file.Name -eq 'MainWindow.cs') { $text = $text -replace 'Process\.Start\((row\.Path\)|"(notepad|explorer)\.exe", )', '' }
     # The .cmd file may start the window without a console window (1.0.3), in this one line only.
     if ($file.Extension -eq '.cmd') { $text = $text.Replace('start "" /min powershell -NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File', '') }
     $m = [regex]::Match($text, $risky)

@@ -723,7 +723,8 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 | `FurysQualityOfLife/` | The addon, exactly as it is installed in the AddOns folder. |
 | `downloads/` | A ready-made zip for each release. |
 | `FurysQualityOfLifeChecker/` | The addon checker in game (Fury's Addon Checker), installed next to Quality of Life in the AddOns folder. |
-| `AddonChecker/` | The addon checker's Windows helper. Its zip is in `downloads/`. |
+| `AddonChecker/` | The addon checker's checks, rules and script version. |
+| `AddonCheckerExe/` | The addon checker's Windows program. The built .exe is in `downloads/`. |
 
 ## License
 

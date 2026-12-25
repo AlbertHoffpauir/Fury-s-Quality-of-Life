@@ -13,10 +13,10 @@ ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFECHECKER_RECORD", S.BINDING_
 
 C.name = "FurysQualityOfLifeChecker"
 C.title = "Fury's Addon Checker"
-C.version = "2026.12.24.07"
+C.version = "2026.12.25.01"
 -- The newest helper on GitHub (the helper's tests hold it to AddonChecker/version.json), so results from an
 -- older helper get a line that a newer one is out.
-C.NEWEST_HELPER = "1.0.7"
+C.NEWEST_HELPER = "1.1.0"
 C.HELPER_URL = "https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/tree/main/AddonChecker"
 
 local DAY = 86400
