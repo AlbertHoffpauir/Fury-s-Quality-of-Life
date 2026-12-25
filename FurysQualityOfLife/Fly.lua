@@ -1,4 +1,4 @@
--- Fury's Quality of Life - Fly in houses. One press puts a furnishing under your feet and keeps it
+-- Fury's Quality of Life - Housefly (fly in houses). One press puts a furnishing under your feet and keeps it
 -- there as you walk, so you walk on air; the next press puts it back where it came from. Safe fall
 -- moves you to the house's safe spot after a long fall. Nothing here runs until the key or button
 -- is pressed (Safe fall: until it is switched on).

@@ -581,7 +581,7 @@ Turn on its switch first (main window > Leads). Until then, `/fqol leads` only s
 - At a survey spot: a node counter (of 6), how many reports for that spot are left, and an alert on your last one (on screen and/or a sound, on the first or the last node).
 - Needs the game in English.
 
-## Fly in houses
+## Housefly
 
 *A key, a button and a command. Nothing runs until you press one. Safe fall has its own switch, off until you turn it on.*  
 Walk on air in a house. One press puts a furnishing under your feet and keeps it there as you move. Press again and it goes back where it came from. Works in your own houses and where you are a decorator.  
@@ -647,7 +647,7 @@ It reads an addon's files and lists what to fix, with the file, the line and the
 ## Settings, commands and keys
 
 **Main window:** `/fqol` or its key. The features are listed on the left in six groups (Combat, Gear and bags, Groups and dungeons, Pop-ups and prompts, Upkeep, World and game), each marked On or Off; pick one and what it does comes first, with its settings right under it. A search box finds a feature by any word in its text, settings or tips. **Jump to**, under the search box, moves the list to a group, and **Back to top** on each group heading moves it back up. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
-**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Fly in houses (start or stop, climb, sink), Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the group finder keys (show or hide the window, next category, Normal or Veteran, repost your last listing). They start unbound.  
+**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Housefly (start or stop, climb, sink), Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the group finder keys (show or hide the window, next category, Normal or Veteran, repost your last listing). They start unbound.  
 
 - `/fqol` open or close the main window
 - `/fqol start` the Start here guide (also the Start here button in the main window's title bar)

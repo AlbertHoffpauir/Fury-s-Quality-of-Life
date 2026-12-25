@@ -300,7 +300,7 @@ local function OnRemoved(_, id)
     HE.OnChange()
 end
 
--- Another feature is about to move this item (Fly in houses): its move is no undo step.
+-- Another feature is about to move this item (Housefly): its move is no undo step.
 function HE.Expect(id)
     if watching then mine[HE.Key(id)] = GetGameTimeMilliseconds() + 5000 end
 end

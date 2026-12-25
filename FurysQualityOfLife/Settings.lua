@@ -37,9 +37,9 @@ QOL.GROUPS = {
         GetString(SI_FURYSQUALITYOFLIFE_AUTO_REPAIR), GetString(SI_FURYSQUALITYOFLIFE_FOOD), GetString(SI_FURYSQUALITYOFLIFE_REMINDERS) },
     { name = GetString(SI_FURYSQUALITYOFLIFE_WORLD_AND_GAME), GetString(SI_FURYSQUALITYOFLIFE_CHAT_WINDOWS),
         GetString(SI_FURYSQUALITYOFLIFE_COMPANION_RAPPORT), GetString(SI_FURYSQUALITYOFLIFE_FISHING),
-        GetString(SI_FURYSQUALITYOFLIFE_FLY),
         GetString(SI_FURYSQUALITYOFLIFE_HIDDEN_GAME_SETTINGS), GetString(SI_FURYSQUALITYOFLIFE_HE_TITLE),
-        GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS), GetString(SI_FURYSQUALITYOFLIFE_LEADS), GetString(SI_FURYSQUALITYOFLIFE_SIDE_PANEL),
+        GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS), GetString(SI_FURYSQUALITYOFLIFE_FLY),
+        GetString(SI_FURYSQUALITYOFLIFE_LEADS), GetString(SI_FURYSQUALITYOFLIFE_SIDE_PANEL),
         GetString(SI_FURYSQUALITYOFLIFE_SURVEY_MAPS) },
 }
 
@@ -1669,18 +1669,6 @@ function QOL.InitSettings()
           tooltip = GetString(SI_FURYSQUALITYOFLIFE_DESTROYS_EVERY_EVENT_WRIT_IN_YOUR),
           func = function() QOL.DestroyEventWrits() end },
 
-        -- (Fly.lua); nothing runs until the key or button is pressed, Safe fall until switched on
-        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_FLY), state = On("safeFall") },
-        { type = "description", text = GetString(SI_FURYSQUALITYOFLIFE_FLY_DESC) },
-        { type = "description", text = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_FLY_ITEMS), QOL.FlyRideNames()) },
-        { type = "description", text = GetString(SI_FURYSQUALITYOFLIFE_FLY_HOW) },
-        Cmd(SI_FURYSQUALITYOFLIFE_FLY_CMD),
-        { type = "button", name = GetString(SI_FURYSQUALITYOFLIFE_FLY_NOW),
-          tooltip = GetString(SI_FURYSQUALITYOFLIFE_FLY_NOW_TIP),
-          func = function() QOL.ToggleFly() end },
-        Switch("safeFall", GetString(SI_FURYSQUALITYOFLIFE_SAFE_FALL), GetString(SI_FURYSQUALITYOFLIFE_SAFE_FALL_TIP),
-            QOL.RefreshSafeFall),
-
         -- (HouseEditor.lua, HouseEditorWindow.lua)
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_HE_TITLE), state = On("houseEditor") },
         { type = "description", text = GetString(SI_FURYSQUALITYOFLIFE_HE_DESC) },
@@ -1714,6 +1702,18 @@ function QOL.InitSettings()
           choicesValues = { 0, 1, 2, 3 }, default = 0,
           getFunc = function() return QOL.SV().houseMatRange end,
           setFunc = function(value) QOL.SV().houseMatRange = value; QOL.RefreshSidePanel() end },
+
+        -- (Fly.lua); nothing runs until the key or button is pressed, Safe fall until switched on
+        { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_FLY), state = On("safeFall") },
+        { type = "description", text = GetString(SI_FURYSQUALITYOFLIFE_FLY_DESC) },
+        { type = "description", text = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_FLY_ITEMS), QOL.FlyRideNames()) },
+        { type = "description", text = GetString(SI_FURYSQUALITYOFLIFE_FLY_HOW) },
+        Cmd(SI_FURYSQUALITYOFLIFE_FLY_CMD),
+        { type = "button", name = GetString(SI_FURYSQUALITYOFLIFE_FLY_NOW),
+          tooltip = GetString(SI_FURYSQUALITYOFLIFE_FLY_NOW_TIP),
+          func = function() QOL.ToggleFly() end },
+        Switch("safeFall", GetString(SI_FURYSQUALITYOFLIFE_SAFE_FALL), GetString(SI_FURYSQUALITYOFLIFE_SAFE_FALL_TIP),
+            QOL.RefreshSafeFall),
 
         -- Ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only)
         { type = "header", name = GetString(SI_FURYSQUALITYOFLIFE_COMPANION_RAPPORT), state = On("rapportLines") },

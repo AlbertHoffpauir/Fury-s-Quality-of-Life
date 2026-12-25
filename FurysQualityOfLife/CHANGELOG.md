@@ -6,18 +6,21 @@
 - It reads code, it does not run it: a clean list is no promise that an addon works or passes a review.
 - The game sees a new addon folder only after a full restart, not after a reload.
 
+## 2026.12.24.11
+- The new flying feature is named Housefly, in every language. Its settings box and side panel button now sit after House lights (A to Z).
+
 ## 2026.12.24.10
-- Fly in houses: in the side panel menu, climb and sink are now toggles. Click one to turn it on, click again to turn it off. The keys still work while held.
+- Housefly: in the side panel menu, climb and sink are now toggles. Click one to turn it on, click again to turn it off. The keys still work while held.
 
 ## 2026.12.24.09
-- Fly in houses: the side panel button now opens a small menu beside it with three buttons: start or stop, climb (hold) and sink (hold). The keys and /fqol fly work as before.
+- Housefly: the side panel button now opens a small menu beside it with three buttons: start or stop, climb (hold) and sink (hold). The keys and /fqol fly work as before.
 
 ## 2026.12.24.08
-- New: Fly in houses. One key puts a furnishing under your feet and keeps it there as you move, so you walk on air. Press again and it goes back where it came from. Works in your own houses and where you are a decorator.
+- New: Housefly. One key puts a furnishing under your feet and keeps it there as you move, so you walk on air. Press again and it goes back where it came from. Works in your own houses and where you are a decorator.
 - It rides the Revolving Celestiodrome when you own it (straight from your Collections), else a High Elf Carpet or Rough Planks, Wide from the house, your bags or your bank.
 - Jump to take off. Hold the climb key and walk forward to go up, hold the sink key to go down. Three keys in Controls, `/fqol fly`, a button in the settings and one on the side panel in houses.
 - A ride left behind when you leave the house is put back the next time you are in that house.
-- New switch "Safe fall", in the Fly in houses box: in any house, a long fall (about 20 meters) moves you to the house's safe spot before you land. Off until you turn it on.
+- New switch "Safe fall", in the Housefly box: in any house, a long fall (about 20 meters) moves you to the house's safe spot before you land. Off until you turn it on.
 
 ## 2026.12.24.07
 - Tidier code, nothing you see changes: every finding of the addon checker is fixed (long lines, crammed lines, small helpers the game already has).

@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.24.10"
+QOL.version = "2026.12.24.11"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -177,7 +177,7 @@ local defaults = {
     resMove = false,
     -- resX/resY: saved place, none until moved
 
-    -- Fly in houses: Fly.lua. flyLeft = { house, key, home }: the ride to put back
+    -- Housefly: Fly.lua. flyLeft = { house, key, home }: the ride to put back
     safeFall = false,
 
     -- House editor: HouseEditor.lua + HouseEditorWindow.lua
@@ -565,8 +565,8 @@ local START_SECTIONS = {
           GetString(SI_FURYSQUALITYOFLIFE_COMPANION_CLICK_IT_FOR_A_MENU),
           GetString(SI_FURYSQUALITYOFLIFE_DIFFICULTY_SHOWS_NORMAL_OR_VETERAN_CLICK),
           GetString(SI_FURYSQUALITYOFLIFE_EMOTES_CLICK_IT_FOR_YOUR_FAVORITE),
-          GetString(SI_FURYSQUALITYOFLIFE_FLY_PANEL_GUIDE),
           GetString(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_GUIDE),
+          GetString(SI_FURYSQUALITYOFLIFE_FLY_PANEL_GUIDE),
           GetString(SI_FURYSQUALITYOFLIFE_ROLE_SHOWS_YOUR_GROUP_FINDER_ROLE),
           GetString(SI_FURYSQUALITYOFLIFE_TOOLS_CLICK_IT_FOR_A_MENU),
           GetString(SI_FURYSQUALITYOFLIFE_THE_BUTTONS_NEED_THE_MOUSE_CURSOR),
