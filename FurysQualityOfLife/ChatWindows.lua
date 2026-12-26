@@ -15,7 +15,7 @@ local FADE_TIME = 350
 local LINE_FADE_BEGIN, LINE_FADE_TIME = 25, 2   -- the same as the game's chat
 local TAB_ALERT_COLOR = ZO_SECOND_CONTRAST_TEXT  -- the main chat's "new lines below" tab color
 local W, H = 420, 200
-local DARK_INSET = 10           -- the game's background art starts this far inside the window
+local GAME_DARK = 0.57          -- how dark the game's background art is, measured on a screenshot
 
 local S                        -- QOL.SV()
 local wins = {}                -- [slot] = { top, frame, bg, tabButton, buffer, fade, shown }
@@ -350,17 +350,19 @@ local function Make(slot)
     return win
 end
 
--- A black layer under the game's see-through background art. It hangs on the window, not on the frame
--- that fades, so the darkness stays. Made only once it is wanted.
+-- The game's art fades out at the top and stays see-through, so a darker background is an even black one
+-- in its place. It hangs on the window, not on the frame that fades. Made only once it is wanted.
 local function ApplyDarkness(win)
+    local on = S.chatWinDark > 0
+    win.bg:SetHidden(on)
     if not win.dark then
-        if S.chatWinDark == 0 then return end
+        if not on then return end
         win.dark = WINDOW_MANAGER:CreateControl(win.top:GetName() .. "Dark", win.top, CT_TEXTURE)
         win.dark:SetDrawLayer(DL_BACKGROUND)
-        win.dark:SetAnchor(TOPLEFT, win.top, TOPLEFT, DARK_INSET, DARK_INSET)
-        win.dark:SetAnchor(BOTTOMRIGHT, win.top, BOTTOMRIGHT, -DARK_INSET, -DARK_INSET)
+        win.dark:SetAnchorFill(win.top)
     end
-    win.dark:SetColor(0, 0, 0, S.chatWinDark / 100)
+    win.dark:SetHidden(not on)
+    win.dark:SetColor(0, 0, 0, GAME_DARK + (1 - GAME_DARK) * S.chatWinDark / 100)
 end
 
 local function ApplyLook(win)

@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.13
+- Chat windows, Background darkness: the darker background is even from edge to edge, with no lighter rim.
+
 ## 2026.12.25.12
 - Chat windows: new "Background darkness" slider, from the game's see-through look to solid black. It starts at 0, so nothing changes until you move it.
 
