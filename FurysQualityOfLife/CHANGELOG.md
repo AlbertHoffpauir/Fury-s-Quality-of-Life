@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.12
+- Chat windows: new "Background darkness" slider, from the game's see-through look to solid black. It starts at 0, so nothing changes until you move it.
+
 ## 2026.12.25.11
 - Group companions: a companion's health could stay on an old value during a fight. The bar, the percent and "Down" are now read again twice a second while a companion is out.
 

@@ -1250,6 +1250,8 @@ SI_FURYSQUALITYOFLIFE_LIKE_THE_GAME_S_CHAT_THE = "Like the game's chat: the back
 SI_FURYSQUALITYOFLIFE_HISTORY = "History",
 SI_FURYSQUALITYOFLIFE_HOURS_TO_KEEP = "Hours to keep",
 SI_FURYSQUALITYOFLIFE_LINES_FROM_THIS_MANY_HOURS_BACK = "Lines from this many hours back come back after a reload or login. Each window's tab keeps 1,000 lines at most, whatever the hours. 0 = no history. 3 to begin with.",
+SI_FURYSQUALITYOFLIFE_BACKGROUND_DARKNESS = "Background darkness",
+SI_FURYSQUALITYOFLIFE_HOW_DARK_THE_CHAT_WINDOWS_ARE = "Makes the background of these chat windows darker, in percent. 0 = the game's see-through look, 100 = solid black. The darkness stays when the window fades. 0 to begin with.",
 SI_FURYSQUALITYOFLIFE_LOCK_WINDOWS = "Lock windows",
 SI_FURYSQUALITYOFLIFE_STOPS_MOVING_AND_RESIZING_THE_CHAT = "Stops moving and resizing the chat windows. Starts turned off.",
 SI_FURYSQUALITYOFLIFE_RESET_WINDOW_SPOTS = "Reset window spots",

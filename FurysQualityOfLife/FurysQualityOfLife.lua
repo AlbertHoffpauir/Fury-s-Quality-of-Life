@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.25.11"
+QOL.version = "2026.12.25.12"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -315,6 +315,7 @@ local defaults = {
     chatWinTabs = { "", "", "" },   -- the chat tab each window copies ("" = none)
     chatWinFade = true,        -- fade like the game's chat when the mouse is away
     chatWinLock = false,       -- no moving or resizing
+    chatWinDark = 0,           -- percent of black under the background (0 = the game's look)
     chatWinHours = 3,          -- hours of history to keep (0 = none); 1,000 lines at most per tab
     -- Loot history window (LootHistory.lua). Its place (lootHistSpot) and saved lines (lootHistLog,
     -- per account) are made as they are needed.

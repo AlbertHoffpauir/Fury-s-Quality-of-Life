@@ -443,6 +443,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Les liens d'objets, de succès et de noms fonctionnent. Vous tapez dans la discussion principale comme d'habitude.
 - Les fenêtres semblent détachées de votre discussion principale : même onglet, même couleur de fond, même opacité et même taille de police. Clic droit sur l'onglet d'une fenêtre pour le menu d'onglet du jeu (Options choisit ses canaux).
 - Faites glisser l'onglet pour déplacer une fenêtre et un bord pour la redimensionner, ou verrouillez-les. Chaque fenêtre a la barre de défilement de la discussion principale avec une flèche pour aller en bas. Comme la discussion principale, elles restent affichées derrière les autres fenêtres (inventaire, carte, paramètres). Comme la discussion du jeu, le fond et les lignes s'estompent en cas d'inactivité (un interrupteur).
+- **Opacité du fond noir :** un curseur allant du fond transparent du jeu (0, au départ) au noir opaque (100). Le fond reste sombre quand la fenêtre s'estompe.
 - **Historique :** les lignes des 3 dernières heures (vous choisissez, de 0 à 48) reviennent après un rechargement ou une connexion, 1 000 lignes au plus par onglet, gardées à part pour chaque compte.
 - Si vous avez un addon qui fait cela, désactivez-le pour éviter les conflits.
 

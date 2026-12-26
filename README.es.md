@@ -443,6 +443,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Los enlaces de objetos, logros y nombres funcionan. Escribes en el chat principal como siempre.
 - Las ventanas parecen arrancadas de tu chat principal: la misma pestaña, color de fondo, opacidad y tamaño de letra. Clic derecho en la pestaña de una ventana para el menú de pestaña propio del juego (Opciones elige sus canales).
 - Arrastra la pestaña para mover una ventana y un borde para cambiar su tamaño, o bloquéalas. Cada ventana tiene la barra de desplazamiento del chat principal con una flecha para saltar al final. Como el chat principal, se quedan visibles detrás de otras ventanas (inventario, mapa, ajustes). Como el chat del juego, el fondo y las líneas se atenúan en reposo (un interruptor).
+- **Oscuridad del fondo:** un control deslizante desde el aspecto translúcido del juego (0, al principio) hasta el negro sólido (100). La oscuridad se mantiene cuando la ventana se atenúa.
 - **Historial:** las líneas de las últimas 3 horas (eliges, de 0 a 48) vuelven tras recargar o iniciar sesión, como máximo 1.000 líneas por pestaña, guardadas por separado para cada cuenta.
 - Si tienes un addon que hace esto, desactívalo para que no entren en conflicto.
 

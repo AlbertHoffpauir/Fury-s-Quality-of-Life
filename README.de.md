@@ -443,6 +443,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Gegenstands-, Errungenschafts- und Namenslinks funktionieren. Du schreibst wie gewohnt im Hauptchat.
 - Die Fenster sehen aus wie von deinem Hauptchat abgerissen: derselbe Reiter, dieselbe Hintergrundfarbe, Deckkraft und Schriftgröße. Rechtsklicke den Reiter eines Fensters für das eigene Reitermenü des Spiels (Optionen wählt seine Kanäle).
 - Ziehe den Reiter, um ein Fenster zu verschieben, und einen Rand, um die Größe zu ändern, oder sperre sie. Jedes Fenster hat die Bildlaufleiste des Hauptchats mit einem Pfeil, der ans Ende springt. Wie der Hauptchat bleiben sie hinter anderen Fenstern (Inventar, Karte, Einstellungen) sichtbar. Wie der Chat des Spiels verblassen Hintergrund und Zeilen, wenn nichts passiert (ein Schalter).
+- **Dunkelheit des Hintergrunds:** ein Regler vom durchscheinenden Look des Spiels (0, so beginnt es) bis ganz schwarz (100). Die Dunkelheit bleibt, wenn das Fenster verblasst.
 - **Verlauf:** Zeilen der letzten 3 Stunden (du wählst 0 bis 48) kommen nach einem Neuladen oder Einloggen zurück, höchstens 1.000 Zeilen pro Reiter, für jeden Account getrennt gespeichert.
 - Wenn du ein Addon hast, das das macht, schalte es aus, damit sie sich nicht in die Quere kommen.
 

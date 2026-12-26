@@ -1247,6 +1247,8 @@ SI_FURYSQUALITYOFLIFE_LIKE_THE_GAME_S_CHAT_THE = "Comme le chat du jeu : le fond
 SI_FURYSQUALITYOFLIFE_HISTORY = "Historique",
 SI_FURYSQUALITYOFLIFE_HOURS_TO_KEEP = "Heures à garder",
 SI_FURYSQUALITYOFLIFE_LINES_FROM_THIS_MANY_HOURS_BACK = "Les lignes des dernières heures indiquées reviennent après un rechargement ou une connexion. L'onglet de chaque fenêtre garde 1 000 lignes au plus, quel que soit le nombre d'heures. 0 = pas d'historique. 3 au départ.",
+SI_FURYSQUALITYOFLIFE_BACKGROUND_DARKNESS = "Opacité du fond noir",
+SI_FURYSQUALITYOFLIFE_HOW_DARK_THE_CHAT_WINDOWS_ARE = "Assombrit le fond de ces fenêtres de discussion, en pourcentage. 0 = transparent comme dans le jeu, 100 = noir opaque. Le fond reste sombre quand la fenêtre s'estompe. 0 au départ.",
 SI_FURYSQUALITYOFLIFE_LOCK_WINDOWS = "Verrouiller les fenêtres",
 SI_FURYSQUALITYOFLIFE_STOPS_MOVING_AND_RESIZING_THE_CHAT = "Empêche de déplacer et redimensionner les fenêtres de discussion. Désactivé au départ.",
 SI_FURYSQUALITYOFLIFE_RESET_WINDOW_SPOTS = "Réinitialiser les positions des fenêtres",

@@ -400,6 +400,11 @@ chat they stay up behind menus (inventory, map, settings), and hide only while t
 minimized. They followed the game's "minimize the chat" scenes (the Esc menu is
 one), but Albert's main chat stays up there, so they now follow the main chat itself: hidden
 while it is minimized, back when it comes back.
+Background darkness: a black texture under the game's art, on the window and not on the fading frame, so the
+idle fade cannot wash it out. The main chat's own darkness is not copied: chat addons swap textures on
+ZO_ChatWindowBg, and a backdrop cannot be asked which texture it holds. PerfectPixel paints 63% black there at
+every login; the game's Social settings page then sets the center color back to full (its Minimum Transparency
+slider calls SetMinAlpha when it is only shown), so the main chat turns dark until the next reload.
 ```
 
 ## CloudrestSwap.lua
