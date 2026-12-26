@@ -1,8 +1,8 @@
 # Fury's Addon Checker: the Windows program
 
 The source of `FurysAddonChecker.exe`. How to get it and use it: [AddonChecker](../AddonChecker/README.md).
-The checks and the rules are the ones in that folder, `FurysAddonCheckerEngine.cs` and `rules.json`, so the
-program and the script version always find the same things.
+The checks and the rules are the ones in that folder, `FurysAddonCheckerEngine.cs`, the `Checks*.cs` files and
+`rules.json`, so the program and the script version always find the same things.
 
 - It only reads addon files, never changes them and never runs them.
 - It never goes online and starts no program out of sight.

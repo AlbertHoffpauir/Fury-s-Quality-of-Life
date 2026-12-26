@@ -585,6 +585,102 @@
    "found": "{1} ist eine selbstgebaute Kopie einer Hilfsfunktion, die das Spiel schon hat.",
    "why": "Die Version des Spiels ist getestet, und Leser kennen sie schon.",
    "fix": "Nutze die des Spiels: zo_strtrim, zo_clamp, zo_round, ZO_ShallowTableCopy oder ZO_DeepTableCopy."
+  },
+  "or-after-and-call": {
+   "name": "Spielaufruf zwischen and ... or",
+   "found": "{1}() liefert immer einen Wert, aber or {2} greift trotzdem, wenn der Teil davor falsch ist.",
+   "why": "Die Zeile stimmt, doch Upload-Prüfungen halten das or für einen unnötigen Ersatzwert für {1}().",
+   "fix": "Schreibe es als if ... then ... else ... end."
+  },
+  "local-made-later": {
+   "name": "Lokaler Name über seiner Zeile benutzt",
+   "found": "{1} wird hier benutzt, aber die Datei macht den Namen erst weiter unten lokal, in Zeile {2}.",
+   "why": "An dieser Stelle ist der Name eine leere globale Variable, der Code bekommt also ohne Warnung nil.",
+   "fix": "Verschiebe local {1} über diese Funktion, oder schreibe local {1} an den Anfang der Datei und lass das Wort local in Zeile {2} weg."
+  },
+  "setting-shared-field": {
+   "name": "Zwei Einstellungen, ein gespeichertes Feld",
+   "found": "Diese Einstellung schreibt {1}, und die Einstellung in Zeile {2} auch.",
+   "why": "Wer die eine ein- oder ausschaltet, ändert auch die andere.",
+   "fix": "Gib jeder Einstellung ihr eigenes gespeichertes Feld, und übernimm den alten Wert einmal, damit Spieler behalten, was sie hatten."
+  },
+  "pairs-over-saved": {
+   "name": "pairs() über gespeicherte Variablen",
+   "found": "pairs() läuft über {1}, ein ZO_SavedVars-Objekt.",
+   "why": "Das Objekt reicht nur Lesezugriffe an die gespeicherte Tabelle weiter. pairs() sieht die Werte des Spielers darin nicht.",
+   "fix": "Lies die Felder mit ihrem Namen, oder halte deine Liste in einer Tabelle darin und gehe diese durch."
+  },
+  "same-key-twice": {
+   "name": "Gleicher Name zweimal in einer Liste",
+   "found": "{1} ist schon in Zeile {2} gesetzt. Der spätere Eintrag gilt.",
+   "why": "Der erste geht ohne Warnung verloren.",
+   "fix": "Benenne einen davon um, oder lösche den, den du nicht brauchst."
+  },
+  "timer-id-as-value": {
+   "name": "Nummer des Timers als Wert genommen",
+   "found": "zo_callLater gibt {1} die Nummer des Timers, die Funktion nimmt sie als {2}.",
+   "why": "{2} ist dann eine Zahl, die niemand übergeben wollte, und sie zählt als wahr.",
+   "fix": "Schreibe zo_callLater(function() {1}() end, ...)."
+  },
+  "text-set-while-typing": {
+   "name": "SetText in OnTextChanged",
+   "found": "{1}:SetText läuft im OnTextChanged desselben Textfelds.",
+   "why": "Das Setzen des Textes startet OnTextChanged erneut, und der Cursor springt, während der Spieler tippt.",
+   "fix": "Begrenze die Eingabe mit SetMaxInputChars oder SetTextType, oder räume den Text auf, wenn das Feld den Fokus verliert."
+  },
+  "anchor-to-middle": {
+   "name": "Eckanker mit einem Seitenanker",
+   "found": "Das Element ist an {1} und dann an {2} verankert.",
+   "why": "{2} ist die Mitte dieser Seite, legt also auch Höhe und Platz des Elements fest.",
+   "fix": "Um ein Element in die Breite zu ziehen, nimm zwei Ecken, etwa TOPLEFT und TOPRIGHT, mit demselben y-Abstand."
+  },
+  "width-in-pixels": {
+   "name": "Textbreite in Pixeln",
+   "found": "GetStringWidth wird benutzt, und diese Datei fragt nie nach der UI-Skalierung.",
+   "why": "GetStringWidth antwortet in Bildschirmpixeln. Bei jeder UI-Skalierung außer 1 ist die Breite falsch.",
+   "fix": "Teile durch GetUIGlobalScale(), oder nimm GetTextWidth() an einem Label, das den Text hat."
+  },
+  "text-cut-by-bytes": {
+   "name": "Text mitten im Buchstaben abgeschnitten",
+   "found": "string.sub schneidet diesen Text nach Bytes ab.",
+   "why": "Umlaute, kyrillische und asiatische Buchstaben brauchen 2 bis 4 Bytes. Ein Schnitt mittendrin zeigt ein kaputtes Zeichen.",
+   "fix": "Lass das Label kürzen: SetMaxLineCount(1) und SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS). Sonst schneide zwischen den Buchstaben."
+  },
+  "single-bar": {
+   "name": "Einzelnes | in einem Text",
+   "found": "In einem angezeigten Text steht ein einzelnes |.",
+   "why": "Das Spiel liest | als Anfang eines Farb- oder Bildcodes und verschluckt es, oft mit dem, was danach kommt.",
+   "fix": "Schreibe ||, um ein | zu zeigen."
+  },
+  "english-name-test": {
+   "name": "Name aus dem Spiel auf Englisch verglichen",
+   "found": "{1}() wird mit dem englischen Text \"{2}\" verglichen.",
+   "why": "{1}() antwortet in der Sprache des Spielers, also passt das nie, wenn jemand nicht auf Englisch spielt.",
+   "fix": "Vergleiche IDs, nicht Namen."
+  },
+  "text-not-translated": {
+   "name": "Text außerhalb der Sprachdateien",
+   "found": "Der Text \"{1}\" steht im Code, obwohl das Addon Sprachdateien hat.",
+   "why": "Er bleibt für jeden Spieler in dieser Sprache.",
+   "fix": "Gib ihm in jeder Sprachdatei eine Text-ID und nimm GetString(ID). In XML schreibe die ID selbst: text=\"SI_...\"."
+  },
+  "language-blank-differs": {
+   "name": "Andere Platzhalter in einer Sprache",
+   "found": "{1} füllt in {2} andere Platzhalter (<<1>>, %s) als auf Englisch.",
+   "why": "Fehlt ein Platzhalter, fehlt dem Spieler ein Name oder eine Zahl. Ein zusätzliches oder vertauschtes %s oder %d kann den Code mit einem Fehler anhalten.",
+   "fix": "Nimm dieselben Platzhalter wie im englischen Text, und %s und %d in derselben Reihenfolge."
+  },
+  "long-file": {
+   "name": "Lange Datei",
+   "found": "Die Datei hat {1} Zeilen Code. Die Grenze ist {2}.",
+   "why": "Je mehr in einer Datei steht, desto schwerer findet man die richtige Stelle, du selbst und auch eine KI, die alles lesen muss.",
+   "fix": "Teile sie auf: eine Funktion des Addons pro Datei, und das Fensterlayout getrennt von der Logik."
+  },
+  "long-function": {
+   "name": "Lange Funktion",
+   "found": "{1} hat {2} Zeilen Code. Die Grenze ist {3}.",
+   "why": "Eine lange Funktion macht mehrere Dinge, und eine Änderung an einem kann ein anderes kaputt machen.",
+   "fix": "Verschiebe jede Aufgabe in eine eigene lokale Funktion, deren Name sagt, was sie tut."
   }
  }
 }

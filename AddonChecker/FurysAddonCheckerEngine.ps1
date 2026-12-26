@@ -5,7 +5,7 @@
 # Works in Windows PowerShell 5.1 and in PowerShell 7 (Windows, Linux, Mac).
 
 $CheckerHome = $PSScriptRoot
-$CheckerVersion = '1.1.0'
+$CheckerVersion = '1.2.0'
 
 # Where the game reads the results: an addon folder inside AddOns, a file in it, and the Lua name of the table.
 # Nothing is written when that folder is not installed.
@@ -16,6 +16,9 @@ $CheckerGameResults = @{
     PerAddon = 300
     InFile = 1500
 }
+
+# More checks, each file a part of the same class. They are built as one text with the engine.
+$CheckerParts = @('ChecksMistakes.cs', 'ChecksSize.cs', 'ChecksTexts.cs')
 
 $CheckerUtf8 = New-Object System.Text.UTF8Encoding $false
 
@@ -39,7 +42,7 @@ function Write-CheckerFile([string]$Path, [string]$Text) {
 # itself: a new helper version builds its own copy once and removes the old one.
 function Import-CheckerEngine {
     if ('FurysAddonChecker.Checker' -as [type]) { return }
-    $source = [IO.File]::ReadAllText((Join-Path $CheckerHome 'FurysAddonCheckerEngine.cs'), $CheckerUtf8)
+    $source = (@('FurysAddonCheckerEngine.cs') + $CheckerParts | ForEach-Object { [IO.File]::ReadAllText((Join-Path $CheckerHome $_), $CheckerUtf8) }) -join "`n"
     $sha = [Security.Cryptography.SHA256]::Create()
     $hash = -join ($sha.ComputeHash($CheckerUtf8.GetBytes($source)) | Select-Object -First 8 | ForEach-Object { $_.ToString('x2') })
     $edition = 'Desktop'

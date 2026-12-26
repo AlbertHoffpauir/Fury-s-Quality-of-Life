@@ -1,7 +1,7 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "levels": { "must": "Must fix", "should": "Should fix", "tidy": "Tidy" },
-  "groups": ["Clean code", "Events and speed", "Game function names", "Global names", "Languages", "Lua syntax",
+  "groups": ["Clean code", "Common mistakes", "Events and speed", "Game function names", "Global names", "Languages", "Lua syntax",
              "Manifest", "Saved data", "Stray files"],
   "rules": [
     { "id": "manifest-game-version", "level": "must", "group": "Manifest", "since": "1.0.0", "on": true,
@@ -224,6 +224,102 @@
       "name": "Own copy of a game helper",
       "found": "{1} is a home-made copy of a helper the game already has.",
       "why": "The game's own version is tested, and readers already know it.",
-      "fix": "Use the game's own: zo_strtrim, zo_clamp, zo_round, ZO_ShallowTableCopy or ZO_DeepTableCopy." }
+      "fix": "Use the game's own: zo_strtrim, zo_clamp, zo_round, ZO_ShallowTableCopy or ZO_DeepTableCopy." },
+
+    { "id": "or-after-and-call", "level": "tidy", "group": "Game function names", "since": "1.1.0", "on": true,
+      "name": "Game call between and ... or",
+      "found": "{1}() always gives a value, but or {2} still applies when the part before it is false.",
+      "why": "The line is right, yet upload checks read it as a needless default for {1}().",
+      "fix": "Write it as if ... then ... else ... end." },
+
+    { "id": "local-made-later", "level": "must", "group": "Common mistakes", "since": "1.1.0", "on": true,
+      "name": "Local used above its line",
+      "found": "{1} is used here, but the file makes it local further down, on line {2}.",
+      "why": "At this spot the name is an empty global, so the code gets nil without any warning.",
+      "fix": "Move local {1} above this function, or put local {1} at the top of the file and drop the word local on line {2}." },
+
+    { "id": "setting-shared-field", "level": "must", "group": "Common mistakes", "since": "1.1.0", "on": true,
+      "name": "Two settings, one saved field",
+      "found": "This setting writes {1}, and so does the setting on line {2}.",
+      "why": "Turning one of them on or off also changes the other.",
+      "fix": "Give each setting its own saved field, and copy the old value once so that players keep what they had." },
+
+    { "id": "pairs-over-saved", "level": "must", "group": "Common mistakes", "since": "1.1.0", "on": true,
+      "name": "pairs() over saved variables",
+      "found": "pairs() goes over {1}, which is a ZO_SavedVars object.",
+      "why": "The object only passes reads on to the saved table. pairs() does not see the player's values in it.",
+      "fix": "Read the fields by name, or keep your list in a table inside it and go over that one." },
+
+    { "id": "same-key-twice", "level": "must", "group": "Common mistakes", "since": "1.1.0", "on": true,
+      "name": "Same name twice in one list",
+      "found": "{1} is already set on line {2}. The later one wins.",
+      "why": "The first one is lost without any warning.",
+      "fix": "Rename one of them, or delete the one you do not need." },
+
+    { "id": "timer-id-as-value", "level": "should", "group": "Common mistakes", "since": "1.1.0", "on": true,
+      "name": "Timer number taken as a value",
+      "found": "zo_callLater hands its timer number to {1}, which takes it as {2}.",
+      "why": "{2} is then a number nobody meant to give, and it counts as true.",
+      "fix": "Write zo_callLater(function() {1}() end, ...)." },
+
+    { "id": "text-set-while-typing", "level": "should", "group": "Common mistakes", "since": "1.1.0", "on": true,
+      "name": "SetText inside OnTextChanged",
+      "found": "{1}:SetText runs inside the OnTextChanged of the same box.",
+      "why": "Setting the text starts OnTextChanged again, and the cursor jumps while the player types.",
+      "fix": "Limit what can be typed with SetMaxInputChars or SetTextType, or tidy the text when the box loses focus." },
+
+    { "id": "anchor-to-middle", "level": "should", "group": "Common mistakes", "since": "1.1.0", "on": true,
+      "name": "Corner anchor with a side anchor",
+      "found": "The control is anchored at {1} and then at {2}.",
+      "why": "{2} is the middle of that side, so it also pins the control's height and place.",
+      "fix": "To stretch a control sideways, use two corners, such as TOPLEFT and TOPRIGHT, with the same y offset." },
+
+    { "id": "width-in-pixels", "level": "should", "group": "Common mistakes", "since": "1.1.0", "on": true,
+      "name": "Text width in pixels",
+      "found": "GetStringWidth is used, and this file never looks at the UI scale.",
+      "why": "GetStringWidth answers in screen pixels. At any UI scale but 1 the width is wrong.",
+      "fix": "Divide by GetUIGlobalScale(), or use GetTextWidth() on a label that has the text." },
+
+    { "id": "text-cut-by-bytes", "level": "should", "group": "Languages", "since": "1.1.0", "on": true,
+      "name": "Text cut inside a letter",
+      "found": "string.sub cuts this text by bytes.",
+      "why": "Letters with accents, Cyrillic and Asian letters take 2 to 4 bytes. A cut inside one shows a broken sign.",
+      "fix": "Let the label shorten it: SetMaxLineCount(1) and SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS). Otherwise cut between letters." },
+
+    { "id": "single-bar", "level": "should", "group": "Languages", "since": "1.1.0", "on": true,
+      "name": "Single | in a text",
+      "found": "A shown text has a single | in it.",
+      "why": "The game reads | as the start of a color or picture code and swallows it, often with what follows.",
+      "fix": "Write || to show one |." },
+
+    { "id": "english-name-test", "level": "should", "group": "Languages", "since": "1.1.0", "on": true,
+      "name": "Game name compared in English",
+      "found": "{1}() is compared with the English text \"{2}\".",
+      "why": "{1}() answers in the player's language, so this never matches for players who do not play in English.",
+      "fix": "Compare ids, not names." },
+
+    { "id": "text-not-translated", "level": "should", "group": "Languages", "since": "1.1.0", "on": true,
+      "name": "Text outside the language files",
+      "found": "The text \"{1}\" is written in the code, although the addon has language files.",
+      "why": "It stays in this language for every player.",
+      "fix": "Give it a text id in every language file and use GetString(ID). In XML, write the id itself: text=\"SI_...\"." },
+
+    { "id": "language-blank-differs", "level": "should", "group": "Languages", "since": "1.1.0", "on": true,
+      "name": "Different blanks in a language",
+      "found": "{1} fills in other blanks (<<1>>, %s) in {2} than in English.",
+      "why": "A missing blank hides a name or number from the player, and an extra or swapped %s or %d can stop the code with an error.",
+      "fix": "Use the same blanks as the English text, and keep %s and %d in the same order." },
+
+    { "id": "long-file", "level": "tidy", "group": "Clean code", "since": "1.1.0", "on": true,
+      "name": "Long file", "limits": { "lines": 800 },
+      "found": "The file has {1} lines of code. The limit is {2}.",
+      "why": "The more a file holds, the harder it is to find the right part, for you and for an AI that has to read all of it.",
+      "fix": "Split it: one feature per file, with the window layout apart from the logic." },
+
+    { "id": "long-function", "level": "tidy", "group": "Clean code", "since": "1.1.0", "on": true,
+      "name": "Long function", "limits": { "lines": 100 },
+      "found": "{1} has {2} lines of code. The limit is {3}.",
+      "why": "A long function does several jobs, and a change to one can break another.",
+      "fix": "Move each job into its own local function with a name that says what it does." }
   ]
 }

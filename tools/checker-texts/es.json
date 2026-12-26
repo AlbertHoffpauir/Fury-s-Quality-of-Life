@@ -585,6 +585,102 @@
    "found": "{1} es una copia casera de una función auxiliar que el juego ya tiene.",
    "why": "La versión del juego está probada, y los lectores ya la conocen.",
    "fix": "Usa la del juego: zo_strtrim, zo_clamp, zo_round, ZO_ShallowTableCopy o ZO_DeepTableCopy."
+  },
+  "or-after-and-call": {
+   "name": "Llamada del juego entre and ... or",
+   "found": "{1}() siempre devuelve un valor, pero or {2} se aplica igualmente cuando la parte anterior es falsa.",
+   "why": "La línea es correcta, pero las comprobaciones de subida la leen como un valor de reserva innecesario para {1}().",
+   "fix": "Escríbela como if ... then ... else ... end."
+  },
+  "local-made-later": {
+   "name": "Nombre local usado por encima de su línea",
+   "found": "{1} se usa aquí, pero el archivo lo hace local más abajo, en la línea {2}.",
+   "why": "En este punto el nombre es una variable global vacía, así que el código recibe nil sin ningún aviso.",
+   "fix": "Mueve local {1} por encima de esta función, o pon local {1} al principio del archivo y quita la palabra local de la línea {2}."
+  },
+  "setting-shared-field": {
+   "name": "Dos ajustes, un solo campo guardado",
+   "found": "Este ajuste escribe {1}, y el ajuste de la línea {2} también.",
+   "why": "Activar o desactivar uno cambia también el otro.",
+   "fix": "Da a cada ajuste su propio campo guardado, y copia el valor antiguo una vez para que los jugadores conserven lo que tenían."
+  },
+  "pairs-over-saved": {
+   "name": "pairs() sobre variables guardadas",
+   "found": "pairs() recorre {1}, que es un objeto ZO_SavedVars.",
+   "why": "El objeto solo pasa las lecturas a la tabla guardada. pairs() no ve en él los valores del jugador.",
+   "fix": "Lee los campos por su nombre, o guarda tu lista en una tabla dentro de él y recorre esa."
+  },
+  "same-key-twice": {
+   "name": "El mismo nombre dos veces en una lista",
+   "found": "{1} ya está definido en la línea {2}. Vale el último.",
+   "why": "El primero se pierde sin ningún aviso.",
+   "fix": "Cambia el nombre de uno de ellos, o borra el que no necesites."
+  },
+  "timer-id-as-value": {
+   "name": "Número del temporizador tomado como valor",
+   "found": "zo_callLater pasa su número de temporizador a {1}, que lo toma como {2}.",
+   "why": "{2} es entonces un número que nadie quería dar, y cuenta como verdadero.",
+   "fix": "Escribe zo_callLater(function() {1}() end, ...)."
+  },
+  "text-set-while-typing": {
+   "name": "SetText dentro de OnTextChanged",
+   "found": "{1}:SetText se ejecuta dentro del OnTextChanged del mismo cuadro.",
+   "why": "Cambiar el texto vuelve a lanzar OnTextChanged, y el cursor salta mientras el jugador escribe.",
+   "fix": "Limita lo que se puede escribir con SetMaxInputChars o SetTextType, o arregla el texto cuando el cuadro pierda el foco."
+  },
+  "anchor-to-middle": {
+   "name": "Ancla de esquina con un ancla de lado",
+   "found": "El control está anclado en {1} y luego en {2}.",
+   "why": "{2} es el centro de ese lado, así que también fija la altura y el sitio del control.",
+   "fix": "Para estirar un control a lo ancho, usa dos esquinas, como TOPLEFT y TOPRIGHT, con el mismo desplazamiento y."
+  },
+  "width-in-pixels": {
+   "name": "Ancho del texto en píxeles",
+   "found": "Se usa GetStringWidth, y este archivo nunca mira la escala de la interfaz.",
+   "why": "GetStringWidth responde en píxeles de pantalla. Con cualquier escala que no sea 1, el ancho es incorrecto.",
+   "fix": "Divide entre GetUIGlobalScale(), o usa GetTextWidth() en una etiqueta que tenga el texto."
+  },
+  "text-cut-by-bytes": {
+   "name": "Texto cortado en medio de una letra",
+   "found": "string.sub corta este texto por bytes.",
+   "why": "Las letras con acento, cirílicas y asiáticas ocupan de 2 a 4 bytes. Un corte en medio muestra un signo roto.",
+   "fix": "Deja que la etiqueta lo acorte: SetMaxLineCount(1) y SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS). Si no, corta entre letras."
+  },
+  "single-bar": {
+   "name": "Un solo | en un texto",
+   "found": "Un texto que se muestra tiene un | solo.",
+   "why": "El juego lee | como el inicio de un código de color o de imagen y se lo come, a menudo con lo que sigue.",
+   "fix": "Escribe || para mostrar un |."
+  },
+  "english-name-test": {
+   "name": "Nombre del juego comparado en inglés",
+   "found": "{1}() se compara con el texto inglés \"{2}\".",
+   "why": "{1}() responde en el idioma del jugador, así que nunca coincide para quienes no juegan en inglés.",
+   "fix": "Compara identificadores, no nombres."
+  },
+  "text-not-translated": {
+   "name": "Texto fuera de los archivos de idioma",
+   "found": "El texto \"{1}\" está escrito en el código, aunque el addon tiene archivos de idioma.",
+   "why": "Se queda en este idioma para todos los jugadores.",
+   "fix": "Dale un identificador en cada archivo de idioma y usa GetString(ID). En XML, escribe el propio identificador: text=\"SI_...\"."
+  },
+  "language-blank-differs": {
+   "name": "Huecos distintos en un idioma",
+   "found": "{1} rellena en {2} otros huecos (<<1>>, %s) que en inglés.",
+   "why": "Si falta un hueco, el jugador no ve un nombre o un número, y un %s o %d de más o cambiado de orden puede parar el código con un error.",
+   "fix": "Usa los mismos huecos que el texto inglés, y deja %s y %d en el mismo orden."
+  },
+  "long-file": {
+   "name": "Archivo largo",
+   "found": "El archivo tiene {1} líneas de código. El límite es {2}.",
+   "why": "Cuanto más contiene un archivo, más cuesta encontrar la parte correcta, para ti y para una IA que tiene que leerlo todo.",
+   "fix": "Divídelo: una función del addon por archivo, con el diseño de la ventana aparte de la lógica."
+  },
+  "long-function": {
+   "name": "Función larga",
+   "found": "{1} tiene {2} líneas de código. El límite es {3}.",
+   "why": "Una función larga hace varias cosas, y un cambio en una puede romper otra.",
+   "fix": "Pasa cada tarea a su propia función local, con un nombre que diga lo que hace."
   }
  }
 }

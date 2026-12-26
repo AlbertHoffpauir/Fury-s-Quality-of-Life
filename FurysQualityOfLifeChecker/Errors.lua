@@ -50,7 +50,7 @@ local function RefreshSoon()
     refreshSoon = true
     zo_callLater(function()
         refreshSoon = false
-        pcall(C.RefreshView, "errors")
+        pcall(C.RefreshView, "errors")   -- check-ok no-pcall
     end, 500)
 end
 
@@ -87,7 +87,7 @@ end
 
 local function OnError(_, text)
     if type(text) ~= "string" or text == "" then return end
-    pcall(Catch, text)   -- never an error of its own while it handles one
+    pcall(Catch, text)   -- check-ok no-pcall: never an error of its own while it handles one
 end
 
 C.measures.errors = {

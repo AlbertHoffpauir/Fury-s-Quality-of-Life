@@ -19,6 +19,22 @@
     {"addon": "MissingLibrary", "note": "a library listed in DependsOn is not installed: unknown calls become a note", "notes": ["not made by this addon: GetUnitHealthPercent, NotHereDo. They may come from LibNotHere, which is not installed"], "hits": [
     ] },
     {"addon": "CodeRules", "note": "one file per code rule: hits and near-misses", "hits": [
+      ["anchor-to-middle", "anchor-to-middle.lua", 3, "should"],
+      ["english-name-test", "english-name-test.lua", 1, "should"],
+      ["local-made-later", "local-made-later.lua", 4, "must"],
+      ["long-file", "long-file.lua", 1, "tidy"],
+      ["long-function", "long-function.lua", 1, "tidy"],
+      ["or-after-and-call", "or-after-and-call.lua", 2, "tidy"],
+      ["pairs-over-saved", "pairs-over-saved.lua", 4, "must"],
+      ["same-key-twice", "same-key-twice.lua", 4, "must"],
+      ["same-key-twice", "same-key-twice.lua", 7, "must"],
+      ["setting-shared-field", "setting-shared-field.lua", 9, "must"],
+      ["single-bar", "single-bar.lua", 2, "should"],
+      ["text-cut-by-bytes", "text-cut-by-bytes.lua", 2, "should"],
+      ["text-cut-by-bytes", "text-cut-by-bytes.lua", 3, "should"],
+      ["text-set-while-typing", "text-set-while-typing.lua", 3, "should"],
+      ["timer-id-as-value", "timer-id-as-value.lua", 4, "should"],
+      ["width-in-pixels", "width-in-pixels.lua", 2, "should"],
       ["debug-print", "check-ok.lua", 9],
       ["color-by-hand", "color-by-hand.lua", 1],
       ["combat-result-in-lua", "combat-result-in-lua.lua", 10],
@@ -89,9 +105,19 @@
       ["picture-uncompressed", "art/raw.dds", 0]
     ] },
     {"addon": "LangCheck", "note": "a text id missing in one language", "hits": [
+      ["language-blank-differs", "lang/de.lua", 4, "should"],
+      ["language-blank-differs", "lang/fr.lua", 5, "should"],
+      ["text-not-translated", "LangCheck.lua", 3, "should"],
+      ["text-not-translated", "LangCheck.xml", 5, "should"],
+      ["text-not-translated", "LangCheck.xml", 11, "should"],
       ["language-key-missing", "lang/de.lua", 0]
     ] },
     {"addon": "LangCheck", "rules": "my-rules.json", "note": "own rules file asks for Spanish too", "hits": [
+      ["language-blank-differs", "lang/de.lua", 4, "should"],
+      ["language-blank-differs", "lang/fr.lua", 5, "should"],
+      ["text-not-translated", "LangCheck.lua", 3, "should"],
+      ["text-not-translated", "LangCheck.xml", 5, "should"],
+      ["text-not-translated", "LangCheck.xml", 11, "should"],
       ["language-key-missing", "lang/de.lua", 0],
       ["language-key-missing", "lang/es.lua", 0]
     ] },

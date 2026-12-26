@@ -5,6 +5,7 @@
 ## OptionalDependsOn: CodeRulesLib
 
 CodeRules.lua
+anchor-to-middle.lua
 check-ok.lua
 color-by-hand.lua
 combat-result-in-lua.lua
@@ -12,6 +13,7 @@ dead-code.lua
 debug-print.lua
 divider-line.lua
 effect-unit-in-lua.lua
+english-name-test.lua
 event-file-level.lua
 event-no-filter.lua
 every-frame.lua
@@ -20,15 +22,29 @@ global-field-function.lua
 global-name.lua
 handler-in-loop.lua
 history-comment.lua
+local-made-later.lua
 long-comment-top.lua
 long-comment.lua
+long-file-data.lua
+long-file.lua
+long-function.lua
 loop-not-lookup.lua
 nested-deep.lua
 no-such-game-function.lua
+or-after-and-call.lua
 or-after-call.lua
 own-helper.lua
+pairs-over-saved.lua
+same-key-twice.lua
 same-local-name.lua
 saved-data-servers.lua
+setting-shared-field.lua
 several-statements.lua
+single-bar.lua
 slash-file-level.lua
+text-cut-by-bytes.lua
+text-set-while-typing.lua
+timer-id-as-value.lua
 wide-line.lua
+width-in-pixels-scaled.lua
+width-in-pixels.lua

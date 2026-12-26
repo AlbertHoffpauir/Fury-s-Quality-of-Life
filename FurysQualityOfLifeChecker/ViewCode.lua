@@ -39,11 +39,8 @@ end
 
 local function LevelWord(level) return S[LEVEL_KEYS[level] or "TIDY"] end
 
--- Text from addon files is shown as written: a single | would start a color or a picture in a label.
-local function Shown(text) return (string.gsub(text, "|", "||")) end
-
 -- One row per finding: { rule, level, file, line, code, args... } in the results file. args stay as
--- written for the fix list; the window shows them through Shown.
+-- written for the fix list; the window shows them through C.Shown.
 local function MakeRows(results)
     local rows = {}
     for _, addon in ipairs(results.addons) do
@@ -51,15 +48,16 @@ local function MakeRows(results)
             local args, shown = {}, {}
             for i = 6, #f do
                 args[#args + 1] = tostring(f[i])
-                shown[#shown + 1] = Shown(args[#args])
+                shown[#shown + 1] = C.Shown(args[#args])
             end
             local level = zo_clamp(tonumber(f[2]) or 3, 1, 3)
             local row = { addon = tostring(addon.name or "?"), rule = tostring(f[1] or ""), level = level,
                           file = tostring(f[3] or ""), line = tonumber(f[4]) or 0, args = args }
-            row.code = Shown(tostring(f[5] or ""))
+            row.code = C.Shown(tostring(f[5] or ""))
             row.name = C.RuleText(row.rule, "name")
             row.fix = C.Fill(C.RuleText(row.rule, "fix"), shown)
             row.found = C.Fill(C.RuleText(row.rule, "found"), shown)
+            row.why = C.Fill(C.RuleText(row.rule, "why"), shown)
             rows[#rows + 1] = row
         end
     end
@@ -150,7 +148,7 @@ local function ShowDetail(row)
     detail.title:SetText(LevelColor(row.level):Colorize(LevelWord(row.level)) .. "  " .. row.name .. "  ·  " .. place)
     detail.code:SetText(zo_strtrim(row.code) ~= "" and zo_strtrim(row.code) or "-")
     detail.found:SetText(row.found)
-    detail.why:SetText(T.MUTED:Colorize(S.WHY) .. " " .. C.RuleText(row.rule, "why"))
+    detail.why:SetText(T.MUTED:Colorize(S.WHY) .. " " .. row.why)
     detail.fix:SetText(T.MUTED:Colorize(S.FIX) .. " " .. row.fix)
 end
 
@@ -226,9 +224,14 @@ local function BuildBars(view)
     search = T.SearchBox(NAME .. "Search", bar2, 220, GetString(SI_LIBFURY_W_SEARCH), function() C.Refresh() end, S.SEARCH_TIP)
     search:SetAnchor(LEFT, bar2, LEFT, 0, 0)
     counts = Label(NAME .. "Counts", bar2, T.FONT_BODY, T.TEXT)
-    counts:SetAnchor(LEFT, search, RIGHT, 16, 0)
     info = Label(NAME .. "Info", bar2, T.FONT_SMALL, T.MUTED)
     info:SetAnchor(RIGHT, bar2, RIGHT, 0, 0)
+    counts:SetHeight(22)
+    counts:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
+    counts:SetAnchor(LEFT, search, RIGHT, 16, 0)
+    counts:SetAnchor(RIGHT, info, LEFT, -16, 0)
+    counts:SetMouseEnabled(true)
+    T.Tip(counts, function() return counts:WasTruncated() and counts:GetText() or nil end)
 end
 
 local function BuildList(view)

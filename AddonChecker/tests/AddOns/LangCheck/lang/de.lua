@@ -1,2 +1,5 @@
 SafeAddString(SI_LANGCHECK_TITLE, "Sprachtests", 1)
 SafeAddString(SI_LANGCHECK_HELLO, "Hallo", 1)
+SafeAddString(SI_LANGCHECK_COUNT, "<<2>>: <<1>> fertig", 1)
+SafeAddString(SI_LANGCHECK_SPENT, "%d Gold von %s", 1)
+SafeAddString(SI_LANGCHECK_LOOT, "Fury's Loot zeigen", 1)

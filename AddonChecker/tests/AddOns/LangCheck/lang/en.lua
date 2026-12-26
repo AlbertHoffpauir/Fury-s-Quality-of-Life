@@ -1,3 +1,6 @@
 ZO_CreateStringId("SI_LANGCHECK_TITLE", "Language tests")
 ZO_CreateStringId("SI_LANGCHECK_HELLO", "Hello")
 ZO_CreateStringId("SI_LANGCHECK_BYE", "Bye")
+ZO_CreateStringId("SI_LANGCHECK_COUNT", "<<1>> of <<2>> done")
+ZO_CreateStringId("SI_LANGCHECK_SPENT", "%s spent %d gold")
+ZO_CreateStringId("SI_LANGCHECK_LOOT", "Show Fury's Loot")

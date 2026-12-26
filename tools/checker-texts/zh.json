@@ -585,6 +585,102 @@
    "found": "{1} 是游戏已有辅助函数的自制副本。",
    "why": "游戏自带的版本经过测试，读者也早已熟悉。",
    "fix": "使用游戏自带的：zo_strtrim、zo_clamp、zo_round、ZO_ShallowTableCopy 或 ZO_DeepTableCopy。"
+  },
+  "or-after-and-call": {
+   "name": "and ... or 之间的游戏调用",
+   "found": "{1}() 总会返回一个值，但当前面的部分为假时，or {2} 仍会生效。",
+   "why": "这一行没有错，但上传检查会把它看成给 {1}() 的多余默认值。",
+   "fix": "改写成 if ... then ... else ... end。"
+  },
+  "local-made-later": {
+   "name": "局部名称在声明行之前使用",
+   "found": "这里使用了 {1}，但文件到下面第 {2} 行才把它声明为局部变量。",
+   "why": "在这个位置，该名称是一个空的全局变量，代码会在没有任何警告的情况下得到 nil。",
+   "fix": "把 local {1} 移到这个函数上面，或在文件开头写 local {1}，并去掉第 {2} 行的 local。"
+  },
+  "setting-shared-field": {
+   "name": "两个设置共用一个保存字段",
+   "found": "这个设置写入 {1}，第 {2} 行的设置也写入它。",
+   "why": "打开或关闭其中一个，另一个也会跟着改变。",
+   "fix": "给每个设置单独的保存字段，并把旧值复制一次，让玩家保留原来的设置。"
+  },
+  "pairs-over-saved": {
+   "name": "对保存变量使用 pairs()",
+   "found": "pairs() 遍历的 {1} 是一个 ZO_SavedVars 对象。",
+   "why": "该对象只是把读取转给保存的表。pairs() 看不到其中玩家的值。",
+   "fix": "按名称读取字段，或把列表放进其中的一个表，再遍历那个表。"
+  },
+  "same-key-twice": {
+   "name": "同一列表中名称重复",
+   "found": "{1} 已在第 {2} 行设置。以后面的为准。",
+   "why": "前面的那个会在没有任何警告的情况下丢失。",
+   "fix": "给其中一个改名，或删除不需要的那个。"
+  },
+  "timer-id-as-value": {
+   "name": "计时器编号被当作值",
+   "found": "zo_callLater 会把计时器编号传给 {1}，而它把这个编号当作 {2}。",
+   "why": "这样 {2} 就成了一个没人想传入的数字，并且会被当作真。",
+   "fix": "写成 zo_callLater(function() {1}() end, ...)。"
+  },
+  "text-set-while-typing": {
+   "name": "在 OnTextChanged 中使用 SetText",
+   "found": "{1}:SetText 在同一个输入框的 OnTextChanged 中运行。",
+   "why": "设置文本会再次触发 OnTextChanged，玩家输入时光标会乱跳。",
+   "fix": "用 SetMaxInputChars 或 SetTextType 限制输入，或在输入框失去焦点时再整理文本。"
+  },
+  "anchor-to-middle": {
+   "name": "角锚点与边锚点混用",
+   "found": "该控件先锚定在 {1}，再锚定在 {2}。",
+   "why": "{2} 是那条边的中点，因此也会固定控件的高度和位置。",
+   "fix": "要横向拉伸控件，请用两个角，例如 TOPLEFT 和 TOPRIGHT，并使用相同的 y 偏移。"
+  },
+  "width-in-pixels": {
+   "name": "以像素计算的文本宽度",
+   "found": "使用了 GetStringWidth，但这个文件从未查看界面缩放。",
+   "why": "GetStringWidth 返回的是屏幕像素。界面缩放不为 1 时宽度就是错的。",
+   "fix": "除以 GetUIGlobalScale()，或对带有该文本的标签使用 GetTextWidth()。"
+  },
+  "text-cut-by-bytes": {
+   "name": "文本在字符中间被截断",
+   "found": "string.sub 按字节截断这段文本。",
+   "why": "带重音的字母、西里尔字母和亚洲文字占 2 到 4 个字节。从中间截断会显示损坏的符号。",
+   "fix": "让标签自动缩短：SetMaxLineCount(1) 和 SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)。否则请在字符之间截断。"
+  },
+  "single-bar": {
+   "name": "文本中的单个 |",
+   "found": "显示的文本中有一个单独的 |。",
+   "why": "游戏会把 | 当作颜色或图片代码的开头并吞掉它，后面的内容也常常一起消失。",
+   "fix": "要显示一个 |，请写 ||。"
+  },
+  "english-name-test": {
+   "name": "用英文比较游戏名称",
+   "found": "{1}() 与英文文本 \"{2}\" 进行比较。",
+   "why": "{1}() 会以玩家的语言返回，所以对不使用英文游戏的玩家永远不会匹配。",
+   "fix": "比较 ID，不要比较名称。"
+  },
+  "text-not-translated": {
+   "name": "语言文件之外的文本",
+   "found": "文本 \"{1}\" 写在代码中，而该插件有语言文件。",
+   "why": "它对每位玩家都保持这种语言。",
+   "fix": "在每个语言文件中给它一个文本 ID，并使用 GetString(ID)。在 XML 中直接写 ID：text=\"SI_...\"。"
+  },
+  "language-blank-differs": {
+   "name": "某种语言的占位符不同",
+   "found": "{2} 中的 {1} 使用的占位符（<<1>>、%s）与英文不同。",
+   "why": "缺少占位符时，玩家看不到某个名称或数字；多出或调换的 %s 或 %d 可能让代码报错停止。",
+   "fix": "使用与英文文本相同的占位符，并保持 %s 和 %d 的顺序。"
+  },
+  "long-file": {
+   "name": "过长的文件",
+   "found": "该文件有 {1} 行代码。上限是 {2} 行。",
+   "why": "一个文件里的内容越多，就越难找到要改的地方，对你和必须读完全部内容的 AI 都一样。",
+   "fix": "把它拆开：每个文件一个功能，窗口布局与逻辑分开。"
+  },
+  "long-function": {
+   "name": "过长的函数",
+   "found": "{1} 有 {2} 行代码。上限是 {3} 行。",
+   "why": "过长的函数会做好几件事，改动其中一件可能会弄坏另一件。",
+   "fix": "把每件事移到单独的局部函数中，并用名称说明它做什么。"
   }
  }
 }

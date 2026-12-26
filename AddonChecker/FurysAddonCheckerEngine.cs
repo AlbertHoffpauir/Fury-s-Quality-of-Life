@@ -1356,7 +1356,7 @@ namespace FurysAddonChecker
     }
 
     // Runs the checks on one addon folder.
-    public sealed class Checker
+    public sealed partial class Checker
     {
         public readonly Catalog Rules;
         public readonly GameData Game;
@@ -1382,6 +1382,7 @@ namespace FurysAddonChecker
         public AddonReport Check(string dir)
         {
             addon = Addon.Open(dir);
+            xmlLines.Clear();
             report = new AddonReport { Name = addon.Name, Folder = addon.Dir };
             if (addon.Manifest == null)
             {
@@ -1423,12 +1424,17 @@ namespace FurysAddonChecker
             foreach (LuaFile f in addon.Lua)
             {
                 bool own = !f.Library;
+                List<Func> functions = Functions(f);
                 if (own) FileRules(f);
+                if (own) Mistakes(f, functions);
                 if (own && !f.Language) CleanCode(f);
+                if (own && !f.Language) Size(f, functions);
                 PatternRules(f);
             }
             GlobalRules();
             EventFilters();
+            PairsOverSaved();
+            Texts();
             ManifestPatterns();
             Finish();
             return report;
@@ -1775,6 +1781,7 @@ namespace FurysAddonChecker
         static readonly Regex OrDefault = new Regex(@"^\s*or\s+(-?\d[\w.]*|""[^""]*""|'[^']*'|\{\s*\}|nil|false)(?![\w.:(\[])", RegexOptions.Compiled);
         static readonly Regex CapitalCall = new Regex(@"(?<![\w.:])([A-Z][A-Za-z0-9_]*)\s*\(", RegexOptions.Compiled);
         static readonly Regex Compared = new Regex(@"(?:[=~<>]=|[<>])\s*$", RegexOptions.Compiled);
+        static readonly Regex BehindAnd = new Regex(@"\band\s+$", RegexOptions.Compiled);
         static readonly Regex FieldFunction = new Regex(@"^\s+([A-Z]\w*)\s*=\s*function\s*\(", RegexOptions.Compiled);
         static readonly Regex EndsWithEnd = new Regex(@"\bend\b\s*,?\s*$", RegexOptions.Compiled);
         static readonly Regex SavedVars = new Regex(@"ZO_SavedVars\s*:\s*(New\w+)\s*\(", RegexOptions.Compiled);
@@ -1848,7 +1855,8 @@ namespace FurysAddonChecker
                     if (Compared.IsMatch(line.Substring(0, m.Index))) continue;
                     int at = close + 1 + om.Groups[1].Index;
                     string shown = at + om.Groups[1].Length <= raw.Length ? raw.Substring(at, om.Groups[1].Length) : om.Groups[1].Value;
-                    Add("or-after-call", f.Rel, n, raw, fn, shown);
+                    bool behindAnd = BehindAnd.IsMatch(line.Substring(0, m.Index));
+                    Add(behindAnd ? "or-after-and-call" : "or-after-call", f.Rel, n, raw, fn, shown);
                 }
                 var found = new SortedDictionary<string, bool>(StringComparer.Ordinal);
                 foreach (Regex rx in new[] { Cond, AndTest, NotTest, NilCompare, TypeCheck, Guard })
@@ -2116,6 +2124,7 @@ namespace FurysAddonChecker
                 if (f.Parse == null || f.Library) continue;
                 var written = new Words();
                 var called = new Words();
+                Dictionary<string, int> made = LaterMade(f);
                 foreach (Ref r in f.Parse.Refs)
                 {
                     if (r.Write)
@@ -2127,6 +2136,7 @@ namespace FurysAddonChecker
                     }
                     if (!r.Call || namesOld || Game.Names.Count == 0 || called.Has(r.Name)) continue;
                     if (LuaNames.Has(r.Name) || Game.Names.Has(r.Name) || defined.Has(r.Name) || tested.Has(r.Name) || Rules.AllowedGlobal(r.Name)) continue;
+                    if (UsedTooEarly(r, made)) continue;
                     called.Add(r.Name);
                     if (missing.Count > 0)
                     {
@@ -2571,6 +2581,7 @@ namespace FurysAddonChecker
             var lines = new Dictionary<string, string[]>(StringComparer.Ordinal);
             foreach (LuaFile f in addon.Lua) lines[f.Rel] = f.Lines;
             lines[addon.Manifest.Rel] = addon.Manifest.Lines;
+            foreach (var x in xmlLines) lines[x.Key] = x.Value;
             var kept = new List<Finding>();
             foreach (Finding x in report.Findings)
             {

@@ -4,3 +4,4 @@
 
 lang/$(language).lua
 LangCheck.lua
+LangCheck.xml

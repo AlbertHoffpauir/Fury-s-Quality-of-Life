@@ -45,13 +45,18 @@ def rule_key(rule_id, field):
     return 'R_' + rule_id.upper().replace('-', '_') + '_' + field.upper()
 
 
+def in_label(text):
+    """A rule's text as a label needs it: the game reads a single | as the start of a color or picture."""
+    return text.replace('|', '||')
+
+
 def english():
     texts = dict(load(os.path.join(TEXTS, 'en.json')))
     order = list(texts)
     for rule in load(RULES)['rules']:
         for field in FIELDS:
             key = rule_key(rule['id'], field)
-            texts[key] = rule[field]
+            texts[key] = in_label(rule[field])
             order.append(key)
     return texts, order
 
@@ -61,7 +66,7 @@ def translated(lang):
     texts = dict(data.get('window', {}))
     for rule_id, fields in data.get('rules', {}).items():
         for field, text in fields.items():
-            texts[rule_key(rule_id, field)] = text
+            texts[rule_key(rule_id, field)] = in_label(text)
     return texts
 
 

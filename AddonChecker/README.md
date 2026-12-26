@@ -8,7 +8,7 @@ It is part of Fury's Quality of Life, and works on its own too: it needs neither
 
 **AI disclosure:** This helper's code was written with the assistance of AI, working from my designs and direction. I test every release before it goes up, and I maintain it. Please report problems in the Quality of Life comments on ESOUI or here on GitHub.
 
-Version 1.1.0, a public test version. Rules 1.0.1, for game version 101051.
+Version 1.2.0, a public test version. Rules 1.1.0, for game version 101051.
 
 ## Get it
 
@@ -55,8 +55,8 @@ Tabs separate the columns. Paste the list into an AI assistant as it is: the lin
 ## The levels
 
 - **Must fix:** errors, and things that break for players: a syntax error, a game function that does not exist, a file the manifest lists that is not there, a global name that can clash with another addon.
-- **Should fix:** it works, but costs players speed or trouble: an event without a filter, work on every frame, saved data shared by the NA and EU servers by accident.
-- **Tidy:** smaller and easier to read: lines too wide, commented-out code, debug prints left in.
+- **Should fix:** it works, but costs players speed or trouble: an event without a filter, work on every frame, saved data shared by the NA and EU servers by accident, a text that is never translated.
+- **Tidy:** smaller and easier to read: lines too wide, commented-out code, debug prints left in, a file or function that has grown too long.
 
 ## The rules
 
@@ -68,12 +68,22 @@ Tabs separate the columns. Paste the list into an AI assistant as it is: the lin
 | Clean code | `divider-line` | Tidy | Divider line |
 | Clean code | `history-comment` | Tidy | History in a comment |
 | Clean code | `long-comment` | Tidy | Long comment block |
+| Clean code | `long-file` | Tidy | Long file |
+| Clean code | `long-function` | Tidy | Long function |
 | Clean code | `loop-not-lookup` | Tidy | Loop that should be a lookup |
 | Clean code | `nested-deep` | Tidy | Nested too deep |
 | Clean code | `own-helper` | Tidy | Own copy of a game helper |
 | Clean code | `same-local-name` | Tidy | Same local name twice |
 | Clean code | `several-statements` | Tidy | Several statements on one line |
 | Clean code | `wide-line` | Tidy | Line too wide |
+| Common mistakes | `anchor-to-middle` | Should fix | Corner anchor with a side anchor |
+| Common mistakes | `local-made-later` | Must fix | Local used above its line |
+| Common mistakes | `pairs-over-saved` | Must fix | pairs() over saved variables |
+| Common mistakes | `same-key-twice` | Must fix | Same name twice in one list |
+| Common mistakes | `setting-shared-field` | Must fix | Two settings, one saved field |
+| Common mistakes | `text-set-while-typing` | Should fix | SetText inside OnTextChanged |
+| Common mistakes | `timer-id-as-value` | Should fix | Timer number taken as a value |
+| Common mistakes | `width-in-pixels` | Should fix | Text width in pixels |
 | Events and speed | `combat-result-in-lua` | Should fix | Combat result tested in Lua |
 | Events and speed | `effect-unit-in-lua` | Tidy | Effect unit tested in Lua |
 | Events and speed | `event-file-level` | Must fix | Event registered at load |
@@ -83,10 +93,16 @@ Tabs separate the columns. Paste the list into an AI assistant as it is: the lin
 | Events and speed | `slash-file-level` | Should fix | Slash command set at load |
 | Game function names | `existence-test` | Should fix | Test for a game name |
 | Game function names | `no-such-game-function` | Must fix | Game function not found |
+| Game function names | `or-after-and-call` | Tidy | Game call between and ... or |
 | Game function names | `or-after-call` | Tidy | Needless or after a game call |
 | Global names | `global-field-function` | Should fix | Field that reads as a global |
 | Global names | `global-name` | Must fix | Global name |
+| Languages | `english-name-test` | Should fix | Game name compared in English |
+| Languages | `language-blank-differs` | Should fix | Different blanks in a language |
 | Languages | `language-key-missing` | Should fix | Text missing in a language |
+| Languages | `single-bar` | Should fix | Single \| in a text |
+| Languages | `text-cut-by-bytes` | Should fix | Text cut inside a letter |
+| Languages | `text-not-translated` | Should fix | Text outside the language files |
 | Lua syntax | `lua-syntax` | Must fix | Lua syntax error |
 | Manifest | `library-min-old` | Should fix | Library minimum too old (off unless your rules file turns it on) |
 | Manifest | `library-min-version` | Should fix | Library minimum version |
@@ -141,7 +157,7 @@ Everything in it is optional:
 
 - **off / on:** rules to switch off, or back on.
 - **levels:** a rule's level: "must", "should" or "tidy".
-- **limits:** a number changes the rule's main limit (width, depth or lines). An object sets its limits by name: `language-key-missing` takes `require`, the languages every text must have; `history-comment` takes `words`, extra words that mark history in a comment.
+- **limits:** a number changes the rule's main limit (width, depth or lines). An object sets its limits by name: `language-key-missing` takes `require`, the languages every text must have; `history-comment` takes `words`, extra words that mark history in a comment. `long-file` (800) and `long-function` (100) count lines of code: comments, empty lines and tables of data do not count.
 - **globals:** global names that are fine for your addons. `*` matches any run of characters.
 - **skip:** leaves out findings of one rule (or of all, without "rule") in matching files (`*` and `**` work), optionally only when the line holds "text".
 - **rules:** your own rules. `pattern` is a .NET regular expression; `not` (optional) is one that, when it matches the line, keeps it quiet. `where` says what the pattern sees: "code" (code only, with comments and the inside of strings blanked out), "comment", "string", "line" (the whole line) or "manifest" (the .txt manifest). `files` and `skip_files` pick the files (default `*.lua`, or `*.txt` for the manifest). `found` can use `{1}`, `{2}` for the pattern's groups. Own rules are listed under Checks as "Own rules", or under their own "group".

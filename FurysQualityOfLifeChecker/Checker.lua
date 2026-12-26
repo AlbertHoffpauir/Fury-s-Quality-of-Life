@@ -13,10 +13,10 @@ ZO_CreateStringId("SI_BINDING_NAME_FURYSQUALITYOFLIFECHECKER_RECORD", S.BINDING_
 
 C.name = "FurysQualityOfLifeChecker"
 C.title = "Fury's Addon Checker"
-C.version = "2026.12.25.01"
+C.version = "2026.12.25.02"
 -- The newest helper on GitHub (the helper's tests hold it to AddonChecker/version.json), so results from an
 -- older helper get a line that a newer one is out.
-C.NEWEST_HELPER = "1.1.0"
+C.NEWEST_HELPER = "1.2.0"
 C.HELPER_URL = "https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/tree/main/AddonChecker"
 
 local DAY = 86400
@@ -76,6 +76,9 @@ function C.Results()
     return r
 end
 
+-- Text from addon files is shown as written: a single | would start a color or a picture in a label.
+function C.Shown(text) return (string.gsub(text, "|", "||")) end
+
 -- A rule's text: this addon's own wording (in the game's language) when it knows the rule, else the
 -- English the helper sent with the results. field = name, found, why or fix.
 function C.RuleText(id, field)
@@ -84,7 +87,7 @@ function C.RuleText(id, field)
     if own then return own end
     local r = C.Results()
     local sent = r and type(r.texts) == "table" and r.texts[id]
-    return type(sent) == "table" and sent[field] or (field == "name" and id or "")
+    return type(sent) == "table" and sent[field] and C.Shown(sent[field]) or (field == "name" and id or "")
 end
 
 -- The helper's English text of a rule, for the fix list (always English, for an AI assistant).
