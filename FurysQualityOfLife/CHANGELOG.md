@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.10
+- House editor, Helpers: the Furniture Vault no longer counts as a coffer, so nothing is stacked on it and "Storage coffers" leaves it alone.
+- House editor, Helpers: your assistants and the Furniture Vault stand next to each other in every arrangement, with the chests and coffers together, so there is less running back and forth. No assistant is hidden beside the vault.
+
 ## 2026.12.25.09
 - House editor, Snap: it works as before, and now tells you what it does. Each press closes one gap, so a second press moves the item again, to the nearest item in another direction. The tip says so, and a line after each press says whether another one would move it.
 

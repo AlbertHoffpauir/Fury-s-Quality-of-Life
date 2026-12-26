@@ -19,6 +19,8 @@ local CHESTS = { [4674] = true, [4678] = true, [4679] = true, [4680] = true }
 function HE.HelperSort(id)
     local _, collectible = HE.Ident(id)
     if collectible == 0 then return "other" end
+    -- the game files the Furniture Vault under house banks too
+    if collectible == GetFurnitureVaultCollectibleId() then return "other" end
     if CHESTS[collectible] then return "chest" end
     local category = GetCollectibleCategoryType(collectible)
     if category == COLLECTIBLE_CATEGORY_TYPE_ASSISTANT then return "assistant" end
@@ -44,8 +46,23 @@ local function Around(inner, outer)
     return all
 end
 
+local function Joined(...)
+    local all = {}
+    for _, list in ipairs({ ... }) do
+        for _, one in ipairs(list) do all[#all + 1] = one end
+    end
+    return all
+end
+
+local function BySort(places)
+    local by = { chest = {}, coffer = {}, other = {} }
+    for _, item in ipairs(places) do table.insert(by[item.sort], item) end
+    return by
+end
+
 local function Horseshoe(people, places)
-    local list = Around(people, places)
+    local by = BySort(places)
+    local list = Around(Joined(people, by.other), Joined(by.chest, by.coffer))
     local total = 0
     for _, item in ipairs(list) do total = total + math.max(item.size.w, LEAST_WIDE) + ROOM end
     local radius = math.max(NEAREST, total / HORSESHOE)
@@ -60,15 +77,21 @@ local function Horseshoe(people, places)
     return list
 end
 
--- Columns side by side with their backs in one line, each a pile of one or two items.
+-- Columns side by side, each a pile of one or two items. Backs in one line, but the assistants stand in
+-- line with the front of the deepest item, so none is hidden beside it.
 local function SideBySide(columns)
-    local list, x, last = {}, 0, nil
+    local list, x, last, deepest = {}, 0, nil, 0
+    for _, column in ipairs(columns) do
+        for _, item in ipairs(column) do deepest = math.max(deepest, item.size.d) end
+    end
     for _, column in ipairs(columns) do
         local wide, y = 0, 0
         for _, item in ipairs(column) do wide = math.max(wide, item.size.w) end
         if last then x = x + (last.close and column.close and CLOSE_GAP or GAP) end
         for _, item in ipairs(column) do
-            item.x, item.y, item.z, item.a = x + wide / 2, y, -item.size.d / 2, Facing(item)
+            local half = item.size.d / 2
+            item.x, item.y, item.a = x + wide / 2, y, Facing(item)
+            item.z = item.sort == "assistant" and half - deepest or -half
             y = y + item.size.h
             list[#list + 1] = item
         end
@@ -88,17 +111,17 @@ local function Columns(items, high)
     return columns
 end
 
+-- The Furniture Vault and other kinds at the outer end, the assistants next to them, then the chests.
 local function Straight(people, places)
-    return SideBySide(Columns(Around(people, places), 1))
+    local by = BySort(places)
+    return SideBySide(Columns(Joined(by.other, people, by.chest, by.coffer), 1))
 end
 
--- Chests two high in the middle, coffers two high beside them, then the rest and the assistants.
+-- The same, with the chests two high in one block and the coffers two high on both sides of them.
 local function Wall(people, places)
-    local by = { chest = {}, coffer = {}, other = {} }
-    for _, item in ipairs(places) do table.insert(by[item.sort], item) end
-    local columns = Around(Columns(by.chest, 2), Columns(by.coffer, 2))
-    columns = Around(columns, Columns(by.other, 1))
-    return SideBySide(Around(columns, Columns(people, 1)))
+    local by = BySort(places)
+    local block = Around(Columns(by.chest, 2), Columns(by.coffer, 2))
+    return SideBySide(Joined(Columns(Joined(by.other, people), 1), block))
 end
 
 -- shape: "wall", "row", or the horseshoe. Every move carries its footprint for the preview.
