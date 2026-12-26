@@ -5,7 +5,7 @@
 ## AddOnVersion: 2026122501
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysQualityOfLifeChecker_SV
-## DependsOn: LibFury>=2026122402
+## DependsOn: LibFury>=2026122504
 
 lang/strings.lua
 lang/$(language).lua
