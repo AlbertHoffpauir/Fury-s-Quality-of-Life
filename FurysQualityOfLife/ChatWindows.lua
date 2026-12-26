@@ -24,11 +24,13 @@ local tucked = false            -- the main chat is minimized
 local watching = false
 
 -- The main chat's background, for the windows that match it (these and the loot history). Whatever drew
--- it is copied: the game or an addon. A hook on its two setters tells when it was painted again.
+-- it is copied: the game or an addon. The game lets nobody hook a control's setters safely, so while a
+-- window matches, the main chat is compared once a second.
 local EDGE_FILE, EDGE_SIZE = 256, 32       -- the game's edge art; chat addons keep its measures
 local function MainBg() return ZO_ChatWindow:GetNamedChild("Bg") end
 local followers = {}                       -- [name] = what to run when the main chat's look changed
-local hooked, waiting = false, false
+local LOOK_EVERY = 1000                    -- ms
+local lastLook                             -- what the main chat looked like at the last compare
 
 local function SetArt(bg, center, edge)
     bg:SetCenterTexture(center)
@@ -58,24 +60,24 @@ function QOL.MainChatArt(bg)
     bg:SetCenterColor(main:GetCenterColor())
 end
 
-local function TellFollowers()
-    waiting = false
+local function CompareMainChat()
+    local main = MainBg()
+    local r, g, b, a = main:GetCenterColor()
+    local _, _, _, minAlpha, maxAlpha = GetChatContainerColors(1)   -- 1 = the main chat
+    local look = table.concat({ main:GetCenterTextureFileName(), main:GetEdgeTextureFileName(),
+        r, g, b, a, minAlpha, maxAlpha }, " ")
+    if look == lastLook then return end
+    lastLook = look
     for _, follow in pairs(followers) do follow() end
 end
 
--- One repaint calls the setters several times: the copy waits for the next frame.
-local function OnPainted()
-    if waiting or not next(followers) then return end
-    waiting = true
-    zo_callLater(TellFollowers, 0)
-end
-
 function QOL.FollowMainChat(name, follow)
+    if not follow and not followers[name] then return end
     followers[name] = follow
-    if hooked or not follow then return end
-    hooked = true
-    SecurePostHook(MainBg(), "SetCenterTexture", OnPainted)
-    SecurePostHook(MainBg(), "SetCenterColor", OnPainted)
+    EVENT_MANAGER:UnregisterForUpdate(QOL.name .. "MainChatLook")
+    if next(followers) then
+        EVENT_MANAGER:RegisterForUpdate(QOL.name .. "MainChatLook", LOOK_EVERY, CompareMainChat)
+    end
 end
 
 -- The drop-down lists in the settings: "None", then your chat tabs A to Z. Filled in place when
