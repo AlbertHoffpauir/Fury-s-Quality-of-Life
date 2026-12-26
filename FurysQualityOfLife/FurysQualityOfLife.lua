@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.26.05"
+QOL.version = "2026.12.26.06"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.

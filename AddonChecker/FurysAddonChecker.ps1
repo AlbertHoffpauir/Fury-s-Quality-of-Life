@@ -1,5 +1,5 @@
 <#
-Fury's Addon Checker from the command line.
+Fury's QoL Addon Toolset from the command line.
 
   FurysAddonChecker.ps1 -Path <addon folder>[,<another>...] [-FixList <file>] [-Json <file>]
                         [-Rules <your rules file>] [-Only <check group>[,<another>...]] [-NoGame] [-Quiet]
@@ -32,13 +32,13 @@ try {
     . (Join-Path $PSScriptRoot 'FurysAddonCheckerEngine.ps1')
     $result = Invoke-AddonCheck -Path $Path -Rules $Rules -Only $Only
 } catch {
-    [Console]::Error.WriteLine("Fury's Addon Checker could not run: " + $_.Exception.Message)
+    [Console]::Error.WriteLine("Fury's QoL Addon Toolset could not run: " + $_.Exception.Message)
     exit 2
 }
 
 $names = @{ must = 'MUST'; should = 'SHOULD'; tidy = 'TIDY' }
 if (-not $Quiet) {
-    Write-Output ("Fury's Addon Checker {0}. {1}" -f $CheckerVersion, (Get-CheckerRulesLine $result))
+    Write-Output ("Fury's QoL Addon Toolset {0}. {1}" -f $CheckerVersion, (Get-CheckerRulesLine $result))
     foreach ($p in $result.Catalog.Problems) { Write-Output ('Your rules file: ' + $p) }
 }
 $mustTotal = 0
@@ -76,7 +76,7 @@ try {
         if (-not $Quiet) { Write-Output $line }
     }
 } catch {
-    [Console]::Error.WriteLine("Fury's Addon Checker could not write a file: " + $_.Exception.Message)
+    [Console]::Error.WriteLine("Fury's QoL Addon Toolset could not write a file: " + $_.Exception.Message)
     exit 2
 }
 

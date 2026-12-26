@@ -1,4 +1,4 @@
-// Fury's Addon Checker: every check, in plain C# 5 so Windows PowerShell 5.1 can build it without installs.
+// Fury's QoL Addon Toolset: every check, in plain C# 5 so Windows PowerShell 5.1 can build it without installs.
 // FurysAddonCheckerEngine.ps1 builds this file once and keeps the result in the helper's data folder.
 // It only reads addon files. Writing (fix list, results for the game) is done by the PowerShell side.
 using System;
@@ -2725,7 +2725,7 @@ namespace FurysAddonChecker
             }
             var sb = new StringBuilder();
             sb.Append("FIX LIST: ").Append(string.Join(", ", names.ToArray())).Append('\n');
-            sb.AppendFormat(CultureInfo.InvariantCulture, "Checked {0} by Fury's Addon Checker {1}, rules {2}. {3} must fix, {4} should fix, {5} tidy.\n",
+            sb.AppendFormat(CultureInfo.InvariantCulture, "Checked {0} by Fury's QoL Addon Toolset {1}, rules {2}. {3} must fix, {4} should fix, {5} tidy.\n",
                 checkedAt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture), helper, c.Version, must, should, tidy);
             sb.Append('\n');
             sb.Append("For an AI assistant: fix every line below, in the file and at the line given. Change nothing else.\n");

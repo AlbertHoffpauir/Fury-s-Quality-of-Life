@@ -1,4 +1,4 @@
-# Fury's Addon Checker: the Windows program
+# Fury's QoL Addon Toolset: the Windows program
 
 The source of `FurysAddonChecker.exe`. How to get it and use it: [AddonChecker](../AddonChecker/README.md).
 The checks and the rules are the ones in that folder, `FurysAddonCheckerEngine.cs`, the `Checks*.cs` files and

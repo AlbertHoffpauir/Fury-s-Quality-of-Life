@@ -292,7 +292,7 @@ Your own frame: class icon, name and champion points in gold on top, then health
 ## Side panel
 
 *Starts turned off.*  
-A small upright bar of seven buttons on the game screen, A to Z (more in a house you can edit, and one more while the addon checker is on). Assistant: click it for a menu of the kinds you own (banker, merchant, ragpicker for deconstruction, armorer, smuggler) and pick one to summon it; which banker, merchant and so on is picked in the settings, else the first one you own. Companion: click it for a menu of the companions you own. Each shows the one you have out, and picking that one again sends it away. Difficulty: shows normal or veteran; click to switch, when the game lets you (solo or as group leader, not inside a dungeon). Emotes: click it for your favorite emotes, A to Z, and All emotes, which opens the game's Emotes window; right-click an emote there and pick Add to side panel favorites, and right-click a favorite in the menu to take it off. Fury's QoL Checker: only while that addon is on, opens or closes its window. House lights: only in a house where you can change the lights, a light switch that turns them all on or all off (see House lights). Role: shows your group finder role; click it to pick another. Tools: click it for a menu of the tools you own from Collections > Tools (like the Antiquarian's Eye), A to Z; pick one to use it. The buttons need the mouse cursor. Every button has a hover tip. Movable.  
+A small upright bar of seven buttons on the game screen, A to Z (more in a house you can edit, and one more while the addon checker is on). Assistant: click it for a menu of the kinds you own (banker, merchant, ragpicker for deconstruction, armorer, smuggler) and pick one to summon it; which banker, merchant and so on is picked in the settings, else the first one you own. Companion: click it for a menu of the companions you own. Each shows the one you have out, and picking that one again sends it away. Difficulty: shows normal or veteran; click to switch, when the game lets you (solo or as group leader, not inside a dungeon). Emotes: click it for your favorite emotes, A to Z, and All emotes, which opens the game's Emotes window; right-click an emote there and pick Add to side panel favorites, and right-click a favorite in the menu to take it off. Fury's QoL Addon Toolset: only while that addon is on, opens or closes its window. House lights: only in a house where you can change the lights, a light switch that turns them all on or all off (see House lights). Role: shows your group finder role; click it to pick another. Tools: click it for a menu of the tools you own from Collections > Tools (like the Antiquarian's Eye), A to Z; pick one to use it. The buttons need the mouse cursor. Every button has a hover tip. Movable.  
 
 ## Stack tracker: Crux number on skills (Arcanist)
 
@@ -629,8 +629,8 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 
 ## Addon checker
 
-*For addon authors. A second addon in the same download: Fury's QoL Checker. Nothing in it runs until you turn it on.*  
-It reads an addon's files and lists what to fix, with the file, the line and the reason, in three levels: **Must fix**, **Should fix** and **Tidy**. In game it can also catch the errors addons throw, record which addon uses the time, time each addon's load and note freezes. It is for addon authors, also for those who write their code with an AI assistant. Type `/fchecker` to open it. It also opens from its box in the settings (World and game > Fury's QoL Checker) and, while it is on, from the side panel.  
+*For addon authors. A second addon in the same download: Fury's QoL Addon Toolset. Nothing in it runs until you turn it on.*  
+It reads an addon's files and lists what to fix, with the file, the line and the reason, in three levels: **Must fix**, **Should fix** and **Tidy**. In game it can also catch the errors addons throw, record which addon uses the time, time each addon's load and note freezes. It is for addon authors, also for those who write their code with an AI assistant. Type `/fchecker` to open it. It also opens from its box in the settings (World and game > Fury's QoL Addon Toolset) and, while it is on, from the side panel.  
 
 - **Overview:** the page the window opens on the first time. It lists every view with what it does, and a click opens that view. After that the window opens on the view you used last; the **View** drop-down switches between them.
 - **The Windows helper:** the game cannot read files by itself, so a small Windows helper does the reading. Pick your AddOns folder, tick the addons to check and press **Check**. It only reads files, and it writes one results file into the addon checker's folder. How to get it, its rules and your own rules file: [AddonChecker/README.md](AddonChecker/README.md).
@@ -641,8 +641,8 @@ It reads an addon's files and lists what to fix, with the file, the line and the
 - **Load times:** how long each addon takes to load, timed at the next reload or login. Then this measure turns itself off.
 - **Freezes and crashes:** **Freezes** notes each time the game hangs for a second or more, and connection stalls in a fight. **Session record** keeps one line a minute and the last things that happened, so after a crash you can see what happened last and whether it was a crash, a timeout or a kick.
 - **Commands:** `/fchecker` opens or closes the window, `/fchecker start` its **Start here** guide, `/fchecker record` records now (add a number of seconds if you like), `/fchecker stop` stops early, `/fchecker reload` does Record a reload, and `/fchecker off` turns everything off at once. `/furychecker` does the same.
-- **Keys:** press Esc, click **Controls**, then **Fury's Addons**. Under **Fury's QoL Checker** there are keys to open or close the window and to record or stop recording. They start unbound.
-- **What it costs:** with every switch off it does no work while you play, and it makes no windows until you open one. Turn Fury's QoL Checker off in the game's addon list when you are done; Quality of Life works without it.
+- **Keys:** press Esc, click **Controls**, then **Fury's Addons**. Under **Fury's QoL Addon Toolset** there are keys to open or close the window and to record or stop recording. They start unbound.
+- **What it costs:** with every switch off it does no work while you play, and it makes no windows until you open one. Turn Fury's QoL Addon Toolset off in the game's addon list when you are done; Quality of Life works without it.
 - **What it cannot see:** it reads code, it does not run it. A clean list is no promise that an addon works or passes a review: try it in game.
 - Performance and Load times were Fury's Performance Toolset, and Freezes and Session record were Fury's Crash Recorder. Both are part of the addon checker now, so you can remove them. What they saved does not carry over.
 
@@ -726,7 +726,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 | --- | --- |
 | `FurysQualityOfLife/` | The addon, exactly as it is installed in the AddOns folder. |
 | `downloads/` | A ready-made zip for each release. |
-| `FurysQualityOfLifeChecker/` | The addon checker in game (Fury's QoL Checker), installed next to Quality of Life in the AddOns folder. |
+| `FurysQualityOfLifeChecker/` | The addon checker in game (Fury's QoL Addon Toolset), installed next to Quality of Life in the AddOns folder. |
 | `AddonChecker/` | The addon checker's checks, rules and script version. |
 | `AddonCheckerExe/` | The addon checker's Windows program. The built .exe is in `downloads/`. |
 

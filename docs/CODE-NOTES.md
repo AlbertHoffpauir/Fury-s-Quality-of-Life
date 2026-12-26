@@ -1481,8 +1481,9 @@ whoever's report arrived first (about every two seconds), so it is close, not a 
 
 ## FurysQualityOfLifeChecker (the addon checker in game)
 
-The manifest title is "Fury's QoL Checker" (the game's addon list cuts longer titles before the version); its window,
-settings box and key bindings say the same. The Windows helper is still "Fury's Addon Checker". Quality of Life names it in OptionalDependsOn, so it is loaded first when it is on and
+The manifest title is "Fury's QoL Addon Toolset" (the game's addon list cuts longer titles before the version); its window,
+settings box and key bindings say the same. The Windows helper too; its
+settings folder is still %LOCALAPPDATA%\Fury's Addon Checker. Quality of Life names it in OptionalDependsOn, so it is loaded first when it is on and
 the settings box (SettingsWorld.lua B.AddonChecker) and side panel button can test for its global at load. It must
 never depend on Quality of Life: that would be a circle.
 

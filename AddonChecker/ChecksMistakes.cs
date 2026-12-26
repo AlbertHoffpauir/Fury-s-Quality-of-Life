@@ -1,4 +1,4 @@
-// Fury's Addon Checker: mistakes that load without an error and go wrong while playing.
+// Fury's QoL Addon Toolset: mistakes that load without an error and go wrong while playing.
 // Part of the Checker class in FurysAddonCheckerEngine.cs.
 namespace FurysAddonChecker
 {

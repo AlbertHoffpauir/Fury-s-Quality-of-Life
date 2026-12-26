@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Fury's Addon Checker as one .exe. It runs on the .NET Framework 4.8 that Windows 10 and 11 come with.
+  <!-- Fury's QoL Addon Toolset as one .exe. It runs on the .NET Framework 4.8 that Windows 10 and 11 come with.
        Build (any system with the .NET SDK 8 or newer):  dotnet build -c Release -o out
        The checks and the rules are the ones in ../AddonChecker, so both helpers always find the same things. -->
   <PropertyGroup>
@@ -10,10 +10,10 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <ApplicationIcon>icon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.2.2</Version>
+    <Version>1.2.3</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <AssemblyTitle>Fury's Addon Checker</AssemblyTitle>
-    <Product>Fury's Addon Checker</Product>
+    <AssemblyTitle>Fury's QoL Addon Toolset</AssemblyTitle>
+    <Product>Fury's QoL Addon Toolset</Product>
     <Company>Furyous</Company>
     <Description>Checks Elder Scrolls Online addon files and lists what to fix. Reads only, never goes online.</Description>
     <Copyright>Source code: https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life</Copyright>

@@ -1,4 +1,4 @@
-# Fury's Addon Checker
+# Fury's QoL Addon Toolset
 
 A Windows helper that reads an Elder Scrolls Online addon's files and lists what to fix, in three levels: **Must fix**, **Should fix** and **Tidy**. It also makes a fix list to paste into an AI assistant, or to work through yourself.
 
@@ -8,7 +8,7 @@ It is part of Fury's Quality of Life, and works on its own too: it needs neither
 
 **AI disclosure:** This helper's code was written with the assistance of AI, working from my designs and direction. I test every release before it goes up, and I maintain it. Please report problems in the Quality of Life comments on ESOUI or here on GitHub.
 
-Version 1.2.2, a public test version. Rules 1.1.0, for game version 101051.
+Version 1.2.3, a public test version. Rules 1.1.0, for game version 101051.
 
 ## Get it
 
@@ -37,7 +37,7 @@ The folder, your ticks and the window's size are kept for next time.
 
 ```
 FIX LIST: MyFirstAddon 1.0
-Checked 2026-12-24 10:52 by Fury's Addon Checker 1.0.0, rules 1.0.0. 4 must fix, 6 should fix, 4 tidy.
+Checked 2026-12-24 10:52 by Fury's QoL Addon Toolset 1.0.0, rules 1.0.0. 4 must fix, 6 should fix, 4 tidy.
 
 For an AI assistant: fix every line below, in the file and at the line given. Change nothing else.
 Keep what the addon does the same unless a fix says otherwise. Do the MUST lines first.

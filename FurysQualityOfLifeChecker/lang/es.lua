@@ -4,7 +4,7 @@
 LibFury:AddTexts("FurysQualityOfLifeChecker", {
 BINDING_WINDOW = "Abrir/cerrar el comprobador de addons",
 BINDING_RECORD = "Grabar / detener la grabación",
-WELCOME = "Fury's QoL Checker está activado. Escribe /fchecker para abrirlo. Desactívalo en la lista de Complementos cuando termines.",
+WELCOME = "Fury's QoL Addon Toolset está activado. Escribe /fchecker para abrirlo. Desactívalo en la lista de Complementos cuando termines.",
 HELP_OPEN = "/fchecker - abre o cierra la ventana",
 HELP_RECORD = "/fchecker record [segundos] - graba ahora (sin número, lo que diga Duración en Rendimiento)",
 HELP_STOP = "/fchecker stop - detiene una grabación antes de tiempo",
@@ -371,7 +371,7 @@ GUIDE_MEASURE_4 = "Rendimiento graba qué addon y qué función usaron el tiempo
 GUIDE_MEASURE_5 = "Bloqueos anota cada vez que el juego se para un segundo o más. Registro de sesión guarda una línea por minuto, para que tras un cierre inesperado veas qué pasó al final y si fue un cierre, una desconexión por inactividad o una expulsión. Preparar para marca las casillas para una revisión de versión, la optimización o una caza de errores.",
 GUIDE_LIMITS_TITLE = "4. Lo que no puede ver",
 GUIDE_LIMITS_1 = "Lee el código, no lo ejecuta. Una lista limpia no garantiza que un addon funcione o pase una revisión: pruébalo en el juego.",
-GUIDE_LIMITS_2 = "Desactiva Fury's QoL Checker en la lista de Complementos cuando termines. Quality of Life funciona sin él.",
+GUIDE_LIMITS_2 = "Desactiva Fury's QoL Addon Toolset en la lista de Complementos cuando termines. Quality of Life funciona sin él.",
 R_MANIFEST_GAME_VERSION_NAME = "Manifiesto: versión del juego",
 R_MANIFEST_GAME_VERSION_FOUND = "## APIVersion no incluye la versión actual del juego {1}.",
 R_MANIFEST_GAME_VERSION_WHY = "El juego muestra el addon como desactualizado, y los jugadores tienen que marcar una casilla para cargarlo.",

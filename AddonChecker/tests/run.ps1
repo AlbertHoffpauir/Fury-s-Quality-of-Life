@@ -1,4 +1,4 @@
-# Tests for Fury's Addon Checker. Runs in PowerShell 7 (Linux too) and Windows PowerShell 5.1.
+# Tests for Fury's QoL Addon Toolset. Runs in PowerShell 7 (Linux too) and Windows PowerShell 5.1.
 #   pwsh tests/run.ps1
 # A. Every test addon in tests/AddOns gives exactly the findings listed in expected.json (rule, file, line, level).
 # B. The fix list of MyFirstAddon matches MyFirstAddon-fixlist.txt; the JSON output reads back.

@@ -1,5 +1,5 @@
 @echo off
-title Fury's Addon Checker
+title Fury's QoL Addon Toolset
 if not exist "%~dp0FurysAddonCheckerWindow.ps1" goto missing
 if not exist "%~dp0FurysAddonCheckerEngine.ps1" goto missing
 if not exist "%~dp0FurysAddonCheckerEngine.cs" goto missing

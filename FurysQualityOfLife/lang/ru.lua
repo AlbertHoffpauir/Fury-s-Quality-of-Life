@@ -2250,9 +2250,9 @@ SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nЩёлкните, чтобы от�
 SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "Функции QoL: меню окон Quality of Life, от А до Я: Автоприглашение, Заказ на крафт, Поиск групп, Редактор дома, Зацепки, Карточка забега и Карты исследований (каждое, пока включена его функция), Переместить мои окна и главное окно. Также включает или выключает журнал боя и показывает, включён ли он сейчас. Наведите курсор, чтобы увидеть сегодняшние и завтрашние обеты.",
 -- 2026.12.22.11: House editor
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HOUSE_EDITOR = "Открыть/закрыть редактор дома",
-SI_FURYSQUALITYOFLIFE_CHECKER = "Fury's QoL Checker",
+SI_FURYSQUALITYOFLIFE_CHECKER = "Fury's QoL Addon Toolset",
 SI_FURYSQUALITYOFLIFE_CHECKER_DESC = "Для авторов аддонов: ищет ошибки в файлах аддонов, ловит сообщения об ошибках и зависания, записывает, почему закончился сеанс, измеряет загрузку каждого аддона и показывает, какой аддон тратит время. Пока она включена, на боковой панели есть её кнопка.",
-SI_FURYSQUALITYOFLIFE_CHECKER_IS_OFF = "Сейчас она выключена. Это отдельный аддон в этой же загрузке: нажмите Esc, выберите «Модификации» и отметьте Fury's QoL Checker.",
+SI_FURYSQUALITYOFLIFE_CHECKER_IS_OFF = "Сейчас она выключена. Это отдельный аддон в этой же загрузке: нажмите Esc, выберите «Модификации» и отметьте Fury's QoL Addon Toolset.",
 SI_FURYSQUALITYOFLIFE_CHECKER_OPEN_TIP = "Открывает или закрывает окно проверки аддонов (/fchecker).",
 SI_FURYSQUALITYOFLIFE_CHECKER_PANEL_TIP = "\nНажмите, чтобы открыть или закрыть окно проверки аддонов.",
 SI_FURYSQUALITYOFLIFE_CHECKER_SLASH = "/fchecker  открыть или закрыть проверку аддонов",

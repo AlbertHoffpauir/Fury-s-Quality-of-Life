@@ -2250,9 +2250,9 @@ SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nクリックで Quality of Life �
 SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "QoL機能：Quality of Life のウィンドウのメニュー (アルファベット順)：自動招待、クラフト注文、グループ検索、ハウスエディター、手掛かり、ランスコアカード、調査報告 (それぞれ機能がオンのとき)、ウィンドウを移動、メインウィンドウ。戦闘ログのオン/オフも切り替え、今の状態を表示します。マウスを乗せると今日と明日の誓いが分かります。",
 -- 2026.12.22.11: House editor
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HOUSE_EDITOR = "ハウスエディターを開く/閉じる",
-SI_FURYSQUALITYOFLIFE_CHECKER = "Fury's QoL Checker",
+SI_FURYSQUALITYOFLIFE_CHECKER = "Fury's QoL Addon Toolset",
 SI_FURYSQUALITYOFLIFE_CHECKER_DESC = "アドオン作者向け：アドオンのファイルの間違いを調べ、エラーとフリーズを捕まえ、セッションが終わった理由を記録し、各アドオンの読み込み時間を計り、どのアドオンが時間を使っているかを表示します。オンの間は、サイドパネルにボタンが出ます。",
-SI_FURYSQUALITYOFLIFE_CHECKER_IS_OFF = "今はオフです。このダウンロードに入っている別のアドオンです。Esc を押して「アドオン」をクリックし、Fury's QoL Checker にチェックを入れてください。",
+SI_FURYSQUALITYOFLIFE_CHECKER_IS_OFF = "今はオフです。このダウンロードに入っている別のアドオンです。Esc を押して「アドオン」をクリックし、Fury's QoL Addon Toolset にチェックを入れてください。",
 SI_FURYSQUALITYOFLIFE_CHECKER_OPEN_TIP = "アドオンチェッカーのウィンドウを開く/閉じる (/fchecker)。",
 SI_FURYSQUALITYOFLIFE_CHECKER_PANEL_TIP = "\nクリックでアドオンチェッカーのウィンドウを開く/閉じる。",
 SI_FURYSQUALITYOFLIFE_CHECKER_SLASH = "/fchecker  アドオンチェッカーを開く/閉じる",

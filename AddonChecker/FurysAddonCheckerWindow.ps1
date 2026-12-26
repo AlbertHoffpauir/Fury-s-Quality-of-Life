@@ -1,4 +1,4 @@
-# Fury's Addon Checker - Windows helper (the window)
+# Fury's QoL Addon Toolset - Windows helper (the window)
 # Checks addon files against the rules and lists what to fix, with a fix list to paste into an AI
 # assistant. It only reads addon files: it never changes them and never runs them. Start it with
 # "Fury's Addon Checker.cmd".
@@ -24,10 +24,10 @@ $ErrorActionPreference = 'Stop'
 
 # Anything that goes wrong while the window is being built is shown instead of the window just closing.
 trap {
-    $problem = "Fury's Addon Checker couldn't start.`n`n$($_.Exception.Message)`n(line $($_.InvocationInfo.ScriptLineNumber))"
+    $problem = "Fury's QoL Addon Toolset couldn't start.`n`n$($_.Exception.Message)`n(line $($_.InvocationInfo.ScriptLineNumber))"
     Write-Host $problem
     Add-Type -AssemblyName System.Windows.Forms
-    [System.Windows.Forms.MessageBox]::Show($problem, "Fury's Addon Checker") | Out-Null
+    [System.Windows.Forms.MessageBox]::Show($problem, "Fury's QoL Addon Toolset") | Out-Null
     exit 1
 }
 . (Join-Path $PSScriptRoot 'FurysAddonCheckerEngine.ps1')
@@ -170,14 +170,14 @@ $anchorBottomWide  = [System.Windows.Forms.AnchorStyles]'Bottom, Left, Right'
 
 # ---- window: laid out at 1120 x 760; every part keeps its place or grows when the window is resized ----
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "Fury's Addon Checker - Windows helper $CheckerVersion"
+$form.Text = "Fury's QoL Addon Toolset - Windows helper $CheckerVersion"
 $form.ClientSize = New-Object System.Drawing.Size(1120, 760)
 $form.MinimumSize = New-Object System.Drawing.Size(900, 620)
 $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
 $form.BackColor = $col.Panel; $form.ForeColor = $col.Text; $form.Font = $fontBody
 $form.KeyPreview = $true
 
-$form.Controls.Add((New-Label "Fury's Addon Checker" 20 10 480 40 $col.Text $fontTitle))
+$form.Controls.Add((New-Label "Fury's QoL Addon Toolset" 20 10 480 40 $col.Text $fontTitle))
 $line = New-Object System.Windows.Forms.Panel
 $line.Left = 20; $line.Top = 54; $line.Width = 1080; $line.Height = 2; $line.BackColor = $col.Violet
 $line.Anchor = $anchorTopWide
@@ -331,13 +331,13 @@ function Log([string]$text) {
 function Show-Problem([string]$text) {
     Log $text
     if (-not $script:testing) {
-        [System.Windows.Forms.MessageBox]::Show($text, "Fury's Addon Checker", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
+        [System.Windows.Forms.MessageBox]::Show($text, "Fury's QoL Addon Toolset", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
     }
 }
 function Show-Info([string]$text) {
     Log $text
     if (-not $script:testing) {
-        [System.Windows.Forms.MessageBox]::Show($text, "Fury's Addon Checker", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Information) | Out-Null
+        [System.Windows.Forms.MessageBox]::Show($text, "Fury's QoL Addon Toolset", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Information) | Out-Null
     }
 }
 
@@ -987,7 +987,7 @@ if ($script:testing) {
     })
 }
 
-if (-not $script:testing) { Write-Host "Fury's Addon Checker is open in its own window. This window closes when you close it." }
+if (-not $script:testing) { Write-Host "Fury's QoL Addon Toolset is open in its own window. This window closes when you close it." }
 [void]$form.ShowDialog()
 
 if ($script:testing) {

@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.26.06
+- The addon checker has a new name: Fury's QoL Addon Toolset. Its window, the game's addon list, the settings box, the side panel, the key bindings, chat lines and the Windows helper (1.2.3) all say so. /fchecker and everything it saved stay as they were.
+
 ## 2026.12.26.05
 - Addon checker: the window opens on a new Overview the first time. It lists what each view does, and a click opens that view. After that it opens on the view you used last.
 - Addon checker: the Speed view is now called Performance.

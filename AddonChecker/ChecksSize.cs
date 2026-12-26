@@ -1,4 +1,4 @@
-// Fury's Addon Checker: how long files and functions are. Part of the Checker class in FurysAddonCheckerEngine.cs;
+// Fury's QoL Addon Toolset: how long files and functions are. Part of the Checker class in FurysAddonCheckerEngine.cs;
 // the usings sit inside the namespace so that the files can be built as one text.
 namespace FurysAddonChecker
 {

@@ -1,4 +1,4 @@
-// Fury's Addon Checker: texts players read, for addons with language files.
+// Fury's QoL Addon Toolset: texts players read, for addons with language files.
 // Part of the Checker class in FurysAddonCheckerEngine.cs.
 namespace FurysAddonChecker
 {

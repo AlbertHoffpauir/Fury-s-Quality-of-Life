@@ -1,11 +1,11 @@
-# Fury's Addon Checker: the part the window and the command line share.
+# Fury's QoL Addon Toolset: the part the window and the command line share.
 # It finds the rule files, builds the checks in FurysAddonCheckerEngine.cs, runs them, and writes
 # what they found. It only reads addon files. The one file it writes outside its own data folder is
 # the results file that the in-game part of Quality of Life reads (see $CheckerGameResults).
 # Works in Windows PowerShell 5.1 and in PowerShell 7 (Windows, Linux, Mac).
 
 $CheckerHome = $PSScriptRoot
-$CheckerVersion = '1.2.2'
+$CheckerVersion = '1.2.3'
 
 # Where the game reads the results: an addon folder inside AddOns, a file in it, and the Lua name of the table.
 # Nothing is written when that folder is not installed.

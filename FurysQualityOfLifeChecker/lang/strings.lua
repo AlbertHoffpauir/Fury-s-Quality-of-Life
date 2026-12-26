@@ -6,7 +6,7 @@
 LibFury:AddTexts("FurysQualityOfLifeChecker", {
 BINDING_WINDOW = "Open/close the addon checker",
 BINDING_RECORD = "Record / stop recording",
-WELCOME = "Fury's QoL Checker is on. Type /fchecker to open it. Turn it off in the game's addon list when you are done.",
+WELCOME = "Fury's QoL Addon Toolset is on. Type /fchecker to open it. Turn it off in the game's addon list when you are done.",
 HELP_OPEN = "/fchecker - opens or closes the window",
 HELP_RECORD = "/fchecker record [seconds] - records now (without a number, as long as Length in Performance)",
 HELP_STOP = "/fchecker stop - stops a recording early",
@@ -373,7 +373,7 @@ GUIDE_MEASURE_4 = "Performance records which addon and which function used the t
 GUIDE_MEASURE_5 = "Freezes notes each time the game stops for a second or more. Session record keeps one line a minute, so after a crash you can see what happened last and whether it was a crash, a timeout or a kick. Set up for ticks the boxes for a release check, optimizing or a bug hunt.",
 GUIDE_LIMITS_TITLE = "4. What it cannot see",
 GUIDE_LIMITS_1 = "It reads code, it does not run it. A clean list is no promise that an addon works or passes a review: try it in game.",
-GUIDE_LIMITS_2 = "Turn Fury's QoL Checker off in the game's addon list when you are done. Quality of Life works without it.",
+GUIDE_LIMITS_2 = "Turn Fury's QoL Addon Toolset off in the game's addon list when you are done. Quality of Life works without it.",
 R_MANIFEST_GAME_VERSION_NAME = "Manifest: game version",
 R_MANIFEST_GAME_VERSION_FOUND = "## APIVersion does not include the live game version {1}.",
 R_MANIFEST_GAME_VERSION_WHY = "The game lists the addon as out of date, and players must tick a box to load it.",

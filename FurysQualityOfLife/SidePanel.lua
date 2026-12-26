@@ -637,7 +637,7 @@ local function Make()
     local emotes = MakeButton(4, ClickEmotes, EmotesTip)
     emotes.paint = PaintEmotes
     emotesControl = emotes.control
-    -- The addon checker (A to Z: Fury's QoL Checker), only while that addon is on
+    -- The addon checker (A to Z: Fury's QoL Addon Toolset), only while that addon is on
     local checker = FurysQualityOfLifeChecker
     if checker then
         local check = MakeButton(14, function() checker.ToggleWindow() end, function()

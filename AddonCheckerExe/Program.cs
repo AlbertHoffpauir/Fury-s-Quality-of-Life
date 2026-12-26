@@ -1,4 +1,4 @@
-// Fury's Addon Checker, the .exe.
+// Fury's QoL Addon Toolset, the .exe.
 // Checks addon files against the rules and lists what to fix, with a fix list to paste into an AI assistant.
 // It only reads addon files: it never changes them and never runs them. It never goes online.
 //
@@ -18,7 +18,7 @@ namespace FurysAddonChecker
 {
     static class Program
     {
-        public const string Title = "Fury's Addon Checker";
+        public const string Title = "Fury's QoL Addon Toolset";
 
         [STAThread]
         static int Main(string[] args)

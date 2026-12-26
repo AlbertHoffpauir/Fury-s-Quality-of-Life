@@ -602,8 +602,8 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ## 插件检查器
 
-*面向插件作者。同一下载中的第二个插件：Fury's QoL Checker。在你开启之前，它什么都不会运行。*  
-它会读取插件的文件，列出需要修复的地方，并附上文件、行号和原因，分为三个级别：**必须修复**、**建议修复** 和 **整理**。在游戏中它还能记录插件抛出的错误，录制哪个插件占用了时间，计时每个插件的加载，并记下卡顿。它面向插件作者，也适合借助 AI 助手写代码的人。输入 `/fchecker` 打开它。也可以从设置中的对应栏目（世界与游戏 > Fury's QoL Checker）打开；开启时还可以从侧边面板打开。  
+*面向插件作者。同一下载中的第二个插件：Fury's QoL Addon Toolset。在你开启之前，它什么都不会运行。*  
+它会读取插件的文件，列出需要修复的地方，并附上文件、行号和原因，分为三个级别：**必须修复**、**建议修复** 和 **整理**。在游戏中它还能记录插件抛出的错误，录制哪个插件占用了时间，计时每个插件的加载，并记下卡顿。它面向插件作者，也适合借助 AI 助手写代码的人。输入 `/fchecker` 打开它。也可以从设置中的对应栏目（世界与游戏 > Fury's QoL Addon Toolset）打开；开启时还可以从侧边面板打开。  
 
 - **概览：** 首次打开窗口时显示的页面。它列出每个视图及其作用，点击即可打开。之后窗口会打开你上次使用的视图；可用 **视图** 下拉菜单切换。
 - **Windows 辅助程序：** 游戏本身无法读取文件，所以由一个小的 Windows 辅助程序来读取。选择你的 AddOns 文件夹，勾选要检查的插件，然后按 **Check**。它只读取文件，并在插件检查器的文件夹中写入一个结果文件。如何获取、它的规则以及你自己的规则文件：[AddonChecker/README.md](AddonChecker/README.md)（英文）。
@@ -614,8 +614,8 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 - **加载时间：** 每个插件的加载用时，在下次重载或登录时计时。之后这项测量会自动关闭。
 - **卡顿与崩溃：** **卡顿** 会在游戏每次停住一秒或更久时记下，也会记下战斗中的连接停顿。**会话记录** 每分钟写一行，并记下最后发生的事情，崩溃后你可以看到最后发生了什么，以及是崩溃、超时还是被踢出。
 - **命令：** `/fchecker` 打开或关闭窗口，`/fchecker start` 打开它的 **从这里开始** 指南，`/fchecker record` 立即录制（也可以加上秒数），`/fchecker stop` 提前停止录制，`/fchecker reload` 执行“录制重载”，`/fchecker off` 一次全部关闭。`/furychecker` 作用相同。
-- **按键：** 按 Esc，点击 **控制**，然后点击 **Fury's Addons**。在 **Fury's QoL Checker** 下有打开或关闭窗口的按键，以及录制或停止录制的按键。它们一开始都未绑定。
-- **开销：** 所有开关都关闭时，它在你游戏时不做任何工作，在你打开窗口之前也不会创建窗口。用完后请在游戏的插件列表中关闭 Fury's QoL Checker；Quality of Life 不需要它也能正常运行。
+- **按键：** 按 Esc，点击 **控制**，然后点击 **Fury's Addons**。在 **Fury's QoL Addon Toolset** 下有打开或关闭窗口的按键，以及录制或停止录制的按键。它们一开始都未绑定。
+- **开销：** 所有开关都关闭时，它在你游戏时不做任何工作，在你打开窗口之前也不会创建窗口。用完后请在游戏的插件列表中关闭 Fury's QoL Addon Toolset；Quality of Life 不需要它也能正常运行。
 - **它看不到的东西：** 它只读取代码，不运行代码。清单为空并不保证插件能正常工作或通过审核：请在游戏中试一试。
 - “性能”和“加载时间”原来是 Fury's Performance Toolset，“卡顿”和“会话记录”原来是 Fury's Crash Recorder。两者现在都是插件检查器的一部分，所以你可以移除它们。它们保存的数据不会转移过来。
 
@@ -698,7 +698,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 | --- | --- |
 | `FurysQualityOfLife/` | 插件本身，与安装在 AddOns 文件夹中的完全相同。 |
 | `downloads/` | 每个版本的现成 zip 包。 |
-| `FurysQualityOfLifeChecker/` | 游戏中的插件检查器（Fury's QoL Checker），安装在 AddOns 文件夹中 Quality of Life 的旁边。 |
+| `FurysQualityOfLifeChecker/` | 游戏中的插件检查器（Fury's QoL Addon Toolset），安装在 AddOns 文件夹中 Quality of Life 的旁边。 |
 | `AddonChecker/` | 插件检查器的 Windows 辅助程序。它的 zip 包在 `downloads/` 中。 |
 
 ## 许可证
