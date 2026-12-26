@@ -793,6 +793,8 @@ Up to 4 members: one column with two lines per row. 5 to 12 (trials): two column
 
 Group companions: every companion in your group (yours too), with its owner's @name beside
 its name, level and health. Solo, your own companion. A downed companion's bar turns black.
+Its rows are also read again every half second while a companion is shown (2026.12.25.11): Albert's
+bar stood still in a fight, and why the game's health events were not enough is not proven.
 
 Nothing runs while both are off: no events, no controls are made until one is turned on.
 ```

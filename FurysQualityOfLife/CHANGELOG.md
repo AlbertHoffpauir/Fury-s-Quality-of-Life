@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.11
+- Group companions: a companion's health could stay on an old value during a fight. The bar, the percent and "Down" are now read again twice a second while a companion is out.
+
 ## 2026.12.25.10
 - House editor, Helpers: the Furniture Vault no longer counts as a coffer, so nothing is stacked on it and "Storage coffers" leaves it alone.
 - House editor, Helpers: your assistants and the Furniture Vault stand next to each other in every arrangement, with the chests and coffers together, so there is less running back and forth. No assistant is hidden beside the vault.
