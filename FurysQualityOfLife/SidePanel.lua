@@ -627,14 +627,6 @@ end
 local function Make()
     piece = QOL.HudPiece(PREFIX, { x = "panelX", y = "panelY", move = "panelMove" }, { RIGHT, RIGHT, -18, -60 })
     piece.DragFrom(piece.body)
-    -- Addon checker (A to Z: first), only while that addon is on
-    local checker = FurysQualityOfLifeChecker
-    if checker then
-        local check = MakeButton(14, function() checker.ToggleWindow() end, function()
-            return Bold(GetString(SI_FURYSQUALITYOFLIFE_CHECKER)) .. GetString(SI_FURYSQUALITYOFLIFE_CHECKER_PANEL_TIP)
-        end)
-        check.paint = function(entry) entry.icon:SetTexture(CHECKER_ICON) end
-    end
     local assistant = MakeButton(1, function(...) ASSISTANT.Click(...) end, function() return ASSISTANT.Tip() end)
     assistant.paint = ASSISTANT.Paint
     local companion = MakeButton(2, COMPANION.Click, COMPANION.Tip)
@@ -645,6 +637,14 @@ local function Make()
     local emotes = MakeButton(4, ClickEmotes, EmotesTip)
     emotes.paint = PaintEmotes
     emotesControl = emotes.control
+    -- The addon checker (A to Z: Fury's QoL Checker), only while that addon is on
+    local checker = FurysQualityOfLifeChecker
+    if checker then
+        local check = MakeButton(14, function() checker.ToggleWindow() end, function()
+            return Bold(GetString(SI_FURYSQUALITYOFLIFE_CHECKER)) .. GetString(SI_FURYSQUALITYOFLIFE_CHECKER_PANEL_TIP)
+        end)
+        check.paint = function(entry) entry.icon:SetTexture(CHECKER_ICON) end
+    end
     -- House editor, only in a house you own while the feature is on (A to Z: before House lights)
     local editor = MakeButton(9, function() QOL.ToggleHouseEditor() end,
         function() return Bold(GetString(SI_FURYSQUALITYOFLIFE_HE_TITLE)) .. GetString(SI_FURYSQUALITYOFLIFE_HE_PANEL_TIP) end)

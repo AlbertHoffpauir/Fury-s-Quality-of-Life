@@ -1,5 +1,12 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.26.05
+- Addon checker: the window opens on a new Overview the first time. It lists what each view does, and a click opens that view. After that it opens on the view you used last.
+- Addon checker: the Speed view is now called Performance.
+- The addon checker is now called "Fury's QoL Checker" everywhere in game: its window, the settings box, the side panel and the key bindings.
+- Addon checker's Windows helper 1.2.2: with no row selected, Open addon folder opens your AddOns folder instead of the first ticked addon's.
+- Skill bars: less work while you play. The quickslot's item count is read when it can have changed, not ten times a second.
+
 ## 2026.12.26.04
 - Addon checker: new box in the settings (World and game > Addon checker) that opens it, or says how to turn it on.
 - Side panel: an Addon checker button while the addon checker is on.

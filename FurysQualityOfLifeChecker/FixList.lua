@@ -268,7 +268,7 @@ end
 function C.ErrorsText(rows)
     local times = 0
     for _, row in ipairs(rows) do times = times + row.e.n end
-    local out = { string.format("ERRORS SEEN IN GAME: %d different, %d times, caught by Fury's Addon Checker %s.", #rows,
+    local out = { string.format("ERRORS SEEN IN GAME: %d different, %d times, caught by Fury's QoL Checker %s.", #rows,
             times, C.version),
         "Copied " .. When(GetTimeStamp()) .. ". Account and character names are left out.", "",
         "For an AI assistant: each block is one error the game reported, with the addon folder, the file and line,",

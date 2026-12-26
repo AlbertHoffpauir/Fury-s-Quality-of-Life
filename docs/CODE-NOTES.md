@@ -1481,8 +1481,8 @@ whoever's report arrived first (about every two seconds), so it is close, not a 
 
 ## FurysQualityOfLifeChecker (the addon checker in game)
 
-The manifest title is "Fury's QoL Checker" (the game's addon list cuts longer titles before the version); its window
-keeps "Fury's Addon Checker". Quality of Life names it in OptionalDependsOn, so it is loaded first when it is on and
+The manifest title is "Fury's QoL Checker" (the game's addon list cuts longer titles before the version); its window,
+settings box and key bindings say the same. The Windows helper is still "Fury's Addon Checker". Quality of Life names it in OptionalDependsOn, so it is loaded first when it is on and
 the settings box (SettingsWorld.lua B.AddonChecker) and side panel button can test for its global at load. It must
 never depend on Quality of Life: that would be a circle.
 
@@ -1490,7 +1490,8 @@ A folder of its own inside the Quality of Life download, with its own saved file
 (SavedVariables\FurysQualityOfLifeChecker.lua, one set for the whole PC like every Fury addon). The Windows
 helper (AddonChecker/) will read that file, so its shapes stay flat and are listed here:
 
-- `view`: the window's view, "code", "errors", "measure", "speed", "load" or "session" (Freezes and crashes).
+- `view`: the window's view, "start" (Overview), "code", "errors", "measure", "speed" (Performance), "load" or
+  "session" (Freezes and crashes). `startShown`: Overview was shown once; without it the window opens there.
 - `addon`, `level`, `rule`, `sort`: the Code check filters. `errAddon`, `errSort`: the Errors view's.
 - `on`: `{ errors = true, freezes = true, load = true, session = true }` while a switch in What is measured is
   on. A switch that is off has no key. `load` waits for the next reload or login, times it and turns itself off

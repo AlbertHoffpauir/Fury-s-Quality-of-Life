@@ -148,7 +148,7 @@ namespace FurysAddonChecker
             save = Place(look.MakeButton("Save fix list...", new Rectangle(296, 606, 150, 34), look.Normal), BottomLeft,
                 "Saves the fix list as a text file.");
             openFolder = Place(look.MakeButton("Open addon folder", new Rectangle(454, 606, 170, 34), look.Normal), BottomLeft,
-                "Opens the folder of the addon in the selected row, or of the first ticked addon.");
+                "Opens the folder of the addon in the selected row, or your AddOns folder when no row is selected.");
             watchTick = new CheckBox { Text = "Check again when a file changes", AutoSize = true, ForeColor = look.Sub, Font = look.Body, Top = 613 };
             watchTick.Left = 1100 - watchTick.PreferredSize.Width;
             Place(watchTick, AnchorStyles.Bottom | AnchorStyles.Right,
@@ -573,9 +573,9 @@ namespace FurysAddonChecker
 
         void OpenAddonFolder()
         {
-            string target = SelectedRow != null ? SelectedRow.AddonFolder : TickedFolders().FirstOrDefault() ?? folder;
+            string target = SelectedRow != null ? SelectedRow.AddonFolder : folder;
             if (Directory.Exists(target)) ShowFolder(target);
-            else Info("Tick an addon first.");
+            else Info("Pick your AddOns folder first: press Browse...");
         }
 
         // ---- Check ----

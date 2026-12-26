@@ -266,7 +266,7 @@ $form.Controls.Add($results)
 $btnCheck  = New-Button 'Check' 20 606 120 'Checks the ticked addons with the ticked checks (F5). It only reads the files.' 'main'
 $btnCopy   = New-Button 'Copy fix list' 148 606 140 'Copies the fix list: every finding with what to do, tabs between the columns. Paste it into your AI assistant or a text file.'
 $btnSave   = New-Button 'Save fix list...' 296 606 150 'Saves the fix list as a text file.'
-$btnFolder = New-Button 'Open addon folder' 454 606 170 'Opens the folder of the addon in the selected row, or of the first ticked addon.'
+$btnFolder = New-Button 'Open addon folder' 454 606 170 'Opens the folder of the addon in the selected row, or your AddOns folder when no row is selected.'
 foreach ($b in @($btnCheck, $btnCopy, $btnSave, $btnFolder)) { $b.Anchor = $anchorBottomLeft; $form.Controls.Add($b) }
 
 $watchTick = New-Object System.Windows.Forms.CheckBox
@@ -733,12 +733,8 @@ function Open-AddonFolder {
     $target = $null
     $row = Get-SelectedRow
     if ($row) { $target = $row.AddonFolder }
-    if (-not $target) {
-        $paths = Get-TickedAddonPaths
-        if ($paths.Count -gt 0) { $target = $paths[0] }
-    }
     if (-not $target) { $target = $script:folder }
-    if (-not $target -or -not (Test-Path -LiteralPath $target -PathType Container)) { Show-Info 'Tick an addon first.'; return }
+    if (-not $target -or -not (Test-Path -LiteralPath $target -PathType Container)) { Show-Info 'Pick your AddOns folder first: press Browse...'; return }
     Start-Process explorer.exe -ArgumentList ('"' + $target + '"')
 }
 

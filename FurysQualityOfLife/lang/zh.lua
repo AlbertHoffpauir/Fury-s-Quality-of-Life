@@ -2250,7 +2250,7 @@ SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\n点击打开 Quality of Life 窗�
 SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "QoL 功能：Quality of Life 窗口的菜单，按 A 到 Z 排列：自动邀请、制作订单、队伍查找器、房屋编辑器、线索、副本成绩卡和调查地图（各自在其功能打开时显示）、移动我的窗口和主窗口。它还可以打开或关闭战斗日志，并显示当前状态。鼠标悬停可查看今天和明天的誓约。",
 -- 2026.12.22.11: House editor
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HOUSE_EDITOR = "打开/关闭房屋编辑器",
-SI_FURYSQUALITYOFLIFE_CHECKER = "插件检查器",
+SI_FURYSQUALITYOFLIFE_CHECKER = "Fury's QoL Checker",
 SI_FURYSQUALITYOFLIFE_CHECKER_DESC = "面向插件作者：检查插件文件中的错误，捕捉报错和卡顿，记录会话结束的原因，测量每个插件的加载时间，并显示哪个插件占用了时间。开启后，侧边面板上会有它的按钮。",
 SI_FURYSQUALITYOFLIFE_CHECKER_IS_OFF = "它现在是关闭的。它是同一下载中的独立插件：按 Esc，点击“插件”，然后勾选 Fury's QoL Checker。",
 SI_FURYSQUALITYOFLIFE_CHECKER_OPEN_TIP = "打开或关闭插件检查器窗口 (/fchecker)。",

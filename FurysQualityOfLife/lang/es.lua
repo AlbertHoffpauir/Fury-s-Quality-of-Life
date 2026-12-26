@@ -2250,7 +2250,7 @@ SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nHaz clic para un menú con las ven
 SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "Funciones de QoL: un menú con las ventanas de Quality of Life, de la A a la Z: Invitación automática, Pedido de artesanía, Buscador de grupo, Editor de casa, Pistas, Tarjeta de puntuación de partida y Mapas de prospección (cada una mientras su función esté activada), Mover mis ventanas y la ventana principal. También activa o desactiva el registro de combate y dice cómo está ahora. Pasa el ratón por encima para ver las promesas de hoy y de mañana.",
 -- 2026.12.22.11: House editor
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HOUSE_EDITOR = "Abrir/cerrar el editor de casa",
-SI_FURYSQUALITYOFLIFE_CHECKER = "Comprobador de addons",
+SI_FURYSQUALITYOFLIFE_CHECKER = "Fury's QoL Checker",
 SI_FURYSQUALITYOFLIFE_CHECKER_DESC = "Para autores de addons: busca fallos en los archivos de los addons, captura errores y bloqueos, registra por qué terminó una sesión, mide la carga de cada addon y muestra qué addon gasta el tiempo. Mientras está activado, el panel lateral tiene un botón para abrirlo.",
 SI_FURYSQUALITYOFLIFE_CHECKER_IS_OFF = "Ahora está desactivado. Es un addon aparte en esta descarga: pulsa Esc, haz clic en Complementos y marca Fury's QoL Checker.",
 SI_FURYSQUALITYOFLIFE_CHECKER_OPEN_TIP = "Abre o cierra la ventana del comprobador de addons (/fchecker).",

@@ -2259,7 +2259,7 @@ SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nClick for a menu of Quality of Lif
 SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "QoL Features: a menu of Quality of Life's windows, A to Z: Auto invite, Crafting order, Group finder, House editor, Leads, Run scorecard and Survey maps (each while its feature is on), Move my windows and the main window. It also turns the combat log on or off and says which it is now. Hover over it for today's and tomorrow's pledges.",
 -- 2026.12.22.11: House editor
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HOUSE_EDITOR = "Open/close House editor",
-SI_FURYSQUALITYOFLIFE_CHECKER = "Addon checker",
+SI_FURYSQUALITYOFLIFE_CHECKER = "Fury's QoL Checker",
 SI_FURYSQUALITYOFLIFE_CHECKER_DESC = "For addon authors: checks addon files for mistakes, catches errors and freezes, records why a session ended, times each addon's load and shows which addon uses the time. While it is on, the side panel has a button for it.",
 SI_FURYSQUALITYOFLIFE_CHECKER_IS_OFF = "It is off now. It is an addon of its own in this download: press Esc, click Add-Ons and tick Fury's QoL Checker.",
 SI_FURYSQUALITYOFLIFE_CHECKER_OPEN_TIP = "Opens or closes the addon checker's window (/fchecker).",
