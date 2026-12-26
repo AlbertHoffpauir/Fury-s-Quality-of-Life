@@ -110,6 +110,8 @@
       ["text-not-translated", "LangCheck.lua", 3, "should"],
       ["text-not-translated", "LangCheck.xml", 5, "should"],
       ["text-not-translated", "LangCheck.xml", 11, "should"],
+      ["text-not-translated", "LangCheck.xml", 12, "should"],
+      ["text-not-translated", "LangCheck.xml", 15, "should"],
       ["language-key-missing", "lang/de.lua", 0]
     ] },
     {"addon": "LangCheck", "rules": "my-rules.json", "note": "own rules file asks for Spanish too", "hits": [
@@ -118,6 +120,8 @@
       ["text-not-translated", "LangCheck.lua", 3, "should"],
       ["text-not-translated", "LangCheck.xml", 5, "should"],
       ["text-not-translated", "LangCheck.xml", 11, "should"],
+      ["text-not-translated", "LangCheck.xml", 12, "should"],
+      ["text-not-translated", "LangCheck.xml", 15, "should"],
       ["language-key-missing", "lang/de.lua", 0],
       ["language-key-missing", "lang/es.lua", 0]
     ] },
