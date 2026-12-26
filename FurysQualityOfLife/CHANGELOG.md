@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.05
+Nothing new to learn. After this update, close the game and start it again: /reloadui is not enough.
+- The three biggest files (settings page, House editor window, Group Finder window) are split into smaller ones, one part each, so problems are quicker to find and fix. Everything looks and works as before, and your settings stay.
+- Fury's Addon Checker (in-game part 2026.12.25.02, Windows helper 1.2.0): 16 new checks. They find two settings that save to the same place, a name used above the line that makes it, texts that are never translated or are cut in the middle of a letter, and files or functions that have grown too long, among others.
+- Fury's Addon Checker: the reason under a finding shows the real name instead of {1}, and a long count line no longer runs into the text next to it.
+
 ## 2026.12.25.04
 - Stickerbook queue, "Dungeon quests not done": in German, French, Spanish, Russian, Japanese and Chinese, seven dungeons stayed on the list after their quest was done: Darkshade Caverns II, Oathsworn Pit, Bedlam Veil, Exiled Redoubt, Lep Seclusa, Naj-Caldeesh and Black Gem Foundry. They are found by quest number now.
 - Finishing the quest of Darkshade Caverns II no longer counts as done for Darkshade Caverns I.

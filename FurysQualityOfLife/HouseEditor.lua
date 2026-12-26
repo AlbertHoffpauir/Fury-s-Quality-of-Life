@@ -1,7 +1,7 @@
 -- Fury's Quality of Life - House editor, the work (round 2). Moves placed furniture exactly: one item,
 -- a group, a layout pattern, the helpers quick setup, and backups of where everything stands. The
--- window is in HouseEditorWindow.lua. Nothing here runs or is registered until the feature is on and
--- you are in a house where you may edit (HouseEditorWindow.lua starts it).
+-- window is in the other HouseEditor files. Nothing here runs or is registered until the feature is on and
+-- you are in a house where you may edit (HouseEditorKeys.lua starts it).
 
 local QOL = FurysQualityOfLife
 local HE = {}

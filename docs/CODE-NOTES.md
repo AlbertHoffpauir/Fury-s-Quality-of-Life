@@ -730,7 +730,15 @@ the windows are LibFury's; this file only turns it on and off. Off means off: Li
 nothing while no addon has it on.
 ```
 
-## GroupFinder.lua
+## GroupFinder.lua and its parts
+
+The parts share the table `QOL.GF`. Read the one for what you are fixing:
+
+- `GroupFinderListings.lua`: what a listing says (roles, titles, hidden words), read from the game.
+- `GroupFinderRows.lua`: the rows, their tips, right-click menu and applying.
+- `GroupFinderWindow.lua`: the window, its icons and menus, and the pop-up for a new group.
+- `GroupFinderTools.lua`: the strip beside the game's Create / Edit panel (saved listings, repost).
+- `GroupFinder.lua`: searching, events and turning it on and off. It loads last.
 
 Above `local QOL = FurysQualityOfLife`:
 
@@ -826,9 +834,9 @@ Above `local QOL = FurysQualityOfLife`:
 ```text
 Fury's Quality of Life - House editor, the work (round 2)
 Moves placed furniture exactly: one item, a group, a layout pattern, the helpers quick setup,
-and backups of where everything stands. The window is in HouseEditorWindow.lua.
+and backups of where everything stands. The window is in the other HouseEditor files.
 Nothing here runs or is registered until the feature is on and you are in a house where you
-may edit (HouseEditorWindow.lua starts it).
+may edit (HouseEditorKeys.lua starts it).
 
 Game facts used:
   HousingEditorGetFurnitureWorldPosition(id) -> x, y, z in cm, y is up
@@ -905,7 +913,18 @@ out); Set3DLocalDimensions is its size in meters; a pitch of 90 degrees lays it 
 cannot be drawn in the world, which is why the numbers are a picture (1 to 64, 8 by 8).
 ```
 
-## HouseEditorWindow.lua
+## HouseEditorWindow.lua and its parts
+
+The parts share the table `HE.UI` (`U` in the code). Read the one for what you are fixing:
+
+- `HouseEditorParts.lua`: what every tab is made of (buttons, boxes, rows, the status line).
+- `HouseEditorNudge.lua`: the nudge buttons, and the small window that has only those.
+- `HouseEditorItem.lua`, `HouseEditorGroup.lua`, `HouseEditorLayout.lua`, `HouseEditorHelpers.lua`,
+  `HouseEditorBackups.lua`, `HouseEditorCopies.lua` (Other house): one tab each.
+- `HouseEditorWindow.lua`: the frame, the tab bar, the How do I tab, and when the window shows.
+- `HouseEditorKeys.lua`: entering and leaving a house, the keys, and turning it on and off. It loads last.
+
+A tab puts its builder in `U.makers.<tab>`; the window calls it the first time it is made.
 
 Above `local QOL = FurysQualityOfLife`:
 
@@ -1231,7 +1250,15 @@ traits.
 The key is what is saved (sv.keepTraits[key] = true), so it never depends on the game's language.
 ```
 
-## Settings.lua
+## Settings.lua and its parts
+
+One file per group of the settings page: `SettingsCombat.lua`, `SettingsGear.lua`, `SettingsGroups.lua`,
+`SettingsPopups.lua`, `SettingsUpkeep.lua`, `SettingsWorld.lua`. Each has one function per box,
+`B.<Box>()`, that returns the box. `SettingsParts.lua` has the short makers they use (a switch, a
+note, a sound list). `Settings.lua` loads last and puts the page together.
+
+A new box: add its function to the file of its group, and its name to `QOL.GROUPS` and to the box
+list in `Settings.lua`. The order of that box list matters: the Start here guide reads it.
 
 Above `QOL.GROUPS = {`:
 

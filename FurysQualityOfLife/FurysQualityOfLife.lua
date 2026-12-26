@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.25.04"
+QOL.version = "2026.12.25.05"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -181,7 +181,7 @@ local defaults = {
     -- Housefly: Fly.lua. flyLeft = { house, key, home }: the ride to put back
     safeFall = false,
 
-    -- House editor: HouseEditor.lua + HouseEditorWindow.lua
+    -- House editor: HouseEditor.lua (the work) + HouseEditor*.lua (one file per tab)
     houseEditor = false,
     houseMatRange = 0,   -- Dueling Mat state for "on": 0 all, 1 close, 2 mid, 3 far
     heWithEditor = true,       -- opens beside the game's housing editor (while the feature is on)
@@ -328,7 +328,7 @@ local defaults = {
     lootHistTime = true,       -- time on each line
     lootHistAlpha = 70,        -- background, percent
     lootHistLock = false,      -- no moving or resizing
-    -- Group finder window (GroupFinder.lua). Its place (gfSpot), category (gfCategory), and lists
+    -- Group finder window (GroupFinder*.lua). Its place (gfSpot), category (gfCategory), and lists
     -- (gfSkipCat, gfWatchList, gfHidden, gfBlacklist) are made as they are needed. gfWordList /
     -- gfWhisperText stay nil until edited (nil = the text in your game's language).
     gf = false,                -- the main switch
