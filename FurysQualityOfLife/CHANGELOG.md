@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.07
+- Housefly no longer rides a furnishing that has other items linked to it, because moving it could pile them up on one spot. It takes the next ride it finds. Link something to the ride while you fly and Housefly stops and leaves it where it is.
+
 ## 2026.12.25.06
 After this update, close the game and start it again: /reloadui is not enough.
 - House editor, fixed: moving one item that has others linked to it (Snap, the arrow buttons, typed positions) could pile them all up on one spot. Every linked item now gets its own place, so the group keeps its shape.
