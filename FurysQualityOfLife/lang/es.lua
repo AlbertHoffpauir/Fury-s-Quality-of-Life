@@ -2250,6 +2250,12 @@ SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nHaz clic para un menú con las ven
 SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "Funciones de QoL: un menú con las ventanas de Quality of Life, de la A a la Z: Invitación automática, Pedido de artesanía, Buscador de grupo, Editor de casa, Pistas, Tarjeta de puntuación de partida y Mapas de prospección (cada una mientras su función esté activada), Mover mis ventanas y la ventana principal. También activa o desactiva el registro de combate y dice cómo está ahora. Pasa el ratón por encima para ver las promesas de hoy y de mañana.",
 -- 2026.12.22.11: House editor
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HOUSE_EDITOR = "Abrir/cerrar el editor de casa",
+SI_FURYSQUALITYOFLIFE_CHECKER = "Comprobador de addons",
+SI_FURYSQUALITYOFLIFE_CHECKER_DESC = "Para autores de addons: busca fallos en los archivos de los addons, captura errores y bloqueos, registra por qué terminó una sesión, mide la carga de cada addon y muestra qué addon gasta el tiempo. Mientras está activado, el panel lateral tiene un botón para abrirlo.",
+SI_FURYSQUALITYOFLIFE_CHECKER_IS_OFF = "Ahora está desactivado. Es un addon aparte en esta descarga: pulsa Esc, haz clic en Complementos y marca Fury's QoL Checker.",
+SI_FURYSQUALITYOFLIFE_CHECKER_OPEN_TIP = "Abre o cierra la ventana del comprobador de addons (/fchecker).",
+SI_FURYSQUALITYOFLIFE_CHECKER_PANEL_TIP = "\nHaz clic para abrir o cerrar la ventana del comprobador de addons.",
+SI_FURYSQUALITYOFLIFE_CHECKER_SLASH = "/fchecker  abrir o cerrar el comprobador de addons",
 SI_FURYSQUALITYOFLIFE_HE_TITLE = "Editor de casa",
 SI_FURYSQUALITYOFLIFE_HE_DESC = "Mueve el mobiliario colocado con precisión: un objeto con números o pequeños pasos, un grupo de objetos a la vez, un grupo dispuesto en un patrón (suelo, pared, habitación, fila, escalera, círculo y más), tus asistentes y almacenes colocados delante de ti, copias de seguridad de dónde está todo, y duplicados de un grupo o una casa entera para otra casa. Funciona en tus casas y donde eres decorador.",
 SI_FURYSQUALITYOFLIFE_HE_SWITCH_TIP = "Activa la ventana del editor de casa, su tecla y el botón del panel lateral en tus casas. Nada funciona fuera de una casa.",

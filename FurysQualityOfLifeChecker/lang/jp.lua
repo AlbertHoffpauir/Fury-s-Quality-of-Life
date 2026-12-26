@@ -4,7 +4,7 @@
 LibFury:AddTexts("FurysQualityOfLifeChecker", {
 BINDING_WINDOW = "アドオンチェッカーを開く/閉じる",
 BINDING_RECORD = "記録する / 記録を止める",
-WELCOME = "Fury's Addon Checker が有効です。/fchecker で開きます。作業が終わったら、ゲームのアドオン一覧でオフにしてください。",
+WELCOME = "Fury's Addon Checker が有効です。/fchecker で開きます。作業が終わったら、ゲームのアドオン一覧で Fury's QoL Checker をオフにしてください。",
 HELP_OPEN = "/fchecker - ウィンドウを開く/閉じる",
 HELP_RECORD = "/fchecker record [秒] - 今すぐ記録する (数を入れなければ「速度」の「長さ」の秒数)",
 HELP_STOP = "/fchecker stop - 記録を途中で止める",
@@ -363,7 +363,7 @@ GUIDE_MEASURE_4 = "「速度」は、記録中だけ、どのアドオンのど�
 GUIDE_MEASURE_5 = "「フリーズ」は、ゲームが1秒以上止まるたびに記録します。「セッション記録」は1分ごとに1行を残すので、クラッシュの後に最後に何が起きたか、クラッシュかタイムアウトかキックかがわかります。「目的別の設定」は、リリース前チェック、最適化、バグ探し用にチェックを入れます。",
 GUIDE_LIMITS_TITLE = "4. 見えないもの",
 GUIDE_LIMITS_1 = "コードを読むだけで、実行はしません。一覧に何もなくても、アドオンが動くことや審査に通ることの保証にはなりません。ゲーム内で試してください。",
-GUIDE_LIMITS_2 = "作業が終わったら、ゲームのアドオン一覧で Fury's Addon Checker をオフにしてください。Quality of Life はこれがなくても動きます。",
+GUIDE_LIMITS_2 = "作業が終わったら、ゲームのアドオン一覧で Fury's QoL Checker をオフにしてください。Quality of Life はこれがなくても動きます。",
 R_MANIFEST_GAME_VERSION_NAME = "マニフェスト: ゲームバージョン",
 R_MANIFEST_GAME_VERSION_FOUND = "## APIVersion に現在のゲームバージョン {1} が含まれていません。",
 R_MANIFEST_GAME_VERSION_WHY = "ゲームがアドオンを期限切れと表示し、プレイヤーは読み込むためにチェックボックスをオンにする必要があります。",

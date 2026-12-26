@@ -241,6 +241,7 @@ end
 -- slash command. A window shows only while its feature is on. The combat log line says whether the log
 -- is on now; picking it switches it.
 local FEATURES_ICON = "FurysQualityOfLife/Art/Icon.dds"
+local CHECKER_ICON = "EsoUI/Art/TradingHouse/tradinghouse_browse_tabIcon_up.dds"
 local EDITOR_ICON = "EsoUI/Art/Housing/Keyboard/furniture_tabIcon_place_up.dds"
 
 local function FeatureLines()
@@ -626,6 +627,14 @@ end
 local function Make()
     piece = QOL.HudPiece(PREFIX, { x = "panelX", y = "panelY", move = "panelMove" }, { RIGHT, RIGHT, -18, -60 })
     piece.DragFrom(piece.body)
+    -- Addon checker (A to Z: first), only while that addon is on
+    local checker = FurysQualityOfLifeChecker
+    if checker then
+        local check = MakeButton(14, function() checker.ToggleWindow() end, function()
+            return Bold(GetString(SI_FURYSQUALITYOFLIFE_CHECKER)) .. GetString(SI_FURYSQUALITYOFLIFE_CHECKER_PANEL_TIP)
+        end)
+        check.paint = function(entry) entry.icon:SetTexture(CHECKER_ICON) end
+    end
     local assistant = MakeButton(1, function(...) ASSISTANT.Click(...) end, function() return ASSISTANT.Tip() end)
     assistant.paint = ASSISTANT.Paint
     local companion = MakeButton(2, COMPANION.Click, COMPANION.Tip)

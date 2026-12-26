@@ -2250,6 +2250,12 @@ SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nKlicke für ein Menü der Fenster 
 SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "QoL-Funktionen: ein Menü der Fenster von Quality of Life, von A bis Z: Auto-Einladung, Handwerksauftrag, Gruppensuche, Haus-Editor, Spuren, Lauf-Punktekarte und Fundberichte (jedes, solange seine Funktion an ist), Meine Fenster verschieben und das Hauptfenster. Es schaltet auch das Kampfprotokoll ein oder aus und zeigt, was es gerade ist. Fahre mit der Maus darüber für die Gelöbnisse von heute und morgen.",
 -- 2026.12.22.11: House editor
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HOUSE_EDITOR = "Haus-Editor öffnen/schließen",
+SI_FURYSQUALITYOFLIFE_CHECKER = "Addon-Checker",
+SI_FURYSQUALITYOFLIFE_CHECKER_DESC = "Für Addon-Autoren: prüft Addon-Dateien auf Fehler, fängt Fehlermeldungen und Hänger ab, hält fest, warum eine Sitzung endete, misst die Ladezeit jedes Addons und zeigt, welches Addon die Zeit braucht. Solange er an ist, hat die Seitenleiste einen Knopf dafür.",
+SI_FURYSQUALITYOFLIFE_CHECKER_IS_OFF = "Er ist gerade aus. Er ist ein eigenes Addon in diesem Download: Drücke Esc, klicke auf Erweiterungen und setze den Haken bei Fury's QoL Checker.",
+SI_FURYSQUALITYOFLIFE_CHECKER_OPEN_TIP = "Öffnet oder schließt das Fenster des Addon-Checkers (/fchecker).",
+SI_FURYSQUALITYOFLIFE_CHECKER_PANEL_TIP = "\nKlicke, um das Fenster des Addon-Checkers zu öffnen oder zu schließen.",
+SI_FURYSQUALITYOFLIFE_CHECKER_SLASH = "/fchecker  den Addon-Checker öffnen oder schließen",
 SI_FURYSQUALITYOFLIFE_HE_TITLE = "Haus-Editor",
 SI_FURYSQUALITYOFLIFE_HE_DESC = "Verschiebt platzierte Einrichtung genau: einen Gegenstand per Zahlen oder kleinen Schritten, eine Gruppe von Gegenständen gemeinsam, eine Gruppe in einem Muster (Boden, Wand, Raum, Reihe, Treppe, Kreis und mehr), deine Assistenten und Lager vor dir aufgestellt, Sicherungen davon, wo alles steht, und Kopien einer Gruppe oder eines ganzen Hauses für ein anderes Haus. Funktioniert in deinen eigenen Häusern und dort, wo du Dekorateur bist.",
 SI_FURYSQUALITYOFLIFE_HE_SWITCH_TIP = "Schaltet das Haus-Editor-Fenster, seine Taste und den Knopf in der Seitenleiste in deinen Häusern ein. Außerhalb eines Hauses läuft nichts.",

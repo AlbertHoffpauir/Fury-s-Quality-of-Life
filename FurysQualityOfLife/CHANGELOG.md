@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.26.04
+- Addon checker: new box in the settings (World and game > Addon checker) that opens it, or says how to turn it on.
+- Side panel: an Addon checker button while the addon checker is on.
+- The addon checker is now "Fury's QoL Checker" in the game's addon list, so its version is no longer cut off and it stands next to Quality of Life.
+
 ## 2026.12.26.03
 - Group finder window: with no groups listed, the icons in the top row no longer overlap.
 

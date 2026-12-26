@@ -2259,6 +2259,12 @@ SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_TIP = "\nClick for a menu of Quality of Lif
 SI_FURYSQUALITYOFLIFE_PANEL_FEATURES_GUIDE = "QoL Features: a menu of Quality of Life's windows, A to Z: Auto invite, Crafting order, Group finder, House editor, Leads, Run scorecard and Survey maps (each while its feature is on), Move my windows and the main window. It also turns the combat log on or off and says which it is now. Hover over it for today's and tomorrow's pledges.",
 -- 2026.12.22.11: House editor
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_HOUSE_EDITOR = "Open/close House editor",
+SI_FURYSQUALITYOFLIFE_CHECKER = "Addon checker",
+SI_FURYSQUALITYOFLIFE_CHECKER_DESC = "For addon authors: checks addon files for mistakes, catches errors and freezes, records why a session ended, times each addon's load and shows which addon uses the time. While it is on, the side panel has a button for it.",
+SI_FURYSQUALITYOFLIFE_CHECKER_IS_OFF = "It is off now. It is an addon of its own in this download: press Esc, click Add-Ons and tick Fury's QoL Checker.",
+SI_FURYSQUALITYOFLIFE_CHECKER_OPEN_TIP = "Opens or closes the addon checker's window (/fchecker).",
+SI_FURYSQUALITYOFLIFE_CHECKER_PANEL_TIP = "\nClick to open or close the addon checker's window.",
+SI_FURYSQUALITYOFLIFE_CHECKER_SLASH = "/fchecker  open or close the addon checker",
 SI_FURYSQUALITYOFLIFE_HE_TITLE = "House editor",
 SI_FURYSQUALITYOFLIFE_HE_DESC = "Moves placed furniture exactly: one item by numbers or small nudges, a group of items together, a group laid out in a pattern (floor, wall, room, row, stairs, circle and more), your assistants and storage set up in front of you, backups of where everything stands, and copies of a group or a whole house to place in another house. Works in your own houses and where you are a decorator.",
 SI_FURYSQUALITYOFLIFE_HE_SWITCH_TIP = "Turns on the House editor window, its key and the side panel button in houses you own. Nothing runs outside a house.",

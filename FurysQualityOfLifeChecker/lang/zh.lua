@@ -4,7 +4,7 @@
 LibFury:AddTexts("FurysQualityOfLifeChecker", {
 BINDING_WINDOW = "打开/关闭插件检查器",
 BINDING_RECORD = "录制 / 停止录制",
-WELCOME = "Fury's Addon Checker 已开启。输入 /fchecker 打开它。用完后请在游戏的插件列表中将其关闭。",
+WELCOME = "Fury's Addon Checker 已开启。输入 /fchecker 打开它。用完后请在游戏的插件列表中关闭 Fury's QoL Checker。",
 HELP_OPEN = "/fchecker - 打开或关闭窗口",
 HELP_RECORD = "/fchecker record [秒] - 立即录制 (不填数字则按“速度”中的“时长”)",
 HELP_STOP = "/fchecker stop - 提前停止录制",
@@ -363,7 +363,7 @@ GUIDE_MEASURE_4 = "“速度”仅在录制时记录哪个插件和哪个函数�
 GUIDE_MEASURE_5 = "“卡顿”会在游戏每次停住一秒或更久时记下。“会话记录”每分钟写一行，崩溃后你可以看到最后发生了什么，以及是崩溃、超时还是被踢出。“设置用途”会为发布前检查、优化或排查问题勾选对应项目。",
 GUIDE_LIMITS_TITLE = "4. 它看不到的东西",
 GUIDE_LIMITS_1 = "它只读取代码，不运行代码。清单为空并不保证插件能正常工作或通过审核：请在游戏中试一试。",
-GUIDE_LIMITS_2 = "用完后请在游戏的插件列表中关闭 Fury's Addon Checker。Quality of Life 不需要它也能正常运行。",
+GUIDE_LIMITS_2 = "用完后请在游戏的插件列表中关闭 Fury's QoL Checker。Quality of Life 不需要它也能正常运行。",
 R_MANIFEST_GAME_VERSION_NAME = "清单：游戏版本",
 R_MANIFEST_GAME_VERSION_FOUND = "## APIVersion 不包含当前游戏版本 {1}。",
 R_MANIFEST_GAME_VERSION_WHY = "游戏会把插件显示为已过期，玩家必须勾选一个选项才能加载它。",

@@ -4,7 +4,7 @@
 LibFury:AddTexts("FurysQualityOfLifeChecker", {
 BINDING_WINDOW = "Ouvrir/fermer le vérificateur d'addons",
 BINDING_RECORD = "Enregistrer / arrêter l'enregistrement",
-WELCOME = "Fury's Addon Checker est activé. Tapez /fchecker pour l'ouvrir. Désactivez-le dans la liste des Extensions quand vous avez fini.",
+WELCOME = "Fury's Addon Checker est activé. Tapez /fchecker pour l'ouvrir. Désactivez Fury's QoL Checker dans la liste des Extensions quand vous avez fini.",
 HELP_OPEN = "/fchecker - ouvre ou ferme la fenêtre",
 HELP_RECORD = "/fchecker record [secondes] - enregistre maintenant (sans nombre, pendant la Durée réglée dans Vitesse)",
 HELP_STOP = "/fchecker stop - arrête un enregistrement plus tôt",
@@ -363,7 +363,7 @@ GUIDE_MEASURE_4 = "Vitesse enregistre quel addon et quelle fonction ont pris le 
 GUIDE_MEASURE_5 = "Gels note chaque fois que le jeu se fige une seconde ou plus. Journal de session garde une ligne par minute : après un plantage, vous voyez ce qui s'est passé en dernier et s'il s'agissait d'un plantage, d'un délai d'inactivité ou d'une éjection. Préparer pour coche les cases pour une vérification avant sortie, l'optimisation ou une chasse aux bugs.",
 GUIDE_LIMITS_TITLE = "4. Ce qu'il ne voit pas",
 GUIDE_LIMITS_1 = "Il lit le code, il ne l'exécute pas. Une liste propre ne garantit pas qu'un addon fonctionne ou passe une vérification : essayez-le dans le jeu.",
-GUIDE_LIMITS_2 = "Désactivez Fury's Addon Checker dans la liste des Extensions quand vous avez fini. Quality of Life fonctionne sans lui.",
+GUIDE_LIMITS_2 = "Désactivez Fury's QoL Checker dans la liste des Extensions quand vous avez fini. Quality of Life fonctionne sans lui.",
 R_MANIFEST_GAME_VERSION_NAME = "Manifeste : version du jeu",
 R_MANIFEST_GAME_VERSION_FOUND = "## APIVersion ne contient pas la version actuelle du jeu {1}.",
 R_MANIFEST_GAME_VERSION_WHY = "Le jeu affiche l'addon comme obsolète, et les joueurs doivent cocher une case pour le charger.",
