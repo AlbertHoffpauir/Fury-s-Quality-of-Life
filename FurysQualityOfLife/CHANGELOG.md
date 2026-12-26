@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.09
+- House editor, Snap: it works as before, and now tells you what it does. Each press closes one gap, so a second press moves the item again, to the nearest item in another direction. The tip says so, and a line after each press says whether another one would move it.
+
 ## 2026.12.25.08
 After this update, close the game and start it again: /reloadui is not enough.
 - House editor, Helpers: choose how they are arranged. Horseshoe is the one you know. Storage wall piles the chests two high in the middle with the coffers beside them, for small places. Straight row puts everything side by side. Preview shows dashed rings before anything moves.
