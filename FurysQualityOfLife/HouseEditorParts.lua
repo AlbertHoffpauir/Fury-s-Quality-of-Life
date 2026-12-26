@@ -9,8 +9,8 @@ local S = QOL.SV
 
 HE.UI = {
     NAME = QOL.name .. "HouseEditor",
-    WIDTH = 740,
-    LIST_WIDTH = 660,       -- text in a scrolling list
+    WIDTH = 800,
+    LIST_WIDTH = 720,       -- text in a scrolling list
     MOST_ROWS = 60,         -- lines shown in a list, the rest is counted
     ALERT_MS = 2500,
     makers = {},            -- tab key -> the function that fills its page, set by each tab's file
@@ -71,7 +71,7 @@ function U.Start(moves, backup, finished)
         Say(G(SI_FURYSQUALITYOFLIFE_HE_NOTHING))
         return false
     end
-    if backup then HE.SaveBackup() end
+    if backup or HE.IsLinkedParent(moves[1].id) then HE.SaveBackup() end
     HE.Marks.Preview(nil)
     return HE.Run(moves, nil, finished or U.Done)
 end

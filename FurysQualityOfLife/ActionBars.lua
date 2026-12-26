@@ -57,7 +57,7 @@ end
 
 local function Seconds(ms)
     if ms >= 10000 then return string.format("%d", zo_floor(ms / 1000)) end
-    return string.format("%.1f", ms / 1000)
+    return QOL.Theme.Fmt("%.1f", ms / 1000)
 end
 
 -- Hover tips: our own slots show the tip of the skill under the mouse, the same tip the

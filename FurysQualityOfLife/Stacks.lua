@@ -200,7 +200,7 @@ end
 
 local function Seconds(left)
     if left >= 10 then return string.format("%d", zo_floor(left)) end
-    return string.format("%.1f", left)
+    return QOL.Theme.Fmt("%.1f", left)
 end
 
 -- A tracker's boxes: how many show, which are full, and which start filling now.

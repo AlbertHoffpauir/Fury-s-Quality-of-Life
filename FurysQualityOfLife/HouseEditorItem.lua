@@ -38,6 +38,7 @@ local function FillItem()
     local spot = HE.Spot(U.item)
     for _, f in ipairs(PLACES) do tab.boxes[f]:SetText(tostring(zo_round(spot[f]))) end
     for _, f in ipairs(ANGLES) do
+        -- check-ok decimal-marks: the box is read back with tonumber
         tab.boxes[f]:SetText(string.format("%.1f", math.deg(spot[f]) % 360))
     end
 end

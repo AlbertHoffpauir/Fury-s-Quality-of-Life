@@ -19,6 +19,8 @@ local KEEP_UNDO = 20        -- undo steps kept (this visit only)
 local AUTO_GAP = 5 * 60     -- seconds: at most one automatic backup this often
 local CLOSE_CM, CLOSE_RAD = 0.5, math.rad(0.05)
 local LANDED_CM = 2         -- the game rounds a spot a little
+local SETTLE = 400          -- ms before linked items are looked at once more
+local ECHO = 1500           -- ms in which the game may tell of our own move again
 local TWO_PI = 2 * math.pi
 local HALF_PI = math.pi / 2
 
@@ -102,15 +104,15 @@ local function Angle(a)
     return a
 end
 
-local function SameAngle(a, b)
+function HE.SameAngle(a, b)
     local diff = math.abs(Angle(a) - Angle(b))
     return diff < CLOSE_RAD or TWO_PI - diff < CLOSE_RAD
 end
 
 local function InPlace(now, to)
     return math.abs(now.x - to.x) < CLOSE_CM and math.abs(now.y - to.y) < CLOSE_CM
-        and math.abs(now.z - to.z) < CLOSE_CM and SameAngle(now.p, to.p)
-        and SameAngle(now.yw, to.yw) and SameAngle(now.r, to.r)
+        and math.abs(now.z - to.z) < CLOSE_CM and HE.SameAngle(now.p, to.p)
+        and HE.SameAngle(now.yw, to.yw) and HE.SameAngle(now.r, to.r)
 end
 
 -- Requests: one at a time. The next one goes out when the game says the last one is done (or after
@@ -118,6 +120,7 @@ end
 -- request m: a move { id, x, y, z, p, yw, r }; kind = "place" { itemId or collectible, x ..
 local queue, at, moved, failed, missing, onFinish
 local waiting, confirmed, sentAt, pace, tries
+local again                 -- the batch has linked items: check them once more at the end
 local refusal               -- why the game refused the first request of this batch, or nil
 -- refusals that stay the same however often we ask
 local FINAL = {
@@ -148,7 +151,8 @@ end
 
 -- The answer to the last request is in, or its time is up: counts it.
 local function Settle()
-    if Landed(waiting) then moved = moved + 1 else failed = failed + 1 end
+    waiting.landed = Landed(waiting)
+    if waiting.landed then moved = moved + 1 else failed = failed + 1 end
     waiting = nil
 end
 
@@ -199,6 +203,23 @@ local function ReportProgress()
     HE.OnProgress(at, #queue)
 end
 
+-- Linked items travel with their parent, and that news can come after we sent them to their spot. Puts
+-- those that don't stand right back in the queue, once.
+local function CheckLinked()
+    again = false
+    for i = 1, #queue do
+        local m = queue[i]
+        if not m.kind and HE.Placed(m.id) and not Landed(m) then
+            if m.landed then
+                moved = moved - 1
+            elseif m.landed == false then
+                failed = failed - 1
+            end
+            queue[#queue + 1] = m
+        end
+    end
+end
+
 local function Tick()
     if not queue then return end
     local now = GetGameTimeMilliseconds()
@@ -209,6 +230,11 @@ local function Tick()
     if now - sentAt < pace then return end
     while true do
         local m = queue[at + 1]
+        if not m and again then
+            if now - sentAt < SETTLE then return end
+            CheckLinked()
+            m = queue[at + 1]
+        end
         if not m then
             Finish()
             return
@@ -227,7 +253,7 @@ local function Tick()
             tries = tries + 1
             if result == nil or FINAL[result] or tries >= TRIES then
                 refusal = refusal or result
-                failed, at, tries = failed + 1, at + 1, 0
+                failed, at, tries, m.landed = failed + 1, at + 1, 0, false
             else
                 sentAt, pace = now, RETRY
                 return
@@ -242,33 +268,12 @@ local function Remember(entries)
     HE.redo = {}
 end
 
--- How many items this one hangs on (linked furnishings: the game moves them along with their parent).
-local MOST_LINKS = 20
-local function Links(m)
-    local count = 0
-    local id = not m.kind and HE.Placed(m.id) and GetPlacedFurnitureParent(m.id) or nil
-    while count < MOST_LINKS and HE.Placed(id) do
-        count = count + 1
-        id = GetPlacedFurnitureParent(id)
-    end
-    return count
-end
-
--- The same moves with every parent before what is linked to it, so a child put in its spot stays there.
-local function ParentsFirst(moves)
-    local sorted, links, place = {}, {}, {}
-    for i, m in ipairs(moves) do sorted[i], links[m], place[m] = m, Links(m), i end
-    table.sort(sorted, function(a, b)
-        if links[a] ~= links[b] then return links[a] < links[b] end
-        return place[a] < place[b]
-    end)
-    return sorted
-end
-
 -- kind "undo" / "redo" leaves the history alone; "more" adds to the newest undo step.
 function HE.Run(moves, kind, finished)
     if queue or #moves == 0 then return false end
     if kind ~= "undo" and kind ~= "redo" then
+        local tilted
+        moves, tilted = HE.WithLinked(moves)
         local entries = kind == "more" and HE.undo[#HE.undo] or nil
         if not entries then
             entries = {}
@@ -281,9 +286,11 @@ function HE.Run(moves, kind, finished)
                 entries[#entries + 1] = { before = HE.Spot(m.id), after = m }
             end
         end
+        for _, spot in ipairs(tilted) do entries[#entries + 1] = { before = spot } end
     end
     HE.Watch(true)
-    queue, at, moved, failed, missing, onFinish = ParentsFirst(moves), 0, 0, 0, 0, finished
+    queue, again = HE.ParentsFirst(moves)
+    at, moved, failed, missing, onFinish = 0, 0, 0, 0, finished
     waiting, confirmed, sentAt, pace, tries, refusal = nil, false, 0, 0, 0, nil
     EVENT_MANAGER:RegisterForUpdate(NAME .. "Move", 40, Tick)
     Tick()
@@ -320,7 +327,7 @@ function HE.Redo(finished)
     if not entries then return false end
     HE.undo[#HE.undo + 1] = entries
     local moves = {}
-    for i = 1, #entries do moves[#moves + 1] = entries[i].after end
+    for i = 1, #entries do moves[#moves + 1] = entries[i].after end   -- a carried item has none
     return HE.Run(moves, "redo", finished)
 end
 
@@ -336,14 +343,11 @@ local function OnMoved(_, id)
     HE.known[key] = now
     if waiting and not waiting.kind and AreId64sEqual(waiting.id, id) then
         confirmed = true
-        mine[key] = nil
+        mine[key] = GetGameTimeMilliseconds() + ECHO
         return
     end
-    local ours = mine[key]
-    if ours then
-        mine[key] = nil
-        if GetGameTimeMilliseconds() < ours then return end
-    end
+    if mine[key] and GetGameTimeMilliseconds() < mine[key] then return end
+    mine[key] = nil
     if queue then return end
     if before and not InPlace(before, now) then
         Remember({ { before = before, after = now } })
@@ -767,7 +771,7 @@ end
 -- An item's angles after a turn by a around the up axis. A level item just gets yaw + a; for a
 -- tilted one the game works it out (which way its "plus" turns is measured once).
 local upSign
-local function TurnUp(p, yw, r, a)
+function HE.TurnUp(p, yw, r, a)
     if a == 0 then return p, yw, r end
     if math.abs(p) < 1e-4 and math.abs(r) < 1e-4 then return p, yw + a, r end
     if not upSign then
@@ -787,7 +791,7 @@ function HE.ShiftMoves(list, dx, dy, dz, a)
     for _, id in ipairs(list) do
         local spot = HE.Spot(id)
         local ox, oz = spot.x - cx, spot.z - cz
-        local p, yw, r = TurnUp(spot.p, spot.yw, spot.r, a)
+        local p, yw, r = HE.TurnUp(spot.p, spot.yw, spot.r, a)
         moves[#moves + 1] = { id = id, x = cx + ox * c + oz * s + dx, y = spot.y + dy,
             z = cz - ox * s + oz * c + dz, p = p, yw = yw, r = r }
     end
@@ -891,47 +895,6 @@ function HE.CenterOnMoves(list, target)
     if not cx then return {} end
     local x, _, z = HousingEditorGetFurnitureWorldPosition(target)
     return HE.ShiftMoves(others, x - cx, 0, z - cz, 0)
-end
-
--- Snap: the item slides straight until it touches the nearest item beside, behind, under or
--- over it (within 5 m). Returns the move, or nil when nothing is near.
-local SNAP_REACH = 500
--- Keeps in `near`, per axis, the smallest gap from box a to a box b it lines up with along that axis.
-local function NoteGaps(a, b, near)
-    for axis = 1, 3 do
-        local u, v = axis % 3 + 1, (axis + 1) % 3 + 1
-        -- the two boxes must overlap seen along this axis
-        local overlap = a[u] < b[u + 3] and b[u] < a[u + 3] and a[v] < b[v + 3] and b[v] < a[v + 3]
-        for _, gap in ipairs(overlap and { b[axis] - a[axis + 3], b[axis + 3] - a[axis] } or {}) do
-            if math.abs(gap) < math.abs(near[axis] or SNAP_REACH + 1) then near[axis] = gap end
-        end
-    end
-end
-
-function HE.SnapMove(id)
-    local a = { HousingEditorGetFurnitureWorldBounds(id) }
-    if a[4] - a[1] < 1 and a[6] - a[3] < 1 then return nil end
-    local near = {}
-    for _, other in ipairs(HE.AllPlaced()) do
-        local b = not AreId64sEqual(other, id) and { HousingEditorGetFurnitureWorldBounds(other) }
-        if b and (b[4] - b[1] >= 1 or b[6] - b[3] >= 1) then
-            NoteGaps(a, b, near)
-        end
-    end
-    -- an axis where it touches something already (a gap under 1) stays as it is
-    local best, bestAxis
-    for axis = 1, 3 do
-        local gap = near[axis]
-        if gap and math.abs(gap) >= 1 and (not best or math.abs(gap) < math.abs(best)) then
-            best, bestAxis = gap, axis
-        end
-    end
-    if not best then return nil end
-    local spot = HE.Spot(id)
-    if bestAxis == 1 then spot.x = spot.x + best
-    elseif bestAxis == 2 then spot.y = spot.y + best
-    else spot.z = spot.z + best end
-    return spot
 end
 
 -- Layout patterns. Each one gives, per item, a spot in "your frame": x to your right, z away
@@ -1372,7 +1335,7 @@ function HE.CopySpots(entry, where)
     for _, rec in ipairs(Records(entry)) do
         local ox, oz = rec.x - from.x, rec.z - from.z
         local x, y, z = to.x + ox * c + oz * s, to.y + rec.y - from.y, to.z - ox * s + oz * c
-        local p, yw, r = TurnUp(rec.p, rec.yw, rec.r, turn)
+        local p, yw, r = HE.TurnUp(rec.p, rec.yw, rec.r, turn)
         spots[#spots + 1] = { kind = "place", itemId = rec.itemId,
             collectible = rec.collectible ~= 0 and rec.collectible or nil, x = x, y = y, z = z, p = p, yw = yw, r = r,
             fx = x + rec.bx * c + rec.bz * s, fy = y + rec.by, fz = z - rec.bx * s + rec.bz * c,

@@ -156,7 +156,7 @@ local function Read(text)
     orderLevel = order.isCP and ("CP" .. order.level) or tostring(order.level)
     orderTip = zo_max(0, zo_floor(tonumber(head[6]) or 0))
     who = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_FOR), orderName, orderLevel,
-        ZO_CommaDelimitNumber(orderTip))
+        LibFury.Num(orderTip))
     if not Ready() then return true end
     for i = 2, #parts do
         if parts[i] ~= "" then pieces[#pieces + 1] = ReadPiece(parts[i], order) end
@@ -516,7 +516,7 @@ local function RowData(order, mine)
         status, color = SI_FURYSQUALITYOFLIFE_CRAFT_MAKING, T.WARN
     end
     return { order = order, mine = mine, made = sent + inBag, color = color, cells = {
-        name = order.name, level = order.level, tip = ZO_CommaDelimitNumber(order.tip), time = T.Date(order.time),
+        name = order.name, level = order.level, tip = LibFury.Num(order.tip), time = T.Date(order.time),
         made = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_N_OF_N), sent + inBag, total),
         status = GetString(status) } }
 end

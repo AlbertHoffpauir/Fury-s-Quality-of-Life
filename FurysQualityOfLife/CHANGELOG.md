@@ -1,5 +1,13 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.06
+After this update, close the game and start it again: /reloadui is not enough.
+- House editor, fixed: moving one item that has others linked to it (Snap, the arrow buttons, typed positions) could pile them all up on one spot. Every linked item now gets its own place, so the group keeps its shape.
+- House editor: Undo and Redo bring linked items back too, and a backup is saved before an item with others linked to it moves.
+- House editor: Snap takes everything linked to the item along, and touches the nearest item that is not part of it.
+- House editor: the window is a little wider, so the version number no longer runs under the close button.
+- Numbers in crafting orders and timers use your game language's marks.
+
 ## 2026.12.25.05
 Nothing new to learn. After this update, close the game and start it again: /reloadui is not enough.
 - The three biggest files (settings page, House editor window, Group Finder window) are split into smaller ones, one part each, so problems are quicker to find and fix. Everything looks and works as before, and your settings stay.
