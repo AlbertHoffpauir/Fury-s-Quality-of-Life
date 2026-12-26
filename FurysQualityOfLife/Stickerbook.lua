@@ -71,16 +71,28 @@ end
 
 -- Dungeons with a completed dungeon quest (the quest that gives the skill point). A finished quest
 -- reports the zone it was given in, which for most dungeons is the outside zone, plus a point of
--- interest: the dungeon itself.
-local QUEST_PLACE = {
-    ["what was lost"] = "darkshade caverns ii",            -- filed under Darkshade Caverns I
-    ["victory through strife"] = "oathsworn pit",          -- The Reach
-    ["the forgotten vault"] = "bedlam veil",               -- Wrothgar
-    ["undying requiem"] = "exiled redoubt",                -- West Weald
-    ["upstart emperor"] = "lep seclusa",                   -- Hew's Bane
-    ["deadly armaments"] = "black gem foundry",            -- Solstice
-    ["unearthed and unexplored"] = "naj-caldeesh",         -- Solstice
+-- interest: the dungeon itself. These report no dungeon or the wrong one: quest id = dungeon's zone id.
+local QUEST_ZONE = {
+    [4641] = 930,   -- What Was Lost: Darkshade Caverns II, filed under I
+    [7105] = 1470,  -- Victory Through Strife: Oathsworn Pit
+    [7155] = 1471,  -- The Forgotten Vault: Bedlam Veil
+    [7235] = 1496,  -- Undying Requiem: Exiled Redoubt
+    [7237] = 1497,  -- Upstart Emperor: Lep Seclusa
+    [7320] = 1551,  -- Unearthed and Unexplored: Naj-Caldeesh
+    [7323] = 1552,  -- Deadly Armaments: Black Gem Foundry
 }
+
+-- Marks the dungeon a finished quest belongs to, by its zone and by the names of its place.
+local function MarkQuest(done, questId, zoneIndex, objectiveName, poiName)
+    local dungeonZone = QUEST_ZONE[questId]
+    if dungeonZone then
+        done.zones[dungeonZone] = true
+        return
+    end
+    if zoneIndex then done.zones[GetZoneId(zoneIndex)] = true end
+    if objectiveName and objectiveName ~= "" then done.names[Key(objectiveName)] = true end
+    if poiName ~= "" then done.names[Key(poiName)] = true end
+end
 
 local function QuestsDone()
     local done = { zones = {}, names = {}, list = {} }
@@ -90,12 +102,8 @@ local function QuestsDone()
         if questType == QUEST_TYPE_DUNGEON then
             local zoneName, objectiveName, zoneIndex, poiIndex = GetCompletedQuestLocationInfo(questId)
             local poiName = ""
-            if zoneIndex then done.zones[GetZoneId(zoneIndex)] = true end
             if zoneIndex and poiIndex then poiName = GetPOIInfo(zoneIndex, poiIndex) end
-            if objectiveName and objectiveName ~= "" then done.names[Key(objectiveName)] = true end
-            if poiName ~= "" then done.names[Key(poiName)] = true end
-            local fixed = QUEST_PLACE[zo_strlower(zo_strformat("<<1>>", questName or ""))]
-            if fixed then done.names[fixed] = true end
+            MarkQuest(done, questId, zoneIndex, objectiveName, poiName)
             done.list[#done.list + 1] = questId .. " " .. zo_strformat("<<1>> (<<2>> / <<3>>)", questName, zoneName or "",
                 objectiveName ~= "" and objectiveName or poiName)
         end

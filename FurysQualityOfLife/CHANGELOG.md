@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.04
+- Stickerbook queue, "Dungeon quests not done": in German, French, Spanish, Russian, Japanese and Chinese, seven dungeons stayed on the list after their quest was done: Darkshade Caverns II, Oathsworn Pit, Bedlam Veil, Exiled Redoubt, Lep Seclusa, Naj-Caldeesh and Black Gem Foundry. They are found by quest number now.
+- Finishing the quest of Darkshade Caverns II no longer counts as done for Darkshade Caverns I.
+
 ## 2026.12.25.03
 Bug fixes, nothing new to learn.
 - Gear sets at the bank has its own switch now. It shared one with "Sets short or over" in Gear check, so turning one off turned off both. You keep what you had; on a new install it starts turned off.
@@ -92,7 +96,7 @@ Bug fixes, nothing new to learn.
 - Code tidy only: long lines wrapped and crammed lines opened up. Line breaks only; the compiled code is the same. Nothing changes in game.
 
 ## 2026.12.23.14
-- Pets and companions away: a pet or companion that could not come back out in the first place after a dungeon (a house, Cyrodiil) stayed away until after your next dungeon. It comes back now at the next place that allows it. Thanks to void for the report.
+- Pets and companions away: a pet or companion that could not come back out in the first place after a dungeon (a house, Cyrodiil) stayed away until after your next dungeon. It comes back now at the next place that allows it.
 
 ## 2026.12.23.13
 - Code cleanup, no change in behaviour: 38 deeply nested functions and 3 search loops were flattened into small named helpers (action bars, Armory looks, auto deconstruct, charge and repair, chat windows, dungeon list, house editor, house lights, stack trackers, sticker book, surveys and more).
