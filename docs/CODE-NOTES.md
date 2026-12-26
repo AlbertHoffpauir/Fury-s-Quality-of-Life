@@ -920,6 +920,7 @@ The parts share the table `HE.UI` (`U` in the code). Read the one for what you a
 - `HouseEditorParts.lua`: what every tab is made of (buttons, boxes, rows, the status line).
 - `HouseEditorNudge.lua`: the nudge buttons, and the small window that has only those.
 - `HouseEditorLinks.lua`: what is linked to an item (moves along, keeps its place), and Snap. No window.
+- `HouseEditorArrange.lua`: where the Helpers tab puts each helper (horseshoe, storage wall, row). No window.
 - `HouseEditorItem.lua`, `HouseEditorGroup.lua`, `HouseEditorLayout.lua`, `HouseEditorHelpers.lua`,
   `HouseEditorBackups.lua`, `HouseEditorCopies.lua` (Other house): one tab each.
 - `HouseEditorWindow.lua`: the frame, the tab bar, the How do I tab, and when the window shows.

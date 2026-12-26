@@ -1,5 +1,12 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.08
+After this update, close the game and start it again: /reloadui is not enough.
+- House editor, Helpers: choose how they are arranged. Horseshoe is the one you know. Storage wall piles the chests two high in the middle with the coffers beside them, for small places. Straight row puts everything side by side. Preview shows dashed rings before anything moves.
+- House editor, Helpers: pick which helpers get set up. A drop-down takes all, only the assistants, only the storage, only the chests, only the coffers or none, and every helper has a tick box to make your own pick. Your pick is remembered for every house.
+- House editor, Helpers: only the helpers move now. Furnishings linked to one, such as a counter linked to your banker, stay where they are.
+- House editor: the line about the dashed rings goes away when you open another tab, like the rings do.
+
 ## 2026.12.25.07
 - Housefly no longer rides a furnishing that has other items linked to it, because moving it could pile them up on one spot. It takes the next ride it finds. Link something to the ride while you fly and Housefly stops and leaves it where it is.
 
