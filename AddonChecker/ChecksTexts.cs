@@ -86,17 +86,33 @@ namespace FurysAddonChecker
         }
 
         // A control whose text the Lua files put in themselves; what the XML says is never seen then.
-        bool FilledByLua(string line, bool shownWhenEmpty)
+        bool FilledByLua(string[] lines, int at, bool shownWhenEmpty)
         {
-            Match m = Regex.Match(line, @"\bname=""(?:\$\(\w+\))?(\w+)""");
+            Match m = Regex.Match(lines[at], @"\bname=""(?:\$\(\w+\))?(\w+)""");
             if (!m.Success) return false;
             string name = m.Groups[1].Value, call = shownWhenEmpty ? "SetDefaultText(" : "SetText(";
+            // Every search box is named "Box" or "Edit", so the Lua line must name the control around it too.
+            string around = shownWhenEmpty && m.Value.Contains("$(parent)") ? NameAround(lines, at) : "";
             foreach (LuaFile f in addon.Lua)
             {
                 if (!f.Text.Contains(call)) continue;
-                foreach (string l in f.Lines) if (l.Contains(call) && Regex.IsMatch(l, name + @"\b")) return true;
+                foreach (string l in f.Lines) if (l.Contains(call) && l.Contains(around) && Regex.IsMatch(l, name + @"\b")) return true;
             }
             return false;
+        }
+
+        // The own name of the control that holds this line: the nearest one above with less indent.
+        static string NameAround(string[] lines, int at)
+        {
+            int indent = lines[at].Length - lines[at].TrimStart().Length;
+            for (int i = at - 1; i >= 0; i--)
+            {
+                string line = lines[i];
+                if (line.Trim().Length == 0 || line.Length - line.TrimStart().Length >= indent) continue;
+                Match m = Regex.Match(line, @"<\w+[^>]*\bname=""(?:\$\(\w+\))?(\w+)""");
+                if (m.Success) return m.Groups[1].Value;
+            }
+            return "";
         }
 
         static readonly Regex Letters = new Regex("[a-z]{3}", RegexOptions.Compiled);
@@ -113,7 +129,7 @@ namespace FurysAddonChecker
         }
 
         static readonly Regex XmlText = new Regex(@"\b(?:text|defaultText)=""([^""]*)""", RegexOptions.Compiled);
-        static readonly Regex XmlScript = new Regex(@"(?:Tooltip|Tip|SetText)\w*\([^""\n]*""([A-Z][a-z]*[ ][^""\n]*)""", RegexOptions.Compiled);
+        static readonly Regex XmlScript = new Regex(@"(?:Tooltip|Tip|SetText)\w*\([^""\n]*""([A-Z][a-z]*:?[ ][^""\n]*)""", RegexOptions.Compiled);
 
         void FixedXml(string rel)
         {
@@ -127,7 +143,7 @@ namespace FurysAddonChecker
                     {
                         string s = m.Groups[1].Value;
                         if (s.StartsWith("SI_") || s.StartsWith("$(") || !Letters.IsMatch(s) || IsName(s)) continue;
-                        if (rx == XmlText && FilledByLua(lines[n - 1], m.Value.StartsWith("default"))) continue;
+                        if (rx == XmlText && FilledByLua(lines, n - 1, m.Value.StartsWith("default"))) continue;
                         Add("text-not-translated", rel, n, lines[n - 1], s);
                     }
                 }

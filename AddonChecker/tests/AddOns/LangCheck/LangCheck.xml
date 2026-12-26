@@ -9,7 +9,14 @@
                 <Label name="$(parent)Kept" text="Kept in English" />
                 <Button name="$(parent)Close">
                     <OnMouseEnter>LangCheck.Tip(self, "Closes the window")</OnMouseEnter>
+                    <OnClicked>LangCheck.Tip(self, "Settings: pick a language")</OnClicked>
                 </Button>
+                <Backdrop name="$(parent)Find">
+                    <EditBox name="$(parent)Box" defaultText="Find a name" />
+                </Backdrop>
+                <Backdrop name="$(parent)Line">
+                    <EditBox name="$(parent)Box" defaultText="Filled by the Lua file" />
+                </Backdrop>
             </Controls>
         </TopLevelControl>
     </Controls>
