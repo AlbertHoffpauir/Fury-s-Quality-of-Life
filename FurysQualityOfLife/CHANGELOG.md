@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.26.03
+- Group finder window: with no groups listed, the icons in the top row no longer overlap.
+
 ## 2026.12.26.02
 - Fixed: turning on "Match the main chat" gave an error, and the windows did not follow later changes of the main chat.
 
