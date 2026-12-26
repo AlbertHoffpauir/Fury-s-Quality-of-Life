@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.25.02"
+QOL.version = "2026.12.25.03"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -366,6 +366,7 @@ local defaults = {
     gearOnQueue = true,        -- ...and when the queue pops (chat and a flash)
     gearEmpty = true,          -- what it checks: empty slots
     gearSets = true,           -- sets short or over
+    gearSetsBank = false,      -- gear sets at the bank (GearSets.lua)
     gearOneMonster = false,    -- one piece of a 2-piece set (monster) is fine
     gearMundus = true,         -- no mundus stone
     gearWeight = false,        -- armor weight for my role
@@ -960,6 +961,8 @@ local function OnAddOnLoaded(_, name)
     sv = QOL.Theme.SavedVars("FurysQualityOfLife_SV")
     -- Fillet all got its own switch; it starts the way the shared Open all switch was
     if sv.filletButton == nil then sv.filletButton = sv.openAll == true end
+    -- Gear sets at the bank shared the gear check's switch: whoever played with it keeps what they had
+    if sv.gearSetsBank == nil and sv.welcomed then sv.gearSetsBank = sv.gearSets ~= false end
     for key, value in pairs(defaults) do
         if sv[key] == nil then sv[key] = value end
     end

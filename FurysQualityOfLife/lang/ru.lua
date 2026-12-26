@@ -2651,5 +2651,7 @@ SI_FURYSQUALITYOFLIFE_SH7_3_1 = "Введите /fqol, чтобы открыть
 SI_FURYSQUALITYOFLIFE_SH7_3_2 = "Введите /fqol start, чтобы снова открыть это руководство.",
 SI_FURYSQUALITYOFLIFE_SH7_3_3 = "В настройках Quality of Life шесть групп: Бой, Снаряжение и сумки, Группы и подземелья, Окна и запросы, Обслуживание, Мир и игра.",
 SI_FURYSQUALITYOFLIFE_SH7_4 = "Открывает настройки Quality of Life. У каждой функции там свой раздел.",
+SI_FURYSQUALITYOFLIFE_POINTS_CAPTION = "очки",
+SI_FURYSQUALITYOFLIFE_LEAD_TYPE_OTHER = "Прочее",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

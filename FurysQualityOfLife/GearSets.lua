@@ -8,7 +8,7 @@ local Gear = LibFury.Gear
 
 local function S() return QOL.SV() end
 
-function QOL.GearSetsOn() return S().gearSets == true end
+function QOL.GearSetsOn() return S().gearSetsBank == true end
 
 -- The settings switch.
 function QOL.RefreshGearSets()
@@ -20,7 +20,7 @@ function QOL.InitGearSets()
     Gear:AddHost({
         name = "Quality of Life",
         T = QOL.Theme,
-        active = function() return S().gearSets == true end,
+        active = QOL.GearSetsOn,
         chat = function(text) QOL.Msg(text, "gearsets") end,
     })
 end

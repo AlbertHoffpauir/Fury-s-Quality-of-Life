@@ -177,7 +177,9 @@ end
 -- Eating
 local function FindInBag(itemId)
     for slot, food in pairs(foodSlots) do
-        if food.id == itemId and IsItemUsable(BAG_BACKPACK, slot) then return slot end
+        -- the slot is read again: the list can be a moment old
+        local same = food.id == itemId and GetItemId(BAG_BACKPACK, slot) == itemId
+        if same and IsItemUsable(BAG_BACKPACK, slot) then return slot end
     end
     return nil
 end

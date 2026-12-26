@@ -2651,5 +2651,7 @@ SI_FURYSQUALITYOFLIFE_SH7_3_1 = "/fqol と入力すると、メインウィン�
 SI_FURYSQUALITYOFLIFE_SH7_3_2 = "/fqol start と入力すると、このガイドがまた開きます。",
 SI_FURYSQUALITYOFLIFE_SH7_3_3 = "Quality of Life の設定は6つのグループに分かれています: 戦闘、装備とバッグ、グループとダンジョン、ポップアップと確認、メンテナンス、ワールドとゲーム。",
 SI_FURYSQUALITYOFLIFE_SH7_4 = "Quality of Life の設定を開きます。機能ごとにボックスがあります。",
+SI_FURYSQUALITYOFLIFE_POINTS_CAPTION = "ポイント",
+SI_FURYSQUALITYOFLIFE_LEAD_TYPE_OTHER = "その他",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

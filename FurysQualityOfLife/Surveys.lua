@@ -401,9 +401,9 @@ local function OnLoot(_, _, _, _, _, _, isSelf)
 end
 
 -- A survey report left the bag while you were out in the world (not at a bank, store or mail
--- screen): it was used at its spot.
+-- screen): it was used at its spot. The loot window of the node may be open already.
 local function InTheWorld()
-    return HUD_SCENE:IsShowing() or HUD_UI_SCENE:IsShowing()
+    return HUD_SCENE:IsShowing() or HUD_UI_SCENE:IsShowing() or IsLooting()
 end
 
 local function OnBagChanged(_, _, slot)
@@ -438,6 +438,7 @@ local function OnBankClosed()
 end
 
 local function OnArrive()
+    spot.known, pendingNode = false, false   -- the spot was left behind
     ReadElsewhere()
     RefreshSoon()
 end

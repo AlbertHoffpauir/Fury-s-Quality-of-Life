@@ -777,6 +777,16 @@ local GEAR_SLOTS = {
 local nameLink
 
 -- a set's nickname: from the table, else its first real word ("Spattering ..." -> "Spat")
+-- The first letters of a text: a letter like é or ш is more than one byte.
+local function FirstLetters(text, count)
+    local letters = {}
+    for letter in string.gmatch(text, "[%z\1-\127\194-\244][\128-\191]*") do
+        if #letters == count then break end
+        letters[#letters + 1] = letter
+    end
+    return table.concat(letters)
+end
+
 local function SetNick(name)
     name = zo_strformat("<<1>>", name or "")
     local key = zo_strlower(name)
@@ -789,7 +799,7 @@ local function SetNick(name)
         if not SMALL_WORDS[zo_strlower(found)] then
             local word = string.gsub(found, "'s$", "")
             word = string.gsub(word, "'$", "")
-            if string.len(word) > 6 then word = string.sub(word, 1, 4) end
+            if ZoUTF8StringLength(word) > 6 then word = FirstLetters(word, 4) end
             return word
         end
     end
@@ -801,7 +811,7 @@ local function ClassShort(classId)
     -- a class added after this was written: the first letters of its name
     local name = zo_strformat("<<1>>", GetClassName(GENDER_MALE, classId))
     if name == "" then return nil end
-    return string.sub(name, 1, 4)
+    return FirstLetters(name, 4)
 end
 
 local function BuildRole(buildIndex)
@@ -892,7 +902,7 @@ function QOL.SuggestBuildName(buildIndex)
         table.remove(classes)
         text = Join(role, classes, sets)
     end
-    if ZoUTF8StringLength(text) > limit then text = string.sub(text, 1, limit) end
+    if ZoUTF8StringLength(text) > limit then text = FirstLetters(text, limit) end
     return text
 end
 

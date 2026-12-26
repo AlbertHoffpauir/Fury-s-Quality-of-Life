@@ -2660,5 +2660,7 @@ SI_FURYSQUALITYOFLIFE_SH7_3_1 = "Type /fqol to open the main window.",
 SI_FURYSQUALITYOFLIFE_SH7_3_2 = "Type /fqol start to open this guide again.",
 SI_FURYSQUALITYOFLIFE_SH7_3_3 = "Quality of Life settings has six groups: Combat, Gear and bags, Groups and dungeons, Pop-ups and prompts, Upkeep, World and game.",
 SI_FURYSQUALITYOFLIFE_SH7_4 = "Opens Quality of Life settings. Every feature has its own box there.",
+SI_FURYSQUALITYOFLIFE_POINTS_CAPTION = "points",
+SI_FURYSQUALITYOFLIFE_LEAD_TYPE_OTHER = "Other",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

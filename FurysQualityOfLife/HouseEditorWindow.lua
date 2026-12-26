@@ -580,8 +580,11 @@ local function LayoutPlan()
     return HE.LayoutBagMoves(o.pattern, o, kind.itemId, count, size)
 end
 
+local previewed   -- the moves the preview shows
+
 local function ShowPreview()
     local moves, why = LayoutPlan()
+    previewed = moves
     HE.Marks.Preview(moves)
     if moves then
         Status(G(SI_FURYSQUALITYOFLIFE_HE_PREVIEW_ON))
@@ -604,7 +607,12 @@ end
 
 local function LayOut()
     local o = Opt()
-    local moves, why, needsFirst = LayoutPlan()
+    local moves, why, needsFirst
+    if HE.Marks.HasPreview() then
+        moves = previewed   -- a new plan would scatter or shuffle differently from what you see
+    else
+        moves, why, needsFirst = LayoutPlan()
+    end
     if moves then
         Start(moves, true, o.use == "bags" and BagsDone(moves) or nil)
         return

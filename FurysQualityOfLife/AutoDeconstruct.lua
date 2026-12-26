@@ -16,7 +16,8 @@ local SMITHING = {
 }
 
 
--- the screen open now: { craft = craft type or nil (assistant), assistant = bool }, nil when none
+-- the screen open now: { craft = craft type or nil (assistant) }, nil when none. A new table every
+-- visit, so a delayed step can tell whether its own visit is still on.
 local here = nil
 local waitingForRefine = false
 local run = nil   -- this visit's work: counts by quality, tried items, left out
@@ -206,22 +207,21 @@ local function NextBatch()
     if #list == 0 then return false end
     local room = zo_min(MAX_ITEM_SLOTS_PER_DECONSTRUCTION, MAX_ITERATIONS_PER_DECONSTRUCTION)
     PrepareDeconstructMessage()
-    local any = false
     local sent = {}
-    for i = 1, zo_min(#list, room) do
-        local item = list[i]
-        -- an item the game refuses, or that is still there after its batch, is never tried again
+    for _, item in ipairs(list) do
+        if #sent == room then break end
+        local added = AddItemToDeconstructMessage(item.bag, item.slot, 1)
+        -- refused with others in the batch: the batch may be full, so it goes first in the next one
+        if not added and #sent > 0 then break end
+        -- an item refused on its own, or still there after its batch, is never tried again
         run.tried[item.key] = true
-        if AddItemToDeconstructMessage(item.bag, item.slot, 1) then
-            any = true
+        if added then
             run.done = run.done + 1
             run.counts[item.quality] = (run.counts[item.quality] or 0) + 1
             sent[#sent + 1] = item.quality
-        else
-            break
         end
     end
-    if any then
+    if #sent > 0 then
         run.sent = sent
         -- The game says at once when it does not take the batch
         if not SendDeconstructMessage() then
@@ -230,7 +230,7 @@ local function NextBatch()
         end
         run.batches = (run.batches or 0) + 1
     end
-    return any
+    return #sent > 0
 end
 
 -- One step at a time; a newer Schedule replaces an older one, so crafts from other addons can't start
@@ -500,13 +500,17 @@ end
 local function Ask(list)
     if IsInGamepadPreferredMode() then
         -- the gamepad keeps the plain question (this window is for mouse and keyboard)
-        local counts = {}
-        for _, item in ipairs(list) do counts[item.quality] = (counts[item.quality] or 0) + 1 end
+        local counts, approved, visit = {}, {}, here
+        for _, item in ipairs(list) do
+            counts[item.quality] = (counts[item.quality] or 0) + 1
+            approved[item.key] = true
+        end
         local total, split = CountText(counts)
         QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_AUTO_DECONSTRUCT),
             CountLine(total, SI_FURYSQUALITYOFLIFE_DECONSTRUCT_1_ITEM_QUESTION, SI_FURYSQUALITYOFLIFE_DECONSTRUCT_N_ITEMS_QUESTION, split),
             GetString(SI_LIBFURY_W_DECONSTRUCT),
-            function() Go(nil) end, function()
+            function() if here == visit then Go(approved, 0) end end, function()
+                if here ~= visit then return end   -- an answer after leaving is about no station
                 run = nil
                 Skipped(CountLine(total, SI_FURYSQUALITYOFLIFE_NOT_NOW_1_ITEM_KEPT, SI_FURYSQUALITYOFLIFE_NOT_NOW_N_ITEMS_KEPT))
             end, "danger")
@@ -592,7 +596,9 @@ end
 
 -- auto refine calls this when it finishes
 function QOL.AutoDeconAfterRefine()
-    if waitingForRefine then zo_callLater(Start, 300) end
+    if not waitingForRefine then return end
+    local visit = here
+    zo_callLater(function() if here == visit then Start() end end, 300)
 end
 
 -- nil at a station with nothing to deconstruct (alchemy, cooking...), else whether it is ticked
@@ -613,11 +619,12 @@ local function OnStationOpened(_, craftType, _, craftMode)
         Skipped(GetString(SI_FURYSQUALITYOFLIFE_AUTO_DECONSTRUCT_DIDN_T_RUN_THIS))
         return
     end
-    here = { craft = (not assistant) and craftType or nil }
+    local visit = { craft = (not assistant) and craftType or nil }
+    here = visit
     run = nil
     -- after the station's own screens are up, and after auto refine has started
     zo_callLater(function()
-        if not here then return end
+        if here ~= visit then return end
         if QOL.AutoRefineBusy and QOL.AutoRefineBusy() then
             waitingForRefine = true
             refineOnWrit = QOL.AutoRefineWritWaiting()

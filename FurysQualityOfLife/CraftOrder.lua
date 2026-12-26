@@ -329,7 +329,10 @@ local function Add()
 end
 
 -- Mailing an order
-local mailing   -- the mail that waits for Send: { order, items = { { piece, id } } }
+-- the mail that waits for Send: { order, items = { { piece, id } }, subject, body }
+local mailing
+-- where an attached piece can be when it was not mailed after all
+local MY_BAGS = { BAG_BACKPACK, BAG_WORN, BAG_BANK, BAG_SUBSCRIBER_BANK }
 
 local FillMail
 
@@ -345,17 +348,19 @@ local function StopWaiting()
     EVENT_MANAGER:UnregisterForEvent(NAME .. "Mail", EVENT_MAIL_SEND_SUCCESS)
 end
 
--- After a mail went out: the attached pieces that left the backpack are the ones that were mailed.
+-- After a mail went out: the attached pieces you no longer have are the ones that were mailed.
 -- (The crafter may have taken some off again, or sent another mail first.)
 local function AfterSend()
     if not mailing then return end
-    local order, inBag, gone = mailing.order, {}, 0
-    for slot in ZO_IterateBagSlots(BAG_BACKPACK) do
-        local id = GetItemUniqueId(BAG_BACKPACK, slot)
-        if id then inBag[Id64ToString(id)] = true end
+    local order, mine, gone = mailing.order, {}, 0
+    for _, bag in ipairs(MY_BAGS) do
+        for slot in ZO_IterateBagSlots(bag) do
+            local id = GetItemUniqueId(bag, slot)
+            if id then mine[Id64ToString(id)] = true end
+        end
     end
     for _, item in ipairs(mailing.items) do
-        if not inBag[item.id] then
+        if not mine[item.id] then
             order.sent[item.piece] = true
             gone = gone + 1
         end
@@ -433,6 +438,9 @@ function FillMail(order, asCOD)
     MAIL_SEND.to:SetText(order.name)
     MAIL_SEND.subject:SetText(Subject(order))
     MAIL_SEND.body:SetText(body)
+    if mailing then
+        mailing.subject, mailing.body = MAIL_SEND.subject:GetText(), MAIL_SEND.body:GetText()
+    end
     if asCOD and #items > 0 then
         MAIL_SEND:SetCoDMode()
         QueueCOD(order.tip)
@@ -444,8 +452,10 @@ local function OpenMail(order, asCOD)
         MAIL_SEND:ComposeMailTo(order.name)
         SCENE_MANAGER:CallWhen("mailSend", SCENE_SHOWN, function() FillMail(order, asCOD) end)
     end
-    -- a mail the player was writing is only replaced when they say so
-    if not mailing and (MAIL_SEND.subject:GetText() ~= "" or MAIL_SEND.body:GetText() ~= "") then
+    -- a mail the player was writing, or one of ours they changed, is only replaced when they say so
+    local subject, body = MAIL_SEND.subject:GetText(), MAIL_SEND.body:GetText()
+    local ours = mailing and subject == mailing.subject and body == mailing.body
+    if not ours and (subject ~= "" or body ~= "") then
         QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER),
             GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_REPLACE),
             GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_REPLACE_YES), Go)

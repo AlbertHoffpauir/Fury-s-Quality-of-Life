@@ -95,8 +95,12 @@ local function Prune()
     end
 end
 
+-- The game cuts a saved text at 1,999 bytes, in the middle of a color or a link. A line near that shows
+-- in the window but is not kept.
+local MOST_BYTES = 1900
+
 local function Remember(tabName, text, r, g, b)
-    if S.chatWinHours <= 0 then return end
+    if S.chatWinHours <= 0 or #text > MOST_BYTES then return end
     local list = History(tabName)
     list[#list + 1] = { t = GetTimeStamp(), m = text, r = zo_roundToNearest(r, 0.001), g = zo_roundToNearest(g, 0.001),
         b = zo_roundToNearest(b, 0.001) }

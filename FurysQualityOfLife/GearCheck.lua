@@ -208,7 +208,7 @@ local function Show(lines, chatOnly, quietWhenFine)
     if QOL.SV().gearPopup and not chatOnly then
         local text = #lines == 1 and lines[1] or ("- " .. table.concat(lines, "\n- "))
         ZO_Dialogs_ReleaseDialog(Dialog())
-        ZO_Dialogs_ShowDialog(Dialog(), nil, { mainTextParams = { text } })
+        ZO_Dialogs_ShowPlatformDialog(Dialog(), nil, { mainTextParams = { text } })
     else
         for _, line in ipairs(lines) do
             QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_GEAR_CHECK_LINE), line), "gearcheck", "imp")
@@ -223,6 +223,7 @@ end
 local function Flush()
     if IsUnitInCombat("player") or IsUnitDead("player") then return end
     EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Combat", EVENT_PLAYER_COMBAT_STATE)
+    EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Alive", EVENT_PLAYER_ALIVE)
     if pending then
         local lines, chat = pending, pendingChat
         pending, pendingChat = nil, false
@@ -234,6 +235,7 @@ local function Check(chatOnly)
     pending, pendingChat = Findings(), chatOnly
     if IsUnitInCombat("player") or IsUnitDead("player") then
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Combat", EVENT_PLAYER_COMBAT_STATE, Flush)
+        EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Alive", EVENT_PLAYER_ALIVE, Flush)
         return
     end
     Flush()
@@ -275,6 +277,7 @@ function QOL.RefreshGearCheck()
         EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_PLAYER_ACTIVATED)
         EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_ACTIVITY_FINDER_STATUS_UPDATE)
         EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Combat", EVENT_PLAYER_COMBAT_STATE)
+        EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Alive", EVENT_PLAYER_ALIVE)
         EVENT_MANAGER:UnregisterForUpdate(EVENT_NAME .. "Arrive")
         pending = nil
     end

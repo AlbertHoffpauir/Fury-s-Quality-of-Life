@@ -81,11 +81,12 @@ end
 local function Flush()
     if IsUnitInCombat("player") or IsUnitDead("player") then return end   -- waits for the fight to end
     EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Combat", EVENT_PLAYER_COMBAT_STATE)
+    EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Alive", EVENT_PLAYER_ALIVE)
     for _, text in ipairs(pending.chat) do QOL.Msg(text, "reminders", "imp") end
     if #pending.popup > 0 then
         local text = table.concat(pending.popup, "\n")
         ZO_Dialogs_ReleaseDialog(Dialog())
-        ZO_Dialogs_ShowDialog(Dialog(), nil, { mainTextParams = { text } })
+        ZO_Dialogs_ShowPlatformDialog(Dialog(), nil, { mainTextParams = { text } })
     end
     pending = { popup = {}, chat = {} }
 end
@@ -101,6 +102,7 @@ local function Show()
     if #pending.popup == 0 and #pending.chat == 0 then return end
     if IsUnitInCombat("player") or IsUnitDead("player") then
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Combat", EVENT_PLAYER_COMBAT_STATE, Flush)
+        EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Alive", EVENT_PLAYER_ALIVE, Flush)
         return
     end
     Flush()

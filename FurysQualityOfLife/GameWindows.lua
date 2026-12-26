@@ -194,7 +194,8 @@ local function ShowGameBoxes()
         end
     end
     if on then
-        for _, element in HUD_MANAGER:KeyboardElementIterator({ ZO_HUDManager_Element.IsValid }) do
+        local Elements = IsInGamepadPreferredMode() and HUD_MANAGER.GamepadElementIterator or HUD_MANAGER.KeyboardElementIterator
+        for _, element in Elements(HUD_MANAGER, { ZO_HUDManager_Element.IsValid }) do
             local box = hudBoxes[element]
             if not box then
                 box = MakeHudBox(element)

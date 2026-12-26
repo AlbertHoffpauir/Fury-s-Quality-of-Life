@@ -332,7 +332,7 @@ local function Make()
     points.caption = WINDOW_MANAGER:CreateControl(PREFIX .. "PointsCaption", body, CT_LABEL)
     points.caption:SetFont(QOL.Theme.Font("$(ANTIQUE_FONT)|" .. PTS_CAPTION_SIZE .. "|soft-shadow-thick"))
     points.caption:SetAnchor(TOP, points.value, BOTTOM, 0, 0)
-    points.caption:SetText("points")
+    points.caption:SetText(GetString(SI_FURYSQUALITYOFLIFE_POINTS_CAPTION))
     Paint(points.caption, T.SUB)
     rows[2].ult.key = KeyLabel(PREFIX .. "2_Ult", rows[2].ult, "ACTION_BUTTON_" .. ULT)
 
@@ -643,7 +643,10 @@ local function RefreshQuickslot()
     ShowIcon(quick, icon, true, empty)
     local seen = Seen(quick)
     if used then
-        local remain, duration = GetSlotCooldownInfo(index, wheel)
+        local remain, duration, global, globalType = GetSlotCooldownInfo(index, wheel)
+        -- the short pause after any skill is not this item's cooldown; only collectibles share theirs
+        local shared = globalType == ACTION_TYPE_COLLECTIBLE and GetSlotType(index, wheel) == ACTION_TYPE_COLLECTIBLE
+        if global and not shared then remain = 0 end
         ShowTimer(quick, remain)
         -- Shaded from the top while it cools down, brightening from the bottom up
         local long = remain and duration and duration >= QUICK_MIN_COOLDOWN_MS

@@ -128,13 +128,22 @@ local function Words(text)
     return list
 end
 
+-- A text without its color codes.
+local function Plain(text)
+    text = string.gsub(text, "|c%x%x%x%x%x%x", "")
+    return (string.gsub(text, "|r", ""))
+end
+
 local function HasWord(text, words)
     for _, word in ipairs(words) do
         if string.find(word, "[\128-\255]") then
             if string.find(text, word, 1, true) then return true end
         else
             local escaped = string.gsub(word, "[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")
-            if string.find(text, "%f[%w]" .. escaped .. "%f[%W]") then return true end
+            -- whole words only, but "+gold" and "150k+" have no word edge at their sign
+            local front = string.find(word, "^%w") and "%f[%w]" or ""
+            local back = string.find(word, "%w$") and "%f[%W]" or ""
+            if string.find(text, front .. escaped .. back) then return true end
         end
     end
     return false
@@ -208,7 +217,7 @@ local function ReadListing(i)
     d.short = ShortCode(d.place)
     d.lowCP = d.needsCP > MyCP()
     d.joined = InMyGroup(d.leader)
-    local words = zo_strlower(d.title .. " " .. d.desc)
+    local words = zo_strlower(Plain(d.title .. " " .. d.desc))
     d.lastBoss = HasWord(words, Words(GetString(SI_FURYSQUALITYOFLIFE_GF_LAST_BOSS_WORDS)))
     d.filtered = S.gfWords and HasWord(words, Words(WordList()))
     if S.gfMarks and d.category == GROUP_FINDER_CATEGORY_DUNGEON and d.place ~= "" then
@@ -240,6 +249,14 @@ local function Current(d)
     return false
 end
 
+-- The game's apply dialog keeps a listing by its number, and a search gives the numbers out anew.
+local APPLY_DIALOG = "GROUP_FINDER_APPLICATION_KEYBOARD"
+local asked   -- the listing that dialog was opened for
+
+local function Asking()
+    return asked ~= nil and ZO_Dialogs_IsShowing(APPLY_DIALOG)
+end
+
 local function Apply(d)
     if not Current(d) then return end
     local result = GetGroupFinderSearchListingJoinabilityResult(d.index)
@@ -257,7 +274,8 @@ local function Apply(d)
         end
         return
     end
-    ZO_Dialogs_ShowPlatformDialog("GROUP_FINDER_APPLICATION_KEYBOARD", ZO_GroupListingSearchData:New(d.index))
+    asked = d
+    ZO_Dialogs_ShowPlatformDialog(APPLY_DIALOG, ZO_GroupListingSearchData:New(d.index))
 end
 
 local function Whisper(d)
@@ -822,7 +840,7 @@ ApplyFilter = function()
 end
 
 Search = function()
-    if paused or GameFinderOpen() then return end
+    if paused or GameFinderOpen() or Asking() then return end
     ApplyFilter()
     RequestSetGroupFinderExpectingUpdates(true)
     GROUP_FINDER_SEARCH_MANAGER:ExecuteSearch()
@@ -836,6 +854,8 @@ Refresh = function()
         Draw()
         return
     end
+    -- results that came in anyway: the question goes away when its number is another group now
+    if Asking() and not Current(asked) then ZO_Dialogs_ReleaseDialog(APPLY_DIALOG) end
     local list = {}
     for i = 1, GetGroupFinderSearchNumListings() do
         local d = ReadListing(i)
@@ -1103,11 +1123,6 @@ local function DeletePicked()
 end
 
 -- Title / description color: the whole text in one color (any old color code is taken off first).
-local function Plain(text)
-    text = string.gsub(text, "|c%x%x%x%x%x%x", "")
-    return (string.gsub(text, "|r", ""))
-end
-
 -- Colors go through the game's own edit boxes (SetText fires their OnTextChanged, so the game stores
 -- the text itself), and an empty box says so instead of doing nothing.
 local function FormEdit(which)

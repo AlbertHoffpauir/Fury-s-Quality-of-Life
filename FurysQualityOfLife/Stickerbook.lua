@@ -96,8 +96,8 @@ local function QuestsDone()
             if poiName ~= "" then done.names[Key(poiName)] = true end
             local fixed = QUEST_PLACE[zo_strlower(zo_strformat("<<1>>", questName or ""))]
             if fixed then done.names[fixed] = true end
-            done.list[#done.list + 1] = zo_strformat("<<1>> (<<2>> / <<3>>)", questName, zoneName or "", objectiveName ~= ""
-                and objectiveName or poiName)
+            done.list[#done.list + 1] = questId .. " " .. zo_strformat("<<1>> (<<2>> / <<3>>)", questName, zoneName or "",
+                objectiveName ~= "" and objectiveName or poiName)
         end
         questId = GetNextCompletedQuestId(questId)
     end
@@ -275,6 +275,7 @@ function QOL.StickerbookDebug()
         QOL.Msg(zo_strformat("<<1>>: <<2>>, quest <<3>>, pledge <<4>>", location:GetRawName(), sets,
             data.quests.Has(location) and "done" or "not done", data.HasPledge(location) and "yes" or "no"))
     end
-    QOL.Msg(zo_strformat("Stickerbook queue: <<1>> finished dungeon <<1[quest/quests]>> (quest (zone / place)):", #data.quests.list))
+    QOL.Msg(zo_strformat("Stickerbook queue: <<1>> finished dungeon <<1[quest/quests]>> (id, quest (zone / place)):",
+        #data.quests.list))
     for _, line in ipairs(data.quests.list) do QOL.Msg(line) end
 end

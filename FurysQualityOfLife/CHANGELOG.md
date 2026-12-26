@@ -1,5 +1,24 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.25.03
+Bug fixes, nothing new to learn.
+- Gear sets at the bank has its own switch now. It shared one with "Sets short or over" in Gear check, so turning one off turned off both. You keep what you had; on a new install it starts turned off.
+- Stickerbook bind: the button binds only the pieces that were in your bag when it asked, also when your bag changes before you answer. Bind when looted leaves items from the mail alone in gamepad mode too.
+- Auto deconstruct: in gamepad mode only the items it asked about are taken, and an answer given after you left the station does nothing. Closing and reopening a station quickly no longer starts it twice. One item the game refuses no longer stops the rest.
+- Group Finder: a new search no longer changes the group under an open Apply question. Words to hide are found in colored titles, and words such as "+gold" or "150k+" work.
+- Crafting order: a piece you moved to the bank or put on no longer counts as mailed, and a mail you changed is not replaced without asking.
+- House editor: Snap stays put when the item already touches its neighbor. Linked furnishings end up where they belong. Lay out puts everything where the preview shows it, also for Scatter and random order. The number of moved items counts only what really moved.
+- Cloudrest bar swap: the bar locks after your first real swap, not when the game only locks or unlocks swapping.
+- Combat log: a log you started yourself is no longer turned off when you leave.
+- Skill bars: the quickslot no longer flashes a cooldown after every skill.
+- Survey maps: the spot line goes away when you travel, and a report used while the loot window is open counts.
+- Research and riding reminders and Gear check: what waits for a fight to end now also shows when you were dead at that moment, after you are back up. The pop-up works in gamepad mode.
+- Chat windows: very long lines are not saved. The game cut them in half, which could break colors and links.
+- Move my windows shows the gamepad's own boxes in gamepad mode.
+- Armory build names are cut between letters, so accents and other alphabets stay whole.
+- Food: the slot is checked again right before eating.
+- "points" under the ultimate and "Other" in Leads are translated now.
+
 ## 2026.12.25.02
 - New **Start here** guide: 7 steps in plain words instead of 12, about 2 minutes. Each step has one idea, the real switches with a short line under each, and a button to try things. Dots show where you are, and Skip goes to the last step. The last step shows what is on and what is off. The first and the last step have a button for the intro video. Nothing was removed: what left the guide is still in the settings.
 - New, for addon authors: Fury's Addon Checker, a second addon in the same download (folder FurysQualityOfLifeChecker, with its own version). A small Windows helper reads an addon's files and lists what to fix, with the file, the line and the reason, in three levels: Must fix, Should fix and Tidy. `/fchecker` shows that list in game. In game it can also catch the errors addons throw, record which addon and which function uses the time, time each addon's load, and note freezes and how a session ended. Copy fix list gives it all as text for you or an AI assistant.

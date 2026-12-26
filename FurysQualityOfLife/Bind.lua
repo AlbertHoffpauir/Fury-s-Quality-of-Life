@@ -14,9 +14,10 @@ local TRIES = 3           -- binds of the same piece before giving up
 -- A piece that lands in the bag while a loot window is still open can be refused by the game without a
 -- word.
 
-local queue = {}
+local queue = {}   -- pieces to bind: { slot, id }
+local mailOpen = false
 local bound = 0
-local last   -- { slot, tries } of the bind we are waiting on
+local last   -- { slot, id, tries } of the bind we are waiting on
 
 -- Can this item be bound for the collection? Returns its item id, or nil.
 local function Wanted(bag, slot)
@@ -35,7 +36,17 @@ local function Wanted(bag, slot)
     return itemId
 end
 
--- The pieces in the bag to bind: one slot per item id, the lowest quality.
+local function UniqueId(slot)
+    local id = GetItemUniqueId(BAG_BACKPACK, slot)   -- nil for an empty slot
+    return id and Id64ToString(id)
+end
+
+-- Still the same piece in that slot, and still one to bind. Bags move while a bind or a question waits.
+local function StillWanted(piece)
+    return UniqueId(piece.slot) == piece.id and Wanted(BAG_BACKPACK, piece.slot) ~= nil
+end
+
+-- The pieces in the bag to bind: one per item id, the lowest quality.
 local function Find()
     local best = {}
     for slot = 0, GetBagSize(BAG_BACKPACK) - 1 do
@@ -48,10 +59,10 @@ local function Find()
             end
         end
     end
-    local slots = {}
-    for _, found in pairs(best) do slots[#slots + 1] = found.slot end
-    table.sort(slots)
-    return slots
+    local pieces = {}
+    for _, found in pairs(best) do pieces[#pieces + 1] = { slot = found.slot, id = UniqueId(found.slot) } end
+    table.sort(pieces, function(a, b) return a.slot < b.slot end)
+    return pieces
 end
 
 -- True while binds you asked for (button, key, /fqol bind) are in the queue; their lines always show.
@@ -76,20 +87,20 @@ local function NextBind()
     if last then
         if IsItemBound(BAG_BACKPACK, last.slot) then
             bound = bound + 1
-        elseif last.tries < TRIES and Wanted(BAG_BACKPACK, last.slot) then
+        elseif last.tries < TRIES and StillWanted(last) then
             last.tries = last.tries + 1
             BindItem(BAG_BACKPACK, last.slot)
             EVENT_MANAGER:RegisterForUpdate(STEP, GAP_MS, NextBind)
             return
-        elseif Wanted(BAG_BACKPACK, last.slot) then
+        elseif StillWanted(last) then
             QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_COULDN_T_BIND_FOR_YOUR_SET), GetItemLink(BAG_BACKPACK, last.slot)),
                 "bind", not byHand and "imp" or nil)
         end
         last = nil
     end
-    local slot = table.remove(queue, 1)
-    while slot and not Wanted(BAG_BACKPACK, slot) do slot = table.remove(queue, 1) end
-    if not slot then
+    local piece = table.remove(queue, 1)
+    while piece and not StillWanted(piece) do piece = table.remove(queue, 1) end
+    if not piece then
         if bound > 0 then
             QOL.Msg(Pieces(bound, SI_FURYSQUALITYOFLIFE_BOUND_1_SET_PIECE_IN_YOUR_SET_COLLECTION,
                     SI_FURYSQUALITYOFLIFE_BOUND_N_SET_PIECES_IN_YOUR_SET_COLLECTION),
@@ -99,22 +110,22 @@ local function NextBind()
         byHand = false
         return
     end
-    BindItem(BAG_BACKPACK, slot)
-    last = { slot = slot, tries = 1 }
+    BindItem(BAG_BACKPACK, piece.slot)
+    last = { slot = piece.slot, id = piece.id, tries = 1 }
     EVENT_MANAGER:RegisterForUpdate(STEP, GAP_MS, NextBind)
 end
 
-local function BindSlots(slots, hand)
+local function BindPieces(pieces, hand)
     if hand then byHand = true end
-    for _, slot in ipairs(slots) do queue[#queue + 1] = slot end
+    for _, piece in ipairs(pieces) do queue[#queue + 1] = piece end
     EVENT_MANAGER:UnregisterForUpdate(STEP)
     EVENT_MANAGER:RegisterForUpdate(STEP, GAP_MS, NextBind)
 end
 
 -- The button, the key and /qol bind.
 function QOL.BindForCollection()
-    local slots = Find()
-    if #slots == 0 then
+    local pieces = Find()
+    if #pieces == 0 then
         local quality = QOL.SV().bindQuality
         if quality < ITEM_FUNCTIONAL_QUALITY_LEGENDARY then
             QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_NO_SET_PIECES_IN_YOUR_BAG_OR_BETTER_THAN), QOL.QUALITY_NAMES[quality]))
@@ -123,26 +134,26 @@ function QOL.BindForCollection()
         end
         return
     end
-    local n = #slots
+    local n = #pieces
     QOL.Theme.Confirm(QOL.title,
         Pieces(n, SI_FURYSQUALITYOFLIFE_BIND_1_SET_PIECE_FOR_YOUR_SET_COLLECTION,
             SI_FURYSQUALITYOFLIFE_BIND_N_SET_PIECES_FOR_YOUR_SET_COLLECTION),
-        GetString(SI_FURYSQUALITYOFLIFE_BIND_2), function() BindSlots(Find(), true) end)
+        GetString(SI_FURYSQUALITYOFLIFE_BIND_2), function() BindPieces(pieces, true) end)
 end
 
 -- After Open all: with Bind when looted on, one more look through the bag, so a piece the loot event
 -- missed is still bound. No pop-up, like Bind when looted itself.
 function QOL.BindAfterOpenAll()
     if not QOL.SV().bindOnLoot then return end
-    local slots = Find()
-    if #slots > 0 then BindSlots(slots) end
+    local pieces = Find()
+    if #pieces > 0 then BindPieces(pieces) end
 end
 
 -- Bind when looted: a new item in the bag.
 local function OnSlotUpdate(_, bag, slot)   -- only new items arrive (REGISTER_FILTER_IS_NEW_ITEM)
     -- A piece taken from a mail or a trade is not loot. Bound, it can never be sold or handed on, so
     -- those are left alone (Bind when a vendor opens and the Bind button still see them later).
-    if SCENE_MANAGER:IsShowing("mailInbox") or TRADE_WINDOW:IsTrading() then return end
+    if mailOpen or SCENE_MANAGER:IsShowing("mailInbox") or TRADE_WINDOW:IsTrading() then return end
     local itemId = Wanted(bag, slot)
     if not itemId then return end
     -- the same piece may already be in the bag: bind the lowest quality one
@@ -153,14 +164,18 @@ local function OnSlotUpdate(_, bag, slot)   -- only new items arrive (REGISTER_F
             if quality < pickQuality then pick, pickQuality = other, quality end
         end
     end
-    BindSlots({ pick })
+    BindPieces({ { slot = pick, id = UniqueId(pick) } })
 end
+
+-- The mailbox is watched by its events: the gamepad's mail screen is another scene than the keyboard's.
+local function OnMailOpened() mailOpen = true end
+local function OnMailClosed() mailOpen = false end
 
 -- Bind when a vendor opens: one look through the bag as the merchant opens; the pieces bind while the
 -- window is open.
 local function OnOpenStore()
-    local slots = Find()
-    if #slots > 0 then BindSlots(slots) end
+    local pieces = Find()
+    if #pieces > 0 then BindPieces(pieces) end
 end
 
 -- /qol binddebug: the switches, and every set piece in the bag with the reason it would or wouldn't be
@@ -205,11 +220,16 @@ end
 function QOL.RefreshBind()
     EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE)
     EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_OPEN_STORE)
+    EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_MAIL_OPEN_MAILBOX)
+    EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_MAIL_CLOSE_MAILBOX)
+    mailOpen = false
     if QOL.SV().bindAtVendor then
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_OPEN_STORE, OnOpenStore)
     end
     vendorWatch = QOL.SV().bindAtVendor == true
     if QOL.SV().bindOnLoot then
+        EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_MAIL_OPEN_MAILBOX, OnMailOpened)
+        EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_MAIL_CLOSE_MAILBOX, OnMailClosed)
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, OnSlotUpdate)
         EVENT_MANAGER:AddFilterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_BAG_ID, BAG_BACKPACK)
         EVENT_MANAGER:AddFilterForEvent(EVENT_NAME, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_INVENTORY_UPDATE_REASON,

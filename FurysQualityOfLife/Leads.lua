@@ -117,7 +117,7 @@ local function TypeOf(id)
         local text = REWARDS_MANAGER:GetRewardContextualTypeString(rewardId)
         if text and text ~= "" then return Clean(text), false end
     end
-    return "Other", false
+    return GetString(SI_FURYSQUALITYOFLIFE_LEAD_TYPE_OTHER), false
 end
 
 local function ReadLeads()

@@ -166,6 +166,8 @@ end
 
 local function OnPlayerActivated()
     local sv = QOL.SV()
+    -- turned off some other way since: the next log someone starts is not ours to turn off
+    if not IsEncounterLogEnabled() then sv.logStartedByUs = false end
     local switch = PlaceSwitch()
     if switch and sv[switch] and ModeAllows(switch) then
         if IsEncounterLogEnabled() then

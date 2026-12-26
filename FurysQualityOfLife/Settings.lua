@@ -1640,9 +1640,9 @@ function QOL.InitSettings()
 
         -- LibFury's gear sets, carry kits and groups, the same list as Fury's Armory Toolset. The
         -- three switches under it are shared with it.
-        { type = "header", name = GetString(SI_LIBFURY_GEAR_BOX), state = On("gearSets") },
+        { type = "header", name = GetString(SI_LIBFURY_GEAR_BOX), state = On("gearSetsBank") },
         { type = "description", text = GetString(SI_LIBFURY_GEAR_BOX_TIP) },
-        Switch("gearSets", GetString(SI_LIBFURY_GEAR_BOX), GetString(SI_LIBFURY_GEAR_BOX_TIP), QOL.RefreshGearSets),
+        Switch("gearSetsBank", GetString(SI_LIBFURY_GEAR_BOX), GetString(SI_LIBFURY_GEAR_BOX_TIP), QOL.RefreshGearSets),
         { type = "checkbox", name = GetString(SI_LIBFURY_GEAR_OPT_SIDE), tooltip = GetString(SI_LIBFURY_GEAR_OPT_SIDE_TIP), default = false,
           disabled = function() return not QOL.GearSetsOn() end,
           getFunc = function() return LibFury.Gear.Opts().side == true end,

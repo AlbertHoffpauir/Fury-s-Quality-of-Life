@@ -18,6 +18,7 @@ local KEEP_AUTO = 3         -- automatic backups kept per house
 local KEEP_UNDO = 20        -- undo steps kept (this visit only)
 local AUTO_GAP = 5 * 60     -- seconds: at most one automatic backup this often
 local CLOSE_CM, CLOSE_RAD = 0.5, math.rad(0.05)
+local LANDED_CM = 2         -- the game rounds a spot a little
 local TWO_PI = 2 * math.pi
 local HALF_PI = math.pi / 2
 
@@ -135,11 +136,28 @@ function HE.Refusal()
     return refusal and GetString("SI_HOUSINGREQUESTRESULT", refusal)
 end
 
+-- Did the last request do what it asked? Only its place is compared: the game can write the same turn
+-- in other angles.
+local function Landed(m)
+    if m.kind == "place" then return m.newId ~= nil end
+    if m.kind == "remove" then return not HE.Placed(m.id) end
+    if not HE.Placed(m.id) then return false end
+    local x, y, z = HousingEditorGetFurnitureWorldPosition(m.id)
+    return math.abs(x - m.x) < LANDED_CM and math.abs(y - m.y) < LANDED_CM and math.abs(z - m.z) < LANDED_CM
+end
+
+-- The answer to the last request is in, or its time is up: counts it.
+local function Settle()
+    if Landed(waiting) then moved = moved + 1 else failed = failed + 1 end
+    waiting = nil
+end
+
 local function Finish()
+    if waiting then Settle() end
     EVENT_MANAGER:UnregisterForUpdate(NAME .. "Move")
     local done = onFinish
     local a, b, c = moved, failed, missing
-    queue, onFinish, waiting = nil, nil, nil
+    queue, onFinish = nil, nil
     HE.OnProgress()
     if done then done(a, b, c) end
 end
@@ -186,7 +204,7 @@ local function Tick()
     local now = GetGameTimeMilliseconds()
     if waiting then
         if not confirmed and now - sentAt < WAIT then return end
-        waiting = nil
+        Settle()
     end
     if now - sentAt < pace then return end
     while true do
@@ -200,7 +218,7 @@ local function Tick()
         else
             local result = Send(m)
             if result == HOUSING_REQUEST_RESULT_SUCCESS then
-                at, tries, moved = at + 1, 0, moved + 1
+                at, tries = at + 1, 0
                 waiting, confirmed, sentAt = m, false, now
                 pace = m.kind and PACE_PLACE or PACE
                 ReportProgress()
@@ -224,6 +242,29 @@ local function Remember(entries)
     HE.redo = {}
 end
 
+-- How many items this one hangs on (linked furnishings: the game moves them along with their parent).
+local MOST_LINKS = 20
+local function Links(m)
+    local count = 0
+    local id = not m.kind and HE.Placed(m.id) and GetPlacedFurnitureParent(m.id) or nil
+    while count < MOST_LINKS and HE.Placed(id) do
+        count = count + 1
+        id = GetPlacedFurnitureParent(id)
+    end
+    return count
+end
+
+-- The same moves with every parent before what is linked to it, so a child put in its spot stays there.
+local function ParentsFirst(moves)
+    local sorted, links, place = {}, {}, {}
+    for i, m in ipairs(moves) do sorted[i], links[m], place[m] = m, Links(m), i end
+    table.sort(sorted, function(a, b)
+        if links[a] ~= links[b] then return links[a] < links[b] end
+        return place[a] < place[b]
+    end)
+    return sorted
+end
+
 -- kind "undo" / "redo" leaves the history alone; "more" adds to the newest undo step.
 function HE.Run(moves, kind, finished)
     if queue or #moves == 0 then return false end
@@ -242,7 +283,7 @@ function HE.Run(moves, kind, finished)
         end
     end
     HE.Watch(true)
-    queue, at, moved, failed, missing, onFinish = moves, 0, 0, 0, 0, finished
+    queue, at, moved, failed, missing, onFinish = ParentsFirst(moves), 0, 0, 0, 0, finished
     waiting, confirmed, sentAt, pace, tries, refusal = nil, false, 0, 0, 0, nil
     EVENT_MANAGER:RegisterForUpdate(NAME .. "Move", 40, Tick)
     Tick()
@@ -855,31 +896,34 @@ end
 -- Snap: the item slides straight until it touches the nearest item beside, behind, under or
 -- over it (within 5 m). Returns the move, or nil when nothing is near.
 local SNAP_REACH = 500
--- The smallest gap (1 to SNAP_REACH) from box a to box b along an axis they line up on, when it
--- beats the best so far.
-local function CloserGap(a, b, best, bestAxis)
+-- Keeps in `near`, per axis, the smallest gap from box a to a box b it lines up with along that axis.
+local function NoteGaps(a, b, near)
     for axis = 1, 3 do
         local u, v = axis % 3 + 1, (axis + 1) % 3 + 1
         -- the two boxes must overlap seen along this axis
         local overlap = a[u] < b[u + 3] and b[u] < a[u + 3] and a[v] < b[v + 3] and b[v] < a[v + 3]
         for _, gap in ipairs(overlap and { b[axis] - a[axis + 3], b[axis + 3] - a[axis] } or {}) do
-            local size = math.abs(gap)
-            if size >= 1 and size <= SNAP_REACH and (not best or size < math.abs(best)) then
-                best, bestAxis = gap, axis
-            end
+            if math.abs(gap) < math.abs(near[axis] or SNAP_REACH + 1) then near[axis] = gap end
         end
     end
-    return best, bestAxis
 end
 
 function HE.SnapMove(id)
     local a = { HousingEditorGetFurnitureWorldBounds(id) }
     if a[4] - a[1] < 1 and a[6] - a[3] < 1 then return nil end
-    local best, bestAxis
+    local near = {}
     for _, other in ipairs(HE.AllPlaced()) do
         local b = not AreId64sEqual(other, id) and { HousingEditorGetFurnitureWorldBounds(other) }
         if b and (b[4] - b[1] >= 1 or b[6] - b[3] >= 1) then
-            best, bestAxis = CloserGap(a, b, best, bestAxis)
+            NoteGaps(a, b, near)
+        end
+    end
+    -- an axis where it touches something already (a gap under 1) stays as it is
+    local best, bestAxis
+    for axis = 1, 3 do
+        local gap = near[axis]
+        if gap and math.abs(gap) >= 1 and (not best or math.abs(gap) < math.abs(best)) then
+            best, bestAxis = gap, axis
         end
     end
     if not best then return nil end

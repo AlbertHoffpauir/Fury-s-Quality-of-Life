@@ -2651,5 +2651,7 @@ SI_FURYSQUALITYOFLIFE_SH7_3_1 = "Tapez /fqol pour ouvrir la fenêtre principale.
 SI_FURYSQUALITYOFLIFE_SH7_3_2 = "Tapez /fqol start pour rouvrir ce guide.",
 SI_FURYSQUALITYOFLIFE_SH7_3_3 = "Les réglages de Quality of Life ont six groupes : Combat, Équipement et sacs, Groupes et donjons, Fenêtres et confirmations, Entretien, Monde et jeu.",
 SI_FURYSQUALITYOFLIFE_SH7_4 = "Ouvre les réglages de Quality of Life. Chaque fonction y a son propre cadre.",
+SI_FURYSQUALITYOFLIFE_POINTS_CAPTION = "points",
+SI_FURYSQUALITYOFLIFE_LEAD_TYPE_OTHER = "Autre",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

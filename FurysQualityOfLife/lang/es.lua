@@ -2651,5 +2651,7 @@ SI_FURYSQUALITYOFLIFE_SH7_3_1 = "Escribe /fqol para abrir la ventana principal."
 SI_FURYSQUALITYOFLIFE_SH7_3_2 = "Escribe /fqol start para abrir esta guía otra vez.",
 SI_FURYSQUALITYOFLIFE_SH7_3_3 = "Los ajustes de Quality of Life tienen seis grupos: Combate, Equipo y bolsas, Grupos y mazmorras, Avisos y confirmaciones, Mantenimiento, Mundo y juego.",
 SI_FURYSQUALITYOFLIFE_SH7_4 = "Abre los ajustes de Quality of Life. Cada función tiene allí su propio cuadro.",
+SI_FURYSQUALITYOFLIFE_POINTS_CAPTION = "puntos",
+SI_FURYSQUALITYOFLIFE_LEAD_TYPE_OTHER = "Otros",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

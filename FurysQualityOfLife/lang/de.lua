@@ -2651,5 +2651,7 @@ SI_FURYSQUALITYOFLIFE_SH7_3_1 = "Tippe /fqol, um das Hauptfenster zu öffnen.",
 SI_FURYSQUALITYOFLIFE_SH7_3_2 = "Tippe /fqol start, um diese Anleitung wieder zu öffnen.",
 SI_FURYSQUALITYOFLIFE_SH7_3_3 = "Die Einstellungen von Quality of Life haben sechs Gruppen: Kampf, Ausrüstung und Inventar, Gruppen und Verliese, Pop-ups und Nachfragen, Instandhaltung, Welt und Spiel.",
 SI_FURYSQUALITYOFLIFE_SH7_4 = "Öffnet die Einstellungen von Quality of Life. Jede Funktion hat dort ein eigenes Feld.",
+SI_FURYSQUALITYOFLIFE_POINTS_CAPTION = "Punkte",
+SI_FURYSQUALITYOFLIFE_LEAD_TYPE_OTHER = "Sonstiges",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

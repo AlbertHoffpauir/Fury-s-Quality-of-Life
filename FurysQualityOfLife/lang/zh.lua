@@ -2651,5 +2651,7 @@ SI_FURYSQUALITYOFLIFE_SH7_3_1 = "输入 /fqol 打开主窗口。",
 SI_FURYSQUALITYOFLIFE_SH7_3_2 = "输入 /fqol start 再次打开本指南。",
 SI_FURYSQUALITYOFLIFE_SH7_3_3 = "Quality of Life 设置有六个分组：战斗、装备与背包、队伍与地下城、弹窗与确认、维护、世界与游戏。",
 SI_FURYSQUALITYOFLIFE_SH7_4 = "打开 Quality of Life 设置。每个功能在那里都有自己的框。",
+SI_FURYSQUALITYOFLIFE_POINTS_CAPTION = "点数",
+SI_FURYSQUALITYOFLIFE_LEAD_TYPE_OTHER = "其他",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
