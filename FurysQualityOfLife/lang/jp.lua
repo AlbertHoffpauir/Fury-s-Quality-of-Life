@@ -1247,6 +1247,8 @@ SI_FURYSQUALITYOFLIFE_LIKE_THE_GAME_S_CHAT_THE = "ゲームのチャットと同
 SI_FURYSQUALITYOFLIFE_HISTORY = "履歴",
 SI_FURYSQUALITYOFLIFE_HOURS_TO_KEEP = "保持する時間",
 SI_FURYSQUALITYOFLIFE_LINES_FROM_THIS_MANY_HOURS_BACK = "この時間数までさかのぼった行が、リロードやログイン後に戻ります。時間にかかわらず、各ウィンドウのタブは最大1,000行です。0 = 履歴なし。初期値は3です。",
+SI_FURYSQUALITYOFLIFE_MATCH_THE_MAIN_CHAT = "メインチャットに合わせる",
+SI_FURYSQUALITYOFLIFE_THE_BACKGROUND_LOOKS_LIKE_YOUR_MAIN = "背景がメインのチャットウィンドウと同じ見た目になります。アドオンが変更している場合も同じで、変更すると追従します。オンの間、下の背景スライダーは使われません。初期値はオフです。",
 SI_FURYSQUALITYOFLIFE_BACKGROUND_DARKNESS = "背景の暗さ",
 SI_FURYSQUALITYOFLIFE_HOW_DARK_THE_CHAT_WINDOWS_ARE = "これらのチャットウィンドウの背景を暗くします（パーセント）。0 = ゲームと同じ半透明、100 = 真っ黒。ウィンドウが薄くなっても暗さはそのままです。初期値は0です。",
 SI_FURYSQUALITYOFLIFE_LOCK_WINDOWS = "各ウィンドウをロック",

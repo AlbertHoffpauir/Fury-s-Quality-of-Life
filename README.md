@@ -453,6 +453,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - Item, achievement and name links work. You type in the main chat as usual.
 - The windows look torn off your main chat: the same tab, background color, opacity and font size. Right-click a window's tab for the game's own tab menu (Options picks its channels).
 - Drag the tab to move a window and an edge to resize it, or lock them. Each window has the main chat's scroll bar with a jump to bottom arrow. Like the main chat, they stay up behind other windows (inventory, map, settings). Like the game's chat, the background and lines fade when idle (a switch).
+- **Match the main chat:** the background looks like your main chat window's, also when an addon changes that one, and follows it (off to begin with).
 - **Background darkness:** a slider from the game's see-through look (0, how it starts) to solid black (100). The darkness stays when the window fades.
 - **History:** lines from the last 3 hours (you pick, 0 to 48) come back after a reload or login, 1,000 lines at most per tab, kept for each account apart.
 - If you have an addon that does this, turn it off so they don't conflict.
@@ -567,6 +568,7 @@ Turn on its switch first (main window > Leads). Until then, `/fqol leads` only s
 - **When it shows:** always (behind menus, like the chat), or only out in the world.
 - **Hide the game's own loot list:** turns off the game's loot list on the right of the screen. This is the game's own setting (Settings > Gameplay > Items > Loot History), so it stays off even with this addon off. Untick to bring it back.
 - **Look:** lines to keep (200 to begin with), text size, the time on each line, background darkness, lock the window, and Reset window spot.
+- **Match the main chat:** the background looks like your main chat window's, also when an addon changes that one, and follows it (off to begin with).
 - If you have an addon that does this, turn it off so they don't conflict.
 
 ## Survey maps

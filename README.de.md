@@ -443,6 +443,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Gegenstands-, Errungenschafts- und Namenslinks funktionieren. Du schreibst wie gewohnt im Hauptchat.
 - Die Fenster sehen aus wie von deinem Hauptchat abgerissen: derselbe Reiter, dieselbe Hintergrundfarbe, Deckkraft und Schriftgröße. Rechtsklicke den Reiter eines Fensters für das eigene Reitermenü des Spiels (Optionen wählt seine Kanäle).
 - Ziehe den Reiter, um ein Fenster zu verschieben, und einen Rand, um die Größe zu ändern, oder sperre sie. Jedes Fenster hat die Bildlaufleiste des Hauptchats mit einem Pfeil, der ans Ende springt. Wie der Hauptchat bleiben sie hinter anderen Fenstern (Inventar, Karte, Einstellungen) sichtbar. Wie der Chat des Spiels verblassen Hintergrund und Zeilen, wenn nichts passiert (ein Schalter).
+- **An den Hauptchat anpassen:** der Hintergrund sieht aus wie der deines Hauptchats, auch wenn ein Addon diesen ändert, und folgt ihm (zu Beginn aus).
 - **Dunkelheit des Hintergrunds:** ein Regler vom durchscheinenden Look des Spiels (0, so beginnt es) bis ganz schwarz (100). Die Dunkelheit bleibt, wenn das Fenster verblasst.
 - **Verlauf:** Zeilen der letzten 3 Stunden (du wählst 0 bis 48) kommen nach einem Neuladen oder Einloggen zurück, höchstens 1.000 Zeilen pro Reiter, für jeden Account getrennt gespeichert.
 - Wenn du ein Addon hast, das das macht, schalte es aus, damit sie sich nicht in die Quere kommen.
@@ -557,6 +558,7 @@ Schalte zuerst den Schalter ein (Hauptfenster > Hinweise). Bis dahin sagt `/fqol
 - **Wann es erscheint:** immer (hinter Menüs, wie der Chat) oder nur draußen in der Welt.
 - **Beuteliste des Spiels ausblenden:** Schaltet die Beuteliste des Spiels rechts auf dem Bildschirm aus. Das ist eine Einstellung des Spiels (Einstellungen > Spielablauf > Gegenstände > Beuteverlauf), sie bleibt also auch bei ausgeschaltetem Addon aus. Haken entfernen, um sie zurückzuholen.
 - **Aussehen:** Zeilen, die behalten werden (zu Beginn 200), Textgröße, die Uhrzeit auf jeder Zeile, Hintergrunddunkelheit, Fenster sperren und Fensterposition zurücksetzen.
+- **An den Hauptchat anpassen:** der Hintergrund sieht aus wie der deines Hauptchats, auch wenn ein Addon diesen ändert, und folgt ihm (zu Beginn aus).
 - Wenn du ein Addon hast, das das macht, schalte es aus, damit sie sich nicht in die Quere kommen.
 
 ## Fundberichte

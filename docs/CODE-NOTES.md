@@ -401,8 +401,11 @@ minimized. They followed the game's "minimize the chat" scenes (the Esc menu is
 one), but Albert's main chat stays up there, so they now follow the main chat itself: hidden
 while it is minimized, back when it comes back.
 Background darkness: above 0 an even black texture takes the place of the game's art (57% dark, faded at the
-top), on the window and not on the fading frame, so the idle fade cannot wash it out. The main chat's own darkness is not copied: chat addons swap textures on
-ZO_ChatWindowBg, and a backdrop cannot be asked which texture it holds. PerfectPixel paints 63% black there at
+top), on the window and not on the fading frame, so the idle fade cannot wash it out.
+Match the main chat (chat windows and loot history): the files and colors are read from ZO_ChatWindowBg
+(GetCenterTextureFileName and friends) and copied again a frame after its setters ran, so pChat, PerfectPixel and the
+game's sliders are all followed. The edge size cannot be read: art that is not chat_bg_* is copied without its edge.
+PerfectPixel paints 63% black there at
 every login; the game's Social settings page then sets the center color back to full (its Minimum Transparency
 slider calls SetMinAlpha when it is only shown), so the main chat turns dark until the next reload.
 ```
@@ -1054,7 +1057,7 @@ back, item names are links (hover for the tooltip). It lists the same things the
 list does: new items in your bag or craft bag, quest items, gold and other currencies. Group
 members' loot is a separate switch. The lines are kept (per account) through reloads and logouts.
 Hiding the game's own list is the game's own setting (Settings > Gameplay > Items > Loot History),
-switched from our box so it stays in one place; nothing of the game's is hooked.
+switched from our box so it stays in one place. Its "Match the main chat" uses the shared hook in ChatWindows.lua.
 Off means off: nothing is made or registered until the switch is first turned on.
 ```
 

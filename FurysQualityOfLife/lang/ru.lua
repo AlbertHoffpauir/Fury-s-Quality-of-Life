@@ -1247,6 +1247,8 @@ SI_FURYSQUALITYOFLIFE_LIKE_THE_GAME_S_CHAT_THE = "Как в чате игры: �
 SI_FURYSQUALITYOFLIFE_HISTORY = "История",
 SI_FURYSQUALITYOFLIFE_HOURS_TO_KEEP = "Хранить часов",
 SI_FURYSQUALITYOFLIFE_LINES_FROM_THIS_MANY_HOURS_BACK = "Строки за столько последних часов возвращаются после перезагрузки или входа. Вкладка каждого окна хранит не более 1000 строк, сколько бы ни было часов. 0 = без истории. Изначально 3.",
+SI_FURYSQUALITYOFLIFE_MATCH_THE_MAIN_CHAT = "Как у основного чата",
+SI_FURYSQUALITYOFLIFE_THE_BACKGROUND_LOOKS_LIKE_YOUR_MAIN = "Фон выглядит как у основного окна чата, даже если его меняет аддон, и следует за вашими изменениями. Ползунок фона ниже не действует, пока это включено. Изначально выключено.",
 SI_FURYSQUALITYOFLIFE_BACKGROUND_DARKNESS = "Затемнение фона",
 SI_FURYSQUALITYOFLIFE_HOW_DARK_THE_CHAT_WINDOWS_ARE = "Делает фон этих окон чата темнее, в процентах. 0 = полупрозрачный, как в игре, 100 = сплошной чёрный. Затемнение остаётся, когда окно угасает. Изначально 0.",
 SI_FURYSQUALITYOFLIFE_LOCK_WINDOWS = "Закрепить окна",

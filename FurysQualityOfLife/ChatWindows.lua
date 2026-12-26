@@ -23,6 +23,61 @@ local listening = false
 local tucked = false            -- the main chat is minimized
 local watching = false
 
+-- The main chat's background, for the windows that match it (these and the loot history). Whatever drew
+-- it is copied: the game or an addon. A hook on its two setters tells when it was painted again.
+local EDGE_FILE, EDGE_SIZE = 256, 32       -- the game's edge art; chat addons keep its measures
+local function MainBg() return ZO_ChatWindow:GetNamedChild("Bg") end
+local followers = {}                       -- [name] = what to run when the main chat's look changed
+local hooked, waiting = false, false
+
+local function SetArt(bg, center, edge)
+    bg:SetCenterTexture(center)
+    bg:SetEdgeTexture(edge, EDGE_FILE, EDGE_FILE, EDGE_SIZE)
+    bg:SetInsets(EDGE_SIZE, EDGE_SIZE, -EDGE_SIZE, -EDGE_SIZE)
+end
+
+function QOL.GameChatArt(bg)
+    SetArt(bg, "EsoUI/Art/ChatWindow/chat_BG_center.dds", "EsoUI/Art/ChatWindow/chat_BG_edge.dds")
+    bg:SetEdgeColor(1, 1, 1, 1)
+end
+
+-- Art of another shape is copied as an even background without its edge: a backdrop tells its files and
+-- colors, but not how big its edge is.
+function QOL.MainChatArt(bg)
+    local main = MainBg()
+    local center = main:GetCenterTextureFileName()
+    if string.find(zo_strlower(center), "chat_bg_center", 1, true) then
+        SetArt(bg, center, main:GetEdgeTextureFileName())
+        bg:SetEdgeColor(main:GetEdgeColor())
+    else
+        bg:SetCenterTexture(center)
+        bg:SetEdgeTexture("", 1, 1, 1)
+        bg:SetInsets(0, 0, 0, 0)
+        bg:SetEdgeColor(0, 0, 0, 0)
+    end
+    bg:SetCenterColor(main:GetCenterColor())
+end
+
+local function TellFollowers()
+    waiting = false
+    for _, follow in pairs(followers) do follow() end
+end
+
+-- One repaint calls the setters several times: the copy waits for the next frame.
+local function OnPainted()
+    if waiting or not next(followers) then return end
+    waiting = true
+    zo_callLater(TellFollowers, 0)
+end
+
+function QOL.FollowMainChat(name, follow)
+    followers[name] = follow
+    if hooked or not follow then return end
+    hooked = true
+    SecurePostHook(MainBg(), "SetCenterTexture", OnPainted)
+    SecurePostHook(MainBg(), "SetCenterColor", OnPainted)
+end
+
 -- The drop-down lists in the settings: "None", then your chat tabs A to Z. Filled in place when
 -- you arrive in the world (the chat tabs are known by then), so the settings page sees them.
 QOL.chatTabChoices = { GetString(SI_FURYSQUALITYOFLIFE_NONE) }
@@ -141,7 +196,7 @@ end
 -- The main chat's look: background color, faded and full opacity, font (the game's chat font size).
 local function MatchMainChat(win)
     local r, g, b, minAlpha, maxAlpha = GetChatContainerColors(PRIMARY)
-    win.bg:SetCenterColor(r, g, b, 1)
+    if not S.chatWinMatch then win.bg:SetCenterColor(r, g, b, 1) end
     win.minAlpha, win.maxAlpha = minAlpha, maxAlpha
     win.fade:SetMinMaxAlpha(minAlpha, maxAlpha)
     local font = CHAT_SYSTEM.primaryContainer:GetChatFontFormatString(GetChatFontSize())
@@ -294,9 +349,7 @@ local function Make(slot)
     frame:SetAnchorFill(top)
     local bg = WINDOW_MANAGER:CreateControl(NAME .. slot .. "Bg", frame, CT_BACKDROP)
     bg:SetAnchorFill(frame)
-    bg:SetEdgeTexture("EsoUI/Art/ChatWindow/chat_BG_edge.dds", 256, 256, 32)
-    bg:SetCenterTexture("EsoUI/Art/ChatWindow/chat_BG_center.dds")
-    bg:SetInsets(32, 32, -32, -32)
+    QOL.GameChatArt(bg)
     win.bg = bg
     win.fade = ZO_AlphaAnimation:New(frame)
     win.frame = frame
@@ -350,10 +403,24 @@ local function Make(slot)
     return win
 end
 
+-- Its opacity comes from the frame, which fades like the main chat. With the fade off the frame stays
+-- at the main chat's full opacity, so the background itself takes the resting one.
+local function ApplyMatch(win)
+    if S.chatWinMatch then
+        QOL.MainChatArt(win.bg)
+        win.matched = true
+    elseif win.matched then
+        QOL.GameChatArt(win.bg)
+        win.matched = false
+    end
+    local resting = S.chatWinMatch and not S.chatWinFade
+    win.bg:SetAlpha(resting and win.minAlpha / zo_max(win.maxAlpha, 0.01) or 1)
+end
+
 -- The game's art fades out at the top and stays see-through, so a darker background is an even black one
 -- in its place. It hangs on the window, not on the frame that fades. Made only once it is wanted.
 local function ApplyDarkness(win)
-    local on = S.chatWinDark > 0
+    local on = S.chatWinDark > 0 and not S.chatWinMatch
     win.bg:SetHidden(on)
     if not win.dark then
         if not on then return end
@@ -368,6 +435,7 @@ end
 local function ApplyLook(win)
     win.top:SetResizeHandleSize(S.chatWinLock and 0 or 8)
     MatchMainChat(win)
+    ApplyMatch(win)
     ApplyDarkness(win)
     if S.chatWinFade then
         win.buffer:SetLineFade(LINE_FADE_BEGIN, LINE_FADE_TIME)
@@ -466,6 +534,12 @@ local function Listen(on)
     end
 end
 
+local function ApplyLooks()
+    for _, win in pairs(wins) do
+        if win.shown then ApplyLook(win) end
+    end
+end
+
 -- Switches and buttons
 function QOL.RefreshChatWindows()
     local any = false
@@ -483,6 +557,7 @@ function QOL.RefreshChatWindows()
         end
     end
     Listen(any)
+    QOL.FollowMainChat("chatWindows", any and S.chatWinMatch and ApplyLooks or nil)
     if S.chatWinHours <= 0 and S.chatHistory then S.chatHistory[GetDisplayName()] = nil end
     Prune()
 end

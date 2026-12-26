@@ -443,6 +443,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Los enlaces de objetos, logros y nombres funcionan. Escribes en el chat principal como siempre.
 - Las ventanas parecen arrancadas de tu chat principal: la misma pestaña, color de fondo, opacidad y tamaño de letra. Clic derecho en la pestaña de una ventana para el menú de pestaña propio del juego (Opciones elige sus canales).
 - Arrastra la pestaña para mover una ventana y un borde para cambiar su tamaño, o bloquéalas. Cada ventana tiene la barra de desplazamiento del chat principal con una flecha para saltar al final. Como el chat principal, se quedan visibles detrás de otras ventanas (inventario, mapa, ajustes). Como el chat del juego, el fondo y las líneas se atenúan en reposo (un interruptor).
+- **Igualar al chat principal:** el fondo se ve como el de tu ventana de chat principal, también cuando un addon la cambia, y la sigue (desactivado al principio).
 - **Oscuridad del fondo:** un control deslizante desde el aspecto translúcido del juego (0, al principio) hasta el negro sólido (100). La oscuridad se mantiene cuando la ventana se atenúa.
 - **Historial:** las líneas de las últimas 3 horas (eliges, de 0 a 48) vuelven tras recargar o iniciar sesión, como máximo 1.000 líneas por pestaña, guardadas por separado para cada cuenta.
 - Si tienes un addon que hace esto, desactívalo para que no entren en conflicto.
@@ -557,6 +558,7 @@ Activa primero su interruptor (ventana principal > Pistas). Hasta entonces, `/fq
 - **Cuándo se muestra:** siempre (detrás de los menús, como el chat), o solo por el mundo.
 - **Ocultar la lista de botín del propio juego:** desactiva la lista de botín del juego a la derecha de la pantalla. Es el ajuste del propio juego (Ajustes > Mecánicas de juego > Objetos > Historial de botín), así que sigue desactivada incluso con este addon desactivado. Desmárcalo para recuperarla.
 - **Aspecto:** líneas que conservar (200 al principio), tamaño del texto, la hora en cada línea, oscuridad del fondo, bloquear la ventana y Restablecer posición de la ventana.
+- **Igualar al chat principal:** el fondo se ve como el de tu ventana de chat principal, también cuando un addon la cambia, y la sigue (desactivado al principio).
 - Si tienes un addon que hace esto, desactívalo para que no entren en conflicto.
 
 ## Mapas de prospección

@@ -6,7 +6,7 @@ local P, B = QOL.SettingsParts, QOL.SettingsBoxes
 local G = GetString
 local Box, On, Sub, Note, OtherAddons, Cmd = P.Box, P.On, P.Sub, P.Note, P.OtherAddons, P.Cmd
 local Switch, Tick, TickOn, Saved, Under, Button = P.Switch, P.Tick, P.TickOn, P.Saved, P.Under, P.Button
-local HalfButton, SoundDrop = P.HalfButton, P.SoundDrop
+local HalfButton, SoundDrop, Unless = P.HalfButton, P.SoundDrop, P.Unless
 
 -- The side panel's "which banker" (and so on) lists.
 function QOL.AssistantSetting(key, title)
@@ -68,7 +68,10 @@ local function ChatLook()
             getFunc = function() return QOL.SV().chatWinHours end,
             setFunc = function(value) QOL.SetChatWinHours(value) end, default = 3 }),
         Sub(G(SI_LIBFURY_W_LOOK)),
-        Under("chatWindows", Saved("chatWinDark", { type = "slider", name = G(SI_FURYSQUALITYOFLIFE_BACKGROUND_DARKNESS),
+        Under("chatWindows", Tick("chatWinMatch", G(SI_FURYSQUALITYOFLIFE_MATCH_THE_MAIN_CHAT),
+            G(SI_FURYSQUALITYOFLIFE_THE_BACKGROUND_LOOKS_LIKE_YOUR_MAIN), QOL.RefreshChatWindows)),
+        Unless(function() return not QOL.SV().chatWindows or QOL.SV().chatWinMatch end, Saved("chatWinDark", {
+            type = "slider", name = G(SI_FURYSQUALITYOFLIFE_BACKGROUND_DARKNESS),
             tooltip = G(SI_FURYSQUALITYOFLIFE_HOW_DARK_THE_CHAT_WINDOWS_ARE), min = 0, max = 100, step = 5,
             default = 0 }, QOL.RefreshChatWindows)),
         Under("chatWindows", Tick("chatWinLock", G(SI_FURYSQUALITYOFLIFE_LOCK_WINDOWS),

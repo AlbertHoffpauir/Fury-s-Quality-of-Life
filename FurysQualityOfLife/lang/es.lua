@@ -1247,6 +1247,8 @@ SI_FURYSQUALITYOFLIFE_LIKE_THE_GAME_S_CHAT_THE = "Como el chat del juego: el fon
 SI_FURYSQUALITYOFLIFE_HISTORY = "Historial",
 SI_FURYSQUALITYOFLIFE_HOURS_TO_KEEP = "Horas que conservar",
 SI_FURYSQUALITYOFLIFE_LINES_FROM_THIS_MANY_HOURS_BACK = "Las líneas de hasta estas horas atrás vuelven tras recargar o conectarte. La pestaña de cada ventana conserva 1000 líneas como máximo, sean cuantas sean las horas. 0 = sin historial. 3 al principio.",
+SI_FURYSQUALITYOFLIFE_MATCH_THE_MAIN_CHAT = "Igualar al chat principal",
+SI_FURYSQUALITYOFLIFE_THE_BACKGROUND_LOOKS_LIKE_YOUR_MAIN = "El fondo se ve como el de tu ventana de chat principal, también cuando un addon la cambia, y la sigue cuando la cambias. El control del fondo de abajo queda inactivo mientras esto está activado. Desactivado al principio.",
 SI_FURYSQUALITYOFLIFE_BACKGROUND_DARKNESS = "Oscuridad del fondo",
 SI_FURYSQUALITYOFLIFE_HOW_DARK_THE_CHAT_WINDOWS_ARE = "Oscurece el fondo de estas ventanas de chat, en porcentaje. 0 = translúcido como en el juego, 100 = negro sólido. La oscuridad se mantiene cuando la ventana se atenúa. Al principio 0.",
 SI_FURYSQUALITYOFLIFE_LOCK_WINDOWS = "Bloquear ventanas",

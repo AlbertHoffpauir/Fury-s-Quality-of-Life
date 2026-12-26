@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.26.01
+- Chat windows and Loot history: new switch "Match the main chat". The background looks like your main chat window's, also when a chat or look addon changes that one, and it follows when you change it. Off to begin with.
+
 ## 2026.12.25.13
 - Chat windows, Background darkness: the darker background is even from edge to edge, with no lighter rim.
 

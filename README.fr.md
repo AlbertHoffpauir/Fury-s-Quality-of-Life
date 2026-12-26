@@ -443,6 +443,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Les liens d'objets, de succès et de noms fonctionnent. Vous tapez dans la discussion principale comme d'habitude.
 - Les fenêtres semblent détachées de votre discussion principale : même onglet, même couleur de fond, même opacité et même taille de police. Clic droit sur l'onglet d'une fenêtre pour le menu d'onglet du jeu (Options choisit ses canaux).
 - Faites glisser l'onglet pour déplacer une fenêtre et un bord pour la redimensionner, ou verrouillez-les. Chaque fenêtre a la barre de défilement de la discussion principale avec une flèche pour aller en bas. Comme la discussion principale, elles restent affichées derrière les autres fenêtres (inventaire, carte, paramètres). Comme la discussion du jeu, le fond et les lignes s'estompent en cas d'inactivité (un interrupteur).
+- **Comme la discussion principale :** le fond ressemble à celui de votre fenêtre de discussion principale, même si une extension modifie celle-ci, et la suit (désactivé au départ).
 - **Opacité du fond noir :** un curseur allant du fond transparent du jeu (0, au départ) au noir opaque (100). Le fond reste sombre quand la fenêtre s'estompe.
 - **Historique :** les lignes des 3 dernières heures (vous choisissez, de 0 à 48) reviennent après un rechargement ou une connexion, 1 000 lignes au plus par onglet, gardées à part pour chaque compte.
 - Si vous avez un addon qui fait cela, désactivez-le pour éviter les conflits.
@@ -557,6 +558,7 @@ Activez d'abord son interrupteur (fenêtre principale > Pistes). Avant cela, `/f
 - **Quand il s'affiche :** toujours (derrière les menus, comme la discussion), ou seulement dans le monde.
 - **Masquer la liste de butin du jeu :** désactive la liste de butin du jeu à droite de l'écran. C'est un paramètre du jeu lui-même (Réglages > Gameplay > Objets > Historique de butin), donc il reste désactivé même sans cet addon. Décochez pour la rétablir.
 - **Apparence :** lignes à garder (200 au départ), taille du texte, l'heure sur chaque ligne, opacité du fond, verrouiller la fenêtre, et Réinitialiser la position de la fenêtre.
+- **Comme la discussion principale :** le fond ressemble à celui de votre fenêtre de discussion principale, même si une extension modifie celle-ci, et la suit (désactivé au départ).
 - Si vous avez un addon qui fait cela, désactivez-le pour éviter les conflits.
 
 ## Cartes de repérage
