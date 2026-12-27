@@ -37,7 +37,7 @@ Tired of clicking forty items into the deconstruct slot one by one, or of starin
 Type [FONT="Courier New"][B]/fcraftorder[/B][/FONT], paste the order code from Discord, and click Add. Every piece goes into the queue of Dolgubon's Lazy Set Crafter, which this window needs.
 [LIST]
 [*][B]Accepted orders:[/B] take several orders at once and see how many pieces of each are done.
-[*][B]Mail:[/B] right-click an order to fill in the mail: the name, the list, and up to 6 finished pieces. You press Send, and the next mail fills in with the rest. The tip can go on the first mail as COD.
+[*][B]Mail:[/B] right-click an order to fill in the mail: the name, the list, and up to 6 finished pieces. You press Send, and the next mail fills in with the rest. The tip can go along as COD, split over all mails of the order.
 [*][B]Mark done:[/B] tells you which pieces are missing, and which of those are in your bank.
 [/LIST]
 

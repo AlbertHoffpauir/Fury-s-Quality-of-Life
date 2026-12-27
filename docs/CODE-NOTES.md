@@ -491,6 +491,13 @@ Accepted orders: Add also keeps the order in the window's second
 tab, so a crafter can take several at once. Each order shows how many of its pieces are done
 (found in the backpack or already mailed). Right-click: mail it (the pieces are attached, the
 crafter presses Send), mail it with the tip as COD, mark it done, queue it again, remove it.
+
+COD (CraftOrderCOD.lua): every mail asks for its pieces' share of the tip, the last mail for the rest. It goes by pieces,
+not by mails, because nobody knows how many mails an order takes when pieces are finished on
+different days. order.cod keeps what was asked, with the amount the crafter typed when they changed
+it. An order partly mailed without order.cod (plain mail, or a build before the split, whose first
+mail had the whole tip) is never offered COD. A tip with less gold than mails: 1 gold each until it
+is used up, then plain.
 ```
 
 ## Crux.lua

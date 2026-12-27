@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.26.08
+- Crafting order: "Mail with the tip as COD" now splits the tip over all mails of an order. Each mail asks for its pieces' share, and together they ask for exactly the tip. Until now only the first mail had COD, and the others could be kept without paying. The mail says which part of the tip it asks for.
+- Crafting order: pieces you finish on another day can go out with the rest of the tip as COD too.
+
 ## 2026.12.26.07
 - Fixed: in the Group finder window, "Blink last boss groups" and "Also alert me on any last boss group" never found a group. The word filter that hides groups had the same fault and hid nothing.
 

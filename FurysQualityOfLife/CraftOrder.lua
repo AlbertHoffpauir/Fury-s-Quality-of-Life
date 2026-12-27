@@ -4,6 +4,7 @@
 
 local QOL = FurysQualityOfLife
 
+local CraftCOD = QOL.CraftCOD
 local NAME = QOL.name .. "CraftOrder"
 local SCENE = "FurysQualityOfLifeCraftOrder"
 local W, H = 760, 740
@@ -208,7 +209,8 @@ local function Refresh()
 end
 
 -- Accepted orders: the saved list
---   sv.craftOrders = { { name, level, tip, time, links = { ... }, sent = { [n] = true }, mails, done } }
+--   sv.craftOrders = { { name, level, tip, time, links = { ... }, sent = { [n] = true }, mails, cod, done } }
+--   cod = the part of the tip already asked as COD, nil until a COD mail went out
 local function Orders()
     local sv = QOL.SV()
     if not sv.craftOrders then sv.craftOrders = {} end
@@ -329,7 +331,7 @@ local function Add()
 end
 
 -- Mailing an order
--- the mail that waits for Send: { order, items = { { piece, id } }, subject, body }
+-- the mail that waits for Send: { order, items = { { piece, id } }, subject, body, cod }
 local mailing
 -- where an attached piece can be when it was not mailed after all
 local MY_BAGS = { BAG_BACKPACK, BAG_WORN, BAG_BANK, BAG_SUBSCRIBER_BANK }
@@ -346,6 +348,18 @@ end
 local function StopWaiting()
     mailing = nil
     EVENT_MANAGER:UnregisterForEvent(NAME .. "Mail", EVENT_MAIL_SEND_SUCCESS)
+    EVENT_MANAGER:UnregisterForEvent(NAME .. "Mail", EVENT_MAIL_COD_CHANGED)
+end
+
+-- Fills in the COD of the waiting mail. The crafter may type another amount; sending empties the
+-- field, so only amounts above 0 are taken over.
+local function AskCOD(gold)
+    mailing.cod = gold
+    MAIL_SEND:SetCoDMode()
+    QueueCOD(gold)
+    EVENT_MANAGER:RegisterForEvent(NAME .. "Mail", EVENT_MAIL_COD_CHANGED, function(_, typed)
+        if typed > 0 then mailing.cod = typed end
+    end)
 end
 
 -- After a mail went out: the attached pieces you no longer have are the ones that were mailed.
@@ -366,7 +380,9 @@ local function AfterSend()
         end
     end
     if gone == 0 then return end   -- some other mail: ours still waits
+    local cod = mailing.cod
     StopWaiting()
+    if cod then order.cod = (order.cod or 0) + cod end
     order.mails = (order.mails or 0) + 1
     local sent = SentCount(order)
     if sent == #order.links then order.done = true end
@@ -374,7 +390,7 @@ local function AfterSend()
     -- the game takes 6 items a mail: the next one is filled in at once
     if not order.done and SCENE_MANAGER:IsShowing("mailSend") and MAIL_SEND.to:GetText() == ""
         and next(ShareOut(order)[order]) then
-        FillMail(order, false)
+        FillMail(order, cod ~= nil)
     end
 end
 
@@ -407,8 +423,13 @@ function FillMail(order, asCOD)
         end
     end
     local body
+    local cod = asCOD and #items > 0 and CraftCOD.Share(order, SentCount(order) + #items) or 0
     if #items > 0 then
         body = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_IN_THIS) .. "\n" .. table.concat(lines, "\n")
+        if cod > 0 and cod < order.tip then
+            body = body .. "\n\n" .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_TIP_PART),
+                LibFury.Num(cod), LibFury.Num(order.tip))
+        end
         if left > 0 then
             body = body .. "\n\n" .. zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_LEFT), left)
         end
@@ -441,10 +462,7 @@ function FillMail(order, asCOD)
     if mailing then
         mailing.subject, mailing.body = MAIL_SEND.subject:GetText(), MAIL_SEND.body:GetText()
     end
-    if asCOD and #items > 0 then
-        MAIL_SEND:SetCoDMode()
-        QueueCOD(order.tip)
-    end
+    if cod > 0 then AskCOD(cod) end
 end
 
 local function OpenMail(order, asCOD)
@@ -601,7 +619,7 @@ local function RowMenu(row)
     if not order.done then
         AddMenuItem(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_TO), order.name),
             function() OpenMail(order, false) end)
-        if order.tip > 0 and SentCount(order) == 0 then
+        if CraftCOD.Offered(order, SentCount(order)) then
             AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_COD), function() OpenMail(order, true) end)
         end
     end
