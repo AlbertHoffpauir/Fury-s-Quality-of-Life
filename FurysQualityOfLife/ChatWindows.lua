@@ -43,6 +43,14 @@ function QOL.GameChatArt(bg)
     bg:SetEdgeColor(1, 1, 1, 1)
 end
 
+-- The game hands out the colors of the main chat with its fade already in them, and our windows fade by
+-- themselves: without this the fade counted twice while the main chat rested.
+local function Unfaded(r, g, b, a)
+    local fade = ZO_ChatWindow:GetAlpha()
+    if fade < 0.01 then return r, g, b, 1 end
+    return r, g, b, zo_min(zo_roundToNearest(a / fade, 0.01), 1)
+end
+
 -- Art of another shape is copied as an even background without its edge: a backdrop tells its files and
 -- colors, but not how big its edge is.
 function QOL.MainChatArt(bg)
@@ -50,19 +58,19 @@ function QOL.MainChatArt(bg)
     local center = main:GetCenterTextureFileName()
     if string.find(zo_strlower(center), "chat_bg_center", 1, true) then
         SetArt(bg, center, main:GetEdgeTextureFileName())
-        bg:SetEdgeColor(main:GetEdgeColor())
+        bg:SetEdgeColor(Unfaded(main:GetEdgeColor()))
     else
         bg:SetCenterTexture(center)
         bg:SetEdgeTexture("", 1, 1, 1)
         bg:SetInsets(0, 0, 0, 0)
         bg:SetEdgeColor(0, 0, 0, 0)
     end
-    bg:SetCenterColor(main:GetCenterColor())
+    bg:SetCenterColor(Unfaded(main:GetCenterColor()))
 end
 
 local function CompareMainChat()
     local main = MainBg()
-    local r, g, b, a = main:GetCenterColor()
+    local r, g, b, a = Unfaded(main:GetCenterColor())
     local _, _, _, minAlpha, maxAlpha = GetChatContainerColors(1)   -- 1 = the main chat
     local look = table.concat({ main:GetCenterTextureFileName(), main:GetEdgeTextureFileName(),
         r, g, b, a, minAlpha, maxAlpha }, " ")

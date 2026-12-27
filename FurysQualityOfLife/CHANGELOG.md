@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.27.02
+- Holds 2026.12.26.08, 2026.12.26.09 and 2026.12.27.01 together.
+
+## 2026.12.27.01
+- Fixed: with "Match the main chat" on, the extra chat windows and Loot history turned lighter while the main chat was idle. They stay as dark as the main chat now.
+
 ## 2026.12.26.09
 - Crafting order: enchantments ordered without a piece of gear are read now (they showed "Can't read this piece"). Their glyphs show in the order, are made one after another when you open an enchanting station, and are counted, mailed and asked for as COD like the other pieces. If runes or skill are missing, a chat line says so.
 - Crafting order: the Add button now says "to the crafting queue". Gear still goes into Lazy Set Crafter's queue.

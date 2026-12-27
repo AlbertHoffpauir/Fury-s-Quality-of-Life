@@ -406,6 +406,8 @@ Match the main chat (chat windows and loot history): the files and colors are re
 (GetCenterTextureFileName and friends), compared once a second while a window matches and copied again when they changed,
 so pChat, PerfectPixel and the game's sliders are all followed. No hook: SecurePostHook refuses a control ("table
 expected, got userdata"). The edge size cannot be read: art that is not chat_bg_* is copied without its edge.
+The color getters give the alpha times the window's current fade (measured on screenshots: 0.84 at rest became 0.84 x 0.84
+= 70%), so Unfaded() divides it out.
 PerfectPixel paints 63% black there at
 every login; the game's Social settings page then sets the center color back to full (its Minimum Transparency
 slider calls SetMinAlpha when it is only shown), so the main chat turns dark until the next reload.
