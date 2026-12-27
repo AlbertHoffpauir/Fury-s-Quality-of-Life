@@ -1,5 +1,12 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.27.04
+- Auto repair, auto charge and Lock worn gear say in chat what really happened. They used to say it at once, even when the game then refused. The line comes a second later now.
+- Auto refine counts a batch once the station has finished it.
+- Run scorecard: at its smallest size the version no longer sits on the Close button.
+- Code shared with other Fury addons (the armory look, drop-downs, the auto deconstruct pop-up) comes from LibFury now. Nothing looks different.
+- Needs LibFury 2026.12.27.07.
+
 ## 2026.12.27.03
 - Run scorecard: a long summary line no longer runs over the headings, and the boss column no longer runs under the scroll bar.
 - Crafting order: when the box is changed while "You already have this order" is open, the pieces are saved under the name they were ordered with, and the newly pasted order stays in the box.

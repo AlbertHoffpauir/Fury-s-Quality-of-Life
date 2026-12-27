@@ -861,7 +861,10 @@ local function Make()
     T.Window(top)
     T.SetTitle(top, GetString(SI_FURYSQUALITYOFLIFE_RUN_SUMMARY_TITLE), QOL.version)
     T.NotMain(top)   -- a side window, not a main window (One window at a time)
-    T.TitleIcons(top, close)   -- the other Fury addons' icons in the title bar, like every Fury window
+    -- the other Fury addons' icons in the title bar, like every Fury window: only as many as leave room for the
+    -- version when the window is at its smallest
+    local version = top.furyTitle.versionLabel:GetTextWidth()
+    T.TitleIcons(top, close, nil, top:GetWidth() - MIN_W + version)
 
     win.drop = T.DropDown(NAME .. "Run", top)
     win.drop:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 62)

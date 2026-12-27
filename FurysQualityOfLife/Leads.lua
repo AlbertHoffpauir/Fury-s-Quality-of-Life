@@ -306,27 +306,7 @@ end
 
 -- Show, Zone and Types are Fury drop-downs (LibFury): the button reads "Show: Can still find" with an
 -- arrow, and the menu has a ticked box in front of the pick.
-local function Drop(name)
-    local T = QOL.Theme
-    local button = win:GetNamedChild(name)
-    if not button.furyDropReady then
-        button.furyDropReady = true
-        T.SkinButton(button)
-        button:SetHandler("OnClicked", function(self)
-            local d = self.furyDrop
-            if d then
-                T.HideTip()
-                T.ShowChoices(self, d.choices, d.value, d.onPick, d)
-            end
-        end)
-        T.Tip(button, function()
-            local d = button.furyDrop
-            if not d then return nil end
-            return d.multi and (d.tip .. "\n" .. T.MULTI_HINT) or d.tip
-        end)
-    end
-    return button
-end
+local function Drop(name) return QOL.Theme.DropButton(win:GetNamedChild(name)) end
 
 local function SingleDrop(name, prefix, entries, current, onPick, tip, width)
     local choices = {}

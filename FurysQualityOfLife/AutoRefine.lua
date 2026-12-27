@@ -256,6 +256,7 @@ local function Report()
             parts[#parts + 1] = link .. " x" .. refined[link]
         end
     end
+    if #parts == 0 then return end   -- every batch was refused: the game's own message said so
     Ran(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_AUTO_REFINE_RAN_LIST), table.concat(parts, ", ")))
 end
 
@@ -320,7 +321,6 @@ local function NextBatch()
             UncountBatch()
             return false
         end
-        batches = batches + 1
     end
     return any
 end
@@ -381,6 +381,7 @@ Schedule = function(ms)
 end
 
 local function OnCraftCompleted()
+    if sentBatch then batches = batches + 1 end   -- ours went through (another addon can craft here too)
     sentBatch = nil
     -- a moment for the bags to update before the next batch is collected
     Schedule(300)

@@ -31,10 +31,7 @@ local function LookWanted()
 end
 
 local EVENT_NAME = QOL.name .. "Armory"
-local STEP = QOL.name .. "ArmoryStep"
 local PLAYER = GAMEPLAY_ACTOR_CATEGORY_PLAYER
-local WAIT_MS = 3000       -- how long one collectible may take to confirm
-local GAP_MS = 250         -- pause between two collectibles
 
 -- The kinds of collectibles saved: { game constant name, words }.
 local KIND_NAMES = {
@@ -54,11 +51,7 @@ for _, kind in ipairs(KIND_NAMES) do
     if value then KINDS[#KINDS + 1] = { type = value, words = kind[2] } end
 end
 
-local queue = {}       -- { type, id } still to put back
 local pending = {}     -- type -> id that couldn't be used here (put back on the next zone)
-local current = nil    -- the step waiting for its confirmation
-local putBack = 0
-local wantRandom = nil -- random mount setting to put back once the queue is done
 
 local function Store()
     local sv = S()
@@ -68,24 +61,7 @@ local function Store()
     return sv.armory[char]
 end
 
-local function TitleName()
-    local index = GetCurrentTitleIndex()
-    if index == nil or index == 0 then return "" end
-    return GetTitle(index)
-end
-
-local function SelectTitleByName(name)
-    if name == "" then
-        SelectTitle(nil)
-        return
-    end
-    for i = 1, GetNumTitles() do
-        if GetTitle(i) == name then
-            SelectTitle(i)
-            return
-        end
-    end
-end
+local TitleName = LibFury.Look.Title
 
 -- Saving
 -- The skill styles on the skills slotted on both bars: { [progressionId] = style collectible
@@ -108,18 +84,6 @@ local function SkillStyles()
     return styles
 end
 
--- In a house (and Cyrodiil/Imperial City) the game hides your non-combat pet, and
--- GetActiveCollectibleByType then answers "no pet". The pet still counts as active: the game's
--- Collections window shows its check mark from IsActive (collectibletile_keyboard.lua).
-local function ActiveHidden(kindType)
-    for _, data in ZO_COLLECTIBLE_DATA_MANAGER:CollectibleIterator({ function(d)
-        return d:IsCategoryType(kindType) and d:IsUnlocked() and d:IsActive(PLAYER)
-    end }) do
-        return data:GetId()
-    end
-    return 0
-end
-
 local function Snapshot(buildIndex)
     local sv = S()
     local look = { collectibles = {}, randomMount = GetRandomMountType(PLAYER) }
@@ -129,7 +93,7 @@ local function Snapshot(buildIndex)
     local kept = nil
     for _, kindType in ipairs({ COLLECTIBLE_CATEGORY_TYPE_VANITY_PET, COLLECTIBLE_CATEGORY_TYPE_MOUNT }) do
         if look.collectibles[kindType] == 0 then
-            local id = ActiveHidden(kindType)
+            local id = LibFury.Look.ActiveHidden(kindType)
             if id ~= 0 then
                 look.collectibles[kindType] = id
                 kept = kept or {}
@@ -992,8 +956,6 @@ local function RefreshScreen()
 end
 
 -- Loading
-local NextStep
-
 local function KindWords(kindType)
     for _, kind in ipairs(KINDS) do
         if kind.type == kindType then return kind.words end
@@ -1001,177 +963,43 @@ local function KindWords(kindType)
     return "?"
 end
 
-local function Data(id)
-    return ZO_COLLECTIBLE_DATA_MANAGER:GetCollectibleDataById(id)
-end
-
-local function IsDone(step)
-    if step.style then
-        return (GetActiveProgressionSkillAbilityFxOverrideCollectibleId(step.style)) == step.id
-    end
-    -- A pet the game hides (house) still counts as out: using it again would put it away
-    if step.id ~= 0 and IsCollectibleActive(step.id, PLAYER) then return true end
-    return (GetActiveCollectibleByType(step.type, PLAYER)) == step.id
-end
-
--- What we asked the game for last, so a refusal can say what it was.
-local lastDid = nil
-local WATCH = QOL.name .. "ArmoryWatch"
-
-local function OnUseResult(_, result)
-    if result == COLLECTIBLE_USAGE_BLOCK_REASON_NOT_BLOCKED then return end
-    if lastDid then
-        QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_THE_GAME_REFUSED_WHAT), lastDid), "armory", "imp")
-    else
-        QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_THE_GAME_REFUSED_A), "armory", "imp")
-    end
-end
-
-local function StopWatch()
-    EVENT_MANAGER:UnregisterForUpdate(WATCH)
-    EVENT_MANAGER:UnregisterForEvent(WATCH, EVENT_COLLECTIBLE_USE_RESULT)
-    lastDid = nil
-end
-
-local function Watch()
-    StopWatch()
-    EVENT_MANAGER:RegisterForEvent(WATCH, EVENT_COLLECTIBLE_USE_RESULT, OnUseResult)
-end
-
 local function CollectibleWords(id)
     return ZO_CachedStrFormat(SI_COLLECTIBLE_NAME_FORMATTER, GetCollectibleName(id))
 end
 
--- Random mount setting, only when the game would take it (favorites needs a favorite mount).
-local function SetRandom(randomType)
-    if GetRandomMountType(PLAYER) == randomType then return end
-    local data = ZO_RandomMountCollectibleData:New(randomType)
-    if randomType ~= RANDOM_MOUNT_TYPE_NONE and data:IsBlocked(PLAYER) then
-        QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_SKIPPED_THE_MOUNT_SETTING_FOR_THIS), data:GetName()), "armory", "minor")
-        wantRandom = nil   -- don't try it again at the end
-        return
-    end
-    lastDid = GetString(SI_LIBFURY_W_THE_RANDOM_MOUNT_SETTING)
-    SetRandomMountType(randomType, PLAYER)
+local function Tell(id, ...)
+    QOL.Msg(select("#", ...) > 0 and string.format(GetString(id), ...) or GetString(id), "armory", "minor")
 end
 
-local function Finish()
-    EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_COLLECTIBLE_UPDATED)
-    -- using a single mount can switch random mounts off, so the random setting goes back last
-    if wantRandom ~= nil then SetRandom(wantRandom) end
-    wantRandom = nil
-    if putBack > 0 then
-        QOL.Msg(putBack == 1 and GetString(SI_FURYSQUALITYOFLIFE_PUT_BACK_1_COLLECTIBLE_FOR_THIS_BUILD)
-            or string.format(GetString(SI_FURYSQUALITYOFLIFE_PUT_BACK_N_COLLECTIBLES_FOR_THIS_BUILD), putBack), "armory", "minor")
-    end
-    putBack = 0
-    -- keep listening a few seconds for a late refusal, then stop
-    EVENT_MANAGER:UnregisterForUpdate(WATCH)
-    EVENT_MANAGER:RegisterForUpdate(WATCH, 5000, StopWatch)
-end
-
-local function Later(ms)
-    EVENT_MANAGER:UnregisterForUpdate(STEP)
-    EVENT_MANAGER:RegisterForUpdate(STEP, ms, function()
-        EVENT_MANAGER:UnregisterForUpdate(STEP)
-        NextStep()
-    end)
-end
-
--- Runs the queue one collectible at a time.
-NextStep = function()
-    if current then
-        -- the last one confirmed, or its time ran out
-        if IsDone(current) then putBack = putBack + 1 end
-        current = nil
-    end
-    -- the game refuses collectibles while you are in a fight or still at the Armory (or any
-    -- other interaction), so the look goes back on once you step away
-    if IsUnitInCombat("player") or GetInteractionType() ~= INTERACTION_NONE then
-        Later(1000)
-        return
-    end
-    local step = table.remove(queue, 1)
-    while step and IsDone(step) do step = table.remove(queue, 1) end
-    if not step then
-        Finish()
-        return
-    end
-    if step.style and step.id == 0 then
-        -- no style on this skill: using the style that is on takes it off, as the game's own
-        -- skill style window does
-        local data = Data(GetActiveProgressionSkillAbilityFxOverrideCollectibleId(step.style))
-        if not data or data:IsBlocked(PLAYER) or not data:IsUsable(PLAYER) then
-            Later(GAP_MS)
-            return
+local queue = LibFury.Look.Queue(EVENT_NAME, {
+    OffStyle = function(name) return string.format(GetString(SI_FURYSQUALITYOFLIFE_TAKING_OFF_THE_SKILL_STYLE_NAME), name) end,
+    OffPet = function(name) return string.format(GetString(SI_FURYSQUALITYOFLIFE_PUTTING_AWAY_YOUR_PET_NAME), name) end,
+    OffKind = function(kindType) return string.format(GetString(SI_FURYSQUALITYOFLIFE_TAKING_OFF_YOUR_KIND), KindWords(kindType)) end,
+    Style = function(id) return string.format(GetString(SI_FURYSQUALITYOFLIFE_NAME_SKILL_STYLE), CollectibleWords(id)) end,
+    Item = CollectibleWords,
+}, {
+    Refused = function(what)
+        QOL.Msg(what and string.format(GetString(SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_THE_GAME_REFUSED_WHAT), what)
+            or GetString(SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_THE_GAME_REFUSED_A), "armory", "imp")
+    end,
+    -- can't be used here: next zone
+    Blocked = function(step) if not step.style then pending[step.type] = step.id end end,
+    -- the game would refuse it ("You can't use this collectible."): skipped, and chat says which
+    CantUse = function(id) Tell(SI_FURYSQUALITYOFLIFE_SKIPPED_FOR_THIS_BUILD_THE_GAME, CollectibleWords(id)) end,
+    RandomBlocked = function(name) Tell(SI_FURYSQUALITYOFLIFE_SKIPPED_THE_MOUNT_SETTING_FOR_THIS, name) end,
+    Done = function(count)
+        if count == 1 then
+            Tell(SI_FURYSQUALITYOFLIFE_PUT_BACK_1_COLLECTIBLE_FOR_THIS_BUILD)
+        elseif count > 1 then
+            Tell(SI_FURYSQUALITYOFLIFE_PUT_BACK_N_COLLECTIBLES_FOR_THIS_BUILD, count)
         end
-        lastDid = string.format(GetString(SI_FURYSQUALITYOFLIFE_TAKING_OFF_THE_SKILL_STYLE_NAME), data:GetFormattedName())
-        data:Use(PLAYER)
-    elseif step.id == 0 and (step.type == COLLECTIBLE_CATEGORY_TYPE_VANITY_PET or step.type == COLLECTIBLE_CATEGORY_TYPE_MOUNT) then
-        -- pets and mounts have no "default" to go back to: the game refuses that. A pet is put
-        -- away by using the one that is out, as the Collections window does. A mount stays.
-        local data = Data(GetActiveCollectibleByType(step.type, PLAYER))
-        if step.type == COLLECTIBLE_CATEGORY_TYPE_MOUNT or not data or data:IsBlocked(PLAYER) or not data:IsUsable(PLAYER) then
-            Later(GAP_MS)
-            return
-        end
-        lastDid = string.format(GetString(SI_FURYSQUALITYOFLIFE_PUTTING_AWAY_YOUR_PET_NAME), data:GetFormattedName())
-        data:Use(PLAYER)
-    elseif step.id == 0 then
-        lastDid = string.format(GetString(SI_FURYSQUALITYOFLIFE_TAKING_OFF_YOUR_KIND), KindWords(step.type))
-        SetCollectibleCategoryTypeToDefault(step.type, PLAYER)
-    else
-        local data = Data(step.id)
-        if not data or not data:IsUnlocked() then
-            Later(GAP_MS)   -- no longer owned: skip it
-            return
-        end
-        if data:IsBlocked(PLAYER) then
-            if not step.style then pending[step.type] = step.id end   -- can't be used here: next zone
-            Later(GAP_MS)
-            return
-        end
-        if (data:GetCooldownAndDurationMs()) > 0 then   -- was data:IsOnCooldown(), which the game doesn't have
-            table.insert(queue, 1, step)
-            Later(1000)
-            return
-        end
-        if not data:IsUsable(PLAYER) then
-            -- the game would refuse it ("You can't use this collectible."): skip it and say which
-            QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_SKIPPED_FOR_THIS_BUILD_THE_GAME), CollectibleWords(step.id)), "armory",
-                "minor")
-            Later(GAP_MS)
-            return
-        end
-        lastDid = step.style and string.format(GetString(SI_FURYSQUALITYOFLIFE_NAME_SKILL_STYLE), CollectibleWords(step.id))
-            or CollectibleWords(step.id)
-        data:Use(PLAYER)
-    end
-    current = step
-    Later(WAIT_MS)
-end
-
-local function OnCollectibleUpdated()
-    if current and IsDone(current) then Later(GAP_MS) end
-end
-
-local function Start()
-    EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_COLLECTIBLE_UPDATED, OnCollectibleUpdated)
-    current = nil
-    Later(GAP_MS)
-end
-
--- The last build's look may still be going on (it waits while you stand at the armory).
-local function StopLook()
-    queue, pending, current, wantRandom, putBack = {}, {}, nil, nil, 0
-    EVENT_MANAGER:UnregisterForUpdate(STEP)
-    EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_COLLECTIBLE_UPDATED)
-    StopWatch()
-end
+    end,
+})
 
 local function OnRestored(_, result, buildIndex)
     if result ~= ARMORY_BUILD_RESTORE_RESULT_SUCCESS then return end
-    StopLook()
+    queue:Stop()   -- the last build's look may still be going on (it waits while you stand at the armory)
+    pending = {}
     Stamp(buildIndex, false)
     SortAgain()
     Remember(buildIndex)
@@ -1189,33 +1017,29 @@ local function OnRestored(_, result, buildIndex)
     for _, kind in ipairs(KINDS) do
         local id = look.collectibles[kind.type]
         if id ~= nil and not (random and kind.type == COLLECTIBLE_CATEGORY_TYPE_MOUNT) then
-            queue[#queue + 1] = { type = kind.type, id = id }
+            queue:Add({ type = kind.type, id = id })
         end
     end
     if sv.armorySkillStyles and look.styles then
         for progressionId, id in pairs(look.styles) do
-            queue[#queue + 1] = { style = progressionId, id = id }
+            queue:Add({ style = progressionId, id = id })
         end
     end
-    Watch()
-    wantRandom = look.randomMount
-    if look.randomMount ~= nil then SetRandom(look.randomMount) end
+    queue:Start(look.randomMount)
     if sv.armoryTitle and look.title ~= nil and TitleName() ~= look.title then
-        SelectTitleByName(look.title)
+        LibFury.Look.PickTitle(look.title)
     end
     if sv.armoryRole and look.role ~= nil and GetSelectedLFGRole() ~= look.role and CanUpdateSelectedLFGRole() then
         UpdateSelectedLFGRole(look.role)
     end
-    Start()
 end
 
 -- Arriving somewhere new: put back what couldn't be used in the last place.
 local function OnPlayerActivated()
     if next(pending) == nil then return end
-    for kindType, id in pairs(pending) do queue[#queue + 1] = { type = kindType, id = id } end
+    for kindType, id in pairs(pending) do queue:Add({ type = kindType, id = id }) end
     pending = {}
-    Watch()
-    Start()
+    queue:Start()
 end
 
 -- Settings: what each build of this character saves
@@ -1285,7 +1109,7 @@ end
 
 -- True while a build's look is still going back on, one collectible at a time. Fury's Armory
 -- Toolset asks before it calls the banker assistant (the game refuses an assistant meanwhile).
-function QOL.ArmoryBusy() return current ~= nil or #queue > 0 end
+function QOL.ArmoryBusy() return queue:Busy() end
 
 -- Back from Fury's Armory Toolset. For a few days Armory Toolset ran Armory style with
 -- its own copy of these settings (FurysArmory_SV.style, the same field names), so what was changed
