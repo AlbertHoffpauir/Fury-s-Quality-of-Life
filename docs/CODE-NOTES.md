@@ -134,6 +134,41 @@ game's Collections window shows its check mark from IsActive (collectibletile_ke
 So when the quick read says none, ask each owned pet (or mount) the same way.
 ```
 
+Above `local function Store()`:
+
+```text
+Backups: one packed text per backup, so they load fast:
+"id,x,y,z,pitch,yaw,roll,itemId,collectibleId;...". The last two tell what the item is, so a
+backup still knows an item that was picked up and placed again (its id changes then), and can
+take a picked-up one out of your bags. Backups from 2026.12.22.11 have no such fields.
+The last KEEP_AUTO automatic ones per house, plus the ones you save with a name.
+```
+
+## HouseEditorSaves.lua
+
+Above `function HE.RestorePlan(entry, place)`:
+
+```text
+What a restore would do. place = false leaves picked-up items out instead of placing them.
+Returns { moves, back, again, fromBags, lost, lostNames }:
+  back = items still placed that return to their spot; again = items that were picked up and
+  placed again since (found by what they are, the nearest one first); fromBags = items that
+  come out of your bags, bank or chests; lost = items found nowhere (lostNames says which).
+```
+
+Above `function HE.SaveCopy(name, list)`:
+
+```text
+Copies (sv.heCopies, one list for every house): packed like a backup, plus four numbers per item
+for the preview: the middle and bottom of its box seen from its own spot, and its widest side.
+mid = the middle and lowest bottom of the copy, reach = its farthest item, me + heading = where you
+stood and looked at saving. Placing turns the whole copy by how much your view differs from then.
+Only the owner may place (decorators only move what is there). A furniture limit or a missing
+permission is not asked for again; HE.Refusal() gives the game's words for the first refusal.
+```
+
+## ArmoryList.lua
+
 Above `local ICON_SIZE = 30`:
 
 ```text
@@ -143,6 +178,8 @@ Our own controls are laid over the empty right side of the open build's header; 
 game's controls are not moved, hidden or replaced.
 ```
 
+## ArmoryNames.lua
+
 Above `local ROLE_WORD = { [LFG_ROLE_TANK] = "Tank", [LFG_ROLE_HEAL] = "Heal", [LFG_ROLE_DPS] = "DPS" }`:
 
 ```text
@@ -151,6 +188,8 @@ Made from what the build holds, in the short forms players use: its role (Tank, 
 the classes its slotted skills come from (Arc/DK/NB) and its main gear sets by their
 nicknames (Null/Spat/Slime), cut down to fit the game's name limit.
 ```
+
+## ArmoryScreen.lua
 
 Above `local BACK_FIELDS = {`:
 
@@ -889,37 +928,6 @@ Requests: one at a time. The next one goes out when the game says the last one i
 after WAIT), never sooner than PACE. A refused request is tried again. Every batch can be undone.
 A request m: a move { id, x, y, z, p, yw, r }; kind = "place" { itemId or collectible, x .. r }
 (the item comes out of a bag; m.newId is its id once it stands); kind = "remove" { id }.
-```
-
-Above `local function Store()`:
-
-```text
-Backups: one packed text per backup, so they load fast:
-"id,x,y,z,pitch,yaw,roll,itemId,collectibleId;...". The last two tell what the item is, so a
-backup still knows an item that was picked up and placed again (its id changes then), and can
-take a picked-up one out of your bags. Backups from 2026.12.22.11 have no such fields.
-The last KEEP_AUTO automatic ones per house, plus the ones you save with a name.
-```
-
-Above `function HE.RestorePlan(entry, place)`:
-
-```text
-What a restore would do. place = false leaves picked-up items out instead of placing them.
-Returns { moves, back, again, fromBags, lost, lostNames }:
-  back = items still placed that return to their spot; again = items that were picked up and
-  placed again since (found by what they are, the nearest one first); fromBags = items that
-  come out of your bags, bank or chests; lost = items found nowhere (lostNames says which).
-```
-
-Above `function HE.SaveCopy(name, list)`:
-
-```text
-Copies (sv.heCopies, one list for every house): packed like a backup, plus four numbers per item
-for the preview: the middle and bottom of its box seen from its own spot, and its widest side.
-mid = the middle and lowest bottom of the copy, reach = its farthest item, me + heading = where you
-stood and looked at saving. Placing turns the whole copy by how much your view differs from then.
-Only the owner may place (decorators only move what is there). A furniture limit or a missing
-permission is not asked for again; HE.Refusal() gives the game's words for the first refusal.
 ```
 
 ## HouseEditorMarks.lua
