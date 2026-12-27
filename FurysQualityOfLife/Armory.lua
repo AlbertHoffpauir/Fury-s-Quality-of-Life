@@ -297,6 +297,11 @@ local function MakeLoaded()
     QOL.Theme.Tip(loadedLabel, GetString(SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_THE))
 end
 
+-- A save or load changes what the list is sorted by: the game's refresh, our hook sorts.
+local function SortAgain()
+    if S().armorySort and ARMORY_KEYBOARD_FRAGMENT:IsShowing() then ARMORY_KEYBOARD:RefreshBuilds() end
+end
+
 local function OnArmoryShown(_, newState)
     if newState ~= SCENE_FRAGMENT_SHOWING then return end
     MakeLoaded()
@@ -327,6 +332,7 @@ end
 local function OnSaved(_, result, buildIndex)
     if result ~= ARMORY_BUILD_SAVE_RESULT_SUCCESS then return end
     Stamp(buildIndex, true)
+    SortAgain()
     Remember(buildIndex)
     RefreshLoaded()
     if not LookWanted() then return end
@@ -1155,9 +1161,19 @@ local function Start()
     Later(GAP_MS)
 end
 
+-- The last build's look may still be going on (it waits while you stand at the armory).
+local function StopLook()
+    queue, pending, current, wantRandom, putBack = {}, {}, nil, nil, 0
+    EVENT_MANAGER:UnregisterForUpdate(STEP)
+    EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_COLLECTIBLE_UPDATED)
+    StopWatch()
+end
+
 local function OnRestored(_, result, buildIndex)
     if result ~= ARMORY_BUILD_RESTORE_RESULT_SUCCESS then return end
+    StopLook()
     Stamp(buildIndex, false)
+    SortAgain()
     Remember(buildIndex)
     RefreshLoaded()
     local sv = S()
@@ -1167,7 +1183,6 @@ local function OnRestored(_, result, buildIndex)
         QOL.Msg(string.format(GetString(SI_FURYSQUALITYOFLIFE_BUILD_HAS_NO_SAVED_LOOK_YET_SAVE), BuildName(buildIndex)), "armory", "minor")
         return
     end
-    queue, pending = {}, {}
     -- a build saved with a random mount (favorites or any) gets that setting back, not the one
     -- mount that happened to be out when it was saved
     local random = look.randomMount ~= nil and look.randomMount ~= RANDOM_MOUNT_TYPE_NONE
@@ -1191,7 +1206,6 @@ local function OnRestored(_, result, buildIndex)
     if sv.armoryRole and look.role ~= nil and GetSelectedLFGRole() ~= look.role and CanUpdateSelectedLFGRole() then
         UpdateSelectedLFGRole(look.role)
     end
-    putBack = 0
     Start()
 end
 

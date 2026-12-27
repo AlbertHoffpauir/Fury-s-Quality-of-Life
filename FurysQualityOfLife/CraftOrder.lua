@@ -294,14 +294,13 @@ local function TabTexts()
     tab:SetWidth(tab:GetLabelControl():GetTextWidth() + 28)
 end
 
-local function Accept(links, glyphs)
+-- `text`: the box as it was when the order was read. It is emptied so a second click can't add the same
+-- order again; another order pasted meanwhile stays.
+local function Accept(order, text)
     local orders = Orders()
-    local order = { name = orderName, level = orderLevel, tip = orderTip, time = os.time(),
-        links = links, sent = {}, done = false, glyphs = next(glyphs) and glyphs, account = GetDisplayName() }
     orders[#orders + 1] = order
     Queue(order)
-    -- empty the box so the same order can't go in twice by a second click
-    win.box:SetText("")   -- OnTextChanged refreshes the list
+    if win.box:GetText() == text then win.box:SetText("") end   -- OnTextChanged refreshes the list
     TabTexts()
 end
 
@@ -315,16 +314,19 @@ local function Add()
         end
     end
     if #links == 0 then return end
-    local same = table.concat(links)
-    for _, order in ipairs(Orders()) do
-        if not order.done and order.name == orderName and table.concat(order.links) == same then
+    -- complete before the question below: the box can change while it is open
+    local order = { name = orderName, level = orderLevel, tip = orderTip, time = os.time(),
+        links = links, sent = {}, done = false, glyphs = next(glyphs) and glyphs, account = GetDisplayName() }
+    local text, same = win.box:GetText(), table.concat(links)
+    for _, old in ipairs(Orders()) do
+        if not old.done and old.name == orderName and table.concat(old.links) == same then
             QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER),
                 zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_TWICE), orderName),
-                GetString(SI_FURYSQUALITYOFLIFE_CRAFT_TWICE_YES), function() Accept(links, glyphs) end)
+                GetString(SI_FURYSQUALITYOFLIFE_CRAFT_TWICE_YES), function() Accept(order, text) end)
             return
         end
     end
-    Accept(links, glyphs)
+    Accept(order, text)
 end
 
 -- Mailing an order

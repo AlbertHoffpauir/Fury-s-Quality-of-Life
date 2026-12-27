@@ -740,9 +740,9 @@ local Fill
 
 local MIN_W, MIN_H, MAX_W, MAX_H = 640, 420, 2400, 1600
 
--- The two columns share the window's width (each label wraps to its column).
+-- The two columns share the window's width without the scroll bar (each label wraps to its column).
 local function LayoutColumns()
-    local colW = zo_floor((win.top:GetWidth() - 32 - 40) / 2)
+    local colW = zo_floor((win.top:GetWidth() - 32 - 40 - ZO_SCROLL_BAR_WIDTH) / 2)
     win.left:SetWidth(colW)
     for _, label in ipairs(win.right) do label:SetWidth(colW) end
     win.rightHead:ClearAnchors()
@@ -876,7 +876,7 @@ local function Make()
     win.strip:SetAnchor(TOPRIGHT, top, TOPRIGHT, -20, 104)
 
     local scroll = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "Scroll", top, "ZO_ScrollContainer")
-    scroll:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 140)
+    scroll:SetAnchor(TOPLEFT, win.strip, BOTTOMLEFT, -4, 12)   -- the strip can take two lines or more
     scroll:SetAnchor(BOTTOMRIGHT, top, BOTTOMRIGHT, -16, -16)
     win.scroll = scroll
     local child = scroll:GetNamedChild("ScrollChild")
@@ -891,7 +891,7 @@ local function Make()
     LayoutColumns()
 
     local boxBg = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "BoxBg", top, "ZO_MultiLineEditBackdrop_Keyboard")
-    boxBg:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 140)
+    boxBg:SetAnchor(TOPLEFT, win.strip, BOTTOMLEFT, -4, 12)
     boxBg:SetAnchor(BOTTOMRIGHT, top, BOTTOMRIGHT, -16, -16)
     boxBg:SetHidden(true)
     local box = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "Box", boxBg, "ZO_DefaultEditMultiLineForBackdrop")

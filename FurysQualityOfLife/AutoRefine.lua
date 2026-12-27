@@ -348,6 +348,7 @@ local Schedule
 local function Step()
     if not refined then return end
     local r = NextBatch()
+    if not refined then return end   -- refused while it was sent: OnCraftFailed ended the run
     if r == "busy" then
         local now = GetGameTimeMilliseconds()
         busySince = busySince or now

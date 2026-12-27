@@ -228,7 +228,7 @@ local function NextBatch()
             UncountBatch()
             return false
         end
-        run.batches = (run.batches or 0) + 1
+        if run then run.batches = (run.batches or 0) + 1 end
     end
     return #sent > 0
 end
@@ -241,6 +241,7 @@ local function Step()
     if not run then return end
     local C = QOL.CraftChecks
     local r = NextBatch()
+    if not run then return end   -- the game refused the batch while it was sent: OnCraftFailed ended the run
     if r == "busy" then
         local now = GetGameTimeMilliseconds()
         run.busySince = run.busySince or now

@@ -1,5 +1,14 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.27.03
+- Run scorecard: a long summary line no longer runs over the headings, and the boss column no longer runs under the scroll bar.
+- Crafting order: when the box is changed while "You already have this order" is open, the pieces are saved under the name they were ordered with, and the newly pasted order stays in the box.
+- Auto deconstruct and auto refine: no error, and no second end, when the game refuses a batch while it is being sent.
+- Destroy event writs says how many are really gone. Open all no longer counts a container you locked or moved.
+- Chat windows: pointing at the tab brings the window up and lights the tab again.
+- Group finder window: nothing arrives any more after you turn it off.
+- Armory style: loading a build without a saved look stops the look of the build loaded before it. The Last saved and Last loaded orders update at once.
+
 ## 2026.12.27.02
 - Holds 2026.12.26.08, 2026.12.26.09 and 2026.12.27.01 together.
 
