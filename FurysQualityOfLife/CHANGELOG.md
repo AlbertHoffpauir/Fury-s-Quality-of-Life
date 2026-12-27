@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.26.09
+- Crafting order: enchantments ordered without a piece of gear are read now (they showed "Can't read this piece"). Their glyphs show in the order, are made one after another when you open an enchanting station, and are counted, mailed and asked for as COD like the other pieces. If runes or skill are missing, a chat line says so.
+- Crafting order: the Add button now says "to the crafting queue". Gear still goes into Lazy Set Crafter's queue.
+
 ## 2026.12.26.08
 - Crafting order: "Mail with the tip as COD" now splits the tip over all mails of an order. Each mail asks for its pieces' share, and together they ask for exactly the tip. Until now only the first mail had COD, and the others could be kept without paying. The mail says which part of the tip it asks for.
 - Crafting order: pieces you finish on another day can go out with the rest of the tip as COD too.

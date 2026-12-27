@@ -480,6 +480,7 @@ The code: LSC1;@name;CP160;quality;style;tip|piece|piece...
   j0-j2 = slot,set,trait,enchant[,quality]                necklace, ring, ring
 set = game set id (= LibLazyCrafting set index), trait = ITEM_TRAIT_TYPE, enchant = the enchant
 id of LibLazyCrafting's glyph list, quality 1-5, style = game style id (0 = crafter's choice).
+  g,slot,enchant[,quality]                               a glyph by itself; the slot is not used
 A piece's own quality/style win over the header's. Level "CP160" or a plain level ("50").
 
 How: LibLazyCrafting makes the item link of each piece (getItemLinkFromParticulars), and Lazy
@@ -491,6 +492,12 @@ Accepted orders: Add also keeps the order in the window's second
 tab, so a crafter can take several at once. Each order shows how many of its pieces are done
 (found in the backpack or already mailed). Right-click: mail it (the pieces are attached, the
 crafter presses Send), mail it with the tip as COD, mark it done, queue it again, remove it.
+
+Glyphs by themselves (CraftOrderGlyphs.lua): Lazy Set Crafter refuses them, so they go into our own
+LibLazyCrafting queue. It is filled when an enchanting station opens and stopped when it closes: the
+library forgets it at a reload, takes the oldest request first and does not check skill, so a request
+that stays would hold up other addons' writ glyphs on a character that can't make it. Only the
+account that took the order makes its glyphs. order.made remembers a glyph that another character made.
 
 COD (CraftOrderCOD.lua): every mail asks for its pieces' share of the tip, the last mail for the rest. It goes by pieces,
 not by mails, because nobody knows how many mails an order takes when pieces are finished on

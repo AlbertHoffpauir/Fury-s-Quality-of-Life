@@ -2161,6 +2161,8 @@ SI_FURYSQUALITYOFLIFE_REMINDERS	Settings box name | ~24 chars | box holding the 
 SI_FURYSQUALITYOFLIFE_LOOT_GUIDE_2	Main window > Loot history page | wraps | what its switches do, how to move it
 SI_FURYSQUALITYOFLIFE_CRAFT_TAB_ORDERS	Crafting order window, second tab | ~34 chars | <<1>> = how many are open
 SI_FURYSQUALITYOFLIFE_CRAFT_COL_FOR	Crafting order window, column heads (CRAFT_COL_*) | ~12 chars | whom the order is for
+SI_FURYSQUALITYOFLIFE_CRAFT_GLYPHS_ADDED	chat line | no limit | <<1>> = @name of the buyer, <<2>> = how many glyphs
+SI_FURYSQUALITYOFLIFE_CRAFT_GLYPHS_CANT	chat line | no limit | <<1>> = @name of the buyer, <<2>> = how many glyphs
 SI_FURYSQUALITYOFLIFE_CRAFT_READY	Crafting order window, Status column (READY, PART_SENT, MAKING, DONE) | ~16 chars
 SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_IN_THIS	Mail body, first line (goes to another player) | followed by a numbered list of items
 SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_TIP_PART	Mail body (goes to another player) | ~60 chars | <<1>> = gold this mail asks as COD, <<2>> = the whole tip

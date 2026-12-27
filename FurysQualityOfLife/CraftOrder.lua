@@ -4,7 +4,7 @@
 
 local QOL = FurysQualityOfLife
 
-local CraftCOD = QOL.CraftCOD
+local CraftCOD, Glyphs = QOL.CraftCOD, QOL.CraftGlyphs
 local NAME = QOL.name .. "CraftOrder"
 local SCENE = "FurysQualityOfLifeCraftOrder"
 local W, H = 760, 740
@@ -41,29 +41,8 @@ local function Split(text, sep)
     return out
 end
 
--- The three glyph runes for an enchant id at this level and quality (nil when there is none).
-local function Runes(enchantId, isCP, level, quality)
-    if not enchantId or enchantId == 0 then return nil end
-    local essences, potencies, aspects = LibLazyCrafting.getGlyphInfo()
-    local parity, essence
-    for _, row in ipairs(essences) do
-        if row[1] == enchantId then parity, essence = -1, row[9] end
-        if row[2] == enchantId then parity, essence = 1, row[9] end
-    end
-    if not essence then return nil end
-    local glyphLevel = LibLazyCrafting.closestGlyphLevel(isCP, level)
-    local potency
-    for _, row in ipairs(potencies) do
-        if row[1] == parity and ((isCP and row.cp == glyphLevel) or (not isCP and row.lvl == glyphLevel)) then
-            potency = row[2]
-        end
-    end
-    if not potency then return nil end
-    return potency, essence, aspects[quality]
-end
-
 local function MakeLink(station, pattern, isCP, level, style, trait, set, quality, enchant)
-    local potency, essence, aspect = Runes(enchant, isCP, level, quality)
+    local potency, essence, aspect = Glyphs.Runes(enchant, isCP, level, quality)
     return LibLazyCrafting.getItemLinkFromParticulars(pattern, isCP, level, style, trait + 1,
         station, set, quality, potency, essence, aspect)
 end
@@ -80,6 +59,10 @@ end
 
 local function ReadPiece(token, order)
     local f = Split(string.gsub(token, "%s", ""), ",")
+    if f[1] == "g" and LevelOK(order) then
+        local glyph = Glyphs.Read(f, order)
+        if glyph then return glyph end
+    end
     local kind, slot = string.match(f[1] or "", "^(%a)(%d)$")
     slot = tonumber(slot)
     local n = {}
@@ -176,7 +159,7 @@ local function Line(piece)
     if trait ~= ITEM_TRAIT_TYPE_NONE then bits[#bits + 1] = GetString("SI_ITEMTRAITTYPE", trait) end
     local _, enchantHeader = GetItemLinkEnchantInfo(link)
     if enchantHeader and enchantHeader ~= "" then bits[#bits + 1] = enchantHeader end
-    if GetItemLinkFilterTypeInfo(link) ~= ITEMFILTERTYPE_JEWELRY then
+    if GetItemLinkFilterTypeInfo(link) ~= ITEMFILTERTYPE_JEWELRY and not Glyphs.Is(link) then
         local style = GetItemLinkItemStyle(link)
         bits[#bits + 1] = style == 0 and GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ANY_STYLE) or GetItemStyleName(style)
     end
@@ -210,15 +193,23 @@ end
 
 -- Accepted orders: the saved list
 --   sv.craftOrders = { { name, level, tip, time, links = { ... }, sent = { [n] = true }, mails, cod, done } }
---   cod = the part of the tip already asked as COD, nil until a COD mail went out
+--   cod = the part of the tip already asked as COD; for glyphs see CraftOrderGlyphs.lua
 local function Orders()
     local sv = QOL.SV()
     if not sv.craftOrders then sv.craftOrders = {} end
     return sv.craftOrders
 end
 
-local function Queue(links)
-    for _, link in ipairs(links) do DolgubonSetCrafter.addByItemLinkToQueue(link) end
+local function Queue(order)
+    local gear = 0
+    for _, link in ipairs(order.links) do
+        if not Glyphs.Is(link) then
+            DolgubonSetCrafter.addByItemLinkToQueue(link)
+            gear = gear + 1
+        end
+    end
+    if gear > 0 then QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ADDED), gear, order.name)) end
+    Glyphs.Queue(order)
 end
 
 local function SentCount(order)
@@ -230,6 +221,7 @@ end
 -- Is the finished item `have` the piece `want` of an order? The item id holds the set, the kind of
 -- piece and the trait. The style only counts when the order asked for one, the glyph when it has one.
 local function SamePiece(want, have)
+    if Glyphs.Is(want) then return Glyphs.Same(want, have) end
     if GetItemLinkItemId(want) ~= GetItemLinkItemId(have) then return false end
     if GetItemLinkFunctionalQuality(want) ~= GetItemLinkFunctionalQuality(have) then return false end
     if GetItemLinkRequiredLevel(want) ~= GetItemLinkRequiredLevel(have) then return false end
@@ -286,6 +278,8 @@ local function ShareOut(first)
     return shares
 end
 
+QOL.CraftShareOut = ShareOut
+
 local ShowOrders   -- draws the Accepted orders tab (below)
 
 local function OpenCount()
@@ -300,12 +294,12 @@ local function TabTexts()
     tab:SetWidth(tab:GetLabelControl():GetTextWidth() + 28)
 end
 
-local function Accept(links)
-    Queue(links)
+local function Accept(links, glyphs)
     local orders = Orders()
-    orders[#orders + 1] = { name = orderName, level = orderLevel, tip = orderTip, time = os.time(),
-        links = links, sent = {}, done = false }
-    QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ADDED), #links, orderName))
+    local order = { name = orderName, level = orderLevel, tip = orderTip, time = os.time(),
+        links = links, sent = {}, done = false, glyphs = next(glyphs) and glyphs, account = GetDisplayName() }
+    orders[#orders + 1] = order
+    Queue(order)
     -- empty the box so the same order can't go in twice by a second click
     win.box:SetText("")   -- OnTextChanged refreshes the list
     TabTexts()
@@ -313,9 +307,12 @@ end
 
 local function Add()
     if not Ready() then return end
-    local links = {}
+    local links, glyphs = {}, {}
     for _, piece in ipairs(pieces) do
-        if piece.link then links[#links + 1] = piece.link end
+        if piece.link then
+            links[#links + 1] = piece.link
+            glyphs[#links] = piece.runes
+        end
     end
     if #links == 0 then return end
     local same = table.concat(links)
@@ -323,11 +320,11 @@ local function Add()
         if not order.done and order.name == orderName and table.concat(order.links) == same then
             QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER),
                 zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_TWICE), orderName),
-                GetString(SI_FURYSQUALITYOFLIFE_CRAFT_TWICE_YES), function() Accept(links) end)
+                GetString(SI_FURYSQUALITYOFLIFE_CRAFT_TWICE_YES), function() Accept(links, glyphs) end)
             return
         end
     end
-    Accept(links)
+    Accept(links, glyphs)
 end
 
 -- Mailing an order
@@ -630,14 +627,12 @@ local function RowMenu(row)
                 return
             end
             order.done = false
+            Glyphs.Watch()
             ShowOrders()
         end)
     AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_SHOW_PIECES), function() Pick(order) end)
     if Ready() and not order.done then
-        AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_AGAIN), function()
-            Queue(order.links)
-            QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ADDED), #order.links, order.name))
-        end)
+        AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_AGAIN), function() Queue(order) end)
     end
     AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_REMOVE), function() Remove(order) end)
     ShowMenu(row.control)
@@ -932,4 +927,5 @@ end
 
 function QOL.InitCraftOrder()
     QOL.Theme.Slash(function() QOL.ToggleCraftOrder() end, "/fcraftorder")
+    Glyphs.Watch()
 end
