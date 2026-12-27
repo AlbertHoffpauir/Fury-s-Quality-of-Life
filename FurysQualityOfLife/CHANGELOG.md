@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.27.01
+- Fixed: with "Match the main chat" on, the extra chat windows and Loot history turned lighter while the main chat was idle. They stay as dark as the main chat now.
+
 ## 2026.12.26.07
 - Fixed: in the Group finder window, "Blink last boss groups" and "Also alert me on any last boss group" never found a group. The word filter that hides groups had the same fault and hid nothing.
 
