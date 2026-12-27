@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.26.07
+- Fixed: in the Group finder window, "Blink last boss groups" and "Also alert me on any last boss group" never found a group. The word filter that hides groups had the same fault and hid nothing.
+
 ## 2026.12.26.06
 - The addon checker has a new name: Fury's QoL Addon Toolset. Its window, the game's addon list, the settings box, the side panel, the key bindings, chat lines and the Windows helper (1.2.3) all say so. /fchecker and everything it saved stay as they were.
 
