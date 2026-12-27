@@ -827,6 +827,13 @@ local function SetCopyMode(on)
     end
 end
 
+-- The other Fury addons' icons in the title bar, like every Fury window: only as many as leave room for the version
+-- when the window is at its smallest.
+local function AddIcons(top, close)
+    local version = top.furyTitle.versionLabel:GetTextWidth()
+    QOL.Theme.TitleIcons(top, close, nil, top:GetWidth() - MIN_W + version)
+end
+
 local function Make()
     if win then return end
     local T = QOL.Theme
@@ -861,10 +868,7 @@ local function Make()
     T.Window(top)
     T.SetTitle(top, GetString(SI_FURYSQUALITYOFLIFE_RUN_SUMMARY_TITLE), QOL.version)
     T.NotMain(top)   -- a side window, not a main window (One window at a time)
-    -- the other Fury addons' icons in the title bar, like every Fury window: only as many as leave room for the
-    -- version when the window is at its smallest
-    local version = top.furyTitle.versionLabel:GetTextWidth()
-    T.TitleIcons(top, close, nil, top:GetWidth() - MIN_W + version)
+    AddIcons(top, close)
 
     win.drop = T.DropDown(NAME .. "Run", top)
     win.drop:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 62)

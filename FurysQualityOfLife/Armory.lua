@@ -971,6 +971,19 @@ local function Tell(id, ...)
     QOL.Msg(select("#", ...) > 0 and string.format(GetString(id), ...) or GetString(id), "armory", "minor")
 end
 
+local function Refused(what)
+    QOL.Msg(what and string.format(GetString(SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_THE_GAME_REFUSED_WHAT), what)
+        or GetString(SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_THE_GAME_REFUSED_A), "armory", "imp")
+end
+
+local function LookDone(count)
+    if count == 1 then
+        Tell(SI_FURYSQUALITYOFLIFE_PUT_BACK_1_COLLECTIBLE_FOR_THIS_BUILD)
+    elseif count > 1 then
+        Tell(SI_FURYSQUALITYOFLIFE_PUT_BACK_N_COLLECTIBLES_FOR_THIS_BUILD, count)
+    end
+end
+
 local queue = LibFury.Look.Queue(EVENT_NAME, {
     OffStyle = function(name) return string.format(GetString(SI_FURYSQUALITYOFLIFE_TAKING_OFF_THE_SKILL_STYLE_NAME), name) end,
     OffPet = function(name) return string.format(GetString(SI_FURYSQUALITYOFLIFE_PUTTING_AWAY_YOUR_PET_NAME), name) end,
@@ -978,22 +991,13 @@ local queue = LibFury.Look.Queue(EVENT_NAME, {
     Style = function(id) return string.format(GetString(SI_FURYSQUALITYOFLIFE_NAME_SKILL_STYLE), CollectibleWords(id)) end,
     Item = CollectibleWords,
 }, {
-    Refused = function(what)
-        QOL.Msg(what and string.format(GetString(SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_THE_GAME_REFUSED_WHAT), what)
-            or GetString(SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_THE_GAME_REFUSED_A), "armory", "imp")
-    end,
+    Refused = Refused,
     -- can't be used here: next zone
     Blocked = function(step) if not step.style then pending[step.type] = step.id end end,
     -- the game would refuse it ("You can't use this collectible."): skipped, and chat says which
     CantUse = function(id) Tell(SI_FURYSQUALITYOFLIFE_SKIPPED_FOR_THIS_BUILD_THE_GAME, CollectibleWords(id)) end,
     RandomBlocked = function(name) Tell(SI_FURYSQUALITYOFLIFE_SKIPPED_THE_MOUNT_SETTING_FOR_THIS, name) end,
-    Done = function(count)
-        if count == 1 then
-            Tell(SI_FURYSQUALITYOFLIFE_PUT_BACK_1_COLLECTIBLE_FOR_THIS_BUILD)
-        elseif count > 1 then
-            Tell(SI_FURYSQUALITYOFLIFE_PUT_BACK_N_COLLECTIBLES_FOR_THIS_BUILD, count)
-        end
-    end,
+    Done = LookDone,
 })
 
 local function OnRestored(_, result, buildIndex)

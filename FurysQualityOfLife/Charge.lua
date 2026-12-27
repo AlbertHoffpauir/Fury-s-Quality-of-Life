@@ -106,11 +106,13 @@ local function WarnOut(lowest)
     QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_A_WEAPON_IS_DOWN_TO_NO_FILLED_SOUL_GEMS), tostring(lowest)), "charge", "imp")
 end
 
--- Says which of the weapons a gem was used on have more charge now. done = list of { slot, before, crown }.
+local function WornId(slot) return Id64ToString(GetItemUniqueId(BAG_WORN, slot)) end
+
+-- Says which of the weapons a gem was used on have more charge now. done = list of { slot, uid, before, crown }.
 local function SayCharged(done)
     local charged, usedCrown = 0, 0
     for _, weapon in ipairs(done) do
-        if (GetChargeInfoForItem(BAG_WORN, weapon.slot)) > weapon.before then
+        if WornId(weapon.slot) == weapon.uid and (GetChargeInfoForItem(BAG_WORN, weapon.slot)) > weapon.before then
             charged = charged + 1
             if weapon.crown then usedCrown = usedCrown + 1 end
         end
@@ -149,7 +151,8 @@ local function Run()
     for _, slot in ipairs(weapons) do
         local gem = PickGem(crown, plain, slot)
         if not gem then break end
-        done[#done + 1] = { slot = slot, before = (GetChargeInfoForItem(BAG_WORN, slot)), crown = gem.crown }
+        local before = GetChargeInfoForItem(BAG_WORN, slot)
+        done[#done + 1] = { slot = slot, uid = WornId(slot), before = before, crown = gem.crown }
         ChargeItemWithSoulGem(BAG_WORN, slot, BAG_BACKPACK, gem.slot)
         gem.count = gem.count - 1
     end
