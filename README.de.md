@@ -4,6 +4,8 @@
 
 [English](README.md) | **Deutsch** | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
 
+**Website:** Anleitungen, Videos und Neuigkeiten. [toolset.furyous.me](https://toolset.furyous.me/addons/qol.html) (Englisch)
+
 *Maschinelle Übersetzung des englischen README. Bei Abweichungen gilt das englische Original. Das Addon zeigt seine Texte in der Sprache deines Spielclients.*
 
 *Dies ist die vollständige Anleitung. Die [ESOUI-Seite](https://www.esoui.com/downloads/info5115.html) hat die Kurzfassung. Lade es dort oder in Minion herunter.*
