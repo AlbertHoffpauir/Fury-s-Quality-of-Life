@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.27.06
+- Leads window: the headings of the number columns (such as Lore left) show whole in every language.
+
 ## 2026.12.27.05
 - **Restart the game once after this update** (a reload of the UI is not enough): the addon has new files, and the game only finds new files at a start.
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
