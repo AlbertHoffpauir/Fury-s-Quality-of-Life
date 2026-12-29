@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.29.01
+- **Restart the game once after this update** (a reload of the UI is not enough): the addon has one new picture.
+- Side panel: the Housefly button has its own picture now, a white house with wings, violet while you fly. The old one was too dark to see.
+
 ## 2026.12.28.01
 - Size: the settings are now also sorted into the six kinds at login, so both the window and the game's page read one list.
 - **Restart the game once after this update** (a reload of the UI is not enough): the addon has one new file. Needs LibFury 2026.12.28.31 or newer.
