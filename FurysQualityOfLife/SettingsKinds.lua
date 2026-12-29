@@ -11,10 +11,9 @@ local COLUMNS = { button = SI_LIBFURY_KIND_BUTTON, auto = SI_LIBFURY_KIND_AUTO, 
     sound = SI_LIBFURY_W_SOUND, chat = SI_LIBFURY_KIND_CHAT, skip = SI_LIBFURY_KIND_SKIP, show = SI_LIBFURY_KIND_SHOW,
     hide = SI_LIBFURY_KIND_HIDE, on = SI_CHECK_BUTTON_ON }
 
--- A row: the box it comes from (the key in QOL.SettingsBoxes), then column = the saved field of the switch behind
--- that small button. chat = true: the box's Chat lines list. own: more fields that belong to this row. A box
--- with several rows is split where a row's switch stands; main = true marks the row that gets what is left over
--- (the first one otherwise). prefix = true puts the box's name before the row's; box = true keeps the box's name.
+-- A row: its box (the key in QOL.SettingsBoxes), then column = the saved field of the switch behind that button.
+-- chat = true: the box's Chat lines list. own: more fields of this row. A box with several rows is split where a
+-- row's switch stands; main: gets what is left over. prefix: box name before the row's. box: the box's name.
 local KINDS = {
     { title = SI_FURYSQUALITYOFLIFE_KIND_DO, text = SI_FURYSQUALITYOFLIFE_KIND_DO_TEXT, columns = { "button", "auto" },
         rows = {
