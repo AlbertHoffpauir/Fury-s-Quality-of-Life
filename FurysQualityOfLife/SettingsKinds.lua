@@ -75,7 +75,7 @@ local KINDS = {
         } },
     { title = SI_FURYSQUALITYOFLIFE_KIND_HOUSE, text = SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT, columns = { "on" },
         rows = {
-            { "AddonChecker" }, { "GameSettings" }, { "HouseEditor", on = "houseEditor" }, { "Housefly" },
+            { "GameSettings" }, { "HouseEditor", on = "houseEditor" }, { "Housefly" },
             { "HouseLights" },
         } },
 }

@@ -1,1 +1,0 @@
-ManifestBad.more = true

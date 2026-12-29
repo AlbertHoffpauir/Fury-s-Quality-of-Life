@@ -1,3 +1,0 @@
-MissingLibrary = {}
-NotHereDo()
-GetUnitHealthPercent("player")

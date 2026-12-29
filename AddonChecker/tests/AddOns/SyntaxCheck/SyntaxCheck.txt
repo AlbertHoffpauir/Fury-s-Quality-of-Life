@@ -1,8 +1,0 @@
-## Title: Syntax tests
-## APIVersion: 101051
-## AddOnVersion: 1
-
-SyntaxCheck.lua
-Broken.lua
-Bom.lua
-Tricky.lua

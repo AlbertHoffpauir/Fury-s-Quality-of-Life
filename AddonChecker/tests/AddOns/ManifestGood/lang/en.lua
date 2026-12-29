@@ -1,1 +1,0 @@
-ManifestGood.texts = { HELLO = "Hello" }

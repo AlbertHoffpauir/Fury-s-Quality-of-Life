@@ -19,7 +19,7 @@ local BOXES = {
     "Wayshrine", "AutoConfirm", "SneakLoot", "AutoInvite", "Leads", "SurveyMaps", "ChatWindows", "LootHistory",
     "GroupFinder", "CloseBooks", "Containers", "CraftOrder", "GearSets", "DestroyWrits", "HouseEditor",
     "HouseLights", "Housefly", "Rapport", "SkipDialog", "TomeChallenges", "GearCheck", "QuestTracker",
-    "QuickslotPicker", "AddonChecker",
+    "QuickslotPicker",
 }
 
 -- The "Jump to" row at the top of this page: one link per kind of help. A click scrolls the page so that

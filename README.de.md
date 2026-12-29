@@ -602,24 +602,11 @@ Ein Druck schaltet jedes Licht und jedes andere Einrichtungsstück mit An/Aus im
 
 Ein paar der eigenen Einstellungen des Spiels, die seine Menüs nicht zeigen: die Bildratenbegrenzung (wirkt voll nach dem Ausloggen zur Charakterauswahl), das Überspringen der Logos beim Start, Detail-Texturkarten und die Spielsprache (fragt zuerst, dann wird die Oberfläche neu geladen). Sie werden vom Spiel für jeden Charakter gespeichert und bleiben, wie du sie gesetzt hast, auch ohne dieses Addon. Nichts ändert sich, bis du es änderst.  
 
-## Addon-Checker
+## Addon-Checker (umgezogen)
 
-*Für Addon-Autoren. Ein zweites Addon im selben Download: Fury's QoL Addon Toolset. Nichts darin läuft, bis du es einschaltest.*  
-Er liest die Dateien eines Addons und listet auf, was zu beheben ist, mit Datei, Zeile und Grund, in drei Stufen: **Muss behoben**, **Sollte behoben** und **Aufräumen**. Im Spiel kann er auch die Fehler fangen, die Addons werfen, aufnehmen, welches Addon die Zeit verbraucht, die Ladezeit jedes Addons messen und Hänger notieren. Er ist für Addon-Autoren, auch für die, die ihren Code mit einem KI-Assistenten schreiben. Gib `/fchecker` ein, um ihn zu öffnen. Er öffnet sich auch über seine Box in den Einstellungen (Welt und Spiel > Fury's QoL Addon Toolset) und, solange er an ist, über die Seitenleiste.  
+Der Addon-Checker gehört nicht mehr zu Quality of Life. Er ist jetzt ein eigenes Addon, **Fury's Addon Test Bench**: Suche in Minion nach Fury's Addon Test Bench oder hole es von [ESOUI](https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html). Beim ersten Einloggen damit übernimmt es deine Einstellungen und Aufzeichnungen. `/fchecker` öffnet es weiterhin, `/fbench` ebenso.
 
-- **Übersicht:** die Seite, mit der sich das Fenster beim ersten Mal öffnet. Sie listet jede Ansicht mit dem auf, was sie tut, und ein Klick öffnet die Ansicht. Danach öffnet sich das Fenster mit der zuletzt benutzten Ansicht; das Auswahlmenü **Ansicht** wechselt zwischen ihnen.
-- **Der Windows-Helfer:** Das Spiel kann selbst keine Dateien lesen, darum liest sie ein kleiner Windows-Helfer. Wähle deinen AddOns-Ordner, hake die zu prüfenden Addons an und drücke **Check**. Er liest nur Dateien und schreibt eine Ergebnisdatei in den Ordner des Addon-Checkers. Wie du ihn bekommst, seine Regeln und deine eigene Regeldatei: [AddonChecker/README.md](AddonChecker/README.md) (auf Englisch).
-- **Code-Prüfung:** Drücke **Neue Ergebnisse lesen**: Die Oberfläche lädt neu, und die Liste zeigt jeden Befund, zuerst Muss behoben. Klicke auf eine Zeile, um die Codezeile zu sehen, warum sie zählt und wie du sie behebst. Filtere nach Addon, Stufe und Regel, oder suche. **Korrekturliste kopieren** gibt die gezeigten Zeilen als Text auf Englisch, für dich oder einen KI-Assistenten, gefolgt von dem, was im Spiel für dieselben Addons zu sehen war.
-- **Was gemessen wird:** die Schalter für das, was nur das Spiel beim Spielen sieht. Was an ist, schaltet sich nach 7 Tagen von selbst wieder aus (oder nach 1 Tag, 30 Tagen, nie), und ein kleines Pop-up beim Einloggen sagt, was noch läuft. **Einrichten für** schaltet die passenden für eine **Release-Prüfung**, das **Optimieren** oder eine **Fehlersuche** ein.
-- **Fehler:** jeder Fehler, den ein Addon wirft, mit dem Addon und der Zeile, aus der er kommt, gespeichert, bis du sie leerst. **Fehler kopieren** gibt sie als Text, ohne Account- und Charakternamen.
-- **Leistung:** Drücke **Aufnehmen** und spiel wie gewohnt. Sie zeigt, welches Addon und welche Funktion die Zeit verbraucht hat. Während der Aufnahme läuft das Spiel mit etwa halber Geschwindigkeit. **Neuladen aufnehmen** lädt zuerst die Oberfläche neu, misst die Ladezeit jedes Addons und nimmt auf, sobald du wieder in der Welt bist. Bei einer langsamen Funktion steht, was die Code-Prüfung in ihren Zeilen gefunden hat.
-- **Ladezeiten:** wie lange jedes Addon zum Laden braucht, gemessen beim nächsten Neuladen oder Login. Danach schaltet sich diese Messung selbst aus.
-- **Hänger und Abstürze:** **Hänger** notiert jedes Mal, wenn das Spiel eine Sekunde oder länger hängt, und Verbindungsaussetzer im Kampf. **Sitzungsprotokoll** schreibt eine Zeile pro Minute und das, was zuletzt passiert ist, damit du nach einem Absturz siehst, was zuletzt geschah und ob es ein Absturz, eine Zeitüberschreitung oder ein Rauswurf war.
-- **Befehle:** `/fchecker` öffnet oder schließt das Fenster, `/fchecker start` seine Anleitung **Hier starten**, `/fchecker record` nimmt jetzt auf (mit einer Zahl von Sekunden, wenn du willst), `/fchecker stop` beendet die Aufnahme vorzeitig, `/fchecker reload` macht Neuladen aufnehmen, und `/fchecker off` schaltet alles auf einmal aus. `/furychecker` macht dasselbe.
-- **Tasten:** Drücke Esc, klicke auf **Steuerung**, dann auf **Fury's Addons**. Unter **Fury's QoL Addon Toolset** gibt es Tasten, um das Fenster zu öffnen oder zu schließen und um aufzunehmen oder die Aufnahme zu beenden. Sie starten unbelegt.
-- **Was er kostet:** Mit allen Schaltern aus arbeitet er beim Spielen nicht, und er legt keine Fenster an, bevor du eines öffnest. Schalte Fury's QoL Addon Toolset in der Liste der Erweiterungen aus, wenn du fertig bist; Quality of Life funktioniert ohne ihn.
-- **Was er nicht sieht:** Er liest Code, er führt ihn nicht aus. Eine saubere Liste verspricht nicht, dass ein Addon funktioniert oder eine Prüfung besteht: Probiere es im Spiel aus.
-- Leistung und Ladezeiten waren Fury's Performance Toolset, Hänger und Sitzungsprotokoll waren Fury's Crash Recorder. Beide sind jetzt Teil des Addon-Checkers, du kannst sie also entfernen. Was sie gespeichert haben, wird nicht übernommen.
+Der Ordner `FurysQualityOfLifeChecker` bleibt in diesem Download, aber nichts darin läuft. Er bewahrt nur auf, was der Checker gespeichert hat, damit das neue Addon es übernehmen kann. Danach kannst du ihn in der Addon-Liste des Spiels ausschalten.
 
 ## Einstellungen, Befehle und Tasten
 
@@ -650,7 +637,6 @@ Er liest die Dateien eines Addons und listet auf, was zu beheben ist, mit Datei,
 - `/fqol armorycheck` sagt, warum jede Arsenal-Zusammenstellung zu dem passt, was du trägst, oder nicht
 - `/fqol help` listet die Befehle auf
 - `/furyqol` macht dasselbe, falls ein anderes Addon /fqol nutzt
-- `/fchecker` der Addon-Checker, für Addon-Autoren (seine Befehle stehen oben unter Addon-Checker)
 
 ## Fragen
 
@@ -700,8 +686,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 | --- | --- |
 | `FurysQualityOfLife/` | Das Addon, genau so, wie es im Ordner AddOns installiert wird. |
 | `downloads/` | Eine fertige Zip-Datei für jede Version. |
-| `FurysQualityOfLifeChecker/` | Der Addon-Checker im Spiel (Fury's QoL Addon Toolset), installiert neben Quality of Life im Ordner AddOns. |
-| `AddonChecker/` | Der Windows-Helfer des Addon-Checkers. Seine Zip-Datei liegt in `downloads/`. |
+| `FurysQualityOfLifeChecker/` | Der Rest des Addon-Checkers, der zu Fury's Addon Test Bench umgezogen ist: kein Code, er bewahrt nur auf, was der Checker gespeichert hat. |
 
 ## Lizenz
 

@@ -1,7 +1,0 @@
-## Title: Language tests
-## APIVersion: 101051
-## AddOnVersion: 1
-
-lang/$(language).lua
-LangCheck.lua
-LangCheck.xml
