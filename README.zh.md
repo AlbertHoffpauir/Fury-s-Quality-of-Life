@@ -12,7 +12,7 @@
 
 ## 下载
 
-从 [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLife.html) 或 Minion 获取：搜索 "Fury's Quality of Life"。同样的文件也在这里的 [`FurysQualityOfLife/`](FurysQualityOfLife/) 中，以及 [FurysQualityOfLife-2026.12.18.09.zip](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/raw/main/downloads/FurysQualityOfLife-2026.12.18.09.zip)。
+从 [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLife.html) 或 Minion 获取：搜索 "Fury's Quality of Life"。同样的文件也在这里的 [`FurysQualityOfLife/`](FurysQualityOfLife/) 中，以及 [FurysQualityOfLife-2026.12.27.01.zip](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/raw/main/downloads/FurysQualityOfLife-2026.12.27.01.zip)。
 
 
 

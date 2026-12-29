@@ -12,7 +12,7 @@
 
 ## Downloads
 
-Hol es dir auf [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLife.html) oder in Minion: Suche nach "Fury's Quality of Life". Dieselben Dateien liegen hier in [`FurysQualityOfLife/`](FurysQualityOfLife/) und als [FurysQualityOfLife-2026.12.18.09.zip](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/raw/main/downloads/FurysQualityOfLife-2026.12.18.09.zip).
+Hol es dir auf [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLife.html) oder in Minion: Suche nach "Fury's Quality of Life". Dieselben Dateien liegen hier in [`FurysQualityOfLife/`](FurysQualityOfLife/) und als [FurysQualityOfLife-2026.12.27.01.zip](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/raw/main/downloads/FurysQualityOfLife-2026.12.27.01.zip).
 
 
 
