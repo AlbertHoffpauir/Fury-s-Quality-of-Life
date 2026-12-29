@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.29.04
+- The Overview page's "How it works" describes the settings window as it is now: groups on the left with a count, one row per feature, Only what is on. It still described the old list. A reload of the UI is enough.
+
 ## 2026.12.29.03
 - **The addon checker (Fury's QoL Addon Toolset) moved out of Quality of Life.** It is an addon of its own now, Fury's Addon Test Bench: in Minion, search for Fury's Addon Test Bench. The first time you log in with it, it takes over your settings and recordings, and /fchecker opens it as before.
 - The folder FurysQualityOfLifeChecker stays in this download with nothing in it that runs, only so that what you saved can move. Its box in the settings and its side panel button are gone.
