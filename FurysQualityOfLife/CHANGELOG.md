@@ -5,6 +5,7 @@
 - Settings made easy to use. The main window (/fqol) now sorts every feature by **what it does for you**, in six kinds: **Do it for me**, **Tell me**, **Don't ask me**, **Show me**, **Tidy the game's own screens**, **House and game**. Each feature is one short row, and the choices that repeat are **small buttons at the end of the row**: Button and By itself, Alert, Sound and Chat, Skip it, Show and Hide the game's, On. Click a row and the rest of its settings are on the card on the right. **Only what is on** shows just what you use, and the search box finds a row by any word on its card.
 - The game's settings page (Settings > Addons > Fury's Quality of Life) starts with one **big button** that opens that window. Every setting is still on the page, now under the same six kinds, one box per row.
 - No setting was added, removed or changed, and nothing you set is touched: the same 249 settings are only sorted another way.
+- Size: the settings are now also sorted into the six kinds at login, so both the window and the game's page read one list.
 
 ## 2026.12.27.06
 - Leads window: the headings of the number columns (such as Lore left) show whole in every language.
