@@ -1292,7 +1292,9 @@ The key is what is saved (sv.keepTraits[key] = true), so it never depends on the
 One file per group of the settings page: `SettingsCombat.lua`, `SettingsGear.lua`, `SettingsGroups.lua`,
 `SettingsPopups.lua`, `SettingsUpkeep.lua`, `SettingsWorld.lua`. Each has one function per box,
 `B.<Box>()`, that returns the box. `SettingsParts.lua` has the short makers they use (a switch, a
-note, a sound list). `Settings.lua` loads last and puts the page together.
+note, a sound list). `SettingsKinds.lua` sorts every box into the six kinds of help: one row per feature, with
+the saved field behind each small button named in its KINDS table (a box that is in no row lands in the last kind,
+whole). `Settings.lua` loads last and puts the page and the window together from those kinds.
 
 A new box: add its function to the file of its group, and its name to `QOL.GROUPS` and to the box
 list in `Settings.lua`. The order of that box list matters: the Start here guide reads it.
