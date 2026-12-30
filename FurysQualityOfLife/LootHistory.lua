@@ -374,6 +374,34 @@ function QOL.ResetLootHistSpot()
     if win then Place() end
 end
 
+-- Where the chat windows and Loot History sit, for the profiles of Fury's Account Sync.
+local function CopySpot(spot, name)
+    return { name = name, x = spot.x, y = spot.y, w = spot.w, h = spot.h }
+end
+
+function QOL.WindowSpots()
+    local spots = {}
+    for slot, spot in pairs(S.chatWindows and S.chatWinSpots or {}) do
+        local tabName = S.chatWinTabs[slot]
+        if tabName ~= "" then spots["chat" .. slot] = CopySpot(spot, tabName) end
+    end
+    if S.lootHist then spots.loot = CopySpot(Spot(), GetString(SI_FURYSQUALITYOFLIFE_LOOT_HISTORY)) end
+    return spots
+end
+
+-- Moves them at once. A window that isn't named in spots stays where it is.
+function QOL.MoveWindows(spots)
+    local now = {}
+    for slot, spot in pairs(S.chatWinSpots or {}) do now["chat" .. slot] = spot end
+    now.loot = S.lootHistSpot
+    for id, to in pairs(spots) do
+        local spot = now[id]
+        if spot then spot.x, spot.y, spot.w, spot.h = to.x, to.y, to.w, to.h end
+    end
+    QOL.PlaceChatWindows()
+    if win then Place() end
+end
+
 -- The game's own loot list (Settings > Gameplay > Items > Loot History).
 function QOL.GameLootListHidden()
     return tonumber(GetSetting(SETTING_TYPE_LOOT, LOOT_SETTING_LOOT_HISTORY)) == 0

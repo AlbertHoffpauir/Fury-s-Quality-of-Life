@@ -582,11 +582,15 @@ function QOL.SetChatWinHours(value)
     QOL.RefreshChatWindows()
 end
 
-function QOL.ResetChatWindowSpots()
-    S.chatWinSpots = {}
+function QOL.PlaceChatWindows()
     for slot = 1, SLOTS do
         if wins[slot] then Place(slot) end
     end
+end
+
+function QOL.ResetChatWindowSpots()
+    S.chatWinSpots = {}
+    QOL.PlaceChatWindows()
 end
 
 function QOL.InitChatWindows()

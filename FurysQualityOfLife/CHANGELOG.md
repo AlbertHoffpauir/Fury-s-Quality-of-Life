@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.30.02
+- The settings profiles of Fury's Account Sync can now keep the spots of the chat windows and Fury's Loot History, and move them when you switch. Needs Fury's Account Sync 2026.12.30.01. A reload of the UI is enough.
+
 ## 2026.12.30.01
 - Tidied the code of the settings and the House editor. Nothing you see or use changed. A reload of the UI is enough.
 

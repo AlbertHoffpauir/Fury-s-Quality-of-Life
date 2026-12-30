@@ -1086,6 +1086,9 @@ switched from our box so it stays in one place. Its "Match the main chat" uses t
 Off means off: nothing is made or registered until the switch is first turned on.
 ```
 
+QOL.WindowSpots() lists the chat windows and Loot History that are on (name, place, size), and
+QOL.MoveWindows(spots) moves them at once. Fury's Account Sync calls both for its settings profiles.
+
 ## MoveMode.lua
 
 Above `local QOL = FurysQualityOfLife`:
