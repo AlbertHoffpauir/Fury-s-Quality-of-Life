@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.30.01
+- Tidied the code of the settings and the House editor. Nothing you see or use changed. A reload of the UI is enough.
+
 ## 2026.12.29.04
 - The Overview page's "How it works" describes the settings window as it is now: groups on the left with a count, one row per feature, Only what is on. It still described the old list. A reload of the UI is enough.
 

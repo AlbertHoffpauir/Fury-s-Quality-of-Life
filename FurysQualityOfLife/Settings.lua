@@ -4,7 +4,7 @@
 -- both always hold the same settings.
 
 local QOL = FurysQualityOfLife
-local G = GetString
+local Text = GetString
 
 local PANEL = "FurysQualityOfLife_Settings"
 local CHAT_WINDOWS = 3
@@ -49,12 +49,12 @@ local function JumpRow(control)
     local label = WINDOW_MANAGER:CreateControl(nil, control, CT_LABEL)
     label:SetFont(T.FONT_BODY)
     label:SetColor(T.SUB:UnpackRGBA())
-    label:SetText(G(SI_FURYSQUALITYOFLIFE_JUMP_TO))
+    label:SetText(Text(SI_FURYSQUALITYOFLIFE_JUMP_TO))
     label:SetAnchor(TOPLEFT, control, TOPLEFT, 0, 4)
     local x, y, gap = label:GetTextWidth() + 12, 4, 18
     for _, kind in ipairs(QOL.kinds) do
         local link = TextLink(control, kind.title,
-            zo_strformat(G(SI_FURYSQUALITYOFLIFE_SCROLLS_THIS_PAGE_TO_THE_GROUP), kind.title),
+            zo_strformat(Text(SI_FURYSQUALITYOFLIFE_SCROLLS_THIS_PAGE_TO_THE_GROUP), kind.title),
             function() ScrollTo(_G[kind.reference]) end)
         local w, h = link:GetDimensions()
         if x + w > width and x > 0 then x, y = 0, y + h + 4 end
@@ -67,8 +67,8 @@ local function BackToTopLinks()
     for _, kind in ipairs(QOL.kinds) do
         local header = _G[kind.reference]
         if header and not header.furyTop then
-            header.furyTop = TextLink(header, G(SI_FURYSQUALITYOFLIFE_BACK_TO_TOP),
-                G(SI_FURYSQUALITYOFLIFE_SCROLLS_THIS_PAGE_BACK_TO_THE),
+            header.furyTop = TextLink(header, Text(SI_FURYSQUALITYOFLIFE_BACK_TO_TOP),
+                Text(SI_FURYSQUALITYOFLIFE_SCROLLS_THIS_PAGE_BACK_TO_THE),
                 function() ZO_Scroll_ResetToTop(panel.container) end)
             header.furyTop:SetFont(QOL.Theme.FONT_SMALL)
             header.furyTop:SetDimensions(header.furyTop:GetLabelControl():GetTextDimensions())
@@ -136,11 +136,11 @@ local function TopOfPage()
     local P = QOL.SettingsParts
     return {
         QOL.Theme.DoorOption(function() QOL.settingsWindow:Show() end),
-        P.Note(G(SI_FURYSQUALITYOFLIFE_SMALL_COMFORTS_FOR_EVERYDAY_PLAY_FQOL_OPENS)),
-        P.Button(G(SI_LIBFURY_START_HERE), G(SI_FURYSQUALITYOFLIFE_A_SHORT_GUIDE_THROUGH_THE_FIRST), QOL.ShowWalkthrough),
-        P.HalfButton(G(SI_FURYSQUALITYOFLIFE_MOVE_MY_WINDOWS), G(SI_FURYSQUALITYOFLIFE_CLOSES_THE_SETTINGS_AND_SHOWS_EVERY),
+        P.Note(Text(SI_FURYSQUALITYOFLIFE_SMALL_COMFORTS_FOR_EVERYDAY_PLAY_FQOL_OPENS)),
+        P.Button(Text(SI_LIBFURY_START_HERE), Text(SI_FURYSQUALITYOFLIFE_A_SHORT_GUIDE_THROUGH_THE_FIRST), QOL.ShowWalkthrough),
+        P.HalfButton(Text(SI_FURYSQUALITYOFLIFE_MOVE_MY_WINDOWS), Text(SI_FURYSQUALITYOFLIFE_CLOSES_THE_SETTINGS_AND_SHOWS_EVERY),
             QOL.StartMoving),
-        P.HalfButton(G(SI_FURYSQUALITYOFLIFE_RESET_PLACES), G(SI_FURYSQUALITYOFLIFE_PUTS_EVERY_QUALITY_OF_LIFE_WINDOW),
+        P.HalfButton(Text(SI_FURYSQUALITYOFLIFE_RESET_PLACES), Text(SI_FURYSQUALITYOFLIFE_PUTS_EVERY_QUALITY_OF_LIFE_WINDOW),
             QOL.ResetPlaces),
         { type = "custom", width = "full", minHeight = 30, createFunc = JumpRow },
     }
@@ -182,9 +182,9 @@ local function MakeWindow(options)
         panel = panel, title = QOL.title, version = QOL.version,
         kinds = QOL.kinds, overview = overview,
         start = function() QOL.ShowWalkthrough() end,   -- Start here opens the walkthrough
-        startTip = G(SI_FURYSQUALITYOFLIFE_NEW_HERE_A_SHORT_GUIDE_THROUGH),
+        startTip = Text(SI_FURYSQUALITYOFLIFE_NEW_HERE_A_SHORT_GUIDE_THROUGH),
         gear = function() QOL.OpenSettings() end,
-        gearTip = G(SI_FURYSQUALITYOFLIFE_THE_SAME_SETTINGS_IN_THE_GAME),
+        gearTip = Text(SI_FURYSQUALITYOFLIFE_THE_SAME_SETTINGS_IN_THE_GAME),
     })
     -- Made ahead of time, hidden, once you stand idle after login (LibFury).
     QOL.settingsWindow:Prebuild()

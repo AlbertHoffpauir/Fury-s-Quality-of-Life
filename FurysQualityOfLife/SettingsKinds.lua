@@ -4,7 +4,7 @@
 -- The settings window and the game's settings page are both made from this list (LibFury, SettingsKinds.lua).
 
 local QOL = FurysQualityOfLife
-local G = GetString
+local Text = GetString
 
 -- What the small buttons say.
 local COLUMNS = { button = SI_LIBFURY_KIND_BUTTON, auto = SI_LIBFURY_KIND_AUTO, alert = SI_LIBFURY_KIND_ALERT,
@@ -112,10 +112,10 @@ end
 local function Give(row, option, claim, chatRow)
     local T = QOL.Theme
     if option.furyChatOn and chatRow then
-        chatRow.chips.chat = T.ToggleOf(option, G(COLUMNS.chat))
+        chatRow.chips.chat = T.ToggleOf(option, Text(COLUMNS.chat))
         row = chatRow
     elseif claim and claim.column then
-        row.chips[claim.column] = T.ToggleOf(option, G(COLUMNS[claim.column]))
+        row.chips[claim.column] = T.ToggleOf(option, Text(COLUMNS[claim.column]))
         if option.type == "checkbox" then return end   -- a switch is the small button itself
     end
     row.controls[#row.controls + 1] = option
@@ -173,8 +173,8 @@ local function NewKinds()
     local kinds, byBox = {}, {}
     for index, def in ipairs(KINDS) do
         local columns = {}
-        for i, key in ipairs(def.columns) do columns[i] = { key = key, title = G(COLUMNS[key]) } end
-        kinds[index] = { title = G(def.title), text = G(def.text), columns = columns, rows = {} }
+        for i, key in ipairs(def.columns) do columns[i] = { key = key, title = Text(COLUMNS[key]) } end
+        kinds[index] = { title = Text(def.title), text = Text(def.text), columns = columns, rows = {} }
         for _, spec in ipairs(def.rows) do
             local row = { spec = spec, kind = def, home = kinds[index], chips = {}, controls = {} }
             byBox[spec[1]] = byBox[spec[1]] or {}
