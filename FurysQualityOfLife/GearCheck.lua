@@ -295,11 +295,13 @@ function QOL.GearCheckOnJoin()
 end
 
 -- Link my gear: one worn piece of every set, both weapon bars, as links in the chat box on the channel you
--- are on. Addons can't send chat: you press Enter. A message holds about four links, so with more sets the
--- next press, within a minute, goes on with the rest. A link is never cut.
+-- are on. Addons can't send chat: you press Enter. A message holds about four links: once you send it, the
+-- rest is in the box for the next Enter, until every set is posted. A link is never cut.
 local CHAT_MAX = 350
-local GO_ON_S = 60
-local goOn = nil   -- { all, from, till }: the gear it was, the first link that did not fit, how long it counts
+local GO_ON_S = 60           -- a message you drop (Escape) ends it: after this long nothing comes anymore
+local REFILL_MS = 500        -- the chat box closes and the cursor goes away first
+local LINK_EVENT = QOL.name .. "LinkGear"
+local rest = nil             -- { links, needs, till }: links still to post, what the sent message must hold
 
 -- The set with the most pieces first; body before jewelry before weapons.
 local function OnePerSet()
@@ -326,32 +328,66 @@ local function OnePerSet()
     return links
 end
 
-function QOL.LinkGear()
-    local links = OnePerSet()
-    if #links == 0 then
-        QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_LINK_GEAR_NONE))
-        return
+local function StopLinking()
+    rest = nil
+    EVENT_MANAGER:UnregisterForEvent(LINK_EVENT, EVENT_CHAT_MESSAGE_CHANNEL)
+end
+
+local FillLinks
+
+-- Your message is out: the next links. While you type something else, they wait.
+local function GoOn(mine)
+    if rest ~= mine then return end
+    if GetFrameTimeSeconds() > mine.till then
+        StopLinking()
+    elseif CHAT_SYSTEM:IsTextEntryOpen() then
+        zo_callLater(function() GoOn(mine) end, REFILL_MS)
+    else
+        FillLinks(mine.links)
     end
-    local all, now = table.concat(links), GetFrameTimeSeconds()
-    local from = goOn and goOn.all == all and now < goOn.till and goOn.from or 1
-    goOn = nil
+end
+
+-- A whisper you sent carries the other player's name.
+local function OnChat(_, channel, _, text, _, fromDisplayName)
+    local mine = rest
+    if not mine or mine.sent then return end
+    if channel ~= CHAT_CHANNEL_WHISPER_SENT and fromDisplayName ~= GetDisplayName() then return end
+    if not string.find(text, mine.needs, 1, true) then return end
+    mine.sent = true
+    zo_callLater(function() GoOn(mine) end, REFILL_MS)
+end
+
+function FillLinks(links)
+    StopLinking()
     local typing = CHAT_SYSTEM:IsTextEntryOpen()
     local room = CHAT_MAX - (typing and #CHAT_SYSTEM.textEntry:GetText() or 0)
-    local fits = {}
-    for i = from, #links do
-        room = room - #links[i] - 1
-        if room < -1 then   -- the last link needs no space after it
-            goOn = { all = all, from = i, till = now + GO_ON_S }
-            break
+    local fits, left = {}, {}
+    for _, link in ipairs(links) do
+        room = room - #link - 1
+        if room < -1 or #left > 0 then   -- the last link needs no space after it
+            left[#left + 1] = link
+        else
+            fits[#fits + 1] = link
         end
-        fits[#fits + 1] = links[i]
+    end
+    if #left > 0 then
+        rest = { links = left, needs = #fits > 0 and "|H" or "", till = GetFrameTimeSeconds() + GO_ON_S }
+        EVENT_MANAGER:RegisterForEvent(LINK_EVENT, EVENT_CHAT_MESSAGE_CHANNEL, OnChat)
     end
     if typing then
         for _, link in ipairs(fits) do ZO_LinkHandler_InsertLink(link) end   -- keeps what you were typing
     else
         QOL.Theme.ChatThenGame(table.concat(fits, " "))
     end
-    if goOn then QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_LINK_GEAR_MORE)) end
+end
+
+function QOL.LinkGear()
+    local links = OnePerSet()
+    if #links == 0 then
+        QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_LINK_GEAR_NONE))
+    else
+        FillLinks(links)
+    end
 end
 
 function QOL.InitGearCheck()

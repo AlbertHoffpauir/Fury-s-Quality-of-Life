@@ -622,7 +622,7 @@ Der Ordner `FurysQualityOfLifeChecker` bleibt in diesem Download, aber nichts da
 - `/fqol select` Alles auswählen im geöffneten Verwerten-Bildschirm
 - `/fqol lock` und `/fqol unlock` sperren oder entsperren alles, was du trägst
 - `/fqol gearcheck` prüft deine Ausrüstung jetzt, egal wo du bist
-- `/flinkgear` setzt einen Link zu je einem getragenen Teil jedes Sets (beide Waffenleisten, auch Monsterset und mythischer Gegenstand) ins Chatfeld, im aktuellen Kanal; Eingabe sendet. Etwa vier Links passen in eine Nachricht; bei mehr Sets innerhalb einer Minute noch einmal für den Rest. Auch **Meine Ausrüstung verlinken** über den Knopf QoL-Funktionen der Seitenleiste und eine Taste unter Steuerung
+- `/flinkgear` setzt einen Link zu je einem getragenen Teil jedes Sets (beide Waffenleisten, auch Monsterset und mythischer Gegenstand) ins Chatfeld, im aktuellen Kanal; Eingabe sendet. Etwa vier Links passen in eine Nachricht; bei mehr Sets steht der Rest nach jeder Eingabe im Chatfeld: Drücke weiter Eingabe, bis alles gepostet ist. Auch **Meine Ausrüstung verlinken** über den Knopf QoL-Funktionen der Seitenleiste und eine Taste unter Steuerung
 - `/fqol log` schaltet das Kampfprotokoll ein oder aus
 - `/fqol bind` bindet deine nicht gesammelten Setteile (fragt zuerst)
 - `/fqol openall` und `/fqol fillet` öffnen jeden Behälter oder filetieren jeden Fisch in deinem Inventar

@@ -622,7 +622,7 @@ Le dossier `FurysQualityOfLifeChecker` reste dans ce téléchargement, mais rien
 - `/fqol select` Tout sélectionner sur l'écran de déconstruction ouvert
 - `/fqol lock` et `/fqol unlock` verrouiller ou déverrouiller tout ce que vous portez
 - `/fqol gearcheck` vérifier votre équipement maintenant, où que vous soyez
-- `/flinkgear` met dans la zone de discussion le lien d'une pièce portée de chaque ensemble (les deux barres d'armes, l'ensemble de monstre et l'objet mythique aussi), dans le canal actuel ; Entrée pour envoyer. Environ quatre liens tiennent dans un message ; avec plus d'ensembles, à nouveau dans la minute pour le reste. Aussi **Lier mon équipement** dans le panneau latéral, et une touche dans Commandes
+- `/flinkgear` met dans la zone de discussion le lien d'une pièce portée de chaque ensemble (les deux barres d'armes, l'ensemble de monstre et l'objet mythique aussi), dans le canal actuel ; Entrée pour envoyer. Environ quatre liens tiennent dans un message ; avec plus d'ensembles, le reste apparaît dans la zone de discussion après chaque Entrée : continuez d'appuyer sur Entrée jusqu'à ce que tout soit envoyé. Aussi **Lier mon équipement** dans le panneau latéral, et une touche dans Commandes
 - `/fqol log` activer ou désactiver le journal de combat
 - `/fqol bind` lier vos pièces d'ensemble non collectées (demande d'abord)
 - `/fqol openall` et `/fqol fillet` ouvrir chaque conteneur ou fileter chaque poisson de votre sac

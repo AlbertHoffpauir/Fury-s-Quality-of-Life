@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.05
+- Link my gear: with more sets than fit in one message, the rest is in the chat box by itself after you press Enter. Keep pressing Enter until every set is posted; Escape stops it. No second use needed anymore. A reload of the UI is enough.
+
 ## 2026.12.31.04
 - **Auto eat: a default food for each role.** Pick one for tank, healer and damage from a list of the food and drinks in your bag (Quality of Life settings > Food). With no food buff, it eats the one for your Group Finder role. A food you eat yourself still comes first in that role. Nothing changes until you pick one.
 - **Where to eat is check boxes now:** group dungeons, trials, arenas, the Endless Archive, battlegrounds and everywhere else. What you had picked is ticked for you.
