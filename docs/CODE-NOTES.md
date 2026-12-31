@@ -471,6 +471,8 @@ itself is noticed by a chat line that passed none of our functions (`reached`, O
 Size and fade: the game limits the chat's size (container.system.maxContainerWidth/Height); LiftLimit runs before its
 CalculateConstraints, and SavedSize puts back what the game saved (container.settings). ChatTextFade gives stay and fade
 seconds, 0 and 0 = never, for the main chat and ChatWindows.lua. FadeBack asks the game's FadeOut again with our delay.
+RestDark: after a login the main chat rested at alpha 0 while GetChatContainerColors said 0.84 (seen on a screenshot,
+.12), so the game's SetMinAlpha is called once with its own saved value; it repaints the background with alpha 1.
 
 `chatLines[account]`: a list of texts, oldest first, 14 days, 10,000 an account, 25,000 together (checked at login).
 

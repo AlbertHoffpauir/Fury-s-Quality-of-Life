@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.13
+- Fixed: with Chat times and copy on, the main chat rested with no background at all after a login. It now rests as dark as the game's own Minimum Transparency setting says.
+- A reload of the UI is enough.
+- Size: a few lines.
+
 ## 2026.12.31.12
 - Fixed: Chat times and copy stopped a second after login when another addon adds something to chat lines (Loot Log does): no times, no old lines, nothing saved. Now it steps aside only for an addon that writes the whole chat.
 - Fixed: with Chat times and copy on, the chat can be dragged as big as your screen. The game alone stops it at a small size.

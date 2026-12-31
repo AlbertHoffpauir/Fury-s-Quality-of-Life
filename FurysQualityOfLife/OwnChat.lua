@@ -456,13 +456,22 @@ function QOL.RefreshChatFade()
     if active then FadeText() end
 end
 
--- The background is not drawn at its resting darkness until it has faded once.
+-- At login the resting chat fades to nothing, whatever the game's Minimum Transparency says, until that is set again.
+-- Setting it paints the background anew, so the color an addon gave it goes back on.
+local function RestDark()
+    local _, _, _, rest = GetChatContainerColors(CHAT_SYSTEM.primaryContainer.id)
+    local r, g, b, a = QOL.MainChatColor()
+    CHAT_SYSTEM:SetMinAlpha(rest)
+    ZO_ChatWindow:GetNamedChild("Bg"):SetCenterColor(r, g, b, a)
+end
+
 local function ApplyLook()
     local main = CHAT_SYSTEM.primaryContainer   -- the only one the game keeps
     if not followed then SecurePostHook(main, "FadeOut", FadeBack) end
     followed = true
     SavedSize()
     FadeText()
+    RestDark()
     main:FadeIn()
     main:FadeOut()
 end

@@ -50,6 +50,8 @@ local function Unfaded(r, g, b, a)
     return r, g, b, zo_min(zo_roundToNearest(a / fade, 0.01), 1)
 end
 
+function QOL.MainChatColor() return Unfaded(MainBg():GetCenterColor()) end
+
 -- Art of another shape is copied as an even background without its edge: a backdrop tells its files and
 -- colors, but not how big its edge is.
 function QOL.MainChatArt(bg)
