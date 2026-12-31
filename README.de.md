@@ -46,7 +46,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 8 Schritte und dauert etwa 2 Minuten.
 
 - Sie öffnet sich von selbst, wenn du zum ersten Mal `/fqol` eingibst.
-- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
+- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** schließt die Anleitung für immer, das X nur für jetzt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Nichts schaltet sich von selbst ein. Ein paar Schalter sind als guter erster Versuch mit **(empfohlen)** markiert; jeder bleibt aus, bis du ihn anklickst.
 - Der erste und der letzte Schritt haben einen Knopf für das Einführungsvideo.
 - Der letzte Schritt zeigt, was an und was aus ist.
