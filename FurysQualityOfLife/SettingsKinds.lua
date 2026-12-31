@@ -151,7 +151,7 @@ local INFO = {
         keys = { "FILLET_ALL" },
     },
     foodEat = {
-        about = { SI_FURYSQUALITYOFLIFE_WITH_INSTANCES_ONLY_IT_FORGETS_YOUR },
+        about = { SI_FURYSQUALITYOFLIFE_FOOD_FRESH },
         cmds = { SI_FURYSQUALITYOFLIFE_CMD_FOODDEBUG },
     },
     shareNumbers = { about = { SI_FURYSQUALITYOFLIFE_SHARE_WHY, SI_FURYSQUALITYOFLIFE_SHARE_KNOW } },

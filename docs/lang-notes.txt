@@ -314,7 +314,7 @@ SI_FURYSQUALITYOFLIFE_BUILDS_YOU_SAVED_BEFORE_TURNING_IT	feature page text, main
 SI_FURYSQUALITYOFLIFE_STICKERBOOK_BIND	menu entry and settings header | ~24 chars a line, 2 lines | binding set gear for set collection
 SI_FURYSQUALITYOFLIFE_HIDDEN_GAME_SETTINGS	settings header and main window menu entry | one line, ~40 chars / ~24 a line in menu | hidden game settings
 SI_FURYSQUALITYOFLIFE_FOOD	menu entry and settings header | ~24 chars a line, 2 lines | auto eat food buffs
-SI_FURYSQUALITYOFLIFE_WITH_INSTANCES_ONLY_IT_FORGETS_YOUR	feature page text, main window | long, wraps | auto eat food buffs
+SI_FURYSQUALITYOFLIFE_FOOD_FRESH	feature page text, main window | long, wraps | auto eat food buffs
 SI_FURYSQUALITYOFLIFE_RESEARCH_REMINDER	walkthrough checkbox label (LAM) | ~45 chars, wraps | crafting research reminder
 SI_FURYSQUALITYOFLIFE_WHEN_A_RESEARCH_FINISHES_WHILE_YOU	feature page text, main window | long, wraps | research reminder, crafting traits
 SI_FURYSQUALITYOFLIFE_IT_SHOWS_AS_A_SMALL_POP	feature page text, main window | long, wraps | research reminder, crafting traits
@@ -969,7 +969,15 @@ SI_FURYSQUALITYOFLIFE_WHEN_YOUR_FOOD_OR_DRINK_BUFF	settings tooltip | long, wrap
 SI_FURYSQUALITYOFLIFE_EAT_AGAIN_WITH_THIS_MANY_MINUTES	settings slider label | ~45 chars, wraps | auto eat, food buff
 SI_FURYSQUALITYOFLIFE_AUTO_EAT_EATS_AGAIN_ONCE_THE	settings tooltip | long, wraps | auto eat, food buff
 SI_FURYSQUALITYOFLIFE_WHERE_TO_EAT	settings dropdown label | ~45 chars, wraps | auto eat, food buff
-SI_FURYSQUALITYOFLIFE_INSTANCES_GROUP_DUNGEONS_TRIALS_ARENAS_THE	settings tooltip | long, wraps | auto eat, food buff
+SI_FURYSQUALITYOFLIFE_FOOD_ROLE_TITLE	title above a settings description | one line, ~40 chars | auto eat, food buff
+SI_FURYSQUALITYOFLIFE_FOOD_ROLE_NOTE	settings description | long, wraps | auto eat, food buff
+SI_FURYSQUALITYOFLIFE_FOOD_ROLE_TIP	settings tooltip | long, wraps | auto eat, food buff
+SI_FURYSQUALITYOFLIFE_FOOD_WHERE_NOTE	settings description and tooltip | long, wraps | auto eat, food buff
+SI_FURYSQUALITYOFLIFE_FOOD_BGS	settings checkbox label | ~45 chars, wraps | auto eat, food buff
+SI_FURYSQUALITYOFLIFE_FOOD_ELSEWHERE	settings checkbox label | ~45 chars, wraps | auto eat, food buff
+SI_FURYSQUALITYOFLIFE_FOOD_ELSEWHERE_TIP	settings tooltip | long, wraps | auto eat, food buff
+SI_FURYSQUALITYOFLIFE_FOOD_FIGHT	settings checkbox label | ~45 chars, wraps | auto eat, food buff
+SI_FURYSQUALITYOFLIFE_FOOD_FIGHT_TIP	settings tooltip | long, wraps | auto eat, food buff
 SI_FURYSQUALITYOFLIFE_INSTANCES_ONLY	dropdown choice, reused 3 times | short, ~20 chars | where auto eat or warnings work
 SI_FURYSQUALITYOFLIFE_EVERYWHERE	dropdown choice, reused 3 times | short, ~20 chars | where auto eat or warnings work
 SI_FURYSQUALITYOFLIFE_WARNING	title above a settings description, reused 3 times | one line, ~40 chars | food and repair warnings

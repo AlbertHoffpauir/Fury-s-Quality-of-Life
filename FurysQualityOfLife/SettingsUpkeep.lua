@@ -5,7 +5,7 @@ local QOL = FurysQualityOfLife
 local P, B = QOL.SettingsParts, QOL.SettingsBoxes
 local Text = GetString
 local Box, On, Sub, Note, Switch, TickOn = P.Box, P.On, P.Sub, P.Note, P.Switch, P.TickOn
-local Saved, Under, Unless, Button, SoundDrop = P.Saved, P.Under, P.Unless, P.Button, P.SoundDrop
+local Tick, Saved, Under, Unless, Button, SoundDrop = P.Tick, P.Saved, P.Under, P.Unless, P.Button, P.SoundDrop
 
 local function WhereDrop(field, name, tip, refresh)
     return Saved(field, { type = "dropdown", name = name, tooltip = tip,
@@ -71,7 +71,37 @@ function B.AutoRepair()
     })
 end
 
+-- The default food of one role: what's in your bag, filled again each time the settings open.
+local foodDrops = {}
+
+local function FillFoodDrops()
+    QOL.FillFoodChoices()
+    for _, name in ipairs(foodDrops) do
+        local drop = _G[name]   -- made with the page's controls
+        if drop then
+            drop:UpdateChoices()
+            drop:UpdateValue()
+        end
+    end
+end
+
+local function FoodDrop(role)
+    local field = QOL.FOOD_ROLES[role]
+    local ref = "FurysQualityOfLife_" .. field
+    foodDrops[#foodDrops + 1] = ref
+    return Under("foodEat", Saved(field, { type = "dropdown", name = Text("SI_LFGROLE", role),
+        tooltip = Text(SI_FURYSQUALITYOFLIFE_FOOD_ROLE_TIP), choices = QOL.foodChoices.names,
+        choicesValues = QOL.foodChoices.values, default = 0, reference = ref },
+        function() QOL.FoodPicked(role) end))
+end
+
+local function FoodPlace(field, name)
+    return Under("foodEat", TickOn(field, Text(name), Text(SI_FURYSQUALITYOFLIFE_FOOD_WHERE_NOTE)))
+end
+
 function B.Food()
+    foodDrops = {}
+    QOL.gfListFills[#QOL.gfListFills + 1] = FillFoodDrops
     return Box(Text(SI_FURYSQUALITYOFLIFE_FOOD), On("foodEat", "foodWarn"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_AUTO_EAT_KEEPS_YOUR_FOOD_BUFF_UP), Text(SI_FURYSQUALITYOFLIFE_WHAT_IT_DOES)),
         Switch("foodEat", Text(SI_FURYSQUALITYOFLIFE_AUTO_EAT), Text(SI_FURYSQUALITYOFLIFE_WHEN_YOUR_FOOD_OR_DRINK_BUFF),
@@ -80,8 +110,20 @@ function B.Food()
             name = Text(SI_FURYSQUALITYOFLIFE_EAT_AGAIN_WITH_THIS_MANY_MINUTES),
             tooltip = Text(SI_FURYSQUALITYOFLIFE_AUTO_EAT_EATS_AGAIN_ONCE_THE), min = 1, max = 30, step = 1,
             default = 5 })),
-        Under("foodEat", WhereDrop("foodWhere", Text(SI_FURYSQUALITYOFLIFE_WHERE_TO_EAT),
-            Text(SI_FURYSQUALITYOFLIFE_INSTANCES_GROUP_DUNGEONS_TRIALS_ARENAS_THE))),
+        Note(Text(SI_FURYSQUALITYOFLIFE_FOOD_ROLE_NOTE), Text(SI_FURYSQUALITYOFLIFE_FOOD_ROLE_TITLE)),
+        FoodDrop(LFG_ROLE_TANK),
+        FoodDrop(LFG_ROLE_HEAL),
+        FoodDrop(LFG_ROLE_DPS),
+        Note(Text(SI_FURYSQUALITYOFLIFE_FOOD_WHERE_NOTE), Text(SI_FURYSQUALITYOFLIFE_WHERE_TO_EAT)),
+        FoodPlace("foodDungeons", SI_FURYSQUALITYOFLIFE_GROUP_DUNGEONS_2),
+        FoodPlace("foodTrials", SI_RAIDCATEGORY0),
+        FoodPlace("foodArenas", SI_MAPFILTER19),
+        FoodPlace("foodEndless", SI_FURYSQUALITYOFLIFE_ENDLESS_ARCHIVE),
+        FoodPlace("foodBGs", SI_FURYSQUALITYOFLIFE_FOOD_BGS),
+        Under("foodEat", Tick("foodElsewhere", Text(SI_FURYSQUALITYOFLIFE_FOOD_ELSEWHERE),
+            Text(SI_FURYSQUALITYOFLIFE_FOOD_ELSEWHERE_TIP))),
+        Under("foodEat", Tick("foodFight", Text(SI_FURYSQUALITYOFLIFE_FOOD_FIGHT),
+            Text(SI_FURYSQUALITYOFLIFE_FOOD_FIGHT_TIP), QOL.RefreshFood)),
         Note(Text(SI_FURYSQUALITYOFLIFE_A_SHORT_FLASH_AND_A_CHAT), Text(SI_FURYSQUALITYOFLIFE_WARNING)),
         Switch("foodWarn", Text(SI_FURYSQUALITYOFLIFE_NO_FOOD_WARNING),
             Text(SI_FURYSQUALITYOFLIFE_WHEN_YOU_ARRIVE_IN_A_GROUP_2), QOL.RefreshFood),

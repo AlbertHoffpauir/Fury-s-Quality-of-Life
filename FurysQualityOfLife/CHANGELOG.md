@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.04
+- **Auto eat: a default food for each role.** Pick one for tank, healer and damage from a list of the food and drinks in your bag (Quality of Life settings > Food). With no food buff, it eats the one for your Group Finder role. A food you eat yourself still comes first in that role. Nothing changes until you pick one.
+- **Where to eat is check boxes now:** group dungeons, trials, arenas, the Endless Archive, battlegrounds and everywhere else. What you had picked is ticked for you.
+- **New box: When a fight starts without food**, for the places you didn't tick, such as overland or training dummies. The game doesn't let addons use items in combat, so it eats as soon as that fight is over.
+- A reload of the UI is enough.
+
 ## 2026.12.31.03
 - **Link my gear links one worn piece of every set**, not only helm, chest and neck: both weapon bars, monster set and mythic too, the set with the most pieces first. About four links fit in one message; with more sets, use it again within a minute for the rest. A reload of the UI is enough.
 

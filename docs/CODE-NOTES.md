@@ -614,11 +614,18 @@ when you arrive somewhere without one.
 Idea for the auto eat from Wizard's Wardrobe by STUDLETON, ownedbynico and JN_Slevin
 (credited on the ESOUI page and README). Our own code.
 
-Auto eat never picks a food for you. It follows your food buff: when the buff
-gets low (or has run out), it eats the food that gives that same buff, a food it saw you eat.
-Eat a different food and it follows the new buff. With no buff it knows of, it reminds you to
-eat (3 times at most after each load screen) instead of guessing. "Instances only" forgets the
-buff when you leave the dungeon or trial, so each run starts fresh.
+Auto eat only eats what you chose. It follows your food buff: when the buff gets low (or has
+run out), it eats the food that gives that same buff, a food it saw you eat. Eat a different
+food and it follows the new buff. With no buff it knows of, or none of that food left, it eats
+the default food picked for the Group Finder role (foodTank, foodHealer, foodDps: item ids, 0 =
+none). Without one it reminds you to eat, 3 times at most after each load screen.
+
+Your own food counts only in the role you ate it in, once the new role has a default food. Going
+in or out of a dungeon or trial forgets it, so each run starts fresh; with Everywhere else ticked,
+only when the role has a default food.
+
+Where to eat: one check box per kind of place. "When a fight starts without food" covers the
+places not ticked: addons can't use items in combat, so it eats once that fight is over.
 
 Which buffs count as food: LibFoodDrinkBuff (a required library) knows nearly every
 food and drink. A food the addon saw you eat counts too.

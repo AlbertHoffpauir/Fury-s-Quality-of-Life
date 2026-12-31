@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.03"
+QOL.version = "2026.12.31.04"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -239,7 +239,16 @@ local defaults = {
 
     -- Food
     foodEat = false,           -- eat again before the food buff runs out
-    foodWhere = "instance",    -- "instance" (dungeons, trials, arenas, Endless Archive, battlegrounds) or "always"
+    foodDungeons = true,       -- where to eat: one check box per kind of place
+    foodTrials = true,
+    foodArenas = true,
+    foodEndless = true,
+    foodBGs = true,
+    foodElsewhere = false,     -- any other place
+    foodFight = false,         -- in a place not ticked: after a fight that started without food
+    foodTank = 0,              -- default food per role: item id, 0 = none
+    foodHealer = 0,
+    foodDps = 0,
     foodMinutes = 5,           -- eat again with this many minutes left
     foodWarn = false,          -- pop-up and chat line when you arrive in an instance without food
     foodWarnSound = "NEW_NOTIFICATION",
