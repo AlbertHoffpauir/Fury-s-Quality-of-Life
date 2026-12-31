@@ -621,7 +621,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 ## Settings, commands and keys
 
 **Main window:** `/fqol` or its key. The features are listed on the left in six groups (Combat, Gear and bags, Groups and dungeons, Pop-ups and prompts, Upkeep, World and game), each marked On or Off; pick one and what it does comes first, with its settings right under it. A search box finds a feature by any word in its text, settings or tips. **Jump to**, under the search box, moves the list to a group, and **Back to top** on each group heading moves it back up. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
-**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Housefly (start or stop, climb, sink), Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the group finder keys (show or hide the window, next category, Normal or Veteran, repost your last listing). They start unbound.  
+**Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Housefly (start or stop, climb, sink), Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Link my gear in chat, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the group finder keys (show or hide the window, next category, Normal or Veteran, repost your last listing). They start unbound.  
 
 - `/fqol` open or close the main window
 - `/fqol start` the Start here guide (also the Start here button in the main window's title bar)
@@ -630,6 +630,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 - `/fqol select` Select all on the deconstruct screen you have open
 - `/fqol lock` and `/fqol unlock` lock or unlock everything you are wearing
 - `/fqol gearcheck` check your gear now, wherever you are
+- `/flinkgear` put links to your worn helm, chest and neck in the chat box, on the channel you are on; press Enter to send. Also **Link my gear** on the side panel's QoL Features button, and a key in Controls
 - `/fqol log` turn the combat log on or off
 - `/fqol bind` bind your uncollected set pieces (asks first)
 - `/fqol openall` and `/fqol fillet` open every container or fillet every fish in your bag

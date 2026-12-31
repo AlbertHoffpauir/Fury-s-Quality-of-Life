@@ -294,6 +294,27 @@ function QOL.GearCheckOnJoin()
     Check(false)
 end
 
+-- Link my gear: the worn helm, chest and neck as links in the chat box, on the channel you are on. Addons
+-- can't send chat: you press Enter. All worn gear would not fit in one message (350 characters).
+local LINKED = { EQUIP_SLOT_HEAD, EQUIP_SLOT_CHEST, EQUIP_SLOT_NECK }
+
+function QOL.LinkGear()
+    local links = {}
+    for _, slot in ipairs(LINKED) do
+        local link = GetItemLink(BAG_WORN, slot, LINK_STYLE_BRACKETS)
+        if link ~= "" then links[#links + 1] = link end
+    end
+    if #links == 0 then
+        QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_LINK_GEAR_NONE))
+    elseif CHAT_SYSTEM:IsTextEntryOpen() then
+        for _, link in ipairs(links) do ZO_LinkHandler_InsertLink(link) end   -- keeps what you were typing
+    else
+        QOL.Theme.ChatThenGame(table.concat(links, " "))
+    end
+end
+
 function QOL.InitGearCheck()
     QOL.RefreshGearCheck()
+    -- The command itself was typed in the chat box: open it again once it has closed
+    QOL.Theme.Slash(function() zo_callLater(function() QOL.LinkGear() end, 100) end, "/flinkgear")
 end

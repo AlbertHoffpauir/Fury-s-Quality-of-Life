@@ -255,6 +255,7 @@ local function FeatureLines()
         { name = GetString(SI_FURYSQUALITYOFLIFE_HE_TITLE), show = sv.houseEditor and QOL.ToggleHouseEditor ~= nil,
           run = function() QOL.ToggleHouseEditor() end },
         { name = GetString(SI_FURYSQUALITYOFLIFE_LEADS), show = sv.leads, run = QOL.ToggleLeads },
+        { name = GetString(SI_FURYSQUALITYOFLIFE_LINK_GEAR), show = true, run = QOL.LinkGear },
         { name = GetString(SI_FURYSQUALITYOFLIFE_MOVE_MY_WINDOWS), show = true, run = QOL.StartMoving },
         { name = QOL.title, show = true, run = QOL.ToggleStart },
         { name = GetString(SI_FURYSQUALITYOFLIFE_RUN_SUMMARY), show = sv.runSummary, run = QOL.ToggleRunSummary },

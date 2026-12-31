@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.01
+- **New: Link my gear.** Type /flinkgear, pick Link my gear on the side panel's QoL Features button, or set a key in Controls: links to your worn helm, chest and neck go in the chat box, on the channel you are on. Press Enter to send. Handy in trials to sort out who wears which sets. A reload of the UI is enough.
+
 ## 2026.12.30.04
 - **New: Share with your group** (off until you turn it on). Sends your damage and healing per second to your group through LibGroupCombatStats, so the Run scorecard and other group addons can show them. Before, Quality of Life shared them only while Run scorecard was on in a run, and your damage while Who pulled was on.
 - **Start here** has a step for it, with the reasons why sharing is good. It is suggested there.

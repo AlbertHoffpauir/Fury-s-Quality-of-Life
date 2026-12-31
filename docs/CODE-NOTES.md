@@ -693,7 +693,7 @@ Features so far:
 Ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only):
   QuestTracker.lua  hide the quest tracker in trials
   Rapport.lua    a chat line when your companion's rapport changes
-  GearCheck.lua  gear check on arrival: empty slots, set pieces, mundus, armor weight for your role
+  GearCheck.lua  gear check on arrival: empty slots, set pieces, mundus, armor weight for your role; Link my gear (/flinkgear)
   QuickPicker.lua  a clickable box for each slot of the quickslot wheel
   Tome.lua       claim Tome challenge points at once
   (bonus containers opened as they land: Automation.lua)

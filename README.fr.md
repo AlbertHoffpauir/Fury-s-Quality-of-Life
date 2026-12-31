@@ -621,6 +621,7 @@ Le dossier `FurysQualityOfLifeChecker` reste dans ce téléchargement, mais rien
 - `/fqol select` Tout sélectionner sur l'écran de déconstruction ouvert
 - `/fqol lock` et `/fqol unlock` verrouiller ou déverrouiller tout ce que vous portez
 - `/fqol gearcheck` vérifier votre équipement maintenant, où que vous soyez
+- `/flinkgear` met dans la zone de discussion les liens de votre tête, torse et collier portés, dans le canal actuel ; Entrée pour envoyer. Aussi **Lier mon équipement** dans le panneau latéral, et une touche dans Commandes
 - `/fqol log` activer ou désactiver le journal de combat
 - `/fqol bind` lier vos pièces d'ensemble non collectées (demande d'abord)
 - `/fqol openall` et `/fqol fillet` ouvrir chaque conteneur ou fileter chaque poisson de votre sac
