@@ -165,8 +165,21 @@ end
 -- in the window but is not kept.
 local MOST_BYTES = 1900
 
+-- pChat makes the words of a line clickable by its own line number (|H1:p:number:channel|h) and numbers its
+-- lines anew at a reload, so a saved number soon means another message: a click answered the wrong player.
+-- Such links are saved as plain words. Web links (channel 97) carry their address and stay.
+local PCHAT_LINK, PCHAT_WEB = "|H%d:p:%d*:(%d+)|h(.-)|h", "97"
+
+local function WithoutLineNumbers(text)
+    return (string.gsub(text, PCHAT_LINK, function(channel, words)
+        if channel ~= PCHAT_WEB then return words end
+    end))
+end
+
 local function Remember(tabName, text, r, g, b)
-    if S.chatWinHours <= 0 or #text > MOST_BYTES then return end
+    if S.chatWinHours <= 0 then return end
+    text = WithoutLineNumbers(text)
+    if #text > MOST_BYTES then return end
     local list = History(tabName)
     list[#list + 1] = { t = GetTimeStamp(), m = text, r = zo_roundToNearest(r, 0.001), g = zo_roundToNearest(g, 0.001),
         b = zo_roundToNearest(b, 0.001) }
@@ -493,7 +506,9 @@ local function Fill(slot)
     if S.chatWinHours > 0 then
         local list = History(tabName)
         DropOldLines(list)
-        for _, line in ipairs(list) do win.buffer:AddMessage(line.m, line.r, line.g, line.b) end
+        for _, line in ipairs(list) do
+            win.buffer:AddMessage(WithoutLineNumbers(line.m), line.r, line.g, line.b)   -- older saved lines still hold them
+        end
     end
     ZO_TabButton_Text_RestoreDefaultColors(win.tabButton)
     SyncScroll(win)

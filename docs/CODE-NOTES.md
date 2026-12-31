@@ -426,7 +426,8 @@ the main chat gets, already formatted by the game or by a chat addon) and adds t
 channel that tab shows. Nothing in the game's own chat is moved, hooked or changed, so the main
 chat and any chat addon keep working as they are.
 History: each tab's lines are kept for the hours you pick (1,000 lines at most per tab, per account)
-and put back in the window after a reload or login.
+and put back in the window after a reload or login. Saved text loses the line numbers a chat addon
+puts in it (WithoutLineNumbers): they count anew at a reload and then point at other messages.
 The game's own chat scroll bar
 (ChatWindows.xml, same art and sizes), with its jump to bottom arrow. Like the main chat, the tab turns
 gold when lines come in while you are scrolled up, and the bar hides when every line fits.

@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.08
+- Fixed: Chat windows, with a chat addon that lets you click a message's text: after a reload, clicking the text of an old line could copy another message or start a reply to the wrong player. The text of saved lines is plain now, lines saved before this version too. Names, items and web links in them work as before. A reload of the UI is enough.
+
 ## 2026.12.31.07
 - **Auto eat: one key press in a fight.** With "When a fight starts without food" ticked, your role's default food is your quickslot for 5 seconds when a fight starts without a food buff, and a pop-up names the key to hit. Then, or as soon as you have eaten, your own quickslot is back. Not pressed: it eats after the fight, as before. Works in every place now.
 - The default food of your role goes on a free slot of your quickslot wheel by itself, outside combat. Nothing of yours on the wheel is changed; the Food settings say so when the wheel is full. Change your role and the new role's food takes that slot.
