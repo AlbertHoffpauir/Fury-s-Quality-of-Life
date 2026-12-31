@@ -2663,5 +2663,15 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "Kopiert die Einstellungen und den gesp
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChat läuft nicht, darum lassen sich seine Einstellungen nicht lesen. Schalte es in der Addon-Liste des Spiels ein, logge dich ein und drücke den Knopf noch einmal.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "Schalte jetzt pChat in der Addon-Liste des Spiels aus und logge dich neu ein.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "Übernommen: <<1>> neue Chatzeilen von allen deinen Accounts, das Format und die Farbe der Uhrzeit und wie viele Stunden beim Einloggen zurückkommen.\n\nAufgehoben für spätere Versionen, damit du das nur einmal machst: Farben, Namensformat, Gildenkürzel, Namensalarm, Flüsterton, Weblinks, Kanal je Reiter, Ausblenden, Wiederholungsfilter, gleicher Chat auf allen Charakteren, Teleport.\n\nNicht übernommen: Spitznamen, eigene Kanalkürzel, Schriften, Zeichenzähler, Flüsterreiter, Filter für Gruppensuche und Verkauf, gespeicherte Nachrichten.\n\npChat selbst ist unverändert.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADING = "Ausblenden",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE = "Alte Zeilen ausblenden",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE_TIP = "Zeilen verschwinden nach einer Weile, wie im Chat des Spiels, und kommen zurück, wenn die Maus über dem Chat ist. Aus: Jede Zeile bleibt. Chatfenster, die bei Inaktivität ausblenden, richten sich auch danach.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY = "Sekunden, die eine Zeile bleibt",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY_TIP = "Wie lange eine Zeile bleibt, bevor sie verblasst. Im Spiel sind es 25.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME = "Sekunden, bis eine Zeile verblasst ist",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME_TIP = "Wie lange es dauert, bis die Zeile weg ist. 0: sofort. Im Spiel sind es 2.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK = "Sekunden, die der Hintergrund dunkel bleibt",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK_TIP = "Wie lange der Hintergrund des Chats dunkel bleibt, nachdem die Maus weg ist. Im Spiel sind es 3.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_GAME = "Textgröße, die Farbe jedes Kanals und wie dunkel der Hintergrund ist, solange du den Chat nicht benutzt, stellst du im Spiel selbst ein: <<1>> > <<2>>.\n\nSolange diese Funktion an ist, kannst du den Chat so groß ziehen wie deinen Bildschirm.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

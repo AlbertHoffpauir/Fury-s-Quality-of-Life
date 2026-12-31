@@ -453,6 +453,12 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - Puts the time in front of every line of your chat and keeps the lines for 14 days, each account by itself. The last 24 hours are back in your chat after a login or a reload. Right-click the time or the words of a line to copy the message, the whole line or everything in the tab you are looking at.
 - Your chat gets times, a history and a right-click menu for copying. Turned on in the middle of play, the history comes back from the next login or reload on.
 - **Bring over from pChat:** Copies pChat's settings and saved chat. It only works while pChat is on, so press it before you turn pChat off. Nothing in pChat changes.
+- **Old lines fade away:** Lines go after a while, as in the game's chat, and come back when the mouse is on the chat. Off: every line stays. Chat windows that fade when idle follow this too.
+- **Seconds a line stays:** How long a line stays before it starts to fade. The game's own is 25.
+- **Seconds a line takes to fade:** How long it takes until the line is gone. 0: at once. The game's own is 2.
+- **Seconds the background stays dark:** How long the chat's background stays dark after the mouse has left it. The game's own is 3.
+- Text size, the color of each channel and how dark the background is while you don't use the chat are the game's own settings: Settings > Social.
+- While this feature is on, you can drag the chat as big as your screen.
 
 ## Chat log
 

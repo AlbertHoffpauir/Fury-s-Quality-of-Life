@@ -443,6 +443,12 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Setzt vor jede Zeile deines Chats die Uhrzeit und hebt die Zeilen 14 Tage auf, für jeden Account einzeln. Die letzten 24 Stunden sind nach dem Einloggen oder Neuladen wieder in deinem Chat. Rechtsklick auf die Uhrzeit oder den Text einer Zeile kopiert die Nachricht, die ganze Zeile oder alles in dem Reiter, den du gerade siehst.
 - Dein Chat bekommt Uhrzeiten, einen Verlauf und ein Rechtsklickmenü zum Kopieren. Mitten im Spiel eingeschaltet, kommt der Verlauf ab dem nächsten Einloggen oder Neuladen zurück.
 - **Von pChat übernehmen:** Kopiert die Einstellungen und den gespeicherten Chat von pChat. Das geht nur, solange pChat an ist, also drücke es, bevor du pChat ausschaltest. An pChat ändert sich nichts.
+- **Alte Zeilen ausblenden:** Zeilen verschwinden nach einer Weile, wie im Chat des Spiels, und kommen zurück, wenn die Maus über dem Chat ist. Aus: Jede Zeile bleibt. Chatfenster, die bei Inaktivität ausblenden, richten sich auch danach.
+- **Sekunden, die eine Zeile bleibt:** Wie lange eine Zeile bleibt, bevor sie verblasst. Im Spiel sind es 25.
+- **Sekunden, bis eine Zeile verblasst ist:** Wie lange es dauert, bis die Zeile weg ist. 0: sofort. Im Spiel sind es 2.
+- **Sekunden, die der Hintergrund dunkel bleibt:** Wie lange der Hintergrund des Chats dunkel bleibt, nachdem die Maus weg ist. Im Spiel sind es 3.
+- Textgröße, die Farbe jedes Kanals und wie dunkel der Hintergrund ist, solange du den Chat nicht benutzt, stellst du im Spiel selbst ein: Einstellungen > Soziales.
+- Solange diese Funktion an ist, kannst du den Chat so groß ziehen wie deinen Bildschirm.
 
 ## Chatprotokoll
 

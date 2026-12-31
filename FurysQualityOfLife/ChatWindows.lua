@@ -12,7 +12,6 @@ local TRIM_SLACK = 50          -- saved history trims in steps of this many line
 local PRIMARY = 1              -- the main chat (the only chat container the game keeps)
 local FADE_DELAY = 3000        -- the background fades this long after the mouse leaves
 local FADE_TIME = 350
-local LINE_FADE_BEGIN, LINE_FADE_TIME = 25, 2   -- the same as the game's chat
 local TAB_ALERT_COLOR = ZO_SECOND_CONTRAST_TEXT  -- the main chat's "new lines below" tab color
 local W, H = 420, 200
 local GAME_DARK = 0.57          -- how dark the game's background art is, measured on a screenshot
@@ -467,7 +466,9 @@ local function ApplyLook(win)
     ApplyMatch(win)
     ApplyDarkness(win)
     if S.chatWinFade then
-        win.buffer:SetLineFade(LINE_FADE_BEGIN, LINE_FADE_TIME)
+        local stay, time = QOL.ChatTextFade()   -- as the main chat's lines (OwnChat.lua)
+        win.buffer:SetLineFade(stay, time)
+        if stay == 0 then win.buffer:ShowFadedLines() end
         FadeOut(win)
     else
         win.buffer:SetLineFade(0, 0)

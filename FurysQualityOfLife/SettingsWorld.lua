@@ -123,14 +123,36 @@ function B.ChatNotes()
     }, NoteKinds(), { Note(Text(SI_FURYSQUALITYOFLIFE_NOTES_WHEN)) })
 end
 
+local function Seconds(field, name, tip, min, max, default)
+    return Saved(field, { type = "slider", name = name, tooltip = tip, min = min, max = max, step = 1, default = default },
+        QOL.RefreshChatFade)
+end
+
+local function ChatFade()
+    local function NoFade() return not QOL.SV().ownChat or not QOL.SV().chatTextFade end
+    local social = zo_strformat(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_GAME), Text(SI_GAME_MENU_SETTINGS),
+        Text("SI_SETTINGSYSTEMPANEL", SETTING_PANEL_SOCIAL))
+    return {
+        Sub(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_FADING)),
+        Under("ownChat", TickOn("chatTextFade", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE_TIP), QOL.RefreshChatFade)),
+        Unless(NoFade, Seconds("chatTextStay", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY_TIP), QOL.CHAT_STAY_MIN, QOL.CHAT_STAY_MAX, QOL.GAME_CHAT_STAY)),
+        Unless(NoFade, Seconds("chatTextFadeTime", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME_TIP), 0, QOL.CHAT_FADE_MAX, QOL.GAME_CHAT_FADE)),
+        Under("ownChat", Seconds("chatBackStay", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK_TIP), 0, 60, 3)),
+        Note(social),
+    }
+end
+
 function B.OwnChat()
     return Box(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT), On("ownChat"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT)),
         Switch("ownChat", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP),
             QOL.RefreshOwnChat),
         Button(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP), QOL.TakeOverPChat),
-        OtherAddons(),
-    })
+    }, ChatFade(), { OtherAddons() })
 end
 
 -- Ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only)

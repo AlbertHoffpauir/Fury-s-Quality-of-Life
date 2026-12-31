@@ -2663,5 +2663,15 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "复制 pChat 的设置和已保存的�
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChat 未运行，无法读取其设置。请在游戏的插件列表中开启它，登录后再次点击此按钮。",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "现在请在游戏的插件列表中关闭 pChat，然后重新登录。",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "已导入：所有账号的<<1>>行新聊天、时间格式和颜色，以及登录时恢复多少小时的内容。\n\n已为后续版本保留，因此只需操作一次：颜色、名字格式、公会标签、名字提醒、私聊声音、网页链接、每个标签页的频道、淡出、重复过滤、所有角色使用相同聊天、传送。\n\n未导入：昵称、自定义频道快捷命令、字体、字数统计、私聊标签页、组队和买卖过滤、已保存的消息。\n\npChat 本身没有改变。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADING = "淡出",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE = "旧消息淡出",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE_TIP = "和游戏的聊天一样，消息过一会儿会消失，鼠标移到聊天上时会重新出现。关：所有消息都保留。空闲时淡出的聊天窗口也遵循此设置。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY = "消息保留秒数",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY_TIP = "消息开始淡出前保留的时间。游戏默认为 25。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME = "消息淡出所需秒数",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME_TIP = "消息完全消失所需的时间。0：立即消失。游戏默认为 2。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK = "背景保持深色的秒数",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK_TIP = "鼠标离开后，聊天背景保持深色的时间。游戏默认为 3。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_GAME = "文字大小、各频道的颜色以及不使用聊天时背景的深浅，都在游戏自带的设置中调整：<<1>> > <<2>>。\n\n此功能开启时，可以把聊天窗口拉大到整个屏幕。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

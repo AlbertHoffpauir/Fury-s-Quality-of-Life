@@ -1,5 +1,13 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.12
+- Fixed: Chat times and copy stopped a second after login when another addon adds something to chat lines (Loot Log does): no times, no old lines, nothing saved. Now it steps aside only for an addon that writes the whole chat.
+- Fixed: with Chat times and copy on, the chat can be dragged as big as your screen. The game alone stops it at a small size.
+- Fixed: with Chat times and copy on, the chat's background is at its resting darkness from login on. It could start out clear until you clicked it.
+- **New in Chat times and copy: how the chat fades.** Old lines fade away or stay, how long a line stays, how long it takes to fade, how long the background stays dark. pChat's choice is used if you brought it over. Text size, colors and resting darkness stay in the game's own settings.
+- A reload of the UI is enough.
+- Size: three hooks on the game's chat window, only while the feature is on, and four settings with their texts.
+
 ## 2026.12.31.11
 - **Chat times and copy: a button brings over pChat's settings and saved chat**, for all your accounts at once. Press it while pChat is still on. The chat lines, the time format, its color and the hours that come back at login are used right away; colors, name format, alerts and more are kept until this addon can use them. pChat itself is not changed.
 - Size: the button, its texts and the reading of pChat's data. It runs only when you press it.

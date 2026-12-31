@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.11"
+QOL.version = "2026.12.31.12"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -337,6 +337,9 @@ local defaults = {
     -- Chat times and copy (OwnChat.lua). Its lines (chatLines, per account) and
     -- what came over from pChat (chatLook) are made as they are needed.
     ownChat = false,
+    chatTextFade = true,       -- old lines go after a while, as in the game's chat
+    chatTextStay = 25, chatTextFadeTime = 2,   -- seconds a line stays, seconds it takes to go (the game's)
+    chatBackStay = 3,          -- seconds the background stays dark after the mouse left (the game's)
     -- Loot history window (LootHistory.lua). Its place (lootHistSpot) and saved lines (lootHistLog,
     -- per account) are made as they are needed.
     lootHist = false,          -- the main switch

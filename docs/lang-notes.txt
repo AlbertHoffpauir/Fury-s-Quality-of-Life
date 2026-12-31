@@ -2208,3 +2208,13 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP	settings tooltip | long, wraps | own chat
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE	chat line | wraps | own chat: bring over settings and history from the addon pChat
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT	window hint | wraps | own chat: bring over settings and history from the addon pChat
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE	window text | no limit, <<1>> = a number | own chat: bring over settings and history from the addon pChat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADING	settings sub heading | one line, ~30 chars | own chat: how its lines and background fade
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE	settings checkbox label | ~45 chars, wraps | own chat: how its lines and background fade
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE_TIP	settings tooltip | long, wraps | own chat: how its lines and background fade
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY	settings slider label | ~45 chars, wraps | own chat: how its lines and background fade
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY_TIP	settings tooltip | long, wraps | own chat: how its lines and background fade
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME	settings slider label | ~45 chars, wraps | own chat: how its lines and background fade
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME_TIP	settings tooltip | long, wraps | own chat: how its lines and background fade
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK	settings slider label | ~45 chars, wraps | own chat: how its lines and background fade
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK_TIP	settings tooltip | long, wraps | own chat: how its lines and background fade
+SI_FURYSQUALITYOFLIFE_OWNCHAT_GAME	settings description, <<1>> > <<2>> = the game's Settings > Social | long, wraps | own chat: how its lines and background fade

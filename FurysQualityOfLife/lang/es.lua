@@ -2663,5 +2663,15 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "Copia los ajustes y el chat guardado d
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChat no está en marcha, así que no se pueden leer sus ajustes. Actívalo en la lista de addons del juego, inicia sesión y pulsa el botón otra vez.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "Ahora desactiva pChat en la lista de addons del juego y vuelve a iniciar sesión.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "Traído: <<1>> líneas de chat nuevas de todas tus cuentas, el formato y el color de la hora, y cuántas horas vuelven al iniciar sesión.\n\nGuardado para versiones futuras, para que solo lo hagas una vez: colores, formato de nombres, siglas de gremio, avisos con tu nombre, sonido de susurros, enlaces web, canal por pestaña, desvanecimiento, filtro de repeticiones, mismo chat en todos los personajes, teletransporte.\n\nNo traído: apodos, tus atajos de canal, fuentes, contador de caracteres, pestaña de susurros, filtros de grupo y ventas, mensajes guardados.\n\npChat sigue igual.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADING = "Desvanecimiento",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE = "Desvanecer las líneas antiguas",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE_TIP = "Las líneas desaparecen tras un rato, como en el chat del juego, y vuelven cuando el ratón está sobre el chat. Desactivado: todas las líneas se quedan. Las ventanas de chat que se atenúan en reposo también siguen este ajuste.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY = "Segundos que se queda una línea",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY_TIP = "Cuánto tiempo se queda una línea antes de empezar a desvanecerse. En el juego son 25.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME = "Segundos que tarda en desvanecerse",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME_TIP = "Cuánto tarda la línea en desaparecer. 0: al instante. En el juego son 2.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK = "Segundos que el fondo sigue oscuro",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK_TIP = "Cuánto tiempo sigue oscuro el fondo del chat después de que el ratón salga. En el juego son 3.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_GAME = "El tamaño del texto, el color de cada canal y lo oscuro que es el fondo cuando no usas el chat son ajustes del propio juego: <<1>> > <<2>>.\n\nMientras esta función esté activada, puedes agrandar el chat hasta el tamaño de tu pantalla.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

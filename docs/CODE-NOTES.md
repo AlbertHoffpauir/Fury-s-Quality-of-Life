@@ -461,8 +461,16 @@ the one that writes the line (`gameLine`); ours is registered in its place, hand
 it and puts the time in front. The other kinds of lines (system, friends, groups, libraries) go through their own
 formatter first and get the time too. Nothing is registered while the switch is off at login.
 
-Another chat addon: it registers its formatter when you arrive. A second later `Settle` looks who holds the channel
-lines; not us = `active` is false, our functions hand everything through unchanged, and the lines saved since login go.
+Another chat addon: one that writes the whole chat (OtherChat, by its global) registers its formatter when you arrive. A
+second later `Settle` looks for it; there = `StepAside`: `active` is false, our functions hand everything through
+unchanged, and the lines saved since login go. Who holds the formatter says nothing: Loot Log takes ours 0.75 s after
+arrival, calls it and adds to the line (so .10 and .11 wrongly stepped aside). An unknown addon that does write the lines
+itself is noticed by a chat line that passed none of our functions (`reached`, OnWritten). `below` is the writer we found,
+`gameLine` the one at file load, used for lines brought back.
+
+Size and fade: the game limits the chat's size (container.system.maxContainerWidth/Height); LiftLimit runs before its
+CalculateConstraints, and SavedSize puts back what the game saved (container.settings). ChatTextFade gives stay and fade
+seconds, 0 and 0 = never, for the main chat and ChatWindows.lua. FadeBack asks the game's FadeOut again with our delay.
 
 `chatLines[account]`: a list of texts, oldest first, 14 days, 10,000 an account, 25,000 together (checked at login).
 

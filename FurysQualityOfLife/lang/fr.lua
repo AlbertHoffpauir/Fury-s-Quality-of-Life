@@ -2663,5 +2663,15 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "Copie les paramètres et la discussion
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChat n'est pas lancé, ses paramètres ne peuvent donc pas être lus. Activez-le dans la liste des addons du jeu, connectez-vous et appuyez de nouveau sur le bouton.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "Désactivez maintenant pChat dans la liste des addons du jeu et reconnectez-vous.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "Repris : <<1>> nouvelles lignes de discussion de tous vos comptes, le format et la couleur de l'heure, et le nombre d'heures qui reviennent à la connexion.\n\nGardé pour de prochaines versions, pour ne le faire qu'une fois : couleurs, format des noms, sigles de guilde, alertes sur votre nom, son des messages privés, liens web, canal par onglet, fondu, filtre des répétitions, même discussion sur tous les personnages, téléportation.\n\nNon repris : surnoms, vos raccourcis de canaux, polices, compteur de caractères, onglet des messages privés, filtres de groupe et de vente, messages enregistrés.\n\npChat lui-même est inchangé.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADING = "Estompage",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE = "Estomper les anciennes lignes",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE_TIP = "Les lignes disparaissent après un moment, comme dans le chat du jeu, et reviennent quand la souris est sur le chat. Désactivé : toutes les lignes restent. Les fenêtres de chat qui s'estompent au repos suivent aussi ce réglage.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY = "Secondes d'affichage d'une ligne",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY_TIP = "Durée d'affichage d'une ligne avant qu'elle commence à s'estomper. Celle du jeu est de 25.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME = "Secondes pour estomper une ligne",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME_TIP = "Temps nécessaire pour que la ligne disparaisse. 0 : tout de suite. Celui du jeu est de 2.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK = "Secondes où le fond reste sombre",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK_TIP = "Durée pendant laquelle le fond du chat reste sombre après le départ de la souris. Celle du jeu est de 3.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_GAME = "La taille du texte, la couleur de chaque canal et l'opacité du fond quand vous n'utilisez pas le chat se règlent dans le jeu : <<1>> > <<2>>.\n\nTant que cette fonction est activée, vous pouvez agrandir le chat jusqu'à la taille de votre écran.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -443,6 +443,12 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Met l'heure devant chaque ligne de votre discussion et garde les lignes 14 jours, pour chaque compte séparément. Les dernières 24 heures reviennent dans votre discussion après une connexion ou un rechargement. Clic droit sur l'heure ou les mots d'une ligne pour copier le message, la ligne entière ou tout l'onglet que vous regardez.
 - Votre discussion reçoit l'heure, un historique et un menu de copie au clic droit. Si vous l'activez en cours de jeu, l'historique revient à partir de la prochaine connexion ou du prochain rechargement.
 - **Reprendre depuis pChat:** Copie les paramètres et la discussion enregistrée de pChat. Cela ne marche que tant que pChat est activé, alors appuyez avant de le désactiver. Rien ne change dans pChat.
+- **Estomper les anciennes lignes :** Les lignes disparaissent après un moment, comme dans le chat du jeu, et reviennent quand la souris est sur le chat. Désactivé : toutes les lignes restent. Les fenêtres de chat qui s'estompent au repos suivent aussi ce réglage.
+- **Secondes d'affichage d'une ligne :** Durée d'affichage d'une ligne avant qu'elle commence à s'estomper. Celle du jeu est de 25.
+- **Secondes pour estomper une ligne :** Temps nécessaire pour que la ligne disparaisse. 0 : tout de suite. Celui du jeu est de 2.
+- **Secondes où le fond reste sombre :** Durée pendant laquelle le fond du chat reste sombre après le départ de la souris. Celle du jeu est de 3.
+- La taille du texte, la couleur de chaque canal et l'opacité du fond quand vous n'utilisez pas le chat se règlent dans le jeu : Paramètres > Social.
+- Tant que cette fonction est activée, vous pouvez agrandir le chat jusqu'à la taille de votre écran.
 
 ## Journal de discussion
 

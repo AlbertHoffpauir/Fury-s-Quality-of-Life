@@ -11,6 +11,8 @@ local MOST_LINES, MOST_TOGETHER = 10000, 25000  -- per account, and all accounts
 local TRIM_SLACK = 200          -- past the limit, lines go in steps of this many
 local BACK_HOURS, BACK_LINES = 24, 1000          -- what comes back at login; a chat box holds 1,000 lines
 local MOST_COPIED = 19000       -- bytes; the copy box takes 20,000 characters
+QOL.CHAT_STAY_MIN, QOL.CHAT_STAY_MAX, QOL.CHAT_FADE_MAX = 5, 600, 30     -- seconds, the ends of the sliders
+QOL.GAME_CHAT_STAY, QOL.GAME_CHAT_FADE = 25, 2                          -- seconds, how the game fades a line
 local SETTLE_MS = 1000          -- other chat addons take over the lines as you arrive, a moment after us
 local LINK_TYPE = "fqolchat"
 local LINE = "^(%d+);(%w+);(%d*);([^;]*);([^;]*);(.*)$"
@@ -25,7 +27,9 @@ local NOT_SAVED = { [CHAT_CHANNEL_MONSTER_SAY] = true, [CHAT_CHANNEL_MONSTER_YEL
 
 local S                         -- QOL.SV()
 local gameLine = CHAT_ROUTER:GetRegisteredMessageFormatters()[EVENT_CHAT_MESSAGE_CHANNEL]
+local below = gameLine          -- who wrote the channel lines when we came: the game, or an addon that adds to its lines
 local installed, active = false, false
+local reached = false           -- one of our functions has seen the line being written
 local wrapped = {}              -- [what the game calls a kind of line] = our function for it
 local clickable = {}            -- the lines you can right-click since login
 local savedBefore = 0           -- how many saved lines are from before this login
@@ -172,7 +176,8 @@ local function Shown(line, id)
     local words = ClickableText(text, id)
     if kind ~= SYSTEM then
         local channel = ChannelOf(kind, guild)
-        words = channel and gameLine(channel, from, words, false, account)
+        if not channel or not gameLine then return end
+        words = gameLine(channel, from, words, false, account)
     end
     return words and Stamp(tonumber(time), id) .. words
 end
@@ -190,10 +195,11 @@ end
 
 -- New lines
 local function OnChannel(channel, from, text, isCustomerService, account)
-    if not active then return gameLine(channel, from, text, isCustomerService, account) end
+    reached = true
+    if not active then return below(channel, from, text, isCustomerService, account) end
     local id, time = #clickable + 1, GetTimeStamp()
     local message, target, shownAccount, _, narration, color =
-        gameLine(channel, from, ClickableText(text, id), isCustomerService, account)
+        below(channel, from, ClickableText(text, id), isCustomerService, account)
     if not message then return end
     local kind, guild = GuildOf(channel, GetGuildId)
     local line = table.concat({ time, kind, guild, from, account or "", text }, ";")
@@ -203,6 +209,7 @@ local function OnChannel(channel, from, text, isCustomerService, account)
 end
 
 local function OnOther(message, target, account, raw, ...)
+    reached = true
     if not active or not message or message == "" then return message, target, account, raw, ... end
     local id, time = #clickable + 1, GetTimeStamp()
     local line = table.concat({ time, SYSTEM, "", "", "", message }, ";")
@@ -275,11 +282,10 @@ local function PutBack(line)
     local text = Shown(line, id)
     if not text then return end
     clickable[id] = line
-    for _, container in pairs(CHAT_SYSTEM.containers) do
-        for tab, window in ipairs(container.windows) do
-            if IsChatContainerTabCategoryEnabled(container.id, tab, category) then
-                container:AddEventMessageToWindow(window, text, category)
-            end
+    local main = CHAT_SYSTEM.primaryContainer
+    for tab, window in ipairs(main.windows) do
+        if IsChatContainerTabCategoryEnabled(main.id, tab, category) then
+            main:AddEventMessageToWindow(window, text, category)
         end
     end
 end
@@ -307,6 +313,16 @@ local LATER = { "colours", "useESOcolors", "oneColour", "allGuildsSameColour", "
 local PCHAT_SAY = 98            -- pChat saves say, channel 0, under this number
 local PCHAT_TIME = "^|c%x%x%x%x%x%x%[%d+:%d+[^%]]*%] |r"
 
+-- How its lines fade, for our own settings. Taken out of `later`, so it happens once.
+local function UseFade()
+    local later = S.chatLook and S.chatLook.later
+    if not later or not later.chatTextFadeBegin then return end
+    S.chatTextFade = not later.alwaysShowChat
+    S.chatTextStay = zo_clamp(later.chatTextFadeBegin, QOL.CHAT_STAY_MIN, QOL.CHAT_STAY_MAX)
+    S.chatTextFadeTime = zo_clamp(later.chatTextFadeDuration or S.chatTextFadeTime, 0, QOL.CHAT_FADE_MAX)
+    later.alwaysShowChat, later.chatTextFadeBegin, later.chatTextFadeDuration = nil, nil, nil
+end
+
 local function TakeLook(theirs)
     local later = {}
     for _, key in ipairs(LATER) do
@@ -317,6 +333,7 @@ local function TakeLook(theirs)
     local color = string.match(theirs.colours and theirs.colours.timestamp or "", "^|c(%x%x%x%x%x%x)$")
     S.chatLook = { time = theirs.showTimestamp and theirs.timestampFormat or "", timeColor = color,
         hours = theirs.timeBeforeRestore, later = later }
+    UseFade()
 end
 
 -- One of pChat's lines in our format. guilds = the account's guild ids by number, as pChat noted them.
@@ -391,52 +408,138 @@ function QOL.TakeOverPChat()
         zo_strformat(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE, count))
 end
 
+-- How big the chat can be and how it fades
+local MOST_OF_SCREEN = 0.95     -- the game stops the chat at a small size
+
+local function LiftLimit(container)
+    if not S.ownChat then return end
+    local width, height = GuiRoot:GetDimensions()
+    container.system.maxContainerWidth = width * MOST_OF_SCREEN
+    container.system.maxContainerHeight = height * MOST_OF_SCREEN
+end
+
+-- The size the game saved may have been cut to its own limit as the chat was built.
+local function SavedSize()
+    local main = CHAT_SYSTEM.primaryContainer
+    main:CalculateConstraints()
+    local saved = main.settings
+    if not saved or not saved.width or not saved.height or CHAT_SYSTEM:IsMinimized() then return end
+    CHAT_SYSTEM.control:SetDimensions(saved.width, saved.height)
+end
+
+-- Seconds a line stays and seconds it takes to go; 0 and 0 = it never goes. Chat windows use it too.
+function QOL.ChatTextFade()
+    if not S.ownChat then return QOL.GAME_CHAT_STAY, QOL.GAME_CHAT_FADE end
+    if not S.chatTextFade then return 0, 0 end
+    return S.chatTextStay, S.chatTextFadeTime
+end
+
+local function FadeText()
+    local stay, time = QOL.ChatTextFade()
+    for _, window in ipairs(CHAT_SYSTEM.primaryContainer.windows) do
+        window.buffer:SetLineFade(stay, time)
+        window.buffer:ShowFadedLines()
+    end
+end
+
+-- The game fades the background a set time after the mouse left. Asked again with our time, it starts over.
+local asking, followed = false, false
+local function FadeBack(container, delay)
+    if asking or delay or not active then return end
+    asking = true
+    container:FadeOut(S.chatBackStay * 1000)
+    asking = false
+end
+
+function QOL.RefreshChatFade()
+    QOL.RefreshChatWindows()
+    if active then FadeText() end
+end
+
+-- The background is not drawn at its resting darkness until it has faded once.
+local function ApplyLook()
+    local main = CHAT_SYSTEM.primaryContainer   -- the only one the game keeps
+    if not followed then SecurePostHook(main, "FadeOut", FadeBack) end
+    followed = true
+    SavedSize()
+    FadeText()
+    main:FadeIn()
+    main:FadeOut()
+end
+
 -- Switches
+local function Writer()
+    return CHAT_ROUTER:GetRegisteredMessageFormatters()[EVENT_CHAT_MESSAGE_CHANNEL]
+end
+
+-- An addon that writes the whole chat itself. Others only add to a line and call the writer before them, ours.
+local function OtherChat()
+    return rawget(_G, "pChat") or rawget(_G, "rChat")
+end
+
+local function StepAside()
+    active = false
+    local list = Saved()
+    for i = #list, savedBefore + 1, -1 do list[i] = nil end
+end
+
+-- A chat line that came past none of our functions: somebody we don't know took the lines over.
+local function OnWritten(_, category)
+    if active and not reached and category and category ~= CHAT_CATEGORY_SYSTEM then active = false end
+    reached = false
+end
+
 local function Install()
     if installed then return end
     installed = true
+    below = Writer()
     CHAT_ROUTER:RegisterMessageFormatter(EVENT_CHAT_MESSAGE_CHANNEL, OnChannel)
     WrapOthers()
+    CHAT_ROUTER:RegisterCallback("FormattedChatMessage", OnWritten)
     LINK_HANDLER:RegisterCallback(LINK_HANDLER.LINK_MOUSE_UP_EVENT, OnLink)
     LINK_HANDLER:RegisterCallback(LINK_HANDLER.LINK_CLICKED_EVENT, OnLink)
-end
-
-local function Writer()
-    return CHAT_ROUTER:GetRegisteredMessageFormatters()[EVENT_CHAT_MESSAGE_CHANNEL]
+    ZO_PreHook(SharedChatContainer, "CalculateConstraints", LiftLimit)
+    SecurePostHook(CHAT_SYSTEM, "CreateNewChatTab", function()
+        if active then FadeText() end
+    end)
 end
 
 -- Once you are in the world: another chat addon has taken the lines, or they are ours.
 local function Settle()
     if not active then return end
-    local list = Saved()
-    if Writer() == OnChannel then
-        WrapOthers()
-        BringBack()
+    if OtherChat() then
+        StepAside()
         return
     end
-    active = false
-    for i = #list, savedBefore + 1, -1 do list[i] = nil end
+    WrapOthers()
+    ApplyLook()
+    BringBack()
 end
 
 function QOL.RefreshOwnChat()
     active = false
-    if not S.ownChat then return end
-    local writer = Writer()
-    if writer ~= gameLine and writer ~= OnChannel then
+    if not S.ownChat then
+        QOL.RefreshChatWindows()
+        return
+    end
+    if OtherChat() then
         QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER))
         return
     end
     Install()
     active = true
+    ApplyLook()
+    QOL.RefreshChatWindows()
 end
 
 function QOL.InitOwnChat()
     S = QOL.SV()
+    UseFade()
     if S.chatLines then
         for _, list in pairs(S.chatLines) do DropOld(list, MOST_LINES) end
         DropTogether()
     end
-    if not S.ownChat or Writer() ~= gameLine then return end
+    if not S.ownChat or OtherChat() then return end
     savedBefore = #Saved()
     Install()
     active = true

@@ -2663,5 +2663,15 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "pChatの設定と保存されたチャ
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChatが動いていないため、設定を読み込めません。ゲームのアドオン一覧でオンにしてログインし、もう一度ボタンを押してください。",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "次に、ゲームのアドオン一覧でpChatをオフにして、ログインし直してください。",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "引き継いだもの: すべてのアカウントの新しいチャット<<1>>行、時刻の形式と色、ログイン時に戻す時間数。\n\n今後のバージョン用に保管（この操作は一度だけで済みます）: 色、名前の形式、ギルドタグ、名前の通知、ささやきの音、Webリンク、タブごとのチャンネル、フェード、繰り返しフィルター、全キャラクター共通のチャット、テレポート。\n\n引き継がないもの: ニックネーム、自作のチャンネル短縮、フォント、文字数カウント、ささやきタブ、グループ募集と売買のフィルター、保存したメッセージ。\n\npChat自体は変わっていません。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADING = "フェード",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE = "古い行を薄くして消す",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE_TIP = "ゲームのチャットと同じく、行はしばらくすると消え、チャットにマウスを合わせると戻ります。オフ: すべての行が残ります。操作がないと薄くなるチャットウィンドウもこの設定に従います。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY = "行が残る秒数",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY_TIP = "行が薄くなり始めるまでの時間です。ゲーム本来の値は25です。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME = "行が消えるまでの秒数",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME_TIP = "行が完全に消えるまでの時間です。0: すぐに消えます。ゲーム本来の値は2です。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK = "背景が濃いままの秒数",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK_TIP = "マウスが離れた後、チャットの背景が濃いまま残る時間です。ゲーム本来の値は3です。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_GAME = "文字サイズ、各チャンネルの色、チャットを使っていない時の背景の濃さは、ゲーム本体の設定で変えられます: <<1>> > <<2>>。\n\nこの機能がオンの間は、チャットを画面いっぱいまで広げられます。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

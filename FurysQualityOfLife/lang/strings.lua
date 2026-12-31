@@ -2672,5 +2672,15 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "Copies pChat's settings and saved chat
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChat isn't running, so its settings can't be read. Turn it on in the game's Add-Ons list, log in and press the button again.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "Now turn pChat off in the game's Add-Ons list and log in again.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "Brought over: <<1>> new chat lines from all your accounts, the time format and its color, and how many hours come back at login.\n\nKept for later versions, so you only do this once: colors, name format, guild tags, name alerts, tell sound, web links, channel for each tab, fading, repeat filter, same chat on all characters, teleport.\n\nNot brought over: nicknames, your own channel shortcuts, fonts, character count, whisper tab, group and sales filters, saved messages.\n\npChat itself is unchanged.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADING = "Fading",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE = "Old lines fade away",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE_TIP = "Lines go after a while, as in the game's chat, and come back when the mouse is on the chat. Off: every line stays. Chat windows that fade when idle follow this too.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY = "Seconds a line stays",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY_TIP = "How long a line stays before it starts to fade. The game's own is 25.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME = "Seconds a line takes to fade",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME_TIP = "How long it takes until the line is gone. 0: at once. The game's own is 2.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK = "Seconds the background stays dark",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK_TIP = "How long the chat's background stays dark after the mouse has left it. The game's own is 3.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_GAME = "Text size, the color of each channel and how dark the background is while you don't use the chat are the game's own settings: <<1>> > <<2>>.\n\nWhile this feature is on, you can drag the chat as big as your screen.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end
