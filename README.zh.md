@@ -621,7 +621,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 - `/fqol select` 在你打开的分解界面上执行全选
 - `/fqol lock` 和 `/fqol unlock` 锁定或解锁你身上穿戴的所有物品
 - `/fqol gearcheck` 无论你在哪里，立即检查装备
-- `/flinkgear` 把所穿头部、胸部和项链的链接放入聊天框（当前频道）；按回车键发送。侧边栏的**链接我的装备**和控制设置中的按键也可以
+- `/flinkgear` 把所穿每个套装各一件装备（包括两个武器栏、怪物套装和神话物品）的链接放入聊天框（当前频道）；按回车键发送。一条消息大约能放四个链接，套装更多时在一分钟内再次使用即可放入其余的。侧边栏的**链接我的装备**和控制设置中的按键也可以
 - `/fqol log` 开启或关闭战斗日志
 - `/fqol bind` 绑定你尚未收集的套装部件（会先询问）
 - `/fqol openall` 和 `/fqol fillet` 打开背包中的每个容器，或为背包中的每条鱼切片

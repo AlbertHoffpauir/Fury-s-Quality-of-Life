@@ -294,23 +294,64 @@ function QOL.GearCheckOnJoin()
     Check(false)
 end
 
--- Link my gear: the worn helm, chest and neck as links in the chat box, on the channel you are on. Addons
--- can't send chat: you press Enter. All worn gear would not fit in one message (350 characters).
-local LINKED = { EQUIP_SLOT_HEAD, EQUIP_SLOT_CHEST, EQUIP_SLOT_NECK }
+-- Link my gear: one worn piece of every set, both weapon bars, as links in the chat box on the channel you
+-- are on. Addons can't send chat: you press Enter. A message holds about four links, so with more sets the
+-- next press, within a minute, goes on with the rest. A link is never cut.
+local CHAT_MAX = 350
+local GO_ON_S = 60
+local goOn = nil   -- { all, from, till }: the gear it was, the first link that did not fit, how long it counts
+
+-- The set with the most pieces first; body before jewelry before weapons.
+local function OnePerSet()
+    local front, back = CountBar(FRONT), CountBar(BACK)
+    local found, seen = {}, {}
+    for _, slots in ipairs({ ARMOR, JEWELRY, FRONT, BACK }) do
+        for _, slot in ipairs(slots) do
+            local link = GetItemLink(BAG_WORN, slot, LINK_STYLE_BRACKETS)
+            local hasSet, setName, _, _, _, setId = GetItemLinkSetInfo(link, false)
+            local key = hasSet and SetKey(setId, setName)
+            if key and not seen[key] then
+                seen[key] = true
+                local count = zo_max(front[key] and front[key].count or 0, back[key] and back[key].count or 0)
+                found[#found + 1] = { link = link, count = count, order = #found }
+            end
+        end
+    end
+    table.sort(found, function(a, b)
+        if a.count ~= b.count then return a.count > b.count end
+        return a.order < b.order
+    end)
+    local links = {}
+    for i, piece in ipairs(found) do links[i] = piece.link end
+    return links
+end
 
 function QOL.LinkGear()
-    local links = {}
-    for _, slot in ipairs(LINKED) do
-        local link = GetItemLink(BAG_WORN, slot, LINK_STYLE_BRACKETS)
-        if link ~= "" then links[#links + 1] = link end
-    end
+    local links = OnePerSet()
     if #links == 0 then
         QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_LINK_GEAR_NONE))
-    elseif CHAT_SYSTEM:IsTextEntryOpen() then
-        for _, link in ipairs(links) do ZO_LinkHandler_InsertLink(link) end   -- keeps what you were typing
-    else
-        QOL.Theme.ChatThenGame(table.concat(links, " "))
+        return
     end
+    local all, now = table.concat(links), GetFrameTimeSeconds()
+    local from = goOn and goOn.all == all and now < goOn.till and goOn.from or 1
+    goOn = nil
+    local typing = CHAT_SYSTEM:IsTextEntryOpen()
+    local room = CHAT_MAX - (typing and #CHAT_SYSTEM.textEntry:GetText() or 0)
+    local fits = {}
+    for i = from, #links do
+        room = room - #links[i] - 1
+        if room < -1 then   -- the last link needs no space after it
+            goOn = { all = all, from = i, till = now + GO_ON_S }
+            break
+        end
+        fits[#fits + 1] = links[i]
+    end
+    if typing then
+        for _, link in ipairs(fits) do ZO_LinkHandler_InsertLink(link) end   -- keeps what you were typing
+    else
+        QOL.Theme.ChatThenGame(table.concat(fits, " "))
+    end
+    if goOn then QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_LINK_GEAR_MORE)) end
 end
 
 function QOL.InitGearCheck()

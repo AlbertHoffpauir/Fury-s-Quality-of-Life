@@ -172,7 +172,7 @@ The guide shows the switches most people want first, not every one. Everything e
 [*][FONT="Courier New"][B]/fhouseeditor[/B][/FONT]: open or close the House editor. Turn on its switch first.
 [*][FONT="Courier New"][B]/fqol fly[/B][/FONT]: start or stop Housefly.
 [*][FONT="Courier New"][B]/fqol gearcheck[/B][/FONT]: check your gear now.
-[*][FONT="Courier New"][B]/flinkgear[/B][/FONT]: links to your worn helm, chest and neck in the chat box. Press Enter to send.
+[*][FONT="Courier New"][B]/flinkgear[/B][/FONT]: a link to one worn piece of every set in the chat box. Press Enter to send.
 [*][FONT="Courier New"][B]/fqol pledges[/B][/FONT]: today's and tomorrow's pledges in chat.
 [*][FONT="Courier New"][B]/fqol help[/B][/FONT]: list every command.
 [/LIST]

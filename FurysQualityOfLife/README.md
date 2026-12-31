@@ -630,7 +630,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 - `/fqol select` Select all on the deconstruct screen you have open
 - `/fqol lock` and `/fqol unlock` lock or unlock everything you are wearing
 - `/fqol gearcheck` check your gear now, wherever you are
-- `/flinkgear` put links to your worn helm, chest and neck in the chat box, on the channel you are on; press Enter to send. Also **Link my gear** on the side panel's QoL Features button, and a key in Controls
+- `/flinkgear` put a link to one worn piece of every set (both weapon bars, monster set and mythic too) in the chat box, on the channel you are on; press Enter to send. About four links fit in one message; with more sets, use it again within a minute for the rest. Also **Link my gear** on the side panel's QoL Features button, and a key in Controls
 - `/fqol log` turn the combat log on or off
 - `/fqol bind` bind your uncollected set pieces (asks first)
 - `/fqol openall` and `/fqol fillet` open every container or fillet every fish in your bag

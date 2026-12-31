@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.03
+- **Link my gear links one worn piece of every set**, not only helm, chest and neck: both weapon bars, monster set and mythic too, the set with the most pieces first. About four links fit in one message; with more sets, use it again within a minute for the rest. A reload of the UI is enough.
+
 ## 2026.12.31.02
 - **The main window (/fqol) now lists everything Quality of Life can do**, also what has no settings: Link my gear, Move my windows, Undaunted pledges (today's and tomorrow's dungeons, right there) and the Command Center lights are new rows. Before, a search for "link my gear" found nothing.
 - **Each feature's section shows its slash commands and keys**, the troubleshooting commands too, and a "How it works" part with the details that were not shown anywhere since the window changed on December 29. The search box finds those words as well.

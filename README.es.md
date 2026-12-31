@@ -621,7 +621,7 @@ La carpeta `FurysQualityOfLifeChecker` sigue en esta descarga, pero nada en ella
 - `/fqol select` Seleccionar todo en la pantalla de desmantelamiento que tengas abierta
 - `/fqol lock` y `/fqol unlock` bloquear o desbloquear todo lo que llevas puesto
 - `/fqol gearcheck` revisa tu equipo ahora, estés donde estés
-- `/flinkgear` pone en el chat enlaces a la cabeza, el pecho y el collar que llevas, en el canal actual; pulsa Intro para enviar. También **Enlazar mi equipo** en el panel lateral y una tecla en Controles
+- `/flinkgear` pone en el chat un enlace a una pieza de cada conjunto que llevas (las dos barras de armas, también el conjunto de monstruo y el objeto mítico), en el canal actual; pulsa Intro para enviar. En un mensaje caben unos cuatro enlaces; con más conjuntos, úsalo otra vez antes de un minuto para el resto. También **Enlazar mi equipo** en el panel lateral y una tecla en Controles
 - `/fqol log` activar o desactivar el registro de combate
 - `/fqol bind` ligar tus piezas de conjunto sin coleccionar (pregunta antes)
 - `/fqol openall` y `/fqol fillet` abrir todos los recipientes o filetear todos los peces de tu bolsa
