@@ -150,7 +150,7 @@ The guide shows the switches most people want first, not every one. Everything e
 [COLOR="#A08CFF"][B]World and game[/B][/COLOR]
 [LIST]
 [*][B]Chat log:[/B] keeps what the game's own chat log leaves out for 14 days: guild and item names, system messages, and events you pick, such as loot, runs and achievements.
-[*][B]Chat windows:[/B] up to three extra chat windows you can move and resize.
+[*][B]Chat windows:[/B] extra chat windows you can move and resize. Drag a tab off your chat to make one, drag it back to undo it.
 [*][B]Companion rapport:[/B] a chat line when your companion likes or dislikes something.
 [*][B]Fishing:[/B] bite alert, the right bait, rare fish callout, and fillet all.
 [*][B]Hidden game settings:[/B] a few game settings its menus don't show: a frame rate limit up to 240, skip the logos at start-up, the game language.

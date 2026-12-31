@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.14"
+QOL.version = "2026.12.31.15"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -319,7 +319,8 @@ local defaults = {
     autoInvite = false,
     leads = false, leadsShow = "find", leadsZone = "", leadsObvious = false, leadsLore = false, leadsOnce = false,
     leadsSort = "name", leadsSortUp = true,
-    -- Chat windows (ChatWindows.lua). Positions (chatWinSpots) and history (chatHistory, per account
+    -- Chat windows (ChatWindows.lua, ChatTabs.lua). Positions (chatWinSpots), the tabs
+    -- dragged off the main chat (chatWinTorn) and history (chatHistory, per account
     -- and per tab) are made as they are needed.
     chatWindows = false,       -- the main switch
     chatWinTabs = { "", "", "" },   -- the chat tab each window copies ("" = none)

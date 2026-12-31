@@ -482,7 +482,8 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 *Empieza desactivado.*  
 
-- Hasta tres ventanas extra, cada una muestra una de tus pestañas de chat, que puedes mover y cambiar de tamaño. Mantén, por ejemplo, Gremio y Susurros en pantalla junto a tu chat principal.
+- Ventanas extra, cada una muestra una de tus pestañas de chat, que puedes mover y cambiar de tamaño. Mantén, por ejemplo, Gremio y Susurros en pantalla junto a tu chat principal.
+- **Separa una pestaña:** Arrastra una pestaña fuera de tu chat principal y se convierte en una ventana: sale del chat principal y conserva sus canales. Puedes separar todas las pestañas menos una. Para devolverla, arrastra la pestaña de la ventana sobre el chat principal hasta que se ilumine, o clic derecho en ella > Devolver al chat principal. Una ventana que elijas abajo es, en cambio, una copia: su pestaña se queda también en el chat principal.
 - Elige la pestaña de cada ventana. La ventana muestra los canales que elegiste para esa pestaña en las opciones de chat propias del juego.
 - **Primero crea las pestañas:** una ventana solo puede copiar una pestaña de chat que ya tengas. Clic derecho en una pestaña de tu chat > Crear pestaña nueva, ponle nombre, luego clic derecho en ella > Opciones y marca los canales que muestra.
 - Cada ventana es una copia: la pestaña se queda también en tu chat principal y nada cambia en el chat principal, así que los addons de chat siguen funcionando, y su aspecto (colores, marcas de hora) se mantiene.

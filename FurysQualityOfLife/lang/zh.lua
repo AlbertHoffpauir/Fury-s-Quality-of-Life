@@ -192,7 +192,7 @@ SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_IS_ON_FOR_INSTANCES = "自动充能已开启�
 SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FILLED_SOUL_GEMS = "背包中没有充满的灵魂石。",
 SI_FURYSQUALITYOFLIFE_NONE = "无",
 SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A = "Fury's Quality of Life：此聊天标签页的副本。右键打开标签页菜单（“选项”中选择频道）。窗口已锁定（Quality of Life 设置 > 聊天窗口）。",
-SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life：此聊天标签页的副本。在这里拖动可移动，拖动边缘可调整大小。右键打开标签页菜单（“选项”中选择频道）。",
+SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life：此聊天标签页的副本。在这里拖动可移动，拖动边缘可调整大小。右键打开标签页菜单（“选项”中选择频道）。把它拖到主聊天上即可放回。",
 SI_FURYSQUALITYOFLIFE_GROUP_DUNGEONS = "组队地下城",
 SI_FURYSQUALITYOFLIFE_TRIALS = "试炼",
 SI_FURYSQUALITYOFLIFE_ARENAS = "竞技场",
@@ -2693,5 +2693,8 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP = "在说话、大喊、区域、队伍�
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS = "pChat 的颜色",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS_TIP = "你从 pChat 导入的颜色，名字比正文稍暗。关：使用游戏自带的颜色。仅对新消息有效。",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP = "让主聊天窗口的背景更暗，以百分比表示。0 = 与没有此设置时相同，100 = 纯黑。不使用聊天时，下方的最低透明度仍会让它变淡。一开始为 0。",
+SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE = "拖出页签",
+SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG = "把页签拖出主聊天，它就会变成一个窗口：它会离开主聊天，并保留自己的频道。除了一个以外，所有页签都可以拖出。要放回去，把窗口的页签拖到主聊天上，直到主聊天亮起，或右键点击它 > 放回主聊天。而在下面选择的窗口是副本：它的页签也仍留在主聊天中。",
+SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK = "放回主聊天",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

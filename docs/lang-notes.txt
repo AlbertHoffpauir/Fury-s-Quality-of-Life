@@ -2238,3 +2238,6 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP	settings tooltip | long, wraps | own cha
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS_TIP	settings tooltip | long, wraps | own chat: its look and the group Chat
 SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP	settings tooltip | long, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE	note heading	~40 chars | chat windows: a tab dragged off the main chat
+SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG	settings note	long, wraps | chat windows: a tab dragged off the main chat
+SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK	right-click menu	~40 chars | chat windows: the window's tab goes back

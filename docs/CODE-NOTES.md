@@ -507,11 +507,15 @@ Above `local QOL = FurysQualityOfLife`:
 
 ```text
 Fury's Quality of Life - Chat windows (torn-off look, tab menu)
-Up to three extra windows, each showing one of your chat tabs, that you can move and resize.
+Extra windows, each showing one of your chat tabs, that you can move and resize (the settings list the first three).
 A window COPIES its tab: it listens to the finished chat lines the game hands out (the same lines
 the main chat gets, already formatted by the game or by a chat addon) and adds the ones whose
-channel that tab shows. Nothing in the game's own chat is moved, hooked or changed, so the main
-chat and any chat addon keep working as they are.
+channel that tab shows. The main chat changes only for tabs that were dragged off.
+Dragged-off tabs (ChatTabs.lua): chatWinTorn[name] = true hides the tab's BUTTON in the main chat, the game keeps the
+tab with its channels, so nothing is lost when the addon is off. The gap is closed by moving the next tabs' anchors; both
+ways the game could lay out the row are handled (each tab on the one before, or all on the chat window), again after every
+PerformLayout. Renaming or removing the tab in the game's menu is followed by comparing the tab names before and after.
+Offline test: test-chattabs.lua in the project files (build-qol-own-chat).
 History: each tab's lines are kept for the hours you pick (1,000 lines at most per tab, per account)
 and put back in the window after a reload or login. Saved text loses the line numbers a chat addon
 puts in it (WithoutLineNumbers): they count anew at a reload and then point at other messages.
@@ -780,6 +784,8 @@ Features so far:
   ChatNotes.lua  chat log: what the game's own chat log leaves out; ChatNotesEvents.lua the events
   OwnChat.lua    chat times and copy: time, history and right-click copy for the game's chat
   ChatStyle.lua  chat times and copy: names, brackets, guild numbers and colors of a line
+  ChatArt.lua    chat windows: the game's background art and the look of the main chat
+  ChatTabs.lua   chat windows: tabs dragged off the main chat and back
   ChatLook.lua   chat times and copy: size, fades and darkness of the main chat window
   GroupNames.lua @names in the group window and leaderboards
   Callouts.lua   chest and heavy sack callouts in the group chat box (you press Enter)

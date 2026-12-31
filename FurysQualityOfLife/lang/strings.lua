@@ -195,7 +195,7 @@ SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_IS_ON_FOR_INSTANCES = "Auto charge is on, for 
 SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FILLED_SOUL_GEMS = "You have no filled soul gems in your bag.",
 SI_FURYSQUALITYOFLIFE_NONE = "None",
 SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A = "Fury's Quality of Life: a copy of this chat tab. Right-click for the tab's menu (Options picks its channels). The windows are locked (Quality of Life settings > Chat windows).",
-SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life: a copy of this chat tab. Drag here to move it, drag an edge to resize it. Right-click for the tab's menu (Options picks its channels).",
+SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life: a copy of this chat tab. Drag here to move it, drag an edge to resize it. Right-click for the tab's menu (Options picks its channels). Drag it onto your main chat to put it back there.",
 SI_FURYSQUALITYOFLIFE_GROUP_DUNGEONS = "group dungeons",
 SI_FURYSQUALITYOFLIFE_TRIALS = "trials",
 SI_FURYSQUALITYOFLIFE_ARENAS = "arenas",
@@ -2702,5 +2702,8 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP = "Leaves out the words around a name in
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS = "pChat's colors",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS_TIP = "The colors you brought over from pChat, with names a little darker than the words. Off: the game's own colors. New lines only.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP = "Makes the background of the main chat darker, in percent. 0 = as it is without this, 100 = solid black. While you don't use the chat, Minimum Transparency below still thins it out. 0 to begin with.",
+SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE = "Drag a tab off",
+SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG = "Drag a tab off your main chat and it becomes a window: it leaves the main chat and keeps its channels. You can take off every tab but one. To put it back, drag the window's tab onto the main chat until that lights up, or right-click it > Put back in the main chat. A window you pick below is a copy instead: its tab stays in the main chat too.",
+SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK = "Put back in the main chat",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

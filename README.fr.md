@@ -482,7 +482,8 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 
 *Désactivé au départ.*  
 
-- Jusqu'à trois fenêtres supplémentaires, chacune affichant un de vos onglets de discussion, que vous pouvez déplacer et redimensionner. Gardez par exemple Guilde et Messages privés à l'écran à côté de votre discussion principale.
+- Des fenêtres supplémentaires, chacune affichant un de vos onglets de discussion, que vous pouvez déplacer et redimensionner. Gardez par exemple Guilde et Messages privés à l'écran à côté de votre discussion principale.
+- **Détacher un onglet :** Faites glisser un onglet hors de votre discussion principale et il devient une fenêtre : il quitte la discussion principale et garde ses canaux. Vous pouvez détacher tous les onglets sauf un. Pour le remettre, faites glisser l'onglet de la fenêtre sur la discussion principale jusqu'à ce qu'elle s'illumine, ou clic droit dessus > Remettre dans la discussion principale. Une fenêtre choisie ci-dessous est au contraire une copie : son onglet reste aussi dans la discussion principale.
 - Choisissez l'onglet de chaque fenêtre. La fenêtre affiche les canaux que vous avez choisis pour cet onglet dans les options de discussion du jeu.
 - **Créez d'abord les onglets :** une fenêtre ne peut copier qu'un onglet de discussion que vous avez déjà. Clic droit sur un onglet de votre discussion > Créer un nouvel onglet, nommez-le, puis clic droit dessus > Options et cochez les canaux qu'il affiche.
 - Chaque fenêtre est une copie : l'onglet reste aussi dans votre discussion principale et rien ne change dans la discussion principale, donc les addons de discussion continuent de fonctionner, et leur apparence (couleurs, horodatage) suit.

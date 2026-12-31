@@ -192,7 +192,7 @@ SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_IS_ON_FOR_INSTANCES = "Auto-Aufladen ist an, n
 SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FILLED_SOUL_GEMS = "Du hast keine gefüllten Seelensteine im Inventar.",
 SI_FURYSQUALITYOFLIFE_NONE = "Keine",
 SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A = "Fury's Quality of Life: eine Kopie dieses Chat-Reiters. Rechtsklick für das Menü des Reiters (Optionen wählt seine Kanäle). Die Fenster sind gesperrt (Quality of Life-Einstellungen > Chatfenster).",
-SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life: eine Kopie dieses Chat-Reiters. Hier ziehen zum Verschieben, an einem Rand ziehen zum Ändern der Größe. Rechtsklick für das Menü des Reiters (Optionen wählt seine Kanäle).",
+SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life: eine Kopie dieses Chat-Reiters. Hier ziehen zum Verschieben, an einem Rand ziehen zum Ändern der Größe. Rechtsklick für das Menü des Reiters (Optionen wählt seine Kanäle). Zieh ihn auf deinen Hauptchat, um ihn dorthin zurückzulegen.",
 SI_FURYSQUALITYOFLIFE_GROUP_DUNGEONS = "Gruppenverliese",
 SI_FURYSQUALITYOFLIFE_TRIALS = "Prüfungen",
 SI_FURYSQUALITYOFLIFE_ARENAS = "Arenen",
@@ -2693,5 +2693,8 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP = "Lässt die Wörter um einen Namen in 
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS = "Farben von pChat",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS_TIP = "Die Farben, die du aus pChat übernommen hast, Namen etwas dunkler als der Text. Aus: die eigenen Farben des Spiels. Nur neue Zeilen.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP = "Macht den Hintergrund des Hauptchats dunkler, in Prozent. 0 = wie ohne diese Einstellung, 100 = ganz schwarz. Solange du den Chat nicht benutzt, macht die minimale Transparenz weiter unten ihn trotzdem durchsichtiger. Zu Beginn 0.",
+SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE = "Einen Reiter abziehen",
+SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG = "Zieh einen Reiter von deinem Hauptchat weg, und er wird ein Fenster: Er verschwindet aus dem Hauptchat und behält seine Kanäle. Bis auf einen kannst du jeden Reiter abziehen. Zurück geht es so: Zieh den Reiter des Fensters auf den Hauptchat, bis dieser aufleuchtet, oder Rechtsklick darauf > Zurück in den Hauptchat. Ein Fenster, das du unten wählst, ist dagegen eine Kopie: Sein Reiter bleibt auch im Hauptchat.",
+SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK = "Zurück in den Hauptchat",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

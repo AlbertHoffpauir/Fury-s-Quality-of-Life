@@ -383,7 +383,7 @@ function QOL.WindowSpots()
     local spots = {}
     for slot, spot in pairs(S.chatWindows and S.chatWinSpots or {}) do
         local tabName = S.chatWinTabs[slot]
-        if tabName ~= "" then spots["chat" .. slot] = CopySpot(spot, tabName) end
+        if tabName and tabName ~= "" then spots["chat" .. slot] = CopySpot(spot, tabName) end
     end
     if S.lootHist then spots.loot = CopySpot(Spot(), GetString(SI_FURYSQUALITYOFLIFE_LOOT_HISTORY)) end
     return spots

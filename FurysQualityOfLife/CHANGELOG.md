@@ -1,5 +1,12 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.15
+- **New in Chat windows: drag a tab off the main chat and it becomes a window.** An outline shows where it will be. The tab leaves the main chat and keeps its channels. Drag the window's tab onto the main chat until that lights up to put it back, or right-click it > Put back in the main chat.
+- As many windows as you have tabs, less the one the main chat keeps. It was three.
+- Renaming a tab in the game's menu renames its window too.
+- New files: restart the game, a reload of the UI is not enough.
+- Size: one new file for the dragging, and one with the background code, moved from another file. The mouse is looked at only while a tab is held.
+
 ## 2026.12.31.14
 - Fixed: Chat times and copy lost the start of long messages in the chat.
 - Fixed: chat windows and the main chat now show the same lines, all with times. With Chat times and copy on they share one history.

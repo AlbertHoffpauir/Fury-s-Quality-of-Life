@@ -1,12 +1,12 @@
--- Fury's Quality of Life - Chat windows (torn-off look, tab menu). Up to three extra windows, each
--- showing one of your chat tabs, that you can move and resize. A window COPIES its tab: it listens to
+-- Fury's Quality of Life - Chat windows (torn-off look, tab menu). Extra windows, each showing one
+-- of your chat tabs, that you can move and resize. ChatTabs.lua has the dragging
+-- of tabs off and back. A window COPIES its tab: it listens to
 -- the finished chat lines the game hands out (the same lines the main chat gets, already formatted by
 -- the game or by a chat addon) and adds the ones whose channel that tab shows.
 
 local QOL = FurysQualityOfLife
 
 local NAME = QOL.name .. "ChatWin"
-local SLOTS = 3
 local MAX_LINES = 1000         -- per tab: the window's buffer and the saved history (1000 = the most a chat box holds)
 local TRIM_SLACK = 50          -- saved history trims in steps of this many lines, not on every new line
 local PRIMARY = 1              -- the main chat (the only chat container the game keeps)
@@ -14,6 +14,7 @@ local FADE_DELAY = 3000        -- the background fades this long after the mouse
 local FADE_TIME = 350
 local TAB_ALERT_COLOR = ZO_SECOND_CONTRAST_TEXT  -- the main chat's "new lines below" tab color
 local W, H = 420, 200
+local ROWS = 3                 -- windows below each other until you move them
 local GAME_DARK = 0.57          -- how dark the game's background art is, measured on a screenshot
 
 local S                        -- QOL.SV()
@@ -21,73 +22,6 @@ local wins = {}                -- [slot] = { top, frame, bg, tabButton, buffer, 
 local listening = false
 local tucked = false            -- the main chat is minimized
 local watching = false
-
--- The main chat's background, for the windows that match it (these and the loot history). Whatever drew
--- it is copied: the game or an addon. The game lets nobody hook a control's setters safely, so while a
--- window matches, the main chat is compared once a second.
-local EDGE_FILE, EDGE_SIZE = 256, 32       -- the game's edge art; chat addons keep its measures
-local function MainBg() return ZO_ChatWindow:GetNamedChild("Bg") end
-local followers = {}                       -- [name] = what to run when the main chat's look changed
-local LOOK_EVERY = 1000                    -- ms
-local lastLook                             -- what the main chat looked like at the last compare
-
-local function SetArt(bg, center, edge)
-    bg:SetCenterTexture(center)
-    bg:SetEdgeTexture(edge, EDGE_FILE, EDGE_FILE, EDGE_SIZE)
-    bg:SetInsets(EDGE_SIZE, EDGE_SIZE, -EDGE_SIZE, -EDGE_SIZE)
-end
-
-function QOL.GameChatArt(bg)
-    SetArt(bg, "EsoUI/Art/ChatWindow/chat_BG_center.dds", "EsoUI/Art/ChatWindow/chat_BG_edge.dds")
-    bg:SetEdgeColor(1, 1, 1, 1)
-end
-
--- The game hands out the colors of the main chat with its fade already in them, and our windows fade by
--- themselves: without this the fade counted twice while the main chat rested.
-local function Unfaded(r, g, b, a)
-    local fade = ZO_ChatWindow:GetAlpha()
-    if fade < 0.01 then return r, g, b, 1 end
-    return r, g, b, zo_min(zo_roundToNearest(a / fade, 0.01), 1)
-end
-
-function QOL.MainChatColor() return Unfaded(MainBg():GetCenterColor()) end
-
--- Art of another shape is copied as an even background without its edge: a backdrop tells its files and
--- colors, but not how big its edge is.
-function QOL.MainChatArt(bg)
-    local main = MainBg()
-    local center = main:GetCenterTextureFileName()
-    if string.find(zo_strlower(center), "chat_bg_center", 1, true) then
-        SetArt(bg, center, main:GetEdgeTextureFileName())
-        bg:SetEdgeColor(Unfaded(main:GetEdgeColor()))
-    else
-        bg:SetCenterTexture(center)
-        bg:SetEdgeTexture("", 1, 1, 1)
-        bg:SetInsets(0, 0, 0, 0)
-        bg:SetEdgeColor(0, 0, 0, 0)
-    end
-    bg:SetCenterColor(Unfaded(main:GetCenterColor()))
-end
-
-local function CompareMainChat()
-    local main = MainBg()
-    local r, g, b, a = Unfaded(main:GetCenterColor())
-    local _, _, _, minAlpha, maxAlpha = GetChatContainerColors(1)   -- 1 = the main chat
-    local look = table.concat({ main:GetCenterTextureFileName(), main:GetEdgeTextureFileName(),
-        r, g, b, a, minAlpha, maxAlpha }, " ")
-    if look == lastLook then return end
-    lastLook = look
-    for _, follow in pairs(followers) do follow() end
-end
-
-function QOL.FollowMainChat(name, follow)
-    if not follow and not followers[name] then return end
-    followers[name] = follow
-    EVENT_MANAGER:UnregisterForUpdate(QOL.name .. "MainChatLook")
-    if next(followers) then
-        EVENT_MANAGER:RegisterForUpdate(QOL.name .. "MainChatLook", LOOK_EVERY, CompareMainChat)
-    end
-end
 
 -- The drop-down lists in the settings: "None", then your chat tabs A to Z. Filled in place when
 -- you arrive in the world (the chat tabs are known by then), so the settings page sees them.
@@ -101,6 +35,8 @@ local function TabIndex(name)
         if tabName == name and not isCombatLog then return i end
     end
 end
+
+QOL.ChatTabIndex = TabIndex     -- used by ChatTabs.lua
 
 function QOL.FillChatTabChoices()
     local names = {}
@@ -152,7 +88,7 @@ local function Prune()
     local all = S.chatHistory and S.chatHistory[GetDisplayName()]
     if not all then return end
     local used = {}
-    for slot = 1, SLOTS do
+    for slot = 1, #S.chatWinTabs do
         local tabName = S.chatWinTabs[slot]
         if tabName ~= "" then used[tabName] = true end
     end
@@ -199,7 +135,8 @@ end
 
 -- The windows
 local function DefaultSpot(slot)
-    return GuiRoot:GetWidth() - W - 40, 120 + (slot - 1) * (H + 40)
+    local row, column = (slot - 1) % ROWS, zo_floor((slot - 1) / ROWS)
+    return GuiRoot:GetWidth() - (W + 40) * (column + 1), 120 + row * (H + 40)
 end
 
 local function Spot(slot)
@@ -212,6 +149,8 @@ local function Spot(slot)
     end
     return spot
 end
+
+QOL.ChatWindowSpot = Spot       -- used by ChatTabs.lua
 
 local function Save(slot)
     local win = wins[slot]
@@ -252,10 +191,13 @@ local function FadeOut(win)
     end
 end
 
--- Right-click the tab: the game's own menu for that chat tab.
+-- Right-click the tab: the game's own menu for that chat tab, and the way back to the main chat.
 local function TabMenu(win)
     local index = TabIndex(win.tab)
+    ClearMenu()
     if index then CHAT_SYSTEM.primaryContainer:ShowContextMenu(index) end
+    AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK), function() QOL.PutChatTabBack(win.tab) end)
+    ShowMenu(win.tabButton)
 end
 
 -- Scroll bar (works like the main chat's: the bar runs 1 to the line count, the bottom is the top value)
@@ -399,11 +341,13 @@ local function Make(slot)
         if button == MOUSE_BUTTON_INDEX_LEFT and not S.chatWinLock then
             top:SetMovable(true)
             top:StartMoving()
+            QOL.CarryChatTab()
         end
     end)
     tab:SetHandler("OnMouseUp", function(_, button, upInside)
         top:StopMovingOrResizing()
         top:SetMovable(false)
+        if button == MOUSE_BUTTON_INDEX_LEFT then QOL.DropChatTab(win.tab) end
         if button == MOUSE_BUTTON_INDEX_RIGHT and upInside then TabMenu(win) end
     end)
     -- named, so the tip's own handlers below don't take their place
@@ -558,7 +502,7 @@ local function OnLine(message, category, _, _, _, _, overrideColorDef)
         r, g, b = GetChatCategoryColor(category)
     end
     local done = {}
-    for slot = 1, SLOTS do
+    for slot = 1, #S.chatWinTabs do
         local tabName = S.chatWinTabs[slot]
         if tabName ~= "" and TabShows(done, tabName, category, message, r, g, b) then
             local win = wins[slot]
@@ -591,7 +535,7 @@ end
 -- Switches and buttons
 function QOL.RefreshChatWindows()
     local any = false
-    for slot = 1, SLOTS do
+    for slot = 1, #S.chatWinTabs do
         local tabName = S.chatWinTabs[slot]
         local on = S.chatWindows and tabName ~= ""
         if on then
@@ -604,6 +548,7 @@ function QOL.RefreshChatWindows()
             Show(wins[slot], false)
         end
     end
+    QOL.ArrangeChatTabs()
     Listen(any)
     QOL.FollowMainChat("chatWindows", any and S.chatWinMatch and ApplyLooks or nil)
     if S.chatWinHours <= 0 and S.chatHistory then S.chatHistory[GetDisplayName()] = nil end
@@ -612,7 +557,7 @@ end
 
 -- Every window filled anew.
 function QOL.RefillChatWindows()
-    for slot = 1, SLOTS do
+    for slot = 1, #S.chatWinTabs do
         if wins[slot] then wins[slot].tab = nil end
     end
     QOL.RefreshChatWindows()
@@ -625,7 +570,7 @@ function QOL.SetChatWinHours(value)
 end
 
 function QOL.PlaceChatWindows()
-    for slot = 1, SLOTS do
+    for slot = 1, #S.chatWinTabs do
         if wins[slot] then Place(slot) end
     end
 end

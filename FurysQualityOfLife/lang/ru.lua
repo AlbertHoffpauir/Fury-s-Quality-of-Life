@@ -192,7 +192,7 @@ SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_IS_ON_FOR_INSTANCES = "Автозарядка 
 SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FILLED_SOUL_GEMS = "В сумке нет заполненных камней душ.",
 SI_FURYSQUALITYOFLIFE_NONE = "Нет",
 SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A = "Fury's Quality of Life: копия этой вкладки чата. Правый щелчок открывает меню вкладки (в «Параметрах» выбираются её каналы). Окна закреплены (настройки Quality of Life > Окна чата).",
-SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life: копия этой вкладки чата. Перетащите здесь, чтобы переместить, перетащите край, чтобы изменить размер. Правый щелчок открывает меню вкладки (в «Параметрах» выбираются её каналы).",
+SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life: копия этой вкладки чата. Перетащите здесь, чтобы переместить, перетащите край, чтобы изменить размер. Правый щелчок открывает меню вкладки (в «Параметрах» выбираются её каналы). Перетащите её на основной чат, чтобы вернуть туда.",
 SI_FURYSQUALITYOFLIFE_GROUP_DUNGEONS = "групповые подземелья",
 SI_FURYSQUALITYOFLIFE_TRIALS = "испытания",
 SI_FURYSQUALITYOFLIFE_ARENAS = "арены",
@@ -2693,5 +2693,8 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP = "Убирает слова вокру�
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS = "Цвета из pChat",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS_TIP = "Цвета, перенесенные из pChat, имена чуть темнее текста. Выкл.: цвета самой игры. Только новые строки.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP = "Делает фон основного чата темнее, в процентах. 0 = как без этой настройки, 100 = сплошной черный. Пока вы не пользуетесь чатом, минимальная прозрачность ниже все равно делает его светлее. Изначально 0.",
+SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE = "Отделите вкладку",
+SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG = "Перетащите вкладку за пределы основного чата, и она станет окном: она исчезнет из основного чата и сохранит свои каналы. Отделить можно все вкладки, кроме одной. Чтобы вернуть её, перетащите вкладку окна на основной чат, пока он не подсветится, или щёлкните по ней правой кнопкой > «Вернуть в основной чат». Окно, выбранное ниже, наоборот, копия: его вкладка остаётся и в основном чате.",
+SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK = "Вернуть в основной чат",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -192,7 +192,7 @@ SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_IS_ON_FOR_INSTANCES = "La carga automática es
 SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FILLED_SOUL_GEMS = "No tienes gemas de alma llenas en tu bolsa.",
 SI_FURYSQUALITYOFLIFE_NONE = "Ninguno",
 SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A = "Fury's Quality of Life: una copia de esta pestaña de chat. Clic derecho para el menú de la pestaña (Opciones elige sus canales). Las ventanas están bloqueadas (ajustes de Quality of Life > Ventanas de chat).",
-SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life: una copia de esta pestaña de chat. Arrastra aquí para moverla y arrastra un borde para cambiar su tamaño. Clic derecho para el menú de la pestaña (Opciones elige sus canales).",
+SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life: una copia de esta pestaña de chat. Arrastra aquí para moverla y arrastra un borde para cambiar su tamaño. Clic derecho para el menú de la pestaña (Opciones elige sus canales). Arrástrala sobre tu chat principal para devolverla allí.",
 SI_FURYSQUALITYOFLIFE_GROUP_DUNGEONS = "mazmorras de grupo",
 SI_FURYSQUALITYOFLIFE_TRIALS = "pruebas",
 SI_FURYSQUALITYOFLIFE_ARENAS = "arenas",
@@ -2693,5 +2693,8 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP = "Quita las palabras alrededor del nomb
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS = "Colores de pChat",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS_TIP = "Los colores que trajiste de pChat, con los nombres un poco más oscuros que el texto. Desactivado: los colores del juego. Solo líneas nuevas.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP = "Oscurece el fondo del chat principal, en porcentaje. 0 = como sin este ajuste, 100 = negro sólido. Mientras no usas el chat, la transparencia mínima de más abajo lo sigue aclarando. Al principio 0.",
+SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE = "Separa una pestaña",
+SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG = "Arrastra una pestaña fuera de tu chat principal y se convierte en una ventana: sale del chat principal y conserva sus canales. Puedes separar todas las pestañas menos una. Para devolverla, arrastra la pestaña de la ventana sobre el chat principal hasta que se ilumine, o clic derecho en ella > Devolver al chat principal. Una ventana que elijas abajo es, en cambio, una copia: su pestaña se queda también en el chat principal.",
+SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK = "Devolver al chat principal",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

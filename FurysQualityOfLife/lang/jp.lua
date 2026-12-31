@@ -192,7 +192,7 @@ SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_IS_ON_FOR_INSTANCES = "自動チャージは�
 SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FILLED_SOUL_GEMS = "バッグに充填済みの魂石がありません。",
 SI_FURYSQUALITYOFLIFE_NONE = "なし",
 SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A = "Fury's Quality of Life: このチャットタブのコピー。右クリックでタブのメニュー(「オプション」でチャンネルを選べます)。ウィンドウはロックされています(Quality of Life設定 > チャットウィンドウ)。",
-SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life: このチャットタブのコピー。ここをドラッグで移動、端をドラッグでサイズ変更。右クリックでタブのメニュー(「オプション」でチャンネルを選べます)。",
+SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life: このチャットタブのコピー。ここをドラッグで移動、端をドラッグでサイズ変更。右クリックでタブのメニュー(「オプション」でチャンネルを選べます)。 メインチャットの上にドラッグすると、そこに戻ります。",
 SI_FURYSQUALITYOFLIFE_GROUP_DUNGEONS = "グループダンジョン",
 SI_FURYSQUALITYOFLIFE_TRIALS = "試練",
 SI_FURYSQUALITYOFLIFE_ARENAS = "アリーナ",
@@ -2693,5 +2693,8 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP = "発言、叫び、ゾーン、グル�
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS = "pChatの色",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS_TIP = "pChatから引き継いだ色です。名前は本文より少し暗くなります。オフ: ゲーム本体の色。新しい行だけに効きます。",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP = "メインチャットの背景を暗くします（パーセント）。0 = この設定なしと同じ、100 = 真っ黒。チャットを使っていない間は、下の最小透明度でさらに薄くなります。初期値は0です。",
+SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE = "タブを切り離す",
+SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG = "メインチャットからタブを外へドラッグすると、ウィンドウになります。タブはメインチャットから消え、チャンネルはそのままです。1つを残して、どのタブも切り離せます。戻すには、ウィンドウのタブをメインチャットが光るまで重ねてドラッグするか、右クリック > 「メインチャットに戻す」。下で選ぶウィンドウはコピーなので、そのタブはメインチャットにも残ります。",
+SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK = "メインチャットに戻す",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

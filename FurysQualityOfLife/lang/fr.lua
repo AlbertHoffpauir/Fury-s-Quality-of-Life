@@ -192,7 +192,7 @@ SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_IS_ON_FOR_INSTANCES = "La recharge auto est ac
 SI_FURYSQUALITYOFLIFE_YOU_HAVE_NO_FILLED_SOUL_GEMS = "Vous n'avez aucune pierre d'âme remplie dans votre sac.",
 SI_FURYSQUALITYOFLIFE_NONE = "Aucun",
 SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A = "Fury's Quality of Life : une copie de cet onglet de discussion. Clic droit pour le menu de l'onglet (Options choisit ses canaux). Les fenêtres sont verrouillées (paramètres de Quality of Life > Fenêtres de discussion).",
-SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life : une copie de cet onglet de discussion. Faites glisser ici pour la déplacer, faites glisser un bord pour la redimensionner. Clic droit pour le menu de l'onglet (Options choisit ses canaux).",
+SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_A_2 = "Fury's Quality of Life : une copie de cet onglet de discussion. Faites glisser ici pour la déplacer, faites glisser un bord pour la redimensionner. Clic droit pour le menu de l'onglet (Options choisit ses canaux). Faites-le glisser sur votre discussion principale pour l'y remettre.",
 SI_FURYSQUALITYOFLIFE_GROUP_DUNGEONS = "donjons de groupe",
 SI_FURYSQUALITYOFLIFE_TRIALS = "épreuves",
 SI_FURYSQUALITYOFLIFE_ARENAS = "arènes",
@@ -2693,5 +2693,8 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP = "Retire les mots autour du nom dans di
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS = "Couleurs de pChat",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS_TIP = "Les couleurs reprises de pChat, avec des noms un peu plus sombres que le texte. Désactivé : les couleurs du jeu. Nouvelles lignes seulement.",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP = "Assombrit le fond de la discussion principale, en pourcentage. 0 = comme sans ce réglage, 100 = noir opaque. Quand vous n'utilisez pas la discussion, la transparence minimale plus bas l'éclaircit toujours. 0 au départ.",
+SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE = "Détacher un onglet",
+SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG = "Faites glisser un onglet hors de votre discussion principale et il devient une fenêtre : il quitte la discussion principale et garde ses canaux. Vous pouvez détacher tous les onglets sauf un. Pour le remettre, faites glisser l'onglet de la fenêtre sur la discussion principale jusqu'à ce qu'elle s'illumine, ou clic droit dessus > Remettre dans la discussion principale. Une fenêtre choisie ci-dessous est au contraire une copie : son onglet reste aussi dans la discussion principale.",
+SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK = "Remettre dans la discussion principale",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
