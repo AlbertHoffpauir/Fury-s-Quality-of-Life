@@ -299,7 +299,7 @@ end
 -- rest is in the box for the next Enter, until every set is posted. A link is never cut.
 local CHAT_MAX = 350
 local GO_ON_S = 60           -- a message you drop (Escape) ends it: after this long nothing comes anymore
-local REFILL_MS = 500        -- the chat box closes and the cursor goes away first
+local TYPING_MS = 200        -- while you type something else, it looks again this often
 local LINK_EVENT = QOL.name .. "LinkGear"
 local rest = nil             -- { links, needs, till }: links still to post, what the sent message must hold
 
@@ -341,7 +341,7 @@ local function GoOn(mine)
     if GetFrameTimeSeconds() > mine.till then
         StopLinking()
     elseif CHAT_SYSTEM:IsTextEntryOpen() then
-        zo_callLater(function() GoOn(mine) end, REFILL_MS)
+        zo_callLater(function() GoOn(mine) end, TYPING_MS)
     else
         FillLinks(mine.links)
     end
@@ -354,7 +354,7 @@ local function OnChat(_, channel, _, text, _, fromDisplayName)
     if channel ~= CHAT_CHANNEL_WHISPER_SENT and fromDisplayName ~= GetDisplayName() then return end
     if not string.find(text, mine.needs, 1, true) then return end
     mine.sent = true
-    zo_callLater(function() GoOn(mine) end, REFILL_MS)
+    GoOn(mine)
 end
 
 function FillLinks(links)

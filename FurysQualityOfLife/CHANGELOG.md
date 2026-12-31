@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.06
+- Link my gear: the next links are in the chat box the moment your message shows up in chat, without the half second wait. A reload of the UI is enough.
+
 ## 2026.12.31.05
 - Link my gear: with more sets than fit in one message, the rest is in the chat box by itself after you press Enter. Keep pressing Enter until every set is posted; Escape stops it. No second use needed anymore. A reload of the UI is enough.
 
