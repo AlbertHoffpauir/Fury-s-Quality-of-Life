@@ -9,6 +9,7 @@ QOL.CHAT_STAY_MIN, QOL.CHAT_STAY_MAX, QOL.CHAT_FADE_MAX = 5, 600, 30     -- seco
 QOL.GAME_CHAT_STAY, QOL.GAME_CHAT_FADE = 25, 2                          -- seconds, how the game fades a line
 local MOST_OF_SCREEN = 0.95     -- the game stops the chat at a small size
 local NEVER_MS = 24 * 3600 * 1000                                       -- a day: the background doesn't fade
+local LOOK_AGAIN_MS = 3000
 local GAME_DARK = 0.57          -- how dark the game's background art is, as in ChatWindows.lua
 
 local S                         -- QOL.SV()
@@ -86,11 +87,19 @@ function Look.FadeText()
     end
 end
 
--- The game fades the background a set time after the mouse left. Asked again with our time, it starts over.
+-- The background at full strength at once.
+local function ShowBack()
+    local _, _, _, _, full = GetChatContainerColors(CHAT_SYSTEM.primaryContainer.id)
+    ZO_ChatWindow:SetAlpha(full)
+end
+
+-- The game fades the background a set time after the mouse left. Asked again with our time, it starts over. While it waits
+-- it stays as it is, and at login that is clear: so it is shown in full first.
 local asking, followed = false, false
 local function FadeBack(container, delay)
     if asking or delay or not QOL.OwnChatSince() then return end
     asking = true
+    ShowBack()
     container:FadeOut(S.chatBackFade and S.chatBackStay * 1000 or NEVER_MS)
     asking = false
 end
@@ -123,16 +132,24 @@ function QOL.SetChatRest(rest)
     ZO_ChatWindow:GetNamedChild("Bg"):SetCenterColor(r, g, b, a)
 end
 
+-- In case the game cleared the background once more while the world was loading.
+local function StillClear()
+    if not QOL.OwnChatSince() or ZO_ChatWindow:GetAlpha() >= QOL.ChatRest() - 0.01 then return end
+    CHAT_SYSTEM.primaryContainer:FadeOut()
+end
+
 function Look.Apply()
     local main = CHAT_SYSTEM.primaryContainer   -- the only one the game keeps
     if not followed then SecurePostHook(main, "FadeOut", FadeBack) end
     followed = true
     SavedSize()
     Look.FadeText()
+    main:FadeIn()
+    ShowBack()                                  -- the colors are read next, and a clear window tells no color
     QOL.SetChatRest(QOL.ChatRest())
     QOL.RefreshChatDark()
-    main:FadeIn()
     main:FadeOut()
+    zo_callLater(StillClear, LOOK_AGAIN_MS)
 end
 
 function Look.Init()

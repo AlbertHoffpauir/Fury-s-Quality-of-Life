@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.16
+- Fixed: with Chat times and copy on, the main chat could still start out with a clear background after a login. It was asked to wait before fading while it was still clear, so it waited clear until the mouse touched it.
+- Coming from .15 a reload of the UI is enough.
+- Size: a few lines.
+
 ## 2026.12.31.15
 - **New in Chat windows: drag a tab off the main chat and it becomes a window.** An outline shows where it will be. The tab leaves the main chat and keeps its channels. Drag the window's tab onto the main chat until that lights up to put it back, or right-click it > Put back in the main chat.
 - As many windows as you have tabs, less the one the main chat keeps. It was three.
