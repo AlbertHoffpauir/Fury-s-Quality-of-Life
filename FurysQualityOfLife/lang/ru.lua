@@ -2019,6 +2019,7 @@ SI_FURYSQUALITYOFLIFE_RUN_SHARING = "Делятся уроном: <<1>> из <<2
 SI_FURYSQUALITYOFLIFE_RUN_SCORE = "Счёт: <<1>>",
 SI_FURYSQUALITYOFLIFE_RUN_VITALITY = "Осталось живучести: <<1>>/<<2>>",
 SI_FURYSQUALITYOFLIFE_RUN_KILLS = "Убито монстров: <<1>>",
+SI_FURYSQUALITYOFLIFE_RUN_MY_KILLS = "Ваши смертельные удары: <<1>>",
 SI_FURYSQUALITYOFLIFE_RUN_FLAWLESS = "Без смертей. Безупречно.",
 SI_FURYSQUALITYOFLIFE_RUN_BETWEEN_BOSSES = "между боссами",
 SI_FURYSQUALITYOFLIFE_RUN_GROUP_DAMAGE = "Урон группы (среднее за время боя)",

@@ -64,11 +64,11 @@ end
 
 -- Kills, then deaths.
 local function AddKills(r, left, Add, Blank, S_)
-    -- kills
-    local kills, killTotal = SortedKeys(r.kills), 0
-    for _, key in ipairs(kills) do killTotal = killTotal + r.kills[key] end
-    Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_KILLS), killTotal) })
-    for _, key in ipairs(kills) do Add(left, { Who(key), tostring(r.kills[key]) }, "sub") end
+    -- every monster (a run without that count shows only the next line), then your own killing blows
+    if r.died then Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_KILLS), r.died) }) end
+    local mine = 0
+    for _, n in pairs(r.kills) do mine = mine + n end
+    Add(left, { zo_strformat(S_(SI_FURYSQUALITYOFLIFE_RUN_MY_KILLS), mine) })
     Blank(left)
 
     -- deaths

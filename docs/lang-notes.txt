@@ -2020,6 +2020,7 @@ SI_FURYSQUALITYOFLIFE_RUN_SHARING	top strip | short | run summary
 SI_FURYSQUALITYOFLIFE_RUN_SCORE	top strip, trials | short | run summary
 SI_FURYSQUALITYOFLIFE_RUN_VITALITY	top strip, trials | short | run summary
 SI_FURYSQUALITYOFLIFE_RUN_KILLS	score card line | short | run summary
+SI_FURYSQUALITYOFLIFE_RUN_MY_KILLS	score card line, under Monsters killed | short | monsters the player gave the last hit
 SI_FURYSQUALITYOFLIFE_RUN_FLAWLESS	score card line | short | run summary
 SI_FURYSQUALITYOFLIFE_RUN_BETWEEN_BOSSES	where someone died, when no boss was up | short | run summary
 SI_FURYSQUALITYOFLIFE_RUN_GROUP_DAMAGE	score card heading | ~45 chars | run summary

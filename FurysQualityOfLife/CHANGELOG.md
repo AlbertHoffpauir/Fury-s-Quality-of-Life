@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.30.03
+- Run scorecard: "Monsters killed" now counts every monster death the game reports, whoever made the kill. Until now it counted only your own, so a healer or tank often saw 0. A new line under it, "Your killing blows", shows yours. Runs you already have show only your own. A reload of the UI is enough.
+
 ## 2026.12.30.02
 - The settings profiles of Fury's Account Sync can now keep the spots of the chat windows and Fury's Loot History, and move them when you switch. Needs Fury's Account Sync 2026.12.30.01. A reload of the UI is enough.
 

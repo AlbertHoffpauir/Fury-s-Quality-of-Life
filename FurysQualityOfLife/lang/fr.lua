@@ -2019,6 +2019,7 @@ SI_FURYSQUALITYOFLIFE_RUN_SHARING = "Partagent leurs dégâts : <<1>> sur <<2>>"
 SI_FURYSQUALITYOFLIFE_RUN_SCORE = "Score : <<1>>",
 SI_FURYSQUALITYOFLIFE_RUN_VITALITY = "Vitalité restante : <<1>>/<<2>>",
 SI_FURYSQUALITYOFLIFE_RUN_KILLS = "Monstres tués : <<1>>",
+SI_FURYSQUALITYOFLIFE_RUN_MY_KILLS = "Vos coups fatals : <<1>>",
 SI_FURYSQUALITYOFLIFE_RUN_FLAWLESS = "Aucune mort. Sans faute.",
 SI_FURYSQUALITYOFLIFE_RUN_BETWEEN_BOSSES = "entre les boss",
 SI_FURYSQUALITYOFLIFE_RUN_GROUP_DAMAGE = "Dégâts du groupe (moyenne sur le temps de combat)",
