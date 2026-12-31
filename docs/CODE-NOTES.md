@@ -624,8 +624,8 @@ Your own food counts only in the role you ate it in, once the new role has a def
 in or out of a dungeon or trial forgets it, so each run starts fresh; with Everywhere else ticked,
 only when the role has a default food.
 
-Where to eat: one check box per kind of place. "When a fight starts without food" covers the
-places not ticked: addons can't use items in combat, so it eats once that fight is over.
+Where to eat: one check box per kind of place. "When a fight starts without food" works in every
+place: first the key in the fight (FoodKey.lua), and without a bite it eats once that fight is over.
 
 Which buffs count as food: LibFoodDrinkBuff (a required library) knows nearly every
 food and drink. A food the addon saw you eat counts too.
@@ -656,6 +656,23 @@ The No food warning gives them in dungeons, trials and the like, with a flash an
 Auto eat gives them wherever it eats, as a chat line.
 ```
 
+## FoodKey.lua
+
+```text
+Tested in game Dec 31 2026: in combat SelectSlotItem (fill a wheel slot) is refused, outside it
+works through CallSecureProtected; SetCurrentQuickslot works in combat, and the food is eaten with
+the quickslot key.
+
+Which slot: the food is looked up on the wheel first, wherever you put it. If it isn't there it goes
+on a free slot, and foodWheel[character] = { slot, id } remembers that one. Only that slot is ever
+filled again (another role's food), and only while our food is still in it. A full wheel is left alone.
+
+Checked every 2 seconds by Food.lua's Tick, not while the mouse is free (you may be sorting the wheel),
+and at once when a food is picked or the box is ticked. Turning the box off leaves the food there.
+
+Auto eat waits while the food is your quickslot, so it can't eat a second one beside your key press.
+```
+
 ## FurysQualityOfLife.lua
 
 Above `FurysQualityOfLife = {}`:
@@ -684,6 +701,7 @@ Features so far:
   Bind.lua       bind set pieces for the Set Collection
   GameSettings.lua  game settings the menus don't show
   Food.lua       eat again before the food buff runs out; warning when you arrive without food
+  FoodKey.lua    a fight without food: the food is your quickslot for 5 seconds, a pop-up names the key
   Repair.lua     repair your gear with repair kits
   Charge.lua     charge your weapons with soul gems
   Pets.lua       put your pet and companion away in trials and other group content

@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.07
+- **Auto eat: one key press in a fight.** With "When a fight starts without food" ticked, your role's default food is your quickslot for 5 seconds when a fight starts without a food buff, and a pop-up names the key to hit. Then, or as soon as you have eaten, your own quickslot is back. Not pressed: it eats after the fight, as before. Works in every place now.
+- The default food of your role goes on a free slot of your quickslot wheel by itself, outside combat. Nothing of yours on the wheel is changed; the Food settings say so when the wheel is full. Change your role and the new role's food takes that slot.
+- New file FoodKey.lua: restart the game, a reload of the UI is not enough.
+
 ## 2026.12.31.06
 - Link my gear: the next links are in the chat box the moment your message shows up in chat, without the half second wait. A reload of the UI is enough.
 

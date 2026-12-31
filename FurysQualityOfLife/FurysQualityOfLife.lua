@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.06"
+QOL.version = "2026.12.31.07"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -245,7 +245,7 @@ local defaults = {
     foodEndless = true,
     foodBGs = true,
     foodElsewhere = false,     -- any other place
-    foodFight = false,         -- in a place not ticked: after a fight that started without food
+    foodFight = false,         -- a fight started without food: the key in the fight, or eat after it
     foodTank = 0,              -- default food per role: item id, 0 = none
     foodHealer = 0,
     foodDps = 0,

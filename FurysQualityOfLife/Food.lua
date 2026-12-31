@@ -149,6 +149,7 @@ local function OnEffect(_, changeType, _, _, _, beginTime, endTime, _, _, _, _, 
     if endTime - beginTime < LONG_BUFF then return end
     if IsXpBuff(abilityId) then return end
     gained = { abilityId = abilityId, at = GetGameTimeMilliseconds() }
+    if IsFoodBuff(abilityId) then QOL.EndFoodOffer(true) end
     Match()
 end
 
@@ -199,6 +200,12 @@ local function FindInBag(itemId)
         if same and IsItemUsable(BAG_BACKPACK, slot) then return slot end
     end
     return nil
+end
+
+-- The default food of your role and its slot in the bag; both can be nil.
+function QOL.RoleFood()
+    local itemId = DefaultFood()
+    return itemId, itemId and FindInBag(itemId)
 end
 
 -- The food you ate yourself, while you still have the role you ate it in: its buff, or nil. In another role
@@ -273,13 +280,16 @@ local function TimeToEat()
 end
 
 local function Tick()
-    if IsUnitInCombat("player") or IsUnitDeadOrReincarnating("player") then return end
+    if IsUnitInCombat("player") or IsUnitDeadOrReincarnating("player") or QOL.FoodOffered() then return end
+    if not IsGameCameraUIModeActive() then QOL.FoodToWheel() end   -- not while you may be sorting your wheel
     if triedAt > 0 and GetGameTimeMilliseconds() - triedAt < TRY_EVERY_MS then return end
     if TimeToEat() then Eat() end
 end
 
 local function OnCombat(_, inCombat)
-    if inCombat and not QOL.CurrentFoodBuff() then hungryFight = true end
+    if not inCombat or QOL.CurrentFoodBuff() then return end
+    hungryFight = true
+    QOL.OfferFood()
 end
 
 -- The default food drop-downs: every food and drink in your bag, A to Z, and the ones already picked even when
@@ -311,6 +321,7 @@ function QOL.FoodPicked(role)
     for character, keep in pairs(sv.foodKeep) do
         if not keep.role or keep.role == role then sv.foodKeep[character] = nil end
     end
+    QOL.FoodToWheel()
 end
 
 -- Reminders to eat
@@ -453,6 +464,7 @@ function QOL.RefreshFood()
     hungryFight = false
     if sv.foodEat and sv.foodFight then
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_PLAYER_COMBAT_STATE, OnCombat)
+        QOL.FoodToWheel()
     end
 end
 
@@ -461,6 +473,7 @@ function QOL.InitFood()
     sv.foodLearned = sv.foodLearned or {}
     sv.foodLinks = sv.foodLinks or {}
     sv.foodKeep = sv.foodKeep or {}
+    sv.foodWheel = sv.foodWheel or {}   -- per character: the wheel slot this addon filled, and with what
     sv.foodLast = nil   -- "the food this character ate last" is no longer used
     -- Where to eat was one choice, "instance" or "always", before it became check boxes
     if sv.foodWhere == "always" then sv.foodElsewhere = true end

@@ -978,6 +978,12 @@ SI_FURYSQUALITYOFLIFE_FOOD_ELSEWHERE	settings checkbox label | ~45 chars, wraps 
 SI_FURYSQUALITYOFLIFE_FOOD_ELSEWHERE_TIP	settings tooltip | long, wraps | auto eat, food buff
 SI_FURYSQUALITYOFLIFE_FOOD_FIGHT	settings checkbox label | ~45 chars, wraps | auto eat, food buff
 SI_FURYSQUALITYOFLIFE_FOOD_FIGHT_TIP	settings tooltip | long, wraps | auto eat, food buff
+SI_FURYSQUALITYOFLIFE_FOODKEY_TITLE	title above a settings description | one line, ~40 chars | auto eat, quickslot wheel
+SI_FURYSQUALITYOFLIFE_FOODKEY_NOTE	settings description, a status line follows | long, wraps | auto eat, quickslot wheel
+SI_FURYSQUALITYOFLIFE_FOODKEY_ON	status line in the settings, <<1>> = food name | one line | auto eat, quickslot wheel
+SI_FURYSQUALITYOFLIFE_FOODKEY_FULL	status line in the settings, <<1>> = food name | one line | auto eat, quickslot wheel
+SI_FURYSQUALITYOFLIFE_FOODKEY_NONE	status line in the settings | one line | auto eat, quickslot wheel
+SI_FURYSQUALITYOFLIFE_FOODKEY_HIT	center screen alert in combat, <<1>> = key name | short, one line | auto eat, quickslot wheel
 SI_FURYSQUALITYOFLIFE_INSTANCES_ONLY	dropdown choice, reused 3 times | short, ~20 chars | where auto eat or warnings work
 SI_FURYSQUALITYOFLIFE_EVERYWHERE	dropdown choice, reused 3 times | short, ~20 chars | where auto eat or warnings work
 SI_FURYSQUALITYOFLIFE_WARNING	title above a settings description, reused 3 times | one line, ~40 chars | food and repair warnings

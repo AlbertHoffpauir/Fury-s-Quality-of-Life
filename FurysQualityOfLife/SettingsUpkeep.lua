@@ -99,6 +99,10 @@ local function FoodPlace(field, name)
     return Under("foodEat", TickOn(field, Text(name), Text(SI_FURYSQUALITYOFLIFE_FOOD_WHERE_NOTE)))
 end
 
+local function FoodWheelNote()
+    return Text(SI_FURYSQUALITYOFLIFE_FOODKEY_NOTE) .. "\n" .. QOL.FoodWheelText()
+end
+
 function B.Food()
     foodDrops = {}
     QOL.gfListFills[#QOL.gfListFills + 1] = FillFoodDrops
@@ -114,6 +118,7 @@ function B.Food()
         FoodDrop(LFG_ROLE_TANK),
         FoodDrop(LFG_ROLE_HEAL),
         FoodDrop(LFG_ROLE_DPS),
+        Note(FoodWheelNote, Text(SI_FURYSQUALITYOFLIFE_FOODKEY_TITLE)),
         Note(Text(SI_FURYSQUALITYOFLIFE_FOOD_WHERE_NOTE), Text(SI_FURYSQUALITYOFLIFE_WHERE_TO_EAT)),
         FoodPlace("foodDungeons", SI_FURYSQUALITYOFLIFE_GROUP_DUNGEONS_2),
         FoodPlace("foodTrials", SI_RAIDCATEGORY0),
