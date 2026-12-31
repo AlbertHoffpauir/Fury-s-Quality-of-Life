@@ -434,6 +434,26 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - While you are hidden (crouched with the eye closed, or invisible), the game's own "Auto Loot Stolen" setting is turned on, so stolen items are looted the way the game auto loots. The moment you are seen or stand up, it is turned off again. It is also turned off at logout and when you turn this off, so it can never stay stuck on. The game's "Auto Loot" must be on for it to work. Taking stolen items can earn a bounty if someone sees you.
 - If any other addons have this turned on, turn it off there so only one of them does it.
 
+## Chat log
+
+*Starts turned off.*  
+
+- The game can write all your chat to a file, live\Logs\ChatLog.log. That file leaves out which account and guild a line belongs to, the names of linked items, and every system message. This keeps those for 14 days, together with the events you tick below.
+- **Turn on the game's chat log:** Turns the game's own chat log on when you log in, if it is off. Type /chatlog to turn it on or off by hand.
+- **Leave this account out:** Saves nothing while you play this account, only that some chat was left out, without the account's name. The game's own file still gets its chat while the game's chat log is on.
+- **Achievements, collectibles, leads and motifs:** Each achievement, collectible, antiquity lead and motif page you get.
+- **Deaths:** Each time you die, and what killed you.
+- **Dungeon and trial runs:** When you go in and out of a dungeon, trial or arena, on normal or veteran, and a trial's score and time.
+- **Group members:** Who joins and leaves your groups, and who was there before you.
+- **Guild events:** Who joins and leaves your guilds, and rank changes, while you are online.
+- **Levels, champion points and research:** Each new level and champion point, and each trait your crafters finish.
+- **Loot and gold:** What you loot, and gold and other currencies you get or spend. Bank deposits and withdrawals are left out.
+- **Mail:** Sender, subject, gold and attachments of each mail you open, and who you send mail to. Guild store sales come by mail, so they are here too. The text of a mail is not saved.
+- **Places:** Each zone you go to.
+- **Quests:** Each quest you start and finish, pledges too.
+- **System messages:** The lines in your chat from the game itself and from your addons.
+- The game writes all this to your disk when you log out, quit or reload the UI. The newest 25,000 lines are kept, all accounts together.
+
 ## Chat windows
 
 *Starts turned off.*  

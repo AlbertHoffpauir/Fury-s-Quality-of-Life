@@ -20,7 +20,7 @@ local KINDS = {
             { "ArmorLock", button = "lockButtons" }, { "AutoCharge", auto = "chargeWeapons" },
             { "AutoInvite", auto = "autoInvite" }, { "AutoRepair", auto = "repairKits", own = { "repairMerchant" } },
             { "Callouts", auto = "chestCallout" }, { "Callouts", auto = "sackCallout" },
-            { "CloudrestSwap", auto = "cloudrestSwap" }, { "CombatLog" },
+            { "ChatNotes", auto = "notes" }, { "CloudrestSwap", auto = "cloudrestSwap" }, { "CombatLog" },
             { "Containers", button = "openAll", auto = "bonusOpen" }, { "CraftOrder" },
             { "Deconstruct", button = "selectAll", auto = "autoDecon" }, { "DestroyWrits", button = "destroyWrits" },
             { "DismissPets", auto = "petsAway" }, { "Fishing", auto = "fishBait", prefix = true },

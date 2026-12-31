@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.09
+- **New: Chat log** (off until you turn it on). The game can write your chat to a file, but leaves out the account, the guild names, the names of linked items and every system message. This keeps those for 14 days, with the events you tick: achievements, collectibles, leads and motifs; deaths; dungeon and trial runs; group members; guild events; levels and research; loot and gold; mail; places; quests; system messages.
+- It turns the game's own chat log on for you at login (a switch of its own). One switch leaves an account out.
+- Two new files: restart the game, a reload of the UI is not enough.
+- Size: a new feature with 13 switches and their texts. It listens to nothing while it is off; each kind of event listens only while ticked.
+
 ## 2026.12.31.08
 - Fixed: Chat windows, with a chat addon that lets you click a message's text: after a reload, clicking the text of an old line could copy another message or start a reply to the wrong player. The text of saved lines is plain now, lines saved before this version too. Names, items and web links in them work as before. A reload of the UI is enough.
 

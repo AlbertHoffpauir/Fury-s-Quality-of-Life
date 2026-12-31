@@ -176,6 +176,8 @@ local function WithoutLineNumbers(text)
     end))
 end
 
+QOL.WithoutLineNumbers = WithoutLineNumbers   -- used by ChatNotes.lua
+
 local function Remember(tabName, text, r, g, b)
     if S.chatWinHours <= 0 then return end
     text = WithoutLineNumbers(text)

@@ -414,6 +414,46 @@ your feet. When a weapon needs a charge and there is no filled soul gem, an opti
 says so (once, until you have gems again or change zones).
 ```
 
+## ChatNotes.lua, ChatNotesEvents.lua
+
+The Chat log feature (QOL.SV().notes). The game writes ChatLog.log at once, line by line: `time channel,name,text`.
+It has no account, only guild SLOT numbers (12-16 guild, 17-21 officer), bare item links and no system lines. These two
+files save what is missing; the Windows side joins both by time. Saved in the same file as every setting, so it reaches
+the disk at a logout, quit or /reloadui, never in between.
+
+- `noteLines`: a list of texts, oldest first, all accounts together. 14 days, 25,000 lines at most (a saved file with
+  about 300,000 texts can't be read by the game any more).
+- `noteEnd`: when the last stretch of play ended. The next login turns it into an E line.
+- `noteSkip[account] = true`: accounts left out. `noteGuilds`, `noteGuildsTime`: what the last G lines said.
+
+One text a line: `seconds;KIND;part;part;...` (seconds since 1970, UTC). Only the last part may hold a ";".
+Data in links is what stands between `|H0:` and `|h`, the same as in the game's log. Names are in the game's language.
+
+```text
+S;account;server;character          play starts (login or reload)
+X;                                  play starts on an account that is left out (no name)
+E;                                  play ended
+G;slot;guild name                   the guilds of the account, at the start, when they change and once a day
+N;quality;link data;name            the name of a linked item, collectible, achievement or ability
+M;text                              a system message
++;text                              the rest of the line before it (cut at 1,500 bytes)
+L;count;quality;link data;name      loot (link data empty: a quest item)
+C;change;reason;name                gold and other currencies; reason = CURRENCY_CHANGE_REASON_...
+R;in;difficulty;;zone               into a dungeon, trial or arena (1 normal, 2 veteran)
+R;out;;;zone    R;start;;;trial     R;failed;score;;trial
+R;done;score;milliseconds;trial     both empty for a Group Finder dungeon
+K;damage;who;attack                 you died
+A;achievement;points;name   A;collectible;;name   A;lead;;name   A;motif;page;style
+V;level;level;   V;champion;points;   V;research;trait;item
+P;zone                              you arrived
+W;with;account;character            already in the group; also joined and left. W;in;; and W;out;; are you
+I;got;received;from;gold;cod;subject    a mail you opened; may come again after a reload: same received time
+J;count;quality;link data;name      an attachment of the mail before it
+I;sent;seconds;to;0;0;
+U;joined;account;;guild   U;left;account;;guild   U;rank;account;rank;guild
+Q;started;name   Q;done;name
+```
+
 ## ChatWindows.lua
 
 Above `local QOL = FurysQualityOfLife`:
@@ -690,6 +730,7 @@ Features so far:
   Locks.lua      lock or unlock everything the character is wearing
   Dungeons.lua   Dungeon Finder in A to Z order, DLC dungeons in gold
   CombatLog.lua  the game's combat log on in the places you pick, off when you leave
+  ChatNotes.lua  chat log: what the game's own chat log leaves out; ChatNotesEvents.lua the events
   GroupNames.lua @names in the group window and leaderboards
   Callouts.lua   chest and heavy sack callouts in the group chat box (you press Enter)
   WhoPulled.lua  who pulled, in your own chat window

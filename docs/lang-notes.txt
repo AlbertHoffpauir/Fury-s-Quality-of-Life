@@ -2164,3 +2164,34 @@ SI_FURYSQUALITYOFLIFE_CMD_STICKERDEBUG	card, one line of the Slash command list 
 SI_FURYSQUALITYOFLIFE_CMD_ARMORYCHECK	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
 SI_FURYSQUALITYOFLIFE_CMD_BINDDEBUG	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
 SI_FURYSQUALITYOFLIFE_CMD_LIGHTSDEBUG	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
+SI_FURYSQUALITYOFLIFE_NOTES	settings box name | one line, ~30 chars | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_TEXT	settings description | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_SWITCH	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_SWITCH_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_GAMELOG	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_GAMELOG_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_SKIP	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_SKIP_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_WHEN	settings description | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_FINDS	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_FINDS_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_DEATHS	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_DEATHS_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_RUNS	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_RUNS_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_GROUP	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_GROUP_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_GUILD	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_GUILD_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_LEVELS	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_LEVELS_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_LOOT	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_LOOT_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_MAIL	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_MAIL_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_PLACES	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_PLACES_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_QUESTS	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_QUESTS_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM_TIP	settings tooltip | long, wraps | chat log, a record of chat and events

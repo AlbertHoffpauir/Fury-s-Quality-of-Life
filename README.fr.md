@@ -436,6 +436,26 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Tant que vous êtes caché (accroupi avec l'œil fermé, ou invisible), le paramètre du jeu « Butin volé auto » est activé, donc les objets volés sont ramassés comme le jeu ramasse le butin automatiquement. Dès que vous êtes vu ou que vous vous relevez, il est désactivé de nouveau. Il est aussi désactivé à la déconnexion et quand vous désactivez cette option, pour qu'il ne puisse jamais rester activé. Le « Butin auto » du jeu doit être activé pour que cela fonctionne. Prendre des objets volés peut vous valoir une prime si quelqu'un vous voit.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
+## Journal de discussion
+
+*Désactivé au départ.*  
+
+- Le jeu peut écrire toute votre discussion dans un fichier, live\Logs\ChatLog.log. Il y manque le compte et la guilde de chaque ligne, le nom des objets en lien et tous les messages système. Ceci les garde 14 jours, avec les événements que vous cochez ci-dessous.
+- **Activer le journal de discussion du jeu:** Active le journal de discussion du jeu à la connexion, s'il est désactivé. Tapez /chatlog pour l'activer ou le désactiver à la main.
+- **Laisser ce compte de côté:** N'enregistre rien pendant que vous jouez ce compte, seulement que de la discussion a été laissée de côté, sans le nom du compte. Le fichier du jeu reçoit quand même sa discussion tant que le journal du jeu est activé.
+- **Succès, objets de collection, pistes et motifs:** Chaque succès, objet de collection, piste d'antiquité et page de motif que vous obtenez.
+- **Morts:** Chaque fois que vous mourez, et ce qui vous a tué.
+- **Donjons et épreuves:** Quand vous entrez dans un donjon, une épreuve ou une arène et en sortez, en normal ou vétéran, avec le score et le temps d'une épreuve.
+- **Membres du groupe:** Qui rejoint et quitte vos groupes, et qui était là avant vous.
+- **Événements de guilde:** Qui rejoint et quitte vos guildes, et les changements de rang, pendant que vous êtes en ligne.
+- **Niveaux, points de champion et recherches:** Chaque nouveau niveau et point de champion, et chaque trait dont la recherche se termine.
+- **Butin et or:** Ce que vous récupérez, et l'or et les autres monnaies que vous gagnez ou dépensez. Les dépôts et retraits à la banque sont laissés de côté.
+- **Courrier:** Expéditeur, objet, or et pièces jointes de chaque courrier que vous ouvrez, et à qui vous en envoyez. Les ventes en boutique de guilde arrivent par courrier, elles sont donc ici aussi. Le texte d'un courrier n'est pas enregistré.
+- **Lieux:** Chaque zone où vous allez.
+- **Quêtes:** Chaque quête que vous commencez et terminez, les serments aussi.
+- **Messages système:** Les lignes de votre discussion qui viennent du jeu et de vos addons.
+- Le jeu écrit tout cela sur le disque quand vous vous déconnectez, quittez le jeu ou rechargez l'interface. Les 25 000 lignes les plus récentes sont gardées, tous comptes confondus.
+
 ## Fenêtres de discussion
 
 *Désactivé au départ.*  

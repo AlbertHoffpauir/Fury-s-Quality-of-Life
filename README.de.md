@@ -436,6 +436,26 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Solange du verborgen bist (geduckt mit geschlossenem Auge oder unsichtbar), wird die Einstellung „Gestohlenes automatisch plündern“ des Spiels eingeschaltet, gestohlene Gegenstände werden also so geplündert, wie das Spiel automatisch plündert. Sobald du gesehen wirst oder aufstehst, wird sie wieder ausgeschaltet. Sie wird auch beim Ausloggen und beim Ausschalten hiervon ausgeschaltet, kann also nie an hängen bleiben. „Automatisch plündern“ des Spiels muss an sein, damit es funktioniert. Gestohlenes zu nehmen kann ein Kopfgeld bringen, wenn dich jemand sieht.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
+## Chatprotokoll
+
+*Startet ausgeschaltet.*  
+
+- Das Spiel kann deinen ganzen Chat in eine Datei schreiben, live\Logs\ChatLog.log. In dieser Datei fehlt, zu welchem Account und welcher Gilde eine Zeile gehört, wie verlinkte Gegenstände heißen, und jede Systemnachricht. Das wird hier 14 Tage lang aufgehoben, zusammen mit den Ereignissen, die du unten anhakst.
+- **Chatprotokoll des Spiels einschalten:** Schaltet das eigene Chatprotokoll des Spiels beim Einloggen ein, falls es aus ist. Mit /chatlog schaltest du es von Hand ein oder aus.
+- **Diesen Account auslassen:** Speichert nichts, solange du diesen Account spielst, nur dass Chat ausgelassen wurde, ohne den Namen des Accounts. Die Datei des Spiels bekommt seinen Chat trotzdem, solange das Chatprotokoll des Spiels an ist.
+- **Errungenschaften, Sammlungsstücke, Spuren und Stile:** Jede Errungenschaft, jedes Sammlungsstück, jede Antiquitätenspur und jede Stilseite, die du bekommst.
+- **Tode:** Jedes Mal, wenn du stirbst, und was dich getötet hat.
+- **Verliese und Prüfungen:** Wann du ein Verlies, eine Prüfung oder eine Arena betrittst und verlässt, normal oder Veteran, dazu Punkte und Zeit einer Prüfung.
+- **Gruppenmitglieder:** Wer zu deinen Gruppen kommt und sie verlässt, und wer schon vor dir da war.
+- **Gildenereignisse:** Wer deinen Gilden beitritt und sie verlässt, und Rangänderungen, solange du online bist.
+- **Stufen, Championpunkte und Analysen:** Jede neue Stufe, jeder Championpunkt und jede Eigenschaft, deren Analyse fertig wird.
+- **Beute und Gold:** Was du plünderst, und Gold und andere Währungen, die du bekommst oder ausgibst. Ein- und Auszahlungen bei der Bank bleiben außen vor.
+- **Post:** Absender, Betreff, Gold und Anhänge jeder Nachricht, die du öffnest, und wem du Post schickst. Verkäufe im Gildenladen kommen per Post, also stehen sie auch hier. Der Text einer Nachricht wird nicht gespeichert.
+- **Orte:** Jedes Gebiet, in das du gehst.
+- **Quests:** Jede Quest, die du annimmst und abschließt, auch Gelöbnisse.
+- **Systemnachrichten:** Die Zeilen in deinem Chat vom Spiel selbst und von deinen Addons.
+- Das Spiel schreibt all das auf die Festplatte, wenn du dich ausloggst, das Spiel beendest oder die Oberfläche neu lädst. Aufgehoben werden die neuesten 25.000 Zeilen, alle Accounts zusammen.
+
 ## Chatfenster
 
 *Startet ausgeschaltet.*  

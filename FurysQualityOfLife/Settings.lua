@@ -16,7 +16,7 @@ local BOXES = {
     "CloudrestSwap", "CombatLog", "GroupNames", "Callouts", "WhoPulled", "RunSummary", "GroupShare", "SkillBars", "GroupFrames",
     "ResourceBars", "SidePanel", "StackTracker", "ArmoryStyle", "StickerbookBind", "Food", "Reminders",
     "AutoRepair", "AutoCharge", "DismissPets", "MailNotices", "GroupNotices", "LeaderPrompt", "FriendLines",
-    "Wayshrine", "AutoConfirm", "SneakLoot", "AutoInvite", "Leads", "SurveyMaps", "ChatWindows", "LootHistory",
+    "Wayshrine", "AutoConfirm", "SneakLoot", "AutoInvite", "Leads", "SurveyMaps", "ChatWindows", "ChatNotes", "LootHistory",
     "GroupFinder", "CloseBooks", "Containers", "CraftOrder", "GearSets", "DestroyWrits", "HouseEditor",
     "HouseLights", "Housefly", "Rapport", "SkipDialog", "TomeChallenges", "GearCheck", "QuestTracker",
     "QuickslotPicker",

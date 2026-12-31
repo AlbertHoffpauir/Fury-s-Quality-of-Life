@@ -86,6 +86,43 @@ function B.ChatWindows()
     return Box(Text(SI_FURYSQUALITYOFLIFE_CHAT_WINDOWS), On("chatWindows"), ChatTabs(), ChatLook())
 end
 
+-- One tick a kind of line: { saved switch, name, hover text, starts ticked }.
+local NOTE_KINDS = {
+    { "noteFinds", SI_FURYSQUALITYOFLIFE_NOTES_FINDS, SI_FURYSQUALITYOFLIFE_NOTES_FINDS_TIP, true },
+    { "noteDeaths", SI_FURYSQUALITYOFLIFE_NOTES_DEATHS, SI_FURYSQUALITYOFLIFE_NOTES_DEATHS_TIP },
+    { "noteRuns", SI_FURYSQUALITYOFLIFE_NOTES_RUNS, SI_FURYSQUALITYOFLIFE_NOTES_RUNS_TIP, true },
+    { "noteGroup", SI_FURYSQUALITYOFLIFE_NOTES_GROUP, SI_FURYSQUALITYOFLIFE_NOTES_GROUP_TIP, true },
+    { "noteGuild", SI_FURYSQUALITYOFLIFE_NOTES_GUILD, SI_FURYSQUALITYOFLIFE_NOTES_GUILD_TIP },
+    { "noteLevels", SI_FURYSQUALITYOFLIFE_NOTES_LEVELS, SI_FURYSQUALITYOFLIFE_NOTES_LEVELS_TIP },
+    { "noteLoot", SI_FURYSQUALITYOFLIFE_NOTES_LOOT, SI_FURYSQUALITYOFLIFE_NOTES_LOOT_TIP, true },
+    { "noteMail", SI_FURYSQUALITYOFLIFE_NOTES_MAIL, SI_FURYSQUALITYOFLIFE_NOTES_MAIL_TIP },
+    { "notePlaces", SI_FURYSQUALITYOFLIFE_NOTES_PLACES, SI_FURYSQUALITYOFLIFE_NOTES_PLACES_TIP },
+    { "noteQuests", SI_FURYSQUALITYOFLIFE_NOTES_QUESTS, SI_FURYSQUALITYOFLIFE_NOTES_QUESTS_TIP },
+    { "noteSystem", SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM, SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM_TIP, true },
+}
+
+local function NoteKinds()
+    local options = { Sub(Text(SI_FURYSQUALITYOFLIFE_WHAT_IT_SAVES)) }
+    for _, kind in ipairs(NOTE_KINDS) do
+        local Make = kind[4] and TickOn or Tick
+        options[#options + 1] = Under("notes", Make(kind[1], Text(kind[2]), Text(kind[3]), QOL.RefreshChatNotes))
+    end
+    return options
+end
+
+function B.ChatNotes()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_NOTES), On("notes"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_NOTES_TEXT)),
+        Switch("notes", Text(SI_FURYSQUALITYOFLIFE_NOTES_SWITCH), Text(SI_FURYSQUALITYOFLIFE_NOTES_SWITCH_TIP),
+            QOL.RefreshChatNotes),
+        Under("notes", TickOn("noteGameLog", Text(SI_FURYSQUALITYOFLIFE_NOTES_GAMELOG),
+            Text(SI_FURYSQUALITYOFLIFE_NOTES_GAMELOG_TIP), QOL.RefreshChatNotes)),
+        Under("notes", { type = "checkbox", name = Text(SI_FURYSQUALITYOFLIFE_NOTES_SKIP),
+            tooltip = Text(SI_FURYSQUALITYOFLIFE_NOTES_SKIP_TIP), getFunc = QOL.IsAccountLeftOut,
+            setFunc = QOL.LeaveAccountOut, default = false }),
+    }, NoteKinds(), { Note(Text(SI_FURYSQUALITYOFLIFE_NOTES_WHEN)) })
+end
+
 -- Ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only)
 function B.Rapport()
     return Box(Text(SI_FURYSQUALITYOFLIFE_COMPANION_RAPPORT), On("rapportLines"), {

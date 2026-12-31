@@ -436,6 +436,26 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Mientras estás oculto (agachado con el ojo cerrado, o invisible), se activa el ajuste propio del juego "Saqueo automático de objetos robados", así que los objetos robados se saquean como el juego saquea automáticamente. En el momento en que te ven o te levantas, se desactiva de nuevo. También se desactiva al cerrar sesión y cuando desactivas esto, así que nunca puede quedarse activado por error. El "Saqueo automático" del juego debe estar activado para que funcione. Coger objetos robados puede costarte una recompensa por tu cabeza si alguien te ve.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
+## Registro del chat
+
+*Empieza desactivado.*  
+
+- El juego puede escribir todo tu chat en un archivo, live\Logs\ChatLog.log. En él faltan la cuenta y el gremio de cada línea, el nombre de los objetos enlazados y todos los mensajes del sistema. Esto los guarda 14 días, junto con los sucesos que marques abajo.
+- **Activar el registro del chat del juego:** Activa el registro del chat del propio juego al iniciar sesión, si está desactivado. Escribe /chatlog para activarlo o desactivarlo a mano.
+- **Dejar fuera esta cuenta:** No guarda nada mientras juegas con esta cuenta, solo que se dejó chat fuera, sin el nombre de la cuenta. El archivo del juego sigue recibiendo su chat mientras el registro del juego esté activado.
+- **Logros, coleccionables, pistas y motivos:** Cada logro, coleccionable, pista de antigüedad y página de motivo que consigues.
+- **Muertes:** Cada vez que mueres, y qué te mató.
+- **Mazmorras y pruebas:** Cuándo entras y sales de una mazmorra, prueba o arena, en normal o veterano, y la puntuación y el tiempo de una prueba.
+- **Miembros del grupo:** Quién entra y sale de tus grupos, y quién estaba antes que tú.
+- **Sucesos de gremio:** Quién entra y sale de tus gremios, y los cambios de rango, mientras estás conectado.
+- **Niveles, puntos de campeón e investigación:** Cada nivel y punto de campeón nuevo, y cada rasgo cuya investigación termina.
+- **Botín y oro:** Lo que saqueas, y el oro y otras monedas que ganas o gastas. Los depósitos y retiradas del banco quedan fuera.
+- **Correo:** Remitente, asunto, oro y adjuntos de cada correo que abres, y a quién envías correo. Las ventas de la tienda del gremio llegan por correo, así que también están aquí. El texto de un correo no se guarda.
+- **Lugares:** Cada zona a la que vas.
+- **Misiones:** Cada misión que empiezas y terminas, también los compromisos.
+- **Mensajes del sistema:** Las líneas de tu chat que vienen del propio juego y de tus addons.
+- El juego escribe todo esto en el disco cuando cierras sesión, sales del juego o recargas la interfaz. Se guardan las 25.000 líneas más nuevas, entre todas las cuentas.
+
 ## Ventanas de chat
 
 *Empieza desactivado.*  
