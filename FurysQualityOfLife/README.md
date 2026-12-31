@@ -446,11 +446,11 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - **Guild numbers:** Puts a guild's number in front of its name, such as [1-My guild]. New lines only.
 - **Short lines:** Leaves out the words around a name in say, yell, zone, group and tells, such as "says" and [Zone]. New lines only.
 - **Coming from pChat:** The game's own channel colors are changed to pChat's, once for each character; after that you change them in the game's settings or here.
-- **Background darkness:** Makes the background of the main chat darker, in percent. 0 = as it is without this, 100 = solid black. While you don't use the chat, Minimum Transparency below still thins it out. 0 to begin with.
+- **Background darkness:** Makes the background of the main chat darker, in percent. 0 = as it is without this, 100 = solid black. Above 0 it stays this dark all the time, also while you don't use the chat. 0 to begin with.
 - **Old lines fade away:** Lines go after a while, as in the game's chat, and come back when the mouse is on the chat. Off: every line stays. Chat windows that fade when idle follow this too.
 - **Seconds a line stays:** How long a line stays before it starts to fade. The game's own is 25.
 - **Seconds a line takes to fade:** How long it takes until the line is gone. 0: at once. The game's own is 2.
-- **The background fades:** The chat's background goes back to its resting darkness after the mouse has left it, as in the game. Off: it stays dark.
+- **The background fades:** The chat's background goes back to its resting darkness after the mouse has left it, as in the game. Off: it stays dark. With Background darkness above 0 only the tabs and buttons fade.
 - **Seconds the background stays dark:** How long the chat's background stays dark after the mouse has left it. The game's own is 3.
 - **The game's own chat settings:** These are the game's own settings, the same ones as in Settings > Social. A change here shows there too.
 - **Channel to color:** Pick a channel, then press the button to give it another color. The list shows each channel in its color. Lines already in your chat keep the old one until the next login or reload.

@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.18
+- Fixed: Background darkness at 100 was not solid black, the game's Minimum Transparency thinned it out while the chat rested. Above 0 the background now stays exactly as dark as the slider says, in the main chat and in the windows that match it.
+- A note at "Bring over from pChat" says that it changes the game's own channel colors.
+- A reload of the UI is enough.
+- Size: a few lines and one text.
+
 ## 2026.12.31.17
 - **Coming from pChat: its channel colors now go into the game's own channel colors,** once for each character, and the game's colors are used from then on. The switch "pChat's colors" is gone. The game has one color a channel, so a name has the same color as its words.
 - The colors of non-player characters can be picked in the chat settings too.

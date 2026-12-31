@@ -448,11 +448,11 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - **Numéros de guilde :** Met le numéro de la guilde devant son nom, par exemple [1-Ma guilde]. Nouvelles lignes seulement.
 - **Lignes courtes :** Retire les mots autour du nom dans dire, crier, zone, groupe et messages privés, par exemple « dit » et [Zone]. Nouvelles lignes seulement.
 - **En venant de pChat :** Les couleurs des canaux du jeu prennent celles de pChat, une fois pour chaque personnage ; ensuite, changez-les dans les paramètres du jeu ou ici.
-- **Opacité du fond noir :** Assombrit le fond de la discussion principale, en pourcentage. 0 = comme sans ce réglage, 100 = noir opaque. Quand vous n'utilisez pas la discussion, la transparence minimale plus bas l'éclaircit toujours. 0 au départ.
+- **Opacité du fond noir :** Assombrit le fond de la discussion principale, en pourcentage. 0 = comme sans ce réglage, 100 = noir opaque. Au-dessus de 0, il garde toujours cette opacité, même quand vous n'utilisez pas la discussion. 0 au départ.
 - **Estomper les anciennes lignes :** Les lignes disparaissent après un moment, comme dans le chat du jeu, et reviennent quand la souris est sur le chat. Désactivé : toutes les lignes restent. Les fenêtres de chat qui s'estompent au repos suivent aussi ce réglage.
 - **Secondes d'affichage d'une ligne :** Durée d'affichage d'une ligne avant qu'elle commence à s'estomper. Celle du jeu est de 25.
 - **Secondes pour estomper une ligne :** Temps nécessaire pour que la ligne disparaisse. 0 : tout de suite. Celui du jeu est de 2.
-- **Le fond s'estompe :** Le fond de la discussion revient à son opacité au repos quand la souris l'a quitté, comme dans le jeu. Désactivé : il reste sombre.
+- **Le fond s'estompe :** Le fond de la discussion revient à son opacité au repos quand la souris l'a quitté, comme dans le jeu. Désactivé : il reste sombre. Si l'obscurité du fond est au-dessus de 0, seuls les onglets et les boutons s'estompent.
 - **Secondes où le fond reste sombre :** Durée pendant laquelle le fond du chat reste sombre après le départ de la souris. Celle du jeu est de 3.
 - **Les réglages de discussion du jeu :** Ce sont les réglages du jeu lui-même, les mêmes que dans Paramètres > Social. Un changement ici se voit aussi là-bas.
 - **Canal à colorer :** Choisissez un canal, puis appuyez sur le bouton pour changer sa couleur. La liste montre chaque canal dans sa couleur. Les lignes déjà affichées gardent l'ancienne jusqu'à la prochaine connexion ou au prochain rechargement.

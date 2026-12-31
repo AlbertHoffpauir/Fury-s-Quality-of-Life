@@ -478,6 +478,9 @@ as the game wrote it. Colors are the game's own channel colors only. pChat's, `c
 pChat shows it, are written into them by Style.Paint, once per character (`chatLook.painted`), as the game keeps chat colors per
 character. The color picker changes the game's color, and that list too for the characters still to come.
 
+Darkness (chatDark) above 0: the background control gets SetInheritAlpha(false), so the window's fade (its alpha rests at the
+game's Minimum Transparency, 0.84 on Albert's) no longer thins it; windows that match do the same (QOL.MainChatDark).
+
 ChatLook.lua: size, fades and darkness of the main chat window. Size and fade: the game limits the chat's size (container.system.maxContainerWidth/Height); LiftLimit runs before its
 CalculateConstraints, and SavedSize puts back what the game saved (container.settings). ChatTextFade gives stay and fade
 seconds, 0 and 0 = never, for the main chat and ChatWindows.lua. FadeBack asks the game's FadeOut again with our delay;

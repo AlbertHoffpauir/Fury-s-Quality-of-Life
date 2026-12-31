@@ -28,13 +28,21 @@ function Look.TakeOver()
     later.alwaysShowChat, later.chatTextFadeBegin, later.chatTextFadeDuration = nil, nil, nil
 end
 
--- The main chat's background. What was there before is kept, for when the slider goes back to 0.
+-- The main chat's background. What was there before is kept, for when the slider goes back to 0. Above 0 it is as dark as
+-- the slider says all the time: it takes no part in the fading of the window, which would let the world shine through.
 local before
+
+-- How solid it is, 0 to 1; nil while the slider is at 0. For the windows that match the main chat (ChatArt.lua) too.
+function QOL.MainChatDark()
+    return before and GAME_DARK + (1 - GAME_DARK) * S.chatDark / 100
+end
+
 local function Darken()
     local bg = ZO_ChatWindow:GetNamedChild("Bg")
     if S.chatDark == 0 or not S.ownChat then
         if not before then return end
         if before.gameArt then QOL.GameChatArt(bg) end
+        bg:SetInheritAlpha(true)
         bg:SetCenterColor(before.r, before.g, before.b, before.a)
         before = nil
         return
@@ -48,7 +56,8 @@ local function Darken()
             bg:SetEdgeColor(0, 0, 0, 0)
         end
     end
-    bg:SetCenterColor(0, 0, 0, GAME_DARK + (1 - GAME_DARK) * S.chatDark / 100)
+    bg:SetInheritAlpha(false)
+    bg:SetCenterColor(0, 0, 0, QOL.MainChatDark())
 end
 
 function QOL.RefreshChatDark()

@@ -177,5 +177,6 @@ function B.OwnChat()
         Switch("ownChat", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP),
             QOL.RefreshOwnChat),
         Button(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP), QOL.TakeOverPChat),
+        Note(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NOTE)),
     }, LineLook(), ChatFade(), GameChat(), { OtherAddons() })
 end

@@ -234,7 +234,7 @@ local function ApplyBackground()
     if S.lootHistMatch then
         local _, _, _, resting = GetChatContainerColors(1)   -- 1 = the main chat
         QOL.MainChatArt(win.bg)
-        win.bg:SetAlpha(resting)
+        win.bg:SetAlpha(QOL.MainChatDark() and 1 or resting)
         return
     end
     local r, g, b = QOL.Theme.PANEL:UnpackRGB()   -- the theme's panel color

@@ -2239,3 +2239,4 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP	settings tooltip | long, wraps | own chat
 SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE	note heading	~40 chars | chat windows: a tab dragged off the main chat
 SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG	settings note	long, wraps | chat windows: a tab dragged off the main chat
 SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK	right-click menu	~40 chars | chat windows: the window's tab goes back
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NOTE	settings note under a button	long, wraps | own chat: bringing over pChat's settings

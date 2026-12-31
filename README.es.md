@@ -448,11 +448,11 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - **Números de gremio:** Pone el número del gremio delante de su nombre, por ejemplo [1-Mi gremio]. Solo líneas nuevas.
 - **Líneas cortas:** Quita las palabras alrededor del nombre en decir, gritar, zona, grupo y susurros, como "dice" y [Zona]. Solo líneas nuevas.
 - **Si vienes de pChat:** Los colores de los canales del juego pasan a ser los de pChat, una vez por personaje; después los cambias en los ajustes del juego o aquí.
-- **Oscuridad del fondo:** Oscurece el fondo del chat principal, en porcentaje. 0 = como sin este ajuste, 100 = negro sólido. Mientras no usas el chat, la transparencia mínima de más abajo lo sigue aclarando. Al principio 0.
+- **Oscuridad del fondo:** Oscurece el fondo del chat principal, en porcentaje. 0 = como sin este ajuste, 100 = negro sólido. Por encima de 0 siempre queda así de oscuro, también mientras no usas el chat. Al principio 0.
 - **Desvanecer las líneas antiguas:** Las líneas desaparecen tras un rato, como en el chat del juego, y vuelven cuando el ratón está sobre el chat. Desactivado: todas las líneas se quedan. Las ventanas de chat que se atenúan en reposo también siguen este ajuste.
 - **Segundos que se queda una línea:** Cuánto tiempo se queda una línea antes de empezar a desvanecerse. En el juego son 25.
 - **Segundos que tarda en desvanecerse:** Cuánto tarda la línea en desaparecer. 0: al instante. En el juego son 2.
-- **El fondo se atenúa:** El fondo del chat vuelve a su oscuridad en reposo cuando el ratón sale, como en el juego. Desactivado: sigue oscuro.
+- **El fondo se atenúa:** El fondo del chat vuelve a su oscuridad en reposo cuando el ratón sale, como en el juego. Desactivado: sigue oscuro. Si la oscuridad del fondo está por encima de 0, solo se atenúan las pestañas y los botones.
 - **Segundos que el fondo sigue oscuro:** Cuánto tiempo sigue oscuro el fondo del chat después de que el ratón salga. En el juego son 3.
 - **Los ajustes de chat del propio juego:** Son los ajustes del propio juego, los mismos que en Ajustes > Social. Un cambio aquí se ve también allí.
 - **Canal que colorear:** Elige un canal y pulsa el botón para darle otro color. La lista muestra cada canal en su color. Las líneas que ya están en el chat conservan el anterior hasta que vuelvas a conectarte o recargues.

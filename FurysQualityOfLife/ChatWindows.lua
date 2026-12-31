@@ -392,7 +392,7 @@ local function ApplyMatch(win)
         QOL.GameChatArt(win.bg)
         win.matched = false
     end
-    local resting = S.chatWinMatch and not S.chatWinFade
+    local resting = S.chatWinMatch and not S.chatWinFade and not QOL.MainChatDark()
     win.bg:SetAlpha(resting and win.minAlpha / zo_max(win.maxAlpha, 0.01) or 1)
 end
 

@@ -21,11 +21,13 @@ end
 function QOL.GameChatArt(bg)
     SetArt(bg, "EsoUI/Art/ChatWindow/chat_BG_center.dds", "EsoUI/Art/ChatWindow/chat_BG_edge.dds")
     bg:SetEdgeColor(1, 1, 1, 1)
+    bg:SetInheritAlpha(true)
 end
 
 -- The game hands out the colors of the main chat with its fade already in them, and our windows fade by
 -- themselves: without this the fade counted twice while the main chat rested.
 local function Unfaded(r, g, b, a)
+    if QOL.MainChatDark() then return r, g, b, a end    -- that background doesn't fade
     local fade = ZO_ChatWindow:GetAlpha()
     if fade < 0.01 then return r, g, b, 1 end
     return r, g, b, zo_min(zo_roundToNearest(a / fade, 0.01), 1)
@@ -38,6 +40,7 @@ function QOL.MainChatColor() return Unfaded(MainBg():GetCenterColor()) end
 function QOL.MainChatArt(bg)
     local main = MainBg()
     local center = main:GetCenterTextureFileName()
+    bg:SetInheritAlpha(not QOL.MainChatDark())
     if string.find(zo_strlower(center), "chat_bg_center", 1, true) then
         SetArt(bg, center, main:GetEdgeTextureFileName())
         bg:SetEdgeColor(Unfaded(main:GetEdgeColor()))
