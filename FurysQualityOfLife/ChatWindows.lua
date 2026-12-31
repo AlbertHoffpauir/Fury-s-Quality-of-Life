@@ -171,9 +171,13 @@ local MOST_BYTES = 1900
 -- Such links are saved as plain words. Web links (channel 97) carry their address and stay.
 local PCHAT_LINK, PCHAT_WEB = "|H%d:p:%d*:(%d+)|h(.-)|h", "97"
 
-local OWN_LINK = "|H%d:fqolchat:%d+|h(.-)|h"     -- OwnChat.lua's right-click links, numbered since login
+-- OwnChat.lua's right-click links, numbered since login. The time in front goes too, with or without a color.
+local OWN_LINK = "|H%d:fqolchat:%d+|h(.-)|h"
+local OWN_TIME = "|H%d:fqolchat:%d+:t|h.-|h "
+local COLORED_TIME = "|c%x%x%x%x%x%x" .. OWN_TIME .. "|r"
 
 local function WithoutLineNumbers(text)
+    text = string.gsub(string.gsub(text, COLORED_TIME, ""), OWN_TIME, "")
     text = string.gsub(text, OWN_LINK, "%1")
     return (string.gsub(text, PCHAT_LINK, function(channel, words)
         if channel ~= PCHAT_WEB then return words end
@@ -183,7 +187,8 @@ end
 QOL.WithoutLineNumbers = WithoutLineNumbers   -- used by ChatNotes.lua
 
 local function Remember(tabName, text, r, g, b)
-    if S.chatWinHours <= 0 then return end
+    -- our own chat keeps every line once, for all
+    if S.chatWinHours <= 0 or QOL.OwnChatSince() then return end
     text = WithoutLineNumbers(text)
     if #text > MOST_BYTES then return end
     local list = History(tabName)
@@ -505,19 +510,28 @@ local function Show(win, on)
     if on then SyncScroll(win) end
 end
 
+-- Our own chat (OwnChat.lua) keeps the lines of the main chat and the windows together; what a window saved before
+-- that began comes first.
+local function AddHistory(win, tabName)
+    local since, tab = QOL.OwnChatSince(), TabIndex(tabName)
+    local list = History(tabName)
+    DropOldLines(list)
+    for _, line in ipairs(list) do
+        if not since or line.t < since then
+            win.buffer:AddMessage(WithoutLineNumbers(line.m), line.r, line.g, line.b)   -- older saved lines still hold them
+        end
+    end
+    if not since or not tab then return end
+    QOL.OwnChatLines(tab, S.chatWinHours, function(text, r, g, b) win.buffer:AddMessage(text, r, g, b) end)
+end
+
 -- Fills a window with its tab's history.
 local function Fill(slot)
     local win, tabName = wins[slot], S.chatWinTabs[slot]
     win.tab = tabName
     ZO_TabButton_Text_SetText(win.tabButton, tabName)
     win.buffer:Clear()
-    if S.chatWinHours > 0 then
-        local list = History(tabName)
-        DropOldLines(list)
-        for _, line in ipairs(list) do
-            win.buffer:AddMessage(WithoutLineNumbers(line.m), line.r, line.g, line.b)   -- older saved lines still hold them
-        end
-    end
+    if S.chatWinHours > 0 then AddHistory(win, tabName) end
     ZO_TabButton_Text_RestoreDefaultColors(win.tabButton)
     SyncScroll(win)
 end
@@ -596,13 +610,18 @@ function QOL.RefreshChatWindows()
     Prune()
 end
 
--- The hours slider: trims at once, and a window that just got history back is filled again.
-function QOL.SetChatWinHours(value)
-    S.chatWinHours = value
+-- Every window filled anew.
+function QOL.RefillChatWindows()
     for slot = 1, SLOTS do
         if wins[slot] then wins[slot].tab = nil end
     end
     QOL.RefreshChatWindows()
+end
+
+-- The hours slider: trims at once, and a window that just got history back is filled again.
+function QOL.SetChatWinHours(value)
+    S.chatWinHours = value
+    QOL.RefillChatWindows()
 end
 
 function QOL.PlaceChatWindows()
@@ -622,6 +641,7 @@ function QOL.InitChatWindows()
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_ACTIVATED, function()
         EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_PLAYER_ACTIVATED)
         QOL.FillChatTabChoices()
+        QOL.FillChatColorChoices()
         if S.chatWindows then QOL.RefreshChatWindows() else Prune() end
     end)
 end

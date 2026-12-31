@@ -441,11 +441,19 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - Puts the time in front of every line of your chat and keeps the lines for 14 days, each account by itself. The last 24 hours are back in your chat after a login or a reload. Right-click the time or the words of a line to copy the message, the whole line or everything in the tab you are looking at.
 - Your chat gets times, a history and a right-click menu for copying. Turned on in the middle of play, the history comes back from the next login or reload on.
 - **Bring over from pChat:** Copies pChat's settings and saved chat. It only works while pChat is on, so press it before you turn pChat off. Nothing in pChat changes.
+- **Player names:** What to call players in say, yell, zone, group and tells. Guild chat shows account names, except for guilds where pChat had another choice and you brought it over. New lines only.
+- **Brackets around names:** [@Name] or @Name. New lines only.
+- **Guild numbers:** Puts a guild's number in front of its name, such as [1-My guild]. New lines only.
+- **Short lines:** Leaves out the words around a name in say, yell, zone, group and tells, such as "says" and [Zone]. New lines only.
+- **pChat's colors:** The colors you brought over from pChat, with names a little darker than the words. Off: the game's own colors. New lines only.
+- **Background darkness:** Makes the background of the main chat darker, in percent. 0 = as it is without this, 100 = solid black. While you don't use the chat, Minimum Transparency below still thins it out. 0 to begin with.
 - **Old lines fade away:** Lines go after a while, as in the game's chat, and come back when the mouse is on the chat. Off: every line stays. Chat windows that fade when idle follow this too.
 - **Seconds a line stays:** How long a line stays before it starts to fade. The game's own is 25.
 - **Seconds a line takes to fade:** How long it takes until the line is gone. 0: at once. The game's own is 2.
+- **The background fades:** The chat's background goes back to its resting darkness after the mouse has left it, as in the game. Off: it stays dark.
 - **Seconds the background stays dark:** How long the chat's background stays dark after the mouse has left it. The game's own is 3.
-- Text size, the color of each channel and how dark the background is while you don't use the chat are the game's own settings: Settings > Social.
+- **The game's own chat settings:** These are the game's own settings, the same ones as in Settings > Social. A change here shows there too.
+- **Channel to color:** Pick a channel, then press the button to give it another color. The list shows each channel in its color. Lines already in your chat keep the old one until the next login or reload.
 - While this feature is on, you can drag the chat as big as your screen.
 
 ## Chat log
@@ -655,7 +663,7 @@ A few of the game's own settings that its menus don't show: the frame rate limit
 
 ## Settings, commands and keys
 
-**Main window:** `/fqol` or its key. It lists everything Quality of Life can do for you, also what has no settings, in six groups on the left: Do it for me, Tell me, Don't ask me, Show me, Tidy the game's own screens, House and game. Each feature is one row; its small buttons turn it on or off, and a click on the row shows what it does, its slash commands and keys, how it works, and its settings. The search box finds a feature by any word in its text, commands, settings or tips. **Overview** lists every command and key in one place. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
+**Main window:** `/fqol` or its key. It lists everything Quality of Life can do for you, also what has no settings, in seven groups on the left: Do it for me, Tell me, Don't ask me, Show me, Chat, Tidy the game's own screens, House and game. Each feature is one row; its small buttons turn it on or off, and a click on the row shows what it does, its slash commands and keys, how it works, and its settings. The search box finds a feature by any word in its text, commands, settings or tips. **Overview** lists every command and key in one place. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
 **Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Housefly (start or stop, climb, sink), Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Link my gear in chat, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the group finder keys (show or hide the window, next category, Normal or Veteran, repost your last listing). They start unbound.  
 
 - `/fqol` open or close the main window

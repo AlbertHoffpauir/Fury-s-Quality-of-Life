@@ -443,11 +443,19 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Met l'heure devant chaque ligne de votre discussion et garde les lignes 14 jours, pour chaque compte séparément. Les dernières 24 heures reviennent dans votre discussion après une connexion ou un rechargement. Clic droit sur l'heure ou les mots d'une ligne pour copier le message, la ligne entière ou tout l'onglet que vous regardez.
 - Votre discussion reçoit l'heure, un historique et un menu de copie au clic droit. Si vous l'activez en cours de jeu, l'historique revient à partir de la prochaine connexion ou du prochain rechargement.
 - **Reprendre depuis pChat:** Copie les paramètres et la discussion enregistrée de pChat. Cela ne marche que tant que pChat est activé, alors appuyez avant de le désactiver. Rien ne change dans pChat.
+- **Noms des joueurs :** Le nom des joueurs dans dire, crier, zone, groupe et messages privés. La discussion de guilde montre les noms de compte, sauf pour les guildes où pChat avait un autre choix que vous avez repris. Nouvelles lignes seulement.
+- **Crochets autour des noms :** [@Nom] ou @Nom. Nouvelles lignes seulement.
+- **Numéros de guilde :** Met le numéro de la guilde devant son nom, par exemple [1-Ma guilde]. Nouvelles lignes seulement.
+- **Lignes courtes :** Retire les mots autour du nom dans dire, crier, zone, groupe et messages privés, par exemple « dit » et [Zone]. Nouvelles lignes seulement.
+- **Couleurs de pChat :** Les couleurs reprises de pChat, avec des noms un peu plus sombres que le texte. Désactivé : les couleurs du jeu. Nouvelles lignes seulement.
+- **Opacité du fond noir :** Assombrit le fond de la discussion principale, en pourcentage. 0 = comme sans ce réglage, 100 = noir opaque. Quand vous n'utilisez pas la discussion, la transparence minimale plus bas l'éclaircit toujours. 0 au départ.
 - **Estomper les anciennes lignes :** Les lignes disparaissent après un moment, comme dans le chat du jeu, et reviennent quand la souris est sur le chat. Désactivé : toutes les lignes restent. Les fenêtres de chat qui s'estompent au repos suivent aussi ce réglage.
 - **Secondes d'affichage d'une ligne :** Durée d'affichage d'une ligne avant qu'elle commence à s'estomper. Celle du jeu est de 25.
 - **Secondes pour estomper une ligne :** Temps nécessaire pour que la ligne disparaisse. 0 : tout de suite. Celui du jeu est de 2.
+- **Le fond s'estompe :** Le fond de la discussion revient à son opacité au repos quand la souris l'a quitté, comme dans le jeu. Désactivé : il reste sombre.
 - **Secondes où le fond reste sombre :** Durée pendant laquelle le fond du chat reste sombre après le départ de la souris. Celle du jeu est de 3.
-- La taille du texte, la couleur de chaque canal et l'opacité du fond quand vous n'utilisez pas le chat se règlent dans le jeu : Paramètres > Social.
+- **Les réglages de discussion du jeu :** Ce sont les réglages du jeu lui-même, les mêmes que dans Paramètres > Social. Un changement ici se voit aussi là-bas.
+- **Canal à colorer :** Choisissez un canal, puis appuyez sur le bouton pour changer sa couleur. La liste montre chaque canal dans sa couleur. Les lignes déjà affichées gardent l'ancienne jusqu'à la prochaine connexion ou au prochain rechargement.
 - Tant que cette fonction est activée, vous pouvez agrandir le chat jusqu'à la taille de votre écran.
 
 ## Journal de discussion

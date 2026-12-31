@@ -1,0 +1,141 @@
+-- Fury's Quality of Life - the look of the main chat window while our own chat is on: how big it can be, how its text and
+-- background fade, how dark the background is. Used by OwnChat.lua.
+
+local QOL = FurysQualityOfLife
+local Look = {}
+QOL.ChatLook = Look
+
+QOL.CHAT_STAY_MIN, QOL.CHAT_STAY_MAX, QOL.CHAT_FADE_MAX = 5, 600, 30     -- seconds, the ends of the sliders
+QOL.GAME_CHAT_STAY, QOL.GAME_CHAT_FADE = 25, 2                          -- seconds, how the game fades a line
+local MOST_OF_SCREEN = 0.95     -- the game stops the chat at a small size
+local NEVER_MS = 24 * 3600 * 1000                                       -- a day: the background doesn't fade
+local GAME_DARK = 0.57          -- how dark the game's background art is, as in ChatWindows.lua
+
+local S                         -- QOL.SV()
+
+-- How pChat faded its lines and how dark it made the background. Taken out of `later`, so it happens once.
+function Look.TakeOver()
+    local later = S.chatLook and S.chatLook.later
+    if later and later.windowDarkness then
+        S.chatDark = zo_clamp((later.windowDarkness - 1) * 10, 0, 100)
+        later.windowDarkness = nil
+    end
+    if not later or not later.chatTextFadeBegin then return end
+    S.chatTextFade = not later.alwaysShowChat
+    S.chatTextStay = zo_clamp(later.chatTextFadeBegin, QOL.CHAT_STAY_MIN, QOL.CHAT_STAY_MAX)
+    S.chatTextFadeTime = zo_clamp(later.chatTextFadeDuration or S.chatTextFadeTime, 0, QOL.CHAT_FADE_MAX)
+    later.alwaysShowChat, later.chatTextFadeBegin, later.chatTextFadeDuration = nil, nil, nil
+end
+
+-- The main chat's background. What was there before is kept, for when the slider goes back to 0.
+local before
+local function Darken()
+    local bg = ZO_ChatWindow:GetNamedChild("Bg")
+    if S.chatDark == 0 or not S.ownChat then
+        if not before then return end
+        if before.gameArt then QOL.GameChatArt(bg) end
+        bg:SetCenterColor(before.r, before.g, before.b, before.a)
+        before = nil
+        return
+    end
+    if not before then
+        local r, g, b, a = QOL.MainChatColor()
+        local art = zo_strlower(bg:GetCenterTextureFileName())
+        before = { r = r, g = g, b = b, a = a, gameArt = string.find(art, "chat_bg_center", 1, true) ~= nil }
+        if before.gameArt then
+            bg:SetCenterTexture("")
+            bg:SetEdgeColor(0, 0, 0, 0)
+        end
+    end
+    bg:SetCenterColor(0, 0, 0, GAME_DARK + (1 - GAME_DARK) * S.chatDark / 100)
+end
+
+function QOL.RefreshChatDark()
+    Darken()
+    QOL.FollowMainChat("chatDark", before and Darken or nil)
+end
+
+function Look.LiftLimit(container)
+    if not S.ownChat then return end
+    local width, height = GuiRoot:GetDimensions()
+    container.system.maxContainerWidth = width * MOST_OF_SCREEN
+    container.system.maxContainerHeight = height * MOST_OF_SCREEN
+end
+
+-- The size the game saved may have been cut to its own limit as the chat was built.
+local function SavedSize()
+    local main = CHAT_SYSTEM.primaryContainer
+    main:CalculateConstraints()
+    local saved = main.settings
+    if not saved or not saved.width or not saved.height or CHAT_SYSTEM:IsMinimized() then return end
+    CHAT_SYSTEM.control:SetDimensions(saved.width, saved.height)
+end
+
+-- Seconds a line stays and seconds it takes to go; 0 and 0 = it never goes. Chat windows use it too.
+function QOL.ChatTextFade()
+    if not S.ownChat then return QOL.GAME_CHAT_STAY, QOL.GAME_CHAT_FADE end
+    if not S.chatTextFade then return 0, 0 end
+    return S.chatTextStay, S.chatTextFadeTime
+end
+
+function Look.FadeText()
+    local stay, time = QOL.ChatTextFade()
+    for _, window in ipairs(CHAT_SYSTEM.primaryContainer.windows) do
+        window.buffer:SetLineFade(stay, time)
+        window.buffer:ShowFadedLines()
+    end
+end
+
+-- The game fades the background a set time after the mouse left. Asked again with our time, it starts over.
+local asking, followed = false, false
+local function FadeBack(container, delay)
+    if asking or delay or not QOL.OwnChatSince() then return end
+    asking = true
+    container:FadeOut(S.chatBackFade and S.chatBackStay * 1000 or NEVER_MS)
+    asking = false
+end
+
+function QOL.RefreshChatFade()
+    QOL.RefreshChatWindows()
+    if not QOL.OwnChatSince() then return end
+    Look.FadeText()
+    CHAT_SYSTEM.primaryContainer:FadeIn()
+    CHAT_SYSTEM.primaryContainer:FadeOut()
+end
+
+-- The game's Minimum Transparency, 0 to 1.
+function QOL.ChatRest()
+    local _, _, _, rest = GetChatContainerColors(CHAT_SYSTEM.primaryContainer.id)
+    return rest
+end
+
+function QOL.SetChatTextSize(size)
+    SetChatFontSize(size)            -- the saved setting
+    CHAT_SYSTEM:SetFontSize(size)    -- the open chat
+    QOL.RefreshChatWindows()
+end
+
+-- At login the resting chat fades to nothing, whatever the game's Minimum Transparency says, until that is set again.
+-- Setting it paints the background anew, so the color an addon gave it goes back on.
+function QOL.SetChatRest(rest)
+    local r, g, b, a = QOL.MainChatColor()
+    CHAT_SYSTEM:SetMinAlpha(rest)
+    ZO_ChatWindow:GetNamedChild("Bg"):SetCenterColor(r, g, b, a)
+end
+
+function Look.Apply()
+    local main = CHAT_SYSTEM.primaryContainer   -- the only one the game keeps
+    if not followed then SecurePostHook(main, "FadeOut", FadeBack) end
+    followed = true
+    SavedSize()
+    Look.FadeText()
+    QOL.SetChatRest(QOL.ChatRest())
+    QOL.RefreshChatDark()
+    main:FadeIn()
+    main:FadeOut()
+end
+
+function Look.Init()
+    S = QOL.SV()
+    Look.TakeOver()
+end

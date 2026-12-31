@@ -443,11 +443,19 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Setzt vor jede Zeile deines Chats die Uhrzeit und hebt die Zeilen 14 Tage auf, für jeden Account einzeln. Die letzten 24 Stunden sind nach dem Einloggen oder Neuladen wieder in deinem Chat. Rechtsklick auf die Uhrzeit oder den Text einer Zeile kopiert die Nachricht, die ganze Zeile oder alles in dem Reiter, den du gerade siehst.
 - Dein Chat bekommt Uhrzeiten, einen Verlauf und ein Rechtsklickmenü zum Kopieren. Mitten im Spiel eingeschaltet, kommt der Verlauf ab dem nächsten Einloggen oder Neuladen zurück.
 - **Von pChat übernehmen:** Kopiert die Einstellungen und den gespeicherten Chat von pChat. Das geht nur, solange pChat an ist, also drücke es, bevor du pChat ausschaltest. An pChat ändert sich nichts.
+- **Spielernamen:** Wie Spieler in Sagen, Rufen, Zone, Gruppe und Flüstern heißen. Der Gildenchat zeigt Accountnamen, außer bei Gilden, für die in pChat etwas anderes gewählt war und das du übernommen hast. Nur neue Zeilen.
+- **Klammern um Namen:** [@Name] oder @Name. Nur neue Zeilen.
+- **Gildennummern:** Setzt die Nummer der Gilde vor ihren Namen, zum Beispiel [1-Meine Gilde]. Nur neue Zeilen.
+- **Kurze Zeilen:** Lässt die Wörter um einen Namen in Sagen, Rufen, Zone, Gruppe und Flüstern weg, zum Beispiel "sagt" und [Zone]. Nur neue Zeilen.
+- **Farben von pChat:** Die Farben, die du aus pChat übernommen hast, Namen etwas dunkler als der Text. Aus: die eigenen Farben des Spiels. Nur neue Zeilen.
+- **Dunkelheit des Hintergrunds:** Macht den Hintergrund des Hauptchats dunkler, in Prozent. 0 = wie ohne diese Einstellung, 100 = ganz schwarz. Solange du den Chat nicht benutzt, macht die minimale Transparenz weiter unten ihn trotzdem durchsichtiger. Zu Beginn 0.
 - **Alte Zeilen ausblenden:** Zeilen verschwinden nach einer Weile, wie im Chat des Spiels, und kommen zurück, wenn die Maus über dem Chat ist. Aus: Jede Zeile bleibt. Chatfenster, die bei Inaktivität ausblenden, richten sich auch danach.
 - **Sekunden, die eine Zeile bleibt:** Wie lange eine Zeile bleibt, bevor sie verblasst. Im Spiel sind es 25.
 - **Sekunden, bis eine Zeile verblasst ist:** Wie lange es dauert, bis die Zeile weg ist. 0: sofort. Im Spiel sind es 2.
+- **Der Hintergrund verblasst:** Der Hintergrund des Chats wird wieder so hell wie in Ruhe, nachdem die Maus weg ist, wie im Spiel. Aus: Er bleibt dunkel.
 - **Sekunden, die der Hintergrund dunkel bleibt:** Wie lange der Hintergrund des Chats dunkel bleibt, nachdem die Maus weg ist. Im Spiel sind es 3.
-- Textgröße, die Farbe jedes Kanals und wie dunkel der Hintergrund ist, solange du den Chat nicht benutzt, stellst du im Spiel selbst ein: Einstellungen > Soziales.
+- **Die eigenen Chat-Einstellungen des Spiels:** Das sind die eigenen Einstellungen des Spiels, dieselben wie unter Einstellungen > Soziales. Eine Änderung hier gilt auch dort.
+- **Kanal zum Einfärben:** Wähle einen Kanal und drücke dann den Knopf, um ihm eine andere Farbe zu geben. Die Liste zeigt jeden Kanal in seiner Farbe. Zeilen, die schon im Chat stehen, behalten die alte bis zum nächsten Login oder Neuladen.
 - Solange diese Funktion an ist, kannst du den Chat so groß ziehen wie deinen Bildschirm.
 
 ## Chatprotokoll

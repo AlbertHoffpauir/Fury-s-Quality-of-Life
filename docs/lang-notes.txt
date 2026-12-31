@@ -2218,3 +2218,23 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_FADETIME_TIP	settings tooltip | long, wraps | own 
 SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK	settings slider label | ~45 chars, wraps | own chat: how its lines and background fade
 SI_FURYSQUALITYOFLIFE_OWNCHAT_BACK_TIP	settings tooltip | long, wraps | own chat: how its lines and background fade
 SI_FURYSQUALITYOFLIFE_OWNCHAT_GAME	settings description, <<1>> > <<2>> = the game's Settings > Social | long, wraps | own chat: how its lines and background fade
+SI_FURYSQUALITYOFLIFE_KIND_CHAT	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_KIND_CHAT_TEXT	settings group line | wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACKFADE	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BACKFADE_TIP	settings tooltip | long, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_GAME_TITLE	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_CHANNEL	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_CHANNEL_TIP	settings tooltip | long, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_PICK	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_NAMES	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_NAMES_TIP	settings tooltip | long, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_NAMES_GAME	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BRACKETS	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_BRACKETS_TIP	settings tooltip | long, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_NUMBERS	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_NUMBERS_TIP	settings tooltip | long, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP	settings tooltip | long, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS	settings group or label | ~30 chars, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS_TIP	settings tooltip | long, wraps | own chat: its look and the group Chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP	settings tooltip | long, wraps | own chat: its look and the group Chat

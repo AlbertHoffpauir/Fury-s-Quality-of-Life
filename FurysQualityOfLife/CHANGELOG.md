@@ -1,5 +1,16 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.14
+- Fixed: Chat times and copy lost the start of long messages in the chat.
+- Fixed: chat windows and the main chat now show the same lines, all with times. With Chat times and copy on they share one history.
+- Chat log: system lines are saved without the time in front, which they had twice.
+- **New in Chat times and copy: how a line looks.** Player names, brackets, guild numbers, short lines and pChat's colors. What you brought over from pChat is used.
+- **New in Chat times and copy: Background darkness** for the main chat, up to solid black, and a switch that keeps the background from fading.
+- **The game's own chat settings are here too:** text size, minimum transparency and a color for each channel.
+- All chat features have a group of their own in the main window, Chat.
+- New files: restart the game, a reload of the UI is not enough.
+- Size: two new files with how a line and the main chat look, and one with the chat settings, moved from another file. Nothing runs while the feature is off.
+
 ## 2026.12.31.13
 - Fixed: with Chat times and copy on, the main chat rested with no background at all after a login. It now rests as dark as the game's own Minimum Transparency setting says.
 - A reload of the UI is enough.

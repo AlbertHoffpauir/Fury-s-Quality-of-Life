@@ -39,8 +39,8 @@ local function DropOld()
 end
 
 -- Where a long text can be cut without cutting a letter in two.
-function N.CutAt(text)
-    local cut = MOST_BYTES
+function N.CutAt(text, most)
+    local cut = most or MOST_BYTES
     if #text <= cut then return #text end
     while cut > 1 do
         local byte = string.byte(text, cut + 1)

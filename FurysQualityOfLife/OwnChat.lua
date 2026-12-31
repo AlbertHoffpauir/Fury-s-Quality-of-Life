@@ -11,10 +11,9 @@ local MOST_LINES, MOST_TOGETHER = 10000, 25000  -- per account, and all accounts
 local TRIM_SLACK = 200          -- past the limit, lines go in steps of this many
 local BACK_HOURS, BACK_LINES = 24, 1000          -- what comes back at login; a chat box holds 1,000 lines
 local MOST_COPIED = 19000       -- bytes; the copy box takes 20,000 characters
-QOL.CHAT_STAY_MIN, QOL.CHAT_STAY_MAX, QOL.CHAT_FADE_MAX = 5, 600, 30     -- seconds, the ends of the sliders
-QOL.GAME_CHAT_STAY, QOL.GAME_CHAT_FADE = 25, 2                          -- seconds, how the game fades a line
 local SETTLE_MS = 1000          -- other chat addons take over the lines as you arrive, a moment after us
 local LINK_TYPE = "fqolchat"
+local MOST_IN_LINK = 100        -- bytes; the game drops the start of a link with long words (seen with 319 letters)
 local LINE = "^(%d+);(%w+);(%d*);([^;]*);([^;]*);(.*)$"
 local SYSTEM = "S"
 
@@ -32,6 +31,7 @@ local installed, active = false, false
 local reached = false           -- one of our functions has seen the line being written
 local wrapped = {}              -- [what the game calls a kind of line] = our function for it
 local clickable = {}            -- the lines you can right-click since login
+local numbers = {}              -- [line] = its place in that list
 local savedBefore = 0           -- how many saved lines are from before this login
 
 local function Saved(account)
@@ -130,10 +130,26 @@ local function CategoryOf(kind, guild)
     return channel and GetChannelCategoryFromChannel(channel)
 end
 
--- Words you can right-click. Words with a color or picture in them stay as they are.
+local function NumberOf(line)
+    if not numbers[line] then
+        clickable[#clickable + 1] = line
+        numbers[line] = #clickable
+    end
+    return numbers[line]
+end
+
+-- Words you can right-click, as links that follow each other. Words with a color or picture in them stay as they are.
 local function Clickable(words, id)
     if words == "" or not id or zo_plainstrfind(words, "|") then return words end
-    return string.format("|H1:%s:%d|h%s|h", LINK_TYPE, id, words)
+    local parts = {}
+    while words ~= "" do
+        local cut = N.CutAt(words, MOST_IN_LINK)
+        local afterSpace = cut < #words and string.match(string.sub(words, 1, cut), "^.* ()")
+        if afterSpace then cut = afterSpace - 1 end
+        parts[#parts + 1] = string.format("|H1:%s:%d|h%s|h", LINK_TYPE, id, string.sub(words, 1, cut))
+        words = string.sub(words, cut + 1)
+    end
+    return table.concat(parts)
 end
 
 -- The links in a text keep working: only the words between them become ours.
@@ -164,7 +180,9 @@ local function Stamp(time, id)
     local look = S.chatLook or {}
     local format = look.time or "HH:m"
     if format == "" then return "" end
-    local text = Clickable("[" .. TimeText(format, time) .. "]", id) .. " "
+    local text = "[" .. TimeText(format, time) .. "]"
+    if id then text = string.format("|H1:%s:%d:t|h%s|h", LINK_TYPE, id, text) end
+    text = text .. " "
     if not look.timeColor then return text end
     return "|c" .. look.timeColor .. text .. "|r"
 end
@@ -177,7 +195,8 @@ local function Shown(line, id)
     if kind ~= SYSTEM then
         local channel = ChannelOf(kind, guild)
         if not channel or not gameLine then return end
-        words = gameLine(channel, from, words, false, account)
+        local written = gameLine(channel, from, words, false, account)
+        words = written and QOL.ChatStyle.Line(written, words, channel, from, account)
     end
     return words and Stamp(tonumber(time), id) .. words
 end
@@ -197,13 +216,14 @@ end
 local function OnChannel(channel, from, text, isCustomerService, account)
     reached = true
     if not active then return below(channel, from, text, isCustomerService, account) end
-    local id, time = #clickable + 1, GetTimeStamp()
-    local message, target, shownAccount, _, narration, color =
-        below(channel, from, ClickableText(text, id), isCustomerService, account)
-    if not message then return end
+    local time = GetTimeStamp()
     local kind, guild = GuildOf(channel, GetGuildId)
     local line = table.concat({ time, kind, guild, from, account or "", text }, ";")
-    clickable[id] = line
+    local id = NumberOf(line)
+    local words = ClickableText(text, id)
+    local message, target, shownAccount, _, narration, color = below(channel, from, words, isCustomerService, account)
+    if not message then return end
+    message = QOL.ChatStyle.Line(message, words, channel, from, account)
     if not NOT_SAVED[channel] then Save(line) end
     return Stamp(time, id) .. message, target, shownAccount, text, narration, color
 end
@@ -211,9 +231,9 @@ end
 local function OnOther(message, target, account, raw, ...)
     reached = true
     if not active or not message or message == "" then return message, target, account, raw, ... end
-    local id, time = #clickable + 1, GetTimeStamp()
+    local time = GetTimeStamp()
     local line = table.concat({ time, SYSTEM, "", "", "", message }, ";")
-    clickable[id] = line
+    local id = NumberOf(line)
     Save(line)
     if not raw or raw == "" then raw = message end
     return Stamp(time, id) .. ClickableText(message, id), target, account, raw, ...
@@ -274,31 +294,53 @@ local function OnLink(_, button, _, _, linkType, id)
 end
 
 -- History
-local function PutBack(line)
-    local _, kind, guild = string.match(line, LINE)
-    local category = kind and CategoryOf(kind, guild)
-    if not category then return end
-    local id = #clickable + 1
-    local text = Shown(line, id)
-    if not text then return end
-    clickable[id] = line
-    local main = CHAT_SYSTEM.primaryContainer
-    for tab, window in ipairs(main.windows) do
-        if IsChatContainerTabCategoryEnabled(main.id, tab, category) then
-            main:AddEventMessageToWindow(window, text, category)
+-- Calls Add(line, category, tabs) for the newest saved lines, oldest first; tabs = those of the given ones that show it.
+-- Every tab gets its own BACK_LINES at most.
+local function EachBack(from, hours, tabs, Add)
+    local container, oldest = CHAT_SYSTEM.primaryContainer.id, GetTimeStamp() - hours * 3600
+    local picked, room = {}, {}
+    for _, tab in ipairs(tabs) do room[tab] = BACK_LINES end
+    NewestFirst(Saved(), from, function(line)
+        if (TimeOf(line) or 0) < oldest then return false end
+        local _, kind, guild = string.match(line, LINE)
+        local category, shows = kind and CategoryOf(kind, guild), {}
+        for _, tab in ipairs(category and tabs or {}) do
+            if room[tab] > 0 and IsChatContainerTabCategoryEnabled(container, tab, category) then
+                room[tab] = room[tab] - 1
+                shows[#shows + 1] = tab
+            end
         end
-    end
-end
-
-local function BringBack()
-    local hours = S.chatLook and S.chatLook.hours or BACK_HOURS
-    local lines, oldest = {}, GetTimeStamp() - hours * 3600
-    NewestFirst(Saved(), savedBefore, function(line)
-        if #lines >= BACK_LINES or (TimeOf(line) or 0) < oldest then return false end
-        lines[#lines + 1] = line
+        if #shows > 0 then picked[#picked + 1] = { line = line, category = category, tabs = shows } end
         return true
     end)
-    for i = #lines, 1, -1 do PutBack(lines[i]) end
+    for i = #picked, 1, -1 do Add(picked[i].line, picked[i].category, picked[i].tabs) end
+end
+
+local function PutBack(line, category, tabs)
+    local text = Shown(line, NumberOf(line))
+    if not text then return end
+    local main = CHAT_SYSTEM.primaryContainer
+    for _, tab in ipairs(tabs) do main:AddEventMessageToWindow(main.windows[tab], text, category) end
+end
+
+-- The main chat goes back as far as the chat windows do, so both show the same.
+local function BringBack()
+    local hours, tabs = S.chatLook and S.chatLook.hours or BACK_HOURS, {}
+    if S.chatWindows then hours = zo_max(hours, S.chatWinHours) end
+    for tab in ipairs(CHAT_SYSTEM.primaryContainer.windows) do tabs[tab] = tab end
+    EachBack(savedBefore, hours, tabs, PutBack)
+end
+
+-- For the chat windows (ChatWindows.lua): when our saved lines begin, nil while this is off, and the lines of a tab.
+function QOL.OwnChatSince()
+    return active and (TimeOf(Saved()[1] or "") or GetTimeStamp()) or nil
+end
+
+function QOL.OwnChatLines(tab, hours, Add)
+    EachBack(#Saved(), hours, { tab }, function(line, category)
+        local text = Shown(line, NumberOf(line))
+        if text then Add(text, GetChatCategoryColor(category)) end
+    end)
 end
 
 -- Coming from pChat: its settings and history, read while it is loaded. Nothing of pChat's is changed.
@@ -309,19 +351,10 @@ local LATER = { "colours", "useESOcolors", "oneColour", "allGuildsSameColour", "
     "selfchar", "wholenames", "ding", "dingSoundName", "notifyIM", "notifyIMIndex", "soundforincwhisps", "urlHandling",
     "enableChatTabChannel", "chatTabChannel", "defaultTab", "defaultchannel", "chatTextFadeBegin", "chatTextFadeDuration",
     "alwaysShowChat", "chatScrolledUpWarning", "chatSyncConfig", "chatMinimizedAtLaunch", "chatMinimizedInMenus",
-    "chatMaximizedAfterMenus", "floodProtect", "floodGracePeriod", "teleportContextMenuAtChat" }
+    "chatMaximizedAfterMenus", "floodProtect", "floodGracePeriod", "teleportContextMenuAtChat", "windowDarkness",
+    "diffforESOcolors", "diffChatColorsDarkenValue", "diffChatColorsLightenValue" }
 local PCHAT_SAY = 98            -- pChat saves say, channel 0, under this number
 local PCHAT_TIME = "^|c%x%x%x%x%x%x%[%d+:%d+[^%]]*%] |r"
-
--- How its lines fade, for our own settings. Taken out of `later`, so it happens once.
-local function UseFade()
-    local later = S.chatLook and S.chatLook.later
-    if not later or not later.chatTextFadeBegin then return end
-    S.chatTextFade = not later.alwaysShowChat
-    S.chatTextStay = zo_clamp(later.chatTextFadeBegin, QOL.CHAT_STAY_MIN, QOL.CHAT_STAY_MAX)
-    S.chatTextFadeTime = zo_clamp(later.chatTextFadeDuration or S.chatTextFadeTime, 0, QOL.CHAT_FADE_MAX)
-    later.alwaysShowChat, later.chatTextFadeBegin, later.chatTextFadeDuration = nil, nil, nil
-end
 
 local function TakeLook(theirs)
     local later = {}
@@ -333,7 +366,8 @@ local function TakeLook(theirs)
     local color = string.match(theirs.colours and theirs.colours.timestamp or "", "^|c(%x%x%x%x%x%x)$")
     S.chatLook = { time = theirs.showTimestamp and theirs.timestampFormat or "", timeColor = color,
         hours = theirs.timeBeforeRestore, later = later }
-    UseFade()
+    QOL.ChatLook.TakeOver()
+    QOL.ChatStyle.TakeOver()
 end
 
 -- One of pChat's lines in our format. guilds = the account's guild ids by number, as pChat noted them.
@@ -408,74 +442,6 @@ function QOL.TakeOverPChat()
         zo_strformat(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE, count))
 end
 
--- How big the chat can be and how it fades
-local MOST_OF_SCREEN = 0.95     -- the game stops the chat at a small size
-
-local function LiftLimit(container)
-    if not S.ownChat then return end
-    local width, height = GuiRoot:GetDimensions()
-    container.system.maxContainerWidth = width * MOST_OF_SCREEN
-    container.system.maxContainerHeight = height * MOST_OF_SCREEN
-end
-
--- The size the game saved may have been cut to its own limit as the chat was built.
-local function SavedSize()
-    local main = CHAT_SYSTEM.primaryContainer
-    main:CalculateConstraints()
-    local saved = main.settings
-    if not saved or not saved.width or not saved.height or CHAT_SYSTEM:IsMinimized() then return end
-    CHAT_SYSTEM.control:SetDimensions(saved.width, saved.height)
-end
-
--- Seconds a line stays and seconds it takes to go; 0 and 0 = it never goes. Chat windows use it too.
-function QOL.ChatTextFade()
-    if not S.ownChat then return QOL.GAME_CHAT_STAY, QOL.GAME_CHAT_FADE end
-    if not S.chatTextFade then return 0, 0 end
-    return S.chatTextStay, S.chatTextFadeTime
-end
-
-local function FadeText()
-    local stay, time = QOL.ChatTextFade()
-    for _, window in ipairs(CHAT_SYSTEM.primaryContainer.windows) do
-        window.buffer:SetLineFade(stay, time)
-        window.buffer:ShowFadedLines()
-    end
-end
-
--- The game fades the background a set time after the mouse left. Asked again with our time, it starts over.
-local asking, followed = false, false
-local function FadeBack(container, delay)
-    if asking or delay or not active then return end
-    asking = true
-    container:FadeOut(S.chatBackStay * 1000)
-    asking = false
-end
-
-function QOL.RefreshChatFade()
-    QOL.RefreshChatWindows()
-    if active then FadeText() end
-end
-
--- At login the resting chat fades to nothing, whatever the game's Minimum Transparency says, until that is set again.
--- Setting it paints the background anew, so the color an addon gave it goes back on.
-local function RestDark()
-    local _, _, _, rest = GetChatContainerColors(CHAT_SYSTEM.primaryContainer.id)
-    local r, g, b, a = QOL.MainChatColor()
-    CHAT_SYSTEM:SetMinAlpha(rest)
-    ZO_ChatWindow:GetNamedChild("Bg"):SetCenterColor(r, g, b, a)
-end
-
-local function ApplyLook()
-    local main = CHAT_SYSTEM.primaryContainer   -- the only one the game keeps
-    if not followed then SecurePostHook(main, "FadeOut", FadeBack) end
-    followed = true
-    SavedSize()
-    FadeText()
-    RestDark()
-    main:FadeIn()
-    main:FadeOut()
-end
-
 -- Switches
 local function Writer()
     return CHAT_ROUTER:GetRegisteredMessageFormatters()[EVENT_CHAT_MESSAGE_CHANNEL]
@@ -490,6 +456,7 @@ local function StepAside()
     active = false
     local list = Saved()
     for i = #list, savedBefore + 1, -1 do list[i] = nil end
+    QOL.RefillChatWindows()
 end
 
 -- A chat line that came past none of our functions: somebody we don't know took the lines over.
@@ -507,9 +474,9 @@ local function Install()
     CHAT_ROUTER:RegisterCallback("FormattedChatMessage", OnWritten)
     LINK_HANDLER:RegisterCallback(LINK_HANDLER.LINK_MOUSE_UP_EVENT, OnLink)
     LINK_HANDLER:RegisterCallback(LINK_HANDLER.LINK_CLICKED_EVENT, OnLink)
-    ZO_PreHook(SharedChatContainer, "CalculateConstraints", LiftLimit)
+    ZO_PreHook(SharedChatContainer, "CalculateConstraints", QOL.ChatLook.LiftLimit)
     SecurePostHook(CHAT_SYSTEM, "CreateNewChatTab", function()
-        if active then FadeText() end
+        if active then QOL.ChatLook.FadeText() end
     end)
 end
 
@@ -521,14 +488,16 @@ local function Settle()
         return
     end
     WrapOthers()
-    ApplyLook()
+    QOL.ChatLook.Apply()
     BringBack()
+    QOL.RefillChatWindows()
 end
 
 function QOL.RefreshOwnChat()
     active = false
     if not S.ownChat then
-        QOL.RefreshChatWindows()
+        QOL.RefreshChatDark()
+        QOL.RefillChatWindows()
         return
     end
     if OtherChat() then
@@ -537,13 +506,14 @@ function QOL.RefreshOwnChat()
     end
     Install()
     active = true
-    ApplyLook()
-    QOL.RefreshChatWindows()
+    QOL.ChatLook.Apply()
+    QOL.RefillChatWindows()
 end
 
 function QOL.InitOwnChat()
     S = QOL.SV()
-    UseFade()
+    QOL.ChatStyle.Init()
+    QOL.ChatLook.Init()
     if S.chatLines then
         for _, list in pairs(S.chatLines) do DropOld(list, MOST_LINES) end
         DropTogether()

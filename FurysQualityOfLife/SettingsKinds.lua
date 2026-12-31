@@ -1,4 +1,4 @@
--- Fury's Quality of Life - the six kinds of help. Every feature box (SettingsCombat, Gear, Groups, Popups, Upkeep,
+-- Fury's Quality of Life - the seven kinds of help. Every feature box (SettingsCombat, Gear, Groups, Popups, Upkeep,
 -- World) is sorted here by what it does for you. A row is one feature; the choices that repeat (a button, by
 -- itself, an alert, a sound...) are the small buttons at its end, and the rest of the box is on the row's card.
 -- The settings window and the game's settings page are both made from this list (LibFury, SettingsKinds.lua).
@@ -20,7 +20,7 @@ local KINDS = {
             { "ArmorLock", button = "lockButtons" }, { "AutoCharge", auto = "chargeWeapons" },
             { "AutoInvite", auto = "autoInvite" }, { "AutoRepair", auto = "repairKits", own = { "repairMerchant" } },
             { "Callouts", auto = "chestCallout" }, { "Callouts", auto = "sackCallout" },
-            { "ChatNotes", auto = "notes" }, { "CloudrestSwap", auto = "cloudrestSwap" }, { "CombatLog" },
+            { "CloudrestSwap", auto = "cloudrestSwap" }, { "CombatLog" },
             { "Containers", button = "openAll", auto = "bonusOpen" }, { "CraftOrder" },
             { "Deconstruct", button = "selectAll", auto = "autoDecon" }, { "DestroyWrits", button = "destroyWrits" },
             { "DismissPets", auto = "petsAway" }, { "Fishing", auto = "fishBait", prefix = true },
@@ -59,8 +59,7 @@ local KINDS = {
         } },
     { title = SI_FURYSQUALITYOFLIFE_KIND_SHOW, text = SI_FURYSQUALITYOFLIFE_KIND_SHOW_TEXT, columns = { "show", "hide" },
         rows = {
-            { "OwnChat", show = "ownChat" }, { "ChatWindows", show = "chatWindows" }, { "CommandCenter" },
-            { "GroupFinder", show = "gf" },
+            { "CommandCenter" }, { "GroupFinder", show = "gf" },
             { "GroupFrames", show = "groupFrames", hide = "groupHideGame" },
             { "GroupFrames", show = "groupCompanions", hide = "companionHideGame" }, { "Leads", show = "leads" },
             { "LootHistory", show = "lootHist", hide = "lootHideGame" }, { "MoveWindows" },
@@ -69,6 +68,10 @@ local KINDS = {
             { "RunSummary", show = "runSummary" }, { "SidePanel", show = "panelOn" },
             { "SkillBars", show = "barWidget", hide = "barHideGame" }, { "StackTracker", main = true },
             { "SurveyMaps", show = "surveys", main = true, box = true },
+        } },
+    { title = SI_FURYSQUALITYOFLIFE_KIND_CHAT, text = SI_FURYSQUALITYOFLIFE_KIND_CHAT_TEXT, columns = { "on" },
+        rows = {
+            { "ChatNotes", on = "notes" }, { "OwnChat", on = "ownChat" }, { "ChatWindows", on = "chatWindows" },
         } },
     { title = SI_FURYSQUALITYOFLIFE_KIND_TIDY, text = SI_FURYSQUALITYOFLIFE_KIND_TIDY_TEXT, columns = { "on" },
         rows = {

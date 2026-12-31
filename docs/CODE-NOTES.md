@@ -468,10 +468,21 @@ arrival, calls it and adds to the line (so .10 and .11 wrongly stepped aside). A
 itself is noticed by a chat line that passed none of our functions (`reached`, OnWritten). `below` is the writer we found,
 `gameLine` the one at file load, used for lines brought back.
 
-Size and fade: the game limits the chat's size (container.system.maxContainerWidth/Height); LiftLimit runs before its
+One history: ChatWindows.lua fills its windows from the same saved lines (OwnChatSince, OwnChatLines) and saves none of
+its own while this is on; what a window had saved before our first line still comes first. The main chat goes back as far
+as the windows (chatWinHours) when they are on, 1,000 lines a tab.
+
+How a line looks (ChatStyle.lua): Style.Line takes the game's finished line, which ends with the words, and changes what
+stands before them: the player link, brackets, guild number, short form, colors. If the line ends some other way it stays
+as the game wrote it. `chatLook.colors[channel] = { name, text }` came from pChat, worked out as pChat shows them (names
+darker, words lighter by its "difference" settings; checked against lines pChat had written). The color picker changes
+the game's own channel color, and the pair from pChat when that is in use.
+
+ChatLook.lua: size, fades and darkness of the main chat window. Size and fade: the game limits the chat's size (container.system.maxContainerWidth/Height); LiftLimit runs before its
 CalculateConstraints, and SavedSize puts back what the game saved (container.settings). ChatTextFade gives stay and fade
-seconds, 0 and 0 = never, for the main chat and ChatWindows.lua. FadeBack asks the game's FadeOut again with our delay.
-RestDark: after a login the main chat rested at alpha 0 while GetChatContainerColors said 0.84 (seen on a screenshot,
+seconds, 0 and 0 = never, for the main chat and ChatWindows.lua. FadeBack asks the game's FadeOut again with our delay;
+"never" is a delay of a day. Darken paints an even black background above 0 and keeps the old look to put back.
+SetChatRest: after a login the main chat rested at alpha 0 while GetChatContainerColors said 0.84 (seen on a screenshot,
 .12), so the game's SetMinAlpha is called once with its own saved value; it repaints the background with alpha 1.
 
 `chatLines[account]`: a list of texts, oldest first, 14 days, 10,000 an account, 25,000 together (checked at login).
@@ -482,11 +493,12 @@ seconds;kind;guild id;from;account;text     kind: S system, G guild, O officer, 
 ```
 
 Coming from pChat (TakeOverPChat, only on the button): reads `pChat.db` and PCHAT_OPTS, which exist only while pChat is
-loaded. `chatLook`: time (format, "" = none), timeColor, hours are used; `later` holds copies of pChat settings under
+loaded. `chatLook`: time (format, "" = none), timeColor, hours are used, and names, colors, fades and darkness (ChatStyle.TakeOver, ChatLook.TakeOver); `later` holds copies of pChat settings under
 their own names for parts that come later (colours: 2 x channel = name part, + 1 = text). Its lines go in by time, twice
 does no harm. pChat notes each account's guild ids (guildNames), so guild lines of other accounts find their guild.
 
-Links `|H1:fqolchat:<number>|h` count from 1 at each login (`clickable`), are never saved here, and ChatWindows.lua and
+Links `|H1:fqolchat:<number>|h` (the time: `|H1:fqolchat:<number>:t|h`) hold at most 100 bytes of words, longer texts
+get several: with 319 letters in one link the game dropped the first 236. They count from 1 at each login (`clickable`), are never saved here, and ChatWindows.lua and
 ChatNotes.lua take them out of what they save (WithoutLineNumbers). NPC lines are not saved.
 
 ## ChatWindows.lua
@@ -767,6 +779,8 @@ Features so far:
   CombatLog.lua  the game's combat log on in the places you pick, off when you leave
   ChatNotes.lua  chat log: what the game's own chat log leaves out; ChatNotesEvents.lua the events
   OwnChat.lua    chat times and copy: time, history and right-click copy for the game's chat
+  ChatStyle.lua  chat times and copy: names, brackets, guild numbers and colors of a line
+  ChatLook.lua   chat times and copy: size, fades and darkness of the main chat window
   GroupNames.lua @names in the group window and leaderboards
   Callouts.lua   chest and heavy sack callouts in the group chat box (you press Enter)
   WhoPulled.lua  who pulled, in your own chat window

@@ -1,6 +1,6 @@
 -- Fury's Quality of Life - settings page (Settings > Addons > Fury's Quality of Life). Each feature
 -- is built as a box in the file of its group (SettingsCombat, Gear, Groups, Popups, Upkeep, World) and
--- sorted into six kinds of help (SettingsKinds.lua). The same kinds fill the main window (/fqol), so
+-- sorted into seven kinds of help (SettingsKinds.lua). The same kinds fill the main window (/fqol), so
 -- both always hold the same settings.
 
 local QOL = FurysQualityOfLife
@@ -202,7 +202,7 @@ function QOL.InitSettings()
     Add(rest, T.ChatOptions())
     Add(rest, T.ThemeOptions())
     rest = T.Boxes(rest)
-    -- The page: the big button, then every setting under the six kinds, each row a box, A to Z (LibFury).
+    -- The page: the big button, then every setting under its kind of help, each row a box, A to Z (LibFury).
     local options = TopOfPage()
     Add(options, T.Boxes(T.KindOptions(QOL.kinds)))
     Add(options, rest)

@@ -443,11 +443,19 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Pone la hora delante de cada línea de tu chat y guarda las líneas 14 días, cada cuenta por separado. Las últimas 24 horas vuelven a tu chat tras iniciar sesión o recargar. Haz clic derecho en la hora o en las palabras de una línea para copiar el mensaje, la línea entera o todo lo que hay en la pestaña que estás viendo.
 - Tu chat recibe horas, un historial y un menú de clic derecho para copiar. Si lo activas en mitad del juego, el historial vuelve a partir del próximo inicio de sesión o recarga.
 - **Traer desde pChat:** Copia los ajustes y el chat guardado de pChat. Solo funciona mientras pChat está activado, así que púlsalo antes de desactivarlo. En pChat no cambia nada.
+- **Nombres de jugadores:** Cómo se llama a los jugadores en decir, gritar, zona, grupo y susurros. El chat de gremio muestra nombres de cuenta, salvo en los gremios donde pChat tenía otra opción y la trajiste. Solo líneas nuevas.
+- **Corchetes en los nombres:** [@Nombre] o @Nombre. Solo líneas nuevas.
+- **Números de gremio:** Pone el número del gremio delante de su nombre, por ejemplo [1-Mi gremio]. Solo líneas nuevas.
+- **Líneas cortas:** Quita las palabras alrededor del nombre en decir, gritar, zona, grupo y susurros, como "dice" y [Zona]. Solo líneas nuevas.
+- **Colores de pChat:** Los colores que trajiste de pChat, con los nombres un poco más oscuros que el texto. Desactivado: los colores del juego. Solo líneas nuevas.
+- **Oscuridad del fondo:** Oscurece el fondo del chat principal, en porcentaje. 0 = como sin este ajuste, 100 = negro sólido. Mientras no usas el chat, la transparencia mínima de más abajo lo sigue aclarando. Al principio 0.
 - **Desvanecer las líneas antiguas:** Las líneas desaparecen tras un rato, como en el chat del juego, y vuelven cuando el ratón está sobre el chat. Desactivado: todas las líneas se quedan. Las ventanas de chat que se atenúan en reposo también siguen este ajuste.
 - **Segundos que se queda una línea:** Cuánto tiempo se queda una línea antes de empezar a desvanecerse. En el juego son 25.
 - **Segundos que tarda en desvanecerse:** Cuánto tarda la línea en desaparecer. 0: al instante. En el juego son 2.
+- **El fondo se atenúa:** El fondo del chat vuelve a su oscuridad en reposo cuando el ratón sale, como en el juego. Desactivado: sigue oscuro.
 - **Segundos que el fondo sigue oscuro:** Cuánto tiempo sigue oscuro el fondo del chat después de que el ratón salga. En el juego son 3.
-- El tamaño del texto, el color de cada canal y lo oscuro que es el fondo cuando no usas el chat son ajustes del propio juego: Ajustes > Social.
+- **Los ajustes de chat del propio juego:** Son los ajustes del propio juego, los mismos que en Ajustes > Social. Un cambio aquí se ve también allí.
+- **Canal que colorear:** Elige un canal y pulsa el botón para darle otro color. La lista muestra cada canal en su color. Las líneas que ya están en el chat conservan el anterior hasta que vuelvas a conectarte o recargues.
 - Mientras esta función esté activada, puedes agrandar el chat hasta el tamaño de tu pantalla.
 
 ## Registro del chat
