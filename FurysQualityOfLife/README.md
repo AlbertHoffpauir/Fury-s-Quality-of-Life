@@ -434,6 +434,13 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - While you are hidden (crouched with the eye closed, or invisible), the game's own "Auto Loot Stolen" setting is turned on, so stolen items are looted the way the game auto loots. The moment you are seen or stand up, it is turned off again. It is also turned off at logout and when you turn this off, so it can never stay stuck on. The game's "Auto Loot" must be on for it to work. Taking stolen items can earn a bounty if someone sees you.
 - If any other addons have this turned on, turn it off there so only one of them does it.
 
+## Chat times and copy
+
+*Starts turned off.*  
+
+- Puts the time in front of every line of your chat and keeps the lines for 14 days, each account by itself. The last 24 hours are back in your chat after a login or a reload. Right-click the time or the words of a line to copy the message, the whole line or everything in the tab you are looking at.
+- Your chat gets times, a history and a right-click menu for copying. Turned on in the middle of play, the history comes back from the next login or reload on.
+
 ## Chat log
 
 *Starts turned off.*  

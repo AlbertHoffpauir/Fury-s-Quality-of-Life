@@ -123,6 +123,15 @@ function B.ChatNotes()
     }, NoteKinds(), { Note(Text(SI_FURYSQUALITYOFLIFE_NOTES_WHEN)) })
 end
 
+function B.OwnChat()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT), On("ownChat"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT)),
+        Switch("ownChat", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP),
+            QOL.RefreshOwnChat),
+        OtherAddons(),
+    })
+end
+
 -- Ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only)
 function B.Rapport()
     return Box(Text(SI_FURYSQUALITYOFLIFE_COMPANION_RAPPORT), On("rapportLines"), {

@@ -2650,5 +2650,13 @@ SI_FURYSQUALITYOFLIFE_NOTES_QUESTS = "Задания",
 SI_FURYSQUALITYOFLIFE_NOTES_QUESTS_TIP = "Каждое начатое и законченное задание, обеты тоже.",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM = "Системные сообщения",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM_TIP = "Строки в чате от самой игры и от ваших аддонов.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT = "Время и копирование чата",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT = "Ставит время перед каждой строкой чата и хранит строки 14 дней, отдельно для каждой учетной записи. Последние 24 часа возвращаются в чат после входа или перезагрузки. Щелкните правой кнопкой по времени или словам строки, чтобы скопировать сообщение, всю строку или всё на вкладке, которую вы видите.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH = "Показывать время, хранить и копировать чат",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP = "В чате появятся время, история и меню копирования по правой кнопке. Если включить посреди игры, история начнет возвращаться со следующего входа или перезагрузки.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "Копировать сообщение",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "Копировать строку",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "Копировать эту вкладку чата",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "Строки чата пишет другой аддон чата. Отключите его и перезагрузите интерфейс, тогда этим займется эта функция.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -436,6 +436,13 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Mientras estás oculto (agachado con el ojo cerrado, o invisible), se activa el ajuste propio del juego "Saqueo automático de objetos robados", así que los objetos robados se saquean como el juego saquea automáticamente. En el momento en que te ven o te levantas, se desactiva de nuevo. También se desactiva al cerrar sesión y cuando desactivas esto, así que nunca puede quedarse activado por error. El "Saqueo automático" del juego debe estar activado para que funcione. Coger objetos robados puede costarte una recompensa por tu cabeza si alguien te ve.
 - Si otros addons tienen esto activado, desactívalo allí para que solo uno de ellos lo haga.
 
+## Horas y copia del chat
+
+*Empieza desactivado.*  
+
+- Pone la hora delante de cada línea de tu chat y guarda las líneas 14 días, cada cuenta por separado. Las últimas 24 horas vuelven a tu chat tras iniciar sesión o recargar. Haz clic derecho en la hora o en las palabras de una línea para copiar el mensaje, la línea entera o todo lo que hay en la pestaña que estás viendo.
+- Tu chat recibe horas, un historial y un menú de clic derecho para copiar. Si lo activas en mitad del juego, el historial vuelve a partir del próximo inicio de sesión o recarga.
+
 ## Registro del chat
 
 *Empieza desactivado.*  

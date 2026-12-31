@@ -39,8 +39,9 @@ local function DropOld()
 end
 
 -- Where a long text can be cut without cutting a letter in two.
-local function CutAt(text)
+function N.CutAt(text)
     local cut = MOST_BYTES
+    if #text <= cut then return #text end
     while cut > 1 do
         local byte = string.byte(text, cut + 1)
         if byte < 128 or byte >= 192 then break end
@@ -52,7 +53,7 @@ end
 local function Write(time, kind, text)
     local lines = Lines()
     while #text > MOST_BYTES do
-        local cut = CutAt(text)
+        local cut = N.CutAt(text)
         lines[#lines + 1] = string.format("%d;%s;%s", time, kind, string.sub(text, 1, cut))
         text, kind = string.sub(text, cut + 1), "+"
     end
@@ -82,15 +83,21 @@ local NAME_OF = {
     ability = function(id) return zo_strformat(SI_ABILITY_NAME, GetAbilityName(id)) end,
 }
 
-local function NoteLink(data)
-    if named[data] then return end
-    named[data] = true
+-- The name for a link's data, or nil; with it the kind and the link.
+function N.LinkName(data)
     local kind, id = string.match(data, "^(%a+):(%d+)")
     local NameOf = NAME_OF[kind]
     if not NameOf then return end
     local link = string.format("|H1:%s|h|h", data)
     local name = NameOf(tonumber(id), link)
-    if name == "" then return end
+    if name ~= "" then return name, kind, link end
+end
+
+local function NoteLink(data)
+    if named[data] then return end
+    named[data] = true
+    local name, kind, link = N.LinkName(data)
+    if not name then return end
     local quality = 0
     if kind == "item" then quality = GetItemLinkDisplayQuality(link) end
     N.Add("N", quality, data, name)

@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.10
+- **New, a first test: Chat times and copy** (off until you turn it on). The time in front of every chat line, 14 days of history for each account with the last 24 hours back after a login, and a right-click on a line copies the message, the whole line or the whole tab. While another chat addon writes your chat lines, it does nothing.
+- One new file: restart the game, a reload of the UI is not enough.
+- Size: a new feature with its texts. Off means nothing is registered.
+
 ## 2026.12.31.09
 - **New: Chat log** (off until you turn it on). The game can write your chat to a file, but leaves out the account, the guild names, the names of linked items and every system message. This keeps those for 14 days, with the events you tick: achievements, collectibles, leads and motifs; deaths; dungeon and trial runs; group members; guild events; levels and research; loot and gold; mail; places; quests; system messages.
 - It turns the game's own chat log on for you at login (a switch of its own). One switch leaves an account out.

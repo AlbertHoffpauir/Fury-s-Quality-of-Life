@@ -2195,3 +2195,11 @@ SI_FURYSQUALITYOFLIFE_NOTES_QUESTS	settings checkbox label | ~45 chars, wraps | 
 SI_FURYSQUALITYOFLIFE_NOTES_QUESTS_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM	settings checkbox label | ~45 chars, wraps | chat log, a record of chat and events
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM_TIP	settings tooltip | long, wraps | chat log, a record of chat and events
+SI_FURYSQUALITYOFLIFE_OWNCHAT	settings box name | one line, ~30 chars | own chat: times, history, copy
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT	settings description | long, wraps | own chat: times, history, copy
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH	settings checkbox label | ~45 chars, wraps | own chat: times, history, copy
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP	settings tooltip | long, wraps | own chat: times, history, copy
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE	right-click menu entry | one line, ~30 chars | own chat: times, history, copy
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE	right-click menu entry | one line, ~30 chars | own chat: times, history, copy
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB	right-click menu entry | one line, ~30 chars | own chat: times, history, copy
+SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER	chat line | wraps | own chat: times, history, copy

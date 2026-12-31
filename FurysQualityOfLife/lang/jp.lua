@@ -2650,5 +2650,13 @@ SI_FURYSQUALITYOFLIFE_NOTES_QUESTS = "クエスト",
 SI_FURYSQUALITYOFLIFE_NOTES_QUESTS_TIP = "開始したクエストと完了したクエスト。誓いも含みます。",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM = "システムメッセージ",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM_TIP = "ゲーム自体とアドオンからチャットに出る行。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT = "チャットの時刻とコピー",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT = "チャットの各行の前に時刻を付け、行をアカウントごとに14日間保存します。ログインやリロードの後、直近24時間分がチャットに戻ります。行の時刻か文字を右クリックすると、メッセージ、行全体、または表示中のタブの内容すべてをコピーできます。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH = "時刻を表示し、チャットを保存してコピーする",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP = "チャットに時刻、履歴、コピー用の右クリックメニューが付きます。プレイ中にオンにした場合、履歴は次のログインかリロードから戻るようになります。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "メッセージをコピー",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "行をコピー",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "このチャットタブをコピー",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "別のチャットアドオンがチャットの行を書いています。それをオフにしてUIをリロードすると、この機能が使えます。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

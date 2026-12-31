@@ -170,7 +170,10 @@ local MOST_BYTES = 1900
 -- Such links are saved as plain words. Web links (channel 97) carry their address and stay.
 local PCHAT_LINK, PCHAT_WEB = "|H%d:p:%d*:(%d+)|h(.-)|h", "97"
 
+local OWN_LINK = "|H%d:fqolchat:%d+|h(.-)|h"     -- OwnChat.lua's right-click links, numbered since login
+
 local function WithoutLineNumbers(text)
+    text = string.gsub(text, OWN_LINK, "%1")
     return (string.gsub(text, PCHAT_LINK, function(channel, words)
         if channel ~= PCHAT_WEB then return words end
     end))

@@ -436,6 +436,13 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Tant que vous êtes caché (accroupi avec l'œil fermé, ou invisible), le paramètre du jeu « Butin volé auto » est activé, donc les objets volés sont ramassés comme le jeu ramasse le butin automatiquement. Dès que vous êtes vu ou que vous vous relevez, il est désactivé de nouveau. Il est aussi désactivé à la déconnexion et quand vous désactivez cette option, pour qu'il ne puisse jamais rester activé. Le « Butin auto » du jeu doit être activé pour que cela fonctionne. Prendre des objets volés peut vous valoir une prime si quelqu'un vous voit.
 - Si d'autres addons ont cette option activée, désactivez-la chez eux pour qu'un seul s'en charge.
 
+## Heures et copie de la discussion
+
+*Désactivé au départ.*  
+
+- Met l'heure devant chaque ligne de votre discussion et garde les lignes 14 jours, pour chaque compte séparément. Les dernières 24 heures reviennent dans votre discussion après une connexion ou un rechargement. Clic droit sur l'heure ou les mots d'une ligne pour copier le message, la ligne entière ou tout l'onglet que vous regardez.
+- Votre discussion reçoit l'heure, un historique et un menu de copie au clic droit. Si vous l'activez en cours de jeu, l'historique revient à partir de la prochaine connexion ou du prochain rechargement.
+
 ## Journal de discussion
 
 *Désactivé au départ.*  

@@ -2650,5 +2650,13 @@ SI_FURYSQUALITYOFLIFE_NOTES_QUESTS = "任务",
 SI_FURYSQUALITYOFLIFE_NOTES_QUESTS_TIP = "你开始和完成的每个任务，包括誓约。",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM = "系统消息",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM_TIP = "聊天中来自游戏本身和插件的消息行。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT = "聊天时间与复制",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT = "在聊天的每一行前加上时间，并按账号分别保存14天。登录或重新加载后，最近24小时的内容会回到聊天中。右键点击一行的时间或文字，可复制该消息、整行或当前标签页的全部内容。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH = "显示时间，保存并复制聊天",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP = "聊天会有时间、历史记录和用于复制的右键菜单。若在游戏途中开启，历史记录从下次登录或重新加载起恢复。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "复制消息",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "复制整行",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "复制此聊天标签页",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "另一个聊天插件正在写入你的聊天行。请将其关闭并重新加载界面，然后即可使用本功能。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

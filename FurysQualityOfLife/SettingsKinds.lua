@@ -59,7 +59,8 @@ local KINDS = {
         } },
     { title = SI_FURYSQUALITYOFLIFE_KIND_SHOW, text = SI_FURYSQUALITYOFLIFE_KIND_SHOW_TEXT, columns = { "show", "hide" },
         rows = {
-            { "ChatWindows", show = "chatWindows" }, { "CommandCenter" }, { "GroupFinder", show = "gf" },
+            { "OwnChat", show = "ownChat" }, { "ChatWindows", show = "chatWindows" }, { "CommandCenter" },
+            { "GroupFinder", show = "gf" },
             { "GroupFrames", show = "groupFrames", hide = "groupHideGame" },
             { "GroupFrames", show = "groupCompanions", hide = "companionHideGame" }, { "Leads", show = "leads" },
             { "LootHistory", show = "lootHist", hide = "lootHideGame" }, { "MoveWindows" },

@@ -2650,5 +2650,13 @@ SI_FURYSQUALITYOFLIFE_NOTES_QUESTS = "Quests",
 SI_FURYSQUALITYOFLIFE_NOTES_QUESTS_TIP = "Jede Quest, die du annimmst und abschließt, auch Gelöbnisse.",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM = "Systemnachrichten",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM_TIP = "Die Zeilen in deinem Chat vom Spiel selbst und von deinen Addons.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT = "Chatzeiten und Kopieren",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT = "Setzt vor jede Zeile deines Chats die Uhrzeit und hebt die Zeilen 14 Tage auf, für jeden Account einzeln. Die letzten 24 Stunden sind nach dem Einloggen oder Neuladen wieder in deinem Chat. Rechtsklick auf die Uhrzeit oder den Text einer Zeile kopiert die Nachricht, die ganze Zeile oder alles in dem Reiter, den du gerade siehst.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH = "Zeiten zeigen, Chat aufheben und kopieren",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP = "Dein Chat bekommt Uhrzeiten, einen Verlauf und ein Rechtsklickmenü zum Kopieren. Mitten im Spiel eingeschaltet, kommt der Verlauf ab dem nächsten Einloggen oder Neuladen zurück.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "Nachricht kopieren",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "Zeile kopieren",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "Diesen Chatreiter kopieren",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "Ein anderes Chat-Addon schreibt deine Chatzeilen. Schalte es aus und lade die Oberfläche neu, dann geht es hiermit.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

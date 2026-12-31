@@ -454,6 +454,26 @@ U;joined;account;;guild   U;left;account;;guild   U;rank;account;rank;guild
 Q;started;name   Q;done;name
 ```
 
+## OwnChat.lua
+
+Chat times and copy (QOL.SV().ownChat), the first part of our own chat. The game's formatter for channel lines is still
+the one that writes the line (`gameLine`); ours is registered in its place, hands it the text with right-click links in
+it and puts the time in front. The other kinds of lines (system, friends, groups, libraries) go through their own
+formatter first and get the time too. Nothing is registered while the switch is off at login.
+
+Another chat addon: it registers its formatter when you arrive. A second later `Settle` looks who holds the channel
+lines; not us = `active` is false, our functions hand everything through unchanged, and the lines saved since login go.
+
+`chatLines[account]`: a list of texts, oldest first, 14 days, 10,000 an account, 25,000 together (checked at login).
+
+```text
+seconds;kind;guild id;from;account;text     kind: S system, G guild, O officer, else the game's channel number
++text                                       the rest of the line before it (cut at 1,500 bytes)
+```
+
+Links `|H1:fqolchat:<number>|h` count from 1 at each login (`clickable`), are never saved here, and ChatWindows.lua and
+ChatNotes.lua take them out of what they save (WithoutLineNumbers). NPC lines are not saved.
+
 ## ChatWindows.lua
 
 Above `local QOL = FurysQualityOfLife`:
@@ -731,6 +751,7 @@ Features so far:
   Dungeons.lua   Dungeon Finder in A to Z order, DLC dungeons in gold
   CombatLog.lua  the game's combat log on in the places you pick, off when you leave
   ChatNotes.lua  chat log: what the game's own chat log leaves out; ChatNotesEvents.lua the events
+  OwnChat.lua    chat times and copy: time, history and right-click copy for the game's chat
   GroupNames.lua @names in the group window and leaderboards
   Callouts.lua   chest and heavy sack callouts in the group chat box (you press Enter)
   WhoPulled.lua  who pulled, in your own chat window

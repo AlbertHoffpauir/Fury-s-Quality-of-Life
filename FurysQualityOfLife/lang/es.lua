@@ -2650,5 +2650,13 @@ SI_FURYSQUALITYOFLIFE_NOTES_QUESTS = "Misiones",
 SI_FURYSQUALITYOFLIFE_NOTES_QUESTS_TIP = "Cada misión que empiezas y terminas, también los compromisos.",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM = "Mensajes del sistema",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM_TIP = "Las líneas de tu chat que vienen del propio juego y de tus addons.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT = "Horas y copia del chat",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT = "Pone la hora delante de cada línea de tu chat y guarda las líneas 14 días, cada cuenta por separado. Las últimas 24 horas vuelven a tu chat tras iniciar sesión o recargar. Haz clic derecho en la hora o en las palabras de una línea para copiar el mensaje, la línea entera o todo lo que hay en la pestaña que estás viendo.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH = "Mostrar horas, guardar y copiar el chat",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP = "Tu chat recibe horas, un historial y un menú de clic derecho para copiar. Si lo activas en mitad del juego, el historial vuelve a partir del próximo inicio de sesión o recarga.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "Copiar mensaje",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "Copiar línea",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "Copiar esta pestaña del chat",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "Otro addon de chat escribe tus líneas de chat. Desactívalo y recarga la interfaz, y entonces esto podrá hacerlo.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

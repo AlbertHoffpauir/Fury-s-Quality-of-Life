@@ -2650,5 +2650,13 @@ SI_FURYSQUALITYOFLIFE_NOTES_QUESTS = "Quêtes",
 SI_FURYSQUALITYOFLIFE_NOTES_QUESTS_TIP = "Chaque quête que vous commencez et terminez, les serments aussi.",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM = "Messages système",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM_TIP = "Les lignes de votre discussion qui viennent du jeu et de vos addons.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT = "Heures et copie de la discussion",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT = "Met l'heure devant chaque ligne de votre discussion et garde les lignes 14 jours, pour chaque compte séparément. Les dernières 24 heures reviennent dans votre discussion après une connexion ou un rechargement. Clic droit sur l'heure ou les mots d'une ligne pour copier le message, la ligne entière ou tout l'onglet que vous regardez.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH = "Afficher l'heure, garder et copier la discussion",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP = "Votre discussion reçoit l'heure, un historique et un menu de copie au clic droit. Si vous l'activez en cours de jeu, l'historique revient à partir de la prochaine connexion ou du prochain rechargement.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "Copier le message",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "Copier la ligne",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "Copier cet onglet de discussion",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "Un autre addon de discussion écrit vos lignes. Désactivez-le et rechargez l'interface, et ceci pourra s'en charger.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

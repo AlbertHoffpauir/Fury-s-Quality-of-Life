@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.09"
+QOL.version = "2026.12.31.10"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -334,6 +334,8 @@ local defaults = {
     noteGameLog = true,        -- turn on the game's own chat log at login
     noteSystem = true, noteLoot = true, noteRuns = true, noteFinds = true, noteGroup = true,
     noteDeaths = false, noteLevels = false, notePlaces = false, noteMail = false, noteGuild = false, noteQuests = false,
+    -- Chat times and copy (OwnChat.lua). Its lines (chatLines, per account) are made as they are needed.
+    ownChat = false,
     -- Loot history window (LootHistory.lua). Its place (lootHistSpot) and saved lines (lootHistLog,
     -- per account) are made as they are needed.
     lootHist = false,          -- the main switch
@@ -649,6 +651,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitSurveys()
     QOL.InitChatWindows()
     QOL.InitChatNotes()
+    QOL.InitOwnChat()
     QOL.InitLootHistory()
     QOL.InitGroupFinder()
     QOL.InitGroupFrames()

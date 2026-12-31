@@ -436,6 +436,13 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Solange du verborgen bist (geduckt mit geschlossenem Auge oder unsichtbar), wird die Einstellung „Gestohlenes automatisch plündern“ des Spiels eingeschaltet, gestohlene Gegenstände werden also so geplündert, wie das Spiel automatisch plündert. Sobald du gesehen wirst oder aufstehst, wird sie wieder ausgeschaltet. Sie wird auch beim Ausloggen und beim Ausschalten hiervon ausgeschaltet, kann also nie an hängen bleiben. „Automatisch plündern“ des Spiels muss an sein, damit es funktioniert. Gestohlenes zu nehmen kann ein Kopfgeld bringen, wenn dich jemand sieht.
 - Wenn andere Addons das eingeschaltet haben, schalte es dort aus, damit nur eines davon es macht.
 
+## Chatzeiten und Kopieren
+
+*Startet ausgeschaltet.*  
+
+- Setzt vor jede Zeile deines Chats die Uhrzeit und hebt die Zeilen 14 Tage auf, für jeden Account einzeln. Die letzten 24 Stunden sind nach dem Einloggen oder Neuladen wieder in deinem Chat. Rechtsklick auf die Uhrzeit oder den Text einer Zeile kopiert die Nachricht, die ganze Zeile oder alles in dem Reiter, den du gerade siehst.
+- Dein Chat bekommt Uhrzeiten, einen Verlauf und ein Rechtsklickmenü zum Kopieren. Mitten im Spiel eingeschaltet, kommt der Verlauf ab dem nächsten Einloggen oder Neuladen zurück.
+
 ## Chatprotokoll
 
 *Startet ausgeschaltet.*  

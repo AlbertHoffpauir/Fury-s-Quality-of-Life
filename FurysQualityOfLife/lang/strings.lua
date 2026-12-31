@@ -2659,5 +2659,13 @@ SI_FURYSQUALITYOFLIFE_NOTES_QUESTS = "Quests",
 SI_FURYSQUALITYOFLIFE_NOTES_QUESTS_TIP = "Each quest you start and finish, pledges too.",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM = "System messages",
 SI_FURYSQUALITYOFLIFE_NOTES_SYSTEM_TIP = "The lines in your chat from the game itself and from your addons.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT = "Chat times and copy",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT = "Puts the time in front of every line of your chat and keeps the lines for 14 days, each account by itself. The last 24 hours are back in your chat after a login or a reload. Right-click the time or the words of a line to copy the message, the whole line or everything in the tab you are looking at.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH = "Show times, keep and copy chat",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP = "Your chat gets times, a history and a right-click menu for copying. Turned on in the middle of play, the history comes back from the next login or reload on.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "Copy message",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "Copy line",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "Copy this chat tab",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "Another chat addon writes your chat lines. Turn it off and reload the UI, then this can do it.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end
