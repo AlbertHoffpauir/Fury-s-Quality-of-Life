@@ -4,7 +4,7 @@
 local QOL = FurysQualityOfLife
 local P, B = QOL.SettingsParts, QOL.SettingsBoxes
 local Text = GetString
-local Box, On, Sub, Note, Cmd, Switch = P.Box, P.On, P.Sub, P.Note, P.Cmd, P.Switch
+local Box, On, Sub, Note, Switch = P.Box, P.On, P.Sub, P.Note, P.Switch
 local Tick, TickOn, Saved, Under, Button = P.Tick, P.TickOn, P.Saved, P.Under, P.Button
 
 -- The combat log: normal, veteran or both
@@ -25,7 +25,6 @@ end
 local function LogIntro()
     return {
         Note(Text(SI_FURYSQUALITYOFLIFE_THE_GAMES_OWN_COMBAT_LOG_ENCOUNTERLOG_WRITES)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_LOG_TURN_THE_COMBAT_LOG),
     }
 end
 
@@ -111,7 +110,6 @@ end
 function B.RunSummary()
     return Box(Text(SI_FURYSQUALITYOFLIFE_RUN_SUMMARY), On("runSummary"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_RUN_DESC)),
-        Cmd(SI_FURYSQUALITYOFLIFE_RUN_HELP),
         Switch("runSummary", Text(SI_FURYSQUALITYOFLIFE_RUN_SWITCH), Text(SI_FURYSQUALITYOFLIFE_RUN_SWITCH_TIP),
             QOL.RefreshRunSummary),
         Under("runSummary", Saved("runShow", { type = "dropdown", name = Text(SI_FURYSQUALITYOFLIFE_RUN_SHOW),

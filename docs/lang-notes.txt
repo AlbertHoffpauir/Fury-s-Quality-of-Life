@@ -249,102 +249,53 @@ SI_FURYSQUALITYOFLIFE_PICK_A_FEATURE_ON_THE_LEFT	Start here guide text line | lo
 SI_FURYSQUALITYOFLIFE_EACH_SETTING_HAS_A_HOVER_TIP	Start here guide text line | long, wraps | addon overview, how the settings window works
 SI_FURYSQUALITYOFLIFE_JUMP_TO_UNDER_THE_SEARCH_BOX	Start here guide text line | long, wraps | addon overview, how the settings window works
 SI_FURYSQUALITYOFLIFE_THE_GEAR_AT_THE_TOP_RIGHT	Start here guide text line | long, wraps | addon overview, how the settings window works
-SI_FURYSQUALITYOFLIFE_ADDS_A_SELECT_ALL_BUTTON_NEXT	Start here guide text line | long, wraps | crafting, deconstruction, Select all button
-SI_FURYSQUALITYOFLIFE_ONE_CLICK_PUTS_EVERY_ITEM_IN	Start here guide text line | long, wraps | crafting, deconstruction, Select all button
-SI_FURYSQUALITYOFLIFE_THE_GAME_TAKES_UP_TO_100	Start here guide text line | long, wraps | crafting, deconstruction, Select all button
 SI_FURYSQUALITYOFLIFE_SELECT_NONE_RIGHT_UNDER_IT_EMPTIES	Start here guide text line | long, wraps | crafting, deconstruction, Select all button
-SI_FURYSQUALITYOFLIFE_PICK_THE_SCREENS_IT_SHOWS_ON	Start here guide text line | long, wraps | crafting, deconstruction, Select all button
-SI_FURYSQUALITYOFLIFE_KEEP_THE_SLOT_FILLED_ITS_OWN	Start here guide text line | long, wraps | crafting, deconstruction, Select all button
-SI_FURYSQUALITYOFLIFE_WHAT_SELECT_ALL_LEAVES_ALONE	Start here guide box title | one line, ~40 chars | crafting, deconstruction
-SI_FURYSQUALITYOFLIFE_ALWAYS_ITEMS_YOU_LOCKED_IN_THE	Start here guide text line | long, wraps | crafting, deconstruction, what Select all skips
-SI_FURYSQUALITYOFLIFE_UNLESS_YOU_ALLOW_IT_IN_THE	Start here guide text line | long, wraps | crafting, deconstruction, what Select all skips
-SI_FURYSQUALITYOFLIFE_IF_YOU_TURN_THEM_ON_GEAR	Start here guide text line | long, wraps | crafting, deconstruction, what Select all skips
 SI_FURYSQUALITYOFLIFE_AFTER_EACH_CLICK_A_CHAT_LINE	Start here guide text line | long, wraps | crafting, deconstruction, what Select all skips
-SI_FURYSQUALITYOFLIFE_ITS_OWN_SWITCH_WHEN_YOU_OPEN	Start here guide text line | long, wraps | crafting, auto deconstruct
 SI_FURYSQUALITYOFLIFE_A_POP_UP_ASKS_FIRST_LISTING	Start here guide text line | long, wraps | crafting, auto deconstruct
 SI_FURYSQUALITYOFLIFE_IT_WAITS_UNLESS_METICULOUS_DISASSEMBLY_IS	Start here guide text line | long, wraps | crafting, auto deconstruct
 SI_FURYSQUALITYOFLIFE_REFINE_ALL	button on the crafting refine tab; guide box header | ~20 chars, font shrinks | refining materials
-SI_FURYSQUALITYOFLIFE_A_REFINE_ALL_BUTTON_ON_THE	Start here guide text line | long, wraps | crafting, refining raw materials
 SI_FURYSQUALITYOFLIFE_IT_ONLY_SELECTS_NOTHING_IS_REFINED	Start here guide text line | long, wraps | crafting, refining raw materials
 SI_FURYSQUALITYOFLIFE_AUTO_REFINE_ITS_OWN_SWITCH_WHEN	Start here guide text line | long, wraps | crafting, refining raw materials
-SI_FURYSQUALITYOFLIFE_INVITE_BY_CODE_ANYONE_WHO_TYPES	Start here guide text line | long, wraps | group auto invite
 SI_FURYSQUALITYOFLIFE_FILL_TO_SAYS_HOW_FAR_IT	Start here guide text line | long, wraps | group auto invite
-SI_FURYSQUALITYOFLIFE_IT_STARTS_TURNED_OFF_AT_EVERY	Start here guide text line | long, wraps | group auto invite
 SI_FURYSQUALITYOFLIFE_LEADS	Leads window title; QoL guide box header | one line, ~30 chars | antiquity leads
-SI_FURYSQUALITYOFLIFE_A_WINDOW_WITH_EVERY_ANTIQUITY_LEAD	Start here guide text line | long, wraps | antiquities, leads window
-SI_FURYSQUALITYOFLIFE_FQOL_LEADS_OR_A_KEY_OPENS	Start here guide text line | long, wraps | antiquities, leads window
 SI_FURYSQUALITYOFLIFE_SURVEY_MAPS	window title and settings header | one line, ~25 chars | survey reports and treasure maps (crafting)
-SI_FURYSQUALITYOFLIFE_A_SMALL_LIST_ON_SCREEN_OF	Start here guide text line | long, wraps | survey reports and treasure maps
 SI_FURYSQUALITYOFLIFE_AT_A_SURVEY_SPOT_A_NODE	Start here guide text line | long, wraps | survey reports and treasure maps
-SI_FURYSQUALITYOFLIFE_NEEDS_THE_GAME_IN_ENGLISH	Start here guide text line | long, wraps | survey reports and treasure maps
 SI_FURYSQUALITYOFLIFE_FISHING	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | fishing
 SI_FURYSQUALITYOFLIFE_BITE_ALERT	guide box title and settings checkbox label | ~40 chars | fishing
 SI_FURYSQUALITYOFLIFE_PLAYS_A_SOUND_AND_FLASHES_FISH	Start here guide text line | long, wraps | fishing, bite alert
-SI_FURYSQUALITYOFLIFE_THE_SETTINGS_LET_YOU_PICK_THE	Start here guide text line | long, wraps | fishing, bite alert
-SI_FURYSQUALITYOFLIFE_THE_RIGHT_BAIT	Start here guide box title | one line, ~40 chars | fishing bait
 SI_FURYSQUALITYOFLIFE_WHEN_YOU_LOOK_AT_A_FISHING	Start here guide text line | long, wraps | fishing, bait per water
 SI_FURYSQUALITYOFLIFE_WITH_NEITHER_IN_THE_BAG_SIMPLE	Start here guide text line | long, wraps | fishing, bait per water
 SI_FURYSQUALITYOFLIFE_THE_BAIT_IS_CHOSEN_ONCE_EACH	Start here guide text line | long, wraps | fishing, bait per water
 SI_FURYSQUALITYOFLIFE_THE_WATER_IS_READ_FROM_THE	Start here guide text line | long, wraps | fishing, bait per water
-SI_FURYSQUALITYOFLIFE_BAG_WARNING_AND_RARE_FISH	Start here guide box title | one line, ~40 chars | fishing
-SI_FURYSQUALITYOFLIFE_BAG_WARNING_WHEN_A_FISH_BITES	Start here guide text line | long, wraps | fishing, bag space and rare fish
-SI_FURYSQUALITYOFLIFE_RARE_FISH_WHEN_A_RARE_FISH	Start here guide text line | long, wraps | fishing, bag space and rare fish
-SI_FURYSQUALITYOFLIFE_FILLET_ALL_AND_AUTO_FILLET	Start here guide box title | one line, ~40 chars | fishing, filleting
 SI_FURYSQUALITYOFLIFE_FILLET_ALL_A_BUTTON_ON_THE	Start here guide text line | long, wraps | fishing, filleting fish
 SI_FURYSQUALITYOFLIFE_AUTO_FILLET_ITS_OWN_SWITCH_EACH	Start here guide text line | long, wraps | fishing, filleting fish
 SI_FURYSQUALITYOFLIFE_BOTH_STOP_WHEN_YOUR_BAG_GETS	Start here guide text line | long, wraps | fishing, filleting fish
 SI_FURYSQUALITYOFLIFE_QUEUE_ALERT	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | group finder queue
 SI_FURYSQUALITYOFLIFE_WHEN_THE_DUNGEON_FINDER_A_BATTLEGROUND	Start here guide text line | long, wraps | group finder queue, ready check
-SI_FURYSQUALITYOFLIFE_IT_HAS_ITS_OWN_SOUND_CHOICE	Start here guide text line | long, wraps | group finder queue, ready check
-SI_FURYSQUALITYOFLIFE_ACCEPT_THE_READY_CHECK_ITS_OWN	Start here guide text line | long, wraps | group finder queue, ready check
 SI_FURYSQUALITYOFLIFE_ARMOR_LOCK	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | locking worn gear
-SI_FURYSQUALITYOFLIFE_ONE_CLICK_PUTS_THE_GAME_S	Start here guide text line | long, wraps | locking worn gear
-SI_FURYSQUALITYOFLIFE_UNLOCK_WHAT_I_M_WEARING_TAKES	Start here guide text line | long, wraps | locking worn gear
-SI_FURYSQUALITYOFLIFE_TURN_ON_BUTTONS_ON_THE_INVENTORY	Start here guide text line | long, wraps | locking worn gear
-SI_FURYSQUALITYOFLIFE_IT_LOCKS_WHAT_IS_WORN_AT	Start here guide text line | long, wraps | locking worn gear
 SI_FURYSQUALITYOFLIFE_DUNGEON_A_TO_Z	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | Dungeon Finder list
-SI_FURYSQUALITYOFLIFE_PUTS_THE_NORMAL_AND_VETERAN_DUNGEON	Start here guide text line | long, wraps | Dungeon Finder list, Undaunted pledges
-SI_FURYSQUALITYOFLIFE_ITS_OWN_SWITCH_SHOWS_DUNGEONS_THAT	Start here guide text line | long, wraps | Dungeon Finder list, Undaunted pledges
-SI_FURYSQUALITYOFLIFE_ANOTHER_SWITCH_ADDS_DAILY_AFTER_TODAY	Start here guide text line | long, wraps | Dungeon Finder list, Undaunted pledges
 SI_FURYSQUALITYOFLIFE_STICKERBOOK_QUEUE	dropdown label in the dungeon finder and settings header | ~30 chars | sticker book set collection
-SI_FURYSQUALITYOFLIFE_ADDS_A_STICKERBOOK_QUEUE_DROP_DOWN	Start here guide text line | long, wraps | Dungeon Finder, Stickerbook queue
-SI_FURYSQUALITYOFLIFE_THE_LISTS_MISSING_SET_PIECES_NORMAL	Start here guide text line | long, wraps | Dungeon Finder, Stickerbook queue
-SI_FURYSQUALITYOFLIFE_IT_READS_THE_GAME_S_OWN	Start here guide text line | long, wraps | Dungeon Finder, Stickerbook queue
 SI_FURYSQUALITYOFLIFE_ONLY_THE_GROUP_LEADER_OR_YOU	Start here guide text line | long, wraps | Dungeon Finder, Stickerbook queue
 SI_FURYSQUALITYOFLIFE_CLOUDREST_BAR_SWAP	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | Cloudrest bar swap
-SI_FURYSQUALITYOFLIFE_IN_CLOUDREST_VOLTAIC_OVERLOAD_HURTS_YOU	Start here guide text line | long, wraps | Cloudrest trial, bar swap
-SI_FURYSQUALITYOFLIFE_IT_ONLY_LISTENS_INSIDE_CLOUDREST_EVERYWHERE	Start here guide text line | long, wraps | Cloudrest trial, bar swap
-SI_FURYSQUALITYOFLIFE_THE_GAME_S_OWN_COMBAT_LOG	Start here guide text line | long, wraps | combat log, encounter log
-SI_FURYSQUALITYOFLIFE_PICK_THE_PLACES_IN_THE_SETTINGS	Start here guide text line | long, wraps | combat log, encounter log
 SI_FURYSQUALITYOFLIFE_GROUP_DUNGEONS_TRIALS_AND_ARENAS_EACH	Start here guide text line | long, wraps | combat log, encounter log
 SI_FURYSQUALITYOFLIFE_A_LOG_MARKER_ON_SCREEN_ITS	Start here guide text line | long, wraps | combat log, encounter log
-SI_FURYSQUALITYOFLIFE_THE_FILE_GROWS_FAST_HUNDREDS_OF	Start here guide text line | long, wraps | combat log, encounter log
 SI_FURYSQUALITYOFLIFE_GROUP_NAMES	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | group, @names
-SI_FURYSQUALITYOFLIFE_SHOWS_NAMES_INSTEAD_OF_CHARACTER_NAMES	Start here guide text line | long, wraps | group, @names
 SI_FURYSQUALITYOFLIFE_CHEST_AND_HEAVY_SACK	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | group chat, loot
 SI_FURYSQUALITYOFLIFE_ADDONS_CAN_T_SEND_CHAT_BY	Start here guide text line | long, wraps | group chat, chest and heavy sack
 SI_FURYSQUALITYOFLIFE_CHESTS_WHEN_YOU_FINISH_PICKING_A	Start here guide text line | long, wraps | group chat, chest and heavy sack
 SI_FURYSQUALITYOFLIFE_HEAVY_SACKS_WHEN_YOU_LOOT_A	Start here guide text line | long, wraps | group chat, chest and heavy sack
 SI_FURYSQUALITYOFLIFE_YOU_CAN_CHANGE_BOTH_TEXTS_IN	Start here guide text line | long, wraps | group chat, chest and heavy sack
 SI_FURYSQUALITYOFLIFE_WHO_PULLED	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | group combat
-SI_FURYSQUALITYOFLIFE_IN_GROUP_DUNGEONS_TRIALS_AND_ARENAS	Start here guide text line | long, wraps | group combat, who pulled
-SI_FURYSQUALITYOFLIFE_IT_GOES_BY_THE_FIRST_DAMAGE	Start here guide text line | long, wraps | group combat, who pulled
 SI_FURYSQUALITYOFLIFE_YOU_CAN_SKIP_IT_WHEN_A	Start here guide text line | long, wraps | group combat, who pulled
 SI_FURYSQUALITYOFLIFE_SKILL_BARS	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | action bar, also checkbox
-SI_FURYSQUALITYOFLIFE_OUR_OWN_ACTION_BAR_IN_TWO	Start here guide text line | long, wraps | action bar, skill timers
 SI_FURYSQUALITYOFLIFE_EVERY_SLOT_SHOWS_HOW_LONG_ITS	Start here guide text line | long, wraps | action bar, skill timers
 SI_FURYSQUALITYOFLIFE_IT_ONLY_SHOWS_YOUR_KEYS_STILL	Start here guide text line | long, wraps | action bar, skill timers
-SI_FURYSQUALITYOFLIFE_THE_TIMERS_COME_FROM_THE_GAME	guide line and settings description, colored | long, wraps | action bar timers
 SI_FURYSQUALITYOFLIFE_GROUP_FRAMES	walkthrough checkbox label (LAM) | ~45 chars, wraps | group frames (UI)
-SI_FURYSQUALITYOFLIFE_OUR_OWN_GROUP_FRAMES_ONE_ROW	Start here guide text line | long, wraps | group frames
 SI_FURYSQUALITYOFLIFE_UP_TO_4_MEMBERS_THEY_STAND	Start here guide text line | long, wraps | group frames
 SI_FURYSQUALITYOFLIFE_HIDE_THE_GAME_S_GROUP_FRAMES	Start here guide text line | long, wraps | group frames
 SI_FURYSQUALITYOFLIFE_GROUP_COMPANIONS	walkthrough checkbox label (LAM) | ~45 chars, wraps | group companion frames
 SI_FURYSQUALITYOFLIFE_EVERY_COMPANION_IN_YOUR_GROUP_YOURS	Start here guide text line | long, wraps | companion frames
-SI_FURYSQUALITYOFLIFE_HIDE_THE_GAME_S_COMPANION_FRAME	Start here guide text line | long, wraps | companion frames
 SI_FURYSQUALITYOFLIFE_RESOURCE_BARS	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | resource bars
-SI_FURYSQUALITYOFLIFE_YOUR_OWN_FRAME_CLASS_ICON_NAME	Start here guide text line | long, wraps | resource bars
-SI_FURYSQUALITYOFLIFE_HIDE_THE_GAME_S_RESOURCE_BARS	Start here guide text line | long, wraps | resource bars
 SI_FURYSQUALITYOFLIFE_SIDE_PANEL	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | button bar on screen
 SI_FURYSQUALITYOFLIFE_A_SMALL_UPRIGHT_BAR_OF_SIX	Start here guide text line | long, wraps | side panel buttons
 SI_FURYSQUALITYOFLIFE_COMPANION_CLICK_IT_FOR_A_MENU	Start here guide text line | long, wraps | side panel buttons
@@ -356,95 +307,46 @@ SI_FURYSQUALITYOFLIFE_THE_BUTTONS_NEED_THE_MOUSE_CURSOR	Start here guide text li
 SI_FURYSQUALITYOFLIFE_CRUX_COUNTER	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | Arcanist crux
 SI_FURYSQUALITYOFLIFE_FOR_ARCANISTS_PUTS_THE_NUMBER_OF	Start here guide text line | long, wraps | Arcanist crux
 SI_FURYSQUALITYOFLIFE_STACK_TRACKER	feature name in left list, guide box, settings header | ~25 chars, one line (guess) | class skill stacks
-SI_FURYSQUALITYOFLIFE_A_SMALL_ROW_FOR_EACH_CLASS	Start here guide text line | long, wraps | class skill stacks
 SI_FURYSQUALITYOFLIFE_A_ROW_SHOWS_WHILE_ITS_SKILL	Start here guide text line | long, wraps | class skill stacks
-SI_FURYSQUALITYOFLIFE_THE_GAME_S_ARMORY_SAVES_YOUR	Start here guide text line | long, wraps | armory builds, appearance
 SI_FURYSQUALITYOFLIFE_LOADING_THE_BUILD_PUTS_THEM_BACK	Start here guide text line | long, wraps | armory builds, appearance
-SI_FURYSQUALITYOFLIFE_ITS_OWN_SWITCH_SHOWS_CURRENT_BUILD	Start here guide text line | long, wraps | armory builds, appearance
 SI_FURYSQUALITYOFLIFE_SHOW_THE_SAVED_LOOK_ON_THE	Start here guide text line | long, wraps | armory builds, appearance
-SI_FURYSQUALITYOFLIFE_SORT_THE_ARMORY_BUILDS_ADDS_SORT	Start here guide text line | long, wraps | armory builds, appearance
-SI_FURYSQUALITYOFLIFE_SUGGEST_BUILD_NAMES_ADDS_SUGGEST_A	Start here guide text line | long, wraps | armory builds, appearance
 SI_FURYSQUALITYOFLIFE_BUILDS_YOU_SAVED_BEFORE_TURNING_IT	feature page text, main window | long, wraps | armory builds look (Armory style)
 SI_FURYSQUALITYOFLIFE_STICKERBOOK_BIND	menu entry and settings header | ~24 chars a line, 2 lines | binding set gear for set collection
-SI_FURYSQUALITYOFLIFE_GEAR_THAT_BINDS_WHEN_EQUIPPED_ONLY	feature page text, main window | long, wraps | binding set gear for set collection
-SI_FURYSQUALITYOFLIFE_LOCKED_AND_STOLEN_ITEMS_ARE_LEFT	feature page text, main window | long, wraps | binding set gear for set collection
-SI_FURYSQUALITYOFLIFE_BOUND_ITEMS_CAN_T_BE_TRADED	feature page text, main window | long, wraps | binding set gear for set collection
 SI_FURYSQUALITYOFLIFE_HIDDEN_GAME_SETTINGS	settings header and main window menu entry | one line, ~40 chars / ~24 a line in menu | hidden game settings
-SI_FURYSQUALITYOFLIFE_THE_SETTINGS_PAGE_SHOWS_A_FEW	feature page text, main window | long, wraps | hidden game settings
-SI_FURYSQUALITYOFLIFE_THEY_ARE_SAVED_BY_THE_GAME	feature page text, main window | long, wraps | hidden game settings
 SI_FURYSQUALITYOFLIFE_FOOD	menu entry and settings header | ~24 chars a line, 2 lines | auto eat food buffs
-SI_FURYSQUALITYOFLIFE_AUTO_EAT_EAT_A_FOOD_YOURSELF	feature page text, main window | long, wraps | auto eat food buffs
 SI_FURYSQUALITYOFLIFE_WITH_INSTANCES_ONLY_IT_FORGETS_YOUR	feature page text, main window | long, wraps | auto eat food buffs
-SI_FURYSQUALITYOFLIFE_ADDONS_CAN_ONLY_USE_ITEMS_OUTSIDE	feature page text, main window | long, wraps | auto eat food buffs
-SI_FURYSQUALITYOFLIFE_WHERE_PICKS_GROUP_DUNGEONS_TRIALS_ARENAS	feature page text, main window | long, wraps | auto eat food buffs
-SI_FURYSQUALITYOFLIFE_NO_FOOD_WARNING_WHEN_YOU_ARRIVE	feature page text, main window | long, wraps | auto eat food buffs
-SI_FURYSQUALITYOFLIFE_IT_KNOWS_NEARLY_EVERY_FOOD_AND	feature page text, main window | long, wraps | auto eat food buffs
 SI_FURYSQUALITYOFLIFE_RESEARCH_REMINDER	walkthrough checkbox label (LAM) | ~45 chars, wraps | crafting research reminder
-SI_FURYSQUALITYOFLIFE_A_FEW_SECONDS_AFTER_YOU_LOG	feature page text, main window | long, wraps | research reminder, crafting traits
 SI_FURYSQUALITYOFLIFE_WHEN_A_RESEARCH_FINISHES_WHILE_YOU	feature page text, main window | long, wraps | research reminder, crafting traits
 SI_FURYSQUALITYOFLIFE_IT_SHOWS_AS_A_SMALL_POP	feature page text, main window | long, wraps | research reminder, crafting traits
 SI_FURYSQUALITYOFLIFE_RIDING_REMINDER	walkthrough checkbox label (LAM) | ~45 chars, wraps | riding skill training reminder
-SI_FURYSQUALITYOFLIFE_A_FEW_SECONDS_AFTER_YOU_LOG_2	feature page text, main window | long, wraps | riding lesson reminder
 SI_FURYSQUALITYOFLIFE_POP_UP_OR_CHAT_LINE_THE	feature page text, main window | long, wraps | riding lesson reminder
 SI_FURYSQUALITYOFLIFE_AUTO_REPAIR	menu entry and settings header | ~24 chars a line, 2 lines | auto repair with repair kits
-SI_FURYSQUALITYOFLIFE_WHEN_A_PIECE_OF_GEAR_YOU	feature page text, main window | long, wraps | auto repair with repair kits
 SI_FURYSQUALITYOFLIFE_A_CROWN_REPAIR_KIT_FROM_THE	feature page text, main window | long, wraps | auto repair with repair kits
 SI_FURYSQUALITYOFLIFE_OF_THE_ORDINARY_KITS_THE_CHEAPEST	feature page text, main window | long, wraps | auto repair with repair kits
-SI_FURYSQUALITYOFLIFE_GEAR_IN_YOUR_BAG_TOO_ALSO	feature page text, main window | long, wraps | auto repair with repair kits
-SI_FURYSQUALITYOFLIFE_REPAIR_AT_MERCHANTS_WORKS_WITHOUT_AUTO	feature page text, main window | long, wraps | auto repair with repair kits
-SI_FURYSQUALITYOFLIFE_IT_WAITS_WHILE_YOU_ARE_IN	feature page text, main window | long, wraps | auto repair with repair kits
-SI_FURYSQUALITYOFLIFE_OUT_OF_KITS_WARNING_WHEN_GEAR	feature page text, main window | long, wraps | auto repair with repair kits
 SI_FURYSQUALITYOFLIFE_AUTO_CHARGE_WEAPONS	walkthrough checkbox label (LAM) | ~45 chars, wraps | auto charge weapons with soul gems
-SI_FURYSQUALITYOFLIFE_WHEN_AN_ENCHANTED_WEAPON_YOU_HAVE	feature page text, main window | long, wraps | auto charge weapons with soul gems
 SI_FURYSQUALITYOFLIFE_ORDINARY_FILLED_SOUL_GEMS_GO_FIRST	feature page text, main window | long, wraps | auto charge weapons with soul gems
-SI_FURYSQUALITYOFLIFE_IT_WAITS_WHILE_YOU_ARE_IN_2	feature page text, main window | long, wraps | auto charge weapons with soul gems
 SI_FURYSQUALITYOFLIFE_WHERE_PICKS_GROUP_DUNGEONS_TRIALS_ARENAS_2	feature page text, main window | long, wraps | auto charge weapons with soul gems
 SI_FURYSQUALITYOFLIFE_FQOL_CHARGEDEBUG_LISTS_YOUR_WEAPONS_CHARGE	feature page text, main window | long, wraps | auto charge weapons with soul gems
-SI_FURYSQUALITYOFLIFE_OUT_OF_SOUL_GEMS_WARNING_WHEN	feature page text, main window | long, wraps | auto charge weapons with soul gems
 SI_FURYSQUALITYOFLIFE_DISMISS_PETS_AND_COMPANIONS	menu entry and settings header | ~24 chars a line, 2 lines | dismiss vanity pet and companion
-SI_FURYSQUALITYOFLIFE_IN_TRIALS_AND_IF_YOU_PICK	feature page text, main window | long, wraps | dismiss vanity pet and companion
 SI_FURYSQUALITYOFLIFE_IN_A_FULL_GROUP_THE_GAME	feature page text, main window | long, wraps | dismiss vanity pet and companion
-SI_FURYSQUALITYOFLIFE_WHEN_YOU_LEAVE_FOR_ANYWHERE_ELSE	feature page text, main window | long, wraps | dismiss vanity pet and companion
 SI_FURYSQUALITYOFLIFE_MAIL_NOTIFICATIONS	menu entry and settings header | ~24 chars a line, 2 lines | mail delete confirmation
-SI_FURYSQUALITYOFLIFE_DELETING_A_MAIL_WITH_NOTHING_ATTACHED	feature page text, main window | long, wraps | mail delete confirmation
 SI_FURYSQUALITYOFLIFE_GROUP_NOTIFICATIONS	menu entry and settings header | ~24 chars a line, 2 lines | group notifications (also feature page box name)
 SI_FURYSQUALITYOFLIFE_LEAVE_GROUP	subheading on a feature page or settings note | one line, ~40 chars | leave group without the prompt
-SI_FURYSQUALITYOFLIFE_LEAVE_GROUP_FROM_THE_GROUP_WINDOW	feature page text, main window | long, wraps | group leave and large group prompts
-SI_FURYSQUALITYOFLIFE_LEAVING_INSIDE_A_DUNGEON_TRIAL_OR	feature page text, main window | long, wraps | group leave and large group prompts
-SI_FURYSQUALITYOFLIFE_THERE_IS_ALSO_A_LEAVE_GROUP	feature page text, main window | long, wraps | group leave and large group prompts
 SI_FURYSQUALITYOFLIFE_LARGE_GROUP	subheading on a feature page or settings note | one line, ~40 chars | large group conversion prompt
-SI_FURYSQUALITYOFLIFE_INVITING_A_FIFTH_PLAYER_SENDS_THE	feature page text, main window | long, wraps | group leave and large group prompts
-SI_FURYSQUALITYOFLIFE_ITS_OWN_SWITCH_HIDES_THE_CHAT	feature page text, main window | long, wraps | group leave and large group prompts
 SI_FURYSQUALITYOFLIFE_TRAVEL_TO_GROUP_LEADER	menu entry and settings header | ~24 chars a line, 2 lines | travel to group leader prompt
-SI_FURYSQUALITYOFLIFE_WHEN_YOU_JOIN_A_GROUP_WHOSE	feature page text, main window | long, wraps | travel to group leader prompt
-SI_FURYSQUALITYOFLIFE_GROUP_FINDER_GROUPS_USE_THE_GAME	feature page text, main window | long, wraps | travel to group leader prompt
 SI_FURYSQUALITYOFLIFE_FRIENDS_NOTIFICATION	menu entry and settings header | ~24 chars a line, 2 lines | friend online/offline chat lines
 SI_FURYSQUALITYOFLIFE_HIDES_THE_CHAT_LINES_THAT_SAY	feature page text, main window | long, wraps | friend online/offline chat lines
 SI_FURYSQUALITYOFLIFE_WAYSHRINE_CONFIRMATION	menu entry and settings header | ~24 chars a line, 2 lines | wayshrine travel confirmation
-SI_FURYSQUALITYOFLIFE_AT_A_WAYSHRINE_PICKING_A_PLACE	feature page text, main window | long, wraps | wayshrine travel confirmation
-SI_FURYSQUALITYOFLIFE_TRAVEL_FROM_THE_MAP_AWAY_FROM	feature page text, main window | long, wraps | wayshrine travel confirmation
 SI_FURYSQUALITYOFLIFE_AUTO_CONFIRM	menu entry and settings header | ~24 chars a line, 2 lines | locked item confirmation (CONFIRM word)
-SI_FURYSQUALITYOFLIFE_WHEN_YOU_IMPROVE_RETRAIT_OR_ENCHANT	feature page text, main window | long, wraps | locked item confirmation (CONFIRM word)
-SI_FURYSQUALITYOFLIFE_KEYBOARD_INTERFACE_ONLY	feature page text, main window | long, wraps | locked item confirmation, keyboard UI only note
 SI_FURYSQUALITYOFLIFE_SNEAK_AUTO_LOOT	menu entry and settings header | ~24 chars a line, 2 lines | sneak auto loot of stolen items
-SI_FURYSQUALITYOFLIFE_WHILE_YOU_ARE_HIDDEN_CROUCHED_WITH	feature page text, main window | long, wraps | sneak auto loot of stolen items
 SI_FURYSQUALITYOFLIFE_TAKING_STOLEN_ITEMS_CAN_EARN_A	feature page text, main window | long, wraps | sneak auto loot of stolen items
 SI_FURYSQUALITYOFLIFE_CLOSE_BOOKS	menu entry and settings header | ~24 chars a line, 2 lines | auto close lore books
-SI_FURYSQUALITYOFLIFE_BOOKS_NOTES_AND_LETTERS_YOU_OPEN	feature page text, main window | long, wraps | auto close lore books
-SI_FURYSQUALITYOFLIFE_WANT_TO_READ_ONE_OPEN_THE	feature page text, main window | long, wraps | auto close lore books
 SI_FURYSQUALITYOFLIFE_CLOSE_MOTIF_BOOKS	menu entry and settings header | ~24 chars a line, 2 lines | auto close crafting motif books
-SI_FURYSQUALITYOFLIFE_WHEN_YOU_LEARN_A_CRAFTING_MOTIF	feature page text, main window | long, wraps | auto close crafting motif books
-SI_FURYSQUALITYOFLIFE_EVERY_OTHER_BOOK_YOU_READ_FROM	feature page text, main window | long, wraps | auto close crafting motif books
 SI_FURYSQUALITYOFLIFE_CONTAINERS_2	menu entry and settings header | ~24 chars a line, 2 lines | open all containers in the bag
-SI_FURYSQUALITYOFLIFE_A_BUTTON_ON_THE_INVENTORY_SCREEN	feature page text, main window | long, wraps | open all containers in the bag
-SI_FURYSQUALITYOFLIFE_PRESS_IT_AGAIN_TO_STOP_IT	feature page text, main window | long, wraps | open all containers in the bag
-SI_FURYSQUALITYOFLIFE_ALSO_FQOL_OPENALL_AND_A_KEY	feature page text, main window | long, wraps | open all containers in the bag
 SI_FURYSQUALITYOFLIFE_BONUS_CONTAINERS_2	subheading on a feature page or settings note | one line, ~40 chars | bonus containers opened as they land
 SI_FURYSQUALITYOFLIFE_OPEN_BONUS_CONTAINERS_AS_THEY_LAND	feature page text, main window | long, wraps | open all containers in the bag
 SI_FURYSQUALITYOFLIFE_ONLY_OUT_OF_COMBAT_WHEN_YOU	feature page text, main window | long, wraps | open all containers in the bag
 SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2	menu entry and settings header | ~24 chars a line, 2 lines | destroy event charity writs
-SI_FURYSQUALITYOFLIFE_A_BUTTON_ON_THE_INVENTORY_SCREEN_2	feature page text, main window | long, wraps | destroy event charity writs
-SI_FURYSQUALITYOFLIFE_NO_POP_UP_ASKS_FIRST_AND	feature page text, main window | long, wraps | destroy event charity writs
 SI_FURYSQUALITYOFLIFE_COMPANION_RAPPORT	menu entry and settings header | ~24 chars a line, 2 lines | companion rapport chat lines
 SI_FURYSQUALITYOFLIFE_ONE_CHAT_LINE_EACH_TIME_YOUR	feature page text, main window | long, wraps | companion rapport chat lines
 SI_FURYSQUALITYOFLIFE_SKIP_THE_FIRST_DIALOG	settings and walkthrough header, also feature name | one line, ~40 chars | skip NPC greeting dialog
@@ -454,27 +356,19 @@ SI_FURYSQUALITYOFLIFE_TOME_CHALLENGES	menu entry and settings header | ~24 chars
 SI_FURYSQUALITYOFLIFE_WHEN_A_TAMRIEL_TOMES_CHALLENGE_WEEKLY	feature page text, main window | long, wraps | Tamriel Tomes challenge rewards
 SI_FURYSQUALITYOFLIFE_ONE_CHAT_LINE_SAYS_WHAT_WAS	feature page text, main window | long, wraps | Tamriel Tomes challenge rewards
 SI_FURYSQUALITYOFLIFE_GEAR_CHECK	pop-up title and main window menu entry | one line, ~24 chars a line in menu | gear check
-SI_FURYSQUALITYOFLIFE_WHEN_YOU_ARRIVE_IN_A_GROUP	feature page text, main window | long, wraps | gear check before dungeons and trials
 SI_FURYSQUALITYOFLIFE_ARMOR_WEIGHT_FOR_MY_ROLE_ITS	feature page text, main window | long, wraps | gear check before dungeons and trials
 SI_FURYSQUALITYOFLIFE_ALSO_WHEN_THE_QUEUE_POPS_ITS	feature page text, main window | long, wraps | gear check before dungeons and trials
 SI_FURYSQUALITYOFLIFE_QUEST_TRACKER_IN_TRIALS	menu entry and settings header | ~24 chars a line, 2 lines | hide quest tracker in trials
 SI_FURYSQUALITYOFLIFE_HIDES_THE_QUEST_TRACKER_TOP_RIGHT	feature page text, main window | long, wraps | hide quest tracker in trials
 SI_FURYSQUALITYOFLIFE_QUICKSLOT_PICKER	menu entry and settings header | ~24 chars a line, 2 lines | quickslot picker boxes
-SI_FURYSQUALITYOFLIFE_SMALL_BOXES_ON_THE_GAME_SCREEN	feature page text, main window | long, wraps | quickslot picker boxes
 SI_FURYSQUALITYOFLIFE_UP_AND_DOWN_OR_SIDE_BY	feature page text, main window | long, wraps | quickslot picker boxes
 SI_FURYSQUALITYOFLIFE_CHAT_WINDOWS	menu entry and settings header | ~24 chars a line, 2 lines | extra chat windows
-SI_FURYSQUALITYOFLIFE_UP_TO_THREE_EXTRA_WINDOWS_EACH	feature page text, main window | long, wraps | extra chat windows
-SI_FURYSQUALITYOFLIFE_FIRST_MAKE_THE_TABS_A_WINDOW	feature page text, main window | long, wraps | extra chat windows
 SI_FURYSQUALITYOFLIFE_EACH_WINDOW_IS_A_COPY_THE	feature page text, main window | long, wraps | extra chat windows
 SI_FURYSQUALITYOFLIFE_THE_WINDOWS_LOOK_TORN_OFF_YOUR	feature page text, main window | long, wraps | extra chat windows
 SI_FURYSQUALITYOFLIFE_DRAG_THE_TAB_ON_TOP_TO	feature page text, main window | long, wraps | extra chat windows
-SI_FURYSQUALITYOFLIFE_HISTORY_THE_LINES_OF_THE_LAST	feature page text, main window | long, wraps | extra chat windows
 SI_FURYSQUALITYOFLIFE_IF_OTHER_ADDONS_DO_THE_SAME	subheading on a feature page or settings note | one line, ~40 chars | overview page, other addons
 SI_FURYSQUALITYOFLIFE_IF_ANY_OTHER_ADDONS_HAVE_THE	feature page text, main window | long, wraps | overview, other addons
 SI_FURYSQUALITYOFLIFE_COMMANDS_AND_KEYS	subheading on a feature page or settings note | one line, ~40 chars | overview page, slash commands and keybinds
-SI_FURYSQUALITYOFLIFE_FQOL_OPENS_OR_CLOSES_THIS_WINDOW	feature page text, main window | long, wraps | overview, slash commands and keybinds
-SI_FURYSQUALITYOFLIFE_FQOL_LOG_TURNS_THE_COMBAT_LOG	feature page text, main window | long, wraps | overview, slash commands and keybinds
-SI_FURYSQUALITYOFLIFE_UNDER_CONTROLS_FURY_S_ADDONS_FURY	feature page text, main window | long, wraps | overview, slash commands and keybinds
 SI_FURYSQUALITYOFLIFE_THE_SELECT_ALL_BUTTONS_ARE_PART	feature page text, main window | long, wraps | overview, slash commands and keybinds
 SI_FURYSQUALITYOFLIFE_FQOL_OPEN_OR_CLOSE_THE_MAIN	chat line, /fqol help list (command stays English) | no limit | slash commands
 SI_FURYSQUALITYOFLIFE_FQOL_START_THE_START_HERE_GUIDE	chat line, /fqol help list (command stays English) | no limit | slash commands
@@ -1310,7 +1204,6 @@ SI_FURYSQUALITYOFLIFE_SAY_IN_CHAT_WHEN_RAPPORT_CHANGES	settings checkbox label |
 SI_FURYSQUALITYOFLIFE_ONE_CHAT_LINE_EACH_TIME_YOUR_2	settings tooltip | long, wraps | companion rapport chat line
 SI_FURYSQUALITYOFLIFE_SHOW_THE_NEW_TOTAL_AND_LEVEL	settings checkbox label | ~45 chars, wraps | companion rapport
 SI_FURYSQUALITYOFLIFE_ADDS_YOUR_COMPANION_S_RAPPORT_NOW	settings tooltip | long, wraps | companion rapport
-SI_FURYSQUALITYOFLIFE_OPENS_WHAT_A_PERSON_OFFERS_AT	settings description text | long, wraps | skip NPC greeting dialog
 SI_FURYSQUALITYOFLIFE_ARMORY_ASSISTANTS_AND_ARMORY_STATIONS_OPEN	settings tooltip | long, wraps | skip NPC greeting dialog
 SI_FURYSQUALITYOFLIFE_BANKERS_AND_BANKER_ASSISTANTS_OPEN_YOUR	settings tooltip | long, wraps | skip NPC greeting dialog
 SI_FURYSQUALITYOFLIFE_DECONSTRUCTION_ASSISTANTS_OPEN_DECONSTRUCTION_AT	settings tooltip | long, wraps | skip NPC greeting dialog
@@ -2098,7 +1991,6 @@ SI_FURYSQUALITYOFLIFE_GF_BLACKLIST_LIST	settings drop-down label | ~30 chars | g
 SI_FURYSQUALITYOFLIFE_GF_BLACKLIST_LIST_TIP	settings tooltip | long, wraps | group finder window
 SI_FURYSQUALITYOFLIFE_GF_BLACKLIST_NOTE	settings description | long, wraps | group finder window
 SI_FURYSQUALITYOFLIFE_GF_KEYS	settings description title | ~30 chars | group finder window
-SI_FURYSQUALITYOFLIFE_GF_KEYS_NOTE	settings description | long, wraps | group finder window
 SI_FURYSQUALITYOFLIFE_GF_LIST_EMPTY	drop-down entry when a list is empty | short | group finder settings lists
 SI_FURYSQUALITYOFLIFE_GF_REMOVE	settings button, half width | ~15 chars | group finder settings lists
 SI_FURYSQUALITYOFLIFE_GF_REMOVE_TIP	settings tooltip | short | group finder settings lists
@@ -2239,3 +2131,22 @@ SI_FURYSQUALITYOFLIFE_SHARE_HINT	Start here guide, step Share with your group | 
 SI_FURYSQUALITYOFLIFE_SHARE_WHY	Start here guide, step Share with your group | wraps | why sharing fight numbers is good; plain words, short sentences
 SI_FURYSQUALITYOFLIFE_SHARE_KNOW	Start here guide, step Share with your group | wraps | why sharing fight numbers is good; plain words, short sentences
 SI_FURYSQUALITYOFLIFE_SHARE_MISSING	Start here guide, step Share with your group | wraps | why sharing fight numbers is good; plain words, short sentences
+SI_FURYSQUALITYOFLIFE_KEYS_WHERE	card and Overview, above a list of key names | no limit | keybinds
+SI_FURYSQUALITYOFLIFE_FURYQOL_SAME	Overview | no limit | commands
+SI_FURYSQUALITYOFLIFE_LINK_GEAR_TEXT	card text | no limit | Link my gear
+SI_FURYSQUALITYOFLIFE_LINK_GEAR_TIP	button tip | no limit | Link my gear
+SI_FURYSQUALITYOFLIFE_PLEDGES	row name | ~35 chars | Undaunted pledges
+SI_FURYSQUALITYOFLIFE_PLEDGES_TEXT	card text | no limit | Undaunted pledges
+SI_FURYSQUALITYOFLIFE_PLEDGES_SAY	button | ~35 chars | Undaunted pledges
+SI_FURYSQUALITYOFLIFE_PLEDGES_SAY_TIP	button tip | no limit | Undaunted pledges
+SI_FURYSQUALITYOFLIFE_CC_LIGHTS	row name | ~35 chars | lights on Fury's Command Center
+SI_FURYSQUALITYOFLIFE_CC_LIGHTS_TEXT	card text | no limit | lights on Fury's Command Center
+SI_FURYSQUALITYOFLIFE_CMD_WRITCHECK	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
+SI_FURYSQUALITYOFLIFE_CMD_FOODDEBUG	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
+SI_FURYSQUALITYOFLIFE_CMD_SACKDEBUG	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
+SI_FURYSQUALITYOFLIFE_CMD_FISHDEBUG	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
+SI_FURYSQUALITYOFLIFE_CMD_RUNDEBUG	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
+SI_FURYSQUALITYOFLIFE_CMD_STICKERDEBUG	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
+SI_FURYSQUALITYOFLIFE_CMD_ARMORYCHECK	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
+SI_FURYSQUALITYOFLIFE_CMD_BINDDEBUG	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself
+SI_FURYSQUALITYOFLIFE_CMD_LIGHTSDEBUG	card, one line of the Slash command list | no limit | troubleshooting command; keep the command itself

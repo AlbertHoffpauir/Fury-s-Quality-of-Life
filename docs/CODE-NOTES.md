@@ -1298,7 +1298,9 @@ One file per group of the settings page: `SettingsCombat.lua`, `SettingsGear.lua
 `B.<Box>()`, that returns the box. `SettingsParts.lua` has the short makers they use (a switch, a
 note, a sound list). `SettingsKinds.lua` sorts every box into the six kinds of help: one row per feature, with
 the saved field behind each small button named in its KINDS table (a box that is in no row lands in the last kind,
-whole). `Settings.lua` loads last and puts the page and the window together from those kinds.
+whole). Its INFO table holds what each row's card tells besides the settings: how it works, slash commands, keys.
+A new command or key goes there (and, unless it is for troubleshooting, in COMMANDS in `FurysQualityOfLife.lua`), a
+feature without settings gets a box with no switch: every feature has to be in the window. `Settings.lua` loads last and puts the page and the window together from those kinds.
 
 A new box: add its function to the file of its group, and its name to `QOL.GROUPS` and to the box
 list in `Settings.lua`. The order of that box list matters: the Start here guide reads it.

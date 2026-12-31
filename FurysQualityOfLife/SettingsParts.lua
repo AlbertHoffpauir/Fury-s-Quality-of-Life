@@ -43,14 +43,6 @@ function P.OtherAddons(text)
     return P.Note(text or Text(SI_FURYSQUALITYOFLIFE_IF_YOU_HAVE_AN_ADDON_THAT), Text(SI_FURYSQUALITYOFLIFE_OTHER_ADDONS))
 end
 
--- Each feature with a command shows it in its box, so players see it while they set it up. The lines
--- are the same ones /fqol help prints.
-function P.Cmd(...)
-    local lines = {}
-    for _, id in ipairs({ ... }) do lines[#lines + 1] = Text(id) end
-    return P.Note(table.concat(lines, "\n"), Text(SI_FURYSQUALITYOFLIFE_CMD_TITLE))
-end
-
 -- Settings kept in a saved field. `refresh` runs after a change.
 function P.Saved(field, option, refresh)
     option.field = field   -- how SettingsKinds.lua finds it

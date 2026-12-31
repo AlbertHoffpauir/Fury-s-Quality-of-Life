@@ -71,7 +71,6 @@ end
 function B.SkipDialog()
     return Box(Text(SI_FURYSQUALITYOFLIFE_SKIP_THE_FIRST_DIALOG),
         On("skipArmory", "skipBank", "skipDecon", "skipFence", "skipLaunder", "skipMerchant", "skipStable"), {
-        Note(Text(SI_FURYSQUALITYOFLIFE_OPENS_WHAT_A_PERSON_OFFERS_AT)),
         Switch("skipArmory", Text(SI_ARMORY_TITLE), Text(SI_FURYSQUALITYOFLIFE_ARMORY_ASSISTANTS_AND_ARMORY_STATIONS_OPEN),
             QOL.RefreshSkipDialog),
         Switch("skipBank", Text(SI_BAG2), Text(SI_FURYSQUALITYOFLIFE_BANKERS_AND_BANKER_ASSISTANTS_OPEN_YOUR),

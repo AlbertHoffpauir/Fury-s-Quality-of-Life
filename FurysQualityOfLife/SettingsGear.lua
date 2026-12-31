@@ -4,7 +4,7 @@
 local QOL = FurysQualityOfLife
 local P, B = QOL.SettingsParts, QOL.SettingsBoxes
 local Text = GetString
-local Box, On, Sub, Note, OtherAddons, Cmd = P.Box, P.On, P.Sub, P.Note, P.OtherAddons, P.Cmd
+local Box, On, Sub, Note, OtherAddons = P.Box, P.On, P.Sub, P.Note, P.OtherAddons
 local Switch, Tick, TickOn, Saved, Under, Unless = P.Switch, P.Tick, P.TickOn, P.Saved, P.Under, P.Unless
 local Button, HalfButton, QualityChoices = P.Button, P.HalfButton, P.QualityChoices
 
@@ -85,8 +85,6 @@ end
 function B.ArmorLock()
     return Box(Text(SI_FURYSQUALITYOFLIFE_ARMOR_LOCK), On("lockButtons"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_PUTS_THE_GAMES_OWN_LOCK_ON_EVERY)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_LOCK_LOCK_EVERYTHING_YOU_ARE,
-            SI_FURYSQUALITYOFLIFE_FQOL_UNLOCK_UNLOCK_EVERYTHING_YOU_ARE),
         Switch("lockButtons", Text(SI_FURYSQUALITYOFLIFE_BUTTONS_ON_THE_INVENTORY_SCREEN),
             Text(SI_FURYSQUALITYOFLIFE_SHOWS_LOCK_WORN_GEAR_AND_UNLOCK), QOL.RefreshLockButtons),
         HalfButton(Text(SI_FURYSQUALITYOFLIFE_LOCK_WHAT_I_M_WEARING),
@@ -101,7 +99,6 @@ function B.ArmoryStyle()
     return Box(Text(SI_LIBFURY_W_ARMORY_STYLE), ArmoryOn, {
         { type = "description", text = ArmoryNote },
         Note(Text(SI_FURYSQUALITYOFLIFE_THE_GAMES_ARMORY_SAVES_YOUR_GEAR_SKILLS)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_STYLES_THE_LOOK_SAVED_WITH),
         LookRests(Switch("armoryStyle", Text(SI_FURYSQUALITYOFLIFE_SAVE_MY_LOOK_WITH_ARMORY_BUILDS),
             Text(SI_FURYSQUALITYOFLIFE_SAVING_AN_ARMORY_BUILD_ALSO_SAVES), QOL.RefreshArmory)),
         Sub(Text(SI_FURYSQUALITYOFLIFE_WHAT_IT_SAVES)),
@@ -131,7 +128,6 @@ end
 local function OpenAllPart()
     return {
         Note(Text(SI_FURYSQUALITYOFLIFE_A_BUTTON_ON_THE_INVENTORY_SCREEN_UNDER)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_OPENALL_OPEN_EVERY_CONTAINER_IN),
         Switch("openAll", Text(SI_FURYSQUALITYOFLIFE_OPEN_ALL_BUTTON),
             Text(SI_FURYSQUALITYOFLIFE_SHOWS_OPEN_ALL_UNDER_YOUR_WEAPONS), QOL.RefreshOpenAllButtons),
         Saved("openAllSlots", { type = "slider", name = Text(SI_FURYSQUALITYOFLIFE_STOP_WHEN_FREE_BAG_SLOTS_DROP),
@@ -176,7 +172,6 @@ end
 function B.CraftOrder()
     return Box(Text(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER), nil, {
         Note(Text(SI_FURYSQUALITYOFLIFE_CRAFT_DESC)),
-        Cmd(SI_FURYSQUALITYOFLIFE_CRAFT_SLASH),
         Button(Text(SI_FURYSQUALITYOFLIFE_CRAFT_OPEN), Text(SI_FURYSQUALITYOFLIFE_CRAFT_OPEN_TIP), QOL.ToggleCraftOrder),
     })
 end
@@ -184,7 +179,6 @@ end
 local function SelectAllBox()
     return {
         Note(Text(SI_FURYSQUALITYOFLIFE_ADDS_A_SELECT_ALL_BUTTON_NEXT_TO)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_SELECT_SELECT_ALL_ON_THE),
         Switch("selectAll", Text(SI_FURYSQUALITYOFLIFE_SELECT_ALL_AND_SELECT_NONE_BUTTONS),
             Text(SI_FURYSQUALITYOFLIFE_SHOWS_THE_SELECT_ALL_BUTTON_AND), QOL.RefreshSelectAll),
         Switch("keepFilled", Text(SI_FURYSQUALITYOFLIFE_KEEP_THE_SLOT_FILLED),
@@ -291,7 +285,6 @@ end
 function B.DestroyWrits()
     return Box(Text(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2), On("destroyWrits"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_A_BUTTON_ON_THE_INVENTORY_SCREEN_4)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_DESTROYWRITS_DESTROY_EVERY_EVENT_WRIT),
         Switch("destroyWrits", Text(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_BUTTON),
             Text(SI_FURYSQUALITYOFLIFE_SHOWS_DESTROY_EVENT_WRITS_UNDER_YOUR), QOL.RefreshOpenAllButtons),
         Button(Text(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_NOW),
@@ -299,10 +292,23 @@ function B.DestroyWrits()
     })
 end
 
+-- The chat box can't open under a menu, so the button leaves it first.
+local function LinkFromHere()
+    QOL.HideStart()
+    SCENE_MANAGER:ShowBaseScene()
+    zo_callLater(QOL.LinkGear, 300)
+end
+
+function B.LinkGear()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_LINK_GEAR), nil, {
+        Note(Text(SI_FURYSQUALITYOFLIFE_LINK_GEAR_TEXT)),
+        Button(Text(SI_FURYSQUALITYOFLIFE_LINK_GEAR), Text(SI_FURYSQUALITYOFLIFE_LINK_GEAR_TIP), LinkFromHere),
+    })
+end
+
 function B.GearCheck()
     return Box(Text(SI_FURYSQUALITYOFLIFE_GEAR_CHECK), On("gearCheck"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_WHEN_YOU_ARRIVE_IN_A_GROUP_3)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_GEARCHECK_CHECK_YOUR_GEAR_NOW),
         Switch("gearCheck", Text(SI_FURYSQUALITYOFLIFE_CHECK_MY_GEAR_WHEN_I_ARRIVE),
             Text(SI_FURYSQUALITYOFLIFE_CHECKS_WHAT_IS_TICKED_BELOW_A), QOL.RefreshGearCheck),
         Under("gearCheck", TickOn("gearOnQueue", Text(SI_FURYSQUALITYOFLIFE_ALSO_WHEN_THE_QUEUE_POPS),
@@ -429,7 +435,6 @@ end
 function B.StickerbookBind()
     return Box(Text(SI_FURYSQUALITYOFLIFE_STICKERBOOK_BIND), On("bindOnLoot", "bindAtVendor"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_GEAR_THAT_BINDS_WHEN_EQUIPPED_ONLY_GOES)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_BIND_BIND_YOUR_UNCOLLECTED_SET),
         Button(Text(SI_FURYSQUALITYOFLIFE_BIND_SET_PIECES), Text(SI_FURYSQUALITYOFLIFE_FINDS_THE_UNCOLLECTED_SET_PIECES_IN),
             QOL.BindForCollection),
         Saved("bindQuality", { type = "dropdown", name = Text(SI_FURYSQUALITYOFLIFE_BEST_QUALITY_TO_BIND),

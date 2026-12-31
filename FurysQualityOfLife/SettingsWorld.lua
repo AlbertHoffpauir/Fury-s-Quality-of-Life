@@ -4,7 +4,7 @@
 local QOL = FurysQualityOfLife
 local P, B = QOL.SettingsParts, QOL.SettingsBoxes
 local Text = GetString
-local Box, On, Sub, Note, OtherAddons, Cmd = P.Box, P.On, P.Sub, P.Note, P.OtherAddons, P.Cmd
+local Box, On, Sub, Note, OtherAddons = P.Box, P.On, P.Sub, P.Note, P.OtherAddons
 local Switch, Tick, TickOn, Saved, Under, Button = P.Switch, P.Tick, P.TickOn, P.Saved, P.Under, P.Button
 local HalfButton, SoundDrop, Unless = P.HalfButton, P.SoundDrop, P.Unless
 
@@ -99,7 +99,6 @@ end
 function B.Fishing()
     return Box(Text(SI_FURYSQUALITYOFLIFE_FISHING),
         On("fishAlert", "fishBait", "fishBagWarn", "fishRare", "filletButton", "autoFillet"), {
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_FILLET_FILLET_EVERY_FISH_IN),
         Switch("fishAlert", Text(SI_FURYSQUALITYOFLIFE_BITE_ALERT),
             Text(SI_FURYSQUALITYOFLIFE_PLAYS_A_SOUND_AND_FLASHES_FISH_2), QOL.RefreshFishing),
         SoundDrop("fishSound", Text(SI_FURYSQUALITYOFLIFE_BITE_ALERT_SOUND),
@@ -125,7 +124,6 @@ end
 function B.HouseEditor()
     return Box(Text(SI_FURYSQUALITYOFLIFE_HE_TITLE), On("houseEditor"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_HE_DESC)),
-        Cmd(SI_FURYSQUALITYOFLIFE_HE_SLASH),
         Switch("houseEditor", Text(SI_FURYSQUALITYOFLIFE_HE_TITLE), Text(SI_FURYSQUALITYOFLIFE_HE_SWITCH_TIP),
             function() QOL.RefreshHouseEditor(); QOL.RefreshSidePanel() end),
         Under("houseEditor", TickOn("heWithEditor", Text(SI_FURYSQUALITYOFLIFE_HE_WITH_EDITOR),
@@ -138,7 +136,6 @@ end
 function B.HouseLights()
     return Box(Text(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS), nil, {
         Note(Text(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_DESC)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_LIGHTS_TURN_ON_EVERY_LIGHT),
         Note(Text(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_PANEL_NOTE)),
         Button(Text(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_ON_NOW), Text(SI_FURYSQUALITYOFLIFE_HOUSE_LIGHTS_ON_TIP),
             QOL.HouseLightsOn),
@@ -158,7 +155,6 @@ function B.Housefly()
         Note(Text(SI_FURYSQUALITYOFLIFE_FLY_DESC)),
         Note(zo_strformat(Text(SI_FURYSQUALITYOFLIFE_FLY_ITEMS), QOL.FlyRideNames())),
         Note(Text(SI_FURYSQUALITYOFLIFE_FLY_HOW)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FLY_CMD),
         Button(Text(SI_FURYSQUALITYOFLIFE_FLY_NOW), Text(SI_FURYSQUALITYOFLIFE_FLY_NOW_TIP), QOL.ToggleFly),
         Switch("safeFall", Text(SI_FURYSQUALITYOFLIFE_SAFE_FALL), Text(SI_FURYSQUALITYOFLIFE_SAFE_FALL_TIP),
             QOL.RefreshSafeFall),
@@ -168,13 +164,35 @@ end
 function B.Leads()
     return Box(Text(SI_FURYSQUALITYOFLIFE_LEADS), On("leads"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_A_WINDOW_WITH_EVERY_ANTIQUITY_LEAD_ZONE)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_LEADS_OPEN_OR_CLOSE_THE),
         Tick("leads", Text(SI_FURYSQUALITYOFLIFE_LEADS_WINDOW), Text(SI_FURYSQUALITYOFLIFE_LETS_FQOL_LEADS_THE_KEY_AND)),
         Under("leads", HalfButton(Text(SI_LIBFURY_W_OPEN_THE_WINDOW),
             Text(SI_FURYSQUALITYOFLIFE_OPENS_THE_LEADS_WINDOW_FQOL_LEADS), QOL.ToggleLeads)),
         Under("leads", HalfButton(Text(SI_FURYSQUALITYOFLIFE_RESET_PLACE_AND_SIZE),
             Text(SI_FURYSQUALITYOFLIFE_PUTS_THE_WINDOW_BACK_IN_THE_2), QOL.ResetLeadsSpot)),
         OtherAddons(),
+    })
+end
+
+-- The same two buttons as on top of the game's settings page.
+function P.MoveButtons()
+    return HalfButton(Text(SI_FURYSQUALITYOFLIFE_MOVE_MY_WINDOWS), Text(SI_FURYSQUALITYOFLIFE_CLOSES_THE_SETTINGS_AND_SHOWS_EVERY),
+            QOL.StartMoving),
+        HalfButton(Text(SI_FURYSQUALITYOFLIFE_RESET_PLACES), Text(SI_FURYSQUALITYOFLIFE_PUTS_EVERY_QUALITY_OF_LIFE_WINDOW),
+            QOL.ResetPlaces)
+end
+
+function B.MoveWindows()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_MOVE_MY_WINDOWS), nil,
+        { Note(Text(SI_FURYSQUALITYOFLIFE_CLOSES_THE_SETTINGS_AND_SHOWS_EVERY)), P.MoveButtons() })
+end
+
+-- The three lights CommandCenter.lua offers.
+function B.CommandCenter()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_CC_LIGHTS), nil, {
+        Note(Text(SI_FURYSQUALITYOFLIFE_CC_LIGHTS_TEXT)),
+        Note(Text(SI_FURYSQUALITYOFLIFE_LIGHTS_WHILE_THE_GAME_S_COMBAT), Text(SI_FURYSQUALITYOFLIFE_COMBAT_LOG_ON)),
+        Note(Text(SI_FURYSQUALITYOFLIFE_ONE_LIGHT_FOR_ANYTHING_IN_THIS), Text(SI_FURYSQUALITYOFLIFE_QUALITY_OF_LIFE_NEEDS_YOU)),
+        Note(Text(SI_FURYSQUALITYOFLIFE_GF_CC_TIP), Text(SI_FURYSQUALITYOFLIFE_GF_CC_NAME)),
     })
 end
 
@@ -197,7 +215,6 @@ end
 local function SurveyList()
     return {
         Note(Text(SI_FURYSQUALITYOFLIFE_A_SMALL_LIST_ON_SCREEN_OF_EVERY)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_SURVEYS_SHOW_OR_HIDE_THE),
         Tick("surveys", Text(SI_FURYSQUALITYOFLIFE_SHOW_THE_SURVEY_MAPS_LIST),
             Text(SI_FURYSQUALITYOFLIFE_TURNS_THE_LIST_ON_BAG_ONLY),
             function() QOL.SV().surveysShown = true; QOL.RefreshSurveys() end),

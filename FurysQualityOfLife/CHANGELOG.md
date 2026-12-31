@@ -1,5 +1,12 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.02
+- **The main window (/fqol) now lists everything Quality of Life can do**, also what has no settings: Link my gear, Move my windows, Undaunted pledges (today's and tomorrow's dungeons, right there) and the Command Center lights are new rows. Before, a search for "link my gear" found nothing.
+- **Each feature's section shows its slash commands and keys**, the troubleshooting commands too, and a "How it works" part with the details that were not shown anywhere since the window changed on December 29. The search box finds those words as well.
+- Overview lists every command and every key in one place.
+- Fixed: /fqol fillet stood under Bite alert and /fqol pledges under Dungeons in A to Z order. They are with Fillet all and the pledges now.
+- A reload of the UI is enough.
+
 ## 2026.12.31.01
 - **New: Link my gear.** Type /flinkgear, pick Link my gear on the side panel's QoL Features button, or set a key in Controls: links to your worn helm, chest and neck go in the chat box, on the channel you are on. Press Enter to send. Handy in trials to sort out who wears which sets. A reload of the UI is enough.
 

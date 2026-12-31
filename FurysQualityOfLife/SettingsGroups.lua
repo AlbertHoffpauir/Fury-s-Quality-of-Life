@@ -4,7 +4,7 @@
 local QOL = FurysQualityOfLife
 local P, B = QOL.SettingsParts, QOL.SettingsBoxes
 local Text = GetString
-local Box, On, Sub, Note, OtherAddons, Cmd = P.Box, P.On, P.Sub, P.Note, P.OtherAddons, P.Cmd
+local Box, On, Sub, Note, OtherAddons = P.Box, P.On, P.Sub, P.Note, P.OtherAddons
 local Switch, SwitchOn, Tick, TickOn, Saved, Under = P.Switch, P.SwitchOn, P.Tick, P.TickOn, P.Saved, P.Under
 local Unless, Button, HalfButton, SoundDrop = P.Unless, P.Button, P.HalfButton, P.SoundDrop
 
@@ -67,7 +67,6 @@ end
 function B.AutoInvite()
     return Box(Text(SI_FURYSQUALITYOFLIFE_AUTO_INVITE), On("autoInvite"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_INVITE_BY_CODE_ANYONE_WHO_TYPES_YOUR)),
-        Cmd(SI_FURYSQUALITYOFLIFE_FAUTOINVITE_OPEN_OR_CLOSE_THE_AUTO),
         Tick("autoInvite", Text(SI_FURYSQUALITYOFLIFE_AUTO_INVITE),
             Text(SI_FURYSQUALITYOFLIFE_LETS_THE_WINDOW_FAUTOINVITE_AND_THE), QOL.RefreshAutoInvite),
         Under("autoInvite", HalfButton(Text(SI_FURYSQUALITYOFLIFE_OPEN_AUTO_INVITE),
@@ -128,7 +127,6 @@ end
 
 function B.DungeonOrder()
     return Box(Text(SI_FURYSQUALITYOFLIFE_DUNGEON_A_TO_Z), On("dungeonSort", "dungeonDlcGold", "dungeonDaily"), {
-        Cmd(SI_FURYSQUALITYOFLIFE_FQOL_PLEDGES_TODAY_S_AND_TOMORROW),
         Switch("dungeonSort", Text(SI_FURYSQUALITYOFLIFE_DUNGEONS_IN_A_TO_Z_ORDER),
             Text(SI_FURYSQUALITYOFLIFE_PUTS_THE_NORMAL_AND_VETERAN_DUNGEON_2), QOL.RefreshDungeons),
         Switch("dungeonDlcGold", Text(SI_FURYSQUALITYOFLIFE_DLC_DUNGEONS_IN_GOLD),
@@ -138,10 +136,18 @@ function B.DungeonOrder()
     })
 end
 
+-- Today's and tomorrow's pledges, read again each time the card shows.
+function B.Pledges()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_PLEDGES), nil, {
+        Note(Text(SI_FURYSQUALITYOFLIFE_PLEDGES_TEXT)),
+        Note(function() return table.concat({ QOL.PledgeLines() }, "\n") end),
+        Button(Text(SI_FURYSQUALITYOFLIFE_PLEDGES_SAY), Text(SI_FURYSQUALITYOFLIFE_PLEDGES_SAY_TIP), QOL.PledgesChat),
+    })
+end
+
 local function GroupFinderIntro()
     return {
         Note(Text(SI_FURYSQUALITYOFLIFE_GF_DESC)),
-        Cmd(SI_FURYSQUALITYOFLIFE_GF_SLASH),
         Switch("gf", Text(SI_FURYSQUALITYOFLIFE_GF_SWITCH), Text(SI_FURYSQUALITYOFLIFE_GF_SWITCH_TIP),
             ShowGroupFinder),
         Sub(Text(SI_FURYSQUALITYOFLIFE_WHAT_IT_SHOWS)),
@@ -216,7 +222,6 @@ local function GroupFinderLook()
         Sub(Text(SI_FURYSQUALITYOFLIFE_GF_BLACKLIST_HEAD)),
         blacklist, removeBlacklisted,
         Note(Text(SI_FURYSQUALITYOFLIFE_GF_BLACKLIST_NOTE)),
-        Note(Text(SI_FURYSQUALITYOFLIFE_GF_KEYS_NOTE), Text(SI_FURYSQUALITYOFLIFE_GF_KEYS)),
         OtherAddons(),
     }
 end

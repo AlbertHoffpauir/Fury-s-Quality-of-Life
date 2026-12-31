@@ -638,7 +638,7 @@ The folder `FurysQualityOfLifeChecker` stays in this download with nothing in it
 
 ## Settings, commands and keys
 
-**Main window:** `/fqol` or its key. The features are listed on the left in six groups (Combat, Gear and bags, Groups and dungeons, Pop-ups and prompts, Upkeep, World and game), each marked On or Off; pick one and what it does comes first, with its settings right under it. A search box finds a feature by any word in its text, settings or tips. **Jump to**, under the search box, moves the list to a group, and **Back to top** on each group heading moves it back up. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
+**Main window:** `/fqol` or its key. It lists everything Quality of Life can do for you, also what has no settings, in six groups on the left: Do it for me, Tell me, Don't ask me, Show me, Tidy the game's own screens, House and game. Each feature is one row; its small buttons turn it on or off, and a click on the row shows what it does, its slash commands and keys, how it works, and its settings. The search box finds a feature by any word in its text, commands, settings or tips. **Overview** lists every command and key in one place. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
 **Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Housefly (start or stop, climb, sink), Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Link my gear in chat, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the group finder keys (show or hide the window, next category, Normal or Veteran, repost your last listing). They start unbound.  
 
 - `/fqol` open or close the main window
@@ -654,7 +654,6 @@ The folder `FurysQualityOfLifeChecker` stays in this download with nothing in it
 - `/fqol openall` and `/fqol fillet` open every container or fillet every fish in your bag
 - `/fqol destroywrits` destroy every event writ in your bag (no pop-up)
 - `/fqol lights` and `/fqol lightsoff` turn every light in the house you are in on or off
-- `/fqol lightsdebug` list each furnishing here that has states, with its state names
 - `/fqol lastrun` open or close the Run Scorecard window on your last run
 - `/fgroupfinder` show or hide the group finder window
 - `/fqol styles` list the look saved with each armory build
@@ -663,10 +662,20 @@ The folder `FurysQualityOfLifeChecker` stays in this download with nothing in it
 - `/fautoinvite` open or close the Auto invite window (`/fautoinvite on`, `/fautoinvite off`)
 - `/fcraftorder` open or close the Crafting order window
 - `/fqol pledges` today's and tomorrow's Undaunted pledges
-- `/fqol stickerdebug` list what the Stickerbook queue finds for each dungeon
-- `/fqol armorycheck` say why each armory build does or doesn't match what you have on
 - `/fqol help` list the commands
 - `/furyqol` does the same, in case another addon uses /fqol
+
+**Troubleshooting commands** (each is also in its feature's section in the main window):
+- `/fqol writcheck` each step of your crafting writs, and whether it makes auto refine and auto deconstruct wait
+- `/fqol binddebug` why each set piece in your bag would or wouldn't be bound
+- `/fqol chargedebug` your weapons' charge, your soul gems, and why it did or didn't charge
+- `/fqol fooddebug` your food buff, the one Auto eat keeps up, and what each food in your bag gives
+- `/fqol fishdebug` print every change in your bag and bait count in chat; type it again to stop
+- `/fqol sackdebug` print each step of the heavy sack callout in chat; type it again to stop
+- `/fqol rundebug` what the scorecard has so far for the run you are in
+- `/fqol lightsdebug` each furnishing here that has states, with their names
+- `/fqol stickerdebug` what the Stickerbook queue finds for each dungeon
+- `/fqol armorycheck` why each armory build does or doesn't match what you have on
 
 ## Questions
 

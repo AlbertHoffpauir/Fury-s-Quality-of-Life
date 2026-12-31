@@ -20,6 +20,8 @@ local BOXES = {
     "GroupFinder", "CloseBooks", "Containers", "CraftOrder", "GearSets", "DestroyWrits", "HouseEditor",
     "HouseLights", "Housefly", "Rapport", "SkipDialog", "TomeChallenges", "GearCheck", "QuestTracker",
     "QuickslotPicker",
+    -- Not in the guide: nothing to turn on, listed so the window has everything
+    "CommandCenter", "LinkGear", "MoveWindows", "Pledges",
 }
 
 -- The "Jump to" row at the top of this page: one link per kind of help. A click scrolls the page so that
@@ -134,14 +136,12 @@ end
 -- The big button comes first: it opens the settings window, where the same settings are easier to find.
 local function TopOfPage()
     local P = QOL.SettingsParts
+    local moveWindows, resetPlaces = P.MoveButtons()
     return {
         QOL.Theme.DoorOption(function() QOL.settingsWindow:Show() end),
         P.Note(Text(SI_FURYSQUALITYOFLIFE_SMALL_COMFORTS_FOR_EVERYDAY_PLAY_FQOL_OPENS)),
         P.Button(Text(SI_LIBFURY_START_HERE), Text(SI_FURYSQUALITYOFLIFE_A_SHORT_GUIDE_THROUGH_THE_FIRST), QOL.ShowWalkthrough),
-        P.HalfButton(Text(SI_FURYSQUALITYOFLIFE_MOVE_MY_WINDOWS), Text(SI_FURYSQUALITYOFLIFE_CLOSES_THE_SETTINGS_AND_SHOWS_EVERY),
-            QOL.StartMoving),
-        P.HalfButton(Text(SI_FURYSQUALITYOFLIFE_RESET_PLACES), Text(SI_FURYSQUALITYOFLIFE_PUTS_EVERY_QUALITY_OF_LIFE_WINDOW),
-            QOL.ResetPlaces),
+        moveWindows, resetPlaces,
         { type = "custom", width = "full", minHeight = 30, createFunc = JumpRow },
     }
 end
@@ -177,10 +177,9 @@ end
 
 -- The main window, Start here and these settings in one (LibFury, T.SettingsWindow).
 local function MakeWindow(options)
-    local _, overview = QOL.StartGuide()
     QOL.settingsWindow = QOL.Theme.SettingsWindow(options, {
         panel = panel, title = QOL.title, version = QOL.version,
-        kinds = QOL.kinds, overview = overview,
+        kinds = QOL.kinds, overview = QOL.Overview(),
         start = function() QOL.ShowWalkthrough() end,   -- Start here opens the walkthrough
         startTip = Text(SI_FURYSQUALITYOFLIFE_NEW_HERE_A_SHORT_GUIDE_THROUGH),
         gear = function() QOL.OpenSettings() end,
