@@ -669,6 +669,7 @@ Features so far:
   Callouts.lua   chest and heavy sack callouts in the group chat box (you press Enter)
   WhoPulled.lua  who pulled, in your own chat window
   RunSummary.lua  score card at the end of a dungeon, trial or other instance
+  GroupShare.lua  sends your damage and healing to your group (LibGroupCombatStats), when its switch is on
   ActionBars.lua our own two-row action bar: both bars, both ultimates, timers
   Crux.lua       the crux count on skills that use crux
   Stacks.lua     stack tracker: crux, Bound Armaments, Molten Whip, Grim Focus, Flame Skull, Fetcher Infection

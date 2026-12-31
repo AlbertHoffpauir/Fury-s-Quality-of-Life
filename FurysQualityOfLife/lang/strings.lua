@@ -2693,5 +2693,11 @@ SI_FURYSQUALITYOFLIFE_KIND_TIDY = "Tidy the game's own screens",
 SI_FURYSQUALITYOFLIFE_KIND_TIDY_TEXT = "Small changes to lists and menus the game already has.",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE = "House and game",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT = "Things for your house, and game settings the game has no menu for.",
+SI_FURYSQUALITYOFLIFE_SHARE_TEXT = "Sends your damage and healing per second to your group while you fight. Players with the Run scorecard or another addon that reads LibGroupCombatStats see them. Needs LibGroupCombatStats.",
+SI_FURYSQUALITYOFLIFE_SHARE_TIP = "Your group sees your damage and healing per second. After you turn this off, it stops with the next /reloadui. Run scorecard and Who pulled also share numbers while they are on.",
+SI_FURYSQUALITYOFLIFE_SHARE_HINT = "We recommend this one. Your group sees your damage and healing per second.",
+SI_FURYSQUALITYOFLIFE_SHARE_WHY = "The Run scorecard shows damage and healing only for players who share. The others say \"not sharing\".",
+SI_FURYSQUALITYOFLIFE_SHARE_KNOW = "Only your damage and healing per second are sent. Run scorecard and Who pulled also share numbers while they are on.",
+SI_FURYSQUALITYOFLIFE_SHARE_MISSING = "This switch needs LibGroupCombatStats, and it is not installed. In Minion, search for LibGroupCombatStats.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

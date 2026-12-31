@@ -2684,5 +2684,11 @@ SI_FURYSQUALITYOFLIFE_KIND_TIDY = "Ordenar las pantallas del juego",
 SI_FURYSQUALITYOFLIFE_KIND_TIDY_TEXT = "Pequeños cambios en listas y menús que el juego ya tiene.",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE = "Casa y juego",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT = "Cosas para tu casa y ajustes del juego para los que el juego no tiene menú.",
+SI_FURYSQUALITYOFLIFE_SHARE_TEXT = "Envía a tu grupo tu daño y tu curación por segundo mientras combates. Los ven los jugadores con la Tarjeta de puntuación de partida u otro addon que lea LibGroupCombatStats. Necesita LibGroupCombatStats.",
+SI_FURYSQUALITYOFLIFE_SHARE_TIP = "Tu grupo ve tu daño y tu curación por segundo. Tras desactivarlo, se detiene con el próximo /reloadui. «Tarjeta de puntuación de partida» y «Quién inició» también comparten números mientras están activados.",
+SI_FURYSQUALITYOFLIFE_SHARE_HINT = "Te lo recomendamos. Tu grupo ve tu daño y tu curación por segundo.",
+SI_FURYSQUALITYOFLIFE_SHARE_WHY = "La Tarjeta de puntuación de partida solo muestra el daño y la curación de quienes comparten. En los demás pone «no comparte».",
+SI_FURYSQUALITYOFLIFE_SHARE_KNOW = "Solo se envían tu daño y tu curación por segundo. «Tarjeta de puntuación de partida» y «Quién inició» también comparten números mientras están activados.",
+SI_FURYSQUALITYOFLIFE_SHARE_MISSING = "Esta opción necesita LibGroupCombatStats, y no está instalado. En Minion, busca LibGroupCombatStats.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

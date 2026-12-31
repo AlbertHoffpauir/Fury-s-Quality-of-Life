@@ -2684,5 +2684,11 @@ SI_FURYSQUALITYOFLIFE_KIND_TIDY = "Ranger les écrans du jeu",
 SI_FURYSQUALITYOFLIFE_KIND_TIDY_TEXT = "Petits changements dans les listes et menus que le jeu a déjà.",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE = "Maison et jeu",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT = "Des choses pour votre maison, et des réglages du jeu pour lesquels le jeu n'a pas de menu.",
+SI_FURYSQUALITYOFLIFE_SHARE_TEXT = "Envoie à votre groupe vos dégâts et vos soins par seconde pendant le combat. Les joueurs qui ont la Carte de score de partie ou un autre addon qui lit LibGroupCombatStats les voient. Nécessite LibGroupCombatStats.",
+SI_FURYSQUALITYOFLIFE_SHARE_TIP = "Votre groupe voit vos dégâts et vos soins par seconde. Après la désactivation, cela s'arrête au prochain /reloadui. « Carte de score de partie » et « Qui a engagé » partagent aussi des chiffres tant qu'ils sont activés.",
+SI_FURYSQUALITYOFLIFE_SHARE_HINT = "Nous vous conseillons de l'activer. Votre groupe voit vos dégâts et vos soins par seconde.",
+SI_FURYSQUALITYOFLIFE_SHARE_WHY = "La Carte de score de partie ne montre les dégâts et les soins que des joueurs qui partagent. Pour les autres, elle indique « ne partage pas ».",
+SI_FURYSQUALITYOFLIFE_SHARE_KNOW = "Seuls vos dégâts et vos soins par seconde sont envoyés. « Carte de score de partie » et « Qui a engagé » partagent aussi des chiffres tant qu'ils sont activés.",
+SI_FURYSQUALITYOFLIFE_SHARE_MISSING = "Cette option a besoin de LibGroupCombatStats, qui n'est pas installé. Dans Minion, cherchez LibGroupCombatStats.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

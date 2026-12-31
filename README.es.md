@@ -43,7 +43,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ### Configuración guiada: Empieza aquí
 
-Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 7 pasos y lleva unos 2 minutos.
+Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 8 pasos y lleva unos 2 minutos.
 
 - Se abre sola la primera vez que escribes `/fqol`.
 - **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
@@ -52,15 +52,16 @@ Empieza aquí es una guía corta con los interruptores reales del addon. Lo que 
 - El último paso muestra qué está activado y qué no.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título de la ventana principal, o escribe `/fqol start`.
 
-Los 7 pasos:
+Los 8 pasos:
 
 1. **Te damos la bienvenida a Fury's Quality of Life**: Quality of Life es una caja de pequeñas ayudas. Cada una te ahorra un clic o una preocupación.
 2. **Bolsas ordenadas, artesanía rápida**: Menos clics al desmantelar equipo o abrir botín.
 3. **Listo para los grupos**: Ayudas para mazmorras, pruebas y el buscador de grupos.
-4. **Con comida y equipo reparado**: Nunca empieces un combate con hambre o con el equipo roto.
-5. **Menos avisos**: El juego hace muchas preguntas. Estos interruptores responden algunas por ti.
-6. **Tu propia pantalla**: Añade tus propias barras y ventanas y ponlas donde quieras.
-7. **Todo listo**: Buen trabajo. Esto es lo que has activado.
+4. **Compartir con tu grupo**: Cuando todos comparten, ves cómo le fue a todo el grupo, no solo a ti.
+5. **Con comida y equipo reparado**: Nunca empieces un combate con hambre o con el equipo roto.
+6. **Menos avisos**: El juego hace muchas preguntas. Estos interruptores responden algunas por ti.
+7. **Tu propia pantalla**: Añade tus propias barras y ventanas y ponlas donde quieras.
+8. **Todo listo**: Buen trabajo. Esto es lo que has activado.
 
 La guía muestra primero los interruptores que casi todos quieren, no todos. Todo lo demás está en la ventana principal (`/fqol`).
 

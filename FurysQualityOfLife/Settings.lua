@@ -13,7 +13,7 @@ local panel
 -- Every box, in the order the Start here guide goes through them. The page sorts them A to Z.
 local BOXES = {
     "Deconstruct", "RefineAll", "Fishing", "QueueAlert", "ArmorLock", "DungeonOrder", "StickerbookQueue",
-    "CloudrestSwap", "CombatLog", "GroupNames", "Callouts", "WhoPulled", "RunSummary", "SkillBars", "GroupFrames",
+    "CloudrestSwap", "CombatLog", "GroupNames", "Callouts", "WhoPulled", "RunSummary", "GroupShare", "SkillBars", "GroupFrames",
     "ResourceBars", "SidePanel", "StackTracker", "ArmoryStyle", "StickerbookBind", "Food", "Reminders",
     "AutoRepair", "AutoCharge", "DismissPets", "MailNotices", "GroupNotices", "LeaderPrompt", "FriendLines",
     "Wayshrine", "AutoConfirm", "SneakLoot", "AutoInvite", "Leads", "SurveyMaps", "ChatWindows", "LootHistory",

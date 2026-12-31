@@ -2233,3 +2233,9 @@ SI_FURYSQUALITYOFLIFE_KIND_TIDY	menu line and page title in the settings window,
 SI_FURYSQUALITYOFLIFE_KIND_TIDY_TEXT	line under that title and its hover tip | one or two lines | kind of help: changes to the game's own screens
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE	menu line and page title in the settings window, group heading on the LAM page | ~28 chars | kind of help: housing and hidden game settings
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT	line under that title and its hover tip | one or two lines | kind of help: housing and hidden game settings
+SI_FURYSQUALITYOFLIFE_SHARE_TEXT	settings box, text or tooltip | wraps | why sharing fight numbers is good; plain words, short sentences
+SI_FURYSQUALITYOFLIFE_SHARE_TIP	settings box, text or tooltip | wraps | why sharing fight numbers is good; plain words, short sentences
+SI_FURYSQUALITYOFLIFE_SHARE_HINT	Start here guide, step Share with your group | wraps | why sharing fight numbers is good; plain words, short sentences
+SI_FURYSQUALITYOFLIFE_SHARE_WHY	Start here guide, step Share with your group | wraps | why sharing fight numbers is good; plain words, short sentences
+SI_FURYSQUALITYOFLIFE_SHARE_KNOW	Start here guide, step Share with your group | wraps | why sharing fight numbers is good; plain words, short sentences
+SI_FURYSQUALITYOFLIFE_SHARE_MISSING	Start here guide, step Share with your group | wraps | why sharing fight numbers is good; plain words, short sentences

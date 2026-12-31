@@ -2684,5 +2684,11 @@ SI_FURYSQUALITYOFLIFE_KIND_TIDY = "Die Bildschirme des Spiels aufräumen",
 SI_FURYSQUALITYOFLIFE_KIND_TIDY_TEXT = "Kleine Änderungen an Listen und Menüs, die das Spiel schon hat.",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE = "Haus und Spiel",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT = "Dinge für dein Haus und Spieleinstellungen, für die das Spiel kein Menü hat.",
+SI_FURYSQUALITYOFLIFE_SHARE_TEXT = "Sendet deiner Gruppe im Kampf deinen Schaden und deine Heilung pro Sekunde. Spieler mit der Lauf-Punktekarte oder einem anderen Addon, das LibGroupCombatStats liest, sehen sie. Braucht LibGroupCombatStats.",
+SI_FURYSQUALITYOFLIFE_SHARE_TIP = "Deine Gruppe sieht deinen Schaden und deine Heilung pro Sekunde. Nach dem Ausschalten endet es mit dem nächsten /reloadui. „Lauf-Punktekarte“ und „Wer hat gepullt“ teilen ebenfalls Zahlen, solange sie an sind.",
+SI_FURYSQUALITYOFLIFE_SHARE_HINT = "Das empfehlen wir. Deine Gruppe sieht deinen Schaden und deine Heilung pro Sekunde.",
+SI_FURYSQUALITYOFLIFE_SHARE_WHY = "Die Lauf-Punktekarte zeigt Schaden und Heilung nur von Spielern, die teilen. Bei den anderen steht „teilt nicht“.",
+SI_FURYSQUALITYOFLIFE_SHARE_KNOW = "Es werden nur dein Schaden und deine Heilung pro Sekunde gesendet. „Lauf-Punktekarte“ und „Wer hat gepullt“ teilen ebenfalls Zahlen, solange sie an sind.",
+SI_FURYSQUALITYOFLIFE_SHARE_MISSING = "Dieser Schalter braucht LibGroupCombatStats, und das ist nicht installiert. Suche in Minion nach LibGroupCombatStats.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

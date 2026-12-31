@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.30.04
+- **New: Share with your group** (off until you turn it on). Sends your damage and healing per second to your group through LibGroupCombatStats, so the Run scorecard and other group addons can show them. Before, Quality of Life shared them only while Run scorecard was on in a run, and your damage while Who pulled was on.
+- **Start here** has a step for it, with the reasons why sharing is good. It is suggested there.
+- Needs LibFury 2026.12.30.10. New file: restart the game once.
+- Size: one new switch with its texts and one more step in the guide.
+
 ## 2026.12.30.03
 - Run scorecard: "Monsters killed" now counts every monster death the game reports, whoever made the kill. Until now it counted only your own, so a healer or tank often saw 0. A new line under it, "Your killing blows", shows yours. Runs you already have show only your own. A reload of the UI is enough.
 

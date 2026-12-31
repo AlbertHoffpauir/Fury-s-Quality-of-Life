@@ -2684,5 +2684,11 @@ SI_FURYSQUALITYOFLIFE_KIND_TIDY = "Порядок на экранах игры",
 SI_FURYSQUALITYOFLIFE_KIND_TIDY_TEXT = "Небольшие изменения в списках и меню, которые уже есть в игре.",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE = "Дом и игра",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT = "Вещи для вашего дома и настройки игры, для которых в игре нет меню.",
+SI_FURYSQUALITYOFLIFE_SHARE_TEXT = "Отправляет группе ваш урон и исцеление в секунду во время боя. Их видят игроки с карточкой забега или другим аддоном, который читает LibGroupCombatStats. Нужна библиотека LibGroupCombatStats.",
+SI_FURYSQUALITYOFLIFE_SHARE_TIP = "Группа видит ваш урон и исцеление в секунду. После выключения отправка остановится при следующем /reloadui. «Карточка забега» и «Кто начал бой» тоже делятся показателями, пока включены.",
+SI_FURYSQUALITYOFLIFE_SHARE_HINT = "Советуем включить. Группа видит ваш урон и исцеление в секунду.",
+SI_FURYSQUALITYOFLIFE_SHARE_WHY = "Карточка забега показывает урон и исцеление только тех, кто делится. У остальных написано «не делится».",
+SI_FURYSQUALITYOFLIFE_SHARE_KNOW = "Отправляются только ваш урон и исцеление в секунду. «Карточка забега» и «Кто начал бой» тоже делятся показателями, пока включены.",
+SI_FURYSQUALITYOFLIFE_SHARE_MISSING = "Для этого переключателя нужна библиотека LibGroupCombatStats, а она не установлена. Найдите LibGroupCombatStats в Minion.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -25,6 +25,7 @@ local KINDS = {
             { "Deconstruct", button = "selectAll", auto = "autoDecon" }, { "DestroyWrits", button = "destroyWrits" },
             { "DismissPets", auto = "petsAway" }, { "Fishing", auto = "fishBait", prefix = true },
             { "Fishing", button = "filletButton", auto = "autoFillet", prefix = true }, { "Food", auto = "foodEat" },
+            { "GroupShare", auto = "shareNumbers" },
             { "RefineAll", button = "refineAll", auto = "autoRefine" }, { "SneakLoot", auto = "stolenSneak" },
             { "StickerbookBind", auto = "bindOnLoot" }, { "TomeChallenges", auto = "tomeClaim" },
         } },

@@ -13,7 +13,7 @@ local Guide   -- LibFury's guide parts; the theme is made after this file ran
 local function W(field, name, hint, suggested)
     local option = QOL.walkSwitches[field]
     return { type = "checkbox", name = GetString(name), tooltip = option.tooltip, hint = hint,
-             getFunc = option.getFunc, setFunc = option.setFunc, suggested = suggested }
+             getFunc = option.getFunc, setFunc = option.setFunc, disabled = option.disabled, suggested = suggested }
 end
 
 local function Button(name, hint, tooltip, func)
@@ -51,6 +51,20 @@ local function StepGroups()
         W("runSummary", SI_FURYSQUALITYOFLIFE_RUN_SWITCH, SI_FURYSQUALITYOFLIFE_SH3_6),
         scorecard,
     } }
+end
+
+local function StepShare()
+    local why = Guide.List(SI_FURYSQUALITYOFLIFE_SHARE_WHY, SI_LIBFURY_ROLE_SHARE_WHY_2, SI_LIBFURY_ROLE_SHARE_WHY_3)
+    why.title = SI_LIBFURY_ROLE_SHARE_WHY
+    local controls = {
+        W("shareNumbers", SI_LIBFURY_SHARE_SWITCH, SI_FURYSQUALITYOFLIFE_SHARE_HINT, true),
+        why,
+        Guide.Know(SI_FURYSQUALITYOFLIFE_SHARE_KNOW),
+    }
+    if not QOL.CanShareNumbers() then
+        controls[#controls + 1] = Guide.Heads(SI_FURYSQUALITYOFLIFE_SHARE_MISSING)
+    end
+    return { title = SI_LIBFURY_SHARE_NAME, idea = SI_LIBFURY_ROLE_SHARE_IDEA, controls = controls }
 end
 
 local function StepUpkeep()
@@ -113,7 +127,7 @@ function QOL.ShowWalkthrough()
     -- The main window stays open behind the guide, as in the other Fury addons.
     if not walk then
         Guide = QOL.Theme.Guide
-        local steps = { StepWelcome(), StepBags(), StepGroups(), StepUpkeep(), StepPopUps(), StepScreen() }
+        local steps = { StepWelcome(), StepBags(), StepGroups(), StepShare(), StepUpkeep(), StepPopUps(), StepScreen() }
         steps[#steps + 1] = StepDone(steps)
         walk = QOL.Theme.SettingsWindow(nil, {
             title = GetString(SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_START), version = QOL.version,

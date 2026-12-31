@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.30.03"
+QOL.version = "2026.12.30.04"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -142,6 +142,7 @@ local defaults = {
     runSummary = false,
     runShow = "end",          -- "end": pop up when a run ends, "open": only when opened
     runKeep = 10,              -- runs kept
+    shareNumbers = false,      -- your damage and healing go to your group (GroupShare.lua)
 
     -- Both bars (our own two-row action bar)
     barWidget = false,
@@ -1001,6 +1002,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitCallouts()
     QOL.InitWhoPulled()
     QOL.InitRunSummary()
+    QOL.RefreshGroupShare()
     QOL.InitActionBars()
     QOL.InitCrux()
     QOL.InitStacks()

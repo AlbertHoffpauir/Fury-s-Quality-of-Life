@@ -125,6 +125,14 @@ function B.RunSummary()
     })
 end
 
+function B.GroupShare()
+    return Box(Text(SI_LIBFURY_SHARE_NAME), On("shareNumbers"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_SHARE_TEXT)),
+        P.Unless(function() return not QOL.CanShareNumbers() end, Switch("shareNumbers", Text(SI_LIBFURY_SHARE_SWITCH),
+            Text(SI_FURYSQUALITYOFLIFE_SHARE_TIP), QOL.RefreshGroupShare)),
+    })
+end
+
 function B.SkillBars()
     return Box(Text(SI_FURYSQUALITYOFLIFE_SKILL_BARS), On("barWidget"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_OUR_OWN_ACTION_BAR_IN_TWO_ROWS)),

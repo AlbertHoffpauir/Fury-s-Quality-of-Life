@@ -2684,5 +2684,11 @@ SI_FURYSQUALITYOFLIFE_KIND_TIDY = "ゲームの画面を整える",
 SI_FURYSQUALITYOFLIFE_KIND_TIDY_TEXT = "ゲームに元からあるリストやメニューへの小さな変更。",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE = "家とゲーム",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT = "家のためのものと、ゲームにメニューがないゲーム設定。",
+SI_FURYSQUALITYOFLIFE_SHARE_TEXT = "戦闘中、あなたの毎秒のダメージと回復をグループに送信します。ランスコアカードや、LibGroupCombatStatsを読み取る他のアドオンを使うプレイヤーに表示されます。LibGroupCombatStatsが必要です。",
+SI_FURYSQUALITYOFLIFE_SHARE_TIP = "グループにあなたの毎秒のダメージと回復が表示されます。オフにした後は、次の /reloadui で止まります。「ランスコアカード」と「プルした人」も、オンの間は数値を共有します。",
+SI_FURYSQUALITYOFLIFE_SHARE_HINT = "オンにすることをおすすめします。グループにあなたの毎秒のダメージと回復が表示されます。",
+SI_FURYSQUALITYOFLIFE_SHARE_WHY = "ランスコアカードにダメージと回復が表示されるのは、共有しているプレイヤーだけです。他の人は「共有なし」になります。",
+SI_FURYSQUALITYOFLIFE_SHARE_KNOW = "送信されるのは毎秒のダメージと回復だけです。「ランスコアカード」と「プルした人」も、オンの間は数値を共有します。",
+SI_FURYSQUALITYOFLIFE_SHARE_MISSING = "このスイッチにはLibGroupCombatStatsが必要ですが、インストールされていません。MinionでLibGroupCombatStatsを検索してください。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

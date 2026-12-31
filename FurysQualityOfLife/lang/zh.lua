@@ -2684,5 +2684,11 @@ SI_FURYSQUALITYOFLIFE_KIND_TIDY = "整理游戏自带的界面",
 SI_FURYSQUALITYOFLIFE_KIND_TIDY_TEXT = "对游戏已有的列表和菜单的小改动。",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE = "房屋和游戏",
 SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT = "给你房屋用的东西，以及游戏没有菜单的游戏设置。",
+SI_FURYSQUALITYOFLIFE_SHARE_TEXT = "战斗时把你的每秒伤害和治疗发送给队伍。使用副本成绩卡或其他读取 LibGroupCombatStats 的插件的玩家可以看到。需要 LibGroupCombatStats。",
+SI_FURYSQUALITYOFLIFE_SHARE_TIP = "队伍可以看到你的每秒伤害和治疗。关闭后，到下一次 /reloadui 才会停止。“副本成绩卡”和“谁拉的怪”开启时也会分享数字。",
+SI_FURYSQUALITYOFLIFE_SHARE_HINT = "推荐开启。队伍可以看到你的每秒伤害和治疗。",
+SI_FURYSQUALITYOFLIFE_SHARE_WHY = "副本成绩卡只显示分享数据的玩家的伤害和治疗。其他人显示“未共享”。",
+SI_FURYSQUALITYOFLIFE_SHARE_KNOW = "只发送你的每秒伤害和治疗。“副本成绩卡”和“谁拉的怪”开启时也会分享数字。",
+SI_FURYSQUALITYOFLIFE_SHARE_MISSING = "此开关需要 LibGroupCombatStats，但尚未安装。请在 Minion 中搜索 LibGroupCombatStats。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -29,7 +29,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ### Guided setup: Start here
 
-Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
+Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 8 steps and takes about 2 minutes.
 
 - It opens by itself the first time you type `/fqol`.
 - **Back**, **Next** and **Skip** are at the bottom. **Skip** goes to the last step. Click a dot to jump to any step.
@@ -38,15 +38,16 @@ Start here is a short guide with the addon's real switches in it. What you set i
 - The last step shows what is on and what is off.
 - Want it again? Click **Start here** in the main window's title bar, or type `/fqol start`.
 
-The 7 steps:
+The 8 steps:
 
 1. **Welcome to Fury's Quality of Life**: Quality of Life is a box of small helpers. Each one saves you a click or a worry.
 2. **Tidy bags, quick crafting**: Less clicking when you take gear apart or open loot.
 3. **Ready for groups**: Helpers for dungeons, trials and the group finder.
-4. **Stay fed and repaired**: Never start a fight hungry or with broken gear.
-5. **Fewer pop-ups**: The game asks a lot of questions. These switches answer some for you.
-6. **Your own screen**: Add bars and windows of your own, then put them where you like.
-7. **You're set**: Good work. Here is what you turned on.
+4. **Share with your group**: When everyone shares, you see how the whole group did, not only you.
+5. **Stay fed and repaired**: Never start a fight hungry or with broken gear.
+6. **Fewer pop-ups**: The game asks a lot of questions. These switches answer some for you.
+7. **Your own screen**: Add bars and windows of your own, then put them where you like.
+8. **You're set**: Good work. Here is what you turned on.
 
 The guide shows the switches most people want first, not every one. Everything else is in the main window (`/fqol`).
 

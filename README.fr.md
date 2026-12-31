@@ -43,7 +43,7 @@ ADDONS DE FURY   [Account Sync](https://www.esoui.com/downloads/info5106.html)  
 
 ### Configuration guidée : Commencer ici
 
-Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 7 étapes et prend environ 2 minutes.
+Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 8 étapes et prend environ 2 minutes.
 
 - Il s'ouvre tout seul la première fois que vous tapez `/fqol`.
 - **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
@@ -52,15 +52,16 @@ Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que
 - La dernière étape montre ce qui est activé et ce qui ne l'est pas.
 - Vous le voulez de nouveau ? Cliquez sur **Commencer ici** dans la barre de titre de la fenêtre principale, ou tapez `/fqol start`.
 
-Les 7 étapes :
+Les 8 étapes :
 
 1. **Bienvenue dans Fury's Quality of Life** : Quality of Life est une boîte de petites aides. Chacune vous évite un clic ou un souci.
 2. **Sacs rangés, artisanat rapide** : Moins de clics pour déconstruire l'équipement ou ouvrir le butin.
 3. **Prêt pour les groupes** : Des aides pour les donjons, les épreuves et la recherche de groupe.
-4. **Restez nourri et réparé** : Ne commencez jamais un combat le ventre vide ou avec un équipement cassé.
-5. **Moins de questions** : Le jeu pose beaucoup de questions. Ces réglages répondent à certaines pour vous.
-6. **Votre écran à vous** : Ajoutez vos propres barres et fenêtres, puis placez-les où vous voulez.
-7. **C'est prêt** : Bravo. Voici ce que vous avez activé.
+4. **Partager avec votre groupe** : Quand tout le monde partage, vous voyez les résultats de tout le groupe, pas seulement les vôtres.
+5. **Restez nourri et réparé** : Ne commencez jamais un combat le ventre vide ou avec un équipement cassé.
+6. **Moins de questions** : Le jeu pose beaucoup de questions. Ces réglages répondent à certaines pour vous.
+7. **Votre écran à vous** : Ajoutez vos propres barres et fenêtres, puis placez-les où vous voulez.
+8. **C'est prêt** : Bravo. Voici ce que vous avez activé.
 
 Le guide montre d'abord les interrupteurs que la plupart des joueurs veulent, pas tous. Tout le reste est dans la fenêtre principale (`/fqol`).
 

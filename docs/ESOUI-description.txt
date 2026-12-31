@@ -56,7 +56,7 @@ Type [FONT="Courier New"][B]/fcraftorder[/B][/FONT], paste the order code from D
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/divider.png[/IMG]
 [B]The Start here guide[/B]
-[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
+[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 8 steps and takes about 2 minutes.
 [LIST]
 [*]It opens by itself the first time you type [FONT="Courier New"][B]/fqol[/B][/FONT].
 [*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
@@ -65,20 +65,22 @@ Type [FONT="Courier New"][B]/fcraftorder[/B][/FONT], paste the order code from D
 [*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] in the main window's title bar, or type [FONT="Courier New"][B]/fqol start[/B][/FONT].
 [/LIST]
-The 7 steps. The pictures are examples, with the suggested switches clicked on.
+The 8 steps. The pictures are examples, with the suggested switches clicked on.
 [B]1. Welcome to Fury's Quality of Life[/B]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-1.jpg[/IMG]
 [B]2. Tidy bags, quick crafting[/B]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-2.jpg[/IMG]
 [B]3. Ready for groups[/B]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-3.jpg[/IMG]
-[B]4. Stay fed and repaired[/B]
+[B]4. Share with your group[/B]
+Your damage and healing for everyone in your group who looks at the Run scorecard, and the reasons why sharing is good.
+[B]5. Stay fed and repaired[/B]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-4.jpg[/IMG]
-[B]5. Fewer pop-ups[/B]
+[B]6. Fewer pop-ups[/B]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-5.jpg[/IMG]
-[B]6. Your own screen[/B]
+[B]7. Your own screen[/B]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-6.jpg[/IMG]
-[B]7. You're set[/B]
+[B]8. You're set[/B]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-7.jpg[/IMG]
 The guide shows the switches most people want first, not every one. Everything else is in the main window ([FONT="Courier New"][B]/fqol[/B][/FONT]).[/SPOILER]
 [B]Every feature[/B]

@@ -43,7 +43,7 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 ### Geführte Einrichtung: Hier starten
 
-Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 7 Schritte und dauert etwa 2 Minuten.
+Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 8 Schritte und dauert etwa 2 Minuten.
 
 - Sie öffnet sich von selbst, wenn du zum ersten Mal `/fqol` eingibst.
 - **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
@@ -52,15 +52,16 @@ Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was d
 - Der letzte Schritt zeigt, was an und was aus ist.
 - Noch einmal? Klicke **Hier starten** in der Titelleiste des Hauptfensters oder gib `/fqol start` ein.
 
-Die 7 Schritte:
+Die 8 Schritte:
 
 1. **Willkommen bei Fury's Quality of Life**: Quality of Life ist eine Kiste voller kleiner Helfer. Jeder spart dir einen Klick oder eine Sorge.
 2. **Aufgeräumte Taschen, schnelles Handwerk**: Weniger Klicks, wenn du Ausrüstung verwertest oder Beute öffnest.
 3. **Bereit für Gruppen**: Helfer für Verliese, Prüfungen und die Gruppensuche.
-4. **Bleib satt und repariert**: Starte nie einen Kampf hungrig oder mit kaputter Ausrüstung.
-5. **Weniger Nachfragen**: Das Spiel stellt viele Fragen. Diese Schalter beantworten einige für dich.
-6. **Dein eigener Bildschirm**: Füge eigene Leisten und Fenster hinzu und stelle sie hin, wo du willst.
-7. **Alles bereit**: Gut gemacht. Das hast du eingeschaltet.
+4. **Mit deiner Gruppe teilen**: Wenn alle teilen, siehst du, wie die ganze Gruppe war, nicht nur du.
+5. **Bleib satt und repariert**: Starte nie einen Kampf hungrig oder mit kaputter Ausrüstung.
+6. **Weniger Nachfragen**: Das Spiel stellt viele Fragen. Diese Schalter beantworten einige für dich.
+7. **Dein eigener Bildschirm**: Füge eigene Leisten und Fenster hinzu und stelle sie hin, wo du willst.
+8. **Alles bereit**: Gut gemacht. Das hast du eingeschaltet.
 
 Die Anleitung zeigt zuerst die Schalter, die die meisten wollen, nicht jeden. Alles andere steht im Hauptfenster (`/fqol`).
 
