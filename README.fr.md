@@ -447,7 +447,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - **Crochets autour des noms :** [@Nom] ou @Nom. Nouvelles lignes seulement.
 - **Numéros de guilde :** Met le numéro de la guilde devant son nom, par exemple [1-Ma guilde]. Nouvelles lignes seulement.
 - **Lignes courtes :** Retire les mots autour du nom dans dire, crier, zone, groupe et messages privés, par exemple « dit » et [Zone]. Nouvelles lignes seulement.
-- **Couleurs de pChat :** Les couleurs reprises de pChat, avec des noms un peu plus sombres que le texte. Désactivé : les couleurs du jeu. Nouvelles lignes seulement.
+- **En venant de pChat :** Les couleurs des canaux du jeu prennent celles de pChat, une fois pour chaque personnage ; ensuite, changez-les dans les paramètres du jeu ou ici.
 - **Opacité du fond noir :** Assombrit le fond de la discussion principale, en pourcentage. 0 = comme sans ce réglage, 100 = noir opaque. Quand vous n'utilisez pas la discussion, la transparence minimale plus bas l'éclaircit toujours. 0 au départ.
 - **Estomper les anciennes lignes :** Les lignes disparaissent après un moment, comme dans le chat du jeu, et reviennent quand la souris est sur le chat. Désactivé : toutes les lignes restent. Les fenêtres de chat qui s'estompent au repos suivent aussi ce réglage.
 - **Secondes d'affichage d'une ligne :** Durée d'affichage d'une ligne avant qu'elle commence à s'estomper. Celle du jeu est de 25.

@@ -1,5 +1,5 @@
--- Fury's Quality of Life - how a line of our own chat looks: names, brackets, guild numbers and colors. The game writes
--- the line; this changes what stands before the words. Used by OwnChat.lua.
+-- Fury's Quality of Life - how a line of our own chat looks: names, brackets and guild numbers. The game writes
+-- the line; this changes what stands before the words. The colors are the game's own. Used by OwnChat.lua.
 
 local QOL = FurysQualityOfLife
 local Style = {}
@@ -86,13 +86,10 @@ function Style.Line(line, words, channel, from, account)
     local head, link = PlayerLink(string.sub(line, 1, -#words - 1), channel, from, account or "")
     head = GuildTag(head, channel)
     if S.chatShort and link and SHORT[channel] then head = SHORT[channel] .. link .. ": " end
-    local colors = S.chatColors and S.chatLook and S.chatLook.colors
-    local color = colors and colors[channel]
-    if not color or zo_plainstrfind(words, "|c") then return head .. words end
-    return string.format("|c%s%s|r|c%s%s|r", color.name, head, color.text, words)
+    return head .. words
 end
 
--- The color of each channel, for the settings: the game's own, or what came over from pChat while that is used
+-- The game's own color of each channel
 local function Shift(hex, by)
     local parts = {}
     for i = 1, 5, 2 do
@@ -102,7 +99,6 @@ local function Shift(hex, by)
     return table.concat(parts)
 end
 
-local NAME_DARKER = -0.08       -- a name next to its words, as pChat shows them
 local CHANNELS = {
     [CHAT_CATEGORY_SAY] = CHAT_CHANNEL_SAY, [CHAT_CATEGORY_YELL] = CHAT_CHANNEL_YELL,
     [CHAT_CATEGORY_PARTY] = CHAT_CHANNEL_PARTY, [CHAT_CATEGORY_EMOTE] = CHAT_CHANNEL_EMOTE,
@@ -118,17 +114,12 @@ local CHANNELS = {
     [CHAT_CATEGORY_OFFICER_1] = CHAT_CHANNEL_OFFICER_1, [CHAT_CATEGORY_OFFICER_2] = CHAT_CHANNEL_OFFICER_2,
     [CHAT_CATEGORY_OFFICER_3] = CHAT_CHANNEL_OFFICER_3, [CHAT_CATEGORY_OFFICER_4] = CHAT_CHANNEL_OFFICER_4,
     [CHAT_CATEGORY_OFFICER_5] = CHAT_CHANNEL_OFFICER_5,
+    [CHAT_CATEGORY_MONSTER_SAY] = CHAT_CHANNEL_MONSTER_SAY, [CHAT_CATEGORY_MONSTER_YELL] = CHAT_CHANNEL_MONSTER_YELL,
+    [CHAT_CATEGORY_MONSTER_WHISPER] = CHAT_CHANNEL_MONSTER_WHISPER, [CHAT_CATEGORY_MONSTER_EMOTE] = CHAT_CHANNEL_MONSTER_EMOTE,
 }
 QOL.chatColorChoices, QOL.chatColorValues = {}, {}          -- the drop-down list, filled in place
 
-local function PairOf(category)
-    local colors = S.ownChat and S.chatColors and S.chatLook and S.chatLook.colors
-    return colors and colors[CHANNELS[category]]
-end
-
 local function ColorOf(category)
-    local pair = PairOf(category)
-    if pair then return ZO_ColorDef:New(pair.text) end
     return ZO_ColorDef:New(GetChatCategoryColor(category))
 end
 
@@ -158,12 +149,10 @@ end
 -- The game's own color picker for one channel; Done runs once a color is picked.
 function QOL.PickChatColor(category, Done)
     SYSTEMS:GetObject("colorPicker"):Show(function(r, g, b)
-        local pair = PairOf(category)
-        if pair then
-            pair.text = ZO_ColorDef:New(r, g, b):ToHex()
-            pair.name = Shift(pair.text, NAME_DARKER)
-        end
         SetChatCategoryColor(category, r, g, b)
+        -- for the characters pChat's colors still have to reach
+        local colors = S.chatLook and S.chatLook.colors
+        if colors then colors[CHANNELS[category]] = ZO_ColorDef:New(r, g, b):ToHex() end
         QOL.FillChatColorChoices()
         Done()
     end, ColorOf(category):UnpackRGB())
@@ -180,11 +169,13 @@ local function Colors(later)
         if later.allZonesSameColour and channel >= CHAT_CHANNEL_ZONE_LANGUAGE_1 then
             return CHAT_CHANNEL_ZONE
         end
+        if later.allNPCSameColour and channel >= CHAT_CHANNEL_MONSTER_SAY and channel <= CHAT_CHANNEL_MONSTER_EMOTE then
+            return CHAT_CHANNEL_MONSTER_SAY
+        end
         return channel
     end
-    -- it shows names a little darker and words a little lighter than the colors it saves
+    -- it shows the words a little lighter than the color it saves
     local step = (later.diffforESOcolors or 40) / 10
-    local darker = step / (100 - (later.diffChatColorsDarkenValue or 50))
     local lighter = step / (100 - (later.diffChatColorsLightenValue or 30))
     local colors = {}
     for number in pairs(later.colours) do
@@ -192,10 +183,10 @@ local function Colors(later)
             local source = Source(number / 2)
             local name = string.match(later.colours[2 * source] or "", "^|c(%x%x%x%x%x%x)$")
             local text = string.match(later.colours[2 * source + 1] or "", "^|c(%x%x%x%x%x%x)$")
-            if name and later.oneColour then
-                colors[number / 2] = { name = name, text = name }
-            elseif name and text then
-                colors[number / 2] = { name = Shift(name, -darker), text = Shift(text, lighter) }
+            if later.oneColour then
+                colors[number / 2] = name
+            elseif text then
+                colors[number / 2] = Shift(text, lighter)
             end
         end
     end
@@ -217,8 +208,7 @@ function Style.TakeOver()
     local later = look and look.later
     if not later or not later.colours then return end
     TakeNames(later, look)
-    look.colors = Colors(later)
-    S.chatColors = not later.useESOcolors
+    if not later.useESOcolors then look.colors = Colors(later) end
     for _, key in ipairs({ "colours", "useESOcolors", "oneColour", "allGuildsSameColour", "allZonesSameColour",
         "allNPCSameColour", "timestampcolorislcol", "formatguild", "groupNames", "geoChannelsFormat", "disableBrackets",
         "delzonetags", "showGuildNumbers", "guildTags", "officertag", "diffforESOcolors",
@@ -227,7 +217,33 @@ function Style.TakeOver()
     end
 end
 
+-- pChat's colors go into the game's own settings, which every character has for itself: once for each. After that the
+-- game's settings are the only ones.
+function Style.Paint()
+    local look = S.chatLook
+    if not look or not look.colors then return end
+    look.painted = look.painted or {}
+    local character = GetCurrentCharacterId()
+    if look.painted[character] then return end
+    look.painted[character] = true
+    for category, channel in pairs(CHANNELS) do
+        local color = look.colors[channel]
+        if color then SetChatCategoryColor(category, ZO_ColorDef:New(color):UnpackRGB()) end
+    end
+    QOL.FillChatColorChoices()
+end
+
+-- For a day the colors were ours, two a channel (a name and its words), behind a switch of their own.
+local function OldColors()
+    local colors = S.chatLook and S.chatLook.colors
+    if not colors or type(select(2, next(colors))) ~= "table" then return end
+    for channel, pair in pairs(colors) do colors[channel] = pair.text end
+    if not S.chatColors then S.chatLook.colors = nil end
+    S.chatColors = nil
+end
+
 function Style.Init()
     S = QOL.SV()
+    OldColors()
     Style.TakeOver()
 end

@@ -447,7 +447,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - **Corchetes en los nombres:** [@Nombre] o @Nombre. Solo líneas nuevas.
 - **Números de gremio:** Pone el número del gremio delante de su nombre, por ejemplo [1-Mi gremio]. Solo líneas nuevas.
 - **Líneas cortas:** Quita las palabras alrededor del nombre en decir, gritar, zona, grupo y susurros, como "dice" y [Zona]. Solo líneas nuevas.
-- **Colores de pChat:** Los colores que trajiste de pChat, con los nombres un poco más oscuros que el texto. Desactivado: los colores del juego. Solo líneas nuevas.
+- **Si vienes de pChat:** Los colores de los canales del juego pasan a ser los de pChat, una vez por personaje; después los cambias en los ajustes del juego o aquí.
 - **Oscuridad del fondo:** Oscurece el fondo del chat principal, en porcentaje. 0 = como sin este ajuste, 100 = negro sólido. Mientras no usas el chat, la transparencia mínima de más abajo lo sigue aclarando. Al principio 0.
 - **Desvanecer las líneas antiguas:** Las líneas desaparecen tras un rato, como en el chat del juego, y vuelven cuando el ratón está sobre el chat. Desactivado: todas las líneas se quedan. Las ventanas de chat que se atenúan en reposo también siguen este ajuste.
 - **Segundos que se queda una línea:** Cuánto tiempo se queda una línea antes de empezar a desvanecerse. En el juego son 25.

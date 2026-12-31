@@ -368,6 +368,7 @@ local function TakeLook(theirs)
         hours = theirs.timeBeforeRestore, later = later }
     QOL.ChatLook.TakeOver()
     QOL.ChatStyle.TakeOver()
+    QOL.ChatStyle.Paint()
 end
 
 -- One of pChat's lines in our format. guilds = the account's guild ids by number, as pChat noted them.
@@ -488,6 +489,7 @@ local function Settle()
         return
     end
     WrapOthers()
+    QOL.ChatStyle.Paint()
     QOL.ChatLook.Apply()
     BringBack()
     QOL.RefillChatWindows()
@@ -506,6 +508,7 @@ function QOL.RefreshOwnChat()
     end
     Install()
     active = true
+    QOL.ChatStyle.Paint()
     QOL.ChatLook.Apply()
     QOL.RefillChatWindows()
 end

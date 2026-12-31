@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.17
+- **Coming from pChat: its channel colors now go into the game's own channel colors,** once for each character, and the game's colors are used from then on. The switch "pChat's colors" is gone. The game has one color a channel, so a name has the same color as its words.
+- The colors of non-player characters can be picked in the chat settings too.
+- A reload of the UI is enough.
+- Size: a little smaller, one setting less.
+
 ## 2026.12.31.16
 - Fixed: with Chat times and copy on, the main chat could still start out with a clear background after a login. It was asked to wait before fading while it was still clear, so it waited clear until the mouse touched it.
 - Coming from .15 a reload of the UI is enough.

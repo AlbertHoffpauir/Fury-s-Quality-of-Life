@@ -152,7 +152,6 @@ local function GameChat()
 end
 
 local function LineLook()
-    local function NoColors() return not QOL.SV().ownChat or not (QOL.SV().chatLook and QOL.SV().chatLook.colors) end
     return {
         Sub(Text(SI_LIBFURY_W_LOOK)),
         Under("ownChat", Saved("chatNames", { type = "dropdown", name = Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_NAMES),
@@ -166,8 +165,6 @@ local function LineLook()
             Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_NUMBERS_TIP))),
         Under("ownChat", Tick("chatShort", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT),
             Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP))),
-        Unless(NoColors, Tick("chatColors", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS),
-            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_COLORS_TIP), QOL.FillChatColorChoices)),
         Under("ownChat", Saved("chatDark", { type = "slider", name = Text(SI_FURYSQUALITYOFLIFE_BACKGROUND_DARKNESS),
             tooltip = Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP), min = 0, max = 100, step = 5, default = 0 },
             QOL.RefreshChatDark)),

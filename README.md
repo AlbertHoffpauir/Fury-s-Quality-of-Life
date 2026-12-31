@@ -457,7 +457,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - **Brackets around names:** [@Name] or @Name. New lines only.
 - **Guild numbers:** Puts a guild's number in front of its name, such as [1-My guild]. New lines only.
 - **Short lines:** Leaves out the words around a name in say, yell, zone, group and tells, such as "says" and [Zone]. New lines only.
-- **pChat's colors:** The colors you brought over from pChat, with names a little darker than the words. Off: the game's own colors. New lines only.
+- **Coming from pChat:** The game's own channel colors are changed to pChat's, once for each character; after that you change them in the game's settings or here.
 - **Background darkness:** Makes the background of the main chat darker, in percent. 0 = as it is without this, 100 = solid black. While you don't use the chat, Minimum Transparency below still thins it out. 0 to begin with.
 - **Old lines fade away:** Lines go after a while, as in the game's chat, and come back when the mouse is on the chat. Off: every line stays. Chat windows that fade when idle follow this too.
 - **Seconds a line stays:** How long a line stays before it starts to fade. The game's own is 25.

@@ -447,7 +447,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - **Klammern um Namen:** [@Name] oder @Name. Nur neue Zeilen.
 - **Gildennummern:** Setzt die Nummer der Gilde vor ihren Namen, zum Beispiel [1-Meine Gilde]. Nur neue Zeilen.
 - **Kurze Zeilen:** Lässt die Wörter um einen Namen in Sagen, Rufen, Zone, Gruppe und Flüstern weg, zum Beispiel "sagt" und [Zone]. Nur neue Zeilen.
-- **Farben von pChat:** Die Farben, die du aus pChat übernommen hast, Namen etwas dunkler als der Text. Aus: die eigenen Farben des Spiels. Nur neue Zeilen.
+- **Von pChat kommend:** Die Kanalfarben des Spiels werden auf die von pChat geändert, einmal für jeden Charakter; danach änderst du sie in den Einstellungen des Spiels oder hier.
 - **Dunkelheit des Hintergrunds:** Macht den Hintergrund des Hauptchats dunkler, in Prozent. 0 = wie ohne diese Einstellung, 100 = ganz schwarz. Solange du den Chat nicht benutzt, macht die minimale Transparenz weiter unten ihn trotzdem durchsichtiger. Zu Beginn 0.
 - **Alte Zeilen ausblenden:** Zeilen verschwinden nach einer Weile, wie im Chat des Spiels, und kommen zurück, wenn die Maus über dem Chat ist. Aus: Jede Zeile bleibt. Chatfenster, die bei Inaktivität ausblenden, richten sich auch danach.
 - **Sekunden, die eine Zeile bleibt:** Wie lange eine Zeile bleibt, bevor sie verblasst. Im Spiel sind es 25.

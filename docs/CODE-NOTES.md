@@ -473,10 +473,10 @@ its own while this is on; what a window had saved before our first line still co
 as the windows (chatWinHours) when they are on, 1,000 lines a tab.
 
 How a line looks (ChatStyle.lua): Style.Line takes the game's finished line, which ends with the words, and changes what
-stands before them: the player link, brackets, guild number, short form, colors. If the line ends some other way it stays
-as the game wrote it. `chatLook.colors[channel] = { name, text }` came from pChat, worked out as pChat shows them (names
-darker, words lighter by its "difference" settings; checked against lines pChat had written). The color picker changes
-the game's own channel color, and the pair from pChat when that is in use.
+stands before them: the player link, brackets, guild number, short form. If the line ends some other way it stays
+as the game wrote it. Colors are the game's own channel colors only. pChat's, `chatLook.colors[channel]` = the words' color as
+pChat shows it, are written into them by Style.Paint, once per character (`chatLook.painted`), as the game keeps chat colors per
+character. The color picker changes the game's color, and that list too for the characters still to come.
 
 ChatLook.lua: size, fades and darkness of the main chat window. Size and fade: the game limits the chat's size (container.system.maxContainerWidth/Height); LiftLimit runs before its
 CalculateConstraints, and SavedSize puts back what the game saved (container.settings). ChatTextFade gives stay and fade
@@ -783,7 +783,7 @@ Features so far:
   CombatLog.lua  the game's combat log on in the places you pick, off when you leave
   ChatNotes.lua  chat log: what the game's own chat log leaves out; ChatNotesEvents.lua the events
   OwnChat.lua    chat times and copy: time, history and right-click copy for the game's chat
-  ChatStyle.lua  chat times and copy: names, brackets, guild numbers and colors of a line
+  ChatStyle.lua  chat times and copy: names, brackets and guild numbers of a line, the game's channel colors
   ChatArt.lua    chat windows: the game's background art and the look of the main chat
   ChatTabs.lua   chat windows: tabs dragged off the main chat and back
   ChatLook.lua   chat times and copy: size, fades and darkness of the main chat window
