@@ -51,10 +51,7 @@ local function Darken()
         local r, g, b, a = QOL.MainChatColor()
         local art = zo_strlower(bg:GetCenterTextureFileName())
         before = { r = r, g = g, b = b, a = a, gameArt = string.find(art, "chat_bg_center", 1, true) ~= nil }
-        if before.gameArt then
-            bg:SetCenterTexture("")
-            bg:SetEdgeColor(0, 0, 0, 0)
-        end
+        if before.gameArt then QOL.EvenChatArt(bg, "") end
     end
     bg:SetInheritAlpha(false)
     bg:SetCenterColor(0, 0, 0, QOL.MainChatDark())

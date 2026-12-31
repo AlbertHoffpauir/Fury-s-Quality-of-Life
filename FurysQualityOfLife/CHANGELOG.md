@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.19
+- Fixed: with Background darkness above 0 and the game's own chat look, the dark background was smaller than the main chat window.
+- A reload of the UI is enough.
+- Size: a few lines.
+
 ## 2026.12.31.18
 - Fixed: Background darkness at 100 was not solid black, the game's Minimum Transparency thinned it out while the chat rested. Above 0 the background now stays exactly as dark as the slider says, in the main chat and in the windows that match it.
 - A note at "Bring over from pChat" says that it changes the game's own channel colors.

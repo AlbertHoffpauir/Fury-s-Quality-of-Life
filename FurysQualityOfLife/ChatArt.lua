@@ -18,6 +18,15 @@ local function SetArt(bg, center, edge)
     bg:SetInsets(EDGE_SIZE, EDGE_SIZE, -EDGE_SIZE, -EDGE_SIZE)
 end
 
+-- An even background over the whole window. The game's art keeps its middle clear of the edge, so without the edge the
+-- middle alone would be too small.
+function QOL.EvenChatArt(bg, center)
+    bg:SetCenterTexture(center)
+    bg:SetEdgeTexture("", 1, 1, 1)
+    bg:SetInsets(0, 0, 0, 0)
+    bg:SetEdgeColor(0, 0, 0, 0)
+end
+
 function QOL.GameChatArt(bg)
     SetArt(bg, "EsoUI/Art/ChatWindow/chat_BG_center.dds", "EsoUI/Art/ChatWindow/chat_BG_edge.dds")
     bg:SetEdgeColor(1, 1, 1, 1)
@@ -45,10 +54,7 @@ function QOL.MainChatArt(bg)
         SetArt(bg, center, main:GetEdgeTextureFileName())
         bg:SetEdgeColor(Unfaded(main:GetEdgeColor()))
     else
-        bg:SetCenterTexture(center)
-        bg:SetEdgeTexture("", 1, 1, 1)
-        bg:SetInsets(0, 0, 0, 0)
-        bg:SetEdgeColor(0, 0, 0, 0)
+        QOL.EvenChatArt(bg, center)
     end
     bg:SetCenterColor(Unfaded(main:GetCenterColor()))
 end
