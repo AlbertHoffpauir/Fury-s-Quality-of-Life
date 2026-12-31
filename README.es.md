@@ -442,6 +442,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 - Pone la hora delante de cada línea de tu chat y guarda las líneas 14 días, cada cuenta por separado. Las últimas 24 horas vuelven a tu chat tras iniciar sesión o recargar. Haz clic derecho en la hora o en las palabras de una línea para copiar el mensaje, la línea entera o todo lo que hay en la pestaña que estás viendo.
 - Tu chat recibe horas, un historial y un menú de clic derecho para copiar. Si lo activas en mitad del juego, el historial vuelve a partir del próximo inicio de sesión o recarga.
+- **Traer desde pChat:** Copia los ajustes y el chat guardado de pChat. Solo funciona mientras pChat está activado, así que púlsalo antes de desactivarlo. En pChat no cambia nada.
 
 ## Registro del chat
 

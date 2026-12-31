@@ -442,6 +442,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 
 - Setzt vor jede Zeile deines Chats die Uhrzeit und hebt die Zeilen 14 Tage auf, für jeden Account einzeln. Die letzten 24 Stunden sind nach dem Einloggen oder Neuladen wieder in deinem Chat. Rechtsklick auf die Uhrzeit oder den Text einer Zeile kopiert die Nachricht, die ganze Zeile oder alles in dem Reiter, den du gerade siehst.
 - Dein Chat bekommt Uhrzeiten, einen Verlauf und ein Rechtsklickmenü zum Kopieren. Mitten im Spiel eingeschaltet, kommt der Verlauf ab dem nächsten Einloggen oder Neuladen zurück.
+- **Von pChat übernehmen:** Kopiert die Einstellungen und den gespeicherten Chat von pChat. Das geht nur, solange pChat an ist, also drücke es, bevor du pChat ausschaltest. An pChat ändert sich nichts.
 
 ## Chatprotokoll
 

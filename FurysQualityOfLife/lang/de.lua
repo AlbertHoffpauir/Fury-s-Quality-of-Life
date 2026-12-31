@@ -2658,5 +2658,10 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "Nachricht kopieren",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "Zeile kopieren",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "Diesen Chatreiter kopieren",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "Ein anderes Chat-Addon schreibt deine Chatzeilen. Schalte es aus und lade die Oberfläche neu, dann geht es hiermit.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE = "Von pChat übernehmen",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "Kopiert die Einstellungen und den gespeicherten Chat von pChat. Das geht nur, solange pChat an ist, also drücke es, bevor du pChat ausschaltest. An pChat ändert sich nichts.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChat läuft nicht, darum lassen sich seine Einstellungen nicht lesen. Schalte es in der Addon-Liste des Spiels ein, logge dich ein und drücke den Knopf noch einmal.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "Schalte jetzt pChat in der Addon-Liste des Spiels aus und logge dich neu ein.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "Übernommen: <<1>> neue Chatzeilen von allen deinen Accounts, das Format und die Farbe der Uhrzeit und wie viele Stunden beim Einloggen zurückkommen.\n\nAufgehoben für spätere Versionen, damit du das nur einmal machst: Farben, Namensformat, Gildenkürzel, Namensalarm, Flüsterton, Weblinks, Kanal je Reiter, Ausblenden, Wiederholungsfilter, gleicher Chat auf allen Charakteren, Teleport.\n\nNicht übernommen: Spitznamen, eigene Kanalkürzel, Schriften, Zeichenzähler, Flüsterreiter, Filter für Gruppensuche und Verkauf, gespeicherte Nachrichten.\n\npChat selbst ist unverändert.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -2658,5 +2658,10 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "メッセージをコピー",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "行をコピー",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "このチャットタブをコピー",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "別のチャットアドオンがチャットの行を書いています。それをオフにしてUIをリロードすると、この機能が使えます。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE = "pChatから引き継ぐ",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "pChatの設定と保存されたチャットをコピーします。pChatがオンの間だけ使えるので、pChatをオフにする前に押してください。pChat側は何も変わりません。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChatが動いていないため、設定を読み込めません。ゲームのアドオン一覧でオンにしてログインし、もう一度ボタンを押してください。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "次に、ゲームのアドオン一覧でpChatをオフにして、ログインし直してください。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "引き継いだもの: すべてのアカウントの新しいチャット<<1>>行、時刻の形式と色、ログイン時に戻す時間数。\n\n今後のバージョン用に保管（この操作は一度だけで済みます）: 色、名前の形式、ギルドタグ、名前の通知、ささやきの音、Webリンク、タブごとのチャンネル、フェード、繰り返しフィルター、全キャラクター共通のチャット、テレポート。\n\n引き継がないもの: ニックネーム、自作のチャンネル短縮、フォント、文字数カウント、ささやきタブ、グループ募集と売買のフィルター、保存したメッセージ。\n\npChat自体は変わっていません。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

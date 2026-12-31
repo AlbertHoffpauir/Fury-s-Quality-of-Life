@@ -2658,5 +2658,10 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "Copiar mensaje",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "Copiar línea",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "Copiar esta pestaña del chat",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "Otro addon de chat escribe tus líneas de chat. Desactívalo y recarga la interfaz, y entonces esto podrá hacerlo.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE = "Traer desde pChat",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "Copia los ajustes y el chat guardado de pChat. Solo funciona mientras pChat está activado, así que púlsalo antes de desactivarlo. En pChat no cambia nada.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChat no está en marcha, así que no se pueden leer sus ajustes. Actívalo en la lista de addons del juego, inicia sesión y pulsa el botón otra vez.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "Ahora desactiva pChat en la lista de addons del juego y vuelve a iniciar sesión.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "Traído: <<1>> líneas de chat nuevas de todas tus cuentas, el formato y el color de la hora, y cuántas horas vuelven al iniciar sesión.\n\nGuardado para versiones futuras, para que solo lo hagas una vez: colores, formato de nombres, siglas de gremio, avisos con tu nombre, sonido de susurros, enlaces web, canal por pestaña, desvanecimiento, filtro de repeticiones, mismo chat en todos los personajes, teletransporte.\n\nNo traído: apodos, tus atajos de canal, fuentes, contador de caracteres, pestaña de susurros, filtros de grupo y ventas, mensajes guardados.\n\npChat sigue igual.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

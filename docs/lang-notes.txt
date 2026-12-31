@@ -2203,3 +2203,8 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE	right-click menu entry | one line, ~3
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE	right-click menu entry | one line, ~30 chars | own chat: times, history, copy
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB	right-click menu entry | one line, ~30 chars | own chat: times, history, copy
 SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER	chat line | wraps | own chat: times, history, copy
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE	settings button | ~30 chars | own chat: bring over settings and history from the addon pChat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP	settings tooltip | long, wraps | own chat: bring over settings and history from the addon pChat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE	chat line | wraps | own chat: bring over settings and history from the addon pChat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT	window hint | wraps | own chat: bring over settings and history from the addon pChat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE	window text | no limit, <<1>> = a number | own chat: bring over settings and history from the addon pChat

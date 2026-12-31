@@ -440,6 +440,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 
 - Puts the time in front of every line of your chat and keeps the lines for 14 days, each account by itself. The last 24 hours are back in your chat after a login or a reload. Right-click the time or the words of a line to copy the message, the whole line or everything in the tab you are looking at.
 - Your chat gets times, a history and a right-click menu for copying. Turned on in the middle of play, the history comes back from the next login or reload on.
+- **Bring over from pChat:** Copies pChat's settings and saved chat. It only works while pChat is on, so press it before you turn pChat off. Nothing in pChat changes.
 
 ## Chat log
 

@@ -7,9 +7,9 @@ local N = QOL.ChatNotes
 
 local NAME = QOL.name .. "OwnChat"
 local KEEP_SECONDS = 14 * 24 * 3600
-local MOST_LINES, MOST_TOGETHER = 10000, 25000   -- per account, and all accounts together
+local MOST_LINES, MOST_TOGETHER = 10000, 25000  -- per account, and all accounts together
 local TRIM_SLACK = 200          -- past the limit, lines go in steps of this many
-local BACK_SECONDS, BACK_LINES = 24 * 3600, 1000 -- what comes back at login; a chat box holds 1,000 lines
+local BACK_HOURS, BACK_LINES = 24, 1000          -- what comes back at login; a chat box holds 1,000 lines
 local MOST_COPIED = 19000       -- bytes; the copy box takes 20,000 characters
 local SETTLE_MS = 1000          -- other chat addons take over the lines as you arrive, a moment after us
 local LINK_TYPE = "fqolchat"
@@ -30,9 +30,9 @@ local wrapped = {}              -- [what the game calls a kind of line] = our fu
 local clickable = {}            -- the lines you can right-click since login
 local savedBefore = 0           -- how many saved lines are from before this login
 
-local function Saved()
+local function Saved(account)
     S.chatLines = S.chatLines or {}
-    local account = GetDisplayName()
+    account = account or GetDisplayName()
     S.chatLines[account] = S.chatLines[account] or {}
     return S.chatLines[account]
 end
@@ -76,8 +76,8 @@ local function DropTogether()
 end
 
 -- A long line is saved in pieces; every piece after the first starts with a "+".
-local function Save(line)
-    local list = Saved()
+local function Save(line, list)
+    list = list or Saved()
     local cut = N.CutAt(line)
     while cut < #line do
         list[#list + 1] = string.sub(line, 1, cut)
@@ -103,10 +103,10 @@ local function NewestFirst(list, from, Take)
 end
 
 -- Guild chats: the game numbers the guilds, and the numbers change, so the guild itself is saved.
-local function GuildOf(channel)
+local function GuildOf(channel, GuildAt)
     for slot = 1, #GUILD_CHANNELS do
-        if channel == GUILD_CHANNELS[slot] then return "G", GetGuildId(slot) end
-        if channel == OFFICER_CHANNELS[slot] then return "O", GetGuildId(slot) end
+        if channel == GUILD_CHANNELS[slot] then return "G", GuildAt(slot) end
+        if channel == OFFICER_CHANNELS[slot] then return "O", GuildAt(slot) end
     end
     return channel, ""
 end
@@ -144,8 +144,25 @@ local function ClickableText(text, id)
     return table.concat(parts)
 end
 
+-- The time as text: HH H (24 hours) hh h (12 hours) m s A a (AM am), all the rest as it stands.
+local function TimeText(format, time)
+    local now = os.date("*t", time)
+    local half = now.hour < 12 and "am" or "pm"
+    local twelve = (now.hour + 11) % 12 + 1
+    local parts = { { "xy", "" }, { "HH", string.format("%02d", now.hour) }, { "H", now.hour },
+        { "hh", string.format("%02d", twelve) }, { "h", twelve }, { "m", string.format("%02d", now.min) },
+        { "s", string.format("%02d", now.sec) }, { "A", zo_strupper(half) }, { "a", half } }
+    for _, part in ipairs(parts) do format = string.gsub(format, part[1], part[2]) end
+    return format
+end
+
 local function Stamp(time, id)
-    return Clickable("[" .. os.date("%H:%M", time) .. "]", id) .. " "
+    local look = S.chatLook or {}
+    local format = look.time or "HH:m"
+    if format == "" then return "" end
+    local text = Clickable("[" .. TimeText(format, time) .. "]", id) .. " "
+    if not look.timeColor then return text end
+    return "|c" .. look.timeColor .. text .. "|r"
 end
 
 -- A saved line as the chat shows it; nil when its guild is gone.
@@ -178,7 +195,7 @@ local function OnChannel(channel, from, text, isCustomerService, account)
     local message, target, shownAccount, _, narration, color =
         gameLine(channel, from, ClickableText(text, id), isCustomerService, account)
     if not message then return end
-    local kind, guild = GuildOf(channel)
+    local kind, guild = GuildOf(channel, GetGuildId)
     local line = table.concat({ time, kind, guild, from, account or "", text }, ";")
     clickable[id] = line
     if not NOT_SAVED[channel] then Save(line) end
@@ -206,9 +223,13 @@ local function WrapOthers()
 end
 
 -- Copying
-local function ShowCopy(title, text)
+local function ShowBox(title, hint, text, selected)
     N.CopyBox = N.CopyBox or LibFury.RoleBox.TextWindow(QOL.Theme, NAME .. "Copy")
-    N.CopyBox(title, GetString(SI_LIBFURY_COPY_HINT), text, true)
+    N.CopyBox(title, hint, text, selected)
+end
+
+local function ShowCopy(title, text)
+    ShowBox(title, GetString(SI_LIBFURY_COPY_HINT), text, true)
 end
 
 local function CopyTab()
@@ -264,13 +285,110 @@ local function PutBack(line)
 end
 
 local function BringBack()
-    local lines, oldest = {}, GetTimeStamp() - BACK_SECONDS
+    local hours = S.chatLook and S.chatLook.hours or BACK_HOURS
+    local lines, oldest = {}, GetTimeStamp() - hours * 3600
     NewestFirst(Saved(), savedBefore, function(line)
         if #lines >= BACK_LINES or (TimeOf(line) or 0) < oldest then return false end
         lines[#lines + 1] = line
         return true
     end)
     for i = #lines, 1, -1 do PutBack(lines[i]) end
+end
+
+-- Coming from pChat: its settings and history, read while it is loaded. Nothing of pChat's is changed.
+-- What ours can't do yet waits in chatLook.later under pChat's own names, so nobody has to do this twice.
+local LATER = { "colours", "useESOcolors", "oneColour", "allGuildsSameColour", "allZonesSameColour", "allNPCSameColour",
+    "timestampcolorislcol", "formatguild", "groupNames", "geoChannelsFormat", "disableBrackets", "delzonetags",
+    "showGuildNumbers", "guildTags", "officertag", "excl", "changeColor", "color", "capitalize", "extras", "selfsend",
+    "selfchar", "wholenames", "ding", "dingSoundName", "notifyIM", "notifyIMIndex", "soundforincwhisps", "urlHandling",
+    "enableChatTabChannel", "chatTabChannel", "defaultTab", "defaultchannel", "chatTextFadeBegin", "chatTextFadeDuration",
+    "alwaysShowChat", "chatScrolledUpWarning", "chatSyncConfig", "chatMinimizedAtLaunch", "chatMinimizedInMenus",
+    "chatMaximizedAfterMenus", "floodProtect", "floodGracePeriod", "teleportContextMenuAtChat" }
+local PCHAT_SAY = 98            -- pChat saves say, channel 0, under this number
+local PCHAT_TIME = "^|c%x%x%x%x%x%x%[%d+:%d+[^%]]*%] |r"
+
+local function TakeLook(theirs)
+    local later = {}
+    for _, key in ipairs(LATER) do
+        local value = theirs[key]
+        if type(value) == "table" then value = ZO_DeepTableCopy(value) end
+        later[key] = value
+    end
+    local color = string.match(theirs.colours and theirs.colours.timestamp or "", "^|c(%x%x%x%x%x%x)$")
+    S.chatLook = { time = theirs.showTimestamp and theirs.timestampFormat or "", timeColor = color,
+        hours = theirs.timeBeforeRestore, later = later }
+end
+
+-- One of pChat's lines in our format. guilds = the account's guild ids by number, as pChat noted them.
+local function FromPChat(theirs, guilds)
+    local time, channel, text = theirs.rawTimestamp, theirs.channel, theirs.rawText
+    if not time or not channel or not text or time < GetTimeStamp() - KEEP_SECONDS then return end
+    if channel == PCHAT_SAY then channel = CHAT_CHANNEL_SAY end
+    if channel == CHAT_CHANNEL_SYSTEM then
+        return table.concat({ time, SYSTEM, "", "", "", (string.gsub(text, PCHAT_TIME, "")) }, ";")
+    end
+    local kind, guild = GuildOf(channel, function(slot) return guilds[slot] end)
+    if not guild then return end
+    local from = theirs.rawFrom or ""
+    local account = string.sub(from, 1, 1) == "@" and from or ""
+    return table.concat({ time, kind, guild, from, account, text }, ";")
+end
+
+-- Puts lines among the saved ones of an account, by time; those that are there already stay single.
+local function Merge(account, added)
+    local list, all, have = Saved(account), {}, {}
+    NewestFirst(list, #list, function(line)
+        table.insert(all, 1, line)
+        have[line] = true
+        return true
+    end)
+    local count = 0
+    for _, line in ipairs(added) do
+        if not have[line] then
+            have[line] = true
+            all[#all + 1] = line
+            count = count + 1
+        end
+    end
+    local order = {}
+    for i, line in ipairs(all) do order[i] = { line = line, time = TimeOf(line), at = i } end
+    table.sort(order, function(a, b)
+        if a.time ~= b.time then return a.time < b.time end
+        return a.at < b.at
+    end)
+    ZO_ClearNumericallyIndexedTable(list)
+    for _, entry in ipairs(order) do Save(entry.line, list) end
+    DropOld(list, MOST_LINES)
+    return count
+end
+
+local function TakeHistory(accounts)
+    local total = 0
+    for account, saved in pairs(accounts) do
+        local theirs = saved["$AccountWide"] or {}
+        local guilds, numbers, added = {}, {}, {}
+        for slot, guild in pairs(theirs.guildNames or {}) do guilds[slot] = guild.id end
+        for number in pairs(theirs.LineStrings or {}) do numbers[#numbers + 1] = number end
+        table.sort(numbers)
+        for _, number in ipairs(numbers) do added[#added + 1] = FromPChat(theirs.LineStrings[number], guilds) end
+        if #added > 0 then total = total + Merge(account, added) end
+    end
+    DropTogether()
+    return total
+end
+
+function QOL.TakeOverPChat()
+    -- both are there only while pChat is loaded
+    local pChat, all = rawget(_G, "pChat"), rawget(_G, "PCHAT_OPTS")
+    local saved = all and all[GetWorldName()]
+    if not pChat or not pChat.db or not saved then
+        QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE))
+        return
+    end
+    TakeLook(pChat.db)
+    local count = TakeHistory(saved)
+    ShowBox(GetString(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE), GetString(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT),
+        zo_strformat(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE, count))
 end
 
 -- Switches

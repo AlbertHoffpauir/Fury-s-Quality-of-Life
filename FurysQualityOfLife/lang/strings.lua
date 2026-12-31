@@ -2667,5 +2667,10 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "Copy message",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "Copy line",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "Copy this chat tab",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "Another chat addon writes your chat lines. Turn it off and reload the UI, then this can do it.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE = "Bring over from pChat",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "Copies pChat's settings and saved chat. It only works while pChat is on, so press it before you turn pChat off. Nothing in pChat changes.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChat isn't running, so its settings can't be read. Turn it on in the game's Add-Ons list, log in and press the button again.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "Now turn pChat off in the game's Add-Ons list and log in again.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "Brought over: <<1>> new chat lines from all your accounts, the time format and its color, and how many hours come back at login.\n\nKept for later versions, so you only do this once: colors, name format, guild tags, name alerts, tell sound, web links, channel for each tab, fading, repeat filter, same chat on all characters, teleport.\n\nNot brought over: nicknames, your own channel shortcuts, fonts, character count, whisper tab, group and sales filters, saved messages.\n\npChat itself is unchanged.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

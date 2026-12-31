@@ -471,6 +471,11 @@ seconds;kind;guild id;from;account;text     kind: S system, G guild, O officer, 
 +text                                       the rest of the line before it (cut at 1,500 bytes)
 ```
 
+Coming from pChat (TakeOverPChat, only on the button): reads `pChat.db` and PCHAT_OPTS, which exist only while pChat is
+loaded. `chatLook`: time (format, "" = none), timeColor, hours are used; `later` holds copies of pChat settings under
+their own names for parts that come later (colours: 2 x channel = name part, + 1 = text). Its lines go in by time, twice
+does no harm. pChat notes each account's guild ids (guildNames), so guild lines of other accounts find their guild.
+
 Links `|H1:fqolchat:<number>|h` count from 1 at each login (`clickable`), are never saved here, and ChatWindows.lua and
 ChatNotes.lua take them out of what they save (WithoutLineNumbers). NPC lines are not saved.
 

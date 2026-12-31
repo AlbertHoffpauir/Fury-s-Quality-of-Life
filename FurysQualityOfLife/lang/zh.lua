@@ -2658,5 +2658,10 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "复制消息",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "复制整行",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "复制此聊天标签页",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "另一个聊天插件正在写入你的聊天行。请将其关闭并重新加载界面，然后即可使用本功能。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE = "从 pChat 导入",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "复制 pChat 的设置和已保存的聊天。仅在 pChat 开启时有效，所以请在关闭 pChat 之前点击。pChat 本身不会有任何改变。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChat 未运行，无法读取其设置。请在游戏的插件列表中开启它，登录后再次点击此按钮。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "现在请在游戏的插件列表中关闭 pChat，然后重新登录。",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "已导入：所有账号的<<1>>行新聊天、时间格式和颜色，以及登录时恢复多少小时的内容。\n\n已为后续版本保留，因此只需操作一次：颜色、名字格式、公会标签、名字提醒、私聊声音、网页链接、每个标签页的频道、淡出、重复过滤、所有角色使用相同聊天、传送。\n\n未导入：昵称、自定义频道快捷命令、字体、字数统计、私聊标签页、组队和买卖过滤、已保存的消息。\n\npChat 本身没有改变。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

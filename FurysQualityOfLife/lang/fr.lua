@@ -2658,5 +2658,10 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE = "Copier le message",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE = "Copier la ligne",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB = "Copier cet onglet de discussion",
 SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER = "Un autre addon de discussion écrit vos lignes. Désactivez-le et rechargez l'interface, et ceci pourra s'en charger.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE = "Reprendre depuis pChat",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP = "Copie les paramètres et la discussion enregistrée de pChat. Cela ne marche que tant que pChat est activé, alors appuyez avant de le désactiver. Rien ne change dans pChat.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE = "pChat n'est pas lancé, ses paramètres ne peuvent donc pas être lus. Activez-le dans la liste des addons du jeu, connectez-vous et appuyez de nouveau sur le bouton.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT = "Désactivez maintenant pChat dans la liste des addons du jeu et reconnectez-vous.",
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE = "Repris : <<1>> nouvelles lignes de discussion de tous vos comptes, le format et la couleur de l'heure, et le nombre d'heures qui reviennent à la connexion.\n\nGardé pour de prochaines versions, pour ne le faire qu'une fois : couleurs, format des noms, sigles de guilde, alertes sur votre nom, son des messages privés, liens web, canal par onglet, fondu, filtre des répétitions, même discussion sur tous les personnages, téléportation.\n\nNon repris : surnoms, vos raccourcis de canaux, polices, compteur de caractères, onglet des messages privés, filtres de groupe et de vente, messages enregistrés.\n\npChat lui-même est inchangé.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

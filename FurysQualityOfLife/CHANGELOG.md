@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.11
+- **Chat times and copy: a button brings over pChat's settings and saved chat**, for all your accounts at once. Press it while pChat is still on. The chat lines, the time format, its color and the hours that come back at login are used right away; colors, name format, alerts and more are kept until this addon can use them. pChat itself is not changed.
+- Size: the button, its texts and the reading of pChat's data. It runs only when you press it.
+
 ## 2026.12.31.10
 - **New, a first test: Chat times and copy** (off until you turn it on). The time in front of every chat line, 14 days of history for each account with the last 24 hours back after a login, and a right-click on a line copies the message, the whole line or the whole tab. While another chat addon writes your chat lines, it does nothing.
 - One new file: restart the game, a reload of the UI is not enough.
