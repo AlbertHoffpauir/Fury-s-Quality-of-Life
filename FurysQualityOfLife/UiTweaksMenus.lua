@@ -24,7 +24,10 @@ local keepActions = false
 -- under the screen's top.
 local ADDONS_TITLE, ADDONS_TITLE_AT = 70, 50
 -- room under the buttons, and how much longer the art is than what it must cover (its lower end fades)
-local ADDONS_FOOT, ADDONS_ART = 20, 1.15
+local ADDONS_FOOT, ADDONS_ART = 35, 1.15
+-- the dark sheet under the window: how dark, where it starts from the window's left, how wide
+local ADDONS_SHADE, ADDONS_SHADE_X, ADDONS_SHADE_WIDTH = 0.9, 42, 625
+local addonsShade
 -- most room the buttons under the list may take (a control parked far off the screen must not count)
 local ADDONS_BELOW_MAX = 120
 local tallAddons, addonsHooked = false, false
@@ -213,6 +216,20 @@ local function PlaceAddons(window, lift, grow)
     window:SetDrawTier(tallAddons and DT_HIGH or addons.tier)
 end
 
+-- The window's art is see-through and the chat now lies under it: a dark sheet keeps the chat's text
+-- from showing between the addons' names.
+local function ShadeAddons(window)
+    if not (addonsShade or tallAddons) then return end
+    if not addonsShade then
+        addonsShade = WINDOW_MANAGER:CreateControl(window:GetName() .. "FuryShade", window, CT_TEXTURE)
+        addonsShade:SetDrawLayer(DL_BACKGROUND)
+        addonsShade:SetColor(0, 0, 0, ADDONS_SHADE)
+        addonsShade:SetAnchor(TOPLEFT, GuiRoot, TOPLEFT, addons.left + ADDONS_SHADE_X, 0)
+    end
+    addonsShade:SetDimensions(ADDONS_SHADE_WIDTH, GuiRoot:GetHeight())
+    addonsShade:SetHidden(not tallAddons)
+end
+
 -- The title goes near the screen's top and the list grows until the buttons under it reach the
 -- screen's bottom; the art stretches behind all of it.
 local function FitAddons(manager)
@@ -224,6 +241,7 @@ local function FitAddons(manager)
     local listEnd = GuiRoot:GetHeight() - ADDONS_FOOT - addons.below
     local grow = tallAddons and zo_max(0, listEnd - (addons.listTop - lift) - addons.listHeight) or 0
     PlaceAddons(window, lift, grow)
+    ShadeAddons(window)
     local art = window:GetNamedChild("BGLeft")
     local artHeight = tallAddons and (GuiRoot:GetHeight() - addons.top + lift) * ADDONS_ART or addons.art
     art:SetHeight(artHeight)
