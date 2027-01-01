@@ -105,7 +105,8 @@ local function ShortSpace(label, manager, slotType)
 end
 
 local function OnFreeSlots(manager, inventoryType)
-    local inventory = short and manager.inventories[inventoryType]
+    local inventories = short and manager.inventories
+    local inventory = inventories and inventories[inventoryType]
     if not inventory then return end
     ShortSpace(inventory.freeSlotsLabel, manager, SlotType(inventory, "freeSlotType"))
     ShortSpace(inventory.altFreeSlotsLabel, manager, SlotType(inventory, "altFreeSlotType"))
@@ -125,7 +126,7 @@ function QOL.RefreshUiShort()
         SecurePostHook(FENCE_KEYBOARD, "UpdateHagglingLabel", OnHaggling)
     end
     -- the game writes its own text again, then the hook above shortens it or leaves it
-    for inventoryType, inventory in pairs(PLAYER_INVENTORY.inventories) do
+    for inventoryType, inventory in pairs(PLAYER_INVENTORY.inventories or {}) do
         if inventory.freeSlotsLabel then PLAYER_INVENTORY:UpdateFreeSlots(inventoryType) end
     end
 end
