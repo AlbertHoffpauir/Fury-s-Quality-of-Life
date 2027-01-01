@@ -503,8 +503,11 @@ seconds, 0 and 0 = never, for the main chat and ChatWindows.lua. FadeBack asks t
 The main chat can only be grabbed by a tab: the space beside the tabs lets the mouse through to the world (seen by Albert).
 So the first visible tab never drags off (ChatTabs.lua CanTakeOff), the game moves the chat with it.
 Menus (chatInMenus): the screens that tuck the chat away share MINIMIZE_CHAT_FRAGMENT; its Show is answered with OnShown alone, so
-no scene is touched. Our windows follow the main chat's Minimize, which then never comes. chatScenes (saved) = the names of
-those screens, for a few builds only: read it from Albert's file, write the list here, take it out.
+no scene is touched. Our windows follow the main chat's Minimize, which then never comes. The screens with a keyboard that
+have it (read in the game): gameMenuInGame (Esc menu, Settings), championPerks, stats, store, market, tradinghouse,
+armoryKeyboard, restyle_station_keyboard, outfitStylesBook, dyeStampConfirmationKeyboard, crownCrateKeyboard, tribute,
+Scrying, antiquityDigging, helpTutorials, helpEmotes, hud_editor_keyboard, the housing furniture + path screens, Tomes, timed
+activities, Endless Archive summary + buffs, adventure zone, trial progress, gift, seal and ESO Plus screens, screenAdjust.
 Same chat on all characters (chatSame): chatShared[server .. account] = { spot, size, rest, tabs, colors }, written at
 EVENT_PLAYER_DEACTIVATED and read once at login, before the old lines come back. Last character played wins. Per account and
 server because a tab's guild channels go by guild slot. ChatTabs.lua ChangeChatTabs keeps the windows from following the renames.

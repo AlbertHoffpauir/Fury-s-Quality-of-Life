@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.37
+- Chat times and copy: a list for testing is no longer saved.
+- Size: 3 lines less.
+
 ## 2026.12.31.36
 - UI tweaks, Shorter top in the bag: the title row (ITEMS and its tabs) is now smaller, and a search box that another addon has put on that row moves down beside the filter icons.
 - A reload of the UI is enough.

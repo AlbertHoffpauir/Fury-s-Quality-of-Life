@@ -27,10 +27,6 @@ function QOL.RefreshChatInMenus()
         fragment:OnShown()
         return true
     end)
-    S.chatScenes = {}          -- FOR A FEW BUILDS ONLY: which screens these are
-    for name, scene in pairs(SCENE_MANAGER.scenes) do
-        if scene:HasFragment(MINIMIZE_CHAT_FRAGMENT) then table.insert(S.chatScenes, name) end
-    end
 end
 
 -- How pChat faded its lines and how dark it made the background. Taken out of `later`, so it happens once.
@@ -398,5 +394,6 @@ end
 
 function Look.Init()
     S = QOL.SV()
+    S.chatScenes = nil               -- a list an older build saved
     Look.TakeOver()
 end
