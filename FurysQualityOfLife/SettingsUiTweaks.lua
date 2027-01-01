@@ -72,3 +72,11 @@ function B.UiDark()
         OtherAddons(),
     })
 end
+
+function B.UiShort()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_SHORT), On("uiShortFooter"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_UI_SHORT_ABOUT)),
+        Tick("uiShortFooter", Text(SI_FURYSQUALITYOFLIFE_UI_SHORT), Text(SI_FURYSQUALITYOFLIFE_UI_SHORT_TIP), QOL.RefreshUiShort),
+        OtherAddons(),
+    })
+end

@@ -1,6 +1,7 @@
 -- Fury's Quality of Life - small look tweaks. The compass at the top gets a red frame and a soft
 -- red glow while you are in combat. Tooltips, pop-up boxes and the frame rate meter get a near-black
--- back, so that what lies under them does not show through. With a switch off, each has the game's own look.
+-- back, so that what lies under them does not show through. The space line under the bag and the
+-- fence's haggling bonus become short numbers. With a switch off, each has the game's own look.
 
 local QOL = FurysQualityOfLife
 
@@ -18,6 +19,10 @@ local FRAME_INSET, METER_INSET = 12, 10
 local BACK_ALPHA = 0.9
 local backs = {}
 local dark, dialogsHooked = false, false
+local BAG_ICON, BANK_ICON = "EsoUI/Art/Tooltips/icon_bag.dds", "EsoUI/Art/Tooltips/icon_bank.dds"
+local SPACE_ICONS = { [INVENTORY_BANK] = BANK_ICON, [INVENTORY_GUILD_BANK] = BANK_ICON, [INVENTORY_HOUSE_BANK] = BANK_ICON }
+local SPACE_ICON = 24
+local short, shortHooked = false, false
 
 local function ColorCompass(inCombat)
     local color = inCombat and RED or PLAIN
@@ -84,8 +89,50 @@ function QOL.RefreshUiDark()
     SecurePostHook("ZO_Dialogs_ShowDialog", OnDialog)
 end
 
+-- Short numbers under the bag and the banks: "(bag) 150 / 210" for the space line, "+10%" for the fence's
+-- haggling bonus. The game fills both texts itself, so they are replaced right after it did.
+local function SlotType(inventory, key)
+    local kind = inventory[key]
+    if type(kind) == "function" then return kind() end
+    return kind
+end
+
+local function ShortSpace(label, manager, slotType)
+    if not (label and slotType) then return end
+    local used, all = manager:GetNumSlots(slotType)
+    local text = string.format("%s %d / %d", zo_iconFormat(SPACE_ICONS[slotType] or BAG_ICON, SPACE_ICON, SPACE_ICON), used, all)
+    label:SetText(used < all and text or ZO_ERROR_COLOR:Colorize(text))
+end
+
+local function OnFreeSlots(manager, inventoryType)
+    local inventory = short and manager.inventories[inventoryType]
+    if not inventory then return end
+    ShortSpace(inventory.freeSlotsLabel, manager, SlotType(inventory, "freeSlotType"))
+    ShortSpace(inventory.altFreeSlotsLabel, manager, SlotType(inventory, "altFreeSlotType"))
+end
+
+local function OnHaggling(_, skillLevel)
+    local label = GetControl("ZO_PlayerInventoryInfoBar", "AltMoney")
+    if short and label and skillLevel > 0 then label:SetText(string.format("+%d%%", skillLevel)) end
+end
+
+function QOL.RefreshUiShort()
+    short = QOL.SV().uiShortFooter == true
+    if not (short or shortHooked) then return end
+    if not shortHooked then
+        shortHooked = true
+        SecurePostHook(PLAYER_INVENTORY, "UpdateFreeSlots", OnFreeSlots)
+        SecurePostHook(FENCE_KEYBOARD, "UpdateHagglingLabel", OnHaggling)
+    end
+    -- the game writes its own text again, then the hook above shortens it or leaves it
+    for inventoryType, inventory in pairs(PLAYER_INVENTORY.inventories) do
+        if inventory.freeSlotsLabel then PLAYER_INVENTORY:UpdateFreeSlots(inventoryType) end
+    end
+end
+
 function QOL.InitUiHud()
     local sv = QOL.SV()
     if sv.uiCompassRed then QOL.RefreshUiCompass() end
     if sv.uiDarkBacks then QOL.RefreshUiDark() end
+    if sv.uiShortFooter then QOL.RefreshUiShort() end
 end

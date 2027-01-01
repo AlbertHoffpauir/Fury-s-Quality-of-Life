@@ -603,6 +603,7 @@ Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting
 - **Barra de teclas más pequeña:** La barra de teclas en la parte inferior de la pantalla tiene más o menos la mitad de altura y su texto es más pequeño. Listas más altas usa el espacio que esto libera.
 - **Brújula roja en combate:** El marco de la brújula es rojo mientras estás en combate.
 - **Fondos oscuros:** Las descripciones emergentes, los cuadros de diálogo y el medidor de fotogramas y latencia tienen un fondo oscuro.
+- **Números cortos bajo la bolsa:** Espacio de la bolsa y del banco como icono con números, la bonificación de regateo del perista como porcentaje.
 - Cada uno tiene su propio interruptor; desactivarlo devuelve los tamaños y tiempos del juego. Si otro addon cambia las mismas ventanas, desactívalo allí o aquí para que no choquen.
 
 ## Invitación automática

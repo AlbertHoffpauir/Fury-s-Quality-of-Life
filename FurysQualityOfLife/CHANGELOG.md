@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.47
+- UI tweaks: new switch "Short numbers under the bag". The space line under the bag and the banks shows as an icon with two numbers, like 150 / 210, red when full. At a fence the haggling bonus shows as a plain percent, like +10%. Off at first. A reload of the UI is enough.
+
 ## 2026.12.31.46
 - UI tweaks, Compass turns red in combat: the compass also gets a soft red glow around it during a fight, the same glow as the outline of the role boxes. Needs LibFury 2026.12.31.07 or newer. A reload of the UI is enough.
 
