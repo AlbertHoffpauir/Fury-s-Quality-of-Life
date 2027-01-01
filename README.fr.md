@@ -604,6 +604,7 @@ Ouvrez-la avec `/fcraftorder`, le bouton de son encadré de réglages ou une tou
 - **Boussole rouge en combat :** Le cadre de la boussole est rouge tant que vous êtes en combat.
 - **Fonds sombres :** Les infobulles, les fenêtres de dialogue, l'indicateur d'images par seconde et de latence et les fenêtres de liste ont un fond sombre.
 - **Chiffres courts sous le sac ** Place du sac et de la banque en icône avec des nombres, bonus de marchandage du receleur en pourcentage.
+- **La fenêtre de butin s'adapte au butin ** La fenêtre de butin a la hauteur de son butin, et chaque ligne affiche sa valeur de vente.
 - **Pas de rotation de caméra dans les menus ** La caméra reste où elle est quand vous ouvrez le sac, les compétences ou le journal.
 - **Les menus n'interrompent pas ce que vous faites ** Ouvrir un menu n'arrête plus la pêche, la récolte ni une arme de siège.
 - **Liste des extensions plus haute ** La liste des extensions du menu Échap commence près du haut de l'écran et affiche plus d'extensions.

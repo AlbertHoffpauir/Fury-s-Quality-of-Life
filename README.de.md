@@ -604,6 +604,7 @@ Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord lie
 - **Kompass im Kampf rot:** Der Rahmen des Kompasses ist rot, solange du im Kampf bist.
 - **Dunkle Hintergründe:** Tooltips, Dialogfenster, die Anzeige für Bildrate und Latenz und die Listenfenster bekommen einen dunklen Hintergrund.
 - **Kurze Zahlen unter der Tasche:** Platz in Tasche und Bank als Symbol mit Zahlen, der Feilschbonus beim Hehler als Prozentzahl.
+- **Beutefenster passt zur Beute:** Das Beutefenster ist so hoch wie seine Beute, und jede Zeile zeigt ihren Verkaufswert.
 - **Keine Kameradrehung in Menüs:** Die Kamera bleibt, wo sie ist, wenn du die Tasche, die Fertigkeiten oder das Tagebuch öffnest.
 - **Menüs unterbrechen nicht, was du tust:** Ein Menü zu öffnen beendet Angeln, Sammeln oder eine Belagerungswaffe nicht mehr.
 - **Höhere Add-Ons-Liste:** Die Add-Ons-Liste im Esc-Menü beginnt nahe am oberen Bildschirmrand und zeigt mehr Addons.

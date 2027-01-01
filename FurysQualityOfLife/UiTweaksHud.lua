@@ -24,6 +24,13 @@ local PANEL_INSET = 0
 -- The line with the free space and the gold sits below these two backgrounds: their sheet reaches under it.
 local FOOTED = { ZO_SharedRightPanelBackground = 40, ZO_SharedRightBackground = 40 }
 local backs = {}
+-- The loot window: room above and below its list, a row's height, the game's own height and art.
+local LOOT_TOP, LOOT_FOOT, LOOT_ROW, LOOT_ROWS_MAX = 40, 50, 52, 10
+local LOOT_GAME_HEIGHT, LOOT_ART = 350, 512
+-- the game's row type for an empty line
+local LOOT_BLANK = 2
+local LOOT_NAME, LOOT_NAME_SHORT, LOOT_VALUE_X = 250, 200, -25
+local lootFit, lootHooked = false, false
 local dark, dialogsHooked = false, false
 local BAG_ICON, BANK_ICON = "EsoUI/Art/Tooltips/icon_bag.dds", "EsoUI/Art/Tooltips/icon_bank.dds"
 local SPACE_ICON = 24
@@ -150,8 +157,60 @@ function QOL.RefreshUiShort()
     end
 end
 
+-- The game's loot window (Take All) is always five rows high and fills up with empty rows. With the
+-- switch on the empty rows go, the window is as high as the loot (at most LOOT_ROWS_MAX rows) and
+-- each row shows what its items sell for.
+local function SizeLoot(window, height)
+    window.control:SetHeight(height)
+    local art = window.control:GetNamedChild("AlphaContainer"):GetNamedChild("BG")
+    art:SetHeight(LOOT_ART * height / LOOT_GAME_HEIGHT)
+end
+
+local function FitLoot(window)
+    if not lootFit then return end
+    local data = ZO_ScrollList_GetDataList(window.list)
+    for i = #data, 1, -1 do
+        if data[i].typeId == LOOT_BLANK then table.remove(data, i) end
+    end
+    local rows = zo_clamp(#data, 1, LOOT_ROWS_MAX)
+    SizeLoot(window, LOOT_TOP + rows * LOOT_ROW + LOOT_FOOT)
+    ZO_ScrollList_Commit(window.list)
+end
+
+local function ValueLabel(row)
+    if row.furyValue then return row.furyValue end
+    local label = WINDOW_MANAGER:CreateControl(row:GetName() .. "FuryValue", row, CT_LABEL)
+    label:SetFont("ZoFontGameShadow")
+    label:SetAnchor(RIGHT, row, RIGHT, LOOT_VALUE_X, 0)
+    row.furyValue = label
+    return label
+end
+
+local function ShowLootValue(_, row, data)
+    if not (lootFit or row.furyValue) then return end
+    local worth = (data.value or 0) * (data.count or 1)
+    local shown = lootFit and worth > 0 and not data.currencyType
+    local label = ValueLabel(row)
+    label:SetHidden(not shown)
+    label:SetText(shown and ZO_Currency_FormatKeyboard(CURT_MONEY, worth, ZO_CURRENCY_FORMAT_AMOUNT_ICON) or "")
+    row:GetNamedChild("Name"):SetWidth(shown and LOOT_NAME_SHORT or LOOT_NAME)
+end
+
+function QOL.RefreshUiLoot()
+    local want = QOL.SV().uiLootFit == true
+    if want == lootFit then return end
+    lootFit = want
+    if not lootHooked then
+        lootHooked = true
+        SecurePostHook(LOOT_WINDOW, "UpdateList", FitLoot)
+        SecurePostHook(LOOT_WINDOW, "SetUpLootItem", ShowLootValue)
+    end
+    if not want then SizeLoot(LOOT_WINDOW, LOOT_GAME_HEIGHT) end
+end
+
 function QOL.InitUiHud()
     local sv = QOL.SV()
+    if sv.uiLootFit then QOL.RefreshUiLoot() end
     if sv.uiCompassRed then QOL.RefreshUiCompass() end
     if sv.uiDarkBacks then QOL.RefreshUiDark() end
     if sv.uiShortFooter then QOL.RefreshUiShort() end

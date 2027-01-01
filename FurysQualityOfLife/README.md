@@ -602,6 +602,7 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 - **Compass turns red in combat:** The frame of the compass is red while you are in combat.
 - **Dark backs:** Tooltips, pop-up boxes, the frame rate and latency meter and the list windows get a dark back.
 - **Short numbers under the bag:** Bag and bank space as an icon with numbers, the fence's haggling bonus as a percent.
+- **Loot window fits the loot:** The loot window is as high as its loot, and each row shows its sell value.
 - **No camera turn in menus:** The camera stays where it is when you open the bag, the skills or the journal.
 - **Menus don't stop what you are doing:** Opening a menu no longer stops fishing, gathering or a siege weapon.
 - **Taller Add-Ons list:** The Add-Ons list in the Esc menu starts near the top of the screen and shows more addons.

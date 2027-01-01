@@ -62,6 +62,11 @@ function B.UiAddons()
         SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP, QOL.RefreshUiAddons)
 end
 
+function B.UiLoot()
+    return OneSwitch("uiLootFit", SI_FURYSQUALITYOFLIFE_UI_LOOT, SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT,
+        SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP, QOL.RefreshUiLoot)
+end
+
 function B.UiKeyBar()
     return OneSwitch("uiSmallBar", SI_FURYSQUALITYOFLIFE_UI_KEYBAR, SI_FURYSQUALITYOFLIFE_UI_KEYBAR_ABOUT,
         SI_FURYSQUALITYOFLIFE_UI_KEYBAR_TIP, QOL.RefreshUiKeyBar)

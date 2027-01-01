@@ -244,6 +244,10 @@ QOL.RefreshUiCompass), by coloring the three frame textures of ZO_CompassFrame o
 QOL.RefreshUiDark): one black texture per tooltip, pop-up box and the performance meter, in the lowest
 draw layer, hidden again when the switch goes off. A pop-up gets its back when ZO_Dialogs_ShowDialog runs. Every back is SetExcludeFromResizeToFitExtents(true): tooltips are resizeToFitDescendents, and a child anchored to them without it gives "Too many anchors processed" (Albert, Jan 1 2027; the game marks its own BG the same way). The five shared window backgrounds (PANELS) get one too; it is marked furyBack so that Taller lists' FitArt leaves it alone. uiDarkLevel (0 to 100, 90) is the sheets' alpha. Short numbers (uiShortFooter, QOL.RefreshUiShort): the free-slot labels' own SetText is wrapped (his filter addon replaces ZO_InventoryManager:UpdateFreeSlots and writes the line 50 ms later, so a hook on that function lost); a post hook on FENCE_KEYBOARD:UpdateHagglingLabel writes the percent; off = the wrap passes the text through.
 
+Loot window fits the loot (uiLootFit, QOL.RefreshUiLoot): post hooks on LOOT_WINDOW. After UpdateList the
+game's empty rows (its row type 2) leave the list, ZO_Loot gets the height of its rows (at most ten) and the
+art stretches; after SetUpLootItem a row gets an own label with value x count.
+
 ## Automation.lua
 
 Above `local QOL = FurysQualityOfLife`:

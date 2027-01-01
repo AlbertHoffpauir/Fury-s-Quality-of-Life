@@ -88,6 +88,7 @@ local KINDS = {
             { "UiActions", on = "uiKeepActions" }, { "UiKeyBar", on = "uiSmallBar" },
             { "UiOpen", on = "uiOpenQuests" }, { "UiOpen", on = "uiOpenSkills" },
             { "UiCompass", on = "uiCompassRed" }, { "UiDark", on = "uiDarkBacks" }, { "UiShort", on = "uiShortFooter" },
+            { "UiLoot", on = "uiLootFit" },
         } },
     { title = SI_FURYSQUALITYOFLIFE_KIND_HOUSE, text = SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT, columns = { "on" },
         rows = {
@@ -230,6 +231,7 @@ local INFO = {
     uiQuickMenus = { about = { SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT } },
     uiSmallBar = { about = { SI_FURYSQUALITYOFLIFE_UI_KEYBAR_ABOUT } },
     uiNoTurn = { about = { SI_FURYSQUALITYOFLIFE_UI_TURN_ABOUT } },
+    uiLootFit = { about = { SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT } },
     uiTallAddons = { about = { SI_FURYSQUALITYOFLIFE_UI_ADDONS_ABOUT } },
     uiKeepActions = { about = { SI_FURYSQUALITYOFLIFE_UI_ACTIONS_ABOUT } },
     uiDarkBacks = { about = { SI_FURYSQUALITYOFLIFE_UI_DARK_ABOUT } },
