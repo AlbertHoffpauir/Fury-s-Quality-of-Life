@@ -32,10 +32,10 @@ local LOOT_BLANK = 2
 local LOOT_NAME, LOOT_NAME_SHORT, LOOT_VALUE_X = 250, 200, -25
 local lootFit, lootHooked, lootWindow = false, false, nil
 local dark, dialogsHooked = false, false
--- crafting scenes and the game's window in each; the wait lets another addon hide it first
-local STATIONS = { provisioner = "ZO_ProvisionerTopLevel", enchanting = "ZO_EnchantingTopLevel",
-    alchemy = "ZO_AlchemyTopLevel", smithing = "ZO_SmithingTopLevel" }
-local STATION_WAIT = 100
+-- crafting scenes and the part of the game's window that is gone when another addon replaced it
+local STATIONS = { provisioner = "ZO_ProvisionerTopLevel", enchanting = "ZO_EnchantingTopLevelInventory",
+    alchemy = "ZO_AlchemyTopLevelInventory", smithing = "ZO_SmithingTopLevel" }
+local STATION_WAIT, STATION_NAME = 250, QOL.name .. "UiStation"
 local stationsWatched = false
 local BAG_ICON, BANK_ICON = "EsoUI/Art/Tooltips/icon_bag.dds", "EsoUI/Art/Tooltips/icon_bank.dds"
 local SPACE_ICON = 24
@@ -122,10 +122,19 @@ local function ShowPanelBacks(show)
     end
 end
 
+-- Looked at a few times a second while the station is open: the other addon hides the game's window
+-- a moment after the station opens, and its own button can bring the game's window back.
 local function OnStation(window, newState)
     if newState == SCENE_SHOWN then
-        zo_callLater(function() ShowPanelBacks(not window:IsHidden()) end, STATION_WAIT)
+        local shown = true
+        EVENT_MANAGER:RegisterForUpdate(STATION_NAME, STATION_WAIT, function()
+            local now = not window:IsHidden()
+            if now == shown then return end
+            shown = now
+            ShowPanelBacks(now)
+        end)
     elseif newState == SCENE_HIDDEN then
+        EVENT_MANAGER:UnregisterForUpdate(STATION_NAME)
         ShowPanelBacks(true)
     end
 end

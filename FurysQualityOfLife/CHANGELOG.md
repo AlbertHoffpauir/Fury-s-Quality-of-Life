@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.59
+- UI tweaks: the hidden background behind another addon's own station window now also works at the enchanting table, and follows that addon's button that switches back to the game's window.
+
 ## 2026.12.31.58
 - Fixed a Lua error when the Add-Ons window opened with "Taller Add-Ons list" on.
 

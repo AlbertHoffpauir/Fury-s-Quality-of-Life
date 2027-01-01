@@ -246,7 +246,7 @@ draw layer, hidden again when the switch goes off. A pop-up gets its back when Z
 
 Dark backs or Taller lists at a station another addon replaced: UiTweaksHud.lua QOL.WatchStations hides every part of
 the shared panel backgrounds (game art + our sheet) while the
-scene's game window (STATIONS) is hidden 100 ms after SCENE_SHOWN. Taller Add-Ons list reads the window, its list and
+scene's marker control (STATIONS) is hidden, looked at every 250 ms while the station scene shows. Taller Add-Ons list reads the window, its list and
 the room its buttons need at the first OnShow (ReadAddons), then lifts the title to 50 and grows the list to the
 screen's bottom; draw tier HIGH so the chat is under it.
 
