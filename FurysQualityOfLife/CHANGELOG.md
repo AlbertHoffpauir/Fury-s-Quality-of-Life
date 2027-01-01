@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.01
+- Copy chat: Find marks the word you searched for. It marked a spot further along when lines before it held accented letters or other special signs.
+
 ## 2026.12.31.62
 - UI tweaks, "Taller Add-Ons list": the dark sheet under the window is as wide as the window.
 

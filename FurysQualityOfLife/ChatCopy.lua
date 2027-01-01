@@ -155,13 +155,14 @@ local function NameAndWords(line)
     return zo_strlower((from or "") .. " " .. (writer or "") .. " " .. words), words
 end
 
--- Where the searched words stand in a shown line: in what was written, else in the name.
+-- Where the searched words stand in a shown line: in what was written, else in the name. Counted in
+-- letters, as the text box counts them: a letter can take more than one byte.
 local function FindIn(text, line)
     local low, search = zo_strlower(text), ui.find:GetSearch()
     local _, words = NameAndWords(line)
     local first = string.find(low, search, zo_max(#text - #words + 1, 1), true) or string.find(low, search, 1, true)
-    if first then return first, #search end
-    return 1, #text
+    if first then return ZoUTF8StringLength(string.sub(low, 1, first - 1)), ZoUTF8StringLength(search) end
+    return 0, ZoUTF8StringLength(text)
 end
 
 -- Drawing the text. mark = the line (its place in picked) to jump to.
@@ -171,16 +172,16 @@ local function DrawText(mark)
         local text = PlainLine(picked[i])
         if i == mark then from = size end
         lines[#lines + 1] = text
-        size = size + #text + 1
+        size = size + ZoUTF8StringLength(text) + 1
     end
     ui.box:SetText(#lines > 0 and table.concat(lines, "\n") or Text(SI_FURYSQUALITYOFLIFE_COPYCHAT_EMPTY))
     ui.page:SetText(zo_strformat(SI_FURYSQUALITYOFLIFE_COPYCHAT_PAGE, page, zo_max(#pages, 1)))
     ui.older:SetEnabled(page < #pages)
     ui.newer:SetEnabled(page > 1)
     if not from then return end
-    local first, length = FindIn(lines[mark - part[1] + 1], picked[mark])
-    ui.box:SetCursorPosition(from + first - 1)
-    ui.box:SetSelection(from + first - 1, from + first - 1 + length)
+    local before, length = FindIn(lines[mark - part[1] + 1], picked[mark])
+    ui.box:SetCursorPosition(from + before)
+    ui.box:SetSelection(from + before, from + before + length)
 end
 
 -- The search
