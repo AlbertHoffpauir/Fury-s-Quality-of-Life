@@ -161,6 +161,7 @@ local function FindIn(text, line)
     local low, search = zo_strlower(text), ui.find:GetSearch()
     local _, words = NameAndWords(line)
     local first = string.find(low, search, zo_max(#text - #words + 1, 1), true) or string.find(low, search, 1, true)
+    -- check-ok text-cut-by-bytes: a found word begins at a whole letter, so the cut before it is clean
     if first then return ZoUTF8StringLength(string.sub(low, 1, first - 1)), ZoUTF8StringLength(search) end
     return 0, ZoUTF8StringLength(text)
 end
