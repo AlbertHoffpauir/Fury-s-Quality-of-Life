@@ -23,7 +23,7 @@ local PANELS = { "ZO_SharedRightPanelBackground", "ZO_SharedRightBackground", "Z
 local PANEL_INSET = 0
 -- The line with the free space and the gold sits below these two backgrounds: their sheet reaches under it.
 local FOOTED = { ZO_SharedRightPanelBackground = 40, ZO_SharedRightBackground = 40 }
--- the game's art has a soft left edge that showed as a lighter band beside the back (39 wide on Albert's pictures)
+-- the game's art has a soft left edge, 39 wide, that is lighter than the back: the back covers it too
 local SIDED = { ZO_SharedRightPanelBackground = 40 }
 local backs = {}
 -- The loot window: room above and below its list, a row's height, the game's own height and art.

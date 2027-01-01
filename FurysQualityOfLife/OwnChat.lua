@@ -343,6 +343,7 @@ local function EachBack(from, hours, tabs, Add, key, Done)
     QOL.DropChatFill(key)
     fills[#fills + 1] = { key = key, picked = picked, at = #picked, Add = Add, Done = Done }
     EVENT_MANAGER:UnregisterForUpdate(NAME .. "Fill")
+    -- check-ok timer-every-frame: runs only while old lines wait, 4 ms a frame, and ends itself after the last
     EVENT_MANAGER:RegisterForUpdate(NAME .. "Fill", 0, function() FillSome() end)
 end
 
