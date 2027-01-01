@@ -24,9 +24,9 @@ local PANEL_INSET = 0
 local backs = {}
 local dark, dialogsHooked = false, false
 local BAG_ICON, BANK_ICON = "EsoUI/Art/Tooltips/icon_bag.dds", "EsoUI/Art/Tooltips/icon_bank.dds"
-local SPACE_ICONS = { [INVENTORY_BANK] = BANK_ICON, [INVENTORY_GUILD_BANK] = BANK_ICON, [INVENTORY_HOUSE_BANK] = BANK_ICON }
 local SPACE_ICON = 24
 local short, shortHooked = false, false
+local wrapped = {}
 
 local function ColorCompass(inCombat)
     local color = inCombat and RED or PLAIN
@@ -106,26 +106,23 @@ function QOL.RefreshUiDark()
 end
 
 -- Short numbers under the bag and the banks: "(bag) 150 / 210" for the space line, "+10%" for the fence's
--- haggling bonus. The game fills both texts itself, so they are replaced right after it did.
-local function SlotType(inventory, key)
-    local kind = inventory[key]
-    if type(kind) == "function" then return kind() end
-    return kind
+-- haggling bonus. Another addon may write the space line later than the game does, so the line's own
+-- SetText is wrapped: whoever writes it, the words in front of the numbers become the icon.
+local function ShortSpace(label, text)
+    local used, all, rest = string.match(text or "", "(%d+)%s*/%s*(%d+)(.*)$")
+    if not used then return text end
+    local icon = string.find(label:GetName(), "Bank", 1, true) and BANK_ICON or BAG_ICON
+    local color = string.match(text, "^|c%x%x%x%x%x%x") or ""
+    return string.format("%s%s %s / %s%s", color, zo_iconFormat(icon, SPACE_ICON, SPACE_ICON), used, all, rest)
 end
 
-local function ShortSpace(label, manager, slotType)
-    if not (label and slotType) then return end
-    local used, all = manager:GetNumSlots(slotType)
-    local text = string.format("%s %d / %d", zo_iconFormat(SPACE_ICONS[slotType] or BAG_ICON, SPACE_ICON, SPACE_ICON), used, all)
-    label:SetText(used < all and text or ZO_ERROR_COLOR:Colorize(text))
-end
-
-local function OnFreeSlots(manager, inventoryType)
-    local inventories = short and manager.inventories
-    local inventory = inventories and inventories[inventoryType]
-    if not inventory then return end
-    ShortSpace(inventory.freeSlotsLabel, manager, SlotType(inventory, "freeSlotType"))
-    ShortSpace(inventory.altFreeSlotsLabel, manager, SlotType(inventory, "altFreeSlotType"))
+local function WrapSpace(label)
+    if not label or wrapped[label] then return end
+    wrapped[label] = true
+    local SetText = label.SetText
+    label.SetText = function(self, text)
+        SetText(self, short and ShortSpace(self, text) or text)
+    end
 end
 
 local function OnHaggling(_, skillLevel)
@@ -136,13 +133,17 @@ end
 function QOL.RefreshUiShort()
     short = QOL.SV().uiShortFooter == true
     if not (short or shortHooked) then return end
+    local inventories = PLAYER_INVENTORY.inventories or {}
     if not shortHooked then
         shortHooked = true
-        SecurePostHook(PLAYER_INVENTORY, "UpdateFreeSlots", OnFreeSlots)
+        for _, inventory in pairs(inventories) do
+            WrapSpace(inventory.freeSlotsLabel)
+            WrapSpace(inventory.altFreeSlotsLabel)
+        end
         SecurePostHook(FENCE_KEYBOARD, "UpdateHagglingLabel", OnHaggling)
     end
-    -- the game writes its own text again, then the hook above shortens it or leaves it
-    for inventoryType, inventory in pairs(PLAYER_INVENTORY.inventories or {}) do
+    -- the game writes its text again, through the wrap above
+    for inventoryType, inventory in pairs(inventories) do
         if inventory.freeSlotsLabel then PLAYER_INVENTORY:UpdateFreeSlots(inventoryType) end
     end
 end
