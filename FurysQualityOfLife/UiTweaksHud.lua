@@ -36,6 +36,7 @@ local dark, dialogsHooked = false, false
 local STATIONS = { provisioner = "ZO_ProvisionerTopLevel", enchanting = "ZO_EnchantingTopLevel",
     alchemy = "ZO_AlchemyTopLevel", smithing = "ZO_SmithingTopLevel" }
 local STATION_WAIT = 100
+local stationsWatched = false
 local BAG_ICON, BANK_ICON = "EsoUI/Art/Tooltips/icon_bag.dds", "EsoUI/Art/Tooltips/icon_bank.dds"
 local SPACE_ICON = 24
 local short, shortHooked = false, false
@@ -99,12 +100,23 @@ local function OnDialog(name)
     FramedBack(info.customControl and ZO_Eval(info.customControl) or ZO_Dialog1)
 end
 
--- A crafting station whose game window another addon hides and replaces with a smaller one: the big
--- dark sheet would stand alone behind it, so the panels' sheets hide while that station is open.
+-- A crafting station whose game window another addon hides and replaces with a smaller one: the tall
+-- window art and the dark sheet would stand alone behind it, so the panels' parts hide meanwhile.
+local function ShowPanelParts(panel, show)
+    for i = 1, panel:GetNumChildren() do
+        panel:GetChild(i):SetHidden(not show)
+    end
+    local back = backs[panel]
+    if back then back:SetHidden(not (show and dark)) end
+end
+
 local function ShowPanelBacks(show)
+    local sv = QOL.SV()
+    -- with both switches off the game's look is left alone
+    if not (show or sv.uiDarkBacks or sv.uiTallLists) then return end
     for _, name in ipairs(PANELS) do
-        local back = backs[GetControl(name)]
-        if back then back:SetHidden(not (show and dark)) end
+        local panel = GetControl(name)
+        if panel then ShowPanelParts(panel, show) end
     end
 end
 
@@ -116,7 +128,9 @@ local function OnStation(window, newState)
     end
 end
 
-local function WatchStations()
+function QOL.WatchStations()
+    if stationsWatched then return end
+    stationsWatched = true
     for sceneName, windowName in pairs(STATIONS) do
         local scene = SCENE_MANAGER:GetScene(sceneName)
         local window = GetControl(windowName)
@@ -142,7 +156,7 @@ function QOL.RefreshUiDark()
     end
     if dialogsHooked then return end
     dialogsHooked = true
-    WatchStations()
+    QOL.WatchStations()
     SecurePostHook("ZO_Dialogs_ShowDialog", OnDialog)
 end
 

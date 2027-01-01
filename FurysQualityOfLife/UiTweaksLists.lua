@@ -453,6 +453,7 @@ function QOL.RefreshUiLists()
         WatchTopBar()
         FitPanel()
         WatchScreenSize(tall)
+        if tall then QOL.WatchStations() end
     end
     SetRowHeight(sv.uiSlimRows and sv.uiRowHeight or GAME_ROW)
     if sv.uiIconStill then KeepIconsStill() end

@@ -244,7 +244,8 @@ QOL.RefreshUiCompass), by coloring the three frame textures of ZO_CompassFrame o
 QOL.RefreshUiDark): one black texture per tooltip, pop-up box and the performance meter, in the lowest
 draw layer, hidden again when the switch goes off. A pop-up gets its back when ZO_Dialogs_ShowDialog runs. Every back is SetExcludeFromResizeToFitExtents(true): tooltips are resizeToFitDescendents, and a child anchored to them without it gives "Too many anchors processed" (Albert, Jan 1 2027; the game marks its own BG the same way). The five shared window backgrounds (PANELS) get one too; it is marked furyBack so that Taller lists' FitArt leaves it alone. uiDarkLevel (0 to 100, 90) is the sheets' alpha. Short numbers (uiShortFooter, QOL.RefreshUiShort): the free-slot labels' own SetText is wrapped (his filter addon replaces ZO_InventoryManager:UpdateFreeSlots and writes the line 50 ms later, so a hook on that function lost); a post hook on FENCE_KEYBOARD:UpdateHagglingLabel writes the percent; off = the wrap passes the text through.
 
-Dark backs at a station another addon replaced: UiTweaksHud.lua WatchStations hides the panels' sheets while the
+Dark backs or Taller lists at a station another addon replaced: UiTweaksHud.lua QOL.WatchStations hides every part of
+the shared panel backgrounds (game art + our sheet) while the
 scene's game window (STATIONS) is hidden 100 ms after SCENE_SHOWN. Taller Add-Ons list reads the window, its list and
 the room its buttons need at the first OnShow (ReadAddons), then lifts the title to 50 and grows the list to the
 screen's bottom; draw tier HIGH so the chat is under it.

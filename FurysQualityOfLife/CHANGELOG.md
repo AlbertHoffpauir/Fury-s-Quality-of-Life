@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.57
+- UI tweaks: at a crafting station where another addon shows its own smaller window, the game's tall window background is hidden too, with Taller lists or Dark backs on.
+
 ## 2026.12.31.56
 - UI tweaks, "Taller Add-Ons list": the window now uses the whole height of the screen, with its buttons at the bottom, lies on top of the chat, and its background reaches behind the buttons.
 - UI tweaks, "Dark backs": at a crafting station where another addon shows its own smaller window, the big dark background no longer stands behind it.
