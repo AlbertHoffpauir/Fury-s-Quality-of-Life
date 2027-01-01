@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.22
+- For now a few notes are saved when you drag a chat tab, to find the cause if the main chat still moves along.
+- A reload of the UI is enough.
+- Size: 60 short lines in the saved file at most, new at each login. They go again in a later build.
+
 ## 2026.12.31.21
 - Fixed: dragging a tab off the main chat moved the whole chat instead. The chat now stays where it is, and the tab comes off.
 - The notes about the chat's background at login are gone again, also from the saved file.
