@@ -109,11 +109,18 @@ local function StepScreen()
     } }
 end
 
+-- The names of the main window's kinds of help, in the order they stand there.
+local function Kinds()
+    local names = {}
+    for i, kind in ipairs(QOL.kinds) do names[i] = kind.title end
+    return string.format(GetString(SI_FURYSQUALITYOFLIFE_SH7_3_3), table.concat(names, ", "))
+end
+
 local function StepDone(steps)
     return { title = SI_LIBFURY_W_YOURE_SET, idea = SI_LIBFURY_SH_GOOD_WORK, controls = {
         Guide.Recap(steps),
         Guide.Know(SI_FURYSQUALITYOFLIFE_SH7_2),
-        Guide.Remember(SI_FURYSQUALITYOFLIFE_SH7_3_1, SI_FURYSQUALITYOFLIFE_SH7_3_2, SI_FURYSQUALITYOFLIFE_SH7_3_3),
+        Guide.Remember(SI_FURYSQUALITYOFLIFE_SH7_3_1, SI_FURYSQUALITYOFLIFE_SH7_3_2, Kinds),
         Button(SI_LIBFURY_W_OPEN_SETTINGS, SI_FURYSQUALITYOFLIFE_SH7_4, SI_FURYSQUALITYOFLIFE_OPENS_THE_SAME_SETTINGS_IN_THE,
             function()
                 walk:Hide()

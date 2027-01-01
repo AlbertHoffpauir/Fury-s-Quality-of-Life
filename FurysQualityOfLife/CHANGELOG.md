@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.11
+- Start here, last step: it names the eight kinds of help of the main window, and says each feature has its own row there. It still named six older groups.
+- Size: a few lines.
+
 ## 2027.01.01.10
 - Chat times and copy: the button that brings over the settings of your chat addon shows only while a chat addon is on that it can read. What it does is the same.
 - Clearer words in the notice that another addon changes the same windows as your UI tweaks.

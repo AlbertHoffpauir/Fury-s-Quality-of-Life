@@ -2122,7 +2122,7 @@ SI_FURYSQUALITYOFLIFE_SH6_6	Start here guide, plain line, or the small line unde
 SI_FURYSQUALITYOFLIFE_SH7_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSQUALITYOFLIFE_SH7_3_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSQUALITYOFLIFE_SH7_3_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
-SI_FURYSQUALITYOFLIFE_SH7_3_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSQUALITYOFLIFE_SH7_3_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences | %s = the names of the main window's kinds of help, joined with commas
 SI_FURYSQUALITYOFLIFE_SH7_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSQUALITYOFLIFE_KIND_DO	menu line and page title in the settings window, group heading on the LAM page | ~28 chars | kind of help: chores
 SI_FURYSQUALITYOFLIFE_KIND_DO_TEXT	line under that title and its hover tip | one or two lines | kind of help: chores
