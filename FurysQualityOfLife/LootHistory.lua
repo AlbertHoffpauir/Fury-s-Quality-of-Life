@@ -123,30 +123,8 @@ local function AskClear()
     end)
 end
 
-local function Make()
-    if win then return end
-    local T = QOL.Theme
-    win = {}
-    local top = WINDOW_MANAGER:CreateTopLevelWindow(NAME)
-    win.top = top
-    top:SetClampedToScreen(true)
-    top:SetMouseEnabled(true)
-    top:SetDrawTier(DT_LOW)            -- behind menus and pop-ups, like the chat
-    top:SetDrawLayer(DL_BACKGROUND)
-    top:SetHidden(true)
-    top:SetDimensionConstraints(160, 80, 1200, 1000)
-    top:SetHandler("OnResizeStop", function()
-        Save()
-        SyncScroll()
-    end)
-    top:SetHandler("OnMoveStop", Save)
-    top:SetHandler("OnMouseWheel", OnWheel)
-
-    -- The chat's own soft-edged background, in Fury Night navy.
-    local bg = WINDOW_MANAGER:CreateControl(NAME .. "Bg", top, CT_BACKDROP)
-    bg:SetAnchorFill(top)
-    win.bg = bg
-
+-- The title, Clear and the line under them.
+local function AddTitle(T, top)
     -- Title: drag it to move the window.
     local title = WINDOW_MANAGER:CreateControl(NAME .. "Title", top, CT_LABEL)
     title:SetFont(QOL.Theme.Font(LibFury.FONT_14))
@@ -188,7 +166,10 @@ local function Make()
     line:SetAnchor(TOPLEFT, top, TOPLEFT, 10, 24)
     line:SetAnchor(TOPRIGHT, top, TOPRIGHT, -10, 24)
     line:SetGradientColors(ORIENTATION_HORIZONTAL, 0.63, 0.55, 1, 0.9, 0.29, 0.24, 0.6, 0)
+end
 
+-- The text and its scroll bar.
+local function AddText(top)
     -- The game's chat text box: links (hover for the tooltip, click to link in chat), no line fade.
     local buffer = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "Buffer", top, "ZO_KeyboardChatBuffer")
     buffer:SetLinkEnabled(true)
@@ -215,6 +196,33 @@ local function Make()
     win.scrollUp:SetHandler("OnMouseDown", function() SetScroll(bar:GetValue() - 1) end)
     win.scrollDown:SetHandler("OnMouseDown", function() SetScroll(bar:GetValue() + 1) end)
     win.scrollEnd:SetHandler("OnMouseDown", function() SetScroll(win.buffer:GetNumHistoryLines()) end)
+end
+
+local function Make()
+    if win then return end
+    local T = QOL.Theme
+    win = {}
+    local top = WINDOW_MANAGER:CreateTopLevelWindow(NAME)
+    win.top = top
+    top:SetClampedToScreen(true)
+    top:SetMouseEnabled(true)
+    top:SetDrawTier(DT_LOW)            -- behind menus and pop-ups, like the chat
+    top:SetDrawLayer(DL_BACKGROUND)
+    top:SetHidden(true)
+    top:SetDimensionConstraints(160, 80, 1200, 1000)
+    top:SetHandler("OnResizeStop", function()
+        Save()
+        SyncScroll()
+    end)
+    top:SetHandler("OnMoveStop", Save)
+    top:SetHandler("OnMouseWheel", OnWheel)
+
+    -- The chat's own soft-edged background, in Fury Night navy.
+    local bg = WINDOW_MANAGER:CreateControl(NAME .. "Bg", top, CT_BACKDROP)
+    bg:SetAnchorFill(top)
+    win.bg = bg
+    AddTitle(T, top)
+    AddText(top)
 
     fragment = ZO_HUDFadeSceneFragment:New(top)
     Place()

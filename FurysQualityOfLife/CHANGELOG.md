@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.07
+- **Restart the game once after this update** (a reload of the UI is not enough): the addon has new files, and the game only finds new files at a start.
+- Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
+
 ## 2027.01.01.06
 - UI tweaks: when PerfectPixel is on together with a UI tweak, a line in chat and on screen says so once at login. Both change the same windows.
 

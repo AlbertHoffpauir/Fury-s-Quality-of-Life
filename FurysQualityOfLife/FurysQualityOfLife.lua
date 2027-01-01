@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2027.01.01.06"
+QOL.version = "2027.01.01.07"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -527,6 +527,32 @@ local function Help()
     for _, line in ipairs(COMMANDS) do Say(line) end
 end
 
+-- The words for looking into a problem. True when the word was one of them.
+local function DebugSlash(cmd)
+    if cmd == "lightsdebug" then
+        QOL.HouseLightsDebug()
+    elseif string.sub(cmd, 1, 12) == "lightsdebug " then
+        QOL.HouseLightsDebug(string.sub(cmd, 13))   -- only furnishings whose name has these words
+    elseif cmd == "binddebug" then
+        QOL.BindDebug()
+    elseif cmd == "chargedebug" then
+        QOL.ChargeDebug()
+    elseif cmd == "fooddebug" then
+        QOL.FoodDebug()
+    elseif cmd == "sackdebug" then
+        QOL.SackDebug()
+    elseif cmd == "rundebug" then
+        QOL.RunSummaryDebug()
+    elseif cmd == "stickerdebug" then
+        QOL.StickerbookDebug()
+    elseif cmd == "fishdebug" then
+        QOL.FishDebug()
+    else
+        return false
+    end
+    return true
+end
+
 local function Slash(args)
     local cmd = zo_strlower(args or "")
     cmd = string.gsub(cmd, "^%s+", "")
@@ -561,14 +587,8 @@ local function Slash(args)
         QOL.HouseLightsOn()
     elseif cmd == "lightsoff" then
         QOL.HouseLightsOff()
-    elseif cmd == "lightsdebug" then
-        QOL.HouseLightsDebug()
-    elseif string.sub(cmd, 1, 12) == "lightsdebug " then
-        QOL.HouseLightsDebug(string.sub(cmd, 13))   -- only furnishings whose name has these words
     elseif cmd == "bind" then
         QOL.BindForCollection()
-    elseif cmd == "binddebug" then
-        QOL.BindDebug()
     elseif (cmd == "styles" or cmd == "armorycheck") and QOL.ArmoryMoved() then
         -- an older Fury's Armory Toolset still runs its own copy of Armory style
         QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_ARMORY_STYLE_HAS_MOVED_TYPE_FARMORY), cmd))
@@ -576,20 +596,12 @@ local function Slash(args)
         QOL.ShowArmoryLooks()
     elseif cmd == "armorycheck" then
         QOL.ArmoryCheck()
-    elseif cmd == "chargedebug" then
-        QOL.ChargeDebug()
     elseif cmd == "writcheck" then
         QOL.WritCheck()
-    elseif cmd == "fooddebug" then
-        QOL.FoodDebug()
-    elseif cmd == "sackdebug" then
-        QOL.SackDebug()
     elseif cmd == "craftorder" then
         QOL.ToggleCraftOrder()
     elseif cmd == "lastrun" then
         QOL.ToggleRunSummary()
-    elseif cmd == "rundebug" then
-        QOL.RunSummaryDebug()
     elseif cmd == "leads" then
         QOL.ToggleLeads()
     elseif cmd == "autoinvite" then
@@ -598,12 +610,10 @@ local function Slash(args)
         QOL.ToggleSurveys()
     elseif cmd == "pledges" then
         QOL.PledgesChat()
-    elseif cmd == "stickerdebug" then
-        QOL.StickerbookDebug()
     elseif cmd == "gearcheck" then
         QOL.GearCheckNow()
-    elseif cmd == "fishdebug" then
-        QOL.FishDebug()
+    elseif DebugSlash(cmd) then
+        -- a word for looking into a problem
     elseif QOL.Theme.SlashWord(cmd) then
         -- The same words after every Fury command (LibFury): config
     else

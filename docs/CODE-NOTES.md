@@ -41,6 +41,8 @@ The quickslot gets the same fill (it brightens as its cooldown ends) and its cou
 the same size and corner as the ultimate cost.
 ```
 
+## ActionBarsPaint.lua
+
 Above `local function Seen(slot)`:
 
 ```text
@@ -67,6 +69,8 @@ with SetAlpha was undone by it. The bar you are not on is always dimmed and grey
 unusable is darkened the way the game's own bar shows it; both together darker still.
 Timers and points stay bright: they are separate labels.
 ```
+
+## ActionBarsRefresh.lua
 
 Above `local special = current ~= HOTBAR_CATEGORY_PRIMARY and current ~= HOTBAR_CATEGORY_BACKUP`:
 
@@ -221,6 +225,15 @@ Destroy event writs, moved out of Automation.lua: which items count, the destroy
 with the list that the key bar entry and the key show first (QOL.AskDestroyEventWrits). The key bar
 entries themselves are in Automation.lua.
 
+Above `local EVENT_WRIT_IDS = {`:
+
+```text
+Destroy event writs: one press destroys every holiday charity writ
+in your bag (Deep Winter, Imperial, New Life, Witches Festival). Known by item id (the ids as
+WritWorthy lists them, credited on the ESOUI page only); a master writ whose English name says
+"Charity Writ" counts too, for new ones. Locked items are left alone. Bag only, never the bank.
+```
+
 ## UiTweaksMenus.lua
 
 UI tweaks on the game's menus: quick menus (fade times of every scene's fragments), the smaller key
@@ -326,34 +339,6 @@ the switch is turned off, at every load (fixing one left on by any addon) and at
 can't stay stuck on. With the switch on, the game setting is ours: on only while hidden.
 ```
 
-Above `local RUN_NAME = EVENT_NAME .. "Run"`:
-
-```text
-Open all and Fillet all: one item at a time, waiting until the game has handled each one.
-Addons can only use items outside combat. Stops in combat, at the free bag slots you pick, or
-when the button is pressed again. An item that doesn't open is skipped (named in
-the last line) instead of stopping the run, and a runebox whose collectible you already own is
-left alone, like the game's tooltip "Already in your collection".
-```
-
-Above `local BONUS_NAME = EVENT_NAME .. "AutoBonus"`:
-
-```text
-Bonus containers: one of the ticked containers landing in the bag is opened a
-second later, once you are out of combat and not talking to anyone or using a station, and only
-while the bag has more free slots than "Stop when free bag slots drop to". Registered only while
-the switch is on.
-```
-
-Above `local EVENT_WRIT_IDS = {`:
-
-```text
-Destroy event writs: one press destroys every holiday charity writ
-in your bag (Deep Winter, Imperial, New Life, Witches Festival). Known by item id (the ids as
-WritWorthy lists them, credited on the ESOUI page only); a master writ whose English name says
-"Charity Writ" counts too, for new ones. Locked items are left alone. Bag only, never the bank.
-```
-
 Above `local SKIP_NAME = EVENT_NAME .. "SkipDialog"`:
 
 ```text
@@ -371,6 +356,27 @@ A fence (the assistant too) has ONE store option, "Store (Fence)", that opens th
 fence window with Sell and Launder tabs (option type 600 = shop, caption "Fence", seen in game).
 A store whose text or the person's caption names a fence (word per game language), or that sits
 next to a Launder option, is a fence: the Merchant switch stays out, Fence opens it on Sell, Launder opens it on the Launder tab (or picks a separate Launder option where there is one).
+```
+
+## AutomationRuns.lua
+
+Above `local RUN_NAME = EVENT_NAME .. "Run"`:
+
+```text
+Open all and Fillet all: one item at a time, waiting until the game has handled each one.
+Addons can only use items outside combat. Stops in combat, at the free bag slots you pick, or
+when the button is pressed again. An item that doesn't open is skipped (named in
+the last line) instead of stopping the run, and a runebox whose collectible you already own is
+left alone, like the game's tooltip "Already in your collection".
+```
+
+Above `local BONUS_NAME = EVENT_NAME .. "AutoBonus"`:
+
+```text
+Bonus containers: one of the ticked containers landing in the bag is opened a
+second later, once you are out of combat and not talking to anyone or using a station, and only
+while the bag has more free slots than "Stop when free bag slots drop to". Registered only while
+the switch is on.
 ```
 
 ## Bind.lua
@@ -680,6 +686,9 @@ The Command Center counts it every few seconds. Without it installed, nothing he
 
 ## CraftOrder.lua
 
+Three files: CraftOrder.lua reads an order and shares the crafted pieces out, CraftOrderMail.lua mails them,
+CraftOrderWindow.lua is the window with its two tabs.
+
 Above `local QOL = FurysQualityOfLife`:
 
 ```text
@@ -876,7 +885,8 @@ Features so far:
   WhoPulled.lua  who pulled, in your own chat window
   RunSummary.lua  score card at the end of a dungeon, trial or other instance
   GroupShare.lua  sends your damage and healing to your group (LibGroupCombatStats), when its switch is on
-  ActionBars.lua our own two-row action bar: both bars, both ultimates, timers
+  ActionBars.lua our own two-row action bar: both bars, both ultimates, timers (the slots and the window;
+                 ActionBarsPaint.lua what each slot shows, ActionBarsRefresh.lua the redraw and on / off)
   Crux.lua       the crux count on skills that use crux
   Stacks.lua     stack tracker: crux, Bound Armaments, Molten Whip, Grim Focus, Flame Skull, Fetcher Infection
   Armory.lua     your look saved and put back with each armory build
@@ -889,14 +899,16 @@ Features so far:
   Pets.lua       put your pet and companion away in trials and other group content
   Reminders.lua  research and riding reminders for this character
   Automation.lua fewer pop-ups (mail, leave group, large group, travel to leader, wayshrine, locked items),
-                 friend chat lines, looting while sneaking, close books, Open all and Fillet all
+                 friend chat lines, looting while sneaking, close books
+  AutomationRuns.lua  Open all and Fillet all, bonus containers and fish as they land, the buttons under the bag
   Stickerbook.lua  Stickerbook queue: tick the dungeons with missing set pieces, quests or pledges
   CloudrestSwap.lua  Cloudrest bar swap: one swap during Voltaic Overload, then locked
   ChatWindows.lua  up to three extra windows, each a copy of one chat tab, with history
   HudPiece.lua   one movable piece on the game screen, shared by the next three
   GroupFrames.lua  group frames (tanks, healers, damage; trials in two columns) and group companions
   ResourceBars.lua your health, magicka and stamina with numbers and percent, name, CP and progress
-  SidePanel.lua  side panel: assistant (by kind), companion, role, normal/veteran
+  SidePanel.lua  side panel: assistant (by kind), companion, role, normal/veteran (SidePanelButtons.lua the
+                 other buttons, SidePanelLayout.lua the panel itself and on / off)
 Ideas from Kyzderp's Derps by Kyzeragon (credited on the ESOUI page only):
   QuestTracker.lua  hide the quest tracker in trials
   Rapport.lua    a chat line when your companion's rapport changes
@@ -1561,6 +1573,8 @@ picking the kind that is out sends it away. An assistant the game added after th
 were made still shows, under its own name.
 ```
 
+## SidePanelLayout.lua
+
 Above `local TOOLS_FALLBACK_ICON = "EsoUI/Art/Inventory/inventory_tabIcon_tool_up.dds"`:
 
 ```text
@@ -1723,4 +1737,3 @@ whoever's report arrived first (about every two seconds), so it is close, not a 
 The addon checker moved to its own repository, Fury's Addon Test Bench. This folder ships with a manifest,
 its SavedVariables line and Data/Results.lua only, so the game still loads what the checker saved and the
 new addon can take it over. No code. Don't add any.
-
