@@ -49,7 +49,9 @@ local topBar, barWatched = false, false
 local roomBelow = ROOM_BELOW
 local gamePlace, gameArt = {}, {}
 local MENU_ROW, SMALL_MENU_ROW, MENU_X = ZO_SCENE_MENU_HEIGHT, 32, -40
-local SEARCH_X, SEARCH_Y = 20, 40
+-- The bag starts this far above the window art, and the title row sits right above that art.
+local BAG_ABOVE_ART = 20
+local SEARCH_X, SEARCH_Y = 20, BAG_ABOVE_ART - SMALL_MENU_ROW / 2
 local gameSearch, searchWatched = {}, {}
 local shortTop = false
 
@@ -258,8 +260,8 @@ local function KeepIconsStill()
     end)
 end
 
--- Another addon may put the bag's search box on the title row. With the shorter top it goes beside the
--- filter icons instead, and back there each time that addon places it again.
+-- Another addon may put the bag's search box on the title row. With the shorter top it goes to that
+-- row's new place, on the left and level with the title, each time that addon places it again.
 local function PlaceSearch(search)
     local bag = search:GetParent()
     if not shortTop or (bag ~= ZO_PlayerInventory and bag ~= ZO_CraftBag) then return end
