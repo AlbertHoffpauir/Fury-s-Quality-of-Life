@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.19
+- UI tweaks, "Taller Add-Ons list": the text boxes in the Add-Ons window (search, pack name) get a thin light edge. On the dark back they were hard to see.
+
 ## 2027.01.01.18
 - Werewolf: all four names start with Werewolf, so they stand together in the list.
 - Size: no change.

@@ -28,6 +28,9 @@ local ADDONS_FOOT, ADDONS_ART = 35, 1.15
 -- the dark sheet under the window: how dark, where it starts from the window's left, how wide
 local ADDONS_SHADE, ADDONS_SHADE_X, ADDONS_SHADE_WIDTH = 0.9, 42, 957
 local addonsShade
+-- a text box on the dark sheet gets a thin light edge: how far outside the box, and its gray
+local ADDONS_EDGE_OUT, ADDONS_EDGE_GRAY = 3, 0.6
+local addonEdges, addonEdgeCount = {}, 0
 -- most room the buttons under the list may take (a control parked far off the screen must not count)
 local ADDONS_BELOW_MAX = 120
 local tallAddons, addonsHooked = false, false
@@ -224,6 +227,41 @@ local function ShadeAddons(window)
     addonsShade:SetHidden(not tallAddons)
 end
 
+-- A text box another addon put in the window is dark on dark over the sheet: the edge is ours and
+-- hangs on the window, the box itself is not touched.
+local function EdgeBox(window, box)
+    local edge = addonEdges[box]
+    if not edge then
+        addonEdgeCount = addonEdgeCount + 1
+        edge = WINDOW_MANAGER:CreateControl(window:GetName() .. "FuryEdge" .. addonEdgeCount, window, CT_BACKDROP)
+        edge:SetCenterColor(0, 0, 0, 0)
+        edge:SetEdgeColor(ADDONS_EDGE_GRAY, ADDONS_EDGE_GRAY, ADDONS_EDGE_GRAY, 1)
+        edge:SetEdgeTexture("", 1, 1, 1)
+        edge:SetAnchor(TOPLEFT, box, TOPLEFT, -ADDONS_EDGE_OUT, -ADDONS_EDGE_OUT)
+        edge:SetAnchor(BOTTOMRIGHT, box, BOTTOMRIGHT, ADDONS_EDGE_OUT, ADDONS_EDGE_OUT)
+        addonEdges[box] = edge
+    end
+    edge:SetHidden(not tallAddons or box:IsHidden())
+end
+
+local function EdgeBoxesIn(window, parent)
+    for i = 1, parent:GetNumChildren() do
+        local child = parent:GetChild(i)
+        -- the game can answer nil for a child inside its count
+        if child and child:GetType() == CT_EDITBOX then EdgeBox(window, child) end
+    end
+end
+
+-- The text boxes sit in the window or one step down, in a holder another addon made.
+local function EdgeAddons(window)
+    if not (tallAddons or addonEdgeCount > 0) then return end
+    EdgeBoxesIn(window, window)
+    for i = 1, window:GetNumChildren() do
+        local child = window:GetChild(i)
+        if child then EdgeBoxesIn(window, child) end
+    end
+end
+
 -- The title goes near the screen's top and the list grows until the buttons under it reach the
 -- screen's bottom; the art stretches behind all of it.
 local function FitAddons(manager)
@@ -236,6 +274,7 @@ local function FitAddons(manager)
     local grow = tallAddons and zo_max(0, listEnd - (addons.listTop - lift) - addons.listHeight) or 0
     PlaceAddons(window, lift, grow)
     ShadeAddons(window)
+    EdgeAddons(window)
     local art = window:GetNamedChild("BGLeft")
     local artHeight = tallAddons and (GuiRoot:GetHeight() - addons.top + lift) * ADDONS_ART or addons.art
     art:SetHeight(artHeight)
