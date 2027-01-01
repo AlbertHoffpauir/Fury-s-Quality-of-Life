@@ -233,17 +233,7 @@ function Style.Paint()
     QOL.FillChatColorChoices()
 end
 
--- For a day the colors were ours, two a channel (a name and its words), behind a switch of their own.
-local function OldColors()
-    local colors = S.chatLook and S.chatLook.colors
-    if not colors or type(select(2, next(colors))) ~= "table" then return end
-    for channel, pair in pairs(colors) do colors[channel] = pair.text end
-    if not S.chatColors then S.chatLook.colors = nil end
-    S.chatColors = nil
-end
-
 function Style.Init()
     S = QOL.SV()
-    OldColors()
     Style.TakeOver()
 end

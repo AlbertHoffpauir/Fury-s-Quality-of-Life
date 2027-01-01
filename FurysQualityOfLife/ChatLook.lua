@@ -316,6 +316,7 @@ local function NoteChat()
 end
 
 local function KeepNoting()
+    if noting then return end
     noting = true
     EVENT_MANAGER:RegisterForEvent(QOL.name .. "ChatSame", EVENT_PLAYER_DEACTIVATED, NoteChat)
 end
@@ -394,6 +395,5 @@ end
 
 function Look.Init()
     S = QOL.SV()
-    S.chatScenes = nil               -- a list an older build saved
     Look.TakeOver()
 end

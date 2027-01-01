@@ -78,7 +78,8 @@ local function NextAddress(words, from)
     if not S.chatLinks then return end
     local low = zo_strlower(words)
     local first = string.find(low, "https?://%w", from)
-    local plain = string.find(low, "%f[%w]www%.%w", from)
+    local plain = string.find(low, "www%.%w", from)   -- the game's Lua has no %f, so the letter before is looked at by hand
+    while plain and plain > 1 and string.find(low, "^%w", plain - 1) do plain = string.find(low, "www%.%w", plain + 1) end
     if plain and (not first or plain < first) then first = plain end
     if not first then return end
     local address = string.match(words, "^%S+", first)

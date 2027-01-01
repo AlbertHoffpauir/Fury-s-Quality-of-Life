@@ -330,14 +330,19 @@ local function WatchAll()
     WatchQuickslots()
 end
 
--- Rows another addon adds to a bag list, such as group headings, get no taller than the item rows.
+-- Rows another addon adds to a bag list, such as group headings, get no taller than slimmer item rows.
+-- At the game's own row height they keep their own.
+local function ExtraHeight(own, height)
+    return height == GAME_ROW and own or zo_min(own, height)
+end
+
 local function WatchExtra(list, typeId, dataType)
     if dataType.furyWatched then return end
     dataType.furyWatched = true
     local fill, own = dataType.setupCallback, dataType.height
     dataType.setupCallback = function(row, ...)
         fill(row, ...)
-        row:SetHeight(zo_min(own, rowHeight))
+        row:SetHeight(ExtraHeight(own, rowHeight))
     end
     watched[#watched + 1] = { list = list, typeId = typeId, own = own }
 end
@@ -357,7 +362,7 @@ local function SetRowHeight(height)
     WatchExtras()
     rowHeight = height
     for _, entry in ipairs(watched) do
-        ZO_ScrollList_UpdateDataTypeHeight(entry.list, entry.typeId, zo_min(entry.own or height, height))
+        ZO_ScrollList_UpdateDataTypeHeight(entry.list, entry.typeId, entry.own and ExtraHeight(entry.own, height) or height)
         ZO_ScrollList_Commit(entry.list)
     end
 end
@@ -506,8 +511,6 @@ end
 -- its own rows at that same moment has done so first.
 function QOL.InitUiLists()
     local sv = QOL.SV()
-    -- A note that one build kept in the saved file.
-    sv.uiTopNote = nil
     if not (sv.uiTallLists or sv.uiSlimRows or sv.uiIconStill or sv.uiShortTop) then return end
     EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Start", EVENT_PLAYER_ACTIVATED, function()
         EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Start", EVENT_PLAYER_ACTIVATED)

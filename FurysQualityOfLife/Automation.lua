@@ -787,11 +787,9 @@ function QOL.RefreshSkipDialog()
     for _, key in ipairs(QOL.SKIP_DIALOG) do
         if sv[key] then on = true end
     end
-    if on then
-        EVENT_MANAGER:RegisterForEvent(SKIP_NAME, EVENT_CHATTER_BEGIN, OnChatterBegin)
-    else
-        EVENT_MANAGER:UnregisterForEvent(SKIP_NAME, EVENT_CHATTER_BEGIN)
-    end
+    -- taken off first: a second listener under the same name is refused
+    EVENT_MANAGER:UnregisterForEvent(SKIP_NAME, EVENT_CHATTER_BEGIN)
+    if on then EVENT_MANAGER:RegisterForEvent(SKIP_NAME, EVENT_CHATTER_BEGIN, OnChatterBegin) end
 end
 
 function QOL.InitAutomation()

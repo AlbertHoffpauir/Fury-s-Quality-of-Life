@@ -37,6 +37,7 @@ local STATIONS = { provisioner = "ZO_ProvisionerTopLevel", enchanting = "ZO_Ench
     alchemy = "ZO_AlchemyTopLevelInventory", smithing = "ZO_SmithingTopLevel" }
 local STATION_WAIT, STATION_NAME = 250, QOL.name .. "UiStation"
 local stationsWatched = false
+local partsHidden = {}
 local BAG_ICON, BANK_ICON = "EsoUI/Art/Tooltips/icon_bag.dds", "EsoUI/Art/Tooltips/icon_bank.dds"
 local SPACE_ICON = 24
 local short, shortHooked = false, false
@@ -102,13 +103,24 @@ end
 
 -- A crafting station whose game window another addon hides and replaces with a smaller one: the tall
 -- window art and the dark sheet would stand alone behind it, so the panels' parts hide meanwhile.
+local function ShowPanelPart(child, show)
+    if show and partsHidden[child] then
+        partsHidden[child] = nil
+        child:SetHidden(false)
+    elseif not show and not child:IsControlHidden() then
+        partsHidden[child] = true
+        child:SetHidden(true)
+    end
+end
+
+-- Only a part this hid is shown again: one that was hidden before stays hidden.
 local function ShowPanelParts(panel, show)
+    local back = backs[panel]
     for i = 1, panel:GetNumChildren() do
         local child = panel:GetChild(i)
         -- the game can answer nil for a child inside its count
-        if child then child:SetHidden(not show) end
+        if child and child ~= back then ShowPanelPart(child, show) end
     end
-    local back = backs[panel]
     if back then back:SetHidden(not (show and dark)) end
 end
 

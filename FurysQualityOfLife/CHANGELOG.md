@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.02
+- UI tweaks, "Slimmer rows": with the switch off, rows that another addon adds to the bag lists have their own height again.
+- UI tweaks: leaving a crafting station shows only the background parts that were hidden for it.
+- Chat: an address that starts with "www." and has no "https://" in front is now a link you can click.
+- Small clean-up inside, nothing else to see.
+
 ## 2027.01.01.01
 - Copy chat: Find marks the word you searched for. It marked a spot further along when lines before it held accented letters or other special signs.
 
