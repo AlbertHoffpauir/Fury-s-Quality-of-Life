@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.23"
+QOL.version = "2026.12.31.24"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -392,6 +392,14 @@ local defaults = {
     trackerDungeons = false,   -- ...and in group dungeons and arenas
     rapportLines = false,      -- a chat line when companion rapport changes
     rapportTotal = true,       -- ...with the new total and level
+
+    -- UI tweaks
+    uiTallLists = false,       -- bag, bank, store and crafting windows as tall as the screen allows
+    uiSlimRows = false,        -- lower item rows in those lists
+    uiRowHeight = 42,          -- ...this high (the game's own: 52)
+    uiIconStill = false,       -- an item's icon does not grow under the mouse
+    uiQuickMenus = false,      -- menus open and close without the fade
+    uiMenuFade = 20,           -- ...in this many milliseconds (the game's own: 200)
     tomeClaim = false,         -- claim Tome challenge points at once
     skipArmory = false,        -- Skip the first dialog, one switch per service
     skipBank = false, skipDecon = false, skipMerchant = false, skipStable = false,   -- .05: Deconstruct in, guild bank/store out
@@ -684,6 +692,8 @@ local function OnAddOnLoaded(_, name)
     QOL.InitGearCheck()
     QOL.InitQuickPicker()
     QOL.InitTome()
+    QOL.InitUiLists()
+    QOL.InitUiMenus()
     QOL.InitSettings()
 
     QOL.Theme.Slash(Slash, "/furyqol", "/fqol", "/qol")   -- /qol only when it is free

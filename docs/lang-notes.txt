@@ -2255,3 +2255,20 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDSOUND	settings label | ~45 chars, wraps | own 
 SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDSOUND_TIP	settings tooltip | long, wraps | own chat: web addresses, words that light up, sounds, channel per tab
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TELLSOUND	settings label | ~45 chars, wraps | own chat: web addresses, words that light up, sounds, channel per tab
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TELLSOUND_TIP	settings tooltip | long, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_KIND_UI	menu line and page title in the settings window, group heading on the LAM page | ~28 chars | kind of help: changes to the look and feel of the game's own windows
+SI_FURYSQUALITYOFLIFE_KIND_UI_TEXT	line under that title and its hover tip | one or two lines | kind of help: changes to the game's own windows
+SI_FURYSQUALITYOFLIFE_UI_LISTS	box name on the settings page | ~40 chars | taller item lists, lower rows
+SI_FURYSQUALITYOFLIFE_UI_LISTS_ABOUT	note in that box and on its card | a few lines | what the box does
+SI_FURYSQUALITYOFLIFE_UI_TALL	switch name | ~30 chars | bag, bank, store, crafting windows made taller
+SI_FURYSQUALITYOFLIFE_UI_TALL_TIP	hover tip of that switch | a few lines |
+SI_FURYSQUALITYOFLIFE_UI_SLIM	switch name | ~30 chars | item rows made lower
+SI_FURYSQUALITYOFLIFE_UI_SLIM_TIP	hover tip of that switch | a few lines |
+SI_FURYSQUALITYOFLIFE_UI_ROW_HEIGHT	slider name | ~30 chars | height of one item row
+SI_FURYSQUALITYOFLIFE_UI_ROW_HEIGHT_TIP	hover tip of that slider | one or two lines |
+SI_FURYSQUALITYOFLIFE_UI_ICON_STILL	switch name | ~35 chars | item icon does not grow under the mouse
+SI_FURYSQUALITYOFLIFE_UI_ICON_STILL_TIP	hover tip of that switch | a few lines |
+SI_FURYSQUALITYOFLIFE_UI_MENUS	box name and its switch | ~30 chars | menus open and close without the slow fade
+SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT	note in that box and on its card | a few lines | what the box does
+SI_FURYSQUALITYOFLIFE_UI_QUICK_TIP	hover tip of the Quick menus switch | a few lines |
+SI_FURYSQUALITYOFLIFE_UI_FADE	slider name | ~40 chars | fade time in milliseconds
+SI_FURYSQUALITYOFLIFE_UI_FADE_TIP	hover tip of that slider | one or two lines |

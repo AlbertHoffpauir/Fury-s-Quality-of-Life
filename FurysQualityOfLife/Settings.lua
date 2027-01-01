@@ -1,6 +1,6 @@
 -- Fury's Quality of Life - settings page (Settings > Addons > Fury's Quality of Life). Each feature
 -- is built as a box in the file of its group (SettingsCombat, Gear, Groups, Popups, Upkeep, World) and
--- sorted into seven kinds of help (SettingsKinds.lua). The same kinds fill the main window (/fqol), so
+-- sorted into eight kinds of help (SettingsKinds.lua). The same kinds fill the main window (/fqol), so
 -- both always hold the same settings.
 
 local QOL = FurysQualityOfLife
@@ -20,7 +20,7 @@ local BOXES = {
     "LootHistory",
     "GroupFinder", "CloseBooks", "Containers", "CraftOrder", "GearSets", "DestroyWrits", "HouseEditor",
     "HouseLights", "Housefly", "Rapport", "SkipDialog", "TomeChallenges", "GearCheck", "QuestTracker",
-    "QuickslotPicker",
+    "QuickslotPicker", "UiLists", "UiMenus",
     -- Not in the guide: nothing to turn on, listed so the window has everything
     "CommandCenter", "LinkGear", "MoveWindows", "Pledges",
 }

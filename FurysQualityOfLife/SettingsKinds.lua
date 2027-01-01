@@ -1,4 +1,4 @@
--- Fury's Quality of Life - the seven kinds of help. Every feature box (SettingsCombat, Gear, Groups, Popups, Upkeep,
+-- Fury's Quality of Life - the eight kinds of help. Every feature box (SettingsCombat, Gear, Groups, Popups, Upkeep,
 -- World) is sorted here by what it does for you. A row is one feature; the choices that repeat (a button, by
 -- itself, an alert, a sound...) are the small buttons at its end, and the rest of the box is on the row's card.
 -- The settings window and the game's settings page are both made from this list (LibFury, SettingsKinds.lua).
@@ -79,6 +79,11 @@ local KINDS = {
             { "DungeonOrder", on = "dungeonDlcGold" }, { "DungeonOrder", on = "dungeonDaily" },
             { "GearSets", on = "gearSetsBank" }, { "GroupNames", on = "groupNames" }, { "GroupNames", on = "boardNames" },
             { "GroupNames", on = "emperorNames" }, { "StickerbookQueue", on = "stickerQueue" },
+        } },
+    { title = SI_FURYSQUALITYOFLIFE_KIND_UI, text = SI_FURYSQUALITYOFLIFE_KIND_UI_TEXT, columns = { "on" },
+        rows = {
+            { "UiLists", on = "uiTallLists" }, { "UiLists", on = "uiSlimRows" }, { "UiLists", on = "uiIconStill" },
+            { "UiMenus", on = "uiQuickMenus" },
         } },
     { title = SI_FURYSQUALITYOFLIFE_KIND_HOUSE, text = SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT, columns = { "on" },
         rows = {
@@ -217,6 +222,8 @@ local INFO = {
     lootHist = { about = { SI_FURYSQUALITYOFLIFE_LOOT_GUIDE_2 } },
     MoveWindows = { cmds = { QOL.MOVE_COMMAND } },
     trackerHide = { about = { SI_FURYSQUALITYOFLIFE_HIDES_THE_QUEST_TRACKER_TOP_RIGHT } },
+    uiTallLists = { about = { SI_FURYSQUALITYOFLIFE_UI_LISTS_ABOUT } },
+    uiQuickMenus = { about = { SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT } },
     quickPicker = { about = { SI_FURYSQUALITYOFLIFE_UP_AND_DOWN_OR_SIDE_BY } },
     runSummary = {
         about = { SI_FURYSQUALITYOFLIFE_RUN_GUIDE_2 },

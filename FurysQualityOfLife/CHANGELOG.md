@@ -1,5 +1,15 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.24
+- New group of settings, UI tweaks. Everything in it starts off.
+- Taller lists: the bag, bank, store, fence, stable and crafting windows reach from under the top menu down to the key bar.
+- Slimmer rows: item rows in those lists get lower, with a slider for the height.
+- Item icons keep their size while the mouse is on a row.
+- Quick menus: menus open and close almost at once, with a slider for the time.
+- Ideas from PerfectPixel by KL1SK, Baertram and DakJaniels (credited on the ESOUI page). Our own code.
+- New files UiTweaksLists.lua, UiTweaksMenus.lua, SettingsUiTweaks.lua: restart the game once.
+- Size: about 230 lines. Nothing runs while the switches are off.
+
 ## 2026.12.31.23
 - Chat times and copy: web addresses in chat can be clicked; the game asks before it opens the browser.
 - Words you pick, such as your name, light up in what others write, in a color of yours and with a sound if you like. A sound for tells.
