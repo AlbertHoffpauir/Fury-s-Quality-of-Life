@@ -49,9 +49,8 @@ local topBar, barWatched = false, false
 local roomBelow = ROOM_BELOW
 local gamePlace, gameArt = {}, {}
 local MENU_ROW, SMALL_MENU_ROW, MENU_X = ZO_SCENE_MENU_HEIGHT, 32, -40
--- The bag starts this far above the window art, and the title row sits right above that art.
-local BAG_ABOVE_ART = 20
-local SEARCH_X, SEARCH_Y = 20, BAG_ABOVE_ART - SMALL_MENU_ROW / 2
+-- From the bag's top left corner; the height is measured on a picture, level with the title's words.
+local SEARCH_X, SEARCH_Y = 20, -13
 local gameSearch, searchWatched = {}, {}
 local shortTop = false
 

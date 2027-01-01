@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.40
+- UI tweaks, Shorter top in the bag: the search box on the title row sits higher, level with the word ITEMS and clear of the line under it.
+- A reload of the UI is enough.
+
 ## 2026.12.31.39
 - Open all, Fillet all and Destroy event writs moved from the buttons beside the bag into the key bar at the bottom of the inventory screen. Each shows only while there is something for it to do. A click runs it as before.
 - New key you can set in Controls: Destroy event writs. The key asks before it destroys.
