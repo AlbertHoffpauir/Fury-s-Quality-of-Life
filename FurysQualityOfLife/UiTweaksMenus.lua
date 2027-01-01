@@ -180,7 +180,8 @@ local function LowestIn(window)
     local low = 0
     for i = 1, window:GetNumChildren() do
         local child = window:GetChild(i)
-        if child:GetType() ~= CT_TEXTURE and not child:IsHidden() then low = zo_max(low, child:GetBottom()) end
+        local counts = child:GetType() ~= CT_TEXTURE and not child:IsHidden()
+        low = counts and zo_max(low, child:GetBottom()) or low
     end
     return low
 end
