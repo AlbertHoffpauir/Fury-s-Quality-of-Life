@@ -48,7 +48,9 @@ local tall, resizing, stillIcons = false, false, false
 local topBar, barWatched = false, false
 local roomBelow = ROOM_BELOW
 local gamePlace, gameArt = {}, {}
-local MENU_ROW, MENU_X = ZO_SCENE_MENU_HEIGHT, -40
+local MENU_ROW, SMALL_MENU_ROW, MENU_X = ZO_SCENE_MENU_HEIGHT, 32, -40
+local SEARCH_X, SEARCH_Y = 20, 40
+local gameSearch, searchWatched = {}, {}
 local shortTop = false
 
 -- Every window is placed from the game's own spot: a window another addon has moved is left alone.
@@ -256,15 +258,49 @@ local function KeepIconsStill()
     end)
 end
 
--- The bag's title row (ITEMS and its tabs) sits inside the window, above the filter icons. This lifts it
--- to just above the window and moves the rest up into its place, through the game's own layout values.
+-- Another addon may put the bag's search box on the title row. With the shorter top it goes beside the
+-- filter icons instead, and back there each time that addon places it again.
+local function PlaceSearch(search)
+    local bag = search:GetParent()
+    if not shortTop or (bag ~= ZO_PlayerInventory and bag ~= ZO_CraftBag) then return end
+    local _, point, to, toPoint, x, y = search:GetAnchor(0)
+    local second = search:GetAnchor(1)
+    if point == LEFT and not second then return end
+    if point ~= LEFT then gameSearch[search] = { point = point, to = to, toPoint = toPoint, x = x, y = y } end
+    search:ClearAnchors()
+    search:SetAnchor(LEFT, bag, TOPLEFT, SEARCH_X, SEARCH_Y)
+end
+
+local function FitSearch(search)
+    if not search then return end
+    if not searchWatched[search] then
+        searchWatched[search] = true
+        search:SetHandler("OnRectChanged", PlaceSearch, EVENT_NAME)
+    end
+    local was = gameSearch[search]
+    if shortTop then
+        PlaceSearch(search)
+    elseif was then
+        search:ClearAnchors()
+        search:SetAnchor(was.point, was.to, was.toPoint, was.x, was.y)
+    end
+end
+
+-- The bag's title row (ITEMS and its tabs) sits inside the window, above the filter icons. This makes it
+-- smaller, lifts it to just above the window and moves the rest up, through the game's own layout values.
 local function FitTop()
     local lift = shortTop and MENU_ROW or 0
     local layout = BACKPACK_MENU_BAR_LAYOUT_FRAGMENT
     layout:SetLayoutValue("inventoryTopOffsetY", MENU_ROW - lift)
     layout:SetLayoutValue("inventoryFilterDividerTopOffsetY", DEFAULT_INVENTORY_FILTER_DIVIDER_TOP_OFFSET_Y - lift)
-    ZO_PlayerInventoryMenu:ClearAnchors()
-    ZO_PlayerInventoryMenu:SetAnchor(TOPRIGHT, ZO_SharedRightPanelBackground, TOPRIGHT, MENU_X, -lift)
+    local menu = ZO_PlayerInventoryMenu
+    local row = shortTop and SMALL_MENU_ROW or MENU_ROW
+    menu:GetNamedChild("Bar"):SetScale(row / MENU_ROW)
+    menu:SetHeight(row)
+    menu:ClearAnchors()
+    menu:SetAnchor(TOPRIGHT, ZO_SharedRightPanelBackground, TOPRIGHT, MENU_X, shortTop and -row or 0)
+    FitSearch(ZO_PlayerInventorySearchFiltersTextSearch)
+    FitSearch(ZO_CraftBagSearchFiltersTextSearch)
     -- The game lays the bag out again only when it thinks the layout is new.
     PLAYER_INVENTORY.appliedLayout = nil
 end

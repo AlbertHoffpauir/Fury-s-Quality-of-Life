@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.36
+- UI tweaks, Shorter top in the bag: the title row (ITEMS and its tabs) is now smaller, and a search box that another addon has put on that row moves down beside the filter icons.
+- A reload of the UI is enough.
+
 ## 2026.12.31.35
 - UI tweaks: new switch "Smaller key bar". The bar with the keys at the bottom of the screen is about half as high and its text is smaller. Starts off. Taller lists uses the room this frees.
 - A reload of the UI is enough.
