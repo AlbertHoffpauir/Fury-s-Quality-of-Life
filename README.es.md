@@ -155,7 +155,7 @@ Arriba en los ajustes (o `/fqol move`): todas las ventanas de Quality of Life qu
 - **Elegir el cebo adecuado:**  Al mirar un banco de pesca se elige el cebo que sirve para su agua. Si llevas los dos cebos de esa agua, se usa aquel del que tengas más.
 - **Advertencia de bolsa casi llena:**  Cuando pica un pez y a tu bolsa le quedan 5 huecos libres o menos, una línea de chat y un sonido corto te lo dicen.
 - **Aviso de pez raro:**  Cuando un pez raro (de los que cuentan los logros de pesca) llega a tu bolsa, su nombre destella en la pantalla y una línea de chat lo enlaza.
-- **Botón Filetear todo:**  Un botón en la pantalla de inventario, bajo tus armas, que filetea todos los peces de tu bolsa. Púlsalo otra vez para parar. También `/fqol fillet` y una tecla que puedes asignar.
+- **Botón Filetear todo:**  Una entrada en la barra de teclas de la parte inferior de la pantalla de inventario, que filetea todos los peces de tu bolsa. Púlsalo otra vez para parar. También `/fqol fillet` y una tecla que puedes asignar.
 - **Fileteado automático:**  Cada pez se filetea al llegar a tu bolsa, sin botón, en cuanto dejas de pescar y estás fuera de combate. Ambos se detienen en los huecos libres de bolsa ajustados en Recipientes.
 
 - **Agua turbia:** Crawlers o Fish Roe. **Ríos:** Insect Parts o Shad. **Lagos:** Guts o Minnow. **Agua salada:** Worms o Chub.
@@ -175,7 +175,7 @@ Cuando el buscador de mazmorras, una cola de campo de batalla u otra cola del bu
 - **Bloquear lo que llevo puesto** pone el propio bloqueo del juego en cada pieza de equipo que lleva el personaje, incluidas ambas barras de armas. Un objeto bloqueado no se puede desmantelar, vender, intercambiar ni destruir, y Seleccionar todo nunca lo coge.
 - **Desbloquear lo que llevo puesto** vuelve a quitar los bloqueos.
 - Ambos son botones en los ajustes, `/fqol lock` y `/fqol unlock`, y teclas que puedes asignar.
-- Activa **Botones en la pantalla de inventario** y ambos aparecen también bajo tus armas, a la izquierda de la pantalla de inventario. Empieza desactivado.
+- Activa **Botones en la pantalla de inventario** y ambos aparecen también uno junto al otro debajo de tu equipo y tus estadísticas, a la izquierda de la pantalla de inventario. Empieza desactivado.
 - Bloquea lo que llevas puesto en ese momento. Después de cambiar de equipo, vuelve a hacer clic.
 
 ## Lista del buscador de mazmorras
@@ -528,7 +528,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 *Empieza desactivado.*  
 
-- Un botón en la pantalla de inventario, bajo tus armas: Abrir todo abre cada recipiente de tu bolsa, uno tras otro, y coge lo que hay dentro. El número que lleva dice cuántos hay en tu bolsa.
+- Una entrada en la barra de teclas de la parte inferior de la pantalla de inventario: Abrir todo abre cada recipiente de tu bolsa, uno tras otro, y coge lo que hay dentro. El número que lleva dice cuántos hay en tu bolsa.
 - Pulsa otra vez para parar. Se para solo en combate, o cuando a tu bolsa le quedan 5 ranuras libres o menos (eliges el número). Los objetos bloqueados se saltan. Un objeto que no se abre se salta tras unos segundos, y la última línea de chat lo nombra. Las cajas de runas de coleccionables que ya tienes no se tocan ni se cuentan. Una línea de chat al final dice qué se hizo.
 - También `/fqol openall` y una tecla que puedes asignar. Filetear todo y Fileteado automático están en Pesca.
 - **Abrir recipientes de bonificación al llegar** (su propio interruptor): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty y Zenithar's Delightful Parcels se abren aproximadamente un segundo después de llegar a tu bolsa, fuera de combate, cada uno con su propia casilla. Necesita el juego en inglés.
@@ -543,7 +543,7 @@ Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting
 
 *Empieza desactivado.*  
 
-- Activa **ajustes de Quality of Life > Destruir encargos de evento**. Un tercer botón aparece en la pantalla de inventario, bajo Abrir todo y Filetear todo, con cuántos encargos de evento hay en tu bolsa.
+- Activa **ajustes de Quality of Life > Destruir encargos de evento**. Una entrada aparece en la barra de teclas de la parte inferior de la pantalla de inventario, junto a Abrir todo y Filetear todo, con cuántos encargos de evento hay en tu bolsa. También puedes asignarle una tecla; la tecla pregunta antes de destruir.
 - Una pulsación destruye todos los encargos de evento de tu bolsa: los encargos benéficos de Deep Winter, el evento Imperial, New Life y el Witches Festival. No hay ventana emergente, así que mira antes de pulsar.
 - Los objetos bloqueados no se tocan, y tu banco tampoco. Una línea de chat al final dice cuántos se fueron.
 - También **Destruir encargos de evento ahora** en los ajustes y `/fqol destroywrits`.

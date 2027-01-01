@@ -155,7 +155,7 @@ En haut des paramètres (ou `/fqol move`) : chaque fenêtre de Quality of Life q
 - **Choisir le bon appât :**  Regarder un trou de pêche choisit l'appât qui convient à son eau. Si vous portez les deux appâts pour cette eau, celui que vous avez en plus grand nombre est utilisé.
 - **Avertissement de sac presque plein :**  Quand un poisson mord et que votre sac a 5 emplacements libres ou moins, une ligne de discussion et un court son vous le signalent.
 - **Annonce de poisson rare :**  Quand un poisson rare (ceux que comptent les succès de pêche) arrive dans votre sac, son nom s'affiche à l'écran et une ligne de discussion en donne le lien.
-- **Bouton Tout fileter :**  Un bouton sur l'écran d'inventaire, sous vos armes, qui filète chaque poisson de votre sac. Appuyez de nouveau pour arrêter. Aussi `/fqol fillet` et une touche que vous pouvez assigner.
+- **Bouton Tout fileter :**  Une entrée dans la barre des touches en bas de l'écran d'inventaire, qui filète chaque poisson de votre sac. Appuyez de nouveau pour arrêter. Aussi `/fqol fillet` et une touche que vous pouvez assigner.
 - **Filetage auto :**  Chaque poisson est fileté dès qu'il arrive dans votre sac, sans bouton, une fois que vous arrêtez de pêcher et êtes hors combat. Les deux s'arrêtent au nombre d'emplacements libres réglé dans Conteneurs.
 
 - **Eau croupie :** Rampants ou Œufs de poisson. **Rivières :** Morceaux d'insectes ou Alose. **Lacs :** Tripes ou Vairon. **Eau salée :** Vers ou Chevesne.
@@ -175,7 +175,7 @@ Quand la recherche de donjon, une file de champ de bataille ou une autre file de
 - **Verrouiller ce que je porte** pose le verrou du jeu sur chaque pièce d'équipement que porte le personnage, les deux barres d'armes comprises. Un objet verrouillé ne peut pas être déconstruit, vendu, échangé ni détruit, et Tout sélectionner ne le prend jamais.
 - **Déverrouiller ce que je porte** retire de nouveau les verrous.
 - Les deux sont des boutons dans les paramètres, `/fqol lock` et `/fqol unlock`, et des touches que vous pouvez assigner.
-- Activez **Boutons sur l'écran d'inventaire** et les deux se trouvent aussi sous vos armes, à gauche de l'écran d'inventaire. Désactivé au départ.
+- Activez **Boutons sur l'écran d'inventaire** et les deux se trouvent aussi côte à côte sous votre équipement et vos statistiques, à gauche de l'écran d'inventaire. Désactivé au départ.
 - Il verrouille ce qui est porté à ce moment-là. Après avoir changé d'équipement, cliquez de nouveau.
 
 ## Liste de la recherche de donjons
@@ -528,7 +528,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 
 *Désactivé au départ.*  
 
-- Un bouton sur l'écran d'inventaire, sous vos armes : Tout ouvrir ouvre chaque conteneur de votre sac, l'un après l'autre, et prend ce qu'il contient. Le nombre affiché dessus indique combien il y en a dans votre sac.
+- Une entrée dans la barre des touches en bas de l'écran d'inventaire : Tout ouvrir ouvre chaque conteneur de votre sac, l'un après l'autre, et prend ce qu'il contient. Le nombre affiché dessus indique combien il y en a dans votre sac.
 - Appuyez de nouveau pour arrêter. Il s'arrête tout seul en combat, ou quand votre sac a 5 emplacements libres ou moins (vous choisissez le nombre). Les objets verrouillés sont ignorés. Un objet qui ne s'ouvre pas est ignoré après quelques secondes, et la dernière ligne de discussion le nomme. Les boîtes runiques de collections que vous possédez déjà ne sont pas touchées ni comptées. Une ligne de discussion à la fin indique ce qui a été fait.
 - Aussi `/fqol openall` et une touche que vous pouvez attribuer. Tout fileter et Filetage auto se trouvent dans Pêche.
 - **Ouvrir les conteneurs bonus dès leur arrivée** (son propre interrupteur) : Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty et Zenithar's Delightful Parcels s'ouvrent environ une seconde après leur arrivée dans votre sac, hors combat, chacun avec sa propre case. Nécessite le jeu en anglais.
@@ -543,7 +543,7 @@ Ouvrez-la avec `/fcraftorder`, le bouton de son encadré de réglages ou une tou
 
 *Désactivé au départ.*  
 
-- Activez **paramètres de Quality of Life > Détruire les commandes d'événement**. Un troisième bouton apparaît sur l'écran d'inventaire, sous Tout ouvrir et Tout fileter, avec le nombre de commandes d'événement dans votre sac.
+- Activez **paramètres de Quality of Life > Détruire les commandes d'événement**. Une entrée apparaît dans la barre des touches en bas de l'écran d'inventaire, à côté de Tout ouvrir et Tout fileter, avec le nombre de commandes d'événement dans votre sac. Vous pouvez aussi lui attribuer une touche ; la touche demande avant de détruire.
 - Un seul appui détruit chaque commande d'événement de votre sac : les commandes de charité de Deep Winter, de l'événement impérial, de New Life et du Witches Festival. Il n'y a pas de fenêtre de confirmation, donc regardez avant d'appuyer.
 - Les objets verrouillés ne sont pas touchés, votre banque non plus. Une ligne de discussion à la fin indique combien sont partis.
 - Aussi **Détruire les commandes d'événement maintenant** dans les paramètres et `/fqol destroywrits`.

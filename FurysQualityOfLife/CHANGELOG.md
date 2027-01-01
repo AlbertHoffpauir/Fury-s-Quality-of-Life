@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.39
+- Open all, Fillet all and Destroy event writs moved from the buttons beside the bag into the key bar at the bottom of the inventory screen. Each shows only while there is something for it to do. A click runs it as before.
+- New key you can set in Controls: Destroy event writs. The key asks before it destroys.
+- Lock worn gear and Unlock worn gear now sit side by side, centered under the worn gear and stats.
+- A reload of the UI is enough.
+
 ## 2026.12.31.38
 - UI tweaks, Shorter top in the bag: a search box that another addon has put on the title row now stays on that row, on the left and level with ITEMS, instead of going beside the filter icons.
 - A reload of the UI is enough.

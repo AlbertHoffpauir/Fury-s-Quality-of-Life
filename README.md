@@ -153,7 +153,7 @@ At the top of the settings (or `/fqol move`): every Quality of Life window you h
 - **Choose the right bait:**  Looking at a fishing hole chooses the bait that fits its water. If you carry both baits for that water, the one you have the most of is used.
 - **Bag nearly full warning:**  When a fish bites and your bag has 5 free slots or fewer, a chat line and a short sound say so.
 - **Rare fish callout:**  When a rare fish (the kind the fishing achievements count) lands in your bag, its name flashes across the screen and a chat line links it.
-- **Fillet all button:**  A button on the inventory screen, under your weapons, that fillets every fish in your bag. Press it again to stop. Also `/fqol fillet` and a key you can bind.
+- **Fillet all button:**  An entry in the key bar at the bottom of the inventory screen that fillets every fish in your bag. Press it again to stop. Also `/fqol fillet` and a key you can bind.
 - **Auto fillet:**  Each fish is filleted as it lands in your bag, no button needed, once you stop fishing and are out of combat. Both stop at the free bag slots set in Containers.
 
 - **Foul water:** Crawlers or Fish Roe. **Rivers:** Insect Parts or Shad. **Lakes:** Guts or Minnow. **Salt water:** Worms or Chub.
@@ -173,7 +173,7 @@ When the dungeon finder, a battleground queue or another group finder queue asks
 - **Lock what I'm wearing** puts the game's own lock on every piece of gear the character has on, both weapon bars included. A locked item can't be deconstructed, sold, traded or destroyed, and Select all never picks it up.
 - **Unlock what I'm wearing** takes the locks off again.
 - Both are buttons in the settings, `/fqol lock` and `/fqol unlock`, and keys you can bind.
-- Turn on **Buttons on the inventory screen** and both also sit under your weapons on the left of the inventory screen. Starts turned off.
+- Turn on **Buttons on the inventory screen** and both also sit side by side under your worn gear and stats, on the left of the inventory screen. Starts turned off.
 - It locks what is worn at that moment. After you change gear, click it again.
 
 ## Dungeon finder list
@@ -538,7 +538,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 
 *Starts turned off.*  
 
-- A button on the inventory screen, under your weapons: Open all opens every container in your bag, one after another, and takes what is inside. The number on it says how many are in your bag.
+- An entry in the key bar at the bottom of the inventory screen: Open all opens every container in your bag, one after another, and takes what is inside. The number on it says how many are in your bag.
 - Press again to stop. It stops by itself in combat, or when your bag has 5 free slots or fewer (you pick the number). Locked items are skipped. An item that won't open is skipped after a few seconds, and the last chat line names it. Runeboxes for collectibles you already own are left alone and not counted. One chat line at the end says what was done.
 - Also `/fqol openall` and a key you can bind. Fillet all and Auto fillet are in Fishing.
 - **Open bonus containers as they land** (its own switch): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty and Zenithar's Delightful Parcels open about a second after they land in your bag, out of combat, each with its own tick. Needs the game in English.
@@ -553,7 +553,7 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 
 *Starts turned off.*  
 
-- Turn on **Quality of Life settings > Destroy event writs**. A third button shows on the inventory screen, under Open all and Fillet all, with how many event writs are in your bag.
+- Turn on **Quality of Life settings > Destroy event writs**. An entry shows in the key bar at the bottom of the inventory screen, beside Open all and Fillet all, with how many event writs are in your bag. You can also set a key for it, and the key asks before it destroys.
 - One press destroys every event writ in your bag: the charity writs from Deep Winter, the Imperial event, New Life and the Witches Festival. There is no pop-up, so look before you press.
 - Locked items are left alone, and so is your bank. One chat line at the end says how many went.
 - Also **Destroy event writs now** in the settings and `/fqol destroywrits`.

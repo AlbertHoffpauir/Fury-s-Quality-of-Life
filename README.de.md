@@ -155,7 +155,7 @@ Oben in den Einstellungen (oder `/fqol move`): Jedes Quality-of-Life-Fenster, da
 - **Richtigen Köder wählen:**  Wenn du einen Fischgrund ansiehst, wird der Köder gewählt, der zu seinem Wasser passt. Wenn du beide Köder für dieses Wasser dabeihast, wird der benutzt, von dem du am meisten hast.
 - **Warnung bei fast vollem Inventar:**  Wenn ein Fisch anbeißt und dein Inventar 5 oder weniger freie Plätze hat, sagen es eine Chatzeile und ein kurzer Ton.
 - **Ansage für seltene Fische:**  Wenn ein seltener Fisch (die Art, die die Angel-Errungenschaften zählen) in deinem Inventar landet, blitzt sein Name über den Bildschirm, und eine Chatzeile verlinkt ihn.
-- **Knopf Alle filetieren:**  Ein Knopf im Inventarbildschirm unter deinen Waffen, der jeden Fisch in deinem Inventar filetiert. Drücke ihn erneut, um zu stoppen. Außerdem `/fqol fillet` und eine Taste, die du belegen kannst.
+- **Knopf Alle filetieren:**  Ein Eintrag in der Tastenleiste unten im Inventarbildschirm, der jeden Fisch in deinem Inventar filetiert. Drücke ihn erneut, um zu stoppen. Außerdem `/fqol fillet` und eine Taste, die du belegen kannst.
 - **Auto-Filetieren:**  Jeder Fisch wird filetiert, sobald er in deinem Inventar landet, ohne Knopf, sobald du mit dem Angeln aufhörst und nicht im Kampf bist. Beide stoppen bei den freien Inventarplätzen, die unter Behälter eingestellt sind.
 
 - **Brackwasser:** Krabbler oder Fischrogen. **Flüsse:** Insektenteile oder Alse. **Seen:** Innereien oder Elritze. **Salzwasser:** Würmer oder Döbel.
@@ -175,7 +175,7 @@ Wenn die Verliessuche, eine Schlachtfeld-Warteschlange oder eine andere Gruppens
 - **Getragenes sperren** setzt die Sperre des Spiels auf jedes Ausrüstungsteil, das der Charakter trägt, beide Waffenleisten eingeschlossen. Ein gesperrter Gegenstand kann nicht verwertet, verkauft, gehandelt oder zerstört werden, und Alles auswählen nimmt ihn nie.
 - **Getragenes entsperren** nimmt die Sperren wieder ab.
 - Beides sind Knöpfe in den Einstellungen, `/fqol lock` und `/fqol unlock`, sowie Tasten, die du belegen kannst.
-- Schalte **Knöpfe im Inventarbildschirm** ein, dann sitzen beide auch unter deinen Waffen links im Inventarbildschirm. Startet ausgeschaltet.
+- Schalte **Knöpfe im Inventarbildschirm** ein, dann sitzen beide auch nebeneinander unter deiner Ausrüstung und deinen Werten, links im Inventarbildschirm. Startet ausgeschaltet.
 - Es sperrt, was in diesem Moment getragen wird. Nachdem du die Ausrüstung gewechselt hast, klicke es erneut.
 
 ## Verliesliste der Verliessuche
@@ -528,7 +528,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 
 *Startet ausgeschaltet.*  
 
-- Eine Schaltfläche im Inventarbildschirm, unter deinen Waffen: Alle öffnen öffnet jeden Behälter in deinem Inventar, einen nach dem anderen, und nimmt, was darin ist. Die Zahl darauf sagt, wie viele in deinem Inventar sind.
+- Ein Eintrag in der Tastenleiste unten im Inventarbildschirm: Alle öffnen öffnet jeden Behälter in deinem Inventar, einen nach dem anderen, und nimmt, was darin ist. Die Zahl darauf sagt, wie viele in deinem Inventar sind.
 - Drücke erneut, um anzuhalten. Es hält von selbst an, im Kampf oder wenn dein Inventar 5 oder weniger freie Plätze hat (du wählst die Zahl). Gesperrte Gegenstände werden übersprungen. Ein Gegenstand, der sich nicht öffnet, wird nach ein paar Sekunden übersprungen, und die letzte Chatzeile nennt ihn. Runenkisten für Sammlungsstücke, die du schon besitzt, bleiben unberührt und werden nicht mitgezählt. Eine Chatzeile am Ende sagt, was erledigt wurde.
 - Auch `/fqol openall` und eine Taste, die du belegen kannst. Alle filetieren und Auto-Filetieren sind unter Angeln.
 - **Bonusbehälter beim Erhalt öffnen** (eigener Schalter): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty und Zenithar's Delightful Parcels öffnen sich etwa eine Sekunde, nachdem sie in deinem Inventar landen, außerhalb des Kampfes, jeder mit eigenem Haken. Braucht das Spiel auf Englisch.
@@ -543,7 +543,7 @@ Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord lie
 
 *Startet ausgeschaltet.*  
 
-- Schalte **Quality of Life-Einstellungen > Event-Schriebe zerstören** ein. Eine dritte Schaltfläche erscheint im Inventarbildschirm, unter Alle öffnen und Alle filetieren, mit der Anzahl der Event-Schriebe in deinem Inventar.
+- Schalte **Quality of Life-Einstellungen > Event-Schriebe zerstören** ein. Ein Eintrag erscheint in der Tastenleiste unten im Inventarbildschirm, neben Alle öffnen und Alle filetieren, mit der Anzahl der Event-Schriebe in deinem Inventar. Du kannst auch eine Taste dafür belegen; die Taste fragt, bevor sie zerstört.
 - Ein Druck zerstört jeden Event-Schrieb in deinem Inventar: die Wohltätigkeitsschriebe von Tiefwinter, dem Kaiserlichen Event, dem Neujahrsfest und dem Hexenfest. Es gibt kein Fenster, also sieh nach, bevor du drückst.
 - Gesperrte Gegenstände bleiben unberührt, und ebenso deine Bank. Eine Chatzeile am Ende sagt, wie viele weg sind.
 - Auch **Event-Schriebe jetzt zerstören** in den Einstellungen und `/fqol destroywrits`.

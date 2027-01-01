@@ -594,103 +594,117 @@ function QOL.DestroyEventWrits()
     DestroyStep()
 end
 
--- The buttons on the inventory screen, on a small window of their own like the lock buttons, under
--- them so both pairs fit. Destroy event writs is the third; they stack in order, the ones switched off
--- leave no gap.
-local holder, fragment, openButton, filletButton, writButton
-local BUTTON_WIDTH = 200   -- 172 -> 200 so "Destroy event writs (99)" fits
+-- Open all, Fillet all and Destroy event writs sit in the game's key bar while the bag is open, each
+-- only while it has something to do. A click runs it; a key is the player's to set in Controls.
+local barGroup, barWatched, barShown, barHooked
 local INVENTORY_SCENE_NAME = "inventory"
 
-local function MakeButton(name, onClick, tip)
-    local button = WINDOW_MANAGER:CreateControlFromVirtual(name, holder, "ZO_DefaultButton")
-    button:SetDimensions(BUTTON_WIDTH, 28)
-    button:SetHandler("OnClicked", onClick)
-    QOL.Theme.SkinButton(button)
-    QOL.Theme.Tip(button, tip)
-    return button
-end
-
-local function ButtonText(kind)
+local function RunText(kind, textId)
     if run and run.kind == kind then return GetString(SI_LIBFURY_W_STOP) end
-    local n = CountWanted(kind)
-    if kind == "open" then return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_OPEN_ALL_N), tostring(n)) end
-    return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_FILLET_ALL_N), tostring(n))
+    return zo_strformat(GetString(textId), tostring(CountWanted(kind)))
 end
 
-local function WritButtonText()
-    return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_N), tostring(CountEventWrits()))
+local function RunWanted(kind)
+    return (run and run.kind == kind) or CountWanted(kind) > 0
 end
 
-local function Build()
-    holder = WINDOW_MANAGER:CreateTopLevelWindow("FurysQualityOfLife_OpenAllButtons")
-    holder:SetDimensions(BUTTON_WIDTH, 96)
-    holder:SetAnchor(TOPLEFT, ZO_CharacterEquipmentSlotsBackupMain, BOTTOMLEFT, 0, 84)
-    holder:SetHidden(true)
-    openButton = MakeButton("FurysQualityOfLife_OpenAll", QOL.OpenAll,
-        GetString(SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_OPENS))
-    openButton:SetAnchor(TOPLEFT, holder, TOPLEFT, 0, 0)
-    filletButton = MakeButton("FurysQualityOfLife_FilletAll", QOL.FilletAll,
-        GetString(SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_FILLETS))
-    filletButton:SetAnchor(TOPLEFT, openButton, BOTTOMLEFT, 0, 6)
-    writButton = MakeButton("FurysQualityOfLife_DestroyWrits", QOL.DestroyEventWrits,
-        GetString(SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_DESTROYS))
-    fragment = ZO_SimpleSceneFragment:New(holder)
-    fragment:RegisterCallback("StateChange", function(_, newState)
-        if newState == SCENE_FRAGMENT_SHOWING then QOL.RefreshOpenAllButtons() end
-    end)
+local function BarEntry(action, switch, name, callback, wanted)
+    return {
+        keybind = "FURYSQUALITYOFLIFE_" .. action,
+        furyPlainWithoutKey = true,
+        name = name,
+        callback = callback,
+        visible = function() return QOL.SV()[switch] == true and wanted() end,
+    }
 end
 
--- The counts on the buttons follow the bag only while the inventory screen is open.
+local function BuildBar()
+    barGroup = {
+        alignment = KEYBIND_STRIP_ALIGN_CENTER,
+        BarEntry("OPEN_ALL", "openAll", function() return RunText("open", SI_FURYSQUALITYOFLIFE_OPEN_ALL_N) end,
+            QOL.OpenAll, function() return RunWanted("open") end),
+        BarEntry("FILLET_ALL", "filletButton", function() return RunText("fillet", SI_FURYSQUALITYOFLIFE_FILLET_ALL_N) end,
+            QOL.FilletAll, function() return RunWanted("fillet") end),
+        BarEntry("DESTROY_WRITS", "destroyWrits",
+            function() return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_N), tostring(CountEventWrits())) end,
+            QOL.DestroyEventWrits, function() return CountEventWrits() > 0 end),
+    }
+end
+
+-- An entry of ours that has no key shows its words alone, not the game's "Not Bound".
+local function PlainWithoutKey(_, button)
+    local entry = button.keybindButtonDescriptor
+    if not entry or not entry.furyPlainWithoutKey then return end
+    if ZO_Keybindings_GetHighestPriorityBindingStringFromAction(entry.keybind) then return end
+    button.keyLabel:SetText("")
+end
+
+local function ShowBar(show)
+    if show == barShown then
+        if show then KEYBIND_STRIP:UpdateKeybindButtonGroup(barGroup) end
+        return
+    end
+    barShown = show
+    if show then
+        KEYBIND_STRIP:AddKeybindButtonGroup(barGroup)
+    else
+        KEYBIND_STRIP:RemoveKeybindButtonGroup(barGroup)
+    end
+end
+
+local function OnBagScene(_, newState)
+    if newState == SCENE_SHOWN then
+        ShowBar(true)
+    elseif newState == SCENE_HIDING then
+        ShowBar(false)
+    end
+end
+
+-- The counts in the key bar follow the bag only while the inventory screen is open.
 local function OnBagChanged()
-    if holder and not holder:IsHidden() then
-        openButton:SetText(ButtonText("open"))
-        filletButton:SetText(ButtonText("fillet"))
-        writButton:SetText(WritButtonText())
+    if barShown then ShowBar(true) end
+end
+
+local function WatchBag(scene, watch)
+    if watch == (barWatched == true) then return end
+    barWatched = watch
+    if watch then
+        scene:RegisterCallback("StateChange", OnBagScene)
+        EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Bag", EVENT_INVENTORY_SINGLE_SLOT_UPDATE, OnBagChanged)
+        EVENT_MANAGER:AddFilterForEvent(EVENT_NAME .. "Bag", EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_BAG_ID, BAG_BACKPACK)
+    else
+        scene:UnregisterCallback("StateChange", OnBagScene)
+        EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Bag", EVENT_INVENTORY_SINGLE_SLOT_UPDATE)
     end
 end
 
 function QOL.RefreshOpenAllButtons()
     local sv = QOL.SV()
-    local openOn, filletOn, writOn = sv.openAll, sv.filletButton, sv.destroyWrits   -- a switch each
-    local on = openOn or filletOn or writOn
-    if not holder then
+    local on = sv.openAll or sv.filletButton or sv.destroyWrits
+    if not barGroup then
         if not on then return end
-        Build()
+        BuildBar()
+    end
+    if on and not barHooked then
+        barHooked = true
+        SecurePostHook(KEYBIND_STRIP, "SetUpButton", PlainWithoutKey)
     end
     local scene = SCENE_MANAGER:GetScene(INVENTORY_SCENE_NAME)
-    if on then
-        if not fragment.furyAdded then
-            scene:AddFragment(fragment)
-            fragment.furyAdded = true
-            EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Bag", EVENT_INVENTORY_SINGLE_SLOT_UPDATE, OnBagChanged)
-            EVENT_MANAGER:AddFilterForEvent(EVENT_NAME .. "Bag", EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_BAG_ID, BAG_BACKPACK)
-        end
-        openButton:SetText(ButtonText("open"))
-        filletButton:SetText(ButtonText("fillet"))
-        writButton:SetText(WritButtonText())
-        -- Right under the weapons when the Lock and Unlock buttons are off (it left their room empty)
-        holder:ClearAnchors()
-        holder:SetAnchor(TOPLEFT, ZO_CharacterEquipmentSlotsBackupMain, BOTTOMLEFT, 0, sv.lockButtons and 84 or 14)
-        -- stack the switched-on buttons from the top, no gaps
-        local above
-        for _, pair in ipairs({ { openButton, openOn }, { filletButton, filletOn }, { writButton, writOn } }) do
-            local button, shown = pair[1], pair[2]
-            button:SetHidden(not shown)
-            button:ClearAnchors()
-            if shown then
-                button:SetAnchor(TOPLEFT, above or holder, above and BOTTOMLEFT or TOPLEFT, 0, above and 6 or 0)
-                above = button
-            end
-        end
-    elseif fragment.furyAdded then
-        scene:RemoveFragment(fragment)
-        fragment.furyAdded = false
-        holder:SetHidden(true)
-        EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Bag", EVENT_INVENTORY_SINGLE_SLOT_UPDATE)
-    end
+    WatchBag(scene, on == true)
+    ShowBar(on == true and scene:IsShowing())
 end
 
--- Leave group key: shows the game's own "Leave group?" box, which the switch above may skip.
+-- The key asks first: a key is pressed by accident more easily than an entry is clicked.
+function QOL.DestroyEventWritsKey()
+    local n = CountEventWrits()
+    if n == 0 then
+        QOL.DestroyEventWrits()
+        return
+    end
+    QOL.Theme.Confirm(QOL.title, zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_DESTROY_WRITS_ASK), tostring(n)),
+        GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2), QOL.DestroyEventWrits)
+end
+
 function QOL.LeaveGroupKey()
     if not IsUnitGrouped("player") then
         QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_YOU_ARE_NOT_IN_A_GROUP))

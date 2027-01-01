@@ -167,9 +167,6 @@ SI_FURYSQUALITYOFLIFE_NO_EVENT_WRITS_IN_YOUR_BAG	chat line | no limit | event wr
 SI_FURYSQUALITYOFLIFE_OPEN_ALL_N	button text, <<1>> = how many containers | ~20 chars | open all containers
 SI_FURYSQUALITYOFLIFE_FILLET_ALL_N	button text, <<1>> = how many fish | ~20 chars | fillet all fish
 SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_N	button text, <<1>> = how many event writs | ~25 chars | destroy event writs
-SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_OPENS	hover tip on the Open all button | long, wraps | inventory, containers
-SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_FILLETS	hover tip on the Fillet all button | long, wraps | fishing, fillet
-SI_FURYSQUALITYOFLIFE_FURY_S_QUALITY_OF_LIFE_DESTROYS	hover tip on the Destroy event writs button | long, wraps | event writs
 SI_FURYSQUALITYOFLIFE_YOU_ARE_NOT_IN_A_GROUP	chat line | no limit | group
 SI_FURYSQUALITYOFLIFE_COULDN_T_BIND_FOR_YOUR_SET	chat line, <<1>> item link | no limit | set collection binding
 SI_FURYSQUALITYOFLIFE_BOUND_1_SET_PIECE_IN_YOUR_SET_COLLECTION	chat line | no limit | stickerbook bind done, 1 piece
@@ -2307,3 +2304,5 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_NEWLINES_TIP	settings tooltip | wraps | own chat
 SI_FURYSQUALITYOFLIFE_OWNCHAT_NEWLINES	small button on the chat | ~25 chars | own chat
 SI_FURYSQUALITYOFLIFE_UI_SHORT_TOP	check box | ~30 chars | the bag window's title row moves above the window
 SI_FURYSQUALITYOFLIFE_UI_SHORT_TOP_TIP	hover tip of that check box | two or three lines |
+SI_FURYSQUALITYOFLIFE_DESTROY_WRITS_ASK	confirm pop-up body after the Destroy event writs key | one or two lines | <<1>> = how many
+SI_BINDING_NAME_FURYSQUALITYOFLIFE_DESTROY_WRITS	key name in Controls | ~35 chars | same words as the key bar entry
