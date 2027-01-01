@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.13
+- Housefly, new: it also rides the Rough Crate Lid, 100 gold from the furnishing vendors and small enough for any home. In your own house it works straight from your bags. It is small, so it is sent a little ahead of you as you walk.
+- Housefly: in a small home a smaller ride from your bags comes before Rough Planks, Wide.
+- Housefly: with nothing to ride it now says what to buy and where.
+- Size: about 40 lines.
+
 ## 2027.01.01.12
 - Housefly, fixed: if you left the house while flying and came back, the Revolving Celestiodrome could follow you without holding you up. Housefly now gives the house three seconds to load, then takes the piece you left behind out and places it anew at its old spot. In other people's houses, and for carpets, planks and a linked Celestiodrome, the piece is moved back after the same three seconds.
 - Housefly, fixed: leaving the house right after you stop no longer makes it forget where the piece belongs.

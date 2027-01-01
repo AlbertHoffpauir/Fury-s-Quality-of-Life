@@ -652,7 +652,7 @@ Turn on its switch first (main window > Leads). Until then, `/fqol leads` only s
 *A key, a button and a command. Nothing runs until you press one. Safe fall has its own switch, off until you turn it on.*  
 Walk on air in a house. One press puts a furnishing under your feet and keeps it there as you move. Press again and it goes back where it came from. Works in your own houses and where you are a decorator.  
 
-- **What you ride:** the Revolving Celestiodrome when you own it. It comes straight from your Collections, so nothing has to be in your bags. Without it: a High Elf Carpet (Rustic, Fresh Rain or Pine Scented) or Rough Planks, Wide, the nearest one in the house, else one from your bags or bank. Where you are a decorator, one of them has to stand in the house already.
+- **What you ride:** the Revolving Celestiodrome when you own it. It comes straight from your Collections, so nothing has to be in your bags. Without it: a High Elf Carpet (Rustic, Fresh Rain or Pine Scented), Rough Planks, Wide or a Rough Crate Lid (100 gold), the nearest one in the house, else one from your bags or bank. Where you are a decorator, one of them has to stand in the house already.
 - **Flying:** jump to take off, the ride comes up under you. Hold the climb key and walk forward to go up. Hold the sink key to go down.
 - **Stopping:** a ride that stood in the house goes back to its spot, one that was placed for the flight is picked up again. If you leave the house while flying, it is put back the next time you are in that house.
 - The start waits for the game to say the ride is placed before it flies.

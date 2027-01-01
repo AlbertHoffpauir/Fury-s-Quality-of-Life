@@ -17,6 +17,7 @@ local FAIL_MAX = 20          -- refused moves in a row before flying stops
 local SETTLE_CM = 10         -- you moved this much up or down: the ride follows to the new height
 local EDIT_MOVE_CM = 5       -- in the housing editor the ride only follows once you moved this far
 local CLOSE_RAD = 0.001
+local LEAD_MAX = 200         -- a small ride goes at most this far ahead of you
 
 local FALL_MS = 200
 local FALL_CM_S = 600        -- falling faster than this counts as a fall
@@ -24,10 +25,11 @@ local FALL_CM = 2000         -- a fall this long gets you moved to the safe spot
 local PORT_CM = 600          -- a jump in place this big between two looks is travel, not a fall
 
 -- What can be ridden, best first. dy = how far under your feet it sits, yaw/pitch/roll = how it is
--- turned, back = how far behind you its middle sits. up and down are the leans of the two keys:
--- walking forward on a leaning ride climbs or sinks.
+-- turned, back = how far behind you its middle sits. up and down lean it: walking forward climbs or sinks.
 local QUARTER = math.pi / 2
 local LEAN_SMALL, LEAN_MID, LEAN_BIG = math.rad(16), math.rad(20), math.rad(35)
+-- half = a small ride, sent ahead of you as you walk: you only stand on it this far from its middle, and dy
+-- counts from its measured top. large = in a small home the others come first.
 local RIDES = {
     { collectible = 4664, pitch = math.pi, yaw = QUARTER, back = 28,
       level = { dy = -3 }, up = { dy = 2, roll = -LEAN_SMALL }, down = { dy = -3, roll = LEAN_SMALL } },
@@ -37,9 +39,13 @@ local RIDES = {
       level = { dy = -10 }, up = { dy = -24, pitch = LEAN_MID }, down = { dy = -14, pitch = -LEAN_MID } },
     { item = 114362,
       level = { dy = -1 }, up = { dy = -10, pitch = LEAN_MID }, down = { dy = -8, pitch = -LEAN_MID } },
-    { item = 117989, yaw = QUARTER,
+    { item = 117989, yaw = QUARTER, large = true,
       level = { dy = -22 }, up = { dy = -33, roll = LEAN_BIG }, down = { dy = -122, roll = -LEAN_BIG } },
+    { item = 117931, half = 45, top = 13,
+      level = { dy = -1 }, up = { dy = -1, pitch = LEAN_MID }, down = { dy = -1, pitch = -LEAN_MID } },
 }
+local CHEAP = RIDES[#RIDES]
+local CHEAP_ZONES = { 537, 535, 101, 849 }   -- Khenarthi's Roost, Betnikh, Eastmarch, Vvardenfell
 local BY_ITEM, BY_COLLECTIBLE = {}, {}
 for _, ride in ipairs(RIDES) do
     if ride.item then BY_ITEM[ride.item] = ride end
@@ -66,11 +72,17 @@ local function RideName(ride)
     return zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemLinkName(link))
 end
 
--- Every ride's name, for the settings and the "nothing to ride" line.
+-- Every ride's name, for the settings.
 function QOL.FlyRideNames()
     local names = {}
     for i, ride in ipairs(RIDES) do names[i] = RideName(ride) end
-    return table.concat(names, ", ")
+    return table.concat(names, " / ")   -- some names have a comma in them
+end
+
+local function CheapZones()
+    local names = {}
+    for i, zoneId in ipairs(CHEAP_ZONES) do names[i] = zo_strformat("<<C:1>>", GetZoneNameById(zoneId)) end
+    return table.concat(names, " / ")
 end
 
 local function RideOf(id)
@@ -78,10 +90,17 @@ local function RideOf(id)
     return BY_COLLECTIBLE[collectible] or BY_ITEM[itemId]
 end
 
--- Where the ride goes for you standing at x, y, z.
-local function Pose(ride, lean, x, y, z, heading)
-    local behind = ride.back or 0
-    return zo_round(x - behind * math.sin(heading)), zo_round(y + lean.dy), zo_round(z - behind * math.cos(heading)),
+-- Where the ride goes for you standing at x, y, z. aheadX, aheadZ = how far a small ride is sent ahead of
+-- you; on a lean it stays in the slope you walk on.
+local function Pose(ride, lean, x, y, z, heading, aheadX, aheadZ)
+    local behind, dy = ride.back or 0, lean.dy
+    if ride.half then
+        local slope = lean.pitch or 0
+        local forward = aheadX * math.sin(heading) + aheadZ * math.cos(heading)
+        dy = dy - (fly.top or ride.top) / math.cos(slope) + forward * math.tan(slope)
+        x, z = x + aheadX, z + aheadZ
+    end
+    return zo_round(x - behind * math.sin(heading)), zo_round(y + dy), zo_round(z - behind * math.cos(heading)),
         (ride.pitch or 0) + (lean.pitch or 0), heading + (ride.yaw or 0), lean.roll or 0
 end
 
@@ -118,10 +137,15 @@ local function OwnCollectible()
 end
 
 local function InBags()
+    local small = GetHouseCategoryType(GetCurrentZoneHouseId()) == HOUSE_CATEGORY_TYPE_STAPLE
+    local large
     for _, ride in ipairs(RIDES) do
-        if ride.item and HE.FindInBags(ride.item) then return ride end
+        if ride.item and HE.FindInBags(ride.item) then
+            if not (small and ride.large) then return ride end
+            large = ride
+        end
     end
-    return nil
+    return large
 end
 
 -- The ride to use and, when it already stands in this house, its id. Only the owner can place
@@ -166,6 +190,21 @@ local function LeaveRide()
     Say(SI_FURYSQUALITYOFLIFE_FLY_LINKED, name)
 end
 
+-- A move shows one ping after it is sent and lasts until the next one shows. At a run you would be off a
+-- small ride by then, so it goes ahead just far enough that you are still on it at the end.
+local function Ahead(x, z)
+    local now, half = GetGameTimeMilliseconds(), fly.ride.half
+    local lastX, lastZ, elapsed = fly.lastX, fly.lastZ, now - (fly.lastAt or now)
+    fly.lastX, fly.lastZ, fly.lastAt = x, z, now
+    if not half or elapsed <= 0 then return 0, 0 end
+    local dx, dz = x - lastX, z - lastZ
+    local walked = zo_sqrt(dx * dx + dz * dz)
+    local ping = GetLatency()
+    local lead = zo_min(walked / elapsed * (ping + zo_max(ping, STEP_MS)) - half, LEAD_MAX)
+    if lead <= 0 then return 0, 0 end
+    return dx / walked * lead, dz / walked * lead
+end
+
 local function Follow()
     if HE.HouseKey() ~= fly.house or not HE.Placed(fly.id) then
         End()
@@ -179,7 +218,8 @@ local function Follow()
     if math.abs(y - fly.y) > SETTLE_CM then fly.y = y end
     local ride = fly.ride
     local lean = (fly.down and ride.down) or (fly.up and ride.up) or ride.level
-    local px, py, pz, pitch, yaw, roll = Pose(ride, lean, x, fly.y, z, heading)
+    local aheadX, aheadZ = Ahead(x, z)
+    local px, py, pz, pitch, yaw, roll = Pose(ride, lean, x, fly.y, z, heading, aheadX, aheadZ)
     if fly.sx and SameAsSent(px, py, pz, pitch, yaw, roll) then return end
     local editing = GetHousingEditorMode() ~= HOUSING_EDITOR_MODE_DISABLED
     if editing and fly.sx and Distance(px, py, pz, fly.sx, fly.sy, fly.sz) < EDIT_MOVE_CM then return end
@@ -308,6 +348,10 @@ local function Begin(id, home)
     EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_HOUSING_FURNITURE_PLACED)
     local _, y = GetPlayerWorldPositionInHouse()
     fly.id, fly.home, fly.waiting, fly.y, fly.fails = id, home, nil, y, 0
+    if fly.ride.half then   -- where its top is, seen from its own spot
+        local _, _, _, _, top = HousingEditorGetFurnitureLocalBounds(id)
+        fly.top = top > 0 and top * 100 or nil
+    end
     QOL.SV().flyLeft = { house = fly.house, key = HE.Key(id), home = home }
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_ACTIVATED, OnActivated)
     EVENT_MANAGER:UnregisterForUpdate(NAME)   -- the wait for the game's answer
@@ -329,7 +373,7 @@ end
 
 -- Asks the game to place the ride under you; flying starts when the game says it is placed.
 local function Place(ride, x, y, z, heading)
-    local px, py, pz, pitch, yaw, roll = Pose(ride, ride.level, x, y, z, heading)
+    local px, py, pz, pitch, yaw, roll = Pose(ride, ride.level, x, y, z, heading, 0, 0)
     local result
     if ride.collectible then
         result = HousingEditorRequestCollectiblePlacement(ride.collectible, px, py, pz, pitch, yaw, roll)
@@ -355,7 +399,7 @@ local function Start()
     local x, y, z, heading = GetPlayerWorldPositionInHouse()
     local ride, id = Pick(x, y, z)
     if not ride then
-        Say(SI_FURYSQUALITYOFLIFE_FLY_NO_RIDE, QOL.FlyRideNames())
+        Say(SI_FURYSQUALITYOFLIFE_FLY_NO_RIDE, RideName(CHEAP), CheapZones())
         return
     end
     fly = { ride = ride, house = HE.HouseKey() }
