@@ -85,9 +85,27 @@ local function Watch(list, typeId)
 end
 
 local function WatchGameRows(list)
+    -- A game window that builds its list at its first opening has none yet.
+    if not list then return end
     for typeId, dataType in pairs(list.dataTypes) do
         if dataType.height == GAME_ROW then Watch(list, typeId) end
     end
+end
+
+-- The quickslot window builds its list the first time it opens: its rows are watched then.
+local function WatchQuickslots()
+    if QUICKSLOT_KEYBOARD.list then
+        WatchGameRows(QUICKSLOT_KEYBOARD.list)
+        return
+    end
+    SecurePostHook(QUICKSLOT_KEYBOARD, "OnDeferredInitialize", function(window)
+        local first = #watched + 1
+        WatchGameRows(window.list)
+        if rowHeight == GAME_ROW then return end
+        for i = first, #watched do
+            ZO_ScrollList_UpdateDataTypeHeight(window.list, watched[i].typeId, rowHeight)
+        end
+    end)
 end
 
 -- In the bag lists only the game's own item rows: other addons add rows of their own there.
@@ -95,10 +113,11 @@ local function WatchAll()
     for _, inventory in pairs(PLAYER_INVENTORY.inventories) do
         if inventory.listView then Watch(inventory.listView, inventory.listDataType) end
     end
-    local windows = { STORE_WINDOW, BUY_BACK_WINDOW, REPAIR_WINDOW, QUICKSLOT_KEYBOARD, ENCHANTING.inventory,
+    local windows = { STORE_WINDOW, BUY_BACK_WINDOW, REPAIR_WINDOW, ENCHANTING.inventory,
         SMITHING.refinementPanel.inventory, SMITHING.improvementPanel.inventory, SMITHING.deconstructionPanel.inventory,
         UNIVERSAL_DECONSTRUCTION.deconstructionPanel.inventory }
     for _, window in ipairs(windows) do WatchGameRows(window.list) end
+    WatchQuickslots()
 end
 
 local function SetRowHeight(height)

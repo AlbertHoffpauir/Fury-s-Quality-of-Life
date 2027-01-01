@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.28
+- UI tweaks: turning on Slimmer rows no longer gives an error when the quickslot window had not been opened yet. A reload of the UI is enough.
+
 ## 2026.12.31.27
 - Chat times and copy: with Background darkness above 0 the main chat's black starts under the tabs and ends at the window's edge. It reached behind the tabs when no other addon had changed the chat window.
 - Size: 4 lines.
