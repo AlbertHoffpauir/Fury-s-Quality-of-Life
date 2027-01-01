@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.62
+- UI tweaks, "Taller Add-Ons list": the dark sheet under the window is as wide as the window.
+
 ## 2026.12.31.61
 - UI tweaks, "Taller Add-Ons list": a dark sheet under the window, so the chat no longer shows through it, and a little more room under the bottom buttons.
 

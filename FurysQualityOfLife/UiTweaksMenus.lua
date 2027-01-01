@@ -26,7 +26,7 @@ local ADDONS_TITLE, ADDONS_TITLE_AT = 70, 50
 -- room under the buttons, and how much longer the art is than what it must cover (its lower end fades)
 local ADDONS_FOOT, ADDONS_ART = 35, 1.15
 -- the dark sheet under the window: how dark, where it starts from the window's left, how wide
-local ADDONS_SHADE, ADDONS_SHADE_X, ADDONS_SHADE_WIDTH = 0.9, 42, 625
+local ADDONS_SHADE, ADDONS_SHADE_X, ADDONS_SHADE_WIDTH = 0.9, 42, 957
 local addonsShade
 -- most room the buttons under the list may take (a control parked far off the screen must not count)
 local ADDONS_BELOW_MAX = 120
