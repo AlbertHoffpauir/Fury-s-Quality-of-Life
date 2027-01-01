@@ -17,6 +17,8 @@ local FAIL_MAX = 20          -- refused moves in a row before flying stops
 local SETTLE_CM = 10         -- you moved this much up or down: the ride follows to the new height
 local EDIT_MOVE_CM = 5       -- in the housing editor the ride only follows once you moved this far
 local CLOSE_RAD = 0.001
+local TOP_OFF = 5            -- cm the measured height of a small ride may differ from the known one
+local TRACE_MAX = 60
 local LEAD_MAX = 200         -- a small ride goes at most this far ahead of you
 
 local FALL_MS = 200
@@ -29,7 +31,7 @@ local PORT_CM = 600          -- a jump in place this big between two looks is tr
 local QUARTER = math.pi / 2
 local LEAN_SMALL, LEAN_MID, LEAN_BIG = math.rad(16), math.rad(20), math.rad(35)
 -- half = a small ride, sent ahead of you as you walk: you only stand on it this far from its middle, and dy
--- counts from its measured top. large = in a small home the others come first.
+-- counts from its top. large = in a small home the others come first.
 local RIDES = {
     { collectible = 4664, pitch = math.pi, yaw = QUARTER, back = 28,
       level = { dy = -3 }, up = { dy = 2, roll = -LEAN_SMALL }, down = { dy = -3, roll = LEAN_SMALL } },
@@ -42,7 +44,7 @@ local RIDES = {
     { item = 117989, yaw = QUARTER, large = true,
       level = { dy = -22 }, up = { dy = -33, roll = LEAN_BIG }, down = { dy = -122, roll = -LEAN_BIG } },
     { item = 117931, half = 45, top = 13,
-      level = { dy = -1 }, up = { dy = -1, pitch = LEAN_MID }, down = { dy = -1, pitch = -LEAN_MID } },
+      level = { dy = -3 }, up = { dy = -3, pitch = LEAN_MID }, down = { dy = -3, pitch = -LEAN_MID } },
 }
 local CHEAP = RIDES[#RIDES]
 local CHEAP_ZONES = { 537, 535, 101, 849 }   -- Khenarthi's Roost, Betnikh, Eastmarch, Vvardenfell
@@ -90,6 +92,27 @@ local function RideOf(id)
     return BY_COLLECTIBLE[collectible] or BY_ITEM[itemId]
 end
 
+-- How far the top of a small ride is above its own spot. Right after it is placed the game can give a
+-- made-up box, which would send it deep under the floor: a box of the wrong height doesn't count.
+local function Top(ride)
+    if fly.id then
+        local _, low, _, _, high = HousingEditorGetFurnitureLocalBounds(fly.id)
+        if zo_abs((high - low) * 100 - ride.top) < TOP_OFF then return high * 100 end
+    end
+    return ride.top
+end
+
+-- The last moves of a small ride, to read from the saved file when it isn't where it should be.
+local function Trace(x, y, z, px, py, pz, result)
+    local trace = QOL.SV().flyTrace
+    if not trace then return end
+    local ax, ay, az = HousingEditorGetFurnitureWorldPosition(fly.id)
+    local _, low, _, _, high = HousingEditorGetFurnitureLocalBounds(fly.id)
+    trace[#trace + 1] = table.concat({ GetGameTimeMilliseconds(), GetLatency(), x, y, z, px, py, pz, ax, ay, az,
+        zo_roundToNearest(low, 0.001), zo_roundToNearest(high, 0.001), result }, " ")
+    if #trace > TRACE_MAX then table.remove(trace, 1) end
+end
+
 -- Where the ride goes for you standing at x, y, z. aheadX, aheadZ = how far a small ride is sent ahead of
 -- you; on a lean it stays in the slope you walk on.
 local function Pose(ride, lean, x, y, z, heading, aheadX, aheadZ)
@@ -97,7 +120,7 @@ local function Pose(ride, lean, x, y, z, heading, aheadX, aheadZ)
     if ride.half then
         local slope = lean.pitch or 0
         local forward = aheadX * math.sin(heading) + aheadZ * math.cos(heading)
-        dy = dy - (fly.top or ride.top) / math.cos(slope) + forward * math.tan(slope)
+        dy = dy - Top(ride) / math.cos(slope) + forward * math.tan(slope)
         x, z = x + aheadX, z + aheadZ
     end
     return zo_round(x - behind * math.sin(heading)), zo_round(y + dy), zo_round(z - behind * math.cos(heading)),
@@ -225,6 +248,7 @@ local function Follow()
     if editing and fly.sx and Distance(px, py, pz, fly.sx, fly.sy, fly.sz) < EDIT_MOVE_CM then return end
     HE.Expect(fly.id)
     local result = HousingEditorRequestChangePositionAndOrientation(fly.id, px, py, pz, pitch, yaw, roll)
+    Trace(x, y, z, px, py, pz, result)
     if result == HOUSING_REQUEST_RESULT_SUCCESS then
         fly.fails = 0
         fly.sx, fly.sy, fly.sz, fly.spitch, fly.syaw, fly.sroll = px, py, pz, pitch, yaw, roll
@@ -348,10 +372,7 @@ local function Begin(id, home)
     EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_HOUSING_FURNITURE_PLACED)
     local _, y = GetPlayerWorldPositionInHouse()
     fly.id, fly.home, fly.waiting, fly.y, fly.fails = id, home, nil, y, 0
-    if fly.ride.half then   -- where its top is, seen from its own spot
-        local _, _, _, _, top = HousingEditorGetFurnitureLocalBounds(id)
-        fly.top = top > 0 and top * 100 or nil
-    end
+    QOL.SV().flyTrace = fly.ride.half and {} or nil
     QOL.SV().flyLeft = { house = fly.house, key = HE.Key(id), home = home }
     EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_ACTIVATED, OnActivated)
     EVENT_MANAGER:UnregisterForUpdate(NAME)   -- the wait for the game's answer

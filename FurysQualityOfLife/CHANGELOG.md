@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.14
+- Housefly: the height the game gives for a Rough Crate Lid is checked before it is used, so a wrong one can't send the lid deep under the floor.
+- Housefly: the last moves of the lid are kept in the saved file, to find out what went wrong if it still isn't under you.
+- Size: about 20 lines.
+
 ## 2027.01.01.13
 - Housefly, new: it also rides the Rough Crate Lid, 100 gold from the furnishing vendors and small enough for any home. In your own house it works straight from your bags. It is small, so it is sent a little ahead of you as you walk.
 - Housefly: in a small home a smaller ride from your bags comes before Rough Planks, Wide.
