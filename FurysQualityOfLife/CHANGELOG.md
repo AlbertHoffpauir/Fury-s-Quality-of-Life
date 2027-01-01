@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.18
+- Werewolf: all four names start with Werewolf, so they stand together in the list.
+- Size: no change.
+
 ## 2027.01.01.17
 - Werewolf: holding the key for Pounce and holding it to turn back into a human are two switches now, so the box has four. If the old one was on, both are on.
 - Werewolf: you set how many seconds after your last hit the feeding prompt comes back (1 to 10, 2 at first).

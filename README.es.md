@@ -395,10 +395,10 @@ Dónde aparece:
 
 *Cuatro opciones, todas desactivadas al principio. Solo actúan mientras eres hombre lobo.*  
 
-- **Mantener para Pounce:** Pounce y sus variantes solo se activan si mantienes la tecla medio segundo. Mientras la habilidad es Carnage, basta una pulsación normal. Solo teclado y ratón.
-- **Mantener para volver a humano:** lo mismo para la habilidad máxima que te devuelve a tu forma humana. Mientras es Rampage, basta una pulsación normal.
-- **Ocultar Insatiable Hunger en combate:** el aviso de devorar no aparece mientras golpeas a enemigos. Vuelve 2 segundos después de tu último golpe directo, o tras los segundos que elijas (de 1 a 10).
-- **Feeding Frenzy primero:** cuando se ofrecen varias sinergias, esta va primero. Puede que otra sinergia tenga que esperar.
+- **Hombre lobo: Mantener para Pounce:** Pounce y sus variantes solo se activan si mantienes la tecla medio segundo. Mientras la habilidad es Carnage, basta una pulsación normal. Solo teclado y ratón.
+- **Hombre lobo: Mantener para volver a humano:** lo mismo para la habilidad máxima que te devuelve a tu forma humana. Mientras es Rampage, basta una pulsación normal.
+- **Hombre lobo: Ocultar Insatiable Hunger en combate:** el aviso de devorar no aparece mientras golpeas a enemigos. Vuelve 2 segundos después de tu último golpe directo, o tras los segundos que elijas (de 1 a 10).
+- **Hombre lobo: Feeding Frenzy primero:** cuando se ofrecen varias sinergias, esta va primero. Puede que otra sinergia tenga que esperar.
 
 ## Revisión de equipo
 
