@@ -31,11 +31,11 @@ local WINDOWS = { "ZO_Skills", "ZO_CompanionSkills_Panel_Keyboard", "ZO_StatsPan
     "ZO_GuildBrowser_GuildList_Keyboard_TopLevel", "ZO_GuildBrowser_ApplicationsList_Keyboard_TopLevel",
     "ZO_GuildRecruitment_Keyboard_TopLevel", "ZO_GuildRecruitment_ApplicationsList_Keyboard_TopLevel",
     "ZO_GuildRecruitment_Blacklist_Keyboard_TopLevel", "ZO_Help", "ZO_TradingHouse",
-    "ZO_RestyleStationTopLevel_Keyboard" }
+    "ZO_RestyleStationTopLevel_Keyboard", "ZO_Armory_Keyboard_TopLevel" }
 -- These have nothing that can grow: they only go up with the top of their background.
 local FIXED = { "ZO_SharedTitle", "ZO_SharedRightPanelTitle", "ZO_MainMenuSceneGroupBar", "ZO_GuildSelector",
     "ZO_TradingHouseTitle", "ZO_MailSend", "ZO_Trade", "ZO_GuildCreate", "ZO_GuildHeraldry",
-    "ZO_GuildMailManagement", "ZO_CampaignOverview", "ZO_PlayerEmote_Keyboard_TopLevel",
+    "ZO_GuildMailManagement", "ZO_CampaignOverview", "ZO_CampaignSelector", "ZO_PlayerEmote_Keyboard_TopLevel",
     "ZO_Daily_Login_Rewards_Keyboard", "ZO_HelpCustomerService_Keyboard",
     "ZO_GuildBrowser_GuildInfo_Keyboard_TopLevel", "ZO_GuildBrowser_ApplicationsDefaultMessage_Keyboard_TopLevel",
     "ZO_GuildRecruitment_ApplicationsDefaultMessage_Keyboard_TopLevel", "ZO_GuildListing_Keyboard_TopLevel",

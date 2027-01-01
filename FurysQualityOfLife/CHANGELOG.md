@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.05
+- UI tweaks, "Taller lists": the game's armory station window reaches from top to bottom like its background, and the campaign drop-down goes up with its window.
+
 ## 2027.01.01.04
 - Chat times and copy: after a login or /reloadui each chat box gets its old lines in one go again. In .03 they came a few per frame and every box scrolled through them. They are still made ready over several frames, so the freeze stays away.
 
