@@ -456,6 +456,8 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - **Copy chat:** Opens all your saved chat as text. Pick the account, channels, zone languages and guilds, search it, then select and press Ctrl+C. Right-click the time or words of a line > Copy this chat tab opens it with that tab's channels.
 - **The chat never hides by itself:** The game tucks the chat away in the Esc menu, in Settings and on other big screens. On: it stays open there, and so do your chat windows. It can cover part of a big screen.
 - **Same chat on all characters:** The game keeps the chat's spot, size, tabs, channels and colors for each character. On: they are the same on all characters of this account. The character you are on now sets them. What you change later on any character, the others get at their next login.
+- **Travel in the menu of a name:** Right-click a name in the chat: "Travel to Player" is there when the player is online and in your group, on your friends list or in one of your guilds.
+- **Show when new lines come below:** While you are scrolled up, a small sign at the bottom of the main chat tells you that new lines came. Click it to go down to them.
 - **Web addresses can be clicked:** A web address in chat lights up in light blue. Click it and the game asks before it opens your browser. Right-click still copies the line.
 - **Hide repeated zone messages:** The same message of the same player shows only once every 3 minutes in zone chat. The repeats aren't saved either.
 - **Each tab remembers its channel:** Click a tab and you talk in the channel you used there last, each account by itself. Pick the channel once in each tab.

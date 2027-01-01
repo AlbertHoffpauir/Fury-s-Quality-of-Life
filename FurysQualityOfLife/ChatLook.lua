@@ -44,6 +44,10 @@ function Look.TakeOver()
         S.chatSame = later.chatSyncConfig
         later.chatSyncConfig = nil
     end
+    if later and later.chatScrolledUpWarning ~= nil then
+        S.chatNewLines = later.chatScrolledUpWarning
+        later.chatScrolledUpWarning = nil
+    end
     if later and later.windowDarkness then
         S.chatDark = zo_clamp((later.windowDarkness - 1) * 10, 0, 100)
         later.windowDarkness = nil
@@ -196,6 +200,7 @@ local function WakeUp()
 end
 
 function Look.Apply()
+    QOL.RefreshChatNewLines()
     local main = CHAT_SYSTEM.primaryContainer   -- the only one the game keeps
     if not followed then SecurePostHook(main, "FadeOut", FadeBack) end
     followed = true
@@ -207,6 +212,72 @@ function Look.Apply()
     QOL.RefreshChatDark()
     main:FadeOut()
     WakeUp()
+end
+
+-- New lines below (chatNewLines): a sign at the bottom of the main chat when a line comes while you are scrolled up. It is
+-- looked after only while it shows, and goes once you are at the bottom or on another tab.
+local SIGN = QOL.name .. "ChatSign"
+local SIGN_MS = 250
+local sign, signFor, signing
+
+local function HideSign()
+    EVENT_MANAGER:UnregisterForUpdate(SIGN)
+    sign:SetHidden(true)
+    signFor = nil
+end
+
+local function WatchSign()
+    local now = CHAT_SYSTEM.primaryContainer.currentBuffer
+    local wanted = S.chatNewLines and S.ownChat
+    if wanted and now == signFor and now:GetScrollPosition() >= 1 then return end
+    HideSign()
+end
+
+local function ToBottom()
+    local main = CHAT_SYSTEM.primaryContainer
+    main.currentBuffer:SetScrollPosition(0)
+    if main.SyncScrollToBuffer then main:SyncScrollToBuffer() end
+    HideSign()
+end
+
+local function MakeSign()
+    sign = WINDOW_MANAGER:CreateControl(SIGN, ZO_ChatWindow, CT_BUTTON)
+    sign:SetFont("ZoFontGameSmall")
+    sign:SetText(GetString(SI_FURYSQUALITYOFLIFE_OWNCHAT_NEWLINES))
+    sign:SetNormalFontColor(ZO_SELECTED_TEXT:UnpackRGBA())
+    sign:SetMouseOverFontColor(ZO_HIGHLIGHT_TEXT:UnpackRGBA())
+    sign:SetDimensions(sign:GetLabelControl():GetTextWidth() + 24, 22)
+    sign:SetInheritAlpha(false)      -- seen while the rest of the chat has faded
+    sign:SetDrawTier(DT_HIGH)
+    sign:SetHandler("OnClicked", ToBottom)
+    local bg = WINDOW_MANAGER:CreateControl(SIGN .. "Bg", sign, CT_BACKDROP)
+    bg:SetAnchorFill(sign)
+    bg:SetCenterColor(0, 0, 0, 0.9)
+    bg:SetEdgeTexture("", 1, 1, 1)
+    bg:SetEdgeColor(ZO_SELECTED_TEXT:UnpackRGB())
+    bg:SetDrawLevel(0)
+    sign:GetLabelControl():SetDrawLevel(1)
+end
+
+local function OnLine(_, category)
+    if signFor or not S.chatNewLines or not category or not QOL.OwnChatSince() then return end
+    local main = CHAT_SYSTEM.primaryContainer
+    local buffer = main.currentBuffer
+    if not buffer or buffer:GetScrollPosition() < 1 then return end
+    local tab = buffer:GetParent().tab
+    if not tab or not IsChatContainerTabCategoryEnabled(main.id, tab.index, category) then return end
+    if not sign then MakeSign() end
+    signFor = buffer
+    sign:ClearAnchors()
+    sign:SetAnchor(BOTTOM, buffer, BOTTOM, 0, -2)
+    sign:SetHidden(false)
+    EVENT_MANAGER:RegisterForUpdate(SIGN, SIGN_MS, WatchSign)
+end
+
+function QOL.RefreshChatNewLines()
+    if signing or not S.chatNewLines or not S.ownChat then return end
+    signing = true
+    CHAT_ROUTER:RegisterCallback("FormattedChatMessage", OnLine)
 end
 
 -- The same chat on all characters (chatSame). The game keeps the chat's spot, size, tabs and colors per character. Here

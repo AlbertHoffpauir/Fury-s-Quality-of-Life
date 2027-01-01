@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.33
+- Chat times and copy: new switch "Travel in the menu of a name". Right-click a name in the chat to travel to a player of your group, your friends or your guilds who is online.
+- Chat times and copy: new switch "Show when new lines come below". While you are scrolled up, a small sign at the bottom of the main chat says so; a click takes you down.
+- Both are off at first; on if your pChat settings said so.
+- Size: about 140 lines, nothing runs while the switches are off.
+
 ## 2026.12.31.32
 - UI tweaks: new switch "Shorter top in the bag". The row with ITEMS and the bag's tabs moves to just above the window and the list starts higher. Starts off. A reload of the UI is enough.
 - UI tweaks: the row height slider of Slimmer rows now goes down to 28 (was 36).

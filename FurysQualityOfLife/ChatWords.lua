@@ -17,6 +17,7 @@ local addresses = {}           -- [line number] = its web addresses in order
 local wordsOf, wordList        -- the setting as text, and as a list
 local seen, seenCount = {}, 0  -- [player and words] = when it was shown
 local following, settling = false, false
+local menuHooked = false
 
 -- Your words
 local function MyWords()
@@ -210,9 +211,67 @@ local function TakeTabs()
     end
 end
 
+-- Travel, in the menu of a name. The name is an account ("@Name") or a character.
+local function IsThem(name, account, character)
+    if string.sub(name, 1, 1) == "@" then return name == account end
+    return character ~= nil and character ~= "" and name == zo_strformat(SI_UNIT_NAME, character)
+end
+
+local function InGroup(name)
+    for index = 1, GetGroupSize() do
+        local tag = GetGroupUnitTagByIndex(index)
+        if IsThem(name, GetUnitDisplayName(tag), GetUnitName(tag)) then return tag end
+    end
+end
+
+local function OnlineFriend(name)
+    for index = 1, GetNumFriends() do
+        local account, _, status = GetFriendInfo(index)
+        local _, character = GetFriendCharacterInfo(index)
+        if IsThem(name, account, character) then return status ~= PLAYER_STATUS_OFFLINE and account end
+    end
+end
+
+local function OnlineMember(guild, name)
+    for index = 1, GetNumGuildMembers(guild) do
+        local account, _, _, status = GetGuildMemberInfo(guild, index)
+        local _, character = GetGuildMemberCharacterInfo(guild, index)
+        if IsThem(name, account, character) then return status ~= PLAYER_STATUS_OFFLINE and account end
+    end
+end
+
+-- The game lets you travel to your group, your friends and members of your guilds. Returns its function and the name for it.
+local function WayTo(name)
+    local tag = InGroup(name)
+    if tag then return IsUnitOnline(tag) and JumpToGroupMember, GetUnitName(tag) end
+    local friend = OnlineFriend(name)
+    if friend then return JumpToFriend, friend end
+    for index = 1, GetNumGuilds() do
+        local member = OnlineMember(GetGuildId(index), name)
+        if member then return JumpToGuildMember, member end
+    end
+end
+
+local function AddTravel(_, name)
+    if not S.chatTravel or not QOL.OwnChatSince() or not name then return end
+    name = zo_strformat(SI_UNIT_NAME, name)
+    if IsThem(name, GetDisplayName(), GetUnitName("player")) then return end
+    local Jump, who = WayTo(name)
+    if not Jump then return end
+    AddMenuItem(GetString(SI_SOCIAL_MENU_JUMP_TO_PLAYER), function() Jump(who) end)
+    ShowMenu()
+end
+
+function QOL.RefreshChatTravel()
+    if menuHooked or not S.chatTravel or not S.ownChat then return end
+    menuHooked = true
+    SecurePostHook(CHAT_SYSTEM, "ShowPlayerContextMenu", AddTravel)
+end
+
 -- Once the chat stands after a login.
 function Words.Settle()
     TakeTabs()
+    QOL.RefreshChatTravel()
     if following then return end
     following = true
     SecurePostHook(CHAT_SYSTEM, "SetChannel", NoteChannel)
@@ -229,6 +288,10 @@ end
 
 function Words.TakeOver()
     local later = S.chatLook and S.chatLook.later
+    if later and later.teleportContextMenuAtChat ~= nil then
+        S.chatTravel = later.teleportContextMenuAtChat
+        later.teleportContextMenuAtChat = nil
+    end
     if not later or later.extras == nil then return end
     S.chatWords = string.gsub(zo_strtrim(later.extras), "%s*\n%s*", ", ")
     if string.find(later.color or "", "^%x%x%x%x%x%x$") then S.chatWordColor = later.color end
