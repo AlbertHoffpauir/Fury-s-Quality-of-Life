@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.15
+- Housefly: the recording of the Rough Crate Lid's moves is out again, and the lid is placed at its right height from the start.
+- Size: about 15 lines fewer.
+
 ## 2027.01.01.14
 - Housefly: the height the game gives for a Rough Crate Lid is checked before it is used, so a wrong one can't send the lid deep under the floor.
 - Housefly: the last moves of the lid are kept in the saved file, to find out what went wrong if it still isn't under you.
