@@ -69,6 +69,10 @@ local BANK_HOMES = { ZO_PlayerBank = true, ZO_HouseBank = true, ZO_GuildBank = t
 local BANK_SEARCH_Y, BANK_HEADINGS_Y = -20, 103
 local shortTop, fitBanks = false, false
 local headingsKept = {}
+-- the game's footprint for a right-hand window: its offset from the screen's right middle, and its height
+local FOOT_Y, FOOT_HEIGHT = 32, 690
+local found, seen, named = {}, {}, {}
+local growing, scenesWatched = false, false
 
 -- Every window is placed from the game's own spot: a window another addon has moved is left alone.
 local function GamePlace(control)
@@ -183,11 +187,40 @@ end
 -- With the game's top menu on screen the windows start under it, without it near the screen's top.
 local function FitPanel()
     roomBelow = ROOM_BELOW - QOL.KeyBarSaving()
-    local grow = tall and GuiRoot:GetHeight() - ROOM_BAR - roomBelow > GAME_BG_HEIGHT
-    PlaceAll(BACKGROUNDS, ART, grow)
-    PlaceAll(WINDOWS, STRETCH, grow)
-    PlaceAll(FIXED, RIDE, grow)
-    FitSidePanel(grow)
+    growing = tall and GuiRoot:GetHeight() - ROOM_BAR - roomBelow > GAME_BG_HEIGHT
+    PlaceAll(BACKGROUNDS, ART, growing)
+    PlaceAll(WINDOWS, STRETCH, growing)
+    PlaceAll(FIXED, RIDE, growing)
+    for _, control in ipairs(found) do Place(control, STRETCH, growing) end
+    FitSidePanel(growing)
+end
+
+-- Other addons build windows on the game's own right-hand footprint (same spot, same size) and show them
+-- on the game's background. Such a window is found when its screen first shows and grows like the game's.
+local function OnFootprint(control)
+    if type(control) ~= "userdata" or seen[control] or named[control:GetName()] then return false end
+    seen[control] = true
+    local place = GamePlace(control)
+    return place and place.point == RIGHT and place.y == FOOT_Y and place.height == FOOT_HEIGHT
+end
+
+local function FindWindows(scene, _, newState)
+    if not tall or newState ~= SCENE_SHOWING then return end
+    for _, fragment in ipairs(scene.fragments) do
+        if OnFootprint(fragment.control) then
+            found[#found + 1] = fragment.control
+            Place(fragment.control, STRETCH, growing)
+        end
+    end
+end
+
+local function WatchScenes()
+    if scenesWatched then return end
+    scenesWatched = true
+    for _, names in ipairs({ BACKGROUNDS, WINDOWS, FIXED }) do
+        for _, name in ipairs(names) do named[name] = true end
+    end
+    SCENE_MANAGER:RegisterCallback("SceneStateChanged", FindWindows)
 end
 
 local function WatchTopBar()
@@ -451,6 +484,7 @@ function QOL.RefreshUiLists()
     if wantTall ~= tall then
         tall = wantTall
         WatchTopBar()
+        if tall then WatchScenes() end
         FitPanel()
         WatchScreenSize(tall)
         if tall then QOL.WatchStations() end

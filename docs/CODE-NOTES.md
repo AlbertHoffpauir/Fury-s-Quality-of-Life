@@ -250,6 +250,11 @@ scene's marker control (STATIONS) is hidden, looked at every 250 ms while the st
 the room its buttons need at the first OnShow (ReadAddons), then lifts the title to 50 and grows the list to the
 screen's bottom; draw tier HIGH so the chat is under it.
 
+Taller lists, windows it doesn't name (UiTweaksLists.lua FindWindows): at every SceneStateChanged SHOWING the scene's
+fragments are looked through once; a control at the game's ZO_RightPanelFootPrint spot (RIGHT of GuiRoot, y 32, 690
+high) that is not in BACKGROUNDS / WINDOWS / FIXED is kept in `found` and placed like WINDOWS. Jan 1 2027: 48 of the
+game's 49 footprint windows are named (the 49th, ZO_Market_Currency_Keyboard, has nothing to grow).
+
 Loot window fits the loot (uiLootFit, QOL.RefreshUiLoot): post hooks on LOOT_WINDOW. After UpdateList the
 game's empty rows (its row type 2) leave the list, ZO_Loot gets the height of its rows (at most ten) and the
 art stretches; after SetUpLootItem a row gets an own label with value x count; AnimateNextShow is undone, so

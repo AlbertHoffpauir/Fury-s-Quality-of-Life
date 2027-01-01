@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.60
+- UI tweaks, "Taller lists": windows that other addons build on the game's own right-hand window frame now grow too, so their list no longer sits small in a tall background.
+
 ## 2026.12.31.59
 - UI tweaks: the hidden background behind another addon's own station window now also works at the enchanting table, and follows that addon's button that switches back to the game's window.
 
