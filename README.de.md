@@ -604,6 +604,7 @@ Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord lie
 - **Kompass im Kampf rot:** Der Rahmen des Kompasses ist rot, solange du im Kampf bist.
 - **Dunkle Hintergründe:** Tooltips, Dialogfenster, die Anzeige für Bildrate und Latenz und die Listenfenster bekommen einen dunklen Hintergrund.
 - **Kurze Zahlen unter der Tasche:** Platz in Tasche und Bank als Symbol mit Zahlen, der Feilschbonus beim Hehler als Prozentzahl.
+- **Keine Kameradrehung in Menüs:** Die Kamera bleibt, wo sie ist, wenn du die Tasche, die Fertigkeiten oder das Tagebuch öffnest.
 - Jedes hat seinen eigenen Schalter; Ausschalten stellt Größen und Zeiten des Spiels wieder her. Wenn ein anderes Addon dieselben Fenster ändert, schalte es dort oder hier aus, damit sie sich nicht in die Quere kommen.
 
 ## Auto-Einladung

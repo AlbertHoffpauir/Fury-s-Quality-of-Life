@@ -84,7 +84,7 @@ local KINDS = {
         rows = {
             { "UiLists", on = "uiTallLists" }, { "UiLists", on = "uiSlimRows" }, { "UiLists", on = "uiIconStill" },
             { "UiLists", on = "uiShortTop" },
-            { "UiMenus", on = "uiQuickMenus" }, { "UiKeyBar", on = "uiSmallBar" },
+            { "UiMenus", on = "uiQuickMenus" }, { "UiTurn", on = "uiNoTurn" }, { "UiKeyBar", on = "uiSmallBar" },
             { "UiOpen", on = "uiOpenQuests" }, { "UiOpen", on = "uiOpenSkills" },
             { "UiCompass", on = "uiCompassRed" }, { "UiDark", on = "uiDarkBacks" }, { "UiShort", on = "uiShortFooter" },
         } },
@@ -228,6 +228,7 @@ local INFO = {
     uiTallLists = { about = { SI_FURYSQUALITYOFLIFE_UI_LISTS_ABOUT } },
     uiQuickMenus = { about = { SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT } },
     uiSmallBar = { about = { SI_FURYSQUALITYOFLIFE_UI_KEYBAR_ABOUT } },
+    uiNoTurn = { about = { SI_FURYSQUALITYOFLIFE_UI_TURN_ABOUT } },
     uiDarkBacks = { about = { SI_FURYSQUALITYOFLIFE_UI_DARK_ABOUT } },
     uiShortFooter = { about = { SI_FURYSQUALITYOFLIFE_UI_SHORT_ABOUT } },
     uiCompassRed = { about = { SI_FURYSQUALITYOFLIFE_UI_COMPASS_ABOUT } },

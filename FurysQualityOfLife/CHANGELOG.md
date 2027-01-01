@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.50
+- UI tweaks: new switch "No camera turn in menus". The camera stays where it is when you open the bag, the skills or the journal; it still turns while you preview an item on your character. Off at first. A reload of the UI is enough.
+
 ## 2026.12.31.49
 - UI tweaks, Dark backs: fixed the error "Too many anchors processed" when the switch was turned on.
 - UI tweaks, Short numbers under the bag: works beside addons that write the space line themselves (the line kept its sentence); a count such an addon adds behind the numbers stays. A reload of the UI is enough.

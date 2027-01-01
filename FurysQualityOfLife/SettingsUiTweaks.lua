@@ -38,6 +38,14 @@ function B.UiMenus()
     })
 end
 
+function B.UiTurn()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_TURN), On("uiNoTurn"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_UI_TURN_ABOUT)),
+        Tick("uiNoTurn", Text(SI_FURYSQUALITYOFLIFE_UI_TURN), Text(SI_FURYSQUALITYOFLIFE_UI_TURN_TIP), QOL.RefreshUiTurn),
+        OtherAddons(),
+    })
+end
+
 function B.UiKeyBar()
     return Box(Text(SI_FURYSQUALITYOFLIFE_UI_KEYBAR), On("uiSmallBar"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_UI_KEYBAR_ABOUT)),

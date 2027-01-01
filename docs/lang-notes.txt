@@ -2318,3 +2318,6 @@ SI_FURYSQUALITYOFLIFE_UI_SHORT_TOP_TIP	hover tip of that check box | two or thre
 SI_FURYSQUALITYOFLIFE_DESTROY_WRITS_ASK	confirm pop-up body before event writs are destroyed | one or two lines | the list of writs follows
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_DESTROY_WRITS	key name in Controls | ~35 chars | same words as the key bar entry
 SI_FURYSQUALITYOFLIFE_DESTROY_WRITS_MORE	last line of that list when it is cut | short | <<1>> = how many more names
+SI_FURYSQUALITYOFLIFE_UI_TURN	check box + box title | ~40 chars | the camera no longer swings to the character's front in menus
+SI_FURYSQUALITYOFLIFE_UI_TURN_ABOUT	note on top of that box | a few lines |
+SI_FURYSQUALITYOFLIFE_UI_TURN_TIP	hover tip of that check box | two lines |

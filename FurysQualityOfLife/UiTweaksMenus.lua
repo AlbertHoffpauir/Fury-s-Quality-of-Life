@@ -1,4 +1,4 @@
--- Fury's Quality of Life - UI tweaks: quick menus and the smaller key bar. The game fades its windows
+-- Fury's Quality of Life - UI tweaks: quick menus, the smaller key bar, no camera turn. The game fades its windows
 -- in and out over a fifth of a second. Each fading part of each menu keeps its own time, so this goes
 -- through them once and sets a shorter one. The key bar at the bottom gets lower through the game's
 -- own style table for it. Turning a switch off puts the game's own values back.
@@ -14,6 +14,11 @@ local SMALL_NAME_FONT = "$(BOLD_FONT)|$(KB_18)|soft-shadow-thick"
 local SMALL_KEY_FONT = "$(MEDIUM_FONT)|$(KB_15)|soft-shadow-thin"
 local SMALL_PADDING = 26
 local smallBar, barHooked = false, false
+-- The game's scene names of the bag, the skills and the journal.
+local TURN_SCENES = { "inventory", "skills", "questJournal" }
+local PREVIEW_ENDED = "EndCurrentPreview"
+local noTurn, turnHooked = false, false
+local turns = {}
 
 local function Retime(fragment, ms)
     if fragment.animationTemplate == FADE and fragment.duration then
@@ -90,8 +95,51 @@ function QOL.RefreshUiKeyBar()
     QOL.RefitUiLists()
 end
 
+-- The camera turn is one part of the scene. Only a scene that had it from the game gets it back.
+local function FitTurn(scene, want)
+    local has = scene:HasFragment(FRAME_PLAYER_FRAGMENT)
+    turns[scene] = turns[scene] or has
+    if not turns[scene] or has == want then return end
+    if want then
+        scene:AddFragment(FRAME_PLAYER_FRAGMENT)
+    else
+        scene:RemoveFragment(FRAME_PLAYER_FRAGMENT)
+    end
+end
+
+local function FitTurns(previewing)
+    local want = previewing or not noTurn
+    for _, name in ipairs(TURN_SCENES) do
+        local scene = SCENE_MANAGER:GetScene(name)
+        if scene then FitTurn(scene, want) end
+    end
+end
+
+-- An item shown on the character needs the turn, or the player looks at their own back.
+local function OnPreview()
+    if noTurn and GetPreviewModeEnabled() then FitTurns(true) end
+end
+
+local function OnPreviewEnd()
+    if noTurn then FitTurns(false) end
+end
+
+function QOL.RefreshUiTurn()
+    local want = QOL.SV().uiNoTurn == true
+    if want == noTurn then return end
+    noTurn = want
+    -- Without the game's preview object (a test game) the switch still works, previews get no turn.
+    if not turnHooked and ITEM_PREVIEW_KEYBOARD then
+        turnHooked = true
+        SecurePostHook(ITEM_PREVIEW_KEYBOARD, "SharedPreviewSetup", OnPreview)
+        ITEM_PREVIEW_KEYBOARD:RegisterCallback(PREVIEW_ENDED, OnPreviewEnd)
+    end
+    FitTurns(false)
+end
+
 function QOL.InitUiMenus()
     local sv = QOL.SV()
+    if sv.uiNoTurn then QOL.RefreshUiTurn() end
     if sv.uiQuickMenus then QOL.RefreshUiMenus() end
     if sv.uiSmallBar then QOL.RefreshUiKeyBar() end
 end

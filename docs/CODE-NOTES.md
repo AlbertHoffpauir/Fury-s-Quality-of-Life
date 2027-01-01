@@ -221,6 +221,15 @@ Destroy event writs, moved out of Automation.lua: which items count, the destroy
 with the list that the key bar entry and the key show first (QOL.AskDestroyEventWrits). The key bar
 entries themselves are in Automation.lua.
 
+## UiTweaksMenus.lua
+
+UI tweaks on the game's menus: quick menus (fade times of every scene's fragments), the smaller key
+bar, and no camera turn (uiNoTurn, QOL.RefreshUiTurn). The camera swing to the character's front is
+FRAME_PLAYER_FRAGMENT on a scene; it is taken out of the scenes "inventory", "skills", "questJournal"
+and put back when the switch goes off. While an item preview runs (post hook on ITEM_PREVIEW_KEYBOARD's
+SharedPreviewSetup until its "EndCurrentPreview" callback) the scenes have it again. The game's camera
+setting CameraFramingTransitionEnabled does not stop the turn (tried in game).
+
 ## UiTweaksHud.lua
 
 UI tweaks on the screen you play on. So far: the compass frame turns red in combat (uiCompassRed,

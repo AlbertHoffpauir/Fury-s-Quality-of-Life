@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.49"
+QOL.version = "2026.12.31.50"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -401,6 +401,7 @@ local defaults = {
     uiIconStill = false,       -- an item's icon does not grow under the mouse
     uiShortTop = false,        -- the bag's title row sits above the window, the list starts higher
     uiQuickMenus = false,      -- menus open and close without the fade
+    uiNoTurn = false,          -- the camera stays put when the bag, skills or journal open
     uiSmallBar = false,        -- the key bar at the bottom lower, with smaller text
     uiMenuFade = 20,           -- ...in this many milliseconds (the game's own: 200)
     uiDarkBacks = false,       -- near-black back behind tooltips, pop-up boxes and the frame rate meter
