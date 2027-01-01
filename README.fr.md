@@ -929,8 +929,6 @@ Code source : [GitHub](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life
 - Les fonctions de nourriture utilisent **LibFoodDrinkBuff** de Scootworks et Baertram (requise depuis la 1.0.40).
 - Détails de l'API du jeu tirés du wiki ESOUI et du code source de l'interface d'ESO de ZeniMax.
 - Licence : PolyForm Noncommercial 1.0.0. Libre d'utilisation et de partage ; la vente nécessite une licence séparée de l'auteur.
-
-**Mention sur l'IA :** Le code de cet addon a été écrit avec l'aide de l'IA, à partir de mes conceptions et de mes directives. Je teste chaque version en jeu sur mes propres personnages avant sa sortie, et j'en assure la maintenance.
 <!-- /md-only -->
 
 ## Licence

@@ -2,8 +2,6 @@
 
 *This is the full guide. The [ESOUI page](https://www.esoui.com/downloads/info5115.html) has the short version. Download it there or in Minion.*
 
-**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game on my own characters before it goes up, and I maintain it.  
-
 **Credits**
 
 - Settings page uses **LibAddonMenu-2.0** by Seerah and sirinsidiator.

@@ -929,8 +929,6 @@ Código fuente: [GitHub](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Li
 - Las funciones de comida usan **LibFoodDrinkBuff** de Scootworks y Baertram (obligatoria desde la 1.0.40).
 - Detalles de la API del juego tomados de la wiki de ESOUI y del código fuente de la interfaz de ESO de ZeniMax.
 - Licencia: PolyForm Noncommercial 1.0.0. Libre para usar y compartir; venderlo requiere una licencia aparte del autor.
-
-**Aviso sobre IA:** El código de este addon se escribió con la ayuda de IA, a partir de mis diseños e indicaciones. Pruebo cada versión en el juego con mis propios personajes antes de publicarla, y me encargo de mantenerlo.
 <!-- /md-only -->
 
 ## Licencia

@@ -929,8 +929,6 @@ Quality of Life 是一个装满小帮手的插件，用于日常游玩。它替�
 - 食物功能使用 Scootworks 和 Baertram 的 **LibFoodDrinkBuff**（自 1.0.40 起为必需）。
 - 游戏 API 的细节来自 ESOUI wiki 和 ZeniMax 的 ESO UI 源代码。
 - 许可证：PolyForm Noncommercial 1.0.0。可免费使用和分享；出售需要另外取得作者的许可。
-
-**关于 AI：** 这个插件的代码是在 AI 的协助下，按照我的设计和指示编写的。每个版本发布前，我都会用自己的角色进游戏测试，并由我负责维护。
 <!-- /md-only -->
 
 ## 许可证

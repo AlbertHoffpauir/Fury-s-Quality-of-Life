@@ -927,8 +927,6 @@ Source code: [GitHub](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life)
 - The food features use **LibFoodDrinkBuff** by Scootworks and Baertram (required since 1.0.40).
 - Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.
 - License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.
-
-**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game on my own characters before it goes up, and I maintain it.
 <!-- /md-only -->
 
 ## License
