@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.08
+- Fixed: with the UI tweak "Menus don't stop what you are doing" on, the mail window stayed empty or showed mails you could not open, take from or delete. The switch no longer gets in the way of the mailbox.
+
 ## 2027.01.01.07
 - **Restart the game once after this update** (a reload of the UI is not enough): the addon has new files, and the game only finds new files at a start.
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.

@@ -19,7 +19,7 @@ local TURN_SCENES = { "inventory", "skills", "questJournal" }
 local PREVIEW_ENDED = "EndCurrentPreview"
 local noTurn, turnHooked = false, false
 local turns = {}
-local keepActions = false
+local keepActions, gameEnd = false, nil
 -- The Add-Ons window's title sits this far under the window's top; the taller window puts it this far
 -- under the screen's top.
 local ADDONS_TITLE, ADDONS_TITLE_AT = 70, 50
@@ -32,7 +32,6 @@ local addonsShade
 local ADDONS_BELOW_MAX = 120
 local tallAddons, addonsHooked = false, false
 local addons
-local softEnd
 
 local function Retime(fragment, ms)
     if fragment.animationTemplate == FADE and fragment.duration then
@@ -154,30 +153,25 @@ function QOL.RefreshUiTurn()
 end
 
 -- The game's part that stops fishing, gathering and siege weapons when a menu opens also ends an
--- interaction that has not begun. This one does only the second, so a key press is not left hanging.
-local function SoftEnd()
-    if softEnd then return softEnd end
-    softEnd = ZO_SceneFragment:New()
-    function softEnd:Show()
-        EndPendingInteraction()
-        self:OnShown()
-    end
-    return softEnd
+-- interaction that has not begun. This does only the second, so a key press is not left hanging.
+local function SoftEnd(fragment)
+    EndPendingInteraction()
+    fragment:OnShown()
 end
 
-local function Swap(scene, from, to)
-    if not scene:HasFragment(from) then return end
-    scene:RemoveFragment(from)
-    scene:AddFragment(to)
-end
-
+-- The part keeps its place in every screen: the mail window asks for the mailbox right after it, and a
+-- part put at the end of the screen would cancel that request.
 function QOL.RefreshUiActions()
     local want = QOL.SV().uiKeepActions == true
     if want == keepActions then return end
     keepActions = want
-    local from, to = END_IN_WORLD_INTERACTIONS_FRAGMENT, SoftEnd()
-    if not want then from, to = to, from end
-    for _, scene in pairs(SCENE_MANAGER.scenes) do Swap(scene, from, to) end
+    local part = END_IN_WORLD_INTERACTIONS_FRAGMENT
+    if want then
+        gameEnd = rawget(part, "Show")
+        part.Show = SoftEnd
+    else
+        part.Show = gameEnd   -- nil puts the class's own back
+    end
 end
 
 -- Where the game (or another addon) has put the Add-Ons window, read when it first shows.

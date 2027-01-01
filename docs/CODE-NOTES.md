@@ -242,9 +242,10 @@ FRAME_PLAYER_FRAGMENT on a scene; it is taken out of the scenes "inventory", "sk
 and put back when the switch goes off. While an item preview runs (post hook on ITEM_PREVIEW_KEYBOARD's
 SharedPreviewSetup until its "EndCurrentPreview" callback) the scenes have it again. The game's camera
 setting CameraFramingTransitionEnabled does not stop the turn (tried in game).
-Menus don't stop what you are doing (uiKeepActions, QOL.RefreshUiActions): every scene that holds
-END_IN_WORLD_INTERACTIONS_FRAGMENT gets an own fragment in its place that only calls
-EndPendingInteraction; the game's part comes back when the switch goes off.
+Menus don't stop what you are doing (uiKeepActions, QOL.RefreshUiActions): END_IN_WORLD_INTERACTIONS_FRAGMENT
+gets its own Show that only calls EndPendingInteraction; the game's Show comes back when the switch goes off.
+Never swap the fragment itself: AddFragment puts it last in the scene, after MAIL_INTERACTION_FRAGMENT, and
+EndPendingInteraction then cancels RequestOpenMailbox (the mail window stayed empty until 2027.01.01.08).
 Taller Add-Ons list (uiTallAddons, QOL.RefreshUiAddons): post hook on ADD_ON_MANAGER:OnShow. The window's
 place is read at its first showing, then ZO_AddOns keeps its bottom and grows up until its title is 50 under
 the screen's top; the two art textures stretch with it. The list gets the extra height itself only while it
