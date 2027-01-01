@@ -500,6 +500,8 @@ ChatLook.lua: size, fades and darkness of the main chat window. Size and fade: t
 CalculateConstraints, and SavedSize puts back what the game saved (container.settings). ChatTextFade gives stay and fade
 seconds, 0 and 0 = never, for the main chat and ChatWindows.lua. FadeBack asks the game's FadeOut again with our delay;
 "never" is a delay of a day. Darken paints an even black background above 0 and keeps the old look to put back.
+FIT: measured on pictures with the game's own chat window (its background control is bigger than the art looks) against the same
+chat with PerfectPixel, which sets its own anchors and art; only the game's art gets these insets.
 SetChatRest: after a login the main chat rested at alpha 0 while GetChatContainerColors said 0.84 (seen on a screenshot,
 .12), so the game's SetMinAlpha is called once with its own saved value; it repaints the background with alpha 1.
 

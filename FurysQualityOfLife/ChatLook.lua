@@ -10,6 +10,7 @@ QOL.GAME_CHAT_STAY, QOL.GAME_CHAT_FADE = 25, 2                          -- secon
 local MOST_OF_SCREEN = 0.95     -- the game stops the chat at a small size
 local NEVER_MS = 24 * 3600 * 1000                                       -- a day: the background doesn't fade
 local WAKE_MS, WAKE_TRIES = 500, 60
+local FIT = { 3, 21, -4, -13 }  -- the game's background reaches behind the tabs and past the window: in by this much
 local GAME_DARK = 0.57          -- how dark the game's background art is, as in ChatWindows.lua
 
 local S                         -- QOL.SV()
@@ -51,7 +52,10 @@ local function Darken()
         local r, g, b, a = QOL.MainChatColor()
         local art = zo_strlower(bg:GetCenterTextureFileName())
         before = { r = r, g = g, b = b, a = a, gameArt = string.find(art, "chat_bg_center", 1, true) ~= nil }
-        if before.gameArt then QOL.EvenChatArt(bg, "") end
+        if before.gameArt then
+            QOL.EvenChatArt(bg, "")
+            bg:SetInsets(unpack(FIT))
+        end
     end
     bg:SetInheritAlpha(false)
     bg:SetCenterColor(0, 0, 0, QOL.MainChatDark())

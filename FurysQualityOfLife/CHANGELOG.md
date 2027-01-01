@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.27
+- Chat times and copy: with Background darkness above 0 the main chat's black starts under the tabs and ends at the window's edge. It reached behind the tabs when no other addon had changed the chat window.
+- Size: 4 lines.
+
 ## 2026.12.31.26
 - UI tweaks: new box "Lists fully open". Quests and rumors, and skill lines (companions too), show every heading open at once. Two switches, both start off.
 - New file UiTweaksTrees.lua: restart the game once.
