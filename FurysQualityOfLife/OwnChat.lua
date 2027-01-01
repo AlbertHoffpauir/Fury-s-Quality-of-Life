@@ -32,6 +32,8 @@ local wrapped = {}              -- [what the game calls a kind of line] = our fu
 local clickable = {}            -- the lines you can right-click since login
 local numbers = {}              -- [line] = its place in that list
 local savedBefore = 0           -- how many saved lines are from before this login
+local FILL_MS = 4               -- old lines go back this long per frame: all at once froze the game for a second at login
+local fills, filling = {}, false    -- the fills that wait: { key, picked, at, Add, Done }
 
 local function Saved(account)
     S.chatLines = S.chatLines or {}
@@ -308,7 +310,16 @@ end
 -- History
 -- Calls Add(line, category, tabs) for the newest saved lines, oldest first; tabs = those of the given ones that show it.
 -- Every tab gets its own BACK_LINES at most.
-local function EachBack(from, hours, tabs, Add)
+local FillSome
+
+-- What still waits for this key is not wanted any more (its chat box is being filled anew).
+function QOL.DropChatFill(key)
+    for i = #fills, 1, -1 do
+        if fills[i].key == key then table.remove(fills, i) end
+    end
+end
+
+local function EachBack(from, hours, tabs, Add, key, Done)
     local container, oldest = CHAT_SYSTEM.primaryContainer.id, GetTimeStamp() - hours * 3600
     local picked, room = {}, {}
     for _, tab in ipairs(tabs) do room[tab] = BACK_LINES end
@@ -325,7 +336,40 @@ local function EachBack(from, hours, tabs, Add)
         if #shows > 0 then picked[#picked + 1] = { line = line, category = category, tabs = shows } end
         return true
     end)
-    for i = #picked, 1, -1 do Add(picked[i].line, picked[i].category, picked[i].tabs) end
+    if not key then
+        for i = #picked, 1, -1 do Add(picked[i].line, picked[i].category, picked[i].tabs) end
+        return
+    end
+    QOL.DropChatFill(key)
+    fills[#fills + 1] = { key = key, picked = picked, at = #picked, Add = Add, Done = Done }
+    EVENT_MANAGER:UnregisterForUpdate(NAME .. "Fill")
+    EVENT_MANAGER:RegisterForUpdate(NAME .. "Fill", 0, function() FillSome() end)
+end
+
+-- A few milliseconds' worth of the waiting lines, or with all = true every one of them.
+function FillSome(all)
+    if filling then return end
+    filling = true
+    local start = GetGameTimeMilliseconds()
+    while fills[1] do
+        local fill = fills[1]
+        local one = fill.picked[fill.at]
+        if one then
+            fill.at = fill.at - 1
+            fill.Add(one.line, one.category, one.tabs)
+        else
+            table.remove(fills, 1)
+            if fill.Done then fill.Done() end
+        end
+        if not all and GetGameTimeMilliseconds() - start >= FILL_MS then break end
+    end
+    filling = false
+    if not fills[1] then EVENT_MANAGER:UnregisterForUpdate(NAME .. "Fill") end
+end
+
+-- A new line is about to be written: the old ones that still wait go in first, so the order stays right.
+function QOL.FinishChatFill()
+    if fills[1] then FillSome(true) end
 end
 
 local function PutBack(line, category, tabs)
@@ -340,7 +384,7 @@ local function BringBack()
     local hours, tabs = S.chatLook and S.chatLook.hours or BACK_HOURS, {}
     if S.chatWindows then hours = zo_max(hours, S.chatWinHours) end
     for tab in ipairs(CHAT_SYSTEM.primaryContainer.windows) do tabs[tab] = tab end
-    EachBack(savedBefore, hours, tabs, PutBack)
+    EachBack(savedBefore, hours, tabs, PutBack, "main")
 end
 
 -- For ChatWords.lua: a channel as it is saved, and back.
@@ -355,11 +399,12 @@ function QOL.OwnChatSince()
     return active and (TimeOf(Saved()[1] or "") or GetTimeStamp()) or nil
 end
 
-function QOL.OwnChatLines(tab, hours, Add)
+-- With a key the lines come a few per frame (an older fill under the same key is dropped), Done runs after the last.
+function QOL.OwnChatLines(tab, hours, Add, key, Done)
     EachBack(#Saved(), hours, { tab }, function(line, category)
         local text = Shown(line, NumberOf(line))
         if text then Add(text, GetChatCategoryColor(category)) end
-    end)
+    end, key, Done)
 end
 
 -- Coming from pChat: its settings and history, read while it is loaded. Nothing of pChat's is changed.
@@ -496,6 +541,7 @@ local function Install()
     LINK_HANDLER:RegisterCallback(LINK_HANDLER.LINK_MOUSE_UP_EVENT, OnLink)
     LINK_HANDLER:RegisterCallback(LINK_HANDLER.LINK_CLICKED_EVENT, OnLink)
     ZO_PreHook(SharedChatContainer, "CalculateConstraints", QOL.ChatLook.LiftLimit)
+    ZO_PreHook(SharedChatContainer, "AddEventMessageToWindow", function() QOL.FinishChatFill() end)
     SecurePostHook(CHAT_SYSTEM, "CreateNewChatTab", function()
         if active then QOL.ChatLook.FadeText() end
     end)

@@ -23,6 +23,8 @@ local PANELS = { "ZO_SharedRightPanelBackground", "ZO_SharedRightBackground", "Z
 local PANEL_INSET = 0
 -- The line with the free space and the gold sits below these two backgrounds: their sheet reaches under it.
 local FOOTED = { ZO_SharedRightPanelBackground = 40, ZO_SharedRightBackground = 40 }
+-- the game's art has a soft left edge that showed as a lighter band beside the back (39 wide on Albert's pictures)
+local SIDED = { ZO_SharedRightPanelBackground = 40 }
 local backs = {}
 -- The loot window: room above and below its list, a row's height, the game's own height and art.
 local LOOT_TOP, LOOT_FOOT, LOOT_ROW, LOOT_ROWS_MAX = 40, 50, 52, 10
@@ -72,7 +74,7 @@ function QOL.RefreshUiCompass()
 end
 
 -- A black sheet in the lowest layer: it lies under the frame's own see-through art, or right on it.
-local function Back(host, frame, inset, foot)
+local function Back(host, frame, inset, foot, side)
     local back = backs[host]
     if not back then
         back = WINDOW_MANAGER:CreateControl(host:GetName() .. "FuryBack", host, CT_TEXTURE)
@@ -81,7 +83,7 @@ local function Back(host, frame, inset, foot)
         -- a tooltip sizes itself to what is in it: the sheet must not count, or the two chase each other
         back:SetExcludeFromResizeToFitExtents(true)
         back:SetDrawLayer(DL_BACKGROUND)
-        back:SetAnchor(TOPLEFT, frame, TOPLEFT, inset, inset)
+        back:SetAnchor(TOPLEFT, frame, TOPLEFT, inset - (side or 0), inset)
         back:SetAnchor(BOTTOMRIGHT, frame, BOTTOMRIGHT, -inset, (foot or 0) - inset)
         backs[host] = back
     end
@@ -175,7 +177,7 @@ function QOL.RefreshUiDark()
     Back(ZO_PerformanceMeters, ZO_PerformanceMeters, METER_INSET)
     for _, name in ipairs(PANELS) do
         local panel = GetControl(name)
-        if panel then Back(panel, panel, PANEL_INSET, FOOTED[name]) end
+        if panel then Back(panel, panel, PANEL_INSET, FOOTED[name], SIDED[name]) end
     end
     if dialogsHooked then return end
     dialogsHooked = true

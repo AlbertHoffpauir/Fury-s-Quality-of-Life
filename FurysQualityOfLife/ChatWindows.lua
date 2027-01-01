@@ -466,7 +466,8 @@ local function AddHistory(win, tabName)
         end
     end
     if not since or not tab then return end
-    QOL.OwnChatLines(tab, S.chatWinHours, function(text, r, g, b) win.buffer:AddMessage(text, r, g, b) end)
+    QOL.OwnChatLines(tab, S.chatWinHours, function(text, r, g, b) win.buffer:AddMessage(text, r, g, b) end, win,
+        function() SyncScroll(win) end)
 end
 
 -- Fills a window with its tab's history.
@@ -474,6 +475,7 @@ local function Fill(slot)
     local win, tabName = wins[slot], S.chatWinTabs[slot]
     win.tab = tabName
     ZO_TabButton_Text_SetText(win.tabButton, tabName)
+    QOL.DropChatFill(win)
     win.buffer:Clear()
     if S.chatWinHours > 0 then AddHistory(win, tabName) end
     ZO_TabButton_Text_RestoreDefaultColors(win.tabButton)
@@ -495,6 +497,7 @@ end
 
 local function OnLine(message, category, _, _, _, _, overrideColorDef)
     if not category or not message or message == "" then return end   -- lines with no channel go nowhere
+    QOL.FinishChatFill()
     local r, g, b
     if overrideColorDef then
         r, g, b = overrideColorDef:UnpackRGB()

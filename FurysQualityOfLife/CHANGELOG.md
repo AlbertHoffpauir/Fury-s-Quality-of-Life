@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.03
+- Chat times and copy: the old chat lines come back a few per frame after a login or /reloadui. All at once froze the game for about a second (measured). New lines still land after the old ones.
+- UI tweaks, "Dark backs": the dark back of the right-hand window (bag, merchant, transmute, scribing) reaches 40 further left, over the lighter band at its edge.
+
 ## 2027.01.01.02
 - UI tweaks, "Slimmer rows": with the switch off, rows that another addon adds to the bag lists have their own height again.
 - UI tweaks: leaving a crafting station shows only the background parts that were hidden for it.
