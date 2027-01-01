@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.52
+- UI tweaks: new switch "Menus don't stop what you are doing". Opening a menu no longer stops fishing, gathering or a siege weapon. Off at first. A reload of the UI is enough.
+
 ## 2026.12.31.51
 - UI tweaks, Dark backs: the dark back of the bag, bank and store windows also covers the line with the free space and the gold below the list. A reload of the UI is enough.
 

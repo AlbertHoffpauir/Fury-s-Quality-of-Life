@@ -605,6 +605,7 @@ Ouvrez-la avec `/fcraftorder`, le bouton de son encadré de réglages ou une tou
 - **Fonds sombres :** Les infobulles, les fenêtres de dialogue, l'indicateur d'images par seconde et de latence et les fenêtres de liste ont un fond sombre.
 - **Chiffres courts sous le sac ** Place du sac et de la banque en icône avec des nombres, bonus de marchandage du receleur en pourcentage.
 - **Pas de rotation de caméra dans les menus ** La caméra reste où elle est quand vous ouvrez le sac, les compétences ou le journal.
+- **Les menus n'interrompent pas ce que vous faites ** Ouvrir un menu n'arrête plus la pêche, la récolte ni une arme de siège.
 - Chacun a son propre réglage ; le désactiver remet les tailles et les durées du jeu. Si un autre addon modifie les mêmes fenêtres, désactivez-le là-bas ou ici pour éviter les conflits.
 
 ## Invitation auto

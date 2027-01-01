@@ -605,6 +605,7 @@ Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting
 - **Fondos oscuros:** Las descripciones emergentes, los cuadros de diálogo, el medidor de fotogramas y latencia y las ventanas de lista tienen un fondo oscuro.
 - **Números cortos bajo la bolsa:** Espacio de la bolsa y del banco como icono con números, la bonificación de regateo del perista como porcentaje.
 - **Sin giro de cámara en los menús:** La cámara se queda donde está cuando abres la bolsa, las habilidades o el diario.
+- **Los menús no interrumpen lo que haces:** Abrir un menú ya no detiene la pesca, la recolección ni un arma de asedio.
 - Cada uno tiene su propio interruptor; desactivarlo devuelve los tamaños y tiempos del juego. Si otro addon cambia las mismas ventanas, desactívalo allí o aquí para que no choquen.
 
 ## Invitación automática

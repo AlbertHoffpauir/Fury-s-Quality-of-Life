@@ -11,6 +11,15 @@ local ROW_MIN, ROW_MAX, ROW_DEFAULT = 28, 52, 42
 local FADE_MAX, FADE_STEP, FADE_DEFAULT = 200, 10, 20
 local DARK_MAX, DARK_STEP, DARK_DEFAULT = 100, 5, 90
 
+-- A box with one switch: its title is the switch's name.
+local function OneSwitch(key, title, about, tip, refresh)
+    return Box(Text(title), On(key), {
+        Note(Text(about)),
+        Tick(key, Text(title), Text(tip), refresh),
+        OtherAddons(),
+    })
+end
+
 function B.UiLists()
     return Box(Text(SI_FURYSQUALITYOFLIFE_UI_LISTS), On("uiTallLists", "uiSlimRows", "uiIconStill", "uiShortTop"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_UI_LISTS_ABOUT)),
@@ -39,19 +48,18 @@ function B.UiMenus()
 end
 
 function B.UiTurn()
-    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_TURN), On("uiNoTurn"), {
-        Note(Text(SI_FURYSQUALITYOFLIFE_UI_TURN_ABOUT)),
-        Tick("uiNoTurn", Text(SI_FURYSQUALITYOFLIFE_UI_TURN), Text(SI_FURYSQUALITYOFLIFE_UI_TURN_TIP), QOL.RefreshUiTurn),
-        OtherAddons(),
-    })
+    return OneSwitch("uiNoTurn", SI_FURYSQUALITYOFLIFE_UI_TURN, SI_FURYSQUALITYOFLIFE_UI_TURN_ABOUT,
+        SI_FURYSQUALITYOFLIFE_UI_TURN_TIP, QOL.RefreshUiTurn)
+end
+
+function B.UiActions()
+    return OneSwitch("uiKeepActions", SI_FURYSQUALITYOFLIFE_UI_ACTIONS, SI_FURYSQUALITYOFLIFE_UI_ACTIONS_ABOUT,
+        SI_FURYSQUALITYOFLIFE_UI_ACTIONS_TIP, QOL.RefreshUiActions)
 end
 
 function B.UiKeyBar()
-    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_KEYBAR), On("uiSmallBar"), {
-        Note(Text(SI_FURYSQUALITYOFLIFE_UI_KEYBAR_ABOUT)),
-        Tick("uiSmallBar", Text(SI_FURYSQUALITYOFLIFE_UI_KEYBAR), Text(SI_FURYSQUALITYOFLIFE_UI_KEYBAR_TIP), QOL.RefreshUiKeyBar),
-        OtherAddons(),
-    })
+    return OneSwitch("uiSmallBar", SI_FURYSQUALITYOFLIFE_UI_KEYBAR, SI_FURYSQUALITYOFLIFE_UI_KEYBAR_ABOUT,
+        SI_FURYSQUALITYOFLIFE_UI_KEYBAR_TIP, QOL.RefreshUiKeyBar)
 end
 
 function B.UiOpen()
@@ -66,12 +74,8 @@ function B.UiOpen()
 end
 
 function B.UiCompass()
-    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_COMPASS), On("uiCompassRed"), {
-        Note(Text(SI_FURYSQUALITYOFLIFE_UI_COMPASS_ABOUT)),
-        Tick("uiCompassRed", Text(SI_FURYSQUALITYOFLIFE_UI_COMPASS), Text(SI_FURYSQUALITYOFLIFE_UI_COMPASS_TIP),
-            QOL.RefreshUiCompass),
-        OtherAddons(),
-    })
+    return OneSwitch("uiCompassRed", SI_FURYSQUALITYOFLIFE_UI_COMPASS, SI_FURYSQUALITYOFLIFE_UI_COMPASS_ABOUT,
+        SI_FURYSQUALITYOFLIFE_UI_COMPASS_TIP, QOL.RefreshUiCompass)
 end
 
 function B.UiDark()
@@ -86,9 +90,6 @@ function B.UiDark()
 end
 
 function B.UiShort()
-    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_SHORT), On("uiShortFooter"), {
-        Note(Text(SI_FURYSQUALITYOFLIFE_UI_SHORT_ABOUT)),
-        Tick("uiShortFooter", Text(SI_FURYSQUALITYOFLIFE_UI_SHORT), Text(SI_FURYSQUALITYOFLIFE_UI_SHORT_TIP), QOL.RefreshUiShort),
-        OtherAddons(),
-    })
+    return OneSwitch("uiShortFooter", SI_FURYSQUALITYOFLIFE_UI_SHORT, SI_FURYSQUALITYOFLIFE_UI_SHORT_ABOUT,
+        SI_FURYSQUALITYOFLIFE_UI_SHORT_TIP, QOL.RefreshUiShort)
 end

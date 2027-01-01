@@ -603,6 +603,7 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 - **Dark backs:** Tooltips, pop-up boxes, the frame rate and latency meter and the list windows get a dark back.
 - **Short numbers under the bag:** Bag and bank space as an icon with numbers, the fence's haggling bonus as a percent.
 - **No camera turn in menus:** The camera stays where it is when you open the bag, the skills or the journal.
+- **Menus don't stop what you are doing:** Opening a menu no longer stops fishing, gathering or a siege weapon.
 - Each has its own switch, and turning it off puts the game's own sizes and timing back. If another addon changes the same windows, turn this off there or here so they don't conflict.
 
 ## Auto invite

@@ -19,6 +19,8 @@ local TURN_SCENES = { "inventory", "skills", "questJournal" }
 local PREVIEW_ENDED = "EndCurrentPreview"
 local noTurn, turnHooked = false, false
 local turns = {}
+local keepActions = false
+local softEnd
 
 local function Retime(fragment, ms)
     if fragment.animationTemplate == FADE and fragment.duration then
@@ -137,8 +139,36 @@ function QOL.RefreshUiTurn()
     FitTurns(false)
 end
 
+-- The game's part that stops fishing, gathering and siege weapons when a menu opens also ends an
+-- interaction that has not begun. This one does only the second, so a key press is not left hanging.
+local function SoftEnd()
+    if softEnd then return softEnd end
+    softEnd = ZO_SceneFragment:New()
+    function softEnd:Show()
+        EndPendingInteraction()
+        self:OnShown()
+    end
+    return softEnd
+end
+
+local function Swap(scene, from, to)
+    if not scene:HasFragment(from) then return end
+    scene:RemoveFragment(from)
+    scene:AddFragment(to)
+end
+
+function QOL.RefreshUiActions()
+    local want = QOL.SV().uiKeepActions == true
+    if want == keepActions then return end
+    keepActions = want
+    local from, to = END_IN_WORLD_INTERACTIONS_FRAGMENT, SoftEnd()
+    if not want then from, to = to, from end
+    for _, scene in pairs(SCENE_MANAGER.scenes) do Swap(scene, from, to) end
+end
+
 function QOL.InitUiMenus()
     local sv = QOL.SV()
+    if sv.uiKeepActions then QOL.RefreshUiActions() end
     if sv.uiNoTurn then QOL.RefreshUiTurn() end
     if sv.uiQuickMenus then QOL.RefreshUiMenus() end
     if sv.uiSmallBar then QOL.RefreshUiKeyBar() end

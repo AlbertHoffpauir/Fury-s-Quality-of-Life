@@ -229,6 +229,9 @@ FRAME_PLAYER_FRAGMENT on a scene; it is taken out of the scenes "inventory", "sk
 and put back when the switch goes off. While an item preview runs (post hook on ITEM_PREVIEW_KEYBOARD's
 SharedPreviewSetup until its "EndCurrentPreview" callback) the scenes have it again. The game's camera
 setting CameraFramingTransitionEnabled does not stop the turn (tried in game).
+Menus don't stop what you are doing (uiKeepActions, QOL.RefreshUiActions): every scene that holds
+END_IN_WORLD_INTERACTIONS_FRAGMENT gets an own fragment in its place that only calls
+EndPendingInteraction; the game's part comes back when the switch goes off.
 
 ## UiTweaksHud.lua
 

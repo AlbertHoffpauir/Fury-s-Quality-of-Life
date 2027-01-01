@@ -20,7 +20,7 @@ local BOXES = {
     "LootHistory",
     "GroupFinder", "CloseBooks", "Containers", "CraftOrder", "GearSets", "DestroyWrits", "HouseEditor",
     "HouseLights", "Housefly", "Rapport", "SkipDialog", "TomeChallenges", "GearCheck", "QuestTracker",
-    "QuickslotPicker", "UiLists", "UiMenus", "UiTurn", "UiKeyBar", "UiOpen", "UiCompass", "UiDark", "UiShort",
+    "QuickslotPicker", "UiLists", "UiMenus", "UiTurn", "UiActions", "UiKeyBar", "UiOpen", "UiCompass", "UiDark", "UiShort",
     -- Not in the guide: nothing to turn on, listed so the window has everything
     "CommandCenter", "LinkGear", "MoveWindows", "Pledges",
 }

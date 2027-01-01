@@ -605,6 +605,7 @@ Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord lie
 - **Dunkle Hintergründe:** Tooltips, Dialogfenster, die Anzeige für Bildrate und Latenz und die Listenfenster bekommen einen dunklen Hintergrund.
 - **Kurze Zahlen unter der Tasche:** Platz in Tasche und Bank als Symbol mit Zahlen, der Feilschbonus beim Hehler als Prozentzahl.
 - **Keine Kameradrehung in Menüs:** Die Kamera bleibt, wo sie ist, wenn du die Tasche, die Fertigkeiten oder das Tagebuch öffnest.
+- **Menüs unterbrechen nicht, was du tust:** Ein Menü zu öffnen beendet Angeln, Sammeln oder eine Belagerungswaffe nicht mehr.
 - Jedes hat seinen eigenen Schalter; Ausschalten stellt Größen und Zeiten des Spiels wieder her. Wenn ein anderes Addon dieselben Fenster ändert, schalte es dort oder hier aus, damit sie sich nicht in die Quere kommen.
 
 ## Auto-Einladung
