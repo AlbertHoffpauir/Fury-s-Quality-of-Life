@@ -226,7 +226,7 @@ entries themselves are in Automation.lua.
 UI tweaks on the screen you play on. So far: the compass frame turns red in combat (uiCompassRed,
 QOL.RefreshUiCompass), by coloring the three frame textures of ZO_CompassFrame on the combat event. A soft red glow around it comes from LibFury's Theme.Halo (made with the first fight). Dark backs (uiDarkBacks,
 QOL.RefreshUiDark): one black texture per tooltip, pop-up box and the performance meter, in the lowest
-draw layer, hidden again when the switch goes off. A pop-up gets its back when ZO_Dialogs_ShowDialog runs. Short numbers (uiShortFooter, QOL.RefreshUiShort): post hooks on PLAYER_INVENTORY:UpdateFreeSlots and FENCE_KEYBOARD:UpdateHagglingLabel rewrite the text the game just set; off = the game's text comes back with its next fill.
+draw layer, hidden again when the switch goes off. A pop-up gets its back when ZO_Dialogs_ShowDialog runs. The five shared window backgrounds (PANELS) get one too; it is marked furyBack so that Taller lists' FitArt leaves it alone. uiDarkLevel (0 to 100, 90) is the sheets' alpha. Short numbers (uiShortFooter, QOL.RefreshUiShort): post hooks on PLAYER_INVENTORY:UpdateFreeSlots and FENCE_KEYBOARD:UpdateHagglingLabel rewrite the text the game just set; off = the game's text comes back with its next fill.
 
 ## Automation.lua
 

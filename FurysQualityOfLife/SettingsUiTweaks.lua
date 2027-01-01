@@ -9,6 +9,7 @@ local Tick, Saved, Under = P.Tick, P.Saved, P.Under
 
 local ROW_MIN, ROW_MAX, ROW_DEFAULT = 28, 52, 42
 local FADE_MAX, FADE_STEP, FADE_DEFAULT = 200, 10, 20
+local DARK_MAX, DARK_STEP, DARK_DEFAULT = 100, 5, 90
 
 function B.UiLists()
     return Box(Text(SI_FURYSQUALITYOFLIFE_UI_LISTS), On("uiTallLists", "uiSlimRows", "uiIconStill", "uiShortTop"), {
@@ -69,6 +70,9 @@ function B.UiDark()
     return Box(Text(SI_FURYSQUALITYOFLIFE_UI_DARK), On("uiDarkBacks"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_UI_DARK_ABOUT)),
         Tick("uiDarkBacks", Text(SI_FURYSQUALITYOFLIFE_UI_DARK), Text(SI_FURYSQUALITYOFLIFE_UI_DARK_TIP), QOL.RefreshUiDark),
+        Under("uiDarkBacks", Saved("uiDarkLevel", { type = "slider", name = Text(SI_FURYSQUALITYOFLIFE_UI_DARK_LEVEL),
+            tooltip = Text(SI_FURYSQUALITYOFLIFE_UI_DARK_LEVEL_TIP), min = 0, max = DARK_MAX, step = DARK_STEP,
+            default = DARK_DEFAULT }, QOL.RefreshUiDark)),
         OtherAddons(),
     })
 end

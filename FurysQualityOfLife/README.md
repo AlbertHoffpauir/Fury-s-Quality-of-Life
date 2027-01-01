@@ -600,7 +600,7 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 - **Lists fully open:** every heading in the quest journal's lists and in the skills window is open at once, for your companion's skills too.
 - **Smaller key bar:** The key bar at the bottom of the screen is about half as high and its text is smaller. Taller lists uses the room this frees.
 - **Compass turns red in combat:** The frame of the compass is red while you are in combat.
-- **Dark backs:** Tooltips, pop-up boxes and the frame rate and latency meter get a dark back.
+- **Dark backs:** Tooltips, pop-up boxes, the frame rate and latency meter and the list windows get a dark back.
 - **Short numbers under the bag:** Bag and bank space as an icon with numbers, the fence's haggling bonus as a percent.
 - Each has its own switch, and turning it off puts the game's own sizes and timing back. If another addon changes the same windows, turn this off there or here so they don't conflict.
 

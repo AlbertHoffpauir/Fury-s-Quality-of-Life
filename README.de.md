@@ -602,7 +602,7 @@ Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord lie
 - **Listen ganz offen:** alle Überschriften in den Listen des Questtagebuchs und im Fertigkeitenfenster sind gleichzeitig offen, auch bei den Fertigkeiten deines Gefährten.
 - **Kleinere Tastenleiste:** Die Tastenleiste am unteren Bildschirmrand ist etwa halb so hoch und ihre Schrift kleiner. Höhere Listen nutzt den Platz, der dadurch frei wird.
 - **Kompass im Kampf rot:** Der Rahmen des Kompasses ist rot, solange du im Kampf bist.
-- **Dunkle Hintergründe:** Tooltips, Dialogfenster und die Anzeige für Bildrate und Latenz bekommen einen dunklen Hintergrund.
+- **Dunkle Hintergründe:** Tooltips, Dialogfenster, die Anzeige für Bildrate und Latenz und die Listenfenster bekommen einen dunklen Hintergrund.
 - **Kurze Zahlen unter der Tasche:** Platz in Tasche und Bank als Symbol mit Zahlen, der Feilschbonus beim Hehler als Prozentzahl.
 - Jedes hat seinen eigenen Schalter; Ausschalten stellt Größen und Zeiten des Spiels wieder her. Wenn ein anderes Addon dieselben Fenster ändert, schalte es dort oder hier aus, damit sie sich nicht in die Quere kommen.
 

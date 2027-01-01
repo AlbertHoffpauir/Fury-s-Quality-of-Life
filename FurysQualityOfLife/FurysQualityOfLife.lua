@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.47"
+QOL.version = "2026.12.31.48"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -404,6 +404,7 @@ local defaults = {
     uiSmallBar = false,        -- the key bar at the bottom lower, with smaller text
     uiMenuFade = 20,           -- ...in this many milliseconds (the game's own: 200)
     uiDarkBacks = false,       -- near-black back behind tooltips, pop-up boxes and the frame rate meter
+    uiDarkLevel = 90,          -- how dark those backs are, 0 to 100 (100 = solid black)
     uiShortFooter = false,     -- bag and bank space as icon + numbers, fence haggling bonus as +N%
     uiCompassRed = false,      -- the compass frame is red while in combat
     uiOpenQuests = false,      -- every heading of the quest and rumor lists open

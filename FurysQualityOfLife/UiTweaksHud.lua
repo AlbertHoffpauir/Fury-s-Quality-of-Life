@@ -1,6 +1,6 @@
 -- Fury's Quality of Life - small look tweaks. The compass at the top gets a red frame and a soft
--- red glow while you are in combat. Tooltips, pop-up boxes and the frame rate meter get a near-black
--- back, so that what lies under them does not show through. The space line under the bag and the
+-- red glow while you are in combat. Tooltips, pop-up boxes, the frame rate meter and the list windows get a
+-- dark back, so that what lies under them does not show through. The space line under the bag and the
 -- fence's haggling bonus become short numbers. With a switch off, each has the game's own look.
 
 local QOL = FurysQualityOfLife
@@ -16,7 +16,11 @@ local TOOLTIPS = { "ItemTooltip", "PopupTooltip", "InformationTooltip", "GameToo
     "ComparativeTooltip1", "ComparativeTooltip2" }
 -- The frame's border art is this thick: the sheet ends under it.
 local FRAME_INSET, METER_INSET = 12, 10
-local BACK_ALPHA = 0.9
+local PERCENT = 100
+-- The game's window backgrounds behind the bag, the banks, stores, crafting and the other list windows.
+local PANELS = { "ZO_SharedRightPanelBackground", "ZO_SharedRightBackground", "ZO_SharedStatsBackground",
+    "ZO_SharedWideRightBackground", "ZO_SharedThinRightBackground" }
+local PANEL_INSET = 0
 local backs = {}
 local dark, dialogsHooked = false, false
 local BAG_ICON, BANK_ICON = "EsoUI/Art/Tooltips/icon_bag.dds", "EsoUI/Art/Tooltips/icon_bank.dds"
@@ -57,12 +61,14 @@ local function Back(host, frame, inset)
     local back = backs[host]
     if not back then
         back = WINDOW_MANAGER:CreateControl(host:GetName() .. "FuryBack", host, CT_TEXTURE)
-        back:SetColor(0, 0, 0, BACK_ALPHA)
+        -- Taller lists stretches every other child of a window background: this one fills it by itself
+        back.furyBack = true
         back:SetDrawLayer(DL_BACKGROUND)
         back:SetAnchor(TOPLEFT, frame, TOPLEFT, inset, inset)
         back:SetAnchor(BOTTOMRIGHT, frame, BOTTOMRIGHT, -inset, -inset)
         backs[host] = back
     end
+    back:SetColor(0, 0, 0, QOL.SV().uiDarkLevel / PERCENT)
     back:SetHidden(false)
 end
 
@@ -80,10 +86,18 @@ end
 
 function QOL.RefreshUiDark()
     dark = QOL.SV().uiDarkBacks == true
-    for _, back in pairs(backs) do back:SetHidden(not dark) end
+    local level = QOL.SV().uiDarkLevel / PERCENT
+    for _, back in pairs(backs) do
+        back:SetHidden(not dark)
+        back:SetColor(0, 0, 0, level)
+    end
     if not dark then return end
     for _, name in ipairs(TOOLTIPS) do FramedBack(GetControl(name)) end
     Back(ZO_PerformanceMeters, ZO_PerformanceMeters, METER_INSET)
+    for _, name in ipairs(PANELS) do
+        local panel = GetControl(name)
+        if panel then Back(panel, panel, PANEL_INSET) end
+    end
     if dialogsHooked then return end
     dialogsHooked = true
     SecurePostHook("ZO_Dialogs_ShowDialog", OnDialog)

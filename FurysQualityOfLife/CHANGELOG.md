@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.48
+- UI tweaks, Dark backs: a Darkness slider (0 to 100, 100 = solid black) sets how dark the backs are, and the list windows (bag, bank, store, crafting and the like) get a dark back too, so chat and other windows no longer show through them. A reload of the UI is enough.
+
 ## 2026.12.31.47
 - UI tweaks: new switch "Short numbers under the bag". The space line under the bag and the banks shows as an icon with two numbers, like 150 / 210, red when full. At a fence the haggling bonus shows as a plain percent, like +10%. Off at first. A reload of the UI is enough.
 

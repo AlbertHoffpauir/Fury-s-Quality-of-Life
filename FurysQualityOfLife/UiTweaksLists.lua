@@ -97,10 +97,13 @@ end
 local function FitArt(control, scale)
     for i = 1, control:GetNumChildren() do
         local art = control:GetChild(i)
-        local was = GameArt(art)
-        art:SetDimensions(was.width, was.height * scale)
-        art:ClearAnchors()
-        art:SetAnchor(was.point, was.to, was.toPoint, was.x, was.y * scale)
+        -- Dark backs' own sheet fills the background by itself
+        local was = not art.furyBack and GameArt(art)
+        if was then
+            art:SetDimensions(was.width, was.height * scale)
+            art:ClearAnchors()
+            art:SetAnchor(was.point, was.to, was.toPoint, was.x, was.y * scale)
+        end
     end
 end
 

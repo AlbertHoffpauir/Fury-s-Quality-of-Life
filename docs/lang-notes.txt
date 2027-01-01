@@ -2276,6 +2276,8 @@ SI_FURYSQUALITYOFLIFE_UI_COMPASS_TIP	hover tip of that switch | one line |
 SI_FURYSQUALITYOFLIFE_UI_DARK	box name and its switch | ~25 chars | "back" = the background sheet behind a tooltip or pop-up box
 SI_FURYSQUALITYOFLIFE_UI_DARK_ABOUT	note in that box and on its card | a few lines | what the box does
 SI_FURYSQUALITYOFLIFE_UI_DARK_TIP	hover tip of that switch | one line |
+SI_FURYSQUALITYOFLIFE_UI_DARK_LEVEL	slider under that switch | ~15 chars | how dark the backs are
+SI_FURYSQUALITYOFLIFE_UI_DARK_LEVEL_TIP	hover tip of that slider | one line | keep the numbers 0, 100 and 90
 SI_FURYSQUALITYOFLIFE_UI_SHORT	box name and its switch | ~30 chars | the line under the bag that tells used / total space; "fence" = the merchant who buys stolen goods
 SI_FURYSQUALITYOFLIFE_UI_SHORT_ABOUT	note in that box and on its card | a few lines | what the box does; keep the examples 150 / 210 and +10%
 SI_FURYSQUALITYOFLIFE_UI_SHORT_TIP	hover tip of that switch | one line |
