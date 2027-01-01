@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.26
+- UI tweaks: new box "Lists fully open". Quests and rumors, and skill lines (companions too), show every heading open at once. Two switches, both start off.
+- New file UiTweaksTrees.lua: restart the game once.
+- Size: about 45 lines. Nothing runs while the switches are off.
+
 ## 2026.12.31.25
 - Chat times and copy: a copy window with all your saved chat as text. Pick the account, channels, zone languages and guilds, search it, turn the pages, copy.
 - "Copy this chat tab" opens it with that tab's channels. It is also a button in the settings.

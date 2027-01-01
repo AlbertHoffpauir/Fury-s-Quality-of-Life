@@ -2742,5 +2742,11 @@ SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT = "Игра плавно показывае
 SI_FURYSQUALITYOFLIFE_UI_QUICK_TIP = "Меню и окна открываются и закрываются за время, заданное ниже. В игре это 200.",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "Время появления (тысячные секунды)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "Сколько времени меню появляется или исчезает. 0 = сразу.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN = "Списки полностью раскрыты",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT = "Журнал заданий и окно навыков держат открытым только один заголовок. Эта настройка открывает все заголовки: все задания или ветки навыков видны сразу, их можно прокручивать.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS = "Задания и слухи",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS_TIP = "Каждая зона в списке заданий и каждый заголовок в списке слухов открыты.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS = "Ветки навыков",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS_TIP = "Каждая группа веток навыков открыта: и у ваших навыков, и у навыков спутника.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

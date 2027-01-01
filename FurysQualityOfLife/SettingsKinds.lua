@@ -83,7 +83,7 @@ local KINDS = {
     { title = SI_FURYSQUALITYOFLIFE_KIND_UI, text = SI_FURYSQUALITYOFLIFE_KIND_UI_TEXT, columns = { "on" },
         rows = {
             { "UiLists", on = "uiTallLists" }, { "UiLists", on = "uiSlimRows" }, { "UiLists", on = "uiIconStill" },
-            { "UiMenus", on = "uiQuickMenus" },
+            { "UiMenus", on = "uiQuickMenus" }, { "UiOpen", on = "uiOpenQuests" }, { "UiOpen", on = "uiOpenSkills" },
         } },
     { title = SI_FURYSQUALITYOFLIFE_KIND_HOUSE, text = SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT, columns = { "on" },
         rows = {
@@ -224,6 +224,7 @@ local INFO = {
     trackerHide = { about = { SI_FURYSQUALITYOFLIFE_HIDES_THE_QUEST_TRACKER_TOP_RIGHT } },
     uiTallLists = { about = { SI_FURYSQUALITYOFLIFE_UI_LISTS_ABOUT } },
     uiQuickMenus = { about = { SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT } },
+    uiOpenQuests = { about = { SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT } },
     quickPicker = { about = { SI_FURYSQUALITYOFLIFE_UP_AND_DOWN_OR_SIDE_BY } },
     runSummary = {
         about = { SI_FURYSQUALITYOFLIFE_RUN_GUIDE_2 },

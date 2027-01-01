@@ -2742,5 +2742,11 @@ SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT = "ゲームはメニューをフェード�
 SI_FURYSQUALITYOFLIFE_UI_QUICK_TIP = "メニューとウィンドウが下で設定した時間で開閉します。ゲーム本来は200です。",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "フェード時間 (1000分の1秒)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "メニューが現れる、または消えるまでの時間。0で即時。",
+SI_FURYSQUALITYOFLIFE_UI_OPEN = "リストをすべて開く",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT = "クエスト記録とスキルウィンドウは見出しを一度に1つだけ開きます。これはすべての見出しを開くので、クエストやスキルラインを一度に見てスクロールできます。",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS = "クエストと噂",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS_TIP = "クエストリストのすべてのゾーンと、噂リストのすべての見出しが開きます。",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS = "スキルライン",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS_TIP = "自分のスキルでもコンパニオンのスキルでも、スキルラインのすべてのグループが開きます。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

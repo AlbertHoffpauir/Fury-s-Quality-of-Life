@@ -594,6 +594,7 @@ Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting
 - **Filas más finas:** las filas de esas listas son más bajas, con un icono y un nombre más pequeños. Un deslizador fija la altura (la del juego es 52).
 - **Los iconos mantienen su tamaño:** el icono de un objeto ya no crece mientras el ratón está sobre su fila.
 - **Menús rápidos:** los menús se abren y cierran casi al instante, sin el fundido del juego. Un deslizador fija el tiempo.
+- **Listas totalmente abiertas:** todos los encabezados de las listas del diario de misiones y de la ventana de habilidades están abiertos a la vez, también los de tu compañero.
 - Cada uno tiene su propio interruptor; desactivarlo devuelve los tamaños y tiempos del juego. Si otro addon cambia las mismas ventanas, desactívalo allí o aquí para que no choquen.
 
 ## Invitación automática

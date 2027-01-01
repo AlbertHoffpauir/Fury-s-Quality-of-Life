@@ -2742,5 +2742,11 @@ SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT = "Das Spiel blendet seine Menüs ein und a
 SI_FURYSQUALITYOFLIFE_UI_QUICK_TIP = "Menüs und Fenster öffnen und schließen sich in der unten eingestellten Zeit. Das Spiel selbst braucht 200.",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "Einblendzeit (Tausendstelsekunden)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "Wie lange ein Menü zum Erscheinen oder Verschwinden braucht. 0 ist sofort.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN = "Listen ganz offen",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT = "Das Questtagebuch und das Fertigkeitenfenster zeigen immer nur eine Überschrift offen. Hiermit sind alle Überschriften offen, du siehst alle Quests oder Fertigkeitslinien auf einmal und scrollst durch.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS = "Quests und Gerüchte",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS_TIP = "Jedes Gebiet in der Questliste und jede Überschrift in der Gerüchteliste ist offen.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS = "Fertigkeitslinien",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS_TIP = "Jede Gruppe von Fertigkeitslinien ist offen, bei deinen eigenen Fertigkeiten und bei denen deines Gefährten.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

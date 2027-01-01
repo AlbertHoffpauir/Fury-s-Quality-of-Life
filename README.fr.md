@@ -594,6 +594,7 @@ Ouvrez-la avec `/fcraftorder`, le bouton de son encadré de réglages ou une tou
 - **Lignes plus fines :** les lignes de ces listes sont moins hautes, avec une icône et un nom plus petits. Un curseur règle la hauteur (52 dans le jeu).
 - **Les icônes gardent leur taille :** l'icône d'un objet ne grossit plus quand la souris est sur sa ligne.
 - **Menus rapides :** les menus s'ouvrent et se ferment presque aussitôt, sans le fondu du jeu. Un curseur règle la durée.
+- **Listes entièrement ouvertes :** tous les titres des listes du journal de quêtes et de la fenêtre des compétences sont ouverts en même temps, y compris pour votre compagnon.
 - Chacun a son propre réglage ; le désactiver remet les tailles et les durées du jeu. Si un autre addon modifie les mêmes fenêtres, désactivez-le là-bas ou ici pour éviter les conflits.
 
 ## Invitation auto

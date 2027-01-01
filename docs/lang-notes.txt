@@ -2287,3 +2287,9 @@ SI_FURYSQUALITYOFLIFE_COPYCHAT_PAGE	label, <<1>> <<2>> = numbers | ~25 chars | o
 SI_FURYSQUALITYOFLIFE_COPYCHAT_EMPTY	text in the box | wraps | own chat: the copy window
 SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDMARK	settings check box | ~40 chars | own chat: words that light up
 SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDMARK_TIP	settings tooltip | wraps | own chat: words that light up
+SI_FURYSQUALITYOFLIFE_UI_OPEN	box title | ~30 chars | every heading of a folding list is open
+SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT	first line of that box | two or three lines |
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS	check box | ~25 chars | quest journal lists
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS_TIP	hover tip of that check box | one or two lines |
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS	check box | ~25 chars | skill line lists
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS_TIP	hover tip of that check box | one or two lines |

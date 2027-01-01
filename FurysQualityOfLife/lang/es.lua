@@ -2742,5 +2742,11 @@ SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT = "El juego muestra y oculta sus menús con
 SI_FURYSQUALITYOFLIFE_UI_QUICK_TIP = "Los menús y las ventanas se abren y cierran en el tiempo elegido abajo. El del juego es 200.",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "Tiempo de fundido (milésimas de segundo)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "Cuánto tarda un menú en aparecer o desaparecer. 0 es al instante.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN = "Listas totalmente abiertas",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT = "El diario de misiones y la ventana de habilidades muestran un solo encabezado abierto a la vez. Esto abre todos los encabezados: ves todas tus misiones o líneas de habilidad a la vez y te desplazas por ellas.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS = "Misiones y rumores",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS_TIP = "Cada zona de la lista de misiones y cada encabezado de la lista de rumores está abierto.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS = "Líneas de habilidad",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS_TIP = "Cada grupo de líneas de habilidad está abierto, en tus habilidades y en las de tu compañero.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

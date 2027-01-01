@@ -2742,5 +2742,11 @@ SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT = "游戏的菜单会淡入淡出。开启�
 SI_FURYSQUALITYOFLIFE_UI_QUICK_TIP = "菜单和窗口按下方设置的时间打开和关闭。游戏自带的时间是 200。",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "淡入时间（千分之一秒）",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "菜单出现或消失所需的时间。0 为立即。",
+SI_FURYSQUALITYOFLIFE_UI_OPEN = "列表全部展开",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT = "任务日志和技能窗口一次只展开一个标题。此项会展开所有标题，你可以一次看到全部任务或技能线并滚动浏览。",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS = "任务和传闻",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS_TIP = "任务列表中的每个区域和传闻列表中的每个标题都会展开。",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS = "技能线",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS_TIP = "你自己的技能和伙伴的技能中，每一组技能线都会展开。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

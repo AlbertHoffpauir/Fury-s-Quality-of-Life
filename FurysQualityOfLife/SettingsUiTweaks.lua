@@ -34,3 +34,14 @@ function B.UiMenus()
         OtherAddons(),
     })
 end
+
+function B.UiOpen()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_OPEN), On("uiOpenQuests", "uiOpenSkills"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT)),
+        Tick("uiOpenQuests", Text(SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS), Text(SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS_TIP),
+            QOL.RefreshUiTrees),
+        Tick("uiOpenSkills", Text(SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS), Text(SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS_TIP),
+            QOL.RefreshUiTrees),
+        OtherAddons(),
+    })
+end

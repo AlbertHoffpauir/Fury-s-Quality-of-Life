@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.25"
+QOL.version = "2026.12.31.26"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -400,6 +400,8 @@ local defaults = {
     uiIconStill = false,       -- an item's icon does not grow under the mouse
     uiQuickMenus = false,      -- menus open and close without the fade
     uiMenuFade = 20,           -- ...in this many milliseconds (the game's own: 200)
+    uiOpenQuests = false,      -- every heading of the quest and rumor lists open
+    uiOpenSkills = false,      -- every heading of the skill lists open, companions too
     tomeClaim = false,         -- claim Tome challenge points at once
     skipArmory = false,        -- Skip the first dialog, one switch per service
     skipBank = false, skipDecon = false, skipMerchant = false, skipStable = false,   -- .05: Deconstruct in, guild bank/store out
@@ -694,6 +696,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitTome()
     QOL.InitUiLists()
     QOL.InitUiMenus()
+    QOL.InitUiTrees()
     QOL.InitSettings()
 
     QOL.Theme.Slash(Slash, "/furyqol", "/fqol", "/qol")   -- /qol only when it is free

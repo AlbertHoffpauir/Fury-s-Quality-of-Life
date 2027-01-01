@@ -2751,5 +2751,11 @@ SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT = "The game fades its menus in and out. Thi
 SI_FURYSQUALITYOFLIFE_UI_QUICK_TIP = "Menus and windows open and close in the time set below. The game's own time is 200.",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "Fade time (thousandths of a second)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "How long a menu takes to appear or go away. 0 is at once.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN = "Lists fully open",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT = "The quest journal and the skills window show one heading open at a time. This opens every heading, so you see all your quests or skill lines at once and scroll through them.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS = "Quests and rumors",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS_TIP = "Every zone in the quest list and every heading in the rumors list is open.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS = "Skill lines",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS_TIP = "Every group of skill lines is open, in your own skills and in your companion's.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

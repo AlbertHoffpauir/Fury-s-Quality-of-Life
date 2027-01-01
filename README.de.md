@@ -594,6 +594,7 @@ Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord lie
 - **Schmalere Zeilen:** die Zeilen in diesen Listen werden niedriger, mit kleinerem Symbol und Namen. Ein Regler stellt die Höhe ein (im Spiel: 52).
 - **Symbole behalten ihre Größe:** das Symbol eines Gegenstands wächst nicht mehr, solange die Maus auf seiner Zeile ist.
 - **Schnelle Menüs:** Menüs öffnen und schließen sich fast sofort statt mit dem Einblenden des Spiels. Ein Regler stellt die Zeit ein.
+- **Listen ganz offen:** alle Überschriften in den Listen des Questtagebuchs und im Fertigkeitenfenster sind gleichzeitig offen, auch bei den Fertigkeiten deines Gefährten.
 - Jedes hat seinen eigenen Schalter; Ausschalten stellt Größen und Zeiten des Spiels wieder her. Wenn ein anderes Addon dieselben Fenster ändert, schalte es dort oder hier aus, damit sie sich nicht in die Quere kommen.
 
 ## Auto-Einladung

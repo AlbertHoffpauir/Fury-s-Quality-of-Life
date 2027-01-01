@@ -592,6 +592,7 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 - **Slimmer rows:** item rows in those lists get lower, with a smaller icon and name. A slider sets the height (the game's own is 52).
 - **Item icons keep their size:** an item's icon no longer grows while your mouse is on its row.
 - **Quick menus:** menus open and close almost at once in place of the game's fade. A slider sets the time.
+- **Lists fully open:** every heading in the quest journal's lists and in the skills window is open at once, for your companion's skills too.
 - Each has its own switch, and turning it off puts the game's own sizes and timing back. If another addon changes the same windows, turn this off there or here so they don't conflict.
 
 ## Auto invite

@@ -2742,5 +2742,11 @@ SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT = "Le jeu fait apparaître et disparaître 
 SI_FURYSQUALITYOFLIFE_UI_QUICK_TIP = "Les menus et les fenêtres s'ouvrent et se ferment dans le temps réglé ci-dessous. Le jeu met 200.",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "Durée du fondu (millièmes de seconde)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "Le temps qu'un menu met à apparaître ou à disparaître. 0 = aussitôt.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN = "Listes entièrement ouvertes",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT = "Le journal de quêtes et la fenêtre des compétences n'ouvrent qu'un titre à la fois. Ceci ouvre tous les titres : vous voyez toutes vos quêtes ou lignes de compétences d'un coup et vous faites défiler.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS = "Quêtes et rumeurs",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_QUESTS_TIP = "Chaque zone de la liste des quêtes et chaque titre de la liste des rumeurs est ouvert.",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS = "Lignes de compétences",
+SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS_TIP = "Chaque groupe de lignes de compétences est ouvert, pour vos compétences et celles de votre compagnon.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
