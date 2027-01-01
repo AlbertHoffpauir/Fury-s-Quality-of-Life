@@ -592,6 +592,7 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 
 - **Taller lists:** the bag, bank, store, fence, stable and crafting windows reach from just under the top menu down to the key bar, so far more items show at once. The game's own window art is kept and stretched to fit.
 - **Slimmer rows:** item rows in those lists get lower, with a smaller icon and name. A slider sets the height (the game's own is 52).
+- **Shorter top in the bag:** the row with ITEMS and the bag's tabs moves to just above the window, so the list starts higher.
 - **Item icons keep their size:** an item's icon no longer grows while your mouse is on its row.
 - **Quick menus:** menus open and close almost at once in place of the game's fade. A slider sets the time.
 - **Lists fully open:** every heading in the quest journal's lists and in the skills window is open at once, for your companion's skills too.

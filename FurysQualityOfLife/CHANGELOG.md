@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.32
+- UI tweaks: new switch "Shorter top in the bag". The row with ITEMS and the bag's tabs moves to just above the window and the list starts higher. Starts off. A reload of the UI is enough.
+- UI tweaks: the row height slider of Slimmer rows now goes down to 28 (was 36).
+
 ## 2026.12.31.31
 - Chat times and copy: new switch "Same chat on all characters". The chat's spot, size, tabs, channels and colors are the same on every character of an account. Off at first; on if your pChat settings said so.
 - Size: about 130 lines. It works once at login and once as you leave the world.

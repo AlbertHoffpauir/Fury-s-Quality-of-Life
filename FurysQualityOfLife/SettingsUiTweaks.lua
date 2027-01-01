@@ -7,11 +7,11 @@ local Text = GetString
 local Box, On, Note, OtherAddons = P.Box, P.On, P.Note, P.OtherAddons
 local Tick, Saved, Under = P.Tick, P.Saved, P.Under
 
-local ROW_MIN, ROW_MAX, ROW_DEFAULT = 36, 52, 42
+local ROW_MIN, ROW_MAX, ROW_DEFAULT = 28, 52, 42
 local FADE_MAX, FADE_STEP, FADE_DEFAULT = 200, 10, 20
 
 function B.UiLists()
-    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_LISTS), On("uiTallLists", "uiSlimRows", "uiIconStill"), {
+    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_LISTS), On("uiTallLists", "uiSlimRows", "uiIconStill", "uiShortTop"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_UI_LISTS_ABOUT)),
         Tick("uiTallLists", Text(SI_FURYSQUALITYOFLIFE_UI_TALL), Text(SI_FURYSQUALITYOFLIFE_UI_TALL_TIP), QOL.RefreshUiLists),
         Tick("uiSlimRows", Text(SI_FURYSQUALITYOFLIFE_UI_SLIM), Text(SI_FURYSQUALITYOFLIFE_UI_SLIM_TIP), QOL.RefreshUiLists),
@@ -19,6 +19,8 @@ function B.UiLists()
             tooltip = Text(SI_FURYSQUALITYOFLIFE_UI_ROW_HEIGHT_TIP), min = ROW_MIN, max = ROW_MAX, step = 1,
             default = ROW_DEFAULT }, QOL.RefreshUiLists)),
         Tick("uiIconStill", Text(SI_FURYSQUALITYOFLIFE_UI_ICON_STILL), Text(SI_FURYSQUALITYOFLIFE_UI_ICON_STILL_TIP),
+            QOL.RefreshUiLists),
+        Tick("uiShortTop", Text(SI_FURYSQUALITYOFLIFE_UI_SHORT_TOP), Text(SI_FURYSQUALITYOFLIFE_UI_SHORT_TOP_TIP),
             QOL.RefreshUiLists),
         OtherAddons(),
     })

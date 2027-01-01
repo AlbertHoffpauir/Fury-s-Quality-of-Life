@@ -594,6 +594,7 @@ Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting
 
 - **Listas más altas:** las ventanas de inventario, banco, tienda, perista, establo y artesanía van desde justo debajo del menú superior hasta la barra de teclas, así se ven muchos más objetos a la vez. El arte de ventana del juego se conserva y se estira.
 - **Filas más finas:** las filas de esas listas son más bajas, con un icono y un nombre más pequeños. Un deslizador fija la altura (la del juego es 52).
+- **Parte superior del inventario más corta:** la fila del título y las pestañas pasa justo encima de la ventana, la lista empieza más arriba.
 - **Los iconos mantienen su tamaño:** el icono de un objeto ya no crece mientras el ratón está sobre su fila.
 - **Menús rápidos:** los menús se abren y cierran casi al instante, sin el fundido del juego. Un deslizador fija el tiempo.
 - **Listas totalmente abiertas:** todos los encabezados de las listas del diario de misiones y de la ventana de habilidades están abiertos a la vez, también los de tu compañero.

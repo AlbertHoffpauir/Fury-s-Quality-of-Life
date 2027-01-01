@@ -83,6 +83,7 @@ local KINDS = {
     { title = SI_FURYSQUALITYOFLIFE_KIND_UI, text = SI_FURYSQUALITYOFLIFE_KIND_UI_TEXT, columns = { "on" },
         rows = {
             { "UiLists", on = "uiTallLists" }, { "UiLists", on = "uiSlimRows" }, { "UiLists", on = "uiIconStill" },
+            { "UiLists", on = "uiShortTop" },
             { "UiMenus", on = "uiQuickMenus" }, { "UiOpen", on = "uiOpenQuests" }, { "UiOpen", on = "uiOpenSkills" },
         } },
     { title = SI_FURYSQUALITYOFLIFE_KIND_HOUSE, text = SI_FURYSQUALITYOFLIFE_KIND_HOUSE_TEXT, columns = { "on" },

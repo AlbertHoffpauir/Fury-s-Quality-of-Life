@@ -18,6 +18,8 @@ local SLIM_FONT_UNDER = 48
 local rowHeight = GAME_ROW
 local watched = {}
 local tall, resizing, stillIcons = false, false, false
+local MENU_ROW, MENU_X = ZO_SCENE_MENU_HEIGHT, -40
+local shortTop = false
 
 -- The shared background
 local function FitPanel()
@@ -141,6 +143,19 @@ local function KeepIconsStill()
     end)
 end
 
+-- The bag's title row (ITEMS and its tabs) sits inside the window, above the filter icons. This lifts it
+-- to just above the window and moves the rest up into its place, through the game's own layout values.
+local function FitTop()
+    local lift = shortTop and MENU_ROW or 0
+    local layout = BACKPACK_MENU_BAR_LAYOUT_FRAGMENT
+    layout:SetLayoutValue("inventoryTopOffsetY", MENU_ROW - lift)
+    layout:SetLayoutValue("inventoryFilterDividerTopOffsetY", DEFAULT_INVENTORY_FILTER_DIVIDER_TOP_OFFSET_Y - lift)
+    ZO_PlayerInventoryMenu:ClearAnchors()
+    ZO_PlayerInventoryMenu:SetAnchor(TOPRIGHT, ZO_SharedRightPanelBackground, TOPRIGHT, MENU_X, -lift)
+    -- The game lays the bag out again only when it thinks the layout is new.
+    PLAYER_INVENTORY.appliedLayout = nil
+end
+
 function QOL.RefreshUiLists()
     local sv = QOL.SV()
     local wantTall = sv.uiTallLists == true
@@ -151,12 +166,16 @@ function QOL.RefreshUiLists()
     end
     SetRowHeight(sv.uiSlimRows and sv.uiRowHeight or GAME_ROW)
     if sv.uiIconStill then KeepIconsStill() end
+    if (sv.uiShortTop == true) ~= shortTop then
+        shortTop = sv.uiShortTop == true
+        FitTop()
+    end
 end
 
 -- Waits for the first loading screen to end, so that every addon has set up its own rows first.
 function QOL.InitUiLists()
     local sv = QOL.SV()
-    if not (sv.uiTallLists or sv.uiSlimRows or sv.uiIconStill) then return end
+    if not (sv.uiTallLists or sv.uiSlimRows or sv.uiIconStill or sv.uiShortTop) then return end
     EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Start", EVENT_PLAYER_ACTIVATED, function()
         EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Start", EVENT_PLAYER_ACTIVATED)
         QOL.RefreshUiLists()

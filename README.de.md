@@ -594,6 +594,7 @@ Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord lie
 
 - **Höhere Listen:** die Fenster für Inventar, Bank, Händler, Hehler, Stall und Handwerk reichen von knapp unter dem oberen Menü bis zur Tastenleiste, so sind viel mehr Gegenstände auf einmal zu sehen. Die Fenstergrafik des Spiels bleibt und wird passend gestreckt.
 - **Schmalere Zeilen:** die Zeilen in diesen Listen werden niedriger, mit kleinerem Symbol und Namen. Ein Regler stellt die Höhe ein (im Spiel: 52).
+- **Kürzerer Kopf im Inventar:** die Zeile mit INVENTAR und den Reitern rückt knapp über das Fenster, die Liste beginnt weiter oben.
 - **Symbole behalten ihre Größe:** das Symbol eines Gegenstands wächst nicht mehr, solange die Maus auf seiner Zeile ist.
 - **Schnelle Menüs:** Menüs öffnen und schließen sich fast sofort statt mit dem Einblenden des Spiels. Ein Regler stellt die Zeit ein.
 - **Listen ganz offen:** alle Überschriften in den Listen des Questtagebuchs und im Fertigkeitenfenster sind gleichzeitig offen, auch bei den Fertigkeiten deines Gefährten.
