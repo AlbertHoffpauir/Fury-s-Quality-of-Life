@@ -61,7 +61,7 @@ A **Select all** button next to the big item slot puts every item of the list yo
 
 ### Placing windows: Move my windows
 
-At the top of the settings (or `/fqol move`): every Quality of Life window you have turned on shows at once, unlocked, so you can place them against each other. The group frames show 12 sample players and the companions 3 samples, like a full trial. The game's prompts (ready checks, votes, group invites, revive), its revive bar and its death panel, which pop up at the bottom in trials, show as boxes you can drag too. Windows of your other Fury addons (Tank Toolset, Command Center's strip) unlock with them. So do all the game's own windows its Edit HUD (Esc menu) moves: compass, quest tracker, buffs, synergy, alerts, announcements and more. A drop saves through the game's own Edit HUD, so both always agree; right-click a game box to put it back. **Game windows** on the banner shows or hides the game's boxes. Done or Esc locks them and opens the settings again. **Reset places** puts them back where they first were.  
+At the top of the settings (or `/fqol move`): every Quality of Life window you have turned on shows at once, unlocked, so you can place them against each other. The group frames show 12 sample players and the companions 3 samples, like a full trial. The game's prompts (ready checks, votes, group invites, revive), its revive bar, its death panel and its loot window, which pop up at the bottom in trials, show as boxes you can drag too. Windows of your other Fury addons (Tank Toolset, Command Center's strip) unlock with them. So do all the game's own windows its Edit HUD (Esc menu) moves: compass, quest tracker, buffs, synergy, alerts, announcements and more. A drop saves through the game's own Edit HUD, so both always agree; right-click a game box to put it back. **Game windows** on the banner shows or hides the game's boxes. Done or Esc locks them and opens the settings again. **Reset places** puts them back where they first were.  
 
 **Keyboard and mouse:** made for the keyboard and mouse interface. It is not built or tested for gamepad mode.  
 
@@ -602,7 +602,7 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 - **Compass turns red in combat:** The frame of the compass is red while you are in combat.
 - **Dark backs:** Tooltips, pop-up boxes, the frame rate and latency meter and the list windows get a dark back.
 - **Short numbers under the bag:** Bag and bank space as an icon with numbers, the fence's haggling bonus as a percent.
-- **Loot window fits the loot:** The loot window is as high as its loot, and each row shows its sell value.
+- **Loot window fits the loot:** The loot window is as high as its loot, and each row shows its sell value. It opens at once, and Move my windows has a box for it, so you can put it where you want.
 - **No camera turn in menus:** The camera stays where it is when you open the bag, the skills or the journal.
 - **Menus don't stop what you are doing:** Opening a menu no longer stops fishing, gathering or a siege weapon.
 - **Taller Add-Ons list:** The Add-Ons list in the Esc menu starts near the top of the screen and shows more addons.

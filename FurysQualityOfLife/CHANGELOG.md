@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.56
+- Move my windows: the game's loot window (Take All) has a box too. Drag it where you want the window to open; right-click puts it back where the game has it.
+- UI tweaks, "Loot window fits the loot": the window opens at once, without sliding in.
+
 ## 2026.12.31.55
 - UI tweaks: new switch "Loot window fits the loot". The game's loot window is as high as what is in it, up to ten rows, in place of always five, and each row shows what its items sell for. Off at first. A reload of the UI is enough.
 

@@ -246,7 +246,9 @@ draw layer, hidden again when the switch goes off. A pop-up gets its back when Z
 
 Loot window fits the loot (uiLootFit, QOL.RefreshUiLoot): post hooks on LOOT_WINDOW. After UpdateList the
 game's empty rows (its row type 2) leave the list, ZO_Loot gets the height of its rows (at most ten) and the
-art stretches; after SetUpLootItem a row gets an own label with value x count.
+art stretches; after SetUpLootItem a row gets an own label with value x count; AnimateNextShow is undone, so
+the window shows without its slide. Its place: GameWindows.lua, WINDOWS entry "loot" (home + place functions,
+put back after every LOOT_WINDOW_FRAGMENT:Show, because the game anchors it to the crosshair prompt each time).
 
 ## Automation.lua
 

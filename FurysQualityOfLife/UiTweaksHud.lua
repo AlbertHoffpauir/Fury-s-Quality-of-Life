@@ -197,6 +197,11 @@ local function ShowLootValue(_, row, data)
     row:GetNamedChild("Name"):SetWidth(shown and LOOT_NAME_SHORT or LOOT_NAME)
 end
 
+-- the window is there at once: no slide in, no fade
+local function NoLootSlide(fragment)
+    if lootFit then fragment.animateShow = nil end
+end
+
 function QOL.RefreshUiLoot()
     local want = QOL.SV().uiLootFit == true
     if want == lootFit then return end
@@ -205,6 +210,7 @@ function QOL.RefreshUiLoot()
         lootHooked = true
         SecurePostHook(LOOT_WINDOW, "UpdateList", FitLoot)
         SecurePostHook(LOOT_WINDOW, "SetUpLootItem", ShowLootValue)
+        SecurePostHook(LOOT_WINDOW_FRAGMENT, "AnimateNextShow", NoLootSlide)
     end
     -- the window is known once it has shown loot with the switch on; before that it has the game's size
     if lootWindow and not want then SizeLoot(lootWindow, LOOT_GAME_HEIGHT) end

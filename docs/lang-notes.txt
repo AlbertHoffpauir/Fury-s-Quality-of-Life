@@ -2330,3 +2330,4 @@ SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP	hover tip of that check box | two lines |
 SI_FURYSQUALITYOFLIFE_UI_LOOT	check box + box title | ~40 chars | the game's loot window (Take All) sized to its loot
 SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT	note on top of that box | a few lines |
 SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP	hover tip of that check box | two lines |
+SI_FURYSQUALITYOFLIFE_GAME_LOOT_WINDOW	label on a movable box while moving windows | ~400 px box | the game's loot window (Take All)

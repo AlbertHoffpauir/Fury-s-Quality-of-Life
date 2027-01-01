@@ -604,7 +604,7 @@ Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting
 - **Brújula roja en combate:** El marco de la brújula es rojo mientras estás en combate.
 - **Fondos oscuros:** Las descripciones emergentes, los cuadros de diálogo, el medidor de fotogramas y latencia y las ventanas de lista tienen un fondo oscuro.
 - **Números cortos bajo la bolsa:** Espacio de la bolsa y del banco como icono con números, la bonificación de regateo del perista como porcentaje.
-- **La ventana de botín se ajusta al botín:** La ventana de botín es tan alta como su botín, y cada fila muestra su valor de venta.
+- **La ventana de botín se ajusta al botín:** La ventana de botín es tan alta como su botín, y cada fila muestra su valor de venta. Se abre al instante, y al mover las ventanas tiene su propio recuadro, para ponerla donde quieras.
 - **Sin giro de cámara en los menús:** La cámara se queda donde está cuando abres la bolsa, las habilidades o el diario.
 - **Los menús no interrumpen lo que haces:** Abrir un menú ya no detiene la pesca, la recolección ni un arma de asedio.
 - **Lista de complementos más alta:** La lista de complementos del menú Esc empieza cerca de la parte superior de la pantalla y muestra más complementos.
