@@ -1,5 +1,13 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.23
+- Chat times and copy: web addresses in chat can be clicked; the game asks before it opens the browser.
+- Words you pick, such as your name, light up in what others write, in a color of yours and with a sound if you like. A sound for tells.
+- Repeated zone messages show once every 3 minutes. Each tab can remember the channel you talk in.
+- All of this takes over what you had set in pChat, if you brought its settings over.
+- New file ChatWords.lua: restart the game once.
+- Size: about 250 lines. The word search runs once per chat line, and only when you have picked words.
+
 ## 2026.12.31.22
 - For now a few notes are saved when you drag a chat tab, to find the cause if the main chat still moves along.
 - A reload of the UI is enough.

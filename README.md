@@ -453,6 +453,13 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - Puts the time in front of every line of your chat and keeps the lines for 14 days, each account by itself. The last 24 hours are back in your chat after a login or a reload. Right-click the time or the words of a line to copy the message, the whole line or everything in the tab you are looking at.
 - Your chat gets times, a history and a right-click menu for copying. Turned on in the middle of play, the history comes back from the next login or reload on.
 - **Bring over from pChat:** Copies pChat's settings and saved chat. It only works while pChat is on, so press it before you turn pChat off. Nothing in pChat changes.
+- **Web addresses can be clicked:** A web address in chat lights up in light blue. Click it and the game asks before it opens your browser. Right-click still copies the line.
+- **Hide repeated zone messages:** The same message of the same player shows only once every 3 minutes in zone chat. The repeats aren't saved either.
+- **Each tab remembers its channel:** Click a tab and you talk in the channel you used there last, each account by itself. Pick the channel once in each tab.
+- **Words that light up:** Your name, for example. Put a comma between words. They light up in what other players write, big or small letters alike, and only as whole words.
+- **Color of your words:** Opens the game's color picker. New lines get the new color.
+- **Sound for your words:** Plays when one of your words lights up.
+- **Sound for a tell:** Plays when somebody sends you a tell.
 - **Player names:** What to call players in say, yell, zone, group and tells. Guild chat shows account names, except for guilds where pChat had another choice and you brought it over. New lines only.
 - **Brackets around names:** [@Name] or @Name. New lines only.
 - **Guild numbers:** Puts a guild's number in front of its name, such as [1-My guild]. New lines only.

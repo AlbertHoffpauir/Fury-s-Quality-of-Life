@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.22"
+QOL.version = "2026.12.31.23"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -346,6 +346,9 @@ local defaults = {
     chatNames = "game",        -- "game", "account", "character" or "both", in say, zone, group and tells
     chatBrackets = true, chatGuildNumbers = false, chatShort = false,
     chatDark = 0,              -- percent of the way from the game's look (0) to solid black
+    -- What the words do (ChatWords.lua). The tabs' channels (chatTabTalk) are made as they are needed.
+    chatLinks = true, chatNoRepeats = true, chatTabChannel = false,
+    chatWords = "", chatWordColor = "ffd24a", chatWordSound = "NONE", chatTellSound = "NONE",
     -- Loot history window (LootHistory.lua). Its place (lootHistSpot) and saved lines (lootHistLog,
     -- per account) are made as they are needed.
     lootHist = false,          -- the main switch

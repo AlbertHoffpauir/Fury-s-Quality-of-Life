@@ -138,23 +138,30 @@ local function NumberOf(line)
     return numbers[line]
 end
 
--- Words you can right-click, as links that follow each other. Words with a color or picture in them stay as they are.
-local function Clickable(words, id)
-    if words == "" or not id or zo_plainstrfind(words, "|") then return words end
+-- Words you can right-click, as links that follow each other. address = the number of the web address they are part of.
+local function LinkTo(words, id, address)
     local parts = {}
+    if address then id = id .. ":u" .. address end
     while words ~= "" do
         local cut = N.CutAt(words, MOST_IN_LINK)
         local afterSpace = cut < #words and string.match(string.sub(words, 1, cut), "^.* ()")
         if afterSpace then cut = afterSpace - 1 end
-        parts[#parts + 1] = string.format("|H1:%s:%d|h%s|h", LINK_TYPE, id, string.sub(words, 1, cut))
+        parts[#parts + 1] = string.format("|H1:%s:%s|h%s|h", LINK_TYPE, id, string.sub(words, 1, cut))
         words = string.sub(words, cut + 1)
     end
     return table.concat(parts)
 end
 
--- The links in a text keep working: only the words between them become ours.
-local function ClickableText(text, id)
+-- Words with a color or picture in them stay as they are.
+local function Clickable(words, id)
+    if words == "" or not id or zo_plainstrfind(words, "|") then return words end
+    return QOL.ChatWords.Mark(words, function(part, address) return LinkTo(part, id, address) end)
+end
+
+-- The links in a text keep working: only the words between them become ours. account = whose words, nil for none.
+local function ClickableText(text, id, account)
     local parts, at = {}, 1
+    QOL.ChatWords.Start(id, not account or account == GetDisplayName())
     for first, link, after in string.gmatch(text, "()(|H.-|h.-|h)()") do
         parts[#parts + 1] = Clickable(string.sub(text, at, first - 1), id)
         parts[#parts + 1] = link
@@ -191,7 +198,7 @@ end
 local function Shown(line, id)
     local time, kind, guild, from, account, text = string.match(line, LINE)
     if not time then return end
-    local words = ClickableText(text, id)
+    local words = ClickableText(text, id, kind ~= SYSTEM and account or nil)
     if kind ~= SYSTEM then
         local channel = ChannelOf(kind, guild)
         if not channel or not gameLine then return end
@@ -216,13 +223,15 @@ end
 local function OnChannel(channel, from, text, isCustomerService, account)
     reached = true
     if not active then return below(channel, from, text, isCustomerService, account) end
+    if QOL.ChatWords.IsRepeat(channel, account or from, text) then return end
     local time = GetTimeStamp()
     local kind, guild = GuildOf(channel, GetGuildId)
     local line = table.concat({ time, kind, guild, from, account or "", text }, ";")
     local id = NumberOf(line)
-    local words = ClickableText(text, id)
+    local words = ClickableText(text, id, not NOT_SAVED[channel] and (account or from) or nil)
     local message, target, shownAccount, _, narration, color = below(channel, from, words, isCustomerService, account)
     if not message then return end
+    QOL.ChatWords.Sound(channel)
     message = QOL.ChatStyle.Line(message, words, channel, from, account)
     if not NOT_SAVED[channel] then Save(line) end
     return Stamp(time, id) .. message, target, shownAccount, text, narration, color
@@ -276,9 +285,13 @@ local function CopyTab()
     ShowCopy(GetChatContainerTabInfo(main.id, tab), table.concat(lines, "\n"))
 end
 
-local function OnLink(_, button, _, _, linkType, id)
+local function OnLink(_, button, _, _, linkType, id, part)
     if linkType ~= LINK_TYPE then return end
     local line = clickable[tonumber(id)]
+    local address = string.match(part or "", "^u(%d+)$")
+    if address and button == MOUSE_BUTTON_INDEX_LEFT then
+        QOL.ChatWords.Open(tonumber(id), tonumber(address))
+    end
     if button ~= MOUSE_BUTTON_INDEX_RIGHT or not line then return true end
     ClearMenu()
     AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE), function()
@@ -331,6 +344,13 @@ local function BringBack()
     EachBack(savedBefore, hours, tabs, PutBack)
 end
 
+-- For ChatWords.lua: a channel as it is saved, and back.
+function QOL.ChatKind(channel)
+    return GuildOf(channel, GetGuildId)
+end
+
+QOL.ChatChannel = ChannelOf
+
 -- For the chat windows (ChatWindows.lua): when our saved lines begin, nil while this is off, and the lines of a tab.
 function QOL.OwnChatSince()
     return active and (TimeOf(Saved()[1] or "") or GetTimeStamp()) or nil
@@ -369,6 +389,7 @@ local function TakeLook(theirs)
     QOL.ChatLook.TakeOver()
     QOL.ChatStyle.TakeOver()
     QOL.ChatStyle.Paint()
+    QOL.ChatWords.TakeOver()
 end
 
 -- One of pChat's lines in our format. guilds = the account's guild ids by number, as pChat noted them.
@@ -491,6 +512,7 @@ local function Settle()
     WrapOthers()
     QOL.ChatStyle.Paint()
     QOL.ChatLook.Apply()
+    QOL.ChatWords.Settle()
     BringBack()
     QOL.RefillChatWindows()
 end
@@ -510,6 +532,7 @@ function QOL.RefreshOwnChat()
     active = true
     QOL.ChatStyle.Paint()
     QOL.ChatLook.Apply()
+    QOL.ChatWords.Settle()
     QOL.RefillChatWindows()
 end
 
@@ -517,6 +540,7 @@ function QOL.InitOwnChat()
     S = QOL.SV()
     QOL.ChatStyle.Init()
     QOL.ChatLook.Init()
+    QOL.ChatWords.Init()
     if S.chatLines then
         for _, list in pairs(S.chatLines) do DropOld(list, MOST_LINES) end
         DropTogether()

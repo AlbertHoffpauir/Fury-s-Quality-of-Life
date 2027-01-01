@@ -478,6 +478,12 @@ as the game wrote it. Colors are the game's own channel colors only. pChat's, `c
 pChat shows it, are written into them by Style.Paint, once per character (`chatLook.painted`), as the game keeps chat colors per
 character. The color picker changes the game's color, and that list too for the characters still to come.
 
+What the words do (ChatWords.lua): ClickableText calls Words.Start for a line and Words.Mark for its plain parts. A web address
+is our own link with a third part, `|H1:fqolchat:<line>:u<n>|h`; the address itself is kept in `addresses` by line number, since a
+long one is cut into several links. Your words match whole words in Latin letters, anywhere in other scripts. `chatTabTalk
+[account][tab name]` = "kind;guild id;player", written by a hook on SetChannel, used by one on HandleTabClick.
+Offline test: test-chatwords.lua in the project files (build-qol-own-chat).
+
 Login: a fade does nothing before the chat is on the screen, so WakeUp waits for that and then gives the chat what the mouse gives
 it when it passes over (enter, a second later leave). Confirmed in game with .20.
 
@@ -791,6 +797,7 @@ Features so far:
   CombatLog.lua  the game's combat log on in the places you pick, off when you leave
   ChatNotes.lua  chat log: what the game's own chat log leaves out; ChatNotesEvents.lua the events
   OwnChat.lua    chat times and copy: time, history and right-click copy for the game's chat
+  ChatWords.lua  chat times and copy: web addresses, words that light up, sounds, repeats, channel per tab
   ChatStyle.lua  chat times and copy: names, brackets and guild numbers of a line, the game's channel colors
   ChatArt.lua    chat windows: the game's background art and the look of the main chat
   ChatTabs.lua   chat windows: tabs dragged off the main chat and back

@@ -2240,3 +2240,18 @@ SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE	note heading	~40 chars | chat windows: a tab
 SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG	settings note	long, wraps | chat windows: a tab dragged off the main chat
 SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK	right-click menu	~40 chars | chat windows: the window's tab goes back
 SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NOTE	settings note under a button	long, wraps | own chat: bringing over pChat's settings
+SI_FURYSQUALITYOFLIFE_OWNCHAT_LINKS	settings label | ~45 chars, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_LINKS_TIP	settings tooltip | long, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_REPEAT	settings label | ~45 chars, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_REPEAT_TIP	settings tooltip | long, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TABCHANNEL	settings label | ~45 chars, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TABCHANNEL_TIP	settings tooltip | long, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_ALERTS	settings sub heading | one line, ~30 chars | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDS	settings label | ~45 chars, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDS_TIP	settings tooltip | long, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDCOLOR	settings label | ~45 chars, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDCOLOR_TIP	settings tooltip | long, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDSOUND	settings label | ~45 chars, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDSOUND_TIP	settings tooltip | long, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TELLSOUND	settings label | ~45 chars, wraps | own chat: web addresses, words that light up, sounds, channel per tab
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TELLSOUND_TIP	settings tooltip | long, wraps | own chat: web addresses, words that light up, sounds, channel per tab

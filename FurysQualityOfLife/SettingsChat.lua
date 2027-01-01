@@ -151,6 +151,38 @@ local function GameChat()
     }
 end
 
+local function LineShows()
+    return {
+        Sub(Text(SI_FURYSQUALITYOFLIFE_WHAT_IT_SHOWS)),
+        Under("ownChat", TickOn("chatLinks", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_LINKS),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_LINKS_TIP))),
+        Under("ownChat", TickOn("chatNoRepeats", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_REPEAT),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_REPEAT_TIP))),
+        Under("ownChat", Tick("chatTabChannel", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TABCHANNEL),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TABCHANNEL_TIP))),
+    }
+end
+
+local function ChatSound(field, name, tip)
+    local names, keys = P.SoundList(QOL.ChatWords.Sounds())
+    return Under("ownChat", Saved(field, { type = "dropdown", name = name, tooltip = tip, choices = names,
+        choicesValues = keys, default = "NONE", offValue = "NONE" }))
+end
+
+local function LineAlerts()
+    return {
+        Sub(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_ALERTS)),
+        Under("ownChat", Saved("chatWords", { type = "editbox", name = Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDS),
+            tooltip = Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDS_TIP), default = "" })),
+        Under("ownChat", Button(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDCOLOR), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDCOLOR_TIP),
+            function() QOL.ChatWords.PickColor(ShowNewColor) end)),
+        ChatSound("chatWordSound", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDSOUND),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDSOUND_TIP)),
+        ChatSound("chatTellSound", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TELLSOUND),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TELLSOUND_TIP)),
+    }
+end
+
 local function LineLook()
     return {
         Sub(Text(SI_LIBFURY_W_LOOK)),
@@ -178,5 +210,5 @@ function B.OwnChat()
             QOL.RefreshOwnChat),
         Button(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP), QOL.TakeOverPChat),
         Note(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NOTE)),
-    }, LineLook(), ChatFade(), GameChat(), { OtherAddons() })
+    }, LineShows(), LineAlerts(), LineLook(), ChatFade(), GameChat(), { OtherAddons() })
 end
