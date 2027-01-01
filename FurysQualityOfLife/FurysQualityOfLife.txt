@@ -41,6 +41,7 @@ Food.lua
 Repair.lua
 Charge.lua
 Pets.lua
+EventWrits.lua
 Automation.lua
 HouseLights.lua
 HouseEditor.lua

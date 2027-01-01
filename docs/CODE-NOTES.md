@@ -215,6 +215,12 @@ own deconstruct call. By default a pop-up asks first. It has its own best qualit
 start), never above Select all's. Auto refine, when it runs too, goes first.
 ```
 
+## EventWrits.lua
+
+Destroy event writs, moved out of Automation.lua: which items count, the destroy run, and the pop-up
+with the list that the key bar entry and the key show first (QOL.AskDestroyEventWrits). The key bar
+entries themselves are in Automation.lua.
+
 ## Automation.lua
 
 Above `local QOL = FurysQualityOfLife`:

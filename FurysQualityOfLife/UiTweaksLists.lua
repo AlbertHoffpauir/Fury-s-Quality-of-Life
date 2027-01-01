@@ -93,9 +93,9 @@ end
 
 -- The top menu's buttons, from the first one's left edge to the last one's right edge.
 local function BarSpan()
-    local bar = ZO_MainMenuCategoryBar
+    local bar = MAIN_MENU_KEYBOARD.categoryBar
     local left, right
-    for i = 1, bar:GetNumChildren() do
+    for i = 1, bar and bar:GetNumChildren() or 0 do
         local child = bar:GetChild(i)
         if not child:IsHidden() then
             left = zo_min(left or child:GetLeft(), child:GetLeft())

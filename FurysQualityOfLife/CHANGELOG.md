@@ -4,7 +4,7 @@
 - Destroy event writs in the key bar, and its key, now show a pop-up that lists the writs and asks first. Only the listed writs are destroyed. /fqol destroywrits and the button in the settings still do not ask.
 - UI tweaks, Taller lists: on a wide screen, where the game's top menu does not reach the windows at the sides, those windows start higher.
 - UI tweaks, Slimmer rows: group headings that another addon adds to the bag lists get lower with the rows.
-- A reload of the UI is enough.
+- This build has a new file: restart the game once, a reload of the UI is not enough.
 
 ## 2026.12.31.40
 - UI tweaks, Shorter top in the bag: the search box on the title row sits higher, level with the word ITEMS and clear of the line under it.
