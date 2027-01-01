@@ -6,6 +6,7 @@ local P, B = QOL.SettingsParts, QOL.SettingsBoxes
 local Text = GetString
 local Box, On, Sub, Note, Switch = P.Box, P.On, P.Sub, P.Note, P.Switch
 local Tick, TickOn, Saved, Under, Button = P.Tick, P.TickOn, P.Saved, P.Under, P.Button
+local OtherAddons = P.OtherAddons
 
 -- The combat log: normal, veteran or both
 local function ModeDrop(field, name)
@@ -249,5 +250,23 @@ function B.WhoPulled()
         Switch("pullShare", Text(SI_FURYSQUALITYOFLIFE_PUT_IT_IN_THE_GROUP_CHAT),
             Text(SI_FURYSQUALITYOFLIFE_ONLY_MATTERS_WHEN_WHO_PULLED_IS_5)),
         QOL.Theme.ChatLines("whopulled"),
+    })
+end
+
+-- A text with the game's own name of a skill in it
+local function Named(id, ability) return zo_strformat(id, GetAbilityName(ability)) end
+
+-- Idea from Lykeion's Aware Wolf (Werewolf.lua)
+function B.Werewolf()
+    local POUNCE, FEEDING, FRENZY = 32632, 33208, 131353
+    return Box(Text(SI_FURYSQUALITYOFLIFE_WOLF), On("wolfHold", "wolfHunger", "wolfFrenzy"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_WOLF_ABOUT)),
+        Switch("wolfHold", Named(SI_FURYSQUALITYOFLIFE_WOLF_HOLD, POUNCE),
+            Named(SI_FURYSQUALITYOFLIFE_WOLF_HOLD_TIP, POUNCE), QOL.RefreshWerewolf),
+        Switch("wolfHunger", Named(SI_FURYSQUALITYOFLIFE_WOLF_HUNGER, FEEDING),
+            Named(SI_FURYSQUALITYOFLIFE_WOLF_HUNGER_TIP, FEEDING), QOL.RefreshWerewolf),
+        Switch("wolfFrenzy", Named(SI_FURYSQUALITYOFLIFE_WOLF_FRENZY, FRENZY),
+            Named(SI_FURYSQUALITYOFLIFE_WOLF_FRENZY_TIP, FRENZY), QOL.RefreshWerewolf),
+        OtherAddons(),
     })
 end

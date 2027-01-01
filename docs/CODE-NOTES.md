@@ -635,6 +635,22 @@ every login; the game's Social settings page then sets the center color back to 
 slider calls SetMinAlpha when it is only shown), so the main chat turns dark until the next reload.
 ```
 
+## Werewolf.lua
+
+Ideas from Lykeion's Aware Wolf (credited in the README and ESOUI page). Our own code.
+
+- While a switch is on, only the werewolf state and arriving somewhere are listened to. Everything else starts when you
+  turn into a werewolf and stops when you turn back. The hooks are made once, at first need, and return at once after that.
+- Hold to confirm: the game notes the key going down (ZO_ActionBar_OnActionButtonDown) and asks
+  ZO_ActionBar_CanUseActionSlots when you let go. Saying yes to the hook there drops the press. The button is told it is up,
+  or it would stay drawn as pressed. LibFury's rotation bar hooks the same question; either one may drop a press.
+- The game's trail names the key (ACTION_BUTTON_3). A gamepad asks once per press with no "down" before it, so it is left alone.
+- A morph of Pounce turns into a second attack close to the enemy. That attack has its own id and is not held.
+- Feeding prompt: hidden for 2 seconds after each direct hit while in combat, then the game looks at the synergy again.
+  It is known by its icon, because the game gives addons no id for the synergy on offer.
+- Feeding Frenzy first: the game's own priority for one synergy. Set in wolf form only, and taken back after it, so in human
+  form the order is the game's.
+
 ## CloudrestSwap.lua
 
 Above `local QOL = FurysQualityOfLife`:
@@ -906,6 +922,7 @@ Features so far:
   AutomationRuns.lua  Open all and Fillet all, bonus containers and fish as they land, the buttons under the bag
   Stickerbook.lua  Stickerbook queue: tick the dungeons with missing set pieces, quests or pledges
   CloudrestSwap.lua  Cloudrest bar swap: one swap during Voltaic Overload, then locked
+  Werewolf.lua   hold to confirm, feeding prompt, Feeding Frenzy first; only in wolf form
   ChatWindows.lua  up to three extra windows, each a copy of one chat tab, with history
   HudPiece.lua   one movable piece on the game screen, shared by the next three
   GroupFrames.lua  group frames (tanks, healers, damage; trials in two columns) and group companions

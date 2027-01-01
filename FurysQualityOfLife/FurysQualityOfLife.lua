@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2027.01.01.15"
+QOL.version = "2027.01.01.16"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -306,6 +306,7 @@ local defaults = {
     ridingPopup = true,
     stickerQueue = false,      -- Stickerbook queue drop-down in the Dungeon Finder
     cloudrestSwap = false,     -- lock the bar swap after one swap during Voltaic Overload
+    wolfHold = false, wolfHunger = false, wolfFrenzy = false,   -- Werewolf.lua
     -- Survey maps (Surveys.lua), moved here from Inventory Ledger
     surveys = false, surveysShown = true, surveysMove = false, surveysWorldMap = false,
     surveysShowSurveys = true, surveysShowMaps = true, surveysHereFirst = true,
@@ -693,6 +694,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitReminders()
     QOL.InitStickerbook()
     QOL.InitCloudrestSwap()
+    QOL.InitWerewolf()
     QOL.InitSurveys()
     QOL.InitChatWindows()
     QOL.InitChatNotes()

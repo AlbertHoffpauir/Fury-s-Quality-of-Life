@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.16
+- New: Werewolf, under "Do it for me". Three switches that only work while you are a werewolf: hold the key to confirm Pounce and turning back into a human, hide the feeding prompt in a fight, and Feeding Frenzy first when several synergies are on offer.
+- There is a new file: restart the game once, /reloadui is not enough.
+- Size: about 155 lines and 9 texts in each language. Nothing runs until a switch is on and you are in wolf form.
+
 ## 2027.01.01.15
 - Housefly: the recording of the Rough Crate Lid's moves is out again, and the lid is placed at its right height from the start.
 - Size: about 15 lines fewer.

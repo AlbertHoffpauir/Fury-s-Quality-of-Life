@@ -2332,3 +2332,12 @@ SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT	note on top of that box | a few lines |
 SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP	hover tip of that check box | two lines |
 SI_FURYSQUALITYOFLIFE_UI_DOUBLE	chat line + on-screen alert at login when another addon that changes the same windows runs beside a UI tweak; never name it (Albert Jan 1 2027) | one line |
 SI_FURYSQUALITYOFLIFE_GAME_LOOT_WINDOW	label on a movable box while moving windows | ~400 px box | the game's loot window (Take All)
+SI_FURYSQUALITYOFLIFE_WOLF	feature name in left list, settings header | ~25 chars | werewolf form
+SI_FURYSQUALITYOFLIFE_WOLF_ABOUT	settings description | long, wraps | werewolf form
+SI_FURYSQUALITYOFLIFE_WOLF_HOLD	check box | ~50 chars | <<1>> = the skill Pounce, in the game's own word
+SI_FURYSQUALITYOFLIFE_WOLF_HOLD_TIP	hover tip of that check box | long, wraps | <<1>> = Pounce
+SI_FURYSQUALITYOFLIFE_WOLF_HOLD_LINE	red line on the screen after a short press | one line | <<1>> = the skill on that key
+SI_FURYSQUALITYOFLIFE_WOLF_HUNGER	check box | ~40 chars | <<1>> = Insatiable Hunger, the feeding prompt
+SI_FURYSQUALITYOFLIFE_WOLF_HUNGER_TIP	hover tip of that check box | long, wraps | <<1>> = Insatiable Hunger
+SI_FURYSQUALITYOFLIFE_WOLF_FRENZY	check box | ~40 chars | <<1>> = Feeding Frenzy, a synergy
+SI_FURYSQUALITYOFLIFE_WOLF_FRENZY_TIP	hover tip of that check box | two lines | <<1>> = Feeding Frenzy
