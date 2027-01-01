@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.09
+- README: the credits list is complete. Nothing changes in the game.
+- Size: no code.
+
 ## 2027.01.01.08
 - Fixed: with the UI tweak "Menus don't stop what you are doing" on, the mail window stayed empty or showed mails you could not open, take from or delete. The switch no longer gets in the way of the mailbox.
 
@@ -190,7 +194,6 @@
 - Slimmer rows: item rows in those lists get lower, with a slider for the height.
 - Item icons keep their size while the mouse is on a row.
 - Quick menus: menus open and close almost at once, with a slider for the time.
-- Ideas from PerfectPixel by KL1SK, Baertram and DakJaniels (credited on the ESOUI page). Our own code.
 - New files UiTweaksLists.lua, UiTweaksMenus.lua, SettingsUiTweaks.lua: restart the game once.
 - Size: about 230 lines. Nothing runs while the switches are off.
 
