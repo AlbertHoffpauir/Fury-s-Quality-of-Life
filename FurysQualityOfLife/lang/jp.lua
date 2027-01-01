@@ -2778,6 +2778,7 @@ SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP = "Escメニューのアドオン一覧が�
 SI_FURYSQUALITYOFLIFE_UI_LOOT = "戦利品ウィンドウを中身に合わせる",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT = "「すべて取る」のあるゲームの戦利品ウィンドウは、いつも5行分の高さです。これをオンにすると、中身に合わせた高さ（最大10行）になり、各行にアイテムの売値が表示されます。スライドせず、すぐに開きます。",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP = "戦利品ウィンドウが中身に合った高さになり、各行に売値が表示されます。すぐに開きます。",
+SI_FURYSQUALITYOFLIFE_UI_DOUBLE = "PerfectPixelとUI調整が同時に有効です。どちらも同じウィンドウを変更するため、どちらかをオフにしてください。",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "フェード時間 (1000分の1秒)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "メニューが現れる、または消えるまでの時間。0で即時。",
 SI_FURYSQUALITYOFLIFE_UI_OPEN = "リストをすべて開く",

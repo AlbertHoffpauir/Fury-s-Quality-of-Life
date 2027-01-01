@@ -266,3 +266,23 @@ function QOL.InitUiMenus()
     if sv.uiQuickMenus then QOL.RefreshUiMenus() end
     if sv.uiSmallBar then QOL.RefreshUiKeyBar() end
 end
+
+local SWITCHES = { "uiTallLists", "uiSlimRows", "uiIconStill", "uiShortTop", "uiQuickMenus", "uiNoTurn", "uiKeepActions",
+    "uiTallAddons", "uiLootFit", "uiSmallBar", "uiDarkBacks", "uiShortFooter", "uiCompassRed", "uiOpenQuests",
+    "uiOpenSkills" }
+
+-- PerfectPixel changes the same windows as these switches, and the two undo each other's work:
+-- said once at login, in chat and on screen. Nothing of the other addon is touched.
+function QOL.WarnUiDouble()
+    local other = rawget(_G, "PP")
+    if type(other) ~= "table" or other.ADDON_NAME ~= "PerfectPixel" then return end
+    local sv = QOL.SV()
+    for _, switch in ipairs(SWITCHES) do
+        if sv[switch] then
+            local text = GetString(SI_FURYSQUALITYOFLIFE_UI_DOUBLE)
+            QOL.Msg(text)
+            ZO_Alert(UI_ALERT_CATEGORY_ALERT, nil, text)
+            return
+        end
+    end
+end

@@ -2778,6 +2778,7 @@ SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP = "La liste des extensions du menu Échap ut
 SI_FURYSQUALITYOFLIFE_UI_LOOT = "La fenêtre de butin s'adapte au butin",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT = "La fenêtre de butin du jeu, celle avec Tout prendre, fait toujours cinq lignes de haut. Avec cette option, elle a la hauteur de son contenu, jusqu'à dix lignes, et chaque ligne affiche le prix de vente de ses objets. Elle s'ouvre tout de suite, sans glisser.",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP = "La fenêtre de butin a la hauteur de son butin, et chaque ligne affiche sa valeur de vente. Elle s'ouvre tout de suite.",
+SI_FURYSQUALITYOFLIFE_UI_DOUBLE = "PerfectPixel est activé en même temps que les réglages d'interface. Les deux modifient les mêmes fenêtres : désactivez l'un des deux.",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "Durée du fondu (millièmes de seconde)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "Le temps qu'un menu met à apparaître ou à disparaître. 0 = aussitôt.",
 SI_FURYSQUALITYOFLIFE_UI_OPEN = "Listes entièrement ouvertes",

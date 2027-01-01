@@ -2778,6 +2778,7 @@ SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP = "Die Add-Ons-Liste im Esc-Menü nutzt die 
 SI_FURYSQUALITYOFLIFE_UI_LOOT = "Beutefenster passt zur Beute",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT = "Das Beutefenster des Spiels, das mit Alles nehmen, ist immer fünf Zeilen hoch. Ist dies an, ist es so hoch wie sein Inhalt, bis zu zehn Zeilen, und jede Zeile zeigt, wofür sich ihre Gegenstände verkaufen lassen. Es öffnet sich sofort, ohne hereinzugleiten.",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP = "Das Beutefenster ist so hoch wie seine Beute, und jede Zeile zeigt ihren Verkaufswert. Es öffnet sich sofort.",
+SI_FURYSQUALITYOFLIFE_UI_DOUBLE = "PerfectPixel ist zusammen mit den UI-Anpassungen an. Beide ändern dieselben Fenster: Schalte eines von beiden aus.",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "Einblendzeit (Tausendstelsekunden)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "Wie lange ein Menü zum Erscheinen oder Verschwinden braucht. 0 ist sofort.",
 SI_FURYSQUALITYOFLIFE_UI_OPEN = "Listen ganz offen",

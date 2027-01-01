@@ -2778,6 +2778,7 @@ SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP = "Esc菜单中的插件列表使用屏幕�
 SI_FURYSQUALITYOFLIFE_UI_LOOT = "战利品窗口随内容调整",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT = "游戏的战利品窗口，也就是带有“全部拾取”的那个，总是五行高。开启后，它的高度与内容相符，最多十行，每一行显示其物品的售价。它会立刻打开，不再滑入。",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP = "战利品窗口的高度与内容相符，每一行显示售价。它会立刻打开。",
+SI_FURYSQUALITYOFLIFE_UI_DOUBLE = "PerfectPixel 与界面微调同时开启。两者会改动相同的窗口：请关闭其中一个。",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "淡入时间（千分之一秒）",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "菜单出现或消失所需的时间。0 为立即。",
 SI_FURYSQUALITYOFLIFE_UI_OPEN = "列表全部展开",

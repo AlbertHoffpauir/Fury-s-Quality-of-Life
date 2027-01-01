@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.06
+- UI tweaks: when PerfectPixel is on together with a UI tweak, a line in chat and on screen says so once at login. Both change the same windows.
+
 ## 2027.01.01.05
 - UI tweaks, "Taller lists": the game's armory station window reaches from top to bottom like its background, and the campaign drop-down goes up with its window.
 

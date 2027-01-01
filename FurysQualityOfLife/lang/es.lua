@@ -2778,6 +2778,7 @@ SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP = "La lista de complementos del menú Esc us
 SI_FURYSQUALITYOFLIFE_UI_LOOT = "La ventana de botín se ajusta al botín",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT = "La ventana de botín del juego, la de Tomar todo, siempre tiene cinco filas de alto. Con esto activado es tan alta como lo que contiene, hasta diez filas, y cada fila muestra por cuánto se venden sus objetos. Se abre al instante, sin deslizarse.",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP = "La ventana de botín es tan alta como su botín, y cada fila muestra su valor de venta. Se abre al instante.",
+SI_FURYSQUALITYOFLIFE_UI_DOUBLE = "PerfectPixel está activado junto con los ajustes de interfaz. Ambos cambian las mismas ventanas: desactiva uno de los dos.",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "Tiempo de fundido (milésimas de segundo)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "Cuánto tarda un menú en aparecer o desaparecer. 0 es al instante.",
 SI_FURYSQUALITYOFLIFE_UI_OPEN = "Listas totalmente abiertas",

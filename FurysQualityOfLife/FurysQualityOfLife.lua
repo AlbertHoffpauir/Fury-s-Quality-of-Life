@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2027.01.01.05"
+QOL.version = "2027.01.01.06"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -620,6 +620,7 @@ local function OnPlayerActivated()
     QOL.Theme.KeepGuide(isNew)
     -- Once, Armory style's settings and looks come back from Fury's Armory Toolset
     QOL.ArmoryBringBack()
+    QOL.WarnUiDouble()
 end
 
 QOL.defaults = defaults   -- Reset places reads the first places

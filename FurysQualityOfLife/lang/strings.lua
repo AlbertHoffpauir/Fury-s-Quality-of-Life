@@ -2787,6 +2787,7 @@ SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP = "The Add-Ons list in the Esc menu uses the
 SI_FURYSQUALITYOFLIFE_UI_LOOT = "Loot window fits the loot",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT = "The game's loot window, the one with Take All, is always five rows high. With this on it is as high as what is in it, up to ten rows, and each row shows what its items sell for. It opens at once, without sliding in.",
 SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP = "The loot window is as high as its loot, and each row shows its sell value. It opens at once.",
+SI_FURYSQUALITYOFLIFE_UI_DOUBLE = "PerfectPixel is on together with UI tweaks. Both change the same windows: turn one of them off.",
 SI_FURYSQUALITYOFLIFE_UI_FADE = "Fade time (thousandths of a second)",
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP = "How long a menu takes to appear or go away. 0 is at once.",
 SI_FURYSQUALITYOFLIFE_UI_OPEN = "Lists fully open",
