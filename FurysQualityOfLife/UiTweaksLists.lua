@@ -390,7 +390,7 @@ local function FitTop()
     menu:SetAnchor(TOPRIGHT, ZO_SharedRightPanelBackground, TOPRIGHT, MENU_X, shortTop and -row or 0)
     FitSearch(ZO_PlayerInventorySearchFiltersTextSearch)
     FitSearch(ZO_CraftBagSearchFiltersTextSearch)
-    FitSearch(ZO_QuickSlot_Keyboard_TopLevelSearchFiltersTextSearch)
+    FitSearch(GetControl("ZO_QuickSlot_Keyboard_TopLevel", "SearchFiltersTextSearch"))
     for _, name in ipairs(TAB_WINDOWS) do
         local window = GetControl(name)
         if window then LiftTabWindow(window, lift) end
