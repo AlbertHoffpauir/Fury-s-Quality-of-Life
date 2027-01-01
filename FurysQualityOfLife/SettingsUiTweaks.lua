@@ -64,3 +64,11 @@ function B.UiCompass()
         OtherAddons(),
     })
 end
+
+function B.UiDark()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_DARK), On("uiDarkBacks"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_UI_DARK_ABOUT)),
+        Tick("uiDarkBacks", Text(SI_FURYSQUALITYOFLIFE_UI_DARK), Text(SI_FURYSQUALITYOFLIFE_UI_DARK_TIP), QOL.RefreshUiDark),
+        OtherAddons(),
+    })
+end

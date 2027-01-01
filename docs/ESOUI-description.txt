@@ -123,7 +123,7 @@ The guide shows the switches most people want first, not every one. Everything e
 [*][B]Group frames:[/B] your own group frames, tanks first, with roles and health. With its own switch, every companion in your group with its owner's @name.
 [*][B]Queue alert:[/B] a sound and a banner when your queue pops. Optional auto accept.
 [*][B]Quest tracker in trials:[/B] hides the quest tracker in trials.
-[*][B]UI tweaks:[/B] taller lists in the bag, bank, store, crafting, skills, journal, character and most other windows, slimmer rows, item icons that keep their size, quick menus, a smaller key bar, quest and skill lists fully open, a compass that turns red in combat.
+[*][B]UI tweaks:[/B] taller lists in the bag, bank, store, crafting, skills, journal, character and most other windows, slimmer rows, item icons that keep their size, quick menus, a smaller key bar, quest and skill lists fully open, a compass that turns red in combat, dark backs behind tooltips and pop-up boxes.
 [*][B]Stickerbook queue:[/B] ticks the dungeons you still need: missing set pieces, monster helms, quests or today's pledges.
 [/LIST]
 

@@ -1,5 +1,6 @@
--- Fury's Quality of Life - UI tweaks on the screen you play on. The compass at the top gets a red
--- frame while you are in combat. Out of combat, and with the switch off, it has the game's own color.
+-- Fury's Quality of Life - small look tweaks. The compass at the top gets a red frame while you are in
+-- combat. Tooltips, pop-up boxes and the frame rate meter get a near-black back, so that what lies under
+-- them does not show through. With a switch off, each has the game's own look.
 
 local QOL = FurysQualityOfLife
 
@@ -8,6 +9,13 @@ local FRAME_PARTS = { "Left", "Center", "Right" }
 local RED = { 1, 0.25, 0.2 }
 local PLAIN = { 1, 1, 1 }
 local watching = false
+local TOOLTIPS = { "ItemTooltip", "PopupTooltip", "InformationTooltip", "GameTooltip", "AbilityTooltip", "SkillTooltip",
+    "ComparativeTooltip1", "ComparativeTooltip2" }
+-- The frame's border art is this thick: the sheet ends under it.
+local FRAME_INSET, METER_INSET = 12, 10
+local BACK_ALPHA = 0.9
+local backs = {}
+local dark, dialogsHooked = false, false
 
 local function ColorCompass(inCombat)
     local color = inCombat and RED or PLAIN
@@ -33,6 +41,45 @@ function QOL.RefreshUiCompass()
     ColorCompass(want and IsUnitInCombat("player"))
 end
 
+-- A black sheet in the lowest layer: it lies under the frame's own see-through art, or right on it.
+local function Back(host, frame, inset)
+    local back = backs[host]
+    if not back then
+        back = WINDOW_MANAGER:CreateControl(host:GetName() .. "FuryBack", host, CT_TEXTURE)
+        back:SetColor(0, 0, 0, BACK_ALPHA)
+        back:SetDrawLayer(DL_BACKGROUND)
+        back:SetAnchor(TOPLEFT, frame, TOPLEFT, inset, inset)
+        back:SetAnchor(BOTTOMRIGHT, frame, BOTTOMRIGHT, -inset, -inset)
+        backs[host] = back
+    end
+    back:SetHidden(false)
+end
+
+local function FramedBack(host)
+    local frame = host and host:GetNamedChild("BG")
+    if frame then Back(host, frame, FRAME_INSET) end
+end
+
+-- A pop-up box is the game's shared one or a window of its own: it gets its back when it opens.
+local function OnDialog(name)
+    local info = ESO_Dialogs[name]
+    if not dark or IsInGamepadPreferredMode() or type(info) ~= "table" then return end
+    FramedBack(info.customControl and ZO_Eval(info.customControl) or ZO_Dialog1)
+end
+
+function QOL.RefreshUiDark()
+    dark = QOL.SV().uiDarkBacks == true
+    for _, back in pairs(backs) do back:SetHidden(not dark) end
+    if not dark then return end
+    for _, name in ipairs(TOOLTIPS) do FramedBack(GetControl(name)) end
+    Back(ZO_PerformanceMeters, ZO_PerformanceMeters, METER_INSET)
+    if dialogsHooked then return end
+    dialogsHooked = true
+    SecurePostHook("ZO_Dialogs_ShowDialog", OnDialog)
+end
+
 function QOL.InitUiHud()
-    if QOL.SV().uiCompassRed then QOL.RefreshUiCompass() end
+    local sv = QOL.SV()
+    if sv.uiCompassRed then QOL.RefreshUiCompass() end
+    if sv.uiDarkBacks then QOL.RefreshUiDark() end
 end

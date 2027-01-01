@@ -2273,6 +2273,9 @@ SI_FURYSQUALITYOFLIFE_UI_KEYBAR_TIP	hover tip of that switch | a few lines |
 SI_FURYSQUALITYOFLIFE_UI_COMPASS	box name and its switch | ~30 chars | the compass bar at the top of the screen; its frame is colored red during combat
 SI_FURYSQUALITYOFLIFE_UI_COMPASS_ABOUT	note in that box and on its card | a few lines | what the box does
 SI_FURYSQUALITYOFLIFE_UI_COMPASS_TIP	hover tip of that switch | one line |
+SI_FURYSQUALITYOFLIFE_UI_DARK	box name and its switch | ~25 chars | "back" = the background sheet behind a tooltip or pop-up box
+SI_FURYSQUALITYOFLIFE_UI_DARK_ABOUT	note in that box and on its card | a few lines | what the box does
+SI_FURYSQUALITYOFLIFE_UI_DARK_TIP	hover tip of that switch | one line |
 SI_FURYSQUALITYOFLIFE_UI_FADE	slider name | ~40 chars | fade time in milliseconds
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP	hover tip of that slider | one or two lines |
 SI_FURYSQUALITYOFLIFE_COPYCHAT	window title | ~30 chars | own chat: the copy window

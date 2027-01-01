@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.45
+- UI tweaks: new switch "Dark backs". Tooltips, pop-up boxes and the frame rate and latency meter get a near-black back, so that what lies under them does not show through. Starts off.
+- A reload of the UI is enough.
+
 ## 2026.12.31.44
 - UI tweaks: new switch "Compass turns red in combat". The frame of the compass is red while you are in combat. Starts off.
 - UI tweaks, bank, house storage and guild bank: when another addon takes the search box out of its row, the NAME and VALUE headings no longer slide up under the filter row, and the search box sits level with the window's title. Works while Taller lists, Slimmer rows or Shorter top is on.
