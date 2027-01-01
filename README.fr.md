@@ -442,7 +442,7 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 
 - Met l'heure devant chaque ligne de votre discussion et garde les lignes 14 jours, pour chaque compte séparément. Les dernières 24 heures reviennent dans votre discussion après une connexion ou un rechargement. Clic droit sur l'heure ou les mots d'une ligne pour copier le message, la ligne entière ou tout l'onglet que vous regardez.
 - Votre discussion reçoit l'heure, un historique et un menu de copie au clic droit. Si vous l'activez en cours de jeu, l'historique revient à partir de la prochaine connexion ou du prochain rechargement.
-- **Reprendre depuis pChat:** Copie les paramètres et la discussion enregistrée de pChat. Cela ne marche que tant que pChat est activé, alors appuyez avant de le désactiver. Rien ne change dans pChat.
+- **Reprendre de votre addon de chat:** Apparaît seulement quand un addon de discussion dont cet addon peut lire les paramètres est activé. Copie ses paramètres et sa discussion enregistrée. Appuyez avant de le désactiver. Rien n'y change.
 - **Copier la discussion :** Ouvre toute votre discussion enregistrée sous forme de texte. Choisissez le compte, les canaux, les langues de zone et les guildes, cherchez, puis sélectionnez et appuyez sur Ctrl+C. Clic droit sur l'heure ou les mots d'une ligne > la copie de l'onglet l'ouvre avec les canaux de cet onglet.
 - **La discussion ne se cache jamais seule :** Le jeu replie la discussion dans le menu Échap, dans les réglages et sur d'autres grands écrans. Activé : elle y reste ouverte, vos fenêtres de discussion aussi. Elle peut cacher une partie d'un grand écran.
 - **Même discussion sur tous les personnages :** Le jeu garde la place, la taille, les onglets, les canaux et les couleurs de la discussion pour chaque personnage. Activé : ils sont les mêmes sur tous les personnages de ce compte. Le personnage que vous jouez en ce moment les fixe. Ce que vous changez ensuite sur un personnage, les autres le reçoivent à leur prochaine connexion.
@@ -456,11 +456,11 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - **Couleur de vos mots :** Ouvre le sélecteur de couleurs du jeu. Les nouvelles lignes prennent la nouvelle couleur.
 - **Son pour vos mots :** Retentit quand un de vos mots s'illumine.
 - **Son pour un message privé :** Retentit quand quelqu'un vous envoie un message privé.
-- **Noms des joueurs :** Le nom des joueurs dans dire, crier, zone, groupe et messages privés. La discussion de guilde montre les noms de compte, sauf pour les guildes où pChat avait un autre choix que vous avez repris. Nouvelles lignes seulement.
+- **Noms des joueurs :** Le nom des joueurs dans dire, crier, zone, groupe et messages privés. La discussion de guilde montre les noms de compte, sauf pour les guildes qui avaient un autre choix dans les paramètres que vous avez repris. Nouvelles lignes seulement.
 - **Crochets autour des noms :** [@Nom] ou @Nom. Nouvelles lignes seulement.
 - **Numéros de guilde :** Met le numéro de la guilde devant son nom, par exemple [1-Ma guilde]. Nouvelles lignes seulement.
 - **Lignes courtes :** Retire les mots autour du nom dans dire, crier, zone, groupe et messages privés, par exemple « dit » et [Zone]. Nouvelles lignes seulement.
-- **En venant de pChat :** Les couleurs des canaux du jeu prennent celles de pChat, une fois pour chaque personnage ; ensuite, changez-les dans les paramètres du jeu ou ici.
+- **En venant d'un autre addon de discussion :** Quand vous reprenez vos paramètres, les couleurs des canaux du jeu prennent celles de cet addon, une fois pour chaque personnage ; ensuite, changez-les dans les paramètres du jeu ou ici.
 - **Opacité du fond noir :** Assombrit le fond de la discussion principale, en pourcentage. 0 = comme sans ce réglage, 100 = noir opaque. Au-dessus de 0, il garde toujours cette opacité, même quand vous n'utilisez pas la discussion. 0 au départ.
 - **Estomper les anciennes lignes :** Les lignes disparaissent après un moment, comme dans le chat du jeu, et reviennent quand la souris est sur le chat. Désactivé : toutes les lignes restent. Les fenêtres de chat qui s'estompent au repos suivent aussi ce réglage.
 - **Secondes d'affichage d'une ligne :** Durée d'affichage d'une ligne avant qu'elle commence à s'estomper. Celle du jeu est de 25.

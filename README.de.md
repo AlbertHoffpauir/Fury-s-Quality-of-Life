@@ -442,7 +442,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 
 - Setzt vor jede Zeile deines Chats die Uhrzeit und hebt die Zeilen 14 Tage auf, für jeden Account einzeln. Die letzten 24 Stunden sind nach dem Einloggen oder Neuladen wieder in deinem Chat. Rechtsklick auf die Uhrzeit oder den Text einer Zeile kopiert die Nachricht, die ganze Zeile oder alles in dem Reiter, den du gerade siehst.
 - Dein Chat bekommt Uhrzeiten, einen Verlauf und ein Rechtsklickmenü zum Kopieren. Mitten im Spiel eingeschaltet, kommt der Verlauf ab dem nächsten Einloggen oder Neuladen zurück.
-- **Von pChat übernehmen:** Kopiert die Einstellungen und den gespeicherten Chat von pChat. Das geht nur, solange pChat an ist, also drücke es, bevor du pChat ausschaltest. An pChat ändert sich nichts.
+- **Vom Chat-Addon übernehmen:** Erscheint nur, solange ein Chat-Addon an ist, dessen Einstellungen dieses Addon lesen kann. Kopiert dessen Einstellungen und gespeicherten Chat. Drücke es, bevor du das Addon ausschaltest. Daran ändert sich nichts.
 - **Chat kopieren:** Öffnet deinen ganzen gespeicherten Chat als Text. Wähle Account, Kanäle, Zonensprachen und Gilden, suche darin, markiere und drücke Strg+C. Rechtsklick auf die Zeit oder die Wörter einer Zeile > Diesen Chatreiter kopieren öffnet es mit den Kanälen dieses Reiters.
 - **Der Chat verschwindet nie von selbst:** Das Spiel klappt den Chat im Esc-Menü, in den Einstellungen und auf anderen großen Bildschirmen ein. An: Er bleibt dort offen, deine Chatfenster auch. Er kann einen Teil eines großen Bildschirms verdecken.
 - **Gleicher Chat auf allen Charakteren:** Das Spiel merkt sich Platz, Größe, Reiter, Kanäle und Farben des Chats für jeden Charakter einzeln. An: Sie sind auf allen Charakteren dieses Accounts gleich. Der Charakter, auf dem du gerade bist, gibt sie vor. Was du später auf einem Charakter änderst, bekommen die anderen beim nächsten Einloggen.
@@ -456,11 +456,11 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - **Farbe deiner Wörter:** Öffnet die Farbauswahl des Spiels. Neue Zeilen bekommen die neue Farbe.
 - **Ton für deine Wörter:** Erklingt, wenn eines deiner Wörter aufleuchtet.
 - **Ton beim Flüstern:** Erklingt, wenn dir jemand eine Flüsternachricht schickt.
-- **Spielernamen:** Wie Spieler in Sagen, Rufen, Zone, Gruppe und Flüstern heißen. Der Gildenchat zeigt Accountnamen, außer bei Gilden, für die in pChat etwas anderes gewählt war und das du übernommen hast. Nur neue Zeilen.
+- **Spielernamen:** Wie Spieler in Sagen, Rufen, Zone, Gruppe und Flüstern heißen. Der Gildenchat zeigt Accountnamen, außer bei Gilden, für die in den übernommenen Einstellungen etwas anderes gewählt war. Nur neue Zeilen.
 - **Klammern um Namen:** [@Name] oder @Name. Nur neue Zeilen.
 - **Gildennummern:** Setzt die Nummer der Gilde vor ihren Namen, zum Beispiel [1-Meine Gilde]. Nur neue Zeilen.
 - **Kurze Zeilen:** Lässt die Wörter um einen Namen in Sagen, Rufen, Zone, Gruppe und Flüstern weg, zum Beispiel "sagt" und [Zone]. Nur neue Zeilen.
-- **Von pChat kommend:** Die Kanalfarben des Spiels werden auf die von pChat geändert, einmal für jeden Charakter; danach änderst du sie in den Einstellungen des Spiels oder hier.
+- **Von einem anderen Chat-Addon kommend:** Wenn du deine Einstellungen übernimmst, werden die Kanalfarben des Spiels auf die des Addons geändert, einmal für jeden Charakter; danach änderst du sie in den Einstellungen des Spiels oder hier.
 - **Dunkelheit des Hintergrunds:** Macht den Hintergrund des Hauptchats dunkler, in Prozent. 0 = wie ohne diese Einstellung, 100 = ganz schwarz. Über 0 bleibt er immer so dunkel, auch solange du den Chat nicht benutzt. Zu Beginn 0.
 - **Alte Zeilen ausblenden:** Zeilen verschwinden nach einer Weile, wie im Chat des Spiels, und kommen zurück, wenn die Maus über dem Chat ist. Aus: Jede Zeile bleibt. Chatfenster, die bei Inaktivität ausblenden, richten sich auch danach.
 - **Sekunden, die eine Zeile bleibt:** Wie lange eine Zeile bleibt, bevor sie verblasst. Im Spiel sind es 25.

@@ -583,6 +583,8 @@ Coming from pChat (TakeOverPChat, only on the button): reads `pChat.db` and PCHA
 loaded. `chatLook`: time (format, "" = none), timeColor, hours are used, and names, colors, fades and darkness (ChatStyle.TakeOver, ChatLook.TakeOver); `later` holds copies of pChat settings under
 their own names for parts that come later (colours: 2 x channel = name part, + 1 = text). Its lines go in by time, twice
 does no harm. pChat notes each account's guild ids (guildNames), so guild lines of other accounts find their guild.
+The button and its note are in the settings only while pChat is ticked in the addon list (SettingsChat.lua PChatOn), and no text a
+player reads names pChat or PerfectPixel: they stand in the credits only.
 
 Links `|H1:fqolchat:<number>|h` (the time: `|H1:fqolchat:<number>:t|h`) hold at most 100 bytes of words, longer texts
 get several: with 319 letters in one link the game dropped the first 236. They count from 1 at each login (`clickable`), are never saved here, and ChatWindows.lua and

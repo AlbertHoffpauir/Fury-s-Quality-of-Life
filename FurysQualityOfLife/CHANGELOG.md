@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.10
+- Chat times and copy: the button that brings over the settings of your chat addon shows only while a chat addon is on that it can read. What it does is the same.
+- Clearer words in the notice that another addon changes the same windows as your UI tweaks.
+- Size: one look through the addon list while the settings are built.
+
 ## 2027.01.01.09
 - README: the credits list is complete. Nothing changes in the game.
 - Size: no code.
@@ -12,7 +17,7 @@
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
 
 ## 2027.01.01.06
-- UI tweaks: when PerfectPixel is on together with a UI tweak, a line in chat and on screen says so once at login. Both change the same windows.
+- UI tweaks: when another addon changes the same windows as a UI tweak, a line in chat and on screen can say so once at login.
 
 ## 2027.01.01.05
 - UI tweaks, "Taller lists": the game's armory station window reaches from top to bottom like its background, and the campaign drop-down goes up with its window.
@@ -148,7 +153,7 @@
 ## 2026.12.31.33
 - Chat times and copy: new switch "Travel in the menu of a name". Right-click a name in the chat to travel to a player of your group, your friends or your guilds who is online.
 - Chat times and copy: new switch "Show when new lines come below". While you are scrolled up, a small sign at the bottom of the main chat says so; a click takes you down.
-- Both are off at first; on if your pChat settings said so.
+- Both are off at first; on if the chat settings you brought over said so.
 - Size: about 140 lines, nothing runs while the switches are off.
 
 ## 2026.12.31.32
@@ -156,7 +161,7 @@
 - UI tweaks: the row height slider of Slimmer rows now goes down to 28 (was 36).
 
 ## 2026.12.31.31
-- Chat times and copy: new switch "Same chat on all characters". The chat's spot, size, tabs, channels and colors are the same on every character of an account. Off at first; on if your pChat settings said so.
+- Chat times and copy: new switch "Same chat on all characters". The chat's spot, size, tabs, channels and colors are the same on every character of an account. Off at first; on if the chat settings you brought over said so.
 - Size: about 130 lines. It works once at login and once as you leave the world.
 
 ## 2026.12.31.30
@@ -165,7 +170,7 @@
 - Size: 2 lines less.
 
 ## 2026.12.31.29
-- Chat times and copy: new switch "The chat never hides by itself". The main chat and your chat windows stay open in the Esc menu, in Settings and on the other screens where the game tucks the chat away. Off at first; on if your pChat settings said so.
+- Chat times and copy: new switch "The chat never hides by itself". The main chat and your chat windows stay open in the Esc menu, in Settings and on the other screens where the game tucks the chat away. Off at first; on if the chat settings you brought over said so.
 - Size: about 20 lines, nothing runs while the switch is off.
 
 ## 2026.12.31.28
@@ -201,7 +206,7 @@
 - Chat times and copy: web addresses in chat can be clicked; the game asks before it opens the browser.
 - Words you pick, such as your name, light up in what others write, in a color of yours and with a sound if you like. A sound for tells.
 - Repeated zone messages show once every 3 minutes. Each tab can remember the channel you talk in.
-- All of this takes over what you had set in pChat, if you brought its settings over.
+- All of this takes over what you had set in your other chat addon, if you brought its settings over.
 - New file ChatWords.lua: restart the game once.
 - Size: about 250 lines. The word search runs once per chat line, and only when you have picked words.
 
@@ -229,12 +234,12 @@
 
 ## 2026.12.31.18
 - Fixed: Background darkness at 100 was not solid black, the game's Minimum Transparency thinned it out while the chat rested. Above 0 the background now stays exactly as dark as the slider says, in the main chat and in the windows that match it.
-- A note at "Bring over from pChat" says that it changes the game's own channel colors.
+- A note at the button that brings over your chat settings says that it changes the game's own channel colors.
 - A reload of the UI is enough.
 - Size: a few lines and one text.
 
 ## 2026.12.31.17
-- **Coming from pChat: its channel colors now go into the game's own channel colors,** once for each character, and the game's colors are used from then on. The switch "pChat's colors" is gone. The game has one color a channel, so a name has the same color as its words.
+- **Coming from another chat addon: its channel colors now go into the game's own channel colors,** once for each character, and the game's colors are used from then on. The switch for its colors is gone. The game has one color a channel, so a name has the same color as its words.
 - The colors of non-player characters can be picked in the chat settings too.
 - A reload of the UI is enough.
 - Size: a little smaller, one setting less.
@@ -255,7 +260,7 @@
 - Fixed: Chat times and copy lost the start of long messages in the chat.
 - Fixed: chat windows and the main chat now show the same lines, all with times. With Chat times and copy on they share one history.
 - Chat log: system lines are saved without the time in front, which they had twice.
-- **New in Chat times and copy: how a line looks.** Player names, brackets, guild numbers, short lines and pChat's colors. What you brought over from pChat is used.
+- **New in Chat times and copy: how a line looks.** Player names, brackets, guild numbers, short lines and the colors of your other chat addon. What you brought over from it is used.
 - **New in Chat times and copy: Background darkness** for the main chat, up to solid black, and a switch that keeps the background from fading.
 - **The game's own chat settings are here too:** text size, minimum transparency and a color for each channel.
 - All chat features have a group of their own in the main window, Chat.
@@ -271,13 +276,13 @@
 - Fixed: Chat times and copy stopped a second after login when another addon adds something to chat lines (Loot Log does): no times, no old lines, nothing saved. Now it steps aside only for an addon that writes the whole chat.
 - Fixed: with Chat times and copy on, the chat can be dragged as big as your screen. The game alone stops it at a small size.
 - Fixed: with Chat times and copy on, the chat's background is at its resting darkness from login on. It could start out clear until you clicked it.
-- **New in Chat times and copy: how the chat fades.** Old lines fade away or stay, how long a line stays, how long it takes to fade, how long the background stays dark. pChat's choice is used if you brought it over. Text size, colors and resting darkness stay in the game's own settings.
+- **New in Chat times and copy: how the chat fades.** Old lines fade away or stay, how long a line stays, how long it takes to fade, how long the background stays dark. Your other chat addon's choice is used if you brought it over. Text size, colors and resting darkness stay in the game's own settings.
 - A reload of the UI is enough.
 - Size: three hooks on the game's chat window, only while the feature is on, and four settings with their texts.
 
 ## 2026.12.31.11
-- **Chat times and copy: a button brings over pChat's settings and saved chat**, for all your accounts at once. Press it while pChat is still on. The chat lines, the time format, its color and the hours that come back at login are used right away; colors, name format, alerts and more are kept until this addon can use them. pChat itself is not changed.
-- Size: the button, its texts and the reading of pChat's data. It runs only when you press it.
+- **Chat times and copy: a button brings over the settings and saved chat of your chat addon**, for all your accounts at once. Press it while that addon is still on. The chat lines, the time format, its color and the hours that come back at login are used right away; colors, name format, alerts and more are kept until this addon can use them. The other addon itself is not changed.
+- Size: the button, its texts and the reading of the other addon's data. It runs only when you press it.
 
 ## 2026.12.31.10
 - **New, a first test: Chat times and copy** (off until you turn it on). The time in front of every chat line, 14 days of history for each account with the last 24 hours back after a login, and a right-click on a line copies the message, the whole line or the whole tab. While another chat addon writes your chat lines, it does nothing.

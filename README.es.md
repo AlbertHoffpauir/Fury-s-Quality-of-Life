@@ -442,7 +442,7 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 
 - Pone la hora delante de cada línea de tu chat y guarda las líneas 14 días, cada cuenta por separado. Las últimas 24 horas vuelven a tu chat tras iniciar sesión o recargar. Haz clic derecho en la hora o en las palabras de una línea para copiar el mensaje, la línea entera o todo lo que hay en la pestaña que estás viendo.
 - Tu chat recibe horas, un historial y un menú de clic derecho para copiar. Si lo activas en mitad del juego, el historial vuelve a partir del próximo inicio de sesión o recarga.
-- **Traer desde pChat:** Copia los ajustes y el chat guardado de pChat. Solo funciona mientras pChat está activado, así que púlsalo antes de desactivarlo. En pChat no cambia nada.
+- **Traer desde tu addon de chat:** Solo aparece mientras está activado un addon de chat cuyos ajustes puede leer este addon. Copia sus ajustes y el chat guardado. Púlsalo antes de desactivarlo. En él no cambia nada.
 - **Copiar chat:** Abre todo tu chat guardado como texto. Elige la cuenta, los canales, los idiomas de zona y los gremios, busca en él, selecciona y pulsa Ctrl+C. Clic derecho en la hora o las palabras de una línea > copiar la pestaña lo abre con los canales de esa pestaña.
 - **El chat nunca se oculta solo:** El juego recoge el chat en el menú Esc, en los ajustes y en otras pantallas grandes. Activado: se queda abierto allí, y tus ventanas de chat también. Puede tapar parte de una pantalla grande.
 - **El mismo chat en todos los personajes:** El juego guarda el lugar, el tamaño, las pestañas, los canales y los colores del chat para cada personaje. Activado: son iguales en todos los personajes de esta cuenta. Los fija el personaje con el que estás ahora. Lo que cambies después en un personaje, los demás lo reciben en su próximo inicio de sesión.
@@ -456,11 +456,11 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - **Color de tus palabras:** Abre el selector de color del juego. Las líneas nuevas usan el nuevo color.
 - **Sonido para tus palabras:** Suena cuando se ilumina una de tus palabras.
 - **Sonido para un susurro:** Suena cuando alguien te envía un susurro.
-- **Nombres de jugadores:** Cómo se llama a los jugadores en decir, gritar, zona, grupo y susurros. El chat de gremio muestra nombres de cuenta, salvo en los gremios donde pChat tenía otra opción y la trajiste. Solo líneas nuevas.
+- **Nombres de jugadores:** Cómo se llama a los jugadores en decir, gritar, zona, grupo y susurros. El chat de gremio muestra nombres de cuenta, salvo en los gremios que tenían otra opción en los ajustes que trajiste. Solo líneas nuevas.
 - **Corchetes en los nombres:** [@Nombre] o @Nombre. Solo líneas nuevas.
 - **Números de gremio:** Pone el número del gremio delante de su nombre, por ejemplo [1-Mi gremio]. Solo líneas nuevas.
 - **Líneas cortas:** Quita las palabras alrededor del nombre en decir, gritar, zona, grupo y susurros, como "dice" y [Zona]. Solo líneas nuevas.
-- **Si vienes de pChat:** Los colores de los canales del juego pasan a ser los de pChat, una vez por personaje; después los cambias en los ajustes del juego o aquí.
+- **Si vienes de otro addon de chat:** Al traer tus ajustes, los colores de los canales del juego pasan a ser los de ese addon, una vez por personaje; después los cambias en los ajustes del juego o aquí.
 - **Oscuridad del fondo:** Oscurece el fondo del chat principal, en porcentaje. 0 = como sin este ajuste, 100 = negro sólido. Por encima de 0 siempre queda así de oscuro, también mientras no usas el chat. Al principio 0.
 - **Desvanecer las líneas antiguas:** Las líneas desaparecen tras un rato, como en el chat del juego, y vuelven cuando el ratón está sobre el chat. Desactivado: todas las líneas se quedan. Las ventanas de chat que se atenúan en reposo también siguen este ajuste.
 - **Segundos que se queda una línea:** Cuánto tiempo se queda una línea antes de empezar a desvanecerse. En el juego son 25.

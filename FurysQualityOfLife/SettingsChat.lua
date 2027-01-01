@@ -215,12 +215,28 @@ local function LineLook()
     }
 end
 
+-- Asked of the game's addon list: pChat loads after this page is built, so its own global isn't there yet.
+local function PChatOn()
+    local list = GetAddOnManager()
+    for i = 1, list:GetNumAddOns() do
+        local name, _, _, _, enabled = list:GetAddOnInfo(i)
+        if name == "pChat" then return enabled end
+    end
+    return false
+end
+
+local function TakeOver()
+    if not PChatOn() then return {} end
+    return {
+        Button(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP), QOL.TakeOverPChat),
+        Note(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NOTE)),
+    }
+end
+
 function B.OwnChat()
     return Box(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT), On("ownChat"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TEXT)),
         Switch("ownChat", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SWITCH_TIP),
             QOL.RefreshOwnChat),
-        Button(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP), QOL.TakeOverPChat),
-        Note(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NOTE)),
-    }, LineShows(), LineAlerts(), LineLook(), ChatFade(), GameChat(), { OtherAddons() })
+    }, TakeOver(), LineShows(), LineAlerts(), LineLook(), ChatFade(), GameChat(), { OtherAddons() })
 end

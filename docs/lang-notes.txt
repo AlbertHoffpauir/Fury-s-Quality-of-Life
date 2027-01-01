@@ -2200,11 +2200,11 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_MESSAGE	right-click menu entry | one line, ~3
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_LINE	right-click menu entry | one line, ~30 chars | own chat: times, history, copy
 SI_FURYSQUALITYOFLIFE_OWNCHAT_COPY_TAB	right-click menu entry | one line, ~30 chars | own chat: times, history, copy
 SI_FURYSQUALITYOFLIFE_OWNCHAT_OTHER	chat line | wraps | own chat: times, history, copy
-SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE	settings button | ~30 chars | own chat: bring over settings and history from the addon pChat
-SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP	settings tooltip | long, wraps | own chat: bring over settings and history from the addon pChat
-SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE	chat line | wraps | own chat: bring over settings and history from the addon pChat
-SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT	window hint | wraps | own chat: bring over settings and history from the addon pChat
-SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE	window text | no limit, <<1>> = a number | own chat: bring over settings and history from the addon pChat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE	settings button | ~30 chars | own chat: bring over settings and history from the chat addon that is on; never name it
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_TIP	settings tooltip | long, wraps | own chat: bring over settings and history from the chat addon that is on; never name it
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NONE	chat line | wraps | own chat: bring over settings and history from the chat addon that is on; never name it
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NEXT	window hint | wraps | own chat: bring over settings and history from the chat addon that is on; never name it
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_DONE	window text | no limit, <<1>> = a number | own chat: bring over settings and history from the chat addon that is on; never name it
 SI_FURYSQUALITYOFLIFE_OWNCHAT_FADING	settings sub heading | one line, ~30 chars | own chat: how its lines and background fade
 SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE	settings checkbox label | ~45 chars, wraps | own chat: how its lines and background fade
 SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE_TIP	settings tooltip | long, wraps | own chat: how its lines and background fade
@@ -2236,7 +2236,7 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP	settings tooltip | long, wraps | own chat
 SI_FURYSQUALITYOFLIFE_CHATTAB_TITLE	note heading	~40 chars | chat windows: a tab dragged off the main chat
 SI_FURYSQUALITYOFLIFE_CHATTAB_DRAG	settings note	long, wraps | chat windows: a tab dragged off the main chat
 SI_FURYSQUALITYOFLIFE_CHATTAB_PUT_BACK	right-click menu	~40 chars | chat windows: the window's tab goes back
-SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NOTE	settings note under a button	long, wraps | own chat: bringing over pChat's settings
+SI_FURYSQUALITYOFLIFE_OWNCHAT_TAKE_NOTE	settings note under a button	long, wraps | own chat: bringing over another chat addon's settings; never name it
 SI_FURYSQUALITYOFLIFE_OWNCHAT_LINKS	settings label | ~45 chars, wraps | own chat: web addresses, words that light up, sounds, channel per tab
 SI_FURYSQUALITYOFLIFE_OWNCHAT_LINKS_TIP	settings tooltip | long, wraps | own chat: web addresses, words that light up, sounds, channel per tab
 SI_FURYSQUALITYOFLIFE_OWNCHAT_REPEAT	settings label | ~45 chars, wraps | own chat: web addresses, words that light up, sounds, channel per tab
@@ -2330,5 +2330,5 @@ SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP	hover tip of that check box | two lines |
 SI_FURYSQUALITYOFLIFE_UI_LOOT	check box + box title | ~40 chars | the game's loot window (Take All) sized to its loot
 SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT	note on top of that box | a few lines |
 SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP	hover tip of that check box | two lines |
-SI_FURYSQUALITYOFLIFE_UI_DOUBLE	chat line + on-screen alert at login when PerfectPixel runs beside a UI tweak; names that addon on purpose (Albert Jan 1 2027) | one line |
+SI_FURYSQUALITYOFLIFE_UI_DOUBLE	chat line + on-screen alert at login when another addon that changes the same windows runs beside a UI tweak; never name it (Albert Jan 1 2027) | one line |
 SI_FURYSQUALITYOFLIFE_GAME_LOOT_WINDOW	label on a movable box while moving windows | ~400 px box | the game's loot window (Take All)

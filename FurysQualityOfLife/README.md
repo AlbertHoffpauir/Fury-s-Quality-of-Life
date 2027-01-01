@@ -440,7 +440,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 
 - Puts the time in front of every line of your chat and keeps the lines for 14 days, each account by itself. The last 24 hours are back in your chat after a login or a reload. Right-click the time or the words of a line to copy the message, the whole line or everything in the tab you are looking at.
 - Your chat gets times, a history and a right-click menu for copying. Turned on in the middle of play, the history comes back from the next login or reload on.
-- **Bring over from pChat:** Copies pChat's settings and saved chat. It only works while pChat is on, so press it before you turn pChat off. Nothing in pChat changes.
+- **Bring over from your chat addon:** Shows only while a chat addon is on whose settings this addon can read. Copies its settings and saved chat. Press it before you turn that addon off. Nothing in it changes.
 - **Copy chat:** Opens all your saved chat as text. Pick the account, channels, zone languages and guilds, search it, then select and press Ctrl+C. Right-click the time or words of a line > Copy this chat tab opens it with that tab's channels.
 - **The chat never hides by itself:** The game tucks the chat away in the Esc menu, in Settings and on other big screens. On: it stays open there, and so do your chat windows. It can cover part of a big screen.
 - **Same chat on all characters:** The game keeps the chat's spot, size, tabs, channels and colors for each character. On: they are the same on all characters of this account. The character you are on now sets them. What you change later on any character, the others get at their next login.
@@ -454,11 +454,11 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - **Color of your words:** Opens the game's color picker. New lines get the new color.
 - **Sound for your words:** Plays when one of your words lights up.
 - **Sound for a tell:** Plays when somebody sends you a tell.
-- **Player names:** What to call players in say, yell, zone, group and tells. Guild chat shows account names, except for guilds where pChat had another choice and you brought it over. New lines only.
+- **Player names:** What to call players in say, yell, zone, group and tells. Guild chat shows account names, except for guilds that had another choice in the settings you brought over. New lines only.
 - **Brackets around names:** [@Name] or @Name. New lines only.
 - **Guild numbers:** Puts a guild's number in front of its name, such as [1-My guild]. New lines only.
 - **Short lines:** Leaves out the words around a name in say, yell, zone, group and tells, such as "says" and [Zone]. New lines only.
-- **Coming from pChat:** The game's own channel colors are changed to pChat's, once for each character; after that you change them in the game's settings or here.
+- **Coming from another chat addon:** When you bring your settings over, the game's own channel colors are changed to that addon's, once for each character; after that you change them in the game's settings or here.
 - **Background darkness:** Makes the background of the main chat darker, in percent. 0 = as it is without this, 100 = solid black. Above 0 it stays this dark all the time, also while you don't use the chat. 0 to begin with.
 - **Old lines fade away:** Lines go after a while, as in the game's chat, and come back when the mouse is on the chat. Off: every line stays. Chat windows that fade when idle follow this too.
 - **Seconds a line stays:** How long a line stays before it starts to fade. The game's own is 25.
