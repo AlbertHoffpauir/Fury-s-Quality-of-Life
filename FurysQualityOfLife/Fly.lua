@@ -11,6 +11,8 @@ local STEP_MS = 100          -- how often the ride is moved under you
 local PLACE_WAIT_MS = 5000   -- at most this long for the game to say the ride is placed
 local BACK_MS = 250          -- between tries to put the ride back
 local BACK_TRIES = 12
+local RENEW_TRIES = 40
+local SETTLE_MS = 3000       -- after you walk in: the house gets this long to load before the ride is moved
 local FAIL_MAX = 20          -- refused moves in a row before flying stops
 local SETTLE_CM = 10         -- you moved this much up or down: the ride follows to the new height
 local EDIT_MOVE_CM = 5       -- in the housing editor the ride only follows once you moved this far
@@ -45,7 +47,7 @@ for _, ride in ipairs(RIDES) do
 end
 
 local fly    -- while flying: { ride, house, id, home, y, up, down, fails, sent... }; waiting = not placed yet
-local back   -- while a ride is put back: { id, home, tries }
+local back   -- while a ride is put back: { id, home, tries, house, renew... }; waiting = the house still loads
 
 local function Distance(x1, y1, z1, x2, y2, z2)
     return zo_sqrt((x1 - x2) ^ 2 + (y1 - y2) ^ 2 + (z1 - z2) ^ 2)
@@ -194,31 +196,100 @@ end
 -- Putting the ride back: to where it stood, or out of the house when it was placed for the flight.
 -- The note in the saved file stays until that worked, so a ride left behind (you travelled away or
 -- the game closed) is put back the next time you are in that house.
-local function BackStep()
-    local result
+local function MoveBack()
     local home = back.home
-    if not HE.Placed(back.id) then
-        result = HOUSING_REQUEST_RESULT_SUCCESS   -- it is gone already
-    elseif home then
-        HE.Expect(back.id)
-        result = HousingEditorRequestChangePositionAndOrientation(back.id, home.x, home.y, home.z, home.p, home.yw, home.r)
-    else
-        result = HousingEditorRequestRemoveFurniture(back.id)
+    if not HE.Placed(back.id) then return HOUSING_REQUEST_RESULT_SUCCESS end   -- it is gone already
+    if not home then return HousingEditorRequestRemoveFurniture(back.id) end
+    HE.Expect(back.id)
+    return HousingEditorRequestChangePositionAndOrientation(back.id, home.x, home.y, home.z, home.p, home.yw, home.r)
+end
+
+-- A ride moved right after the house loaded can stay without anything solid to stand on, until it
+-- is placed again. So one that was left behind is taken out and placed anew at its home.
+-- Each request is sent once; then the next steps look whether it has happened.
+local function Renew()
+    local home, left = back.home, QOL.SV().flyLeft
+    local result
+    if not back.out then
+        if Stands(back.id) then
+            if back.asked then return nil end
+            back.state = GetPlacedHousingFurnitureCurrentObjectStateIndex(back.id)
+            result = HousingEditorRequestRemoveFurniture(back.id)
+            back.asked = result == HOUSING_REQUEST_RESULT_SUCCESS
+            left.out = back.asked or left.out
+            return not back.asked and result or nil
+        end
+        back.out, back.asked = true, nil
     end
+    if Stands(back.id) then
+        if back.state and GetPlacedHousingFurnitureCurrentObjectStateIndex(back.id) ~= back.state then
+            HousingEditorRequestChangeState(back.id, back.state)
+        end
+        return HOUSING_REQUEST_RESULT_SUCCESS
+    end
+    if back.asked then return nil end
+    result = HousingEditorRequestCollectiblePlacement(back.renew, home.x, home.y, home.z, home.p, home.yw, home.r)
+    back.asked = result == HOUSING_REQUEST_RESULT_SUCCESS
+    return not back.asked and result or nil
+end
+
+local function BackStep()
+    if HE.HouseKey() ~= back.house then   -- you left: the note stays for the next visit
+        EVENT_MANAGER:UnregisterForUpdate(NAME .. "Back")
+        back = nil
+        return
+    end
+    local result = (back.renew and Renew or MoveBack)()
     back.tries = back.tries + 1
-    if result ~= HOUSING_REQUEST_RESULT_SUCCESS and back.tries < BACK_TRIES then return end
+    local most = back.renew and RENEW_TRIES or BACK_TRIES
+    if result ~= HOUSING_REQUEST_RESULT_SUCCESS and back.tries < most then return end
     EVENT_MANAGER:UnregisterForUpdate(NAME .. "Back")
     back = nil
     if result == HOUSING_REQUEST_RESULT_SUCCESS then
         QOL.SV().flyLeft = nil
     else
-        Say(SI_FURYSQUALITYOFLIFE_FLY_FAILED, GetString("SI_HOUSINGREQUESTRESULT", result))
+        Say(SI_FURYSQUALITYOFLIFE_FLY_FAILED, GetString("SI_HOUSINGREQUESTRESULT", result or HOUSING_REQUEST_RESULT_REQUEST_IN_PROGRESS))
     end
 end
 
-local function PutBack(id, home)
-    back = { id = id, home = home, tries = 0 }
+local function PutBack(id, home, renew)
+    back = { id = id, home = home, tries = 0, house = HE.HouseKey(), renew = renew }
     EVENT_MANAGER:RegisterForUpdate(NAME .. "Back", BACK_MS, BackStep)
+end
+
+-- The collectible to place anew for the ride left behind, and its id. nil = it can only be moved: an item,
+-- somebody else's house, or a ride that would lose its link or its path.
+local function Renewable(left)
+    if not left.home or not IsOwnerOfCurrentHouse() then return nil end
+    for _, ride in ipairs(RIDES) do
+        local id = ride.collectible and GetFurnitureIdFromCollectibleId(ride.collectible)
+        if id and HE.Key(id) == left.key then
+            if not Stands(id) then return left.out and ride.collectible, id end
+            local tied = HE.IsLinkedParent(id) or GetPlacedFurnitureParent(id) or HousingEditorGetNumPathNodesForFurniture(id) > 0
+            return not tied and ride.collectible, id
+        end
+    end
+    return nil
+end
+
+-- The house had its time to load: the ride left behind goes back.
+local function ReturnLeft()
+    EVENT_MANAGER:UnregisterForUpdate(NAME .. "Back")
+    back = nil
+    local left = QOL.SV().flyLeft
+    if not left or left.house ~= HE.HouseKey() then return end
+    local renew, renewId = Renewable(left)
+    if renew then
+        PutBack(renewId, left.home, renew)
+        return
+    end
+    for _, id in ipairs(HE.AllPlaced()) do   -- lean-ok: the game has no lookup of a placed item by its saved id
+        if HE.Key(id) == left.key and not HE.IsLinkedParent(id) then
+            PutBack(id, left.home)
+            return
+        end
+    end
+    QOL.SV().flyLeft = nil
 end
 
 -- Entering a house: a ride left behind in it goes back.
@@ -228,14 +299,9 @@ local function OnActivated()
         EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_PLAYER_ACTIVATED)
         return
     end
-    if fly or back or left.house ~= HE.HouseKey() or not HE.CanEdit() then return end
-    for _, id in ipairs(HE.AllPlaced()) do   -- lean-ok: the game has no lookup of a placed item by its saved id
-        if HE.Key(id) == left.key and not HE.IsLinkedParent(id) then
-            PutBack(id, left.home)
-            return
-        end
-    end
-    QOL.SV().flyLeft = nil
+    if fly or (back and not back.waiting) or left.house ~= HE.HouseKey() or not HE.CanEdit() then return end
+    back = { waiting = true }
+    EVENT_MANAGER:RegisterForUpdate(NAME .. "Back", SETTLE_MS, ReturnLeft)
 end
 
 local function Begin(id, home)
