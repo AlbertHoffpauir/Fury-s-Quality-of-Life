@@ -444,6 +444,7 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Dein Chat bekommt Uhrzeiten, einen Verlauf und ein Rechtsklickmenü zum Kopieren. Mitten im Spiel eingeschaltet, kommt der Verlauf ab dem nächsten Einloggen oder Neuladen zurück.
 - **Von pChat übernehmen:** Kopiert die Einstellungen und den gespeicherten Chat von pChat. Das geht nur, solange pChat an ist, also drücke es, bevor du pChat ausschaltest. An pChat ändert sich nichts.
 - **Chat kopieren:** Öffnet deinen ganzen gespeicherten Chat als Text. Wähle Account, Kanäle, Zonensprachen und Gilden, suche darin, markiere und drücke Strg+C. Rechtsklick auf die Zeit oder die Wörter einer Zeile > Diesen Chatreiter kopieren öffnet es mit den Kanälen dieses Reiters.
+- **Der Chat verschwindet nie von selbst:** Das Spiel klappt den Chat im Esc-Menü, in den Einstellungen und auf anderen großen Bildschirmen ein. An: Er bleibt dort offen, deine Chatfenster auch. Er kann einen Teil eines großen Bildschirms verdecken.
 - **Webadressen anklickbar:** Eine Webadresse im Chat leuchtet hellblau. Klick darauf, und das Spiel fragt, bevor es deinen Browser öffnet. Rechtsklick kopiert weiterhin die Zeile.
 - **Wiederholte Zonennachrichten verbergen:** Dieselbe Nachricht desselben Spielers erscheint im Zonenchat nur einmal alle 3 Minuten. Die Wiederholungen werden auch nicht gespeichert.
 - **Jeder Reiter merkt sich seinen Kanal:** Klick auf einen Reiter, und du schreibst in dem Kanal, den du dort zuletzt benutzt hast, für jeden Account einzeln. Wähle den Kanal einmal in jedem Reiter.

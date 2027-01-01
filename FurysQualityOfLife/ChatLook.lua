@@ -15,9 +15,31 @@ local GAME_DARK = 0.57          -- how dark the game's background art is, as in 
 
 local S                         -- QOL.SV()
 
+-- Menus
+-- The game tucks the chat away on some screens (the Esc menu, Settings, Champion Points) with one fragment they share.
+-- With the switch on, that fragment comes and goes without touching the chat.
+local hooked = false
+function QOL.RefreshChatInMenus()
+    if hooked or not S.chatInMenus or not S.ownChat then return end
+    hooked = true
+    ZO_PreHook(MINIMIZE_CHAT_FRAGMENT, "Show", function(fragment)
+        if not S.chatInMenus or not S.ownChat then return false end
+        fragment:OnShown()
+        return true
+    end)
+    S.chatScenes = {}          -- FOR A FEW BUILDS ONLY: which screens these are
+    for name, scene in pairs(SCENE_MANAGER.scenes) do
+        if scene:HasFragment(MINIMIZE_CHAT_FRAGMENT) then table.insert(S.chatScenes, name) end
+    end
+end
+
 -- How pChat faded its lines and how dark it made the background. Taken out of `later`, so it happens once.
 function Look.TakeOver()
     local later = S.chatLook and S.chatLook.later
+    if later and later.chatMinimizedInMenus ~= nil then
+        S.chatInMenus = not later.chatMinimizedInMenus
+        later.chatMinimizedInMenus = nil
+    end
     if later and later.windowDarkness then
         S.chatDark = zo_clamp((later.windowDarkness - 1) * 10, 0, 100)
         later.windowDarkness = nil
@@ -161,7 +183,6 @@ end
 
 local function WakeUp()
     local name, tries = QOL.name .. "ChatWake", 0
-    S.chatProbe = nil           -- notes an older build took here
     EVENT_MANAGER:RegisterForUpdate(name, WAKE_MS, function()
         tries = tries + 1
         local there = not ZO_ChatWindow:IsHidden()

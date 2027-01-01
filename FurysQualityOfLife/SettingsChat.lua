@@ -109,6 +109,8 @@ local function ChatFade()
     local function NoBackFade() return not QOL.SV().ownChat or not QOL.SV().chatBackFade end
     return {
         Sub(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_FADING)),
+        Under("ownChat", Tick("chatInMenus", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_MENUS),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_MENUS_TIP), QOL.RefreshChatInMenus)),
         Under("ownChat", TickOn("chatTextFade", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE),
             Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_FADE_TIP), QOL.RefreshChatFade)),
         Unless(NoFade, Seconds("chatTextStay", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_STAY),

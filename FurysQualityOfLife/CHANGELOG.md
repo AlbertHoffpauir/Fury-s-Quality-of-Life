@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.29
+- Chat times and copy: new switch "The chat never hides by itself". The main chat and your chat windows stay open in the Esc menu, in Settings and on the other screens where the game tucks the chat away. Off at first; on if your pChat settings said so.
+- Size: about 20 lines, nothing runs while the switch is off.
+
 ## 2026.12.31.28
 - UI tweaks: turning on Slimmer rows no longer gives an error when the quickslot window had not been opened yet. A reload of the UI is enough.
 
