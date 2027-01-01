@@ -83,7 +83,7 @@ local KINDS = {
     { title = SI_FURYSQUALITYOFLIFE_KIND_UI, text = SI_FURYSQUALITYOFLIFE_KIND_UI_TEXT, columns = { "on" },
         rows = {
             { "UiLists", on = "uiTallLists" }, { "UiLists", on = "uiSlimRows" }, { "UiLists", on = "uiIconStill" },
-            { "UiLists", on = "uiShortTop" },
+            { "UiLists", on = "uiShortTop" }, { "UiAddons", on = "uiTallAddons" },
             { "UiMenus", on = "uiQuickMenus" }, { "UiTurn", on = "uiNoTurn" },
             { "UiActions", on = "uiKeepActions" }, { "UiKeyBar", on = "uiSmallBar" },
             { "UiOpen", on = "uiOpenQuests" }, { "UiOpen", on = "uiOpenSkills" },
@@ -230,6 +230,7 @@ local INFO = {
     uiQuickMenus = { about = { SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT } },
     uiSmallBar = { about = { SI_FURYSQUALITYOFLIFE_UI_KEYBAR_ABOUT } },
     uiNoTurn = { about = { SI_FURYSQUALITYOFLIFE_UI_TURN_ABOUT } },
+    uiTallAddons = { about = { SI_FURYSQUALITYOFLIFE_UI_ADDONS_ABOUT } },
     uiKeepActions = { about = { SI_FURYSQUALITYOFLIFE_UI_ACTIONS_ABOUT } },
     uiDarkBacks = { about = { SI_FURYSQUALITYOFLIFE_UI_DARK_ABOUT } },
     uiShortFooter = { about = { SI_FURYSQUALITYOFLIFE_UI_SHORT_ABOUT } },

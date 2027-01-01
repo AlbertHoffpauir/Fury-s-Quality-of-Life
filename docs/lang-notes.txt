@@ -2324,3 +2324,6 @@ SI_FURYSQUALITYOFLIFE_UI_TURN_TIP	hover tip of that check box | two lines |
 SI_FURYSQUALITYOFLIFE_UI_ACTIONS	check box + box title | ~45 chars | opening a menu no longer stops fishing, gathering, siege
 SI_FURYSQUALITYOFLIFE_UI_ACTIONS_ABOUT	note on top of that box | a few lines |
 SI_FURYSQUALITYOFLIFE_UI_ACTIONS_TIP	hover tip of that check box | two lines |
+SI_FURYSQUALITYOFLIFE_UI_ADDONS	check box + box title | ~35 chars | the Esc menu's Add-Ons list made taller
+SI_FURYSQUALITYOFLIFE_UI_ADDONS_ABOUT	note on top of that box | a few lines |
+SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP	hover tip of that check box | two lines |

@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.53"
+QOL.version = "2026.12.31.54"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -403,6 +403,7 @@ local defaults = {
     uiQuickMenus = false,      -- menus open and close without the fade
     uiNoTurn = false,          -- the camera stays put when the bag, skills or journal open
     uiKeepActions = false,     -- opening a menu does not stop fishing, gathering or a siege weapon
+    uiTallAddons = false,      -- the Add-Ons list in the Esc menu starts near the screen's top
     uiSmallBar = false,        -- the key bar at the bottom lower, with smaller text
     uiMenuFade = 20,           -- ...in this many milliseconds (the game's own: 200)
     uiDarkBacks = false,       -- near-black back behind tooltips, pop-up boxes and the frame rate meter

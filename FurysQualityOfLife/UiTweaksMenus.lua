@@ -20,17 +20,24 @@ local PREVIEW_ENDED = "EndCurrentPreview"
 local noTurn, turnHooked = false, false
 local turns = {}
 local keepActions = false
+-- The Add-Ons window's title sits this far under the window's top; the taller window puts it this far
+-- under the screen's top.
+local ADDONS_TITLE, ADDONS_TITLE_AT = 70, 50
+local tallAddons, addonsHooked = false, false
+local addons
 local softEnd
 
 local function Retime(fragment, ms)
     if fragment.animationTemplate == FADE and fragment.duration then
         fragment.furyDuration = fragment.furyDuration or fragment.duration
-        fragment.duration = ms or fragment.furyDuration
+        fragment.duration = ms and zo_min(ms, fragment.furyDuration) or fragment.furyDuration
     elseif fragment.showDuration and fragment.hideDuration then
         fragment.furyShow = fragment.furyShow or fragment.showDuration
         fragment.furyHide = fragment.furyHide or fragment.hideDuration
-        fragment.showDuration = ms or fragment.furyShow
-        fragment.hideDuration = ms or fragment.furyHide
+        -- Never longer than the game's own: its screen parts hide in 0, and a wait there makes the next
+        -- window open one step later, after other addons have looked for it.
+        fragment.showDuration = ms and zo_min(ms, fragment.furyShow) or fragment.furyShow
+        fragment.hideDuration = ms and zo_min(ms, fragment.furyHide) or fragment.furyHide
     end
 end
 
@@ -166,8 +173,51 @@ function QOL.RefreshUiActions()
     for _, scene in pairs(SCENE_MANAGER.scenes) do Swap(scene, from, to) end
 end
 
+-- Where the game (or another addon) has put the Add-Ons window, read when it first shows.
+local function ReadAddons(window)
+    local valid, point, to, toPoint, x, y = window:GetAnchor(0)
+    addons = { valid = valid, point = point, to = to, toPoint = toPoint, x = x, y = y }
+    addons.left, addons.top, addons.height = window:GetLeft(), window:GetTop(), window:GetHeight()
+    addons.art = window:GetNamedChild("BGLeft"):GetHeight()
+end
+
+local function PlaceAddons(window, lift)
+    window:ClearAnchors()
+    if lift > 0 or not addons.valid then
+        window:SetAnchor(TOPLEFT, GuiRoot, TOPLEFT, addons.left, addons.top - lift)
+    else
+        window:SetAnchor(addons.point, addons.to, addons.toPoint, addons.x, addons.y)
+    end
+    window:SetHeight(addons.height + lift)
+end
+
+-- The window keeps its bottom and grows up to the screen's top; its art stretches with it.
+local function FitAddons(manager)
+    local window = manager and manager.control
+    if not window or (not addons and not tallAddons) then return end
+    if not addons then ReadAddons(window) end
+    local lift = tallAddons and zo_max(0, addons.top + ADDONS_TITLE - ADDONS_TITLE_AT) or 0
+    PlaceAddons(window, lift)
+    local art = window:GetNamedChild("BGLeft")
+    local artHeight = addons.art * (addons.height + lift) / addons.height
+    art:SetHeight(artHeight)
+    art:GetNamedChild("BGRight"):SetHeight(artHeight)
+    local list = manager.list
+    -- With one anchor the list has the game's fixed height; with two, another addon ties it to the window.
+    if not list:GetAnchor(1) then ZO_ScrollList_SetHeight(list, ZO_ADDON_LIST_HEIGHT + lift) end
+    ZO_ScrollList_Commit(list)
+end
+
+function QOL.RefreshUiAddons()
+    tallAddons = QOL.SV().uiTallAddons == true
+    if addonsHooked or not tallAddons then return end
+    addonsHooked = true
+    SecurePostHook(ADD_ON_MANAGER, "OnShow", FitAddons)
+end
+
 function QOL.InitUiMenus()
     local sv = QOL.SV()
+    if sv.uiTallAddons then QOL.RefreshUiAddons() end
     if sv.uiKeepActions then QOL.RefreshUiActions() end
     if sv.uiNoTurn then QOL.RefreshUiTurn() end
     if sv.uiQuickMenus then QOL.RefreshUiMenus() end

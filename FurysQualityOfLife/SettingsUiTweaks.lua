@@ -57,6 +57,11 @@ function B.UiActions()
         SI_FURYSQUALITYOFLIFE_UI_ACTIONS_TIP, QOL.RefreshUiActions)
 end
 
+function B.UiAddons()
+    return OneSwitch("uiTallAddons", SI_FURYSQUALITYOFLIFE_UI_ADDONS, SI_FURYSQUALITYOFLIFE_UI_ADDONS_ABOUT,
+        SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP, QOL.RefreshUiAddons)
+end
+
 function B.UiKeyBar()
     return OneSwitch("uiSmallBar", SI_FURYSQUALITYOFLIFE_UI_KEYBAR, SI_FURYSQUALITYOFLIFE_UI_KEYBAR_ABOUT,
         SI_FURYSQUALITYOFLIFE_UI_KEYBAR_TIP, QOL.RefreshUiKeyBar)

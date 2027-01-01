@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.54
+- UI tweaks: new switch "Taller Add-Ons list". The Add-Ons list in the Esc menu starts near the top of the screen and shows more addons at once. Off at first. A reload of the UI is enough.
+- UI tweaks, Quick menus: fixed. It made the game's screen parts, which the game hides at once, take the set time to hide, so a window opened from the world (a crafting station, a bank) came one step late and other addons that looked for it right away could miss it. Times are now only ever made shorter.
+
 ## 2026.12.31.53
 - Run Scorecard: the group is checked again at the start of every fight, so someone the card missed when they joined is counted in "Sharing damage" and listed as "not sharing". A reload of the UI is enough.
 
