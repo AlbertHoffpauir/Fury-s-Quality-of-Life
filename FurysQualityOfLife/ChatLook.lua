@@ -9,7 +9,7 @@ QOL.CHAT_STAY_MIN, QOL.CHAT_STAY_MAX, QOL.CHAT_FADE_MAX = 5, 600, 30     -- seco
 QOL.GAME_CHAT_STAY, QOL.GAME_CHAT_FADE = 25, 2                          -- seconds, how the game fades a line
 local MOST_OF_SCREEN = 0.95     -- the game stops the chat at a small size
 local NEVER_MS = 24 * 3600 * 1000                                       -- a day: the background doesn't fade
-local LOOK_AGAIN_MS = 3000
+local WAKE_MS, WAKE_TRIES = 500, 60
 local GAME_DARK = 0.57          -- how dark the game's background art is, as in ChatWindows.lua
 
 local S                         -- QOL.SV()
@@ -138,10 +138,51 @@ function QOL.SetChatRest(rest)
     ZO_ChatWindow:GetNamedChild("Bg"):SetCenterColor(r, g, b, a)
 end
 
--- In case the game cleared the background once more while the world was loading.
-local function StillClear()
-    if not QOL.OwnChatSince() or ZO_ChatWindow:GetAlpha() >= QOL.ChatRest() - 0.01 then return end
+-- FOR A FEW BUILDS ONLY: what the chat's background does in the first half minute, one line a change, in the saved file.
+local noted
+local function Note(moment)
+    local bg = ZO_ChatWindow:GetNamedChild("Bg")
+    local _, _, _, solid = bg:GetCenterColor()
+    local state = table.concat({ tostring(ZO_ChatWindow:IsHidden()), ZO_ChatWindow:GetAlpha(), tostring(bg:IsHidden()),
+        bg:GetAlpha(), solid, bg:GetCenterTextureFileName(), bg:GetWidth(), bg:GetHeight(),
+        tostring(MouseIsOver(ZO_ChatWindow)) }, " ")
+    if state == noted and not moment then return end
+    noted = state
+    local list = S.chatProbe
+    if #list >= 40 then return end
+    list[#list + 1] = table.concat({ GetFrameTimeMilliseconds(), moment or "", state }, " ")
+end
+
+-- While the world loads the chat is not on the screen yet and a fade does nothing, so the background stayed clear until the
+-- mouse came by. Once the chat is there, it gets what the mouse would give it.
+local function MouseLeaves()
+    if MouseIsOver(ZO_ChatWindow) then return end
+    local Leave = ZO_ChatWindow:GetHandler("OnMouseExit")
+    if Leave then Leave(ZO_ChatWindow) end
     CHAT_SYSTEM.primaryContainer:FadeOut()
+end
+
+local function MouseEnters()
+    local Enter = ZO_ChatWindow:GetHandler("OnMouseEnter")
+    if Enter then Enter(ZO_ChatWindow) end
+    CHAT_SYSTEM.primaryContainer:FadeIn()
+    QOL.RefreshChatDark()
+    zo_callLater(MouseLeaves, 2 * WAKE_MS)
+end
+
+local function WakeUp()
+    local name, tries, woken = QOL.name .. "ChatWake", 0, false
+    S.chatProbe = { QOL.version }
+    noted = nil
+    EVENT_MANAGER:RegisterForUpdate(name, WAKE_MS, function()
+        tries = tries + 1
+        if tries >= WAKE_TRIES then EVENT_MANAGER:UnregisterForUpdate(name) end
+        Note()
+        if woken or not QOL.OwnChatSince() or ZO_ChatWindow:IsHidden() then return end
+        woken = true
+        MouseEnters()
+        Note("woken")
+    end)
 end
 
 function Look.Apply()
@@ -155,7 +196,7 @@ function Look.Apply()
     QOL.SetChatRest(QOL.ChatRest())
     QOL.RefreshChatDark()
     main:FadeOut()
-    zo_callLater(StillClear, LOOK_AGAIN_MS)
+    WakeUp()
 end
 
 function Look.Init()

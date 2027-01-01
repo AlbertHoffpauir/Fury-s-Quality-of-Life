@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.20
+- Main chat's background at login, another try: once the chat is on the screen it gets what the mouse gives it when it passes over.
+- For now the first half minute of that background is noted in the saved file, to find the cause if it still starts clear.
+- A reload of the UI is enough.
+- Size: a few lines that run in the first 30 seconds, only while the feature is on. The notes go again in a later build.
+
 ## 2026.12.31.19
 - Fixed: with Background darkness above 0 and the game's own chat look, the dark background was smaller than the main chat window.
 - A reload of the UI is enough.
