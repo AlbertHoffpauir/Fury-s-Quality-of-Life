@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.53
+- Run Scorecard: the group is checked again at the start of every fight, so someone the card missed when they joined is counted in "Sharing damage" and listed as "not sharing". A reload of the UI is enough.
+
 ## 2026.12.31.52
 - UI tweaks: new switch "Menus don't stop what you are doing". Opening a menu no longer stops fishing, gathering or a siege weapon. Off at first. A reload of the UI is enough.
 

@@ -288,11 +288,27 @@ local function ListenFight(on)
     end
 end
 
+-- Who is in the group: kept on the run so "not sharing" can name them.
+-- Asked again at every fight: someone can be missing at the join.
+local function NoteMembers()
+    if not I.run then return end
+    I.run.members = I.run.members or {}
+    if IsUnitGrouped("player") then
+        for i = 1, GetGroupSize() do
+            local tag = GetGroupUnitTagByIndex(i)
+            if tag and DoesUnitExist(tag) then I.run.members[KeyOf(tag)] = true end
+        end
+    else
+        I.run.members[MyKey()] = true
+    end
+end
+
 local function StartFight()
     diedAt = {}
     I.fight = { start = Now(), dps = {}, hps = {}, deaths = {}, bossRaw = {}, bossName = {}, bossNames = {},
               isBoss = {}, bossMax = 0, bossLow = 100, myDmg = 0, myBossDmg = 0 }
     CheckBosses()
+    NoteMembers()
     ListenFight(true)
 end
 
@@ -490,5 +506,5 @@ local function OnActivated()
     end
 end
 
-I.NAME, I.MyKey, I.KeyOf, I.InInstance, I.ListenFight, I.ListenRun = NAME, MyKey, KeyOf, InInstance, ListenFight, ListenRun
+I.NAME, I.InInstance, I.ListenFight, I.ListenRun, I.NoteMembers = NAME, InInstance, ListenFight, ListenRun, NoteMembers
 I.OnTrialComplete, I.OnActivityComplete, I.OnActivated = OnTrialComplete, OnActivityComplete, OnActivated
