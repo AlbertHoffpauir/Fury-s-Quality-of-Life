@@ -2304,5 +2304,6 @@ SI_FURYSQUALITYOFLIFE_OWNCHAT_NEWLINES_TIP	settings tooltip | wraps | own chat
 SI_FURYSQUALITYOFLIFE_OWNCHAT_NEWLINES	small button on the chat | ~25 chars | own chat
 SI_FURYSQUALITYOFLIFE_UI_SHORT_TOP	check box | ~30 chars | the bag window's title row moves above the window
 SI_FURYSQUALITYOFLIFE_UI_SHORT_TOP_TIP	hover tip of that check box | two or three lines |
-SI_FURYSQUALITYOFLIFE_DESTROY_WRITS_ASK	confirm pop-up body after the Destroy event writs key | one or two lines | <<1>> = how many
+SI_FURYSQUALITYOFLIFE_DESTROY_WRITS_ASK	confirm pop-up body before event writs are destroyed | one or two lines | the list of writs follows
 SI_BINDING_NAME_FURYSQUALITYOFLIFE_DESTROY_WRITS	key name in Controls | ~35 chars | same words as the key bar entry
+SI_FURYSQUALITYOFLIFE_DESTROY_WRITS_MORE	last line of that list when it is cut | short | <<1>> = how many more names

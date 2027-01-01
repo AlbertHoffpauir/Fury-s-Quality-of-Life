@@ -102,7 +102,7 @@ The guide shows the switches most people want first, not every one. Everything e
 [*][B]Armory style:[/B] saves your look (costume, hat, mount, pet and more) with each armory build and puts it back when you load it. On the armory screen: the current build, a lock, a sort order and a name suggestion.
 [*][B]Containers:[/B] Open all for every container in your bag.
 [*][B]Deconstruct:[/B] Select all fills the deconstruct slot in one click and leaves locked, set and researchable items alone. Optional auto deconstruct.
-[*][B]Destroy event writs:[/B] one button destroys every holiday charity writ in your bag. No pop-up.
+[*][B]Destroy event writs:[/B] one click in the key bar destroys every holiday charity writ in your bag, after a pop-up that lists them.
 [*][B]Gear check:[/B] a pop-up when you arrive in a group instance if your gear looks wrong.
 [*][B]Gear sets at the bank:[/B] save gear sets and carry kits, then wear, take out or store all the pieces in one click, in a small window beside your bank or chest.
 [*][B]Loot history:[/B] a small window that lists what you and your group loot, like a chat tab, with item links. Can hide the game's own loot list.

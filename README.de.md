@@ -543,8 +543,8 @@ Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord lie
 
 *Startet ausgeschaltet.*  
 
-- Schalte **Quality of Life-Einstellungen > Event-Schriebe zerstören** ein. Ein Eintrag erscheint in der Tastenleiste unten im Inventarbildschirm, neben Alle öffnen und Alle filetieren, mit der Anzahl der Event-Schriebe in deinem Inventar. Du kannst auch eine Taste dafür belegen; die Taste fragt, bevor sie zerstört.
-- Ein Druck zerstört jeden Event-Schrieb in deinem Inventar: die Wohltätigkeitsschriebe von Tiefwinter, dem Kaiserlichen Event, dem Neujahrsfest und dem Hexenfest. Es gibt kein Fenster, also sieh nach, bevor du drückst.
+- Schalte **Quality of Life-Einstellungen > Event-Schriebe zerstören** ein. Ein Eintrag erscheint in der Tastenleiste unten im Inventarbildschirm, neben Alle öffnen und Alle filetieren, mit der Anzahl der Event-Schriebe in deinem Inventar. Du kannst auch eine Taste dafür belegen.
+- Ein Druck zerstört jeden Event-Schrieb in deinem Inventar: die Wohltätigkeitsschriebe von Tiefwinter, dem Kaiserlichen Event, dem Neujahrsfest und dem Hexenfest. Ein Fenster listet sie vorher auf und fragt.
 - Gesperrte Gegenstände bleiben unberührt, und ebenso deine Bank. Eine Chatzeile am Ende sagt, wie viele weg sind.
 - Auch **Event-Schriebe jetzt zerstören** in den Einstellungen und `/fqol destroywrits`.
 

@@ -23,7 +23,7 @@
                 <Down>FurysQualityOfLife.FilletAll()</Down>
             </Action>
             <Action name="FURYSQUALITYOFLIFE_DESTROY_WRITS">
-                <Down>FurysQualityOfLife.DestroyEventWritsKey()</Down>
+                <Down>FurysQualityOfLife.AskDestroyEventWrits()</Down>
             </Action>
             <Action name="FURYSQUALITYOFLIFE_LEAVE_GROUP">
                 <Down>FurysQualityOfLife.LeaveGroupKey()</Down>

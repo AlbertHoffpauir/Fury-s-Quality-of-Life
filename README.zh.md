@@ -543,8 +543,8 @@ FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   
 
 *一开始是关闭的。*  
 
-- 开启 **Quality of Life 设置 > 摧毁活动委托**。物品栏界面底部的按键栏中，全部打开和全部切片旁边会出现一项，显示背包中有多少活动委托。你也可以为它绑定按键；按键会在摧毁前先询问。
-- 按一次就会摧毁背包中的每一份活动委托：来自 Deep Winter、帝国活动、New Life 和 Witches Festival 的慈善委托。不会有弹窗，所以按之前请先看清楚。
+- 开启 **Quality of Life 设置 > 摧毁活动委托**。物品栏界面底部的按键栏中，全部打开和全部切片旁边会出现一项，显示背包中有多少活动委托。你也可以为它绑定按键。
+- 按一次就会摧毁背包中的每一份活动委托：来自 Deep Winter、帝国活动、New Life 和 Witches Festival 的慈善委托。会先弹窗列出它们并询问。
 - 已锁定的物品不受影响，你的银行也不受影响。结束时一行聊天信息说明摧毁了多少。
 - 也可以用设置中的 **立即摧毁活动委托** 和 `/fqol destroywrits`。
 

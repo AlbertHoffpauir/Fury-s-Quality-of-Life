@@ -543,8 +543,8 @@ Ouvrez-la avec `/fcraftorder`, le bouton de son encadré de réglages ou une tou
 
 *Désactivé au départ.*  
 
-- Activez **paramètres de Quality of Life > Détruire les commandes d'événement**. Une entrée apparaît dans la barre des touches en bas de l'écran d'inventaire, à côté de Tout ouvrir et Tout fileter, avec le nombre de commandes d'événement dans votre sac. Vous pouvez aussi lui attribuer une touche ; la touche demande avant de détruire.
-- Un seul appui détruit chaque commande d'événement de votre sac : les commandes de charité de Deep Winter, de l'événement impérial, de New Life et du Witches Festival. Il n'y a pas de fenêtre de confirmation, donc regardez avant d'appuyer.
+- Activez **paramètres de Quality of Life > Détruire les commandes d'événement**. Une entrée apparaît dans la barre des touches en bas de l'écran d'inventaire, à côté de Tout ouvrir et Tout fileter, avec le nombre de commandes d'événement dans votre sac. Vous pouvez aussi lui attribuer une touche.
+- Un seul appui détruit chaque commande d'événement de votre sac : les commandes de charité de Deep Winter, de l'événement impérial, de New Life et du Witches Festival. Une fenêtre les liste d'abord et demande.
 - Les objets verrouillés ne sont pas touchés, votre banque non plus. Une ligne de discussion à la fin indique combien sont partis.
 - Aussi **Détruire les commandes d'événement maintenant** dans les paramètres et `/fqol destroywrits`.
 

@@ -553,8 +553,8 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 
 *Starts turned off.*  
 
-- Turn on **Quality of Life settings > Destroy event writs**. An entry shows in the key bar at the bottom of the inventory screen, beside Open all and Fillet all, with how many event writs are in your bag. You can also set a key for it, and the key asks before it destroys.
-- One press destroys every event writ in your bag: the charity writs from Deep Winter, the Imperial event, New Life and the Witches Festival. There is no pop-up, so look before you press.
+- Turn on **Quality of Life settings > Destroy event writs**. An entry shows in the key bar at the bottom of the inventory screen, beside Open all and Fillet all, with how many event writs are in your bag. You can also set a key for it.
+- One click destroys every event writ in your bag: the charity writs from Deep Winter, the Imperial event, New Life and the Witches Festival. A pop-up lists them first and asks.
 - Locked items are left alone, and so is your bank. One chat line at the end says how many went.
 - Also **Destroy event writs now** in the settings and `/fqol destroywrits`.
 

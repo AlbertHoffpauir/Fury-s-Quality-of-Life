@@ -10,7 +10,9 @@ local EVENT_NAME = QOL.name .. "UiLists"
 local GAME_ROW = 52
 -- The game's window background, measured from the middle of the screen.
 local GAME_BG_TOP, GAME_BG_BOTTOM, GAME_BG_HEIGHT = -355, 395, 750
-local ROOM_BAR, ROOM_FREE, ROOM_BELOW = 100, 20, 95
+local ROOM_BAR, ROOM_BESIDE, ROOM_FREE, ROOM_BELOW = 100, 40, 20, 95
+-- How far the widest game window reaches in from its edge of the screen.
+local PANEL_REACH = 900
 local SIDE_PANEL_HEIGHT, SIDE_PANEL_BELOW = 750, 20
 local ART, STRETCH, RIDE = 1, 2, 3
 local CORNERS = { [RIGHT] = { TOPRIGHT, BOTTOMRIGHT }, [LEFT] = { TOPLEFT, BOTTOMLEFT } }
@@ -42,6 +44,7 @@ local STATUS_SIZE = 32
 local GAME_FONT, SLIM_FONT = "ZoFontGameShadow", "$(BOLD_FONT)|$(KB_15)|soft-shadow-thin"
 local SLIM_FONT_UNDER = 48
 
+local START_WAIT_MS = 100
 local rowHeight = GAME_ROW
 local watched = {}
 local tall, resizing, stillIcons = false, false, false
@@ -88,10 +91,36 @@ local function FitArt(control, scale)
     end
 end
 
+-- The top menu's buttons, from the first one's left edge to the last one's right edge.
+local function BarSpan()
+    local bar = ZO_MainMenuCategoryBar
+    local left, right
+    for i = 1, bar:GetNumChildren() do
+        local child = bar:GetChild(i)
+        if not child:IsHidden() then
+            left = zo_min(left or child:GetLeft(), child:GetLeft())
+            right = zo_max(right or child:GetRight(), child:GetRight())
+        end
+    end
+    return left, right
+end
+
+-- The top menu is in the middle of the screen: on a wide screen the windows at the sides are clear
+-- of it and start higher. Every window of one side gets the same top.
+local function TopFor(point)
+    if not topBar then return ROOM_FREE end
+    local left, right = BarSpan()
+    if not left then return ROOM_BAR end
+    local clear = left > PANEL_REACH
+    if point == RIGHT then clear = right < GuiRoot:GetWidth() - PANEL_REACH end
+    return clear and ROOM_BESIDE or ROOM_BAR
+end
+
 -- kind: STRETCH reaches from top to bottom, RIDE keeps its height and goes up with the top.
-local function Place(control, kind, grow, top)
+local function Place(control, kind, grow)
     local place = GamePlace(control)
     if not place then return end
+    local top = TopFor(place.point)
     local corners = CORNERS[place.point]
     local fromTop = top + place.y - GAME_BG_TOP
     control:ClearAnchors()
@@ -114,10 +143,10 @@ local function Place(control, kind, grow, top)
     if kind == ART then FitArt(control, height / place.height) end
 end
 
-local function PlaceAll(names, kind, grow, top)
+local function PlaceAll(names, kind, grow)
     for _, name in ipairs(names) do
         local control = _G[name]
-        if control then Place(control, kind, grow, top) end
+        if control then Place(control, kind, grow) end
     end
 end
 
@@ -136,12 +165,11 @@ end
 
 -- With the game's top menu on screen the windows start under it, without it near the screen's top.
 local function FitPanel()
-    local top = topBar and ROOM_BAR or ROOM_FREE
     roomBelow = ROOM_BELOW - QOL.KeyBarSaving()
     local grow = tall and GuiRoot:GetHeight() - ROOM_BAR - roomBelow > GAME_BG_HEIGHT
-    PlaceAll(BACKGROUNDS, ART, grow, top)
-    PlaceAll(WINDOWS, STRETCH, grow, top)
-    PlaceAll(FIXED, RIDE, grow, top)
+    PlaceAll(BACKGROUNDS, ART, grow)
+    PlaceAll(WINDOWS, STRETCH, grow)
+    PlaceAll(FIXED, RIDE, grow)
     FitSidePanel(grow)
 end
 
@@ -238,12 +266,34 @@ local function WatchAll()
     WatchQuickslots()
 end
 
+-- Rows another addon adds to a bag list, such as group headings, get no taller than the item rows.
+local function WatchExtra(list, typeId, dataType)
+    if dataType.furyWatched then return end
+    dataType.furyWatched = true
+    local fill, own = dataType.setupCallback, dataType.height
+    dataType.setupCallback = function(row, ...)
+        fill(row, ...)
+        row:SetHeight(zo_min(own, rowHeight))
+    end
+    watched[#watched + 1] = { list = list, typeId = typeId, own = own }
+end
+
+local function WatchExtras()
+    for _, inventory in pairs(PLAYER_INVENTORY.inventories) do
+        local list = inventory.listView
+        for typeId, dataType in pairs(list and list.dataTypes or {}) do
+            if typeId ~= inventory.listDataType then WatchExtra(list, typeId, dataType) end
+        end
+    end
+end
+
 local function SetRowHeight(height)
     if height == rowHeight then return end
     if #watched == 0 then WatchAll() end
+    WatchExtras()
     rowHeight = height
     for _, entry in ipairs(watched) do
-        ZO_ScrollList_UpdateDataTypeHeight(entry.list, entry.typeId, height)
+        ZO_ScrollList_UpdateDataTypeHeight(entry.list, entry.typeId, zo_min(entry.own or height, height))
         ZO_ScrollList_Commit(entry.list)
     end
 end
@@ -328,12 +378,13 @@ function QOL.RefreshUiLists()
     end
 end
 
--- Waits for the first loading screen to end, so that every addon has set up its own rows first.
+-- Waits for the first loading screen to end and one moment more, so that every addon that sets up
+-- its own rows at that same moment has done so first.
 function QOL.InitUiLists()
     local sv = QOL.SV()
     if not (sv.uiTallLists or sv.uiSlimRows or sv.uiIconStill or sv.uiShortTop) then return end
     EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Start", EVENT_PLAYER_ACTIVATED, function()
         EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Start", EVENT_PLAYER_ACTIVATED)
-        QOL.RefreshUiLists()
+        zo_callLater(QOL.RefreshUiLists, START_WAIT_MS)
     end)
 end

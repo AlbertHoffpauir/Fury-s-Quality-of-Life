@@ -569,10 +569,16 @@ local function DestroyDone()
     end, 1000)
 end
 
+-- After the pop-up only the writs it listed go: one that arrived since then stays.
+local function Listed(slot)
+    local only = destroying.only
+    return not only or only[slot] == Id64ToString(GetItemUniqueId(BAG_BACKPACK, slot))
+end
+
 local function DestroyStep()
     if not destroying then return end
     for slot = 0, GetBagSize(BAG_BACKPACK) - 1 do
-        if not destroying.tried[slot] and IsEventWrit(slot) then
+        if not destroying.tried[slot] and IsEventWrit(slot) and Listed(slot) then
             destroying.tried[slot] = true
             DestroyItem(BAG_BACKPACK, slot)
             return
@@ -582,14 +588,14 @@ local function DestroyStep()
     DestroyDone()
 end
 
-function QOL.DestroyEventWrits()
+function QOL.DestroyEventWrits(only)
     if destroying then return end
     local had = CountEventWrits()
     if had == 0 then
         QOL.Msg(GetString(SI_FURYSQUALITYOFLIFE_NO_EVENT_WRITS_IN_YOUR_BAG))
         return
     end
-    destroying = { had = had, tried = {} }
+    destroying = { had = had, tried = {}, only = only }
     EVENT_MANAGER:RegisterForUpdate(DESTROY_NAME, DESTROY_STEP_MS, DestroyStep)
     DestroyStep()
 end
@@ -627,7 +633,7 @@ local function BuildBar()
             QOL.FilletAll, function() return RunWanted("fillet") end),
         BarEntry("DESTROY_WRITS", "destroyWrits",
             function() return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_N), tostring(CountEventWrits())) end,
-            QOL.DestroyEventWrits, function() return CountEventWrits() > 0 end),
+            function() QOL.AskDestroyEventWrits() end, function() return CountEventWrits() > 0 end),
     }
 end
 
@@ -695,15 +701,39 @@ function QOL.RefreshOpenAllButtons()
     ShowBar(on == true and scene:IsShowing())
 end
 
--- The key asks first: a key is pressed by accident more easily than an entry is clicked.
-function QOL.DestroyEventWritsKey()
-    local n = CountEventWrits()
-    if n == 0 then
+-- The pop-up's list: each writ's name once with how many, and which bag slots hold them.
+local WRIT_LINES = 12
+local function WritList()
+    local counts, names, only = {}, {}, {}
+    for slot = 0, GetBagSize(BAG_BACKPACK) - 1 do
+        if IsEventWrit(slot) then
+            local name = zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemName(BAG_BACKPACK, slot))
+            if not counts[name] then names[#names + 1] = name end
+            counts[name] = (counts[name] or 0) + GetSlotStackSize(BAG_BACKPACK, slot)
+            only[slot] = Id64ToString(GetItemUniqueId(BAG_BACKPACK, slot))
+        end
+    end
+    table.sort(names)
+    local lines = {}
+    for i = 1, zo_min(#names, WRIT_LINES) do
+        lines[i] = counts[names[i]] > 1 and (names[i] .. " x" .. counts[names[i]]) or names[i]
+    end
+    if #names > WRIT_LINES then
+        lines[#lines + 1] = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_DESTROY_WRITS_MORE), tostring(#names - WRIT_LINES))
+    end
+    return table.concat(lines, "\n"), only
+end
+
+-- The key bar entry and the key list the writs and ask first; only the listed ones go.
+function QOL.AskDestroyEventWrits()
+    if CountEventWrits() == 0 then
         QOL.DestroyEventWrits()
         return
     end
-    QOL.Theme.Confirm(QOL.title, zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_DESTROY_WRITS_ASK), tostring(n)),
-        GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2), QOL.DestroyEventWrits)
+    local list, only = WritList()
+    QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2),
+        GetString(SI_FURYSQUALITYOFLIFE_DESTROY_WRITS_ASK) .. "\n\n" .. list,
+        GetString(SI_FURYSQUALITYOFLIFE_DESTROY_EVENT_WRITS_2), function() QOL.DestroyEventWrits(only) end, nil, "danger")
 end
 
 function QOL.LeaveGroupKey()

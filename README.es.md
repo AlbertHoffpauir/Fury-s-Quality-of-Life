@@ -543,8 +543,8 @@ Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting
 
 *Empieza desactivado.*  
 
-- Activa **ajustes de Quality of Life > Destruir encargos de evento**. Una entrada aparece en la barra de teclas de la parte inferior de la pantalla de inventario, junto a Abrir todo y Filetear todo, con cuántos encargos de evento hay en tu bolsa. También puedes asignarle una tecla; la tecla pregunta antes de destruir.
-- Una pulsación destruye todos los encargos de evento de tu bolsa: los encargos benéficos de Deep Winter, el evento Imperial, New Life y el Witches Festival. No hay ventana emergente, así que mira antes de pulsar.
+- Activa **ajustes de Quality of Life > Destruir encargos de evento**. Una entrada aparece en la barra de teclas de la parte inferior de la pantalla de inventario, junto a Abrir todo y Filetear todo, con cuántos encargos de evento hay en tu bolsa. También puedes asignarle una tecla.
+- Una pulsación destruye todos los encargos de evento de tu bolsa: los encargos benéficos de Deep Winter, el evento Imperial, New Life y el Witches Festival. Una ventana emergente los enumera antes y pregunta.
 - Los objetos bloqueados no se tocan, y tu banco tampoco. Una línea de chat al final dice cuántos se fueron.
 - También **Destruir encargos de evento ahora** en los ajustes y `/fqol destroywrits`.
 
