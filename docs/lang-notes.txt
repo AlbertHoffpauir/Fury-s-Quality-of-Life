@@ -2295,3 +2295,5 @@ SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS	check box | ~25 chars | skill line lists
 SI_FURYSQUALITYOFLIFE_UI_OPEN_SKILLS_TIP	hover tip of that check box | one or two lines |
 SI_FURYSQUALITYOFLIFE_OWNCHAT_MENUS	settings check box | ~40 chars | own chat
 SI_FURYSQUALITYOFLIFE_OWNCHAT_MENUS_TIP	settings tooltip | wraps | own chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SAME	settings check box | ~40 chars | own chat
+SI_FURYSQUALITYOFLIFE_OWNCHAT_SAME_TIP	settings tooltip | wraps | own chat

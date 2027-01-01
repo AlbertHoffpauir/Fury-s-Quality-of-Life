@@ -19,6 +19,7 @@ local hidden = {}              -- [tab button] = true: hidden by us
 local shifted = {}             -- [tab button] = { was = its anchor, now = ours }
 local present = {}             -- [name] = true: the main chat's tabs at the last look
 local watching = false
+local busy = false             -- the whole row is being changed by us
 
 local function Main() return CHAT_SYSTEM.primaryContainer end
 
@@ -281,6 +282,7 @@ local function Gone(slot)
 end
 
 local function OnRename(_, _, newName)
+    if busy then return end
     for slot, name in ipairs(S.chatWinTabs) do
         if Gone(slot) then
             S.chatWinTabs[slot] = newName
@@ -291,6 +293,7 @@ local function OnRename(_, _, newName)
 end
 
 local function OnRemove()
+    if busy then return end
     for slot, name in ipairs(S.chatWinTabs) do
         if Gone(slot) and IsOff(name) then S.chatWinTabs[slot] = "" end
     end
@@ -307,11 +310,22 @@ local function Watch()
     if watching then return end
     watching = true
     Follow("PerformLayout", function()
+        if busy then return end
         Wire()
         HideTabs()
     end)
     Follow("SetTabName", OnRename)
     Follow("RemoveWindow", OnRemove)
+end
+
+-- Runs Change, which renames, adds and removes tabs of the main chat; no window goes along with a tab meanwhile.
+function QOL.ChangeChatTabs(Change)
+    Restore()
+    busy = true
+    Change()
+    busy = false
+    if Main().PerformLayout then Main():PerformLayout() end
+    QOL.RefreshChatWindows()
 end
 
 -- A tab is off the main chat only while a window shows it.

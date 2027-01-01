@@ -40,6 +40,10 @@ function Look.TakeOver()
         S.chatInMenus = not later.chatMinimizedInMenus
         later.chatMinimizedInMenus = nil
     end
+    if later and later.chatSyncConfig ~= nil then
+        S.chatSame = later.chatSyncConfig
+        later.chatSyncConfig = nil
+    end
     if later and later.windowDarkness then
         S.chatDark = zo_clamp((later.windowDarkness - 1) * 10, 0, 100)
         later.windowDarkness = nil
@@ -203,6 +207,122 @@ function Look.Apply()
     QOL.RefreshChatDark()
     main:FadeOut()
     WakeUp()
+end
+
+-- The same chat on all characters (chatSame). The game keeps the chat's spot, size, tabs and colors per character. Here
+-- they are kept once per account: written down as you leave the world, put in place as the next character comes in.
+local RGB = "%02x%02x%02x"
+local noting = false            -- this character has the shared chat by now, so what it changes counts
+
+local function ShareKey() return GetWorldName() .. GetDisplayName() end
+
+local function ColorCode(category)
+    local r, g, b = GetChatCategoryColor(category)
+    return r and string.format(RGB, zo_round(r * 255), zo_round(g * 255), zo_round(b * 255))
+end
+
+local function TabNow(main, index)
+    local tab = { name = main:GetTabName(index), locked = main:IsLocked(index), clicks = main:IsInteractive(index),
+        combat = main:IsCombatLog(index), shows = {} }
+    for category = CHAT_CATEGORY_MIN_VALUE, CHAT_CATEGORY_MAX_VALUE do
+        if IsChatContainerTabCategoryEnabled(main.id, index, category) then tab.shows[category] = true end
+    end
+    return tab
+end
+
+local function SpotNow(main)
+    local saved = main.settings
+    if not saved or not saved.point or not saved.width or CHAT_SYSTEM:IsMinimized() then return end
+    return { point = saved.point, relPoint = saved.relPoint, x = saved.x, y = saved.y,
+        width = saved.width, height = saved.height }
+end
+
+local function NoteChat()
+    if not noting or not S.chatSame or not S.ownChat then return end
+    S.chatShared = S.chatShared or {}
+    local main, last = CHAT_SYSTEM.primaryContainer, S.chatShared[ShareKey()]
+    local chat = { size = GetChatFontSize(), rest = QOL.ChatRest(), spot = SpotNow(main) or last and last.spot,
+        tabs = {}, colors = {} }
+    for index in ipairs(main.windows) do chat.tabs[index] = TabNow(main, index) end
+    for category = CHAT_CATEGORY_MIN_VALUE, CHAT_CATEGORY_MAX_VALUE do chat.colors[category] = ColorCode(category) end
+    S.chatShared[ShareKey()] = chat
+end
+
+local function KeepNoting()
+    noting = true
+    EVENT_MANAGER:RegisterForEvent(QOL.name .. "ChatSame", EVENT_PLAYER_DEACTIVATED, NoteChat)
+end
+
+local function TakeSpot(main, spot)
+    if not spot or not main.settings then return end
+    for key, value in pairs(spot) do main.settings[key] = value end     -- the game saves these
+    CHAT_SYSTEM.control:ClearAnchors()
+    CHAT_SYSTEM.control:SetAnchor(spot.point, GuiRoot, spot.relPoint, spot.x, spot.y)
+end
+
+local function TakeColors(chat)
+    for category, code in pairs(chat.colors) do
+        if ColorCode(category) ~= code then
+            local r, g, b = string.match(code, "(%x%x)(%x%x)(%x%x)")
+            SetChatCategoryColor(category, tonumber(r, 16) / 255, tonumber(g, 16) / 255, tonumber(b, 16) / 255)
+        end
+    end
+    if GetChatFontSize() ~= chat.size then
+        SetChatFontSize(chat.size)
+        CHAT_SYSTEM:SetFontSize(chat.size)
+    end
+    local id = CHAT_SYSTEM.primaryContainer.id
+    local r, g, b, rest, full = GetChatContainerColors(id)
+    if rest ~= chat.rest then SetChatContainerColors(id, r, g, b, chat.rest, full) end
+end
+
+-- A combat log tab is another kind of window: where the two rows differ in one, the tabs are left alone.
+local function SameKinds(main, tabs)
+    for index, tab in ipairs(tabs) do
+        local combat = main.windows[index] ~= nil and main:IsCombatLog(index)
+        if (combat or false) ~= (tab.combat or false) then return false end
+    end
+    return #tabs > 0
+end
+
+local function TakeTab(main, index, tab)
+    if not main.windows[index] then main:AddWindow(tab.name) end
+    if main:GetTabName(index) ~= tab.name then main:SetTabName(index, tab.name) end
+    if main:IsLocked(index) ~= tab.locked then main:SetLocked(index, tab.locked) end
+    if main:IsInteractive(index) ~= tab.clicks then main:SetInteractivity(index, tab.clicks) end
+    for category = CHAT_CATEGORY_MIN_VALUE, CHAT_CATEGORY_MAX_VALUE do
+        local shows = tab.shows[category] or false
+        if IsChatContainerTabCategoryEnabled(main.id, index, category) ~= shows then
+            SetChatContainerTabCategoryEnabled(main.id, index, category, shows)
+        end
+    end
+end
+
+-- Before the old lines come back, so they go into the right tabs.
+function Look.TakeShared()
+    if not S.chatSame then return end
+    KeepNoting()
+    local chat = S.chatShared and S.chatShared[ShareKey()]
+    if not chat then return end
+    local main = CHAT_SYSTEM.primaryContainer
+    TakeSpot(main, chat.spot)
+    TakeColors(chat)
+    if not SameKinds(main, chat.tabs) then return end
+    QOL.ChangeChatTabs(function()
+        for index, tab in ipairs(chat.tabs) do TakeTab(main, index, tab) end
+        for index = #main.windows, #chat.tabs + 1, -1 do main:RemoveWindow(index) end
+    end)
+end
+
+-- Turned on: the chat of this character is the one for all.
+function QOL.RefreshChatSame()
+    if not S.chatSame then
+        S.chatShared = nil
+        return
+    end
+    if not QOL.OwnChatSince() then return end
+    KeepNoting()
+    NoteChat()
 end
 
 function Look.Init()

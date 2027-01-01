@@ -505,6 +505,9 @@ So the first visible tab never drags off (ChatTabs.lua CanTakeOff), the game mov
 Menus (chatInMenus): the screens that tuck the chat away share MINIMIZE_CHAT_FRAGMENT; its Show is answered with OnShown alone, so
 no scene is touched. Our windows follow the main chat's Minimize, which then never comes. chatScenes (saved) = the names of
 those screens, for a few builds only: read it from Albert's file, write the list here, take it out.
+Same chat on all characters (chatSame): chatShared[server .. account] = { spot, size, rest, tabs, colors }, written at
+EVENT_PLAYER_DEACTIVATED and read once at login, before the old lines come back. Last character played wins. Per account and
+server because a tab's guild channels go by guild slot. ChatTabs.lua ChangeChatTabs keeps the windows from following the renames.
 FIT: measured on pictures with the game's own chat window (its background control is bigger than the art looks) against the same
 chat with PerfectPixel, which sets its own anchors and art; only the game's art gets these insets.
 SetChatRest: after a login the main chat rested at alpha 0 while GetChatContainerColors said 0.84 (seen on a screenshot,

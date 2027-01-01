@@ -203,6 +203,8 @@ local function LineLook()
             Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_NUMBERS_TIP))),
         Under("ownChat", Tick("chatShort", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT),
             Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SHORT_TIP))),
+        Under("ownChat", Tick("chatSame", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SAME), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_SAME_TIP),
+            QOL.RefreshChatSame)),
         Under("ownChat", Saved("chatDark", { type = "slider", name = Text(SI_FURYSQUALITYOFLIFE_BACKGROUND_DARKNESS),
             tooltip = Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_DARK_TIP), min = 0, max = 100, step = 5, default = 0 },
             QOL.RefreshChatDark)),

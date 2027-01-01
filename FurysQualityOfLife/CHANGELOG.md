@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.31
+- Chat times and copy: new switch "Same chat on all characters". The chat's spot, size, tabs, channels and colors are the same on every character of an account. Off at first; on if your pChat settings said so.
+- Size: about 130 lines. It works once at login and once as you leave the world.
+
 ## 2026.12.31.30
 - Chat windows: dragging the first chat tab moves the whole chat again. The other tabs drag off as before.
 - Removing a chat tab that stands on its own no longer leaves a gap in the row of tabs.

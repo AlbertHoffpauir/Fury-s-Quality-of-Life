@@ -510,6 +510,7 @@ local function Settle()
     end
     WrapOthers()
     QOL.ChatStyle.Paint()
+    QOL.ChatLook.TakeShared()
     QOL.ChatLook.Apply()
     QOL.ChatWords.Settle()
     QOL.NoteChatGuilds()
@@ -536,6 +537,7 @@ function QOL.RefreshOwnChat()
     QOL.ChatWords.Settle()
     QOL.NoteChatGuilds()
     QOL.RefreshChatInMenus()
+    QOL.RefreshChatSame()
     QOL.RefillChatWindows()
 end
 
