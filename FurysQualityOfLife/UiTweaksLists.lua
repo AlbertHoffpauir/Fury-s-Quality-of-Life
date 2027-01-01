@@ -43,6 +43,9 @@ local ICON_MAX, ICON_MARGIN, ICON_X = 40, 8, 70
 local STATUS_SIZE = 32
 local GAME_FONT, SLIM_FONT = "ZoFontGameShadow", "$(BOLD_FONT)|$(KB_15)|soft-shadow-thin"
 local SLIM_FONT_UNDER = 48
+-- The stack count lies on the icon, so on a small icon it is smaller than the name beside it.
+local GAME_COUNT_FONT, SLIM_COUNT_FONT = "ZoFontGameOutline", "$(BOLD_FONT)|$(KB_13)|soft-shadow-thick"
+local NUMBER_LABELS = { "SellPriceText", "ItemCondition" }
 
 local START_WAIT_MS = 100
 local rowHeight = GAME_ROW
@@ -196,8 +199,21 @@ local function WatchScreenSize(on)
     end
 end
 
--- One row: the icon, the status icon and the name follow the row's height.
+-- The price with its coin, the condition and the stack count get the name's size.
+local function FitNumbers(row)
+    local slim = rowHeight < SLIM_FONT_UNDER
+    for _, name in ipairs(NUMBER_LABELS) do
+        local label = row:GetNamedChild(name)
+        if label then label:SetFont(slim and SLIM_FONT or GAME_FONT) end
+    end
+    local count = row:GetNamedChild("ButtonStackCount")
+    if count then count:SetFont(slim and SLIM_COUNT_FONT or GAME_COUNT_FONT) end
+end
+
+-- One row: the icon, the status icon, the name and the numbers follow the row's height.
 local function FitRow(row)
+    -- The game gives the price its own font again each time it fills a row.
+    if row.furyRowHeight then FitNumbers(row) end
     if (row.furyRowHeight or GAME_ROW) == rowHeight then return end
     row.furyRowHeight = rowHeight
     row:SetHeight(rowHeight)
@@ -215,6 +231,7 @@ local function FitRow(row)
     end
     local name = row:GetNamedChild("Name")
     if name then name:SetFont(rowHeight < SLIM_FONT_UNDER and SLIM_FONT or GAME_FONT) end
+    FitNumbers(row)
 end
 
 -- A list's row type is watched once: from then on each row is fitted when the game fills it.

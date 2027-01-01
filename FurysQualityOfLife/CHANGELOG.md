@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.42
+- UI tweaks, Slimmer rows: on low rows the price with its coin is as small as the item's name, and the stack count on the icon is smaller too. The same in the bank, store, quickslot and crafting lists.
+- A reload of the UI is enough.
+
 ## 2026.12.31.41
 - Destroy event writs in the key bar, and its key, now show a pop-up that lists the writs and asks first. Only the listed writs are destroyed. /fqol destroywrits and the button in the settings still do not ask.
 - UI tweaks, Taller lists: on a wide screen, where the game's top menu does not reach the windows at the sides, those windows start higher.
