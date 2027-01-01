@@ -62,8 +62,13 @@ local gameSearch, searchWatched = {}, {}
 -- The bag's other tabs are windows of their own, which the game starts one title row down.
 local TAB_WINDOWS = { "ZO_QuickSlot_Keyboard_TopLevel", "ZO_InventoryWallet", "ZO_QuestItems" }
 local TAB_WINDOW_BELOW = -30
-local SEARCH_HOMES = { ZO_PlayerInventory = true, ZO_CraftBag = true, ZO_QuickSlot_Keyboard_TopLevel = true }
-local shortTop = false
+local BAG_HOMES = { ZO_PlayerInventory = true, ZO_CraftBag = true, ZO_QuickSlot_Keyboard_TopLevel = true }
+local BANK_HOMES = { ZO_PlayerBank = true, ZO_HouseBank = true, ZO_GuildBank = true }
+-- The banks keep their full title row, so the search box beside it sits lower from the window's top.
+-- The headings go where the game's own layout has them in the bag, counted from the window's top.
+local BANK_SEARCH_Y, BANK_HEADINGS_Y = -20, 103
+local shortTop, fitBanks = false, false
+local headingsKept = {}
 
 -- Every window is placed from the game's own spot: a window another addon has moved is left alone.
 local function GamePlace(control)
@@ -334,15 +339,37 @@ end
 
 -- Another addon may put the bag's search box on the title row. With the shorter top it goes to that
 -- row's new place, on the left and level with the title, each time that addon places it again.
+local function SearchSpot(home)
+    local name = home:GetName()
+    if shortTop and BAG_HOMES[name] then return SEARCH_Y end
+    if fitBanks and BANK_HOMES[name] then return BANK_SEARCH_Y end
+end
+
+-- In a bank the NAME and VALUE headings hang under the search box's row. With the box taken out, that
+-- row has no height and the headings slide up under the filter row: this pins them to their own spot.
+local function KeepHeadings(bank, keep)
+    local headings = bank:GetNamedChild("SortBy")
+    if not headings or (headingsKept[bank] or false) == keep then return end
+    headingsKept[bank] = keep
+    headings:ClearAnchors()
+    if keep then
+        headings:SetAnchor(TOPRIGHT, bank, TOPRIGHT, 0, BANK_HEADINGS_Y)
+    else
+        headings:SetAnchor(TOPRIGHT, bank:GetNamedChild("SearchDivider"), BOTTOMRIGHT)
+    end
+end
+
 local function PlaceSearch(search)
-    local bag = search:GetParent()
-    if not shortTop or not SEARCH_HOMES[bag:GetName()] then return end
+    local home = search:GetParent()
+    local spot = SearchSpot(home)
+    if not spot then return end
+    if BANK_HOMES[home:GetName()] then KeepHeadings(home, true) end
     local _, point, to, toPoint, x, y = search:GetAnchor(0)
     local second = search:GetAnchor(1)
     if point == LEFT and not second then return end
     if point ~= LEFT then gameSearch[search] = { point = point, to = to, toPoint = toPoint, x = x, y = y } end
     search:ClearAnchors()
-    search:SetAnchor(LEFT, bag, TOPLEFT, SEARCH_X, SEARCH_Y)
+    search:SetAnchor(LEFT, home, TOPLEFT, SEARCH_X, spot)
 end
 
 local function FitSearch(search)
@@ -351,12 +378,24 @@ local function FitSearch(search)
         searchWatched[search] = true
         search:SetHandler("OnRectChanged", PlaceSearch, EVENT_NAME)
     end
+    local home = search:GetParent()
     local was = gameSearch[search]
-    if shortTop then
+    if SearchSpot(home) then
         PlaceSearch(search)
     elseif was then
         search:ClearAnchors()
         search:SetAnchor(was.point, was.to, was.toPoint, was.x, was.y)
+    end
+end
+
+-- The bank, house storage and guild bank windows, while any switch of the lists box is on.
+local function FitBanks()
+    for name in pairs(BANK_HOMES) do
+        local bank = GetControl(name)
+        if bank then
+            FitSearch(GetControl(name, "SearchFiltersTextSearch"))
+            if not fitBanks then KeepHeadings(bank, false) end
+        end
     end
 end
 
@@ -417,6 +456,11 @@ function QOL.RefreshUiLists()
     if (sv.uiShortTop == true) ~= shortTop then
         shortTop = sv.uiShortTop == true
         FitTop()
+    end
+    local wantBanks = (sv.uiTallLists or sv.uiSlimRows or sv.uiShortTop) == true
+    if wantBanks ~= fitBanks then
+        fitBanks = wantBanks
+        FitBanks()
     end
 end
 

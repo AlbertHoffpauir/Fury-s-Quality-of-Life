@@ -2,6 +2,7 @@
 
 ## 2026.12.31.44
 - UI tweaks: new switch "Compass turns red in combat". The frame of the compass is red while you are in combat. Starts off.
+- UI tweaks, bank, house storage and guild bank: when another addon takes the search box out of its row, the NAME and VALUE headings no longer slide up under the filter row, and the search box sits level with the window's title. Works while Taller lists, Slimmer rows or Shorter top is on.
 - This build has a new file: restart the game once, a reload of the UI is not enough.
 
 ## 2026.12.31.43
