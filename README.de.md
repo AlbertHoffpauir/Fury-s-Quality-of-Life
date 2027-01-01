@@ -607,7 +607,7 @@ Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord lie
 - **Beutefenster passt zur Beute:** Das Beutefenster ist so hoch wie seine Beute, und jede Zeile zeigt ihren Verkaufswert. Es öffnet sich sofort, und Fenster verschieben hat ein Kästchen dafür, damit du es hinstellen kannst, wo du willst.
 - **Keine Kameradrehung in Menüs:** Die Kamera bleibt, wo sie ist, wenn du die Tasche, die Fertigkeiten oder das Tagebuch öffnest.
 - **Menüs unterbrechen nicht, was du tust:** Ein Menü zu öffnen beendet Angeln, Sammeln oder eine Belagerungswaffe nicht mehr.
-- **Höhere Add-Ons-Liste:** Die Add-Ons-Liste im Esc-Menü beginnt nahe am oberen Bildschirmrand und zeigt mehr Addons.
+- **Höhere Add-Ons-Liste:** Die Add-Ons-Liste im Esc-Menü nutzt die ganze Höhe des Bildschirms und zeigt mehr Addons.
 - Jedes hat seinen eigenen Schalter; Ausschalten stellt Größen und Zeiten des Spiels wieder her. Wenn ein anderes Addon dieselben Fenster ändert, schalte es dort oder hier aus, damit sie sich nicht in die Quere kommen.
 
 ## Auto-Einladung

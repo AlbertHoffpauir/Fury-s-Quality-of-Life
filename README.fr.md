@@ -607,7 +607,7 @@ Ouvrez-la avec `/fcraftorder`, le bouton de son encadré de réglages ou une tou
 - **La fenêtre de butin s'adapte au butin ** La fenêtre de butin a la hauteur de son butin, et chaque ligne affiche sa valeur de vente. Elle s'ouvre tout de suite, et le déplacement des fenêtres a un cadre pour elle, pour la mettre où vous voulez.
 - **Pas de rotation de caméra dans les menus ** La caméra reste où elle est quand vous ouvrez le sac, les compétences ou le journal.
 - **Les menus n'interrompent pas ce que vous faites ** Ouvrir un menu n'arrête plus la pêche, la récolte ni une arme de siège.
-- **Liste des extensions plus haute ** La liste des extensions du menu Échap commence près du haut de l'écran et affiche plus d'extensions.
+- **Liste des extensions plus haute ** La liste des extensions du menu Échap utilise toute la hauteur de l'écran et affiche plus d'extensions.
 - Chacun a son propre réglage ; le désactiver remet les tailles et les durées du jeu. Si un autre addon modifie les mêmes fenêtres, désactivez-le là-bas ou ici pour éviter les conflits.
 
 ## Invitation auto

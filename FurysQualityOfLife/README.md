@@ -605,7 +605,7 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 - **Loot window fits the loot:** The loot window is as high as its loot, and each row shows its sell value. It opens at once, and Move my windows has a box for it, so you can put it where you want.
 - **No camera turn in menus:** The camera stays where it is when you open the bag, the skills or the journal.
 - **Menus don't stop what you are doing:** Opening a menu no longer stops fishing, gathering or a siege weapon.
-- **Taller Add-Ons list:** The Add-Ons list in the Esc menu starts near the top of the screen and shows more addons.
+- **Taller Add-Ons list:** The Add-Ons list in the Esc menu uses the whole height of the screen and shows more addons.
 - Each has its own switch, and turning it off puts the game's own sizes and timing back. If another addon changes the same windows, turn this off there or here so they don't conflict.
 
 ## Auto invite

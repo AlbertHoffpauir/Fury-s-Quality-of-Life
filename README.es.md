@@ -607,7 +607,7 @@ Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting
 - **La ventana de botín se ajusta al botín:** La ventana de botín es tan alta como su botín, y cada fila muestra su valor de venta. Se abre al instante, y al mover las ventanas tiene su propio recuadro, para ponerla donde quieras.
 - **Sin giro de cámara en los menús:** La cámara se queda donde está cuando abres la bolsa, las habilidades o el diario.
 - **Los menús no interrumpen lo que haces:** Abrir un menú ya no detiene la pesca, la recolección ni un arma de asedio.
-- **Lista de complementos más alta:** La lista de complementos del menú Esc empieza cerca de la parte superior de la pantalla y muestra más complementos.
+- **Lista de complementos más alta:** La lista de complementos del menú Esc usa toda la altura de la pantalla y muestra más complementos.
 - Cada uno tiene su propio interruptor; desactivarlo devuelve los tamaños y tiempos del juego. Si otro addon cambia las mismas ventanas, desactívalo allí o aquí para que no choquen.
 
 ## Invitación automática

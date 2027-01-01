@@ -32,6 +32,10 @@ local LOOT_BLANK = 2
 local LOOT_NAME, LOOT_NAME_SHORT, LOOT_VALUE_X = 250, 200, -25
 local lootFit, lootHooked, lootWindow = false, false, nil
 local dark, dialogsHooked = false, false
+-- crafting scenes and the game's window in each; the wait lets another addon hide it first
+local STATIONS = { provisioner = "ZO_ProvisionerTopLevel", enchanting = "ZO_EnchantingTopLevel",
+    alchemy = "ZO_AlchemyTopLevel", smithing = "ZO_SmithingTopLevel" }
+local STATION_WAIT = 100
 local BAG_ICON, BANK_ICON = "EsoUI/Art/Tooltips/icon_bag.dds", "EsoUI/Art/Tooltips/icon_bank.dds"
 local SPACE_ICON = 24
 local short, shortHooked = false, false
@@ -95,6 +99,33 @@ local function OnDialog(name)
     FramedBack(info.customControl and ZO_Eval(info.customControl) or ZO_Dialog1)
 end
 
+-- A crafting station whose game window another addon hides and replaces with a smaller one: the big
+-- dark sheet would stand alone behind it, so the panels' sheets hide while that station is open.
+local function ShowPanelBacks(show)
+    for _, name in ipairs(PANELS) do
+        local back = backs[GetControl(name)]
+        if back then back:SetHidden(not (show and dark)) end
+    end
+end
+
+local function OnStation(window, newState)
+    if newState == SCENE_SHOWN then
+        zo_callLater(function() ShowPanelBacks(not window:IsHidden()) end, STATION_WAIT)
+    elseif newState == SCENE_HIDDEN then
+        ShowPanelBacks(true)
+    end
+end
+
+local function WatchStations()
+    for sceneName, windowName in pairs(STATIONS) do
+        local scene = SCENE_MANAGER:GetScene(sceneName)
+        local window = GetControl(windowName)
+        if scene and window then
+            scene:RegisterCallback("StateChange", function(_, newState) OnStation(window, newState) end)
+        end
+    end
+end
+
 function QOL.RefreshUiDark()
     dark = QOL.SV().uiDarkBacks == true
     local level = QOL.SV().uiDarkLevel / PERCENT
@@ -111,6 +142,7 @@ function QOL.RefreshUiDark()
     end
     if dialogsHooked then return end
     dialogsHooked = true
+    WatchStations()
     SecurePostHook("ZO_Dialogs_ShowDialog", OnDialog)
 end
 

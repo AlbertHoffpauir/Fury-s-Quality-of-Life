@@ -1,6 +1,8 @@
 # Fury's Quality of Life changelog
 
 ## 2026.12.31.56
+- UI tweaks, "Taller Add-Ons list": the window now uses the whole height of the screen, with its buttons at the bottom, lies on top of the chat, and its background reaches behind the buttons.
+- UI tweaks, "Dark backs": at a crafting station where another addon shows its own smaller window, the big dark background no longer stands behind it.
 - Move my windows: the game's loot window (Take All) has a box too. Drag it where you want the window to open; right-click puts it back where the game has it.
 - UI tweaks, "Loot window fits the loot": the window opens at once, without sliding in.
 

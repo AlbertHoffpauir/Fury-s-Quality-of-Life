@@ -7,9 +7,6 @@ local QOL = FurysQualityOfLife
 
 local NAME = QOL.name .. "GameWin"
 
--- point: the game's own anchor point (against GuiRoot). x, y: the game's own spot.
--- w, h: the box drawn while moving. dy: where the game's point sits inside the box (prompts:
--- the name line ends at the point, the buttons hang under it).
 -- The loot window (Take All): the game hangs it and its title on the crosshair's prompt at every
 -- opening, so its place is put back after each one, and a moved window opens without its slide.
 local LOOT_W, LOOT_H, LOOT_DX, LOOT_DY = 405, 350, 165, -37
@@ -17,7 +14,8 @@ local LOOT_TITLE_X, LOOT_TITLE_Y = 60, 37
 
 -- where the game puts it, as the box's middle from the screen's middle
 local function LootHome()
-    local prompt = ZO_ReticleContainerInteractContext
+    local prompt = GetControl("ZO_ReticleContainerInteractContext")
+    if not prompt then return 0, 0 end
     local x = prompt:GetLeft() + LOOT_DX + LOOT_W / 2 - GuiRoot:GetWidth() / 2
     local y = prompt:GetBottom() + LOOT_DY + LOOT_H / 2 - GuiRoot:GetHeight() / 2
     return zo_round(x), zo_round(y)
@@ -31,6 +29,9 @@ local function PlaceLoot(control, x, y)
     title:SetAnchor(BOTTOMLEFT, control, TOPLEFT, LOOT_TITLE_X, LOOT_TITLE_Y)
 end
 
+-- point: the game's own anchor point (against GuiRoot). x, y: the game's own spot.
+-- w, h: the box drawn while moving. dy: where the game's point sits inside the box (prompts:
+-- the name line ends at the point, the buttons hang under it).
 local WINDOWS = {
     { key = "loot", point = CENTER, x = 0, y = 0, w = LOOT_W, h = LOOT_H, dy = 0,
       label = GetString(SI_FURYSQUALITYOFLIFE_GAME_LOOT_WINDOW), sample = GetString(SI_LOOT_TAKE_ALL),

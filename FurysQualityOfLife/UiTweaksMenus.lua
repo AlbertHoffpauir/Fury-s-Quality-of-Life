@@ -23,6 +23,8 @@ local keepActions = false
 -- The Add-Ons window's title sits this far under the window's top; the taller window puts it this far
 -- under the screen's top.
 local ADDONS_TITLE, ADDONS_TITLE_AT = 70, 50
+-- room under the buttons, and how much longer the art is than what it must cover (its lower end fades)
+local ADDONS_FOOT, ADDONS_ART = 20, 1.15
 local tallAddons, addonsHooked = false, false
 local addons
 local softEnd
@@ -174,37 +176,56 @@ function QOL.RefreshUiActions()
 end
 
 -- Where the game (or another addon) has put the Add-Ons window, read when it first shows.
-local function ReadAddons(window)
+local function LowestIn(window)
+    local low = 0
+    for i = 1, window:GetNumChildren() do
+        local child = window:GetChild(i)
+        if child:GetType() ~= CT_TEXTURE and not child:IsHidden() then low = zo_max(low, child:GetBottom()) end
+    end
+    return low
+end
+
+-- the window as the game and other addons left it, read at its first showing
+local function ReadAddons(window, list)
     local valid, point, to, toPoint, x, y = window:GetAnchor(0)
     addons = { valid = valid, point = point, to = to, toPoint = toPoint, x = x, y = y }
     addons.left, addons.top, addons.height = window:GetLeft(), window:GetTop(), window:GetHeight()
     addons.art = window:GetNamedChild("BGLeft"):GetHeight()
+    addons.tier = window:GetDrawTier()
+    addons.listTop, addons.listHeight = list:GetTop(), list:GetHeight()
+    -- the buttons hang under the list: so much room they need below it
+    addons.below = zo_max(0, LowestIn(window) - list:GetBottom())
 end
 
-local function PlaceAddons(window, lift)
+local function PlaceAddons(window, lift, grow)
     window:ClearAnchors()
-    if lift > 0 or not addons.valid then
+    if tallAddons or not addons.valid then
         window:SetAnchor(TOPLEFT, GuiRoot, TOPLEFT, addons.left, addons.top - lift)
     else
         window:SetAnchor(addons.point, addons.to, addons.toPoint, addons.x, addons.y)
     end
-    window:SetHeight(addons.height + lift)
+    window:SetHeight(addons.height + grow)
+    -- above the chat, which would lie over the list's lower end
+    window:SetDrawTier(tallAddons and DT_HIGH or addons.tier)
 end
 
--- The window keeps its bottom and grows up to the screen's top; its art stretches with it.
+-- The title goes near the screen's top and the list grows until the buttons under it reach the
+-- screen's bottom; the art stretches behind all of it.
 local function FitAddons(manager)
     local window = manager and manager.control
     if not window or (not addons and not tallAddons) then return end
-    if not addons then ReadAddons(window) end
+    local list = manager.list
+    if not addons then ReadAddons(window, list) end
     local lift = tallAddons and zo_max(0, addons.top + ADDONS_TITLE - ADDONS_TITLE_AT) or 0
-    PlaceAddons(window, lift)
+    local listEnd = GuiRoot:GetHeight() - ADDONS_FOOT - addons.below
+    local grow = tallAddons and zo_max(0, listEnd - (addons.listTop - lift) - addons.listHeight) or 0
+    PlaceAddons(window, lift, grow)
     local art = window:GetNamedChild("BGLeft")
-    local artHeight = addons.art * (addons.height + lift) / addons.height
+    local artHeight = tallAddons and (GuiRoot:GetHeight() - addons.top + lift) * ADDONS_ART or addons.art
     art:SetHeight(artHeight)
     art:GetNamedChild("BGRight"):SetHeight(artHeight)
-    local list = manager.list
     -- With one anchor the list has the game's fixed height; with two, another addon ties it to the window.
-    if not list:GetAnchor(1) then ZO_ScrollList_SetHeight(list, ZO_ADDON_LIST_HEIGHT + lift) end
+    if not list:GetAnchor(1) then ZO_ScrollList_SetHeight(list, addons.listHeight + grow) end
     ZO_ScrollList_Commit(list)
 end
 
