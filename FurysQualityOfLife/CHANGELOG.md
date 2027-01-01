@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.43
+- UI tweaks, Taller lists: the bag's kind of window did not start higher beside the top menu on a wide screen. The check now measures that window against the menu's buttons.
+- UI tweaks, Shorter top in the bag: the quickslot, currency and quest item tabs move up like the bag, and the quickslot search box sits level with the title.
+- A reload of the UI is enough.
+
 ## 2026.12.31.42
 - UI tweaks, Slimmer rows: on low rows the price with its coin is as small as the item's name, and the stack count on the icon is smaller too. The same in the bank, store, quickslot and crafting lists.
 - A reload of the UI is enough.

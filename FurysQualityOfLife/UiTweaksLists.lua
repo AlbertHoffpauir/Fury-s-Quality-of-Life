@@ -11,8 +11,9 @@ local GAME_ROW = 52
 -- The game's window background, measured from the middle of the screen.
 local GAME_BG_TOP, GAME_BG_BOTTOM, GAME_BG_HEIGHT = -355, 395, 750
 local ROOM_BAR, ROOM_BESIDE, ROOM_FREE, ROOM_BELOW = 100, 40, 20, 95
--- How far the widest game window reaches in from its edge of the screen.
-local PANEL_REACH = 900
+-- Only the bag's kind of window and its title are narrow enough to go up beside the top menu.
+local BESIDE = { ZO_SharedRightPanelBackground = true, ZO_SharedRightPanelTitle = true }
+local BAR_GAP = 40
 local SIDE_PANEL_HEIGHT, SIDE_PANEL_BELOW = 750, 20
 local ART, STRETCH, RIDE = 1, 2, 3
 local CORNERS = { [RIGHT] = { TOPRIGHT, BOTTOMRIGHT }, [LEFT] = { TOPLEFT, BOTTOMLEFT } }
@@ -58,6 +59,10 @@ local MENU_ROW, SMALL_MENU_ROW, MENU_X = ZO_SCENE_MENU_HEIGHT, 32, -40
 -- From the bag's top left corner; the height is measured on a picture, level with the title's words.
 local SEARCH_X, SEARCH_Y = 20, -13
 local gameSearch, searchWatched = {}, {}
+-- The bag's other tabs are windows of their own, which the game starts one title row down.
+local TAB_WINDOWS = { "ZO_QuickSlot_Keyboard_TopLevel", "ZO_InventoryWallet", "ZO_QuestItems" }
+local TAB_WINDOW_BELOW = -30
+local SEARCH_HOMES = { ZO_PlayerInventory = true, ZO_CraftBag = true, ZO_QuickSlot_Keyboard_TopLevel = true }
 local shortTop = false
 
 -- Every window is placed from the game's own spot: a window another addon has moved is left alone.
@@ -97,25 +102,27 @@ end
 -- The top menu's buttons, from the first one's left edge to the last one's right edge.
 local function BarSpan()
     local bar = MAIN_MENU_KEYBOARD.categoryBar
+    if not bar then return end
     local left, right
-    for i = 1, bar and bar:GetNumChildren() or 0 do
+    for i = 1, bar:GetNumChildren() do
         local child = bar:GetChild(i)
         if not child:IsHidden() then
             left = zo_min(left or child:GetLeft(), child:GetLeft())
             right = zo_max(right or child:GetRight(), child:GetRight())
         end
     end
-    return left, right
+    return left or bar:GetLeft(), right or bar:GetRight()
 end
 
--- The top menu is in the middle of the screen: on a wide screen the windows at the sides are clear
--- of it and start higher. Every window of one side gets the same top.
-local function TopFor(point)
+-- The top menu is in the middle of the screen: on a wide screen the bag's kind of window, at the right
+-- edge, is clear of it and starts higher. The numbers are kept in the saved file for a while, to check.
+local function TopFor(control)
     if not topBar then return ROOM_FREE end
-    local left, right = BarSpan()
-    if not left then return ROOM_BAR end
-    local clear = left > PANEL_REACH
-    if point == RIGHT then clear = right < GuiRoot:GetWidth() - PANEL_REACH end
+    if not BESIDE[control:GetName()] then return ROOM_BAR end
+    local _, right = BarSpan()
+    local panelLeft = ZO_SharedRightPanelBackground:GetLeft()
+    local clear = right ~= nil and right + BAR_GAP < panelLeft
+    QOL.SV().uiTopNote = string.format("bar right %s, panel left %d, screen %d", tostring(right), panelLeft, GuiRoot:GetWidth())
     return clear and ROOM_BESIDE or ROOM_BAR
 end
 
@@ -123,7 +130,7 @@ end
 local function Place(control, kind, grow)
     local place = GamePlace(control)
     if not place then return end
-    local top = TopFor(place.point)
+    local top = TopFor(control)
     local corners = CORNERS[place.point]
     local fromTop = top + place.y - GAME_BG_TOP
     control:ClearAnchors()
@@ -330,7 +337,7 @@ end
 -- row's new place, on the left and level with the title, each time that addon places it again.
 local function PlaceSearch(search)
     local bag = search:GetParent()
-    if not shortTop or (bag ~= ZO_PlayerInventory and bag ~= ZO_CraftBag) then return end
+    if not shortTop or not SEARCH_HOMES[bag:GetName()] then return end
     local _, point, to, toPoint, x, y = search:GetAnchor(0)
     local second = search:GetAnchor(1)
     if point == LEFT and not second then return end
@@ -354,6 +361,20 @@ local function FitSearch(search)
     end
 end
 
+-- Quickslots, currency and quest items: the window and the line under its title row go up by the lift.
+local function LiftTabWindow(window, lift)
+    local background = ZO_SharedRightPanelBackground
+    local _, _, to = window:GetAnchor(0)
+    if to ~= background then return end
+    window:ClearAnchors()
+    window:SetAnchor(TOPLEFT, background, TOPLEFT, 0, MENU_ROW - lift)
+    window:SetAnchor(BOTTOMLEFT, background, BOTTOMLEFT, 0, TAB_WINDOW_BELOW)
+    local divider = window:GetNamedChild("FilterDivider")
+    if not divider then return end
+    divider:ClearAnchors()
+    divider:SetAnchor(TOP, background, TOP, 0, DEFAULT_INVENTORY_FILTER_DIVIDER_TOP_OFFSET_Y - lift)
+end
+
 -- The bag's title row (ITEMS and its tabs) sits inside the window, above the filter icons. This makes it
 -- smaller, lifts it to just above the window and moves the rest up, through the game's own layout values.
 local function FitTop()
@@ -369,6 +390,11 @@ local function FitTop()
     menu:SetAnchor(TOPRIGHT, ZO_SharedRightPanelBackground, TOPRIGHT, MENU_X, shortTop and -row or 0)
     FitSearch(ZO_PlayerInventorySearchFiltersTextSearch)
     FitSearch(ZO_CraftBagSearchFiltersTextSearch)
+    FitSearch(ZO_QuickSlot_Keyboard_TopLevelSearchFiltersTextSearch)
+    for _, name in ipairs(TAB_WINDOWS) do
+        local window = GetControl(name)
+        if window then LiftTabWindow(window, lift) end
+    end
     -- The game lays the bag out again only when it thinks the layout is new.
     PLAYER_INVENTORY.appliedLayout = nil
 end
