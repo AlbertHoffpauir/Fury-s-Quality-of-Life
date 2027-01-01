@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.44
+- UI tweaks: new switch "Compass turns red in combat". The frame of the compass is red while you are in combat. Starts off.
+- This build has a new file: restart the game once, a reload of the UI is not enough.
+
 ## 2026.12.31.43
 - UI tweaks, Taller lists: the bag's kind of window did not start higher beside the top menu on a wide screen. The check now measures that window against the menu's buttons.
 - UI tweaks, Shorter top in the bag: the quickslot, currency and quest item tabs move up like the bag, and the quickslot search box sits level with the title.

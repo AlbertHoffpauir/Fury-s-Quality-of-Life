@@ -221,6 +221,11 @@ Destroy event writs, moved out of Automation.lua: which items count, the destroy
 with the list that the key bar entry and the key show first (QOL.AskDestroyEventWrits). The key bar
 entries themselves are in Automation.lua.
 
+## UiTweaksHud.lua
+
+UI tweaks on the screen you play on. So far: the compass frame turns red in combat (uiCompassRed,
+QOL.RefreshUiCompass), by coloring the three frame textures of ZO_CompassFrame on the combat event.
+
 ## Automation.lua
 
 Above `local QOL = FurysQualityOfLife`:

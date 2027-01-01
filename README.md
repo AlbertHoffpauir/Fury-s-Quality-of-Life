@@ -611,6 +611,7 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 - **Quick menus:** menus open and close almost at once in place of the game's fade. A slider sets the time.
 - **Lists fully open:** every heading in the quest journal's lists and in the skills window is open at once, for your companion's skills too.
 - **Smaller key bar:** The key bar at the bottom of the screen is about half as high and its text is smaller. Taller lists uses the room this frees.
+- **Compass turns red in combat:** The frame of the compass is red while you are in combat.
 - Each has its own switch, and turning it off puts the game's own sizes and timing back. If another addon changes the same windows, turn this off there or here so they don't conflict.
 
 ## Auto invite

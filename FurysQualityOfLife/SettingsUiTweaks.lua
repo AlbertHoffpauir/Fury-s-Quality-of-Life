@@ -55,3 +55,12 @@ function B.UiOpen()
         OtherAddons(),
     })
 end
+
+function B.UiCompass()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_COMPASS), On("uiCompassRed"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_UI_COMPASS_ABOUT)),
+        Tick("uiCompassRed", Text(SI_FURYSQUALITYOFLIFE_UI_COMPASS), Text(SI_FURYSQUALITYOFLIFE_UI_COMPASS_TIP),
+            QOL.RefreshUiCompass),
+        OtherAddons(),
+    })
+end

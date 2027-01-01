@@ -115,14 +115,13 @@ local function BarSpan()
 end
 
 -- The top menu is in the middle of the screen: on a wide screen the bag's kind of window, at the right
--- edge, is clear of it and starts higher. The numbers are kept in the saved file for a while, to check.
+-- edge, is clear of it and starts higher.
 local function TopFor(control)
     if not topBar then return ROOM_FREE end
     if not BESIDE[control:GetName()] then return ROOM_BAR end
     local _, right = BarSpan()
     local panelLeft = ZO_SharedRightPanelBackground:GetLeft()
     local clear = right ~= nil and right + BAR_GAP < panelLeft
-    QOL.SV().uiTopNote = string.format("bar right %s, panel left %d, screen %d", tostring(right), panelLeft, GuiRoot:GetWidth())
     return clear and ROOM_BESIDE or ROOM_BAR
 end
 
@@ -425,6 +424,8 @@ end
 -- its own rows at that same moment has done so first.
 function QOL.InitUiLists()
     local sv = QOL.SV()
+    -- A note that one build kept in the saved file.
+    sv.uiTopNote = nil
     if not (sv.uiTallLists or sv.uiSlimRows or sv.uiIconStill or sv.uiShortTop) then return end
     EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Start", EVENT_PLAYER_ACTIVATED, function()
         EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Start", EVENT_PLAYER_ACTIVATED)

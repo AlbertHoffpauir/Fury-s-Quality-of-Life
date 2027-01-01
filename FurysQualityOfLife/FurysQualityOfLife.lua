@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2026.12.31.43"
+QOL.version = "2026.12.31.44"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -403,6 +403,7 @@ local defaults = {
     uiQuickMenus = false,      -- menus open and close without the fade
     uiSmallBar = false,        -- the key bar at the bottom lower, with smaller text
     uiMenuFade = 20,           -- ...in this many milliseconds (the game's own: 200)
+    uiCompassRed = false,      -- the compass frame is red while in combat
     uiOpenQuests = false,      -- every heading of the quest and rumor lists open
     uiOpenSkills = false,      -- every heading of the skill lists open, companions too
     tomeClaim = false,         -- claim Tome challenge points at once
@@ -700,6 +701,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitUiLists()
     QOL.InitUiMenus()
     QOL.InitUiTrees()
+    QOL.InitUiHud()
     QOL.InitSettings()
 
     QOL.Theme.Slash(Slash, "/furyqol", "/fqol", "/qol")   -- /qol only when it is free

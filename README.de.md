@@ -601,6 +601,7 @@ Ein Fenster, das einen Handwerksauftrag des Bots Fury's Crafting auf Discord lie
 - **Schnelle Menüs:** Menüs öffnen und schließen sich fast sofort statt mit dem Einblenden des Spiels. Ein Regler stellt die Zeit ein.
 - **Listen ganz offen:** alle Überschriften in den Listen des Questtagebuchs und im Fertigkeitenfenster sind gleichzeitig offen, auch bei den Fertigkeiten deines Gefährten.
 - **Kleinere Tastenleiste:** Die Tastenleiste am unteren Bildschirmrand ist etwa halb so hoch und ihre Schrift kleiner. Höhere Listen nutzt den Platz, der dadurch frei wird.
+- **Kompass im Kampf rot:** Der Rahmen des Kompasses ist rot, solange du im Kampf bist.
 - Jedes hat seinen eigenen Schalter; Ausschalten stellt Größen und Zeiten des Spiels wieder her. Wenn ein anderes Addon dieselben Fenster ändert, schalte es dort oder hier aus, damit sie sich nicht in die Quere kommen.
 
 ## Auto-Einladung
