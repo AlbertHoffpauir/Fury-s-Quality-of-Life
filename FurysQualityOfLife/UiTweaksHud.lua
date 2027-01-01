@@ -1,6 +1,6 @@
--- Fury's Quality of Life - small look tweaks. The compass at the top gets a red frame while you are in
--- combat. Tooltips, pop-up boxes and the frame rate meter get a near-black back, so that what lies under
--- them does not show through. With a switch off, each has the game's own look.
+-- Fury's Quality of Life - small look tweaks. The compass at the top gets a red frame and a soft
+-- red glow while you are in combat. Tooltips, pop-up boxes and the frame rate meter get a near-black
+-- back, so that what lies under them does not show through. With a switch off, each has the game's own look.
 
 local QOL = FurysQualityOfLife
 
@@ -8,6 +8,8 @@ local EVENT_NAME = QOL.name .. "UiHud"
 local FRAME_PARTS = { "Left", "Center", "Right" }
 local RED = { 1, 0.25, 0.2 }
 local PLAIN = { 1, 1, 1 }
+local GLOW_OUT, GLOW_ALPHA = 14, 0.6
+local Glow
 local watching = false
 local TOOLTIPS = { "ItemTooltip", "PopupTooltip", "InformationTooltip", "GameTooltip", "AbilityTooltip", "SkillTooltip",
     "ComparativeTooltip1", "ComparativeTooltip2" }
@@ -23,6 +25,10 @@ local function ColorCompass(inCombat)
         local art = ZO_CompassFrame:GetNamedChild(part)
         if art then art:SetColor(color[1], color[2], color[3]) end
     end
+    -- the soft glow around it is made with the first fight, not at login
+    if not (inCombat or Glow) then return end
+    Glow = Glow or QOL.Theme.Halo(QOL.name .. "Compass", ZO_CompassFrame, GLOW_OUT)
+    Glow(inCombat and ZO_ColorDef:New(RED[1], RED[2], RED[3], GLOW_ALPHA) or nil)
 end
 
 local function OnCombatState(_, inCombat)

@@ -224,7 +224,7 @@ entries themselves are in Automation.lua.
 ## UiTweaksHud.lua
 
 UI tweaks on the screen you play on. So far: the compass frame turns red in combat (uiCompassRed,
-QOL.RefreshUiCompass), by coloring the three frame textures of ZO_CompassFrame on the combat event. Dark backs (uiDarkBacks,
+QOL.RefreshUiCompass), by coloring the three frame textures of ZO_CompassFrame on the combat event. A soft red glow around it comes from LibFury's Theme.Halo (made with the first fight). Dark backs (uiDarkBacks,
 QOL.RefreshUiDark): one black texture per tooltip, pop-up box and the performance meter, in the lowest
 draw layer, hidden again when the switch goes off. A pop-up gets its back when ZO_Dialogs_ShowDialog runs.
 

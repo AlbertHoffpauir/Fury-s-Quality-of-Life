@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.46
+- UI tweaks, Compass turns red in combat: the compass also gets a soft red glow around it during a fight, the same glow as the outline of the role boxes. Needs LibFury 2026.12.31.07 or newer. A reload of the UI is enough.
+
 ## 2026.12.31.45
 - UI tweaks: new switch "Dark backs". Tooltips, pop-up boxes and the frame rate and latency meter get a near-black back, so that what lies under them does not show through. Starts off.
 - A reload of the UI is enough.
