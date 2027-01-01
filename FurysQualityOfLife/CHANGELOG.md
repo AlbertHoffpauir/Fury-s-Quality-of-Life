@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.51
+- UI tweaks, Dark backs: the dark back of the bag, bank and store windows also covers the line with the free space and the gold below the list. A reload of the UI is enough.
+
 ## 2026.12.31.50
 - UI tweaks: new switch "No camera turn in menus". The camera stays where it is when you open the bag, the skills or the journal; it still turns while you preview an item on your character. Off at first. A reload of the UI is enough.
 

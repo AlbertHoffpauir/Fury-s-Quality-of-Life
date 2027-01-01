@@ -21,6 +21,8 @@ local PERCENT = 100
 local PANELS = { "ZO_SharedRightPanelBackground", "ZO_SharedRightBackground", "ZO_SharedStatsBackground",
     "ZO_SharedWideRightBackground", "ZO_SharedThinRightBackground" }
 local PANEL_INSET = 0
+-- The line with the free space and the gold sits below these two backgrounds: their sheet reaches under it.
+local FOOTED = { ZO_SharedRightPanelBackground = 40, ZO_SharedRightBackground = 40 }
 local backs = {}
 local dark, dialogsHooked = false, false
 local BAG_ICON, BANK_ICON = "EsoUI/Art/Tooltips/icon_bag.dds", "EsoUI/Art/Tooltips/icon_bank.dds"
@@ -57,7 +59,7 @@ function QOL.RefreshUiCompass()
 end
 
 -- A black sheet in the lowest layer: it lies under the frame's own see-through art, or right on it.
-local function Back(host, frame, inset)
+local function Back(host, frame, inset, foot)
     local back = backs[host]
     if not back then
         back = WINDOW_MANAGER:CreateControl(host:GetName() .. "FuryBack", host, CT_TEXTURE)
@@ -67,7 +69,7 @@ local function Back(host, frame, inset)
         back:SetExcludeFromResizeToFitExtents(true)
         back:SetDrawLayer(DL_BACKGROUND)
         back:SetAnchor(TOPLEFT, frame, TOPLEFT, inset, inset)
-        back:SetAnchor(BOTTOMRIGHT, frame, BOTTOMRIGHT, -inset, -inset)
+        back:SetAnchor(BOTTOMRIGHT, frame, BOTTOMRIGHT, -inset, (foot or 0) - inset)
         backs[host] = back
     end
     back:SetColor(0, 0, 0, QOL.SV().uiDarkLevel / PERCENT)
@@ -98,7 +100,7 @@ function QOL.RefreshUiDark()
     Back(ZO_PerformanceMeters, ZO_PerformanceMeters, METER_INSET)
     for _, name in ipairs(PANELS) do
         local panel = GetControl(name)
-        if panel then Back(panel, panel, PANEL_INSET) end
+        if panel then Back(panel, panel, PANEL_INSET, FOOTED[name]) end
     end
     if dialogsHooked then return end
     dialogsHooked = true
