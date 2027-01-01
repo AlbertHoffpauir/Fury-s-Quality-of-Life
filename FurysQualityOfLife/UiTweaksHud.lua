@@ -30,7 +30,7 @@ local LOOT_GAME_HEIGHT, LOOT_ART = 350, 512
 -- the game's row type for an empty line
 local LOOT_BLANK = 2
 local LOOT_NAME, LOOT_NAME_SHORT, LOOT_VALUE_X = 250, 200, -25
-local lootFit, lootHooked = false, false
+local lootFit, lootHooked, lootWindow = false, false, nil
 local dark, dialogsHooked = false, false
 local BAG_ICON, BANK_ICON = "EsoUI/Art/Tooltips/icon_bag.dds", "EsoUI/Art/Tooltips/icon_bank.dds"
 local SPACE_ICON = 24
@@ -167,7 +167,8 @@ local function SizeLoot(window, height)
 end
 
 local function FitLoot(window)
-    if not lootFit then return end
+    if not (lootFit and window.list) then return end
+    lootWindow = window
     local data = ZO_ScrollList_GetDataList(window.list)
     for i = #data, 1, -1 do
         if data[i].typeId == LOOT_BLANK then table.remove(data, i) end
@@ -205,7 +206,8 @@ function QOL.RefreshUiLoot()
         SecurePostHook(LOOT_WINDOW, "UpdateList", FitLoot)
         SecurePostHook(LOOT_WINDOW, "SetUpLootItem", ShowLootValue)
     end
-    if not want then SizeLoot(LOOT_WINDOW, LOOT_GAME_HEIGHT) end
+    -- the window is known once it has shown loot with the switch on; before that it has the game's size
+    if lootWindow and not want then SizeLoot(lootWindow, LOOT_GAME_HEIGHT) end
 end
 
 function QOL.InitUiHud()
