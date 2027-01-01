@@ -635,7 +635,8 @@ end
 local function PlainWithoutKey(_, button)
     local entry = button.keybindButtonDescriptor
     if not entry or not entry.furyPlainWithoutKey then return end
-    if ZO_Keybindings_GetHighestPriorityBindingStringFromAction(entry.keybind) then return end
+    local key = GetHighestPriorityActionBindingInfoFromName(entry.keybind, IsInGamepadPreferredMode())
+    if key ~= KEY_INVALID then return end
     button.keyLabel:SetText("")
 end
 
