@@ -1,4 +1,4 @@
--- Fury's Quality of Life - Werewolf: three helpers for the time in wolf form. Hold to confirm Pounce and turning back,
+-- Fury's Quality of Life - Werewolf: four helpers for the time in wolf form. Hold to confirm Pounce, hold to turn back,
 -- keep the feeding prompt away in a fight, and the Feeding Frenzy synergy first. Nothing runs in human form.
 
 local QOL = FurysQualityOfLife
@@ -7,22 +7,30 @@ local EVENT_NAME = QOL.name .. "Werewolf"
 local HIT_NORMAL, HIT_CRITICAL = EVENT_NAME .. "Hit", EVENT_NAME .. "Crit"
 
 local HOLD_MS = 500          -- this long on the key = you mean it
-local FEED_WAIT_MS = 2000    -- the feeding prompt comes back this long after your last direct hit
 local LOOK_MS = 250
 local FIRST = 4              -- a synergy priority high enough to come first
 
--- Pounce and its morphs, then the three ultimates that turn you back. The second attack of a morph has its own id.
-local HELD = { [32632] = true, [39104] = true, [39105] = true, [32455] = true, [39075] = true, [39076] = true }
+-- Skill -> its switch: Pounce and its morphs, then the three ultimates that turn you back. Carnage and Rampage, which
+-- take their place for a while, have ids of their own and are never held.
+local HELD = { [32632] = "wolfPounce", [39104] = "wolfPounce", [39105] = "wolfPounce",
+    [32455] = "wolfBack", [39075] = "wolfBack", [39076] = "wolfBack" }
 local FEEDING_ICON = "/esoui/art/icons/ability_werewolf_007.dds"
 local FRENZY = 58775
 
 -- Hold to confirm
-local holding = false        -- the switch is on and you are a werewolf
+local holding = false        -- one of the two switches is on and you are a werewolf
 local holdHooked = false
 local armed = {}             -- slot -> when its key went down
 
+-- The skill on a key needs holding now: its switch is on, and no other skill has taken its place.
+local function NeedsHold(slot)
+    local skill = GetSlotBoundId(slot)
+    local field = HELD[skill]
+    return field and QOL.SV()[field] and HELD[GetEffectiveAbilityIdForAbilityOnHotbar(skill, GetActiveHotbarCategory())]
+end
+
 local function OnKeyDown(slot)
-    if holding and HELD[GetSlotBoundId(slot)] then armed[slot] = GetGameTimeMilliseconds() end
+    if holding and NeedsHold(slot) then armed[slot] = GetGameTimeMilliseconds() end
 end
 
 local function OnKeyUp(slot) armed[slot] = nil end
@@ -55,10 +63,11 @@ end
 -- The feeding prompt
 local hiding = false         -- the switch is on and you are a werewolf
 local promptHooked = false
-local lastHit = -FEED_WAIT_MS
+local lastHit                -- nil = none yet
 
 local function InTheFight()
-    return hiding and IsUnitInCombat("player") and GetGameTimeMilliseconds() - lastHit < FEED_WAIT_MS
+    return hiding and lastHit and IsUnitInCombat("player")
+        and GetGameTimeMilliseconds() - lastHit < QOL.SV().wolfHungerWait * 1000
 end
 
 local function FeedingOffered()
@@ -122,16 +131,20 @@ end
 -- On while a switch is on and you are a werewolf
 local function OnForm()
     local sv, wolf = QOL.SV(), IsPlayerInWerewolfForm()
-    Hold(wolf and sv.wolfHold)
+    Hold(wolf and (sv.wolfPounce or sv.wolfBack))
     HidePrompt(wolf and sv.wolfHunger)
     FrenzyFirst(wolf and sv.wolfFrenzy)
 end
 
-function QOL.RefreshWerewolf()
+local function AnyOn()
     local sv = QOL.SV()
+    return sv.wolfPounce or sv.wolfBack or sv.wolfHunger or sv.wolfFrenzy
+end
+
+function QOL.RefreshWerewolf()
     EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_WEREWOLF_STATE_CHANGED)
     EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_PLAYER_ACTIVATED)
-    if sv.wolfHold or sv.wolfHunger or sv.wolfFrenzy then
+    if AnyOn() then
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_WEREWOLF_STATE_CHANGED, OnForm)
         EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_PLAYER_ACTIVATED, OnForm)
     end
@@ -140,5 +153,8 @@ end
 
 function QOL.InitWerewolf()
     local sv = QOL.SV()
-    if sv.wolfHold or sv.wolfHunger or sv.wolfFrenzy then QOL.RefreshWerewolf() end
+    -- One switch became two: on stays on for both
+    if sv.wolfHold then sv.wolfPounce, sv.wolfBack = true, true end
+    sv.wolfHold = nil
+    if AnyOn() then QOL.RefreshWerewolf() end
 end

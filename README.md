@@ -391,10 +391,11 @@ Where it shows:
 
 ## Werewolf
 
-*Three switches, all turned off at first. They only work while you are a werewolf.*  
+*Four switches, all turned off at first. They only work while you are a werewolf.*  
 
-- **Hold to confirm:** Pounce, its morphs and the ultimate that turns you back into a human go off only after you hold the key for half a second. When Pounce has changed into its second attack, a normal press works. Keyboard and mouse only.
-- **Hide Insatiable Hunger in a fight:** the feeding prompt stays away until you have landed no direct hit for 2 seconds.
+- **Hold for Pounce:** Pounce and its morphs go off only after you hold the key for half a second. While the skill is Carnage, a normal press works. Keyboard and mouse only.
+- **Hold to turn back:** the same for the ultimate that turns you back into a human. While it is Rampage, a normal press works.
+- **Hide Insatiable Hunger in a fight:** the feeding prompt stays away while you hit enemies. It comes back 2 seconds after your last direct hit, or after as many seconds as you set (1 to 10).
 - **Feeding Frenzy first:** when several synergies are on offer, this one comes first. Another synergy may have to wait for it.
 
 ## Gear check

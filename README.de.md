@@ -393,10 +393,11 @@ Wo es erscheint:
 
 ## Werwolf
 
-*Drei Schalter, anfangs alle aus. Sie wirken nur, solange du ein Werwolf bist.*  
+*Vier Schalter, anfangs alle aus. Sie wirken nur, solange du ein Werwolf bist.*  
 
-- **Halten zum Bestätigen:** Pounce, die Veränderungen davon und die Ultimative, die dich in einen Menschen zurückverwandelt, lösen erst aus, wenn du die Taste eine halbe Sekunde hältst. Ist Pounce zum zweiten Angriff geworden, reicht normales Drücken. Nur mit Tastatur und Maus.
-- **Insatiable Hunger im Kampf ausblenden:** Die Fress-Anzeige bleibt weg, bis du 2 Sekunden lang keinen direkten Treffer gelandet hast.
+- **Halten für Pounce:** Pounce und die Veränderungen davon lösen erst aus, wenn du die Taste eine halbe Sekunde hältst. Solange die Fertigkeit Carnage ist, reicht normales Drücken. Nur mit Tastatur und Maus.
+- **Halten für die Rückverwandlung:** dasselbe für die Ultimative, die dich in einen Menschen zurückverwandelt. Solange sie Rampage ist, reicht normales Drücken.
+- **Insatiable Hunger im Kampf ausblenden:** Die Fress-Anzeige bleibt weg, solange du Gegner triffst. Sie kommt 2 Sekunden nach deinem letzten direkten Treffer zurück, oder nach so vielen Sekunden, wie du einstellst (1 bis 10).
 - **Feeding Frenzy zuerst:** Werden mehrere Synergien angeboten, kommt diese zuerst. Eine andere Synergie muss dann vielleicht warten.
 
 ## Ausrüstungsprüfung

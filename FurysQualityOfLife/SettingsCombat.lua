@@ -253,18 +253,24 @@ function B.WhoPulled()
     })
 end
 
--- A text with the game's own name of a skill in it
-local function Named(id, ability) return zo_strformat(id, GetAbilityName(ability)) end
+-- A text with the game's own names of skills in it
+local function Named(id, ability, other)
+    return zo_strformat(id, GetAbilityName(ability), other and GetAbilityName(other))
+end
 
 -- Idea from Lykeion's Aware Wolf (Werewolf.lua)
 function B.Werewolf()
-    local POUNCE, FEEDING, FRENZY = 32632, 33208, 131353
-    return Box(Text(SI_FURYSQUALITYOFLIFE_WOLF), On("wolfHold", "wolfHunger", "wolfFrenzy"), {
+    local POUNCE, CARNAGE, RAMPAGE, FEEDING, FRENZY = 32632, 137156, 267416, 33208, 131353
+    return Box(Text(SI_FURYSQUALITYOFLIFE_WOLF), On("wolfPounce", "wolfBack", "wolfHunger", "wolfFrenzy"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_WOLF_ABOUT)),
-        Switch("wolfHold", Named(SI_FURYSQUALITYOFLIFE_WOLF_HOLD, POUNCE),
-            Named(SI_FURYSQUALITYOFLIFE_WOLF_HOLD_TIP, POUNCE), QOL.RefreshWerewolf),
+        Switch("wolfPounce", Named(SI_FURYSQUALITYOFLIFE_WOLF_HOLD, POUNCE),
+            Named(SI_FURYSQUALITYOFLIFE_WOLF_HOLD_TIP, POUNCE, CARNAGE), QOL.RefreshWerewolf),
+        Switch("wolfBack", Text(SI_FURYSQUALITYOFLIFE_WOLF_BACK),
+            Named(SI_FURYSQUALITYOFLIFE_WOLF_BACK_TIP, RAMPAGE), QOL.RefreshWerewolf),
         Switch("wolfHunger", Named(SI_FURYSQUALITYOFLIFE_WOLF_HUNGER, FEEDING),
             Named(SI_FURYSQUALITYOFLIFE_WOLF_HUNGER_TIP, FEEDING), QOL.RefreshWerewolf),
+        Under("wolfHunger", Saved("wolfHungerWait", { type = "slider", name = Text(SI_FURYSQUALITYOFLIFE_WOLF_WAIT),
+            tooltip = Named(SI_FURYSQUALITYOFLIFE_WOLF_WAIT_TIP, FEEDING), min = 1, max = 10, step = 1, default = 2 })),
         Switch("wolfFrenzy", Named(SI_FURYSQUALITYOFLIFE_WOLF_FRENZY, FRENZY),
             Named(SI_FURYSQUALITYOFLIFE_WOLF_FRENZY_TIP, FRENZY), QOL.RefreshWerewolf),
         OtherAddons(),

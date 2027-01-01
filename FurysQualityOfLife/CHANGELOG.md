@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.17
+- Werewolf: holding the key for Pounce and holding it to turn back into a human are two switches now, so the box has four. If the old one was on, both are on.
+- Werewolf: you set how many seconds after your last hit the feeding prompt comes back (1 to 10, 2 at first).
+- Werewolf: Carnage and Rampage are never held, also checked by what the key does at that moment.
+- Size: about 20 lines and 4 texts in each language.
+
 ## 2027.01.01.16
 - New: Werewolf, under "Do it for me". Three switches that only work while you are a werewolf: hold the key to confirm Pounce and turning back into a human, hide the feeding prompt in a fight, and Feeding Frenzy first when several synergies are on offer.
 - There is a new file: restart the game once, /reloadui is not enough.

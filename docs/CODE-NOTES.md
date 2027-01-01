@@ -645,8 +645,10 @@ Ideas from Lykeion's Aware Wolf (credited in the README and ESOUI page). Our own
   ZO_ActionBar_CanUseActionSlots when you let go. Saying yes to the hook there drops the press. The button is told it is up,
   or it would stay drawn as pressed. LibFury's rotation bar hooks the same question; either one may drop a press.
 - The game's trail names the key (ACTION_BUTTON_3). A gamepad asks once per press with no "down" before it, so it is left alone.
-- A morph of Pounce turns into a second attack close to the enemy. That attack has its own id and is not held.
-- Feeding prompt: hidden for 2 seconds after each direct hit while in combat, then the game looks at the synergy again.
+- Two switches share this: Pounce, and the ultimate that turns you back. HELD says which skill belongs to which.
+- Pounce turns into Carnage close to the enemy, the ultimate into Rampage at full Fury. Both have ids of their own and are not
+  held. The id on the key and the id it works as right now are both looked up, in case the game changes only one of them.
+- Feeding prompt: hidden for some seconds (wolfHungerWait) after each direct hit while in combat, then the game looks at the synergy again.
   It is known by its icon, because the game gives addons no id for the synergy on offer.
 - Feeding Frenzy first: the game's own priority for one synergy. Set in wolf form only, and taken back after it, so in human
   form the order is the game's.

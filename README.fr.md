@@ -393,10 +393,11 @@ Où il apparaît :
 
 ## Loup-garou
 
-*Trois options, toutes désactivées au départ. Elles n'agissent que pendant que vous êtes loup-garou.*  
+*Quatre options, toutes désactivées au départ. Elles n'agissent que pendant que vous êtes loup-garou.*  
 
-- **Maintenir pour confirmer :** Pounce, ses variantes et l'ultime qui vous rend votre forme humaine ne partent que si vous maintenez la touche une demi-seconde. Quand Pounce est devenu sa seconde attaque, un appui normal suffit. Clavier et souris seulement.
-- **Cacher Insatiable Hunger en combat :** l'invite pour dévorer reste cachée tant que vous n'avez pas passé 2 secondes sans coup direct.
+- **Maintenir pour Pounce :** Pounce et ses variantes ne partent que si vous maintenez la touche une demi-seconde. Tant que la compétence est Carnage, un appui normal suffit. Clavier et souris seulement.
+- **Maintenir pour redevenir humain :** la même chose pour l'ultime qui vous rend votre forme humaine. Tant qu'il est Rampage, un appui normal suffit.
+- **Cacher Insatiable Hunger en combat :** l'invite pour dévorer reste cachée tant que vous touchez des ennemis. Elle revient 2 secondes après votre dernier coup direct, ou après le nombre de secondes que vous réglez (1 à 10).
 - **Feeding Frenzy en premier :** quand plusieurs synergies sont proposées, celle-ci passe en premier. Une autre synergie devra peut-être attendre.
 
 ## Vérification de l'équipement
