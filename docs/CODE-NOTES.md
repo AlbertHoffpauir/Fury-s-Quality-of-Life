@@ -500,6 +500,8 @@ ChatLook.lua: size, fades and darkness of the main chat window. Size and fade: t
 CalculateConstraints, and SavedSize puts back what the game saved (container.settings). ChatTextFade gives stay and fade
 seconds, 0 and 0 = never, for the main chat and ChatWindows.lua. FadeBack asks the game's FadeOut again with our delay;
 "never" is a delay of a day. Darken paints an even black background above 0 and keeps the old look to put back.
+The main chat can only be grabbed by a tab: the space beside the tabs lets the mouse through to the world (seen by Albert).
+So the first visible tab never drags off (ChatTabs.lua CanTakeOff), the game moves the chat with it.
 Menus (chatInMenus): the screens that tuck the chat away share MINIMIZE_CHAT_FRAGMENT; its Show is answered with OnShown alone, so
 no scene is touched. Our windows follow the main chat's Minimize, which then never comes. chatScenes (saved) = the names of
 those screens, for a few builds only: read it from Albert's file, write the list here, take it out.

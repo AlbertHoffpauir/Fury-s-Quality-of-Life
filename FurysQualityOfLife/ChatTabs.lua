@@ -207,19 +207,16 @@ local function LetGo(_, button)
     zo_callLater(function() TakeOff(tab, x, y) end, 0)
 end
 
--- The main chat keeps one tab, and the game's combat log is no chat tab a window could copy.
-local function CanTakeOff(name)
-    local left = 0
-    for _, tab in ipairs(Buttons()) do
-        if not hidden[tab] then left = left + 1 end
-    end
-    return left > 1 and QOL.ChatTabIndex(name) ~= nil
+-- The first tab stays: dragging it moves the whole chat, the game's own way, and there is no other place to grab it by.
+-- The game's combat log is no chat tab a window could copy.
+local function CanTakeOff(tab, name)
+    return tab ~= FirstTab() and QOL.ChatTabIndex(name) ~= nil
 end
 
 local function Hold(tab, button)
     if button ~= MOUSE_BUTTON_INDEX_LEFT or not S.chatWindows then return end
     local name = NameOf(tab)
-    if not CanTakeOff(name) then return end
+    if not CanTakeOff(tab, name) then return end
     outline = outline or Frame("Outline")
     outline:SetHidden(true)
     held = { name = name, slot = SlotFor(name), chat = PlaceOf(ZO_ChatWindow) }
@@ -297,6 +294,8 @@ local function OnRemove()
     for slot, name in ipairs(S.chatWinTabs) do
         if Gone(slot) and IsOff(name) then S.chatWinTabs[slot] = "" end
     end
+    shifted = {}               -- the row is another one now
+    if Main().PerformLayout then Main():PerformLayout() end
     QOL.RefreshChatWindows()
 end
 

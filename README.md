@@ -503,7 +503,7 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 *Starts turned off.*  
 
 - Extra windows, each showing one of your chat tabs, that you can move and resize. Keep, for example, Guild and Tells on screen next to your main chat.
-- **Drag a tab off:** Drag a tab off your main chat and it becomes a window: it leaves the main chat and keeps its channels. You can take off every tab but one. To put it back, drag the window's tab onto the main chat until that lights up, or right-click it > Put back in the main chat. A window you pick below is a copy instead: its tab stays in the main chat too.
+- **Drag a tab off:** Drag a tab off your main chat and it becomes a window: it leaves the main chat and keeps its channels. The first tab stays: drag it to move the whole chat. To put it back, drag the window's tab onto the main chat until that lights up, or right-click it > Put back in the main chat. A window you pick below is a copy instead: its tab stays in the main chat too.
 - Pick the tab for each window. The window shows the channels you picked for that tab in the game's own chat options.
 - **First make the tabs:** a window can only copy a chat tab you already have. Right-click a tab of your chat > Create New Tab, name it, then right-click it > Options and tick the channels it shows.
 - Each window is a copy: the tab stays in your main chat too and nothing in the main chat changes, so chat addons keep working, and their look (colors, timestamps) comes along.
