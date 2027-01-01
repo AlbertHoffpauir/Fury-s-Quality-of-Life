@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.35
+- UI tweaks: new switch "Smaller key bar". The bar with the keys at the bottom of the screen is about half as high and its text is smaller. Starts off. Taller lists uses the room this frees.
+- A reload of the UI is enough.
+
 ## 2026.12.31.34
 - UI tweaks, Taller lists: now also the skills, quest journal, character (with Advanced Stats), collections, achievements, lore library, mail, friends, guild, group, Alliance War, help and guild store windows. Windows with nothing that can grow (send mail, trade and a few more) only move up with the rest.
 - UI tweaks, Taller lists: uses more of the screen. Where the game's top menu is not on screen (bank, store, crafting) the windows start near the top of the screen; with the top menu they start right under it. The bottom ends closer to the key bar.

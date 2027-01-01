@@ -600,6 +600,7 @@ Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting
 - **Los iconos mantienen su tamaño:** el icono de un objeto ya no crece mientras el ratón está sobre su fila.
 - **Menús rápidos:** los menús se abren y cierran casi al instante, sin el fundido del juego. Un deslizador fija el tiempo.
 - **Listas totalmente abiertas:** todos los encabezados de las listas del diario de misiones y de la ventana de habilidades están abiertos a la vez, también los de tu compañero.
+- **Barra de teclas más pequeña:** La barra de teclas en la parte inferior de la pantalla tiene más o menos la mitad de altura y su texto es más pequeño. Listas más altas usa el espacio que esto libera.
 - Cada uno tiene su propio interruptor; desactivarlo devuelve los tamaños y tiempos del juego. Si otro addon cambia las mismas ventanas, desactívalo allí o aquí para que no choquen.
 
 ## Invitación automática

@@ -37,6 +37,14 @@ function B.UiMenus()
     })
 end
 
+function B.UiKeyBar()
+    return Box(Text(SI_FURYSQUALITYOFLIFE_UI_KEYBAR), On("uiSmallBar"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_UI_KEYBAR_ABOUT)),
+        Tick("uiSmallBar", Text(SI_FURYSQUALITYOFLIFE_UI_KEYBAR), Text(SI_FURYSQUALITYOFLIFE_UI_KEYBAR_TIP), QOL.RefreshUiKeyBar),
+        OtherAddons(),
+    })
+end
+
 function B.UiOpen()
     return Box(Text(SI_FURYSQUALITYOFLIFE_UI_OPEN), On("uiOpenQuests", "uiOpenSkills"), {
         Note(Text(SI_FURYSQUALITYOFLIFE_UI_OPEN_ABOUT)),

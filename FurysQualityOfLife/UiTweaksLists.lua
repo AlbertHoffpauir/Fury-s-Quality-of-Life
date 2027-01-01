@@ -46,6 +46,7 @@ local rowHeight = GAME_ROW
 local watched = {}
 local tall, resizing, stillIcons = false, false, false
 local topBar, barWatched = false, false
+local roomBelow = ROOM_BELOW
 local gamePlace, gameArt = {}, {}
 local MENU_ROW, MENU_X = ZO_SCENE_MENU_HEIGHT, -40
 local shortTop = false
@@ -98,12 +99,12 @@ local function Place(control, kind, grow, top)
     else
         local half = place.height / 2
         control:SetAnchor(corners[1], GuiRoot, corners[1], place.x, fromTop - half)
-        control:SetAnchor(corners[2], GuiRoot, corners[2], place.x, place.y + half - GAME_BG_BOTTOM - ROOM_BELOW)
+        control:SetAnchor(corners[2], GuiRoot, corners[2], place.x, place.y + half - GAME_BG_BOTTOM - roomBelow)
     end
     if kind == RIDE then return end
     local height = place.height
     if grow then
-        height = height + GuiRoot:GetHeight() - top - ROOM_BELOW - GAME_BG_HEIGHT
+        height = height + GuiRoot:GetHeight() - top - roomBelow - GAME_BG_HEIGHT
     else
         control:SetHeight(height)
     end
@@ -133,7 +134,8 @@ end
 -- With the game's top menu on screen the windows start under it, without it near the screen's top.
 local function FitPanel()
     local top = topBar and ROOM_BAR or ROOM_FREE
-    local grow = tall and GuiRoot:GetHeight() - ROOM_BAR - ROOM_BELOW > GAME_BG_HEIGHT
+    roomBelow = ROOM_BELOW - QOL.KeyBarSaving()
+    local grow = tall and GuiRoot:GetHeight() - ROOM_BAR - roomBelow > GAME_BG_HEIGHT
     PlaceAll(BACKGROUNDS, ART, grow, top)
     PlaceAll(WINDOWS, STRETCH, grow, top)
     PlaceAll(FIXED, RIDE, grow, top)
@@ -265,6 +267,11 @@ local function FitTop()
     ZO_PlayerInventoryMenu:SetAnchor(TOPRIGHT, ZO_SharedRightPanelBackground, TOPRIGHT, MENU_X, -lift)
     -- The game lays the bag out again only when it thinks the layout is new.
     PLAYER_INVENTORY.appliedLayout = nil
+end
+
+-- The key bar changed its height.
+function QOL.RefitUiLists()
+    if tall then FitPanel() end
 end
 
 function QOL.RefreshUiLists()

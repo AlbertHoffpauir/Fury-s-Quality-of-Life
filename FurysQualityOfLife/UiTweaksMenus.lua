@@ -1,11 +1,19 @@
--- Fury's Quality of Life - UI tweaks: quick menus. The game fades its windows in and out over a fifth
--- of a second. Each fading part of each menu keeps its own time, so this goes through them once and
--- sets a shorter one; turning it off puts the game's own times back.
+-- Fury's Quality of Life - UI tweaks: quick menus and the smaller key bar. The game fades its windows
+-- in and out over a fifth of a second. Each fading part of each menu keeps its own time, so this goes
+-- through them once and sets a shorter one. The key bar at the bottom gets lower through the game's
+-- own style table for it. Turning a switch off puts the game's own values back.
 
 local QOL = FurysQualityOfLife
 
 local FADE = "FadeSceneAnimation"
 local timed = false
+local GAME_BAR, SMALL_BAR = 55, 30
+local GAME_BAR_ART = 128
+local GAME_NAME_FONT, GAME_KEY_FONT, GAME_PADDING = "ZoFontKeybindStripDescription", "ZoFontKeybindStripKey", 40
+local SMALL_NAME_FONT = "$(BOLD_FONT)|$(KB_18)|soft-shadow-thick"
+local SMALL_KEY_FONT = "$(MEDIUM_FONT)|$(KB_15)|soft-shadow-thin"
+local SMALL_PADDING = 26
+local smallBar, barHooked = false, false
 
 local function Retime(fragment, ms)
     if fragment.animationTemplate == FADE and fragment.duration then
@@ -37,6 +45,52 @@ function QOL.RefreshUiMenus()
     end
 end
 
+
+-- A key's button is as high as the bar, so that it takes no clicks above it.
+local function FitButton(_, button)
+    local height = smallBar and SMALL_BAR or GAME_BAR
+    button:SetDimensionConstraints(0, height, 0, height)
+end
+
+local function StyleBar(style)
+    style.nameFont = smallBar and SMALL_NAME_FONT or GAME_NAME_FONT
+    style.keyFont = smallBar and SMALL_KEY_FONT or GAME_KEY_FONT
+    style.resizeToFitPadding = smallBar and SMALL_PADDING or GAME_PADDING
+end
+
+local function FitKeyBar()
+    local height = smallBar and SMALL_BAR or GAME_BAR
+    StyleBar(KEYBIND_STRIP_STANDARD_STYLE)
+    StyleBar(KEYBIND_STRIP_CHAMPION_KEYBOARD_STYLE)
+    ZO_KeybindStripControl:SetHeight(height)
+    ZO_KeybindStripMungeBackground:SetHeight(height)
+    ZO_KeybindStripMungeBackgroundTexture:SetHeight(GAME_BAR_ART * height / GAME_BAR)
+    -- The keys on screen right now take the new look at once; the rest take it when they come.
+    for _, button in pairs(KEYBIND_STRIP.keybinds) do
+        if type(button) == "userdata" then KEYBIND_STRIP:SetUpButton(button) end
+    end
+    KEYBIND_STRIP:UpdateAnchors()
+end
+
+-- How much lower the key bar is than the game's: the taller lists use that room.
+function QOL.KeyBarSaving()
+    return smallBar and GAME_BAR - SMALL_BAR or 0
+end
+
+function QOL.RefreshUiKeyBar()
+    local want = QOL.SV().uiSmallBar == true
+    if want == smallBar or IsInGamepadPreferredMode() then return end
+    smallBar = want
+    if not barHooked then
+        barHooked = true
+        SecurePostHook(KEYBIND_STRIP, "SetUpButton", FitButton)
+    end
+    FitKeyBar()
+    QOL.RefitUiLists()
+end
+
 function QOL.InitUiMenus()
-    if QOL.SV().uiQuickMenus then QOL.RefreshUiMenus() end
+    local sv = QOL.SV()
+    if sv.uiQuickMenus then QOL.RefreshUiMenus() end
+    if sv.uiSmallBar then QOL.RefreshUiKeyBar() end
 end

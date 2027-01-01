@@ -2270,6 +2270,9 @@ SI_FURYSQUALITYOFLIFE_UI_ICON_STILL_TIP	hover tip of that switch | a few lines |
 SI_FURYSQUALITYOFLIFE_UI_MENUS	box name and its switch | ~30 chars | menus open and close without the slow fade
 SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT	note in that box and on its card | a few lines | what the box does
 SI_FURYSQUALITYOFLIFE_UI_QUICK_TIP	hover tip of the Quick menus switch | a few lines |
+SI_FURYSQUALITYOFLIFE_UI_KEYBAR	box name and its switch | ~30 chars | the bar with the keys at the bottom of the screen, made lower
+SI_FURYSQUALITYOFLIFE_UI_KEYBAR_ABOUT	note in that box and on its card | a few lines | what the box does
+SI_FURYSQUALITYOFLIFE_UI_KEYBAR_TIP	hover tip of that switch | a few lines |
 SI_FURYSQUALITYOFLIFE_UI_FADE	slider name | ~40 chars | fade time in milliseconds
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP	hover tip of that slider | one or two lines |
 SI_FURYSQUALITYOFLIFE_COPYCHAT	window title | ~30 chars | own chat: the copy window
