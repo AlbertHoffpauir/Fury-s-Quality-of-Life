@@ -6,12 +6,12 @@
 
 [CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/banner2.png[/IMG][/CENTER]
 
-[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.25.05) &#183; [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] (19) &#183; [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6). In Minion, search for each one.
+[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.31.07) &#183; [URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] (19) &#183; [URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6). In Minion, search for each one.
 [SIZE="1"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 
 [CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#guided-setup-start-here"]Start here[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#deconstruct"]Deconstruct[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#run-scorecard"]Run Scorecard[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#group-finder-window"]Group finder[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#placing-windows-move-my-windows"]Move my windows[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#settings-commands-and-keys"]Commands and keys[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/blob/main/README.md#questions"]Questions[/URL] [/CENTER]
 
-Tired of clicking forty items into the deconstruct slot one by one, or of staring at a bobber? Quality of Life is a drawer of small helpers like that: 52 features, each one a switch, and you turn on only the ones you want. Made for keyboard and mouse.
+Tired of clicking forty items into the deconstruct slot one by one, or of staring at a bobber? Quality of Life is one addon full of small helpers like that. It does chores for you, warns you in time, answers the game's pop-ups, adds bars and windows of its own, gives the chat a memory, and tidies the game's own screens. Every helper is a switch, and you turn on only the ones you want. Made for keyboard and mouse.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Why players use it[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/divider.png[/IMG]
@@ -22,6 +22,8 @@ Tired of clicking forty items into the deconstruct slot one by one, or of starin
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/icon-people.png[/IMG] [COLOR="#A08CFF"][B]Group finder window.[/B][/COLOR] See groups as they post and double-click to apply, without opening the finder. Repost your own listing with one key. Modeled on [B][URL="https://www.esoui.com/downloads/info4338-GroupFinder.html"]GroupFinder+[/URL][/B] by @Atharti, a great addon: the idea for the window and the listing tools came from there.
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/icon-grid.png[/IMG] [COLOR="#A08CFF"][B]Your own bars and frames, placed on one screen.[/B][/COLOR] Skill bars, resource bars, group frames and a stack tracker. Move my windows places them all, and the game's own pop-ups too.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/icon-people.png[/IMG] [COLOR="#A08CFF"][B]A chat with a memory.[/B][/COLOR] The time on every line, 14 days of history that is back after a login, right-click to copy, and tabs you can drag off into windows of their own.
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/icon-heart.png[/IMG] [COLOR="#A08CFF"][B]Upkeep on autopilot.[/B][/COLOR] Food, repair kits and weapon charges are handled, with a warning when you run out.
 
@@ -49,8 +51,8 @@ Type [FONT="Courier New"][B]/fcraftorder[/B][/FONT], paste the order code from D
 [*]Install the addon and the four libraries in the Needs line, then start the game.
 [*]Type [FONT="Courier New"][B]/fqol[/B][/FONT] in chat and press Enter. The first time, the [B]Start here[/B] guide opens.
 [*]Follow the guide. Each step is one thing you may want, with the real switches in it. Nothing turns on unless you click it.
-[*]On the step [B]Put them where you want[/B], click [B]Move my windows[/B] and drag what you turned on. Click [B]Done[/B] or press Esc.
-[*]Later, type [FONT="Courier New"][B]/fqol[/B][/FONT] again: the main window has every feature, with all its choices.
+[*]On the step [B]Your own screen[/B], click [B]Move my windows[/B] and drag what you turned on. Click [B]Done[/B] or press Esc.
+[*]Later, type [FONT="Courier New"][B]/fqol[/B][/FONT] again: the main window lists every helper in eight groups, sorted by what it does for you, with a search box on top. Click a row for what it does, its commands, its keys and its settings.
 [/LIST]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
@@ -84,84 +86,96 @@ Your damage and healing for everyone in your group who looks at the Run scorecar
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/start-7.jpg[/IMG]
 The guide shows the switches most people want first, not every one. Everything else is in the main window ([FONT="Courier New"][B]/fqol[/B][/FONT]).[/SPOILER]
 [B]Every feature[/B]
-[SPOILER][COLOR="#B4B0D8"][I]52 features in six groups, the same groups as the main window. The full text for each one is in the guide on GitHub.[/I][/COLOR]
-[COLOR="#A08CFF"][B]Combat[/B][/COLOR]
+[SPOILER][COLOR="#B4B0D8"][I]Eight groups, the same groups and words as the main window. The full text for each helper is in the guide on GitHub.[/I][/COLOR]
+[COLOR="#A08CFF"][B]Do it for me[/B][/COLOR] [I]Chores. A button on the game's screen, or the addon does it by itself, or both.[/I]
 [LIST]
-[*][B]Combat log:[/B] turns the game's combat log on in the places you pick, for combat log websites.
-[*][B]Quickslot picker:[/B] small boxes for your quickslot wheel; click one to make it your quickslot.
-[*][B]Resource bars:[/B] your own health, magicka and stamina frame.
-[*][B]Run Scorecard:[/B] at the end of a dungeon, trial or arena, a scorecard: time, kills, deaths, everyone's damage and healing, and every boss fight.
-[*][B]Skill bars:[/B] both skill bars on screen at once, with skill styles and toggle marks. Drag a skill to another slot on either bar, or lock them.
-[*][B]Stack tracker:[/B] a small row for each class stack you pick, and your Arcanist crux count on every skill that uses it.
-[*][B]Who pulled:[/B] one chat line naming who started the fight in dungeons, trials and arenas.
+[*][B]Armor lock:[/B] locks everything you are wearing with one click, so it can't be deconstructed or sold by mistake.
+[*][B]Auto charge weapons:[/B] charges a weapon from your soul gems when it runs low.
+[*][B]Auto invite:[/B] anyone who types your code in chat gets a group invite.
+[*][B]Auto repair:[/B] repairs worn gear with repair kits, and at merchants.
+[*][B]Chest and heavy sack callouts:[/B] fills the group chat box when you open a chest or a heavy sack. You press Enter.
+[*][B]Cloudrest bar swap:[/B] locks your bar swap during Voltaic Overload.
+[*][B]Combat log:[/B] turns the game's combat log on when you arrive in the places you picked, and off when you leave.
+[*][B]Containers:[/B] Open all opens every container in your bag.
+[*][B]Crafting order:[/B] paste an order from Discord and its pieces go into your crafting queue.
+[*][B]Deconstruct:[/B] a Select all button at the deconstruct screens, and auto deconstruct if you want it.
+[*][B]Destroy event writs:[/B] clears every event writ out of your bag in one click.
+[*][B]Dismiss pets and companions:[/B] puts them away when you arrive in a trial and brings them back when you leave.
+[*][B]Fishing:[/B] chooses the right bait, fillets your fish, and tells you when a fish bites.
+[*][B]Food:[/B] eats again before your food buff runs out.
+[*][B]Share with your group:[/B] sends your damage and healing per second to your group.
+[*][B]Link my gear:[/B] puts a link to one piece of every set you wear in the chat box.
+[*][B]Refine all:[/B] a Refine all button at the crafting stations, and auto refine if you want it.
+[*][B]Sneak auto loot:[/B] loots stolen items by itself, only while you are hidden.
+[*][B]Stickerbook bind:[/B] binds set pieces you have not collected yet.
+[*][B]Tome challenges:[/B] claims the Tome Points of finished challenges.
 [/LIST]
 
-[COLOR="#A08CFF"][B]Gear and bags[/B][/COLOR]
+[COLOR="#A08CFF"][B]Tell me[/B][/COLOR] [I]Alerts. Each one can also play a sound or write a chat line.[/I]
 [LIST]
-[*][B]Armor lock:[/B] lock or unlock everything you are wearing in one click.
-[*][B]Armory style:[/B] saves your look (costume, hat, mount, pet and more) with each armory build and puts it back when you load it. On the armory screen: the current build, a lock, a sort order and a name suggestion.
-[*][B]Containers:[/B] Open all for every container in your bag.
-[*][B]Deconstruct:[/B] Select all fills the deconstruct slot in one click and leaves locked, set and researchable items alone. Optional auto deconstruct.
-[*][B]Destroy event writs:[/B] one click in the key bar destroys every holiday charity writ in your bag, after a pop-up that lists them.
-[*][B]Gear check:[/B] a pop-up when you arrive in a group instance if your gear looks wrong.
-[*][B]Gear sets at the bank:[/B] save gear sets and carry kits, then wear, take out or store all the pieces in one click, in a small window beside your bank or chest.
-[*][B]Loot history:[/B] a small window that lists what you and your group loot, like a chat tab, with item links. Can hide the game's own loot list.
-[*][B]Refine all:[/B] one click puts every raw material into the refine slot. Optional auto refine.
-[*][B]Sneak auto loot:[/B] auto loots stolen items while you are hidden.
-[*][B]Stickerbook bind:[/B] binds the set pieces you have not collected yet, after a pop-up.
+[*][B]Gear check:[/B] tells you when something about your gear looks wrong as you arrive in a dungeon or trial.
+[*][B]Undaunted pledges:[/B] today's and tomorrow's pledges.
+[*][B]Queue alert:[/B] a sound and a big line across the screen when your queue is ready.
+[*][B]Companion rapport:[/B] a chat line each time your companion likes or dislikes what you did.
+[*][B]Reminders:[/B] an empty research slot, and a riding lesson you can take.
+[*][B]Who pulled:[/B] names who started the fight, in your own chat.
+[*]The warnings of other helpers are here too: out of soul gems, out of repair kits, no food buff, a fish on the line, a full bag, a rare fish, stacks about to run out, your last survey.
 [/LIST]
 
-[COLOR="#A08CFF"][B]Groups and dungeons[/B][/COLOR]
+[COLOR="#A08CFF"][B]Don't ask me[/B][/COLOR] [I]Questions and pop-ups of the game that you can skip.[/I]
 [LIST]
-[*][B]@names:[/B] @names instead of character names in the group window, leaderboards and Emperor list.
-[*][B]Auto invite:[/B] invite by code typed in chat or whispered to you. Turn on its switch first; then [FONT="Courier New"][B]/fautoinvite[/B][/FONT] opens its window.
-[*][B]Chest and heavy sack callouts:[/B] fills the group chat box with a callout; you press Enter.
-[*][B]Cloudrest bar swap:[/B] locks the bar swap after one swap during Voltaic Overload.
-[*][B]Dismiss pets and companions:[/B] puts them away when you arrive in a trial (and dungeons, if you tick them).
-[*][B]Dungeon finder list:[/B] the Dungeon Finder lists in A to Z order.
-[*][B]Group finder window:[/B] a small window that lists group finder groups as they post. Double-click to apply; watch a place for a sound when a group posts. Listing tools beside the game's Create panel fill in, save or repost your listings, with one key to repost. Modeled on [URL="https://www.esoui.com/downloads/info4338-GroupFinder.html"]GroupFinder+[/URL] by @Atharti: the idea for the window and the listing tools came from there.
-[*][B]Group frames:[/B] your own group frames, tanks first, with roles and health. With its own switch, every companion in your group with its owner's @name.
-[*][B]Queue alert:[/B] a sound and a banner when your queue pops. Optional auto accept.
-[*][B]Quest tracker in trials:[/B] hides the quest tracker in trials.
-[*][B]UI tweaks:[/B] taller lists in the bag, bank, store, crafting, skills, journal, character and most other windows, slimmer rows, item icons that keep their size, quick menus, no camera turn when the bag, skills or journal open, menus that don't stop fishing or gathering, a taller Add-Ons list, a loot window that fits its loot, shows sell values and can be moved, a smaller key bar, quest and skill lists fully open, a compass that turns red in combat, dark backs behind tooltips, pop-up boxes and list windows with a darkness slider, bag space and the fence's haggling bonus as short numbers.
-[*][B]Stickerbook queue:[/B] ticks the dungeons you still need: missing set pieces, monster helms, quests or today's pledges.
+[*][B]Type CONFIRM for me:[/B] fills in CONFIRM, and DESTROY, when the game makes you type it.
+[*][B]Close books:[/B] books you open in the world close at once. Motif books too, with their own switch.
+[*][B]Friend online lines:[/B] hides the chat lines about friends logging on and off.
+[*][B]Leave and large group pop-ups:[/B] leave a group, or invite a fifth player, without a question.
+[*][B]Travel to group leader:[/B] hides that prompt.
+[*][B]Delete mail without asking:[/B] for mail with nothing attached.
+[*][B]Accept the ready check:[/B] accepts a queue that pops, after a short wait. It is part of Queue alert.
+[*][B]Skip the first dialog:[/B] bankers, merchants and the like open what they offer at once.
+[*][B]Wayshrine travel without asking.[/B]
 [/LIST]
 
-[COLOR="#A08CFF"][B]Pop-ups and prompts[/B][/COLOR]
+[COLOR="#A08CFF"][B]Show me[/B][/COLOR] [I]Windows and bars. Show Fury's, and hide the game's own where it has one.[/I]
 [LIST]
-[*][B]Close books:[/B] books and notes close at once; you still learn them. Motif book pages too, with their own switch.
-[*][B]Delete mail without asking:[/B] deletes empty mail without the extra box.
-[*][B]Friend online lines:[/B] hides the friend logged on and off lines.
-[*][B]Leave and large group pop-ups:[/B] leave a group or go to a large group without the extra box.
-[*][B]Skip the first dialog:[/B] bankers, merchants and others open at once, without the greeting.
-[*][B]Tome challenges:[/B] claims finished Tamriel Tomes challenges for you.
-[*][B]Travel to group leader:[/B] hides the "Travel to group leader?" prompt.
-[*][B]Type CONFIRM for me:[/B] types CONFIRM for you when you improve a locked item. A second switch types DESTROY when you destroy a valuable one. You still press the button yourself.
-[*][B]Wayshrine travel without asking:[/B] travel at a wayshrine without the "Travel to?" box.
+[*][B]Command Center lights:[/B] what Quality of Life shows on the strip of Fury's Command Center, if you use it.
+[*][B]Group finder window:[/B] groups as they post, in a small window on your screen.
+[*][B]Group frames:[/B] our own group frames, and frames for every companion in the group.
+[*][B]Leads:[/B] every antiquity lead, and where to find it.
+[*][B]Loot history:[/B] a small window that lists what you loot.
+[*][B]Move my windows:[/B] place every window you turned on, and the game's own, on one screen.
+[*][B]Quest tracker in trials:[/B] hides the quest tracker there.
+[*][B]Quickslot picker:[/B] your quickslot wheel as small boxes you can click.
+[*][B]Resource bars:[/B] your own health, magicka and stamina bars.
+[*][B]Run Scorecard:[/B] time, deaths, damage, healing and every boss fight of a dungeon or trial run.
+[*][B]Side panel:[/B] a small upright bar of buttons: assistants, companions, difficulty, emotes, role, tools and more.
+[*][B]Skill bars:[/B] both skill bars at once, with timers.
+[*][B]Stack tracker:[/B] your class stacks, such as crux, as boxes that fill.
+[*][B]Survey maps:[/B] the zones you hold surveys and treasure maps for.
 [/LIST]
 
-[COLOR="#A08CFF"][B]Upkeep[/B][/COLOR]
+[COLOR="#A08CFF"][B]Chat[/B][/COLOR] [I]Your chat: times and history, windows of their own, and a log.[/I]
 [LIST]
-[*][B]Auto charge weapons:[/B] charges your weapons with a soul gem when they run low.
-[*][B]Auto repair:[/B] repairs your gear with a kit when it runs low.
-[*][B]Food:[/B] eats your food again before it runs out, and warns when you have none.
-[*][B]Reminders:[/B] tells you when a research slot is free and when a riding lesson is ready.
+[*][B]Chat log:[/B] keeps your chat and the events you tick for 14 days.
+[*][B]Chat times and copy:[/B] the time on every line, a history that comes back after a login, copying, and much more.
+[*][B]Chat windows:[/B] drag a tab off your chat and it becomes a window of its own.
 [/LIST]
 
-[COLOR="#A08CFF"][B]World and game[/B][/COLOR]
+[COLOR="#A08CFF"][B]Tidy the game's own screens[/B][/COLOR] [I]Small changes to lists and menus the game already has.[/I]
 [LIST]
-[*][B]Chat log:[/B] keeps what the game's own chat log leaves out for 14 days: guild and item names, system messages, and events you pick, such as loot, runs and achievements.
-[*][B]Chat times and copy:[/B] the time on each line, right-click to copy a message or a whole tab, web links you can click, words that light up, and your chat lines back after a login.
-[*][B]Chat windows:[/B] extra chat windows you can move and resize. Drag a tab off your chat to make one, drag it back to undo it.
-[*][B]Companion rapport:[/B] a chat line when your companion likes or dislikes something.
-[*][B]Fishing:[/B] bite alert, the right bait, rare fish callout, and fillet all.
-[*][B]Hidden game settings:[/B] a few game settings its menus don't show: a frame rate limit up to 240, skip the logos at start-up, the game language.
-[*][B]House editor:[/B] place furniture exactly: by numbers or small steps, one item or a whole group, or laid out as a floor, wall, stairs, circle and more. With a preview, undo and backups. It can also copy a group or a whole house to another house you own.
-[*][B]Housefly:[/B] walk on air in a house. One key puts a furnishing under your feet and keeps it there as you move; press it again and the furnishing goes back. It needs a Revolving Celestiodrome, a High Elf Carpet or Rough Planks, Wide, and a house where you may move furniture. Safe fall, its own switch, moves you to the house's safe spot before you land from a long fall.
-[*][B]House lights:[/B] one press turns every light in your house on, or all off. Also a light switch on the side panel. You pick the range your Dueling Mats go to.
-[*][B]Leads:[/B] every antiquity lead in one window. Turn on its switch first; then [FONT="Courier New"][B]/fqol leads[/B][/FONT] opens it.
-[*][B]Side panel:[/B] a small bar of buttons: assistants, companions, emotes, tools, your group role, and normal or veteran. In your house it also has a light switch, the House editor and Housefly.
-[*][B]Survey maps:[/B] a list of zones you hold survey reports or treasure maps for. Needs the game in English.
+[*][B]Armory style:[/B] a build in the game's Armory also keeps your look.
+[*][B]Dungeon finder list:[/B] A to Z order, DLC dungeons in gold, today's pledges marked.
+[*][B]Gear sets at the bank:[/B] take a whole gear set out of the bank, or put it back, in one click.
+[*][B]@names:[/B] account names in the group window, the leaderboards and the Emperor list.
+[*][B]Stickerbook queue:[/B] ticks the dungeons that still have something for you.
+[/LIST]
+
+[COLOR="#A08CFF"][B]UI tweaks[/B][/COLOR] [I]Changes to the game's own windows: more room in lists, quicker menus. Fifteen switches:[/I] taller lists in the bag, bank, store, crafting, skills, journal, character and most other windows, slimmer rows, item icons that keep their size, quick menus, no camera turn when the bag, skills or journal open, menus that don't stop fishing or gathering, a taller Add-Ons list, a loot window that fits its loot, shows sell values and can be moved, a smaller key bar, quest and skill lists fully open, a compass that turns red in combat, dark backs behind tooltips, pop-up boxes and list windows with a darkness slider, bag space and the fence's haggling bonus as short numbers.
+[COLOR="#A08CFF"][B]House and game[/B][/COLOR] [I]Things for your house, and game settings the game has no menu for.[/I]
+[LIST]
+[*][B]Hidden game settings:[/B] the frame rate limit, the start-up logos and a few more.
+[*][B]House editor:[/B] moves furniture exactly, lays a group out in a pattern, keeps backups.
+[*][B]Housefly:[/B] walk on air in your house.
+[*][B]House lights:[/B] every light in the house on or off with one press.
 [/LIST]
 [B]Placing windows:[/B] [FONT="Courier New"][B]/fqol move[/B][/FONT] shows every Quality of Life window you turned on at once, unlocked, so you can place them against each other. The game's prompts (ready checks, votes, group invites, revive), its revive bar, its death panel and its loot window show as boxes you can drag too, and so does every window the game's own Edit HUD moves. Windows of your other Fury addons unlock with them. [B]Reset places[/B] puts everything back.[/SPOILER]
 [B]For addon authors:[/B] the addon checker moved out of Quality of Life. It is an addon of its own now, [URL="https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html"]Fury's Addon Test Bench[/URL]: in Minion, search for Fury's Addon Test Bench. The first time you log in with it, it takes over your settings and recordings. The folder FurysQualityOfLifeChecker stays in this download with nothing in it that runs, only so the new addon can take over what was saved.
@@ -201,7 +215,7 @@ No. A feature does nothing until you turn it on, and updating keeps your setting
 [B]What it needs[/B]
 [SPOILER][LIST]
 [*][URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer): the settings page.
-[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.25.05 or newer): the shared library of all Fury addons: their look, pop-ups and settings pages.
+[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.31.07 or newer): the shared library of all Fury addons: their look, pop-ups and settings pages.
 [*][URL="https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html"]LibFoodDrinkBuff[/URL] by Scootworks and Baertram (version 19 or newer): so the food features know every food and drink.
 [*][URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), by votan, Sharlikran and Dack: LibFury needs it, so every Fury addon does too.
 [/LIST]
@@ -212,12 +226,13 @@ Without all four, this addon will not load. Settings are saved once for the PC a
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]
 [*][URL="https://www.esoui.com/downloads/info5106.html"][B]Fury's Account Sync[/B][/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
+[*][URL="https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html"][B]Fury's Addon Test Bench[/B][/URL] (alpha): for addon authors and the curious: which addon throws errors, which one costs time.
 [*][URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"][B]Fury's Armory Toolset[/B][/URL]: more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
 [*][URL="https://www.esoui.com/downloads/info5078.html"][B]Fury's Character Toolset[/B][/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 [*][URL="https://www.esoui.com/downloads/info5131.html"][B]Fury's Command Center[/B][/URL]: a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
-[*][URL="https://www.esoui.com/downloads/info5271-FurysDPSToolset.html"][B]Fury's DPS Toolset[/B][/URL]: your light attacks, your pauses, what dropped, and what to fix, with the two sheets explained and a DPS Qualification Card.
+[*][URL="https://www.esoui.com/downloads/info5271-FurysDPSToolset.html"][B]Fury's DPS Toolset[/B][/URL] (beta): for damage dealers: a rotation bar that shows your next skill, a replay of your rotation after each fight, and two sheets that say what to fix first.
 [*][URL="https://www.esoui.com/downloads/info5063.html"][B]Fury's Guild Toolset[/B][/URL]: an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
-[*][URL="https://www.esoui.com/downloads/info5265.html"][B]Fury's Healer Toolset[/B][/URL]: what a healer watches in a few small boxes, a death review, and a Healer Qualification Card.
+[*][URL="https://www.esoui.com/downloads/info5265.html"][B]Fury's Healer Toolset[/B][/URL] (beta): for healers: group buffs at a glance, alerts for what the group needs, and a breakdown of every fight and death.
 [*][URL="https://www.esoui.com/downloads/info5099.html"][B]Fury's Inventory Toolset[/B][/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
 [*][URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"][B]Fury's Tank Toolset[/B][/URL]: for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, a page with your mitigation against the caps, and a full breakdown of every fight you can save.
 [/LIST]

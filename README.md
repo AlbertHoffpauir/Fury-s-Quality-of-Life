@@ -6,40 +6,133 @@
 
 **Website:** guides, videos and what's new. [toolset.furyous.me](https://toolset.furyous.me/addons/qol.html)
 
-*This is the full guide. The [ESOUI page](https://www.esoui.com/downloads/info5115.html) has the short version. Download it there or in Minion.*
+*This is the full guide. The [ESOUI page](https://www.esoui.com/downloads/info5115.html) has the short version. Download it there or in Minion: search for "Fury's Quality of Life".*
 
-## Downloads
+Quality of Life is one addon full of small helpers for everyday play. It does chores for you, warns you in time, answers the game's pop-ups, adds bars and windows of its own, gives the chat a memory, and tidies the game's own screens. Every helper is a switch: you turn on the ones you want, and the others do nothing.
 
-Get it from [ESOUI](https://www.esoui.com/downloads/info5115-FurysQualityofLife.html) or Minion: search for "Fury's Quality of Life". The same files are in [`FurysQualityOfLife/`](FurysQualityOfLife/) here, and as [FurysQualityOfLife-2026.12.27.01.zip](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life/raw/main/downloads/FurysQualityOfLife-2026.12.27.01.zip).
+- **One addon in place of many.** One thing to load and to update, and one window where every helper is found.
+- **One window for everything.** Type `/fqol`. Every helper is a row, sorted by what it does for you, with a search box on top.
+- **Your choices stay.** The settings are shared by every account on this PC, and an update never changes them.
+- **A guide for the first day.** **Start here** shows the helpers most people want first, with the real switches in it.
 
+Made for the keyboard and mouse interface. It is not built or tested for gamepad mode.
 
+## Everything it does
 
-**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game on my own characters before it goes up, and I maintain it.  
+The main window (`/fqol`) sorts every helper into eight groups. This is the whole list, in the same groups and the same words. Each name is a section further down this page.
 
-**Credits**
+**Do it for me.** Chores. A button on the game's screen, or the addon does it by itself, or both.
 
-- Settings page uses **LibAddonMenu-2.0** by Seerah and sirinsidiator.
-- Works alongside **FCO ItemSaver** by Baertram and **Item Saver** by Randactyl: what they protect is left alone. Neither is needed.
-- The addons below are great, and Quality of Life owes them its ideas. I ran many of them side by side, and with settings spread over that many places, keeping them all set up and updated got out of hand. Load screens were getting long with that many addons, too. So I made Quality of Life: one addon to load, manage and update in place of several, with settings shared by every account on the PC, plus a few tweaks I wanted. Thanks to their authors. The code here is written from scratch. Some of them do much more than the piece taken here, so keep them if you use the rest.
-- The addons: [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) by KrykiZZ (Dungeon A to Z), [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) by muh (combat log), [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) by @Jarva and @Masteroshi430 (@names in groups), [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) by Rednas (chest callout), **Who Pulled** by @Duesentrieb (who pulled), [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) by Incanus, dack_janiels, nogetrandom and andy.s (both bars, crux on skills, and skill styles and toggles on the bar), [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html) by Darianopolis and barny (stack tracker), [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) by @CyberOnEso, @Dekakaruk and loosej (armory style, saved-look icons and build lock), [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) by ShinyBones (Stickerbook bind), [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) by @code65536 (hidden game settings), [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html) by @code65536 (Tome challenges), [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html) by ahmetertem and sinnereso (Refine all, auto deconstruct, a tick per screen, more kinds to leave out and best quality per kind in Select all), [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html) by Klingo and Masteroshi430 (the checks auto refine and auto deconstruct make before they start), [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html) by secretrob and Hoft (group frames and their horn icon, group companions, the look of the quickslot picker, moving the game's prompts, resource bars, side panel, accept the ready check; delete mail, leave group, large group, travel to leader, friends, wayshrine and locked item notifications, looting while sneaking, close books, open all and fillet all, and the "(daily)" tag on today's pledges), [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html) by STUDLETON, ownedbynico and JN_Slevin (auto eat, auto repair with kits and at merchants), [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html) by XanDDemoX and Baertram (auto charge weapons), [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html) by tim99, votan and Antisenil (Stickerbook queue), [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html) by andy.s and Immortalized007 (Cloudrest bar swap), [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html) by bulton-fr (survey maps), [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html) by Kyzeragon (bonus containers, gear check, quest tracker in trials, quickslot picker, companion rapport), [pChat](https://www.esoui.com/downloads/info93-pChat.html) by Puddy, Ayantir, DesertDwellers and Baertram (chat times and copy), [PerfectPixel](https://www.esoui.com/downloads/info2103-PerfectPixel.html) by KL1SK, Baertram and DakJaniels (UI tweaks: taller lists, slimmer rows, quick menus), **LeadList** by Irhak (leads), **WritWorthy** by ziggr (the event writ list in Destroy event writs), and **GroupFinder+** by @Atharti (the group finder window).
-- The food features use **LibFoodDrinkBuff** by Scootworks and Baertram (required since 1.0.40).
-- Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.
-- License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.
+- **Armor lock:** locks everything you are wearing with one click, so it can't be deconstructed or sold by mistake.
+- **Auto charge weapons:** charges a weapon from your soul gems when it runs low.
+- **Auto invite:** anyone who types your code in chat gets a group invite.
+- **Auto repair:** repairs worn gear with repair kits, and at merchants.
+- **Chest and heavy sack callouts:** fills the group chat box when you open a chest or a heavy sack. You press Enter.
+- **Cloudrest bar swap:** locks your bar swap during Voltaic Overload.
+- **Combat log:** turns the game's combat log on when you arrive in the places you picked, and off when you leave.
+- **Containers:** Open all opens every container in your bag.
+- **Crafting order:** paste an order from Discord and its pieces go into your crafting queue.
+- **Deconstruct:** a Select all button at the deconstruct screens, and auto deconstruct if you want it.
+- **Destroy event writs:** clears every event writ out of your bag in one click.
+- **Dismiss pets and companions:** puts them away when you arrive in a trial and brings them back when you leave.
+- **Fishing:** chooses the right bait, fillets your fish, and tells you when a fish bites.
+- **Food:** eats again before your food buff runs out.
+- **Share with your group:** sends your damage and healing per second to your group.
+- **Link my gear:** puts a link to one piece of every set you wear in the chat box.
+- **Refine all:** a Refine all button at the crafting stations, and auto refine if you want it.
+- **Sneak auto loot:** loots stolen items by itself, only while you are hidden.
+- **Stickerbook bind:** binds set pieces you have not collected yet.
+- **Tome challenges:** claims the Tome Points of finished challenges.
 
-*Small comforts for everyday play. Turn on only what you want.*  
-FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Toolset](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Toolset](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)  
+**Tell me.** Alerts. Each one can also play a sound or write a chat line.
 
-**Tired of clicking forty items into the deconstruct slot one by one, or of staring at a bobber?** This addon collects small comforts like that. Each one is a switch on the settings page, and you turn on only the ones you want.  
+- **Gear check:** tells you when something about your gear looks wrong as you arrive in a dungeon or trial.
+- **Undaunted pledges:** today's and tomorrow's pledges.
+- **Queue alert:** a sound and a big line across the screen when your queue is ready.
+- **Companion rapport:** a chat line each time your companion likes or dislikes what you did.
+- **Reminders:** an empty research slot, and a riding lesson you can take.
+- **Who pulled:** names who started the fight, in your own chat.
+- The warnings of other helpers are here too: out of soul gems, out of repair kits, no food buff, a fish on the line, a full bag, a rare fish, stacks about to run out, your last survey.
 
-### Your first five minutes
+**Don't ask me.** Questions and pop-ups of the game that you can skip.
 
-1. Install the addon and its four libraries (see **Requires** below), then start the game.
-2. Type `/fqol` in chat and press Enter. The first time, the **Start here** guide opens.
-3. Follow the guide, one step at a time. Each step has the real switches in it. Turn on a few things you like.
-4. In the guide, click **Move my windows** and drag anything you turned on (skill bars, group frames and so on) where you like it. Click **Done** or press Esc.
-5. Later, type `/fqol` again. The main window opens with every feature and all its choices.
+- **Type CONFIRM for me:** fills in CONFIRM, and DESTROY, when the game makes you type it.
+- **Close books:** books you open in the world close at once. Motif books too, with their own switch.
+- **Friend online lines:** hides the chat lines about friends logging on and off.
+- **Leave and large group pop-ups:** leave a group, or invite a fifth player, without a question.
+- **Travel to group leader:** hides that prompt.
+- **Delete mail without asking:** for mail with nothing attached.
+- **Accept the ready check:** accepts a queue that pops, after a short wait. It is part of Queue alert.
+- **Skip the first dialog:** bankers, merchants and the like open what they offer at once.
+- **Wayshrine travel without asking.**
 
-### Guided setup: Start here
+**Show me.** Windows and bars. Show Fury's, and hide the game's own where it has one.
+
+- **Command Center lights:** what Quality of Life shows on the strip of Fury's Command Center, if you use it.
+- **Group finder window:** groups as they post, in a small window on your screen.
+- **Group frames:** our own group frames, and frames for every companion in the group.
+- **Leads:** every antiquity lead, and where to find it.
+- **Loot history:** a small window that lists what you loot.
+- **Move my windows:** place every window you turned on, and the game's own, on one screen.
+- **Quest tracker in trials:** hides the quest tracker there.
+- **Quickslot picker:** your quickslot wheel as small boxes you can click.
+- **Resource bars:** your own health, magicka and stamina bars.
+- **Run Scorecard:** time, deaths, damage, healing and every boss fight of a dungeon or trial run.
+- **Side panel:** a small upright bar of buttons: assistants, companions, difficulty, emotes, role, tools and more.
+- **Skill bars:** both skill bars at once, with timers.
+- **Stack tracker:** your class stacks, such as crux, as boxes that fill.
+- **Survey maps:** the zones you hold surveys and treasure maps for.
+
+**Chat.** Your chat: times and history, windows of their own, and a log.
+
+- **Chat log:** keeps your chat and the events you tick for 14 days.
+- **Chat times and copy:** the time on every line, a history that comes back after a login, copying, and much more.
+- **Chat windows:** drag a tab off your chat and it becomes a window of its own.
+
+**Tidy the game's own screens.** Small changes to lists and menus the game already has.
+
+- **Armory style:** a build in the game's Armory also keeps your look.
+- **Dungeon finder list:** A to Z order, DLC dungeons in gold, today's pledges marked.
+- **Gear sets at the bank:** take a whole gear set out of the bank, or put it back, in one click.
+- **@names:** account names in the group window, the leaderboards and the Emperor list.
+- **Stickerbook queue:** ticks the dungeons that still have something for you.
+
+**UI tweaks.** Changes to the game's own windows: more room in lists, quicker menus. Fifteen switches, all in the section **UI tweaks**.
+
+**House and game.** Things for your house, and game settings the game has no menu for.
+
+- **Hidden game settings:** the frame rate limit, the start-up logos and a few more.
+- **House editor:** moves furniture exactly, lays a group out in a pattern, keeps backups.
+- **Housefly:** walk on air in your house.
+- **House lights:** every light in the house on or off with one press.
+
+## What you need
+
+- [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html), version 43 or newer.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html), 2026.12.31.07 or newer: the shared library of all Fury addons (their look, windows and settings pages).
+- [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram, version 19 or newer, so the food helpers know every food and drink.
+- [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) by votan, Sharlikran and Dack, 3.1.6 or newer. LibFury needs it.
+
+In Minion, search for each one. Without them, this addon will not load.
+
+Optional, each for one helper:
+
+- [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html): the right-click entries of Gear sets at the bank.
+- LibGroupCombatStats: Share with your group, Who pulled, and your groupmates' numbers on the Run Scorecard. In Minion, search for LibGroupCombatStats.
+- Dolgubon's Lazy Set Crafter: Crafting order.
+- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): the Command Center lights.
+
+## First steps
+
+1. Install the addon and the four libraries under **What you need**, then start the game.
+2. Type `/fqol` in chat and press Enter. The first time, the **Start here** guide opens. Follow it one step at a time and turn on a few things you like.
+3. In the guide's step **Your own screen**, click **Move my windows** and drag what you turned on (skill bars, group frames and so on) where you like it. Click **Done** or press Esc.
+4. Later, type `/fqol` again. Now the main window opens: the eight groups on the left, each helper one row marked On or Off. Click a row and the right side says what it does, with its commands, its keys and its settings under it.
+5. Looking for something? Type any word in the search box. **Overview**, the first row, lists every command and key in one place.
+
+A good first helper: pick **Deconstruct**, turn on **Select all and Select none buttons**, open a crafting station's Deconstruct tab and click **Select all**.
+
+## Guided setup: Start here
 
 Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 8 steps and takes about 2 minutes.
 
@@ -63,34 +156,97 @@ The 8 steps:
 
 The guide shows the switches most people want first, not every one. Everything else is in the main window (`/fqol`).
 
-### Headline comfort: Select all when you deconstruct
-A **Select all** button next to the big item slot puts every item of the list you are looking at into the slot with one click. It leaves your locked, set and researchable items alone, and it only selects: you still press Deconstruct yourself.  
+## Armor lock
 
-- **Everything starts turned off.**  The addon does nothing until you turn a feature on.
-- **It only selects.**  Nothing is deconstructed until you press the game's own Deconstruct key, and the game still asks you to confirm.
-- **Careful to begin with.**  Set items, gear you can still research, crafted gear and glyphs, Armory gear and anything better than Superior (blue) are left out until you allow them.
-- **Locks are respected.**  Items you locked in the game are never selected. Neither are items FCO ItemSaver or Item Saver protect, if you use one of them.
+- **Lock what I'm wearing** puts the game's own lock on every piece of gear the character has on, both weapon bars included. A locked item can't be deconstructed, sold, traded or destroyed, and Select all never picks it up.
+- **Unlock what I'm wearing** takes the locks off again.
+- Both are buttons in the settings, `/fqol lock` and `/fqol unlock`, and keys you can bind.
+- Turn on **Buttons on the inventory screen** and both also sit side by side under your worn gear and stats, on the left of the inventory screen. Starts turned off.
+- It locks what is worn at that moment. After you change gear, click it again.
 
-### Placing windows: Move my windows
+## Auto charge weapons
 
-At the top of the settings (or `/fqol move`): every Quality of Life window you have turned on shows at once, unlocked, so you can place them against each other. The group frames show 12 sample players and the companions 3 samples, like a full trial. The game's prompts (ready checks, votes, group invites, revive), its revive bar, its death panel and its loot window, which pop up at the bottom in trials, show as boxes you can drag too. Windows of your other Fury addons (Tank Toolset, Command Center's strip) unlock with them. So do all the game's own windows its Edit HUD (Esc menu) moves: compass, quest tracker, buffs, synergy, alerts, announcements and more. A drop saves through the game's own Edit HUD, so both always agree; right-click a game box to put it back. **Game windows** on the banner shows or hides the game's boxes. Done or Esc locks them and opens the settings again. **Reset places** puts them back where they first were.  
+*Starts turned off.*  
 
-**Keyboard and mouse:** made for the keyboard and mouse interface. It is not built or tested for gamepad mode.  
+- When an enchanted weapon you have on, front bar or back bar, drops to 20% charge (you pick 1 to 99), it is charged with a filled soul gem from your bag: of the ordinary filled soul gems, the smallest one that fills it. A chat line says what was charged and how many soul gems are left.
+- **Crown soul gems first** (its own switch): Crown soul gems (from the Crown Store, crown crates and rewards) go before the ordinary ones. Off, they are used only when the ordinary ones are gone.
+- It waits while you are in combat or dead, and charges as soon as the fight is over. "Where to charge": instances only (to begin with) or everywhere.
+- `/fqol chargedebug` lists your weapons' charge and your soul gems, and says why it did or didn't charge.
+- **Out of soul gems warning** (its own switch): when a weapon needs a charge and you have no filled soul gems, or you arrive in an instance with enchanted weapons and none, **Out of soul gems!** flashes for a second with a sound, and a chat line says so.
+- If another addon of yours charges weapons, turn that off so they don't conflict.
 
-**Requires:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.  
-**Also requires:** [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages; and [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html) by Scootworks and Baertram (version 19 or newer), so the food features know every food and drink. In Minion, search for LibFury and LibFoodDrinkBuff. Without them, this addon will not load.  
-**Also requires:** [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), a library by votan, Sharlikran and Dack. LibFury needs it, so every Fury addon does too. In Minion, search for LibAsync. Without it, this addon will not load.  
+## Auto invite
 
-## First steps
+Turn on its switch first (main window > Auto invite). Until then, `/fautoinvite` only says the feature is turned off.  
 
-1. Type `/fqol` in chat. The first time on a new install, a short **Start here** guide opens: one step for each thing you may want, with the real switches in it. After that the main window opens: the features on the left in six groups (Combat, Gear and bags, Groups and dungeons, Pop-ups and prompts, Upkeep, World and game), each marked On or Off, with an Overview first. Pick one and what it does comes first on the right, with its settings right under it.
-2. Too many features to scroll? **Jump to**, under the search box, moves the list to a group. **Back to top**, on each group heading, moves it back up.
-3. Pick **Deconstruct** on the left and turn on **Select all and Select none buttons**.
-4. Open a crafting station's Deconstruct tab and click **Select all**.
+Invite by code, in a small window. Anyone who types your code in a chat you listen in (your guilds, and public chat if you tick it), or whispers it to you, gets a group invite while you lead the group or are solo. Fill to says how far it goes: Dynamic group keeps the group full, or IA, Group or Trial fill to 2, 4 or 12 and turn it off. Kick offline members opens the spot of anyone offline too long. It starts turned off at every login and turns off when you leave the group. If you also use Fury's Guild Toolset, its Auto invite tab is the same thing: one setting for both. `/fautoinvite` or a key opens it.  
+
+## Auto repair
+
+*Starts turned off.*  
+
+- When a piece of gear you have on drops to 25% durability (you pick 1 to 99), it is repaired with a repair kit from your bag: of the ordinary kits, the cheapest one that brings it back to 100%. A chat line says what was repaired and how many kits are left.
+- A Crown Repair Kit (from the Crown Store) repairs everything you have on at once. "Crown Repair Kits first" uses them before the ordinary kits; otherwise they are used only when the ordinary kits are gone. Group repair kits are never used.
+- It waits while you are in combat or dead. "Where to repair": instances only or everywhere.
+- **Gear in your bag too** (its own switch): damaged gear in your backpack, such as gear you took off, is repaired with ordinary kits as well. A Crown Repair Kit only repairs what you have on.
+- **Repair at merchants** (its own switch, works on its own): when you talk to a merchant who repairs, everything you have on and in your bag is repaired for gold, and a chat line says what it cost.
+- **Out of kits warning** (its own switch): when gear needs a repair and you have no kits, or you arrive in an instance with none, **Out of repair kits!** flashes for a second with a sound, and a chat line says so.
+- If another addon of yours repairs with kits, turn that off so they don't conflict.
+
+## Chest and heavy sack callouts
+
+*Two switches. Both start turned off.*  
+Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send it, or Escape to drop it. Only while you are in a group, never while you are already typing, and never in the middle of a fight.  
+
+- **Chests:** when you finish picking a chest's lock in a group dungeon or trial, the box opens with "Chest found (Advanced)". It waits for the lockpicking screen to close. Its own switch adds chests in delves and out in the world.
+- **Heavy sacks:** when you loot a Heavy Sack, the box opens with "Heavy sack here", once for each sack. Needs the game in English.
+- Change both texts in the settings. In the chest text, %s is the lock: Simple, Intermediate, Advanced or Master.
+
+## Cloudrest bar swap
+
+*One switch. Starts turned off.*  
+
+- In Cloudrest, Voltaic Overload hurts you each time you swap bars while it lasts. When it lands, swap once to your less important bar. After that one swap, the bar swap is locked until Voltaic Overload ends, so a second swap by habit can't happen.
+- It only listens inside Cloudrest. Everywhere else it does nothing.
+
+## Combat log
+
+*One switch per place. All start turned off.*  
+The game's own combat log (`/encounterlog`) writes every hit, heal and buff of a fight to Documents\Elder Scrolls Online\live\Logs\Encounter.log, for combat log websites. Pick the places: group dungeons, trials, arenas, the Endless Archive, houses, battlegrounds, Cyrodiil, Imperial City. The log turns on when you arrive and off again when you leave.  
+
+- Only a log this addon started is turned off. A log you started yourself is left alone.
+- **Normal or veteran:** group dungeons, trials and arenas each have their own choice: both, veteran only, or normal only.
+- **When you arrive:** Automatically, or Ask each time (a small pop-up asks "Start the combat log here?").
+- **LOG marker:** a small movable marker on screen while the log records.
+- `/fqol log` and a key turn it on or off by hand. The game's own "Appear anonymous" setting is there too.
+- The file grows fast, hundreds of MB over an evening of trials. Delete old logs now and then.
+
+## Containers
+
+*Starts turned off.*  
+
+- An entry in the key bar at the bottom of the inventory screen: Open all opens every container in your bag, one after another, and takes what is inside. The number on it says how many are in your bag.
+- Press again to stop. It stops by itself in combat, or when your bag has 5 free slots or fewer (you pick the number). Locked items are skipped. An item that won't open is skipped after a few seconds, and the last chat line names it. Runeboxes for collectibles you already own are left alone and not counted. One chat line at the end says what was done.
+- Also `/fqol openall` and a key you can bind. Fillet all and Auto fillet are in Fishing.
+- **Open bonus containers as they land** (its own switch): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty and Zenithar's Delightful Parcels open about a second after they land in your bag, out of combat, each with its own tick. Needs the game in English.
+- If any other addons have this turned on, turn it off there so only one of them does it.
+
+## Crafting order
+
+A window that reads a crafting order posted by the Fury's Crafting bot on Discord and puts its pieces in Dolgubon's Lazy Set Crafter's queue. Copy the whole order in Discord, paste it in the window with Ctrl+V, and each piece shows as an item link with its trait, glyph and style (or what is wrong with it). Add puts them all in Lazy Set Crafter's queue; craft them at the stations as usual. Glyphs ordered by themselves are made when you open an enchanting station. Pieces in the crafter's choice style use Lazy Set Crafter's free style choice. Needs Dolgubon's Lazy Set Crafter. Accepted orders keeps every order you took: right-click one to mail its finished pieces (they are attached for you, 6 a mail; you press Send), mark it done or remove it.  
+Open it with `/fcraftorder`, the button in its settings box, or a key you can bind.
 
 ## Deconstruct
 
 *One switch turns it on everywhere. It starts turned off. Untick any screen in the settings to hide it there.*  
+
+A **Select all** button next to the big item slot puts every item of the list you are looking at into the slot with one click.
+
+- **It only selects.** Nothing is deconstructed until you press the game's own Deconstruct key, and the game still asks you to confirm.
+- **Careful to begin with.** Set items, gear you can still research, crafted gear and glyphs, Armory gear and anything better than Superior (blue) are left out until you allow them.
+- **Locks are respected.** Items you locked in the game are never selected. Neither are items FCO ItemSaver or Item Saver protect, if you use one of them.
+
+Where it shows:
 
 - **Crafting stations:**  The Deconstruct tab of blacksmithing, clothing, woodworking and jewelry stations.
 - **Enchanting tables:**  The Extraction tab, for glyphs.
@@ -134,16 +290,22 @@ At the top of the settings (or `/fqol move`): every Quality of Life window you h
 - Crafted gear and glyphs are always left out (its own check), so items made for a writ survive. **Also deconstruct from my bank** (off) adds your bank.
 - It waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, and your bag has room. Each check can be turned off. A writ for that craft always goes first: while it still has items to make, it waits at the station until they are made. When a check stops it, a red "didn't run" chat line says which. Every visit ends with a line saying whether it ran.
 
-## Refine all
+## Destroy event writs
 
-*Two switches. Both start turned off.*  
+*Starts turned off.*  
 
-- A **Refine all** button on the Refine tab of blacksmithing, clothing, woodworking and jewelry stations. One click puts every raw material you have 10 or more of into the slot, so one press of Refine does them all.
-- It only selects: nothing is refined until you press Refine yourself. Items you locked are left out. **Select none**, right under it, empties the slot again.
-- **Auto refine** (its own switch, starts turned off): when you open one of those stations yourself, the raw materials of that craft are refined for you, a batch at a time, and a chat line says what was refined.
-- Auto refine waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, and your bag has room. Each check can be turned off. A writ for that craft always goes first: while it still has items to make, it waits at the station until they are made. When a check stops it, a red "didn't run" chat line says which. Every visit ends with a line saying whether it ran.
-- **Leave out jewelry grains** (starts turned off): Terne, Iridium, Zircon and Chromium grains stay for you to refine by hand.
-- If you have an addon that does this, turn it off so they don't conflict.
+- Turn on **Quality of Life settings > Destroy event writs**. An entry shows in the key bar at the bottom of the inventory screen, beside Open all and Fillet all, with how many event writs are in your bag. You can also set a key for it.
+- One click destroys every event writ in your bag: the charity writs from Deep Winter, the Imperial event, New Life and the Witches Festival. A pop-up lists them first and asks.
+- Locked items are left alone, and so is your bank. One chat line at the end says how many went.
+- Also **Destroy event writs now** in the settings and `/fqol destroywrits`.
+
+## Dismiss pets and companions
+
+*Starts turned off.*  
+
+- In trials (and, if you tick them, group dungeons, arenas and the Endless Archive), your vanity pet and your companion are put away when you arrive. One you summon after that stays out. Pet and companion each have their own switch.
+- In a full group the game only hides your companion, and it pops back out when someone drops (for example goes link dead), then taunts or hits the wrong thing. This really dismisses it, hidden or not, so it can't pop back out. If you arrive during a fight, it waits until the fight is over. It can only put away your own companion, not other players'.
+- When you leave for anywhere else, the pet and companion you had out when you arrived come back out (as soon as you are somewhere they are allowed, and not in combat). One you dismissed yourself stays away. Pets wait until a fight is over. A chat line says what was put away or brought back.
 
 ## Fishing
 
@@ -161,177 +323,6 @@ At the top of the settings (or `/fqol move`): every Quality of Life window you h
 - The bait is chosen once each time you look at a hole. A bait you pick by hand afterwards stays until you look away.
 - The water is read from the English name of the fishing hole, so choosing bait needs the game in English.
 
-## Queue alert
-
-*One switch. Starts turned off.*  
-When the dungeon finder, a battleground queue or another group finder queue asks if you are ready, a sound and **Your queue is ready!** across the screen tell you, so you don't miss it while you look away. You still accept it yourself, unless Accept the ready check is on. It has its own sound choice and a button to try it.  
-
-**Accept the ready check** (its own switch): when the queue pops, it is accepted for you after a short wait, 3 seconds unless you change it (0 to 10). Decline it in that time to stay out. It waits while you are in combat, and a chat line says when it accepted. Works with or without the alert. Starts turned off. If any other addons have an auto accept turned on, turn it off there so only one of them accepts.  
-
-## Armor lock
-
-- **Lock what I'm wearing** puts the game's own lock on every piece of gear the character has on, both weapon bars included. A locked item can't be deconstructed, sold, traded or destroyed, and Select all never picks it up.
-- **Unlock what I'm wearing** takes the locks off again.
-- Both are buttons in the settings, `/fqol lock` and `/fqol unlock`, and keys you can bind.
-- Turn on **Buttons on the inventory screen** and both also sit side by side under your worn gear and stats, on the left of the inventory screen. Starts turned off.
-- It locks what is worn at that moment. After you change gear, click it again.
-
-## Dungeon finder list
-
-*Two switches. Both start turned off.*  
-
-- **Dungeons in A to Z order:** the normal and veteran dungeon lists of the Dungeon Finder in A to Z order, by the game's own names, so it works in every language. Random dungeon stays at the top.
-- **DLC dungeons in gold:** dungeons that come with a DLC or chapter stand out in gold.
-- **Mark today's pledges:** "(daily)" after today's three Undaunted pledges, so you see them before you pick them up. `/fqol pledges` says today's and tomorrow's in chat. The order comes from the [Undaunted Pledges page on UESP](https://en.uesp.net/wiki/Online:Undaunted_Pledges) (CC BY-SA 2.5). English dungeon names.
-
-## Stickerbook queue
-
-*One switch. Starts turned off.*  
-
-- A drop-down beside the filter of the Dungeon Finder's dungeon list (Specific Dungeon). Pick one or more lists and the dungeons they cover get ticked. You press Join yourself.
-- The lists: missing set pieces (normal), missing monster helms (veteran), dungeon quests not done (normal or veteran), and today's pledges (normal or veteran).
-- It reads the game's own Set Collection, your finished quests, so new dungeons count without an update. Today's pledges come from the pledge calendar (Mark today's pledges). `/fqol stickerdebug` shows what it finds for each dungeon.
-
-## Cloudrest bar swap
-
-*One switch. Starts turned off.*  
-
-- In Cloudrest, Voltaic Overload hurts you each time you swap bars while it lasts. When it lands, swap once to your less important bar. After that one swap, the bar swap is locked until Voltaic Overload ends, so a second swap by habit can't happen.
-- It only listens inside Cloudrest. Everywhere else it does nothing.
-
-## Combat log
-
-*One switch per place. All start turned off.*  
-The game's own combat log (`/encounterlog`) writes every hit, heal and buff of a fight to Documents\Elder Scrolls Online\live\Logs\Encounter.log, for combat log websites. Pick the places: group dungeons, trials, arenas, the Endless Archive, houses, battlegrounds, Cyrodiil, Imperial City. The log turns on when you arrive and off again when you leave.  
-
-- Only a log this addon started is turned off. A log you started yourself is left alone.
-- **Normal or veteran:** group dungeons, trials and arenas each have their own choice: both, veteran only, or normal only.
-- **When you arrive:** Automatically, or Ask each time (a small pop-up asks "Start the combat log here?").
-- **LOG marker:** a small movable marker on screen while the log records.
-- `/fqol log` and a key turn it on or off by hand. The game's own "Appear anonymous" setting is there too.
-- The file grows fast, hundreds of MB over an evening of trials. Delete old logs now and then.
-
-## @names
-
-*Three switches. All start turned off.*  
-Shows @names instead of character names in the **group window**, the **leaderboards** and the **Emperor list**. Hover a name to see the character name.  
-
-## Chest and heavy sack callouts
-
-*Two switches. Both start turned off.*  
-Addons can't send chat by themselves, so these only fill the group chat box: press Enter to send it, or Escape to drop it. Only while you are in a group, never while you are already typing, and never in the middle of a fight.  
-
-- **Chests:** when you finish picking a chest's lock in a group dungeon or trial, the box opens with "Chest found (Advanced)". It waits for the lockpicking screen to close. Its own switch adds chests in delves and out in the world.
-- **Heavy sacks:** when you loot a Heavy Sack, the box opens with "Heavy sack here", once for each sack. Needs the game in English.
-- Change both texts in the settings. In the chest text, %s is the lock: Simple, Intermediate, Advanced or Master.
-
-## Who pulled
-
-*Starts turned off.*  
-In group dungeons, trials and arenas, when you go into combat, one line in your own chat window names who pulled, with their role and the boss if there is one. It goes by the first damage report a group member shares through LibGroupCombatStats (optional library; most trial players run an addon that uses it, and turning this on shares your own damage numbers through it too). When no report comes in time, it says it couldn't tell. Nobody else sees it. Switches: skip it when a tank pulled, only boss fights, hide "couldn't tell". It can also flash on screen, or go in the group chat box once the fight is over, for you to send. Reports come about every two seconds, so it is close, not a referee.  
-
-## Gear sets at the bank
-
-*Starts turned off.*  
-
-- Gear sets, carry kits and groups you take out of the bank and put back in one click. A small window opens next to your bank or a storage chest (its own switch): pick a row, then **Wear**, **Take out** (into your bag, nothing worn) or **Store** (back into the open bank or chest; pieces you wear are named first and come off only if you say so). The same window can open next to your inventory (its own switch).
-- **Carry kit**: any pieces, any number, in any slots, for your bag. Made for a training kit: take it out, swap pieces in on the fly when a skill line maxes, and store it again without going through the bank piece by piece.
-- **Gear set**: one piece per slot, worn together. **Group**: several gear sets worn together, or **Carry only** to take them out and store them together.
-- **New** in the side window makes a carry kit, a gear set from what you wear, or a group. Right-click a row to **Edit** (name, type, tags, key, pieces) or **Delete** it.
-- **Right-click a piece** in your bag, bank, chest or character window (its own switch, needs [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html)): **Add to** the set you used last, **Add to a gear set...** (pick one, or name a new one and tick Carry kit), or **Remove from** a set it is in.
-- **Gear keys 1 to 5** in Controls > Fury's Addons: give each a set, kit or group in its editor. A set or group is worn; a kit at the bank is taken out, or stored when it is already in your bag.
-- With [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) installed, both addons show the same list and the same window, which then also lists your variations.
-
-## Group finder window
-
-*Starts turned off.*  
-A small window on your screen that lists group finder groups as they post, so you can join without opening the group finder. Double-click a group to apply, right-click it for more.
-
-- The top row: the category (click for the list), Normal or Veteran (click to flip), your role (click to change it), and how many groups were found. The tank, healer and damage icons head the count columns; a full role is greyed.
-- Green is your own group, yellow is a group you applied to. Right-click a group to whisper the leader, watch that place (a sound and a note when a new group posts), hide it, or blacklist the leader.
-- **Listing tools**: A small strip left of the group finder's Create panel: your last listing and saved listings, Fill in, Repost, and title and description colors. Fills the game's form with the picked listing. Change what you like, then post it.
-- In the game's Controls: show or hide the window, next category, Normal or Veteran, and repost your last listing. /fgroupfinder shows or hides the window too.
-
-## Run Scorecard
-
-*Starts turned off.*  
-At the end of a dungeon, trial, arena or other instance, a scorecard for the run: completion time, fight time, kills, deaths for each person and where they died, damage and healing for each person with their share of the group, a section for every boss fight, and your own numbers (biggest hit, crits, damage taken and blocked).  
-
-- **Boss fights:** each boss gets its own section. A fight only ends in a wipe when the whole group is dead at once; a few deaths, combat dropping for a moment, or a boss vanishing for a phase stay one attempt. Each wipe is its own attempt.
-- **Groupmates' numbers:** their damage and healing show only when they run an addon that shares them through LibGroupCombatStats (optional library; most trial players have one). Your own numbers always show.
-- **Show it:** pop up when the run ends, or only when you open it. `/fqol lastrun` or its key opens the window on your last run any time. The **Run** drop-down picks an older one; **Runs to keep** sets how many are kept.
-- **Copy** shows the whole scorecard as text with tabs, already selected: press Ctrl+C and paste it where you like.
-- The window can be resized from any edge or corner, and it remembers its size and place.
-- Nothing runs outside instances.
-
-## Skill bars
-
-*Starts turned off.*  
-
-- Our own action bar in two rows: your front bar on top, your back bar under it, and a green arrow at the bar you are on.
-- Your quickslot on the left, and both ultimates on the right, front on top and back under it.
-- Every slot shows how long its effect has left. Your ultimate points can show once, to the right of the two ultimates, and each ultimate its cost: green when you have enough for it, yellow at 90%, red below. A ready ultimate gets a thicker frame.
-- With their own switches, skills show the icon of the skill style you equipped, and a toggle that is on (like a banner or an aura) gets a thick gold frame with a glow and the game's animated gold swirl. A ready ultimate can also play the game's own green ready-ultimate animation. Timer look picks how the time left shows: Current, Bright, Big or Small corner.
-- In werewolf form (or with Volendrung, Lucent Citadel's wisp form or any other bar the game swaps in) that bar shows in the top row while it is up.
-- The bar you are not on is dimmed, ultimate included. Key labels, the quickslot and points with cost each have their own switch. Size it in the settings, move it with **Move my windows**, and hide the game's own action bar if you like.
-- With the mouse cursor out, drag a skill off a slot or onto another, or right-click it to remove it. This works on both bars. **Lock skills on the bars** in the settings turns it off.
-- Your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first.
-
-## Group frames
-
-*Starts turned off.*  
-Our own group frames: one row per member, tanks first, then healers, then damage. Each row has the role icon in the role's color (so it never depends on color alone), the @name, CP (or level), max health (like 46.8k) and the percent, and the bar fills in the role's color. Up to 4 members stand in one column; in a trial (5 to 12) two columns of 6. With their own switches, a member out of support range fades, a death plays a sound, and the frames stay on screen when you are not in a group (your own row). A dead member's bar turns black, with a skull and "Dead". The group leader's row has a star, and a member who has a horn buff right now (War Horn, Sturdy Horn or Aggressive Horn) shows the horn icon, so you also see who was out of range. Hover a row for their character name, class, role, exact health and zone. Right-click a row for the game's own group member menu (whisper, travel to player, add friend, kick, promote to leader and the rest, the same as the Group window). "Hide the game's group frames" leaves only ours on screen while you are in a group. Movable.  
-
-## Group frames: Group companions
-
-*Starts turned off.*  
-Every companion in your group, yours too, each with its owner's @name beside its name, its level and its health. Solo, your own companion. A downed companion's bar turns black, with a skull and "Down". "Hide the game's companion frame" leaves only ours on screen. Movable.  
-
-## Resource bars
-
-*Starts turned off.*  
-Your own frame: class icon, name and champion points in gold on top, then health, magicka and stamina (always in that order), each with current and max on the left and the percent on the right. Under them a thin bar shows how close your next champion point is (below level 50, your next level); hover it for the numbers. "Hide the game's resource bars" leaves only ours on screen. Movable.  
-
-## Side panel
-
-*Starts turned off.*  
-A small upright bar of seven buttons on the game screen, A to Z (more in a house you can edit). Assistant: click it for a menu of the kinds you own (banker, merchant, ragpicker for deconstruction, armorer, smuggler) and pick one to summon it; which banker, merchant and so on is picked in the settings, else the first one you own. Companion: click it for a menu of the companions you own. Each shows the one you have out, and picking that one again sends it away. Difficulty: shows normal or veteran; click to switch, when the game lets you (solo or as group leader, not inside a dungeon). Emotes: click it for your favorite emotes, A to Z, and All emotes, which opens the game's Emotes window; right-click an emote there and pick Add to side panel favorites, and right-click a favorite in the menu to take it off. Fury's QoL Addon Toolset: only while that addon is on, opens or closes its window. House lights: only in a house where you can change the lights, a light switch that turns them all on or all off (see House lights). Role: shows your group finder role; click it to pick another. Tools: click it for a menu of the tools you own from Collections > Tools (like the Antiquarian's Eye), A to Z; pick one to use it. The buttons need the mouse cursor. Every button has a hover tip. Movable.  
-
-## Stack tracker: Crux number on skills (Arcanist)
-
-*Starts turned off.*  
-For Arcanists: the number of crux you have (1 to 3), bottom right on every slotted skill that uses crux, such as Fatecarver and Remedy Cascade, on the game's action bar and on Skill bars. Green at 3.  
-
-## Stack tracker
-
-*Starts turned off.*  
-
-- A small row for each class stack you turn on: Arcanist crux, Sorcerer Bound Armaments, Dragonknight Molten Whip (Seething Fury), Nightblade Grim Focus and its morphs, Necromancer Flame Skull and its morphs, and Warden Fetcher Infection.
-- Each row has a box per stack that lights up with the skill's icon, filling in from the bottom as the stack comes in, framed gold when they are all full. A row shows while its skill is slotted on either bar, or while you have stacks.
-- Its own switches add the time left as a number, a timer bar, a warning when the stacks are about to run out (red, pulsing, and a sound if you like), a pulse or a sound when they are full, and only in combat. Size it in the settings and move it with **Move my windows**.
-
-## Armory style
-
-*Starts turned off.*  
-
-- Armory style lives here, in Quality of Life. [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) had its own copy for a few days in December 2026 and no longer does: if you used it there, your settings and saved looks come back by themselves the first time both addons are on. While Fury's Armory Toolset saves a look with each of its variations, "Save my look" and its switches here are greyed out; the armory screen extras keep working.
-- The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving a build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet. Your title, group finder role and the skill styles on your slotted skills have their own switches.
-- Loading the build puts them back one at a time, waiting until the game confirms each one, and never in combat. A pet or mount you can't use where you are (a house, Cyrodiil) goes back when you next arrive where you can. A build saved where the game hides your pet still keeps that pet.
-- The title is saved by its name, so unlocking a new title can't change it. A chat line says what was saved or put back, and `/fqol styles` lists what each build keeps.
-- With its own switch, small icons at the right of the open build's header on the armory screen show what that build keeps (hover one for its name and the saved title).
-- With its own switch, a lock next to the open build's arrow keeps that build from being saved over by accident (Save is greyed out); loading still works.
-- With its own switch, "Sort:" at the top right of the armory screen lists your builds in the game's order, by name, first saved, last saved, last loaded or group role. Only the list order changes; the game keeps no dates for builds, so the times count from the first save or load with it on.
-- With its own switch, "Suggest a name" in the armory's build settings window fills in a short name from the build's role (Tank, Heal, DPS), the classes its skills come from (Arc, DK, NB, Sorc, Plar, Den, Necro) and up to three gear sets by their common nicknames, for example "Tank Arc/DK/NB Null/Spat/Slime", cut down to fit the game's name limit.
-- Its own switch shows "Current build:" with the build's icon and name at the top of the armory screen (keyboard mode): the build whose skills on both bars and gear match what you have on now, or UNK when none does.
-
-## Stickerbook bind
-
-*Starts turned off.*  
-
-- Gear that binds when equipped only goes into your Set Collection once it is bound. One click (settings button, key or `/fqol bind`) binds every such piece in your bag you haven't collected yet, after a pop-up that says how many.
-- Locked and stolen items are left alone, and so are items looted in a group that can still be traded, unless you turn on "Also bind group loot you could still trade" (starts turned off). Only the lowest quality of each piece is bound, and nothing better than Epic unless you change it.
-- Bound items can't be traded or sold to other players any more. "Bind when looted" does it as new pieces land in your bag, without asking, and looks through the bag once more after Open all. "Bind when a vendor opens" looks through the bag each time you open a merchant, so pieces already in your bag get bound too. Both start turned off.
-
 ## Food
 
 *Starts turned off.*  
@@ -344,29 +335,88 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - It knows nearly every food and drink from the first bite, through [LibFoodDrinkBuff](https://www.esoui.com/downloads/info1902-LibFoodDrinkBuff.html).
 - If another addon of yours eats food for you, turn that off so they don't conflict.
 
-## Auto repair
+## Share with your group
 
-*Starts turned off.*  
+*Starts turned off. Needs LibGroupCombatStats.*
 
-- When a piece of gear you have on drops to 25% durability (you pick 1 to 99), it is repaired with a repair kit from your bag: of the ordinary kits, the cheapest one that brings it back to 100%. A chat line says what was repaired and how many kits are left.
-- A Crown Repair Kit (from the Crown Store) repairs everything you have on at once. "Crown Repair Kits first" uses them before the ordinary kits; otherwise they are used only when the ordinary kits are gone. Group repair kits are never used.
-- It waits while you are in combat or dead. "Where to repair": instances only or everywhere.
-- **Gear in your bag too** (its own switch): damaged gear in your backpack, such as gear you took off, is repaired with ordinary kits as well. A Crown Repair Kit only repairs what you have on.
-- **Repair at merchants** (its own switch, works on its own): when you talk to a merchant who repairs, everything you have on and in your bag is repaired for gold, and a chat line says what it cost.
-- **Out of kits warning** (its own switch): when gear needs a repair and you have no kits, or you arrive in an instance with none, **Out of repair kits!** flashes for a second with a sound, and a chat line says so.
-- If another addon of yours repairs with kits, turn that off so they don't conflict.
+- Sends your damage and healing per second to your group while you fight. Only those two numbers are sent.
+- Why: the Run Scorecard shows damage and healing only for players who share. The others say "not sharing". When everyone in the group shares, the scorecard shows how the whole group did, not only you.
+- Who sees them: players in your group with the Run Scorecard, or with another addon that reads LibGroupCombatStats. Nobody outside your group.
+- Fury's Tank, Healer and DPS Toolsets have the same switch for their own fight numbers. Run Scorecard and Who pulled also share numbers while they are on.
+- After you turn it off, the sending stops with the next `/reloadui`.
+- Without the library the switch says so. In Minion, search for LibGroupCombatStats.
 
-## Auto charge weapons
+## Link my gear
 
-*Starts turned off.*  
+*A button, a key and a command. Nothing runs until you press one.*
 
-- When an enchanted weapon you have on, front bar or back bar, drops to 20% charge (you pick 1 to 99), it is charged with a filled soul gem from your bag: of the ordinary filled soul gems, the smallest one that fills it. A chat line says what was charged and how many soul gems are left.
-- **Crown soul gems first** (its own switch): Crown soul gems (from the Crown Store, crown crates and rewards) go before the ordinary ones. Off, they are used only when the ordinary ones are gone.
-- It waits while you are in combat or dead, and charges as soon as the fight is over. "Where to charge": instances only (to begin with) or everywhere.
-- `/fqol chargedebug` lists your weapons' charge and your soul gems, and says why it did or didn't charge.
+- Puts a link to one worn piece of every set in the chat box, on the channel you are on: both weapon bars, monster set and mythic too, the set with the most pieces first. Press Enter to send them.
+- Handy in trials, to sort out who wears which sets.
+- About four links fit in one message. With more sets, the rest is in the chat box after each Enter: keep pressing Enter until all are posted.
+- `/flinkgear`, **Link my gear** in the main window, a key in Controls, and **Link my gear** on the side panel's **QoL Features** button.
+
+## Refine all
+
+*Two switches. Both start turned off.*  
+
+- A **Refine all** button on the Refine tab of blacksmithing, clothing, woodworking and jewelry stations. One click puts every raw material you have 10 or more of into the slot, so one press of Refine does them all.
+- It only selects: nothing is refined until you press Refine yourself. Items you locked are left out. **Select none**, right under it, empties the slot again.
+- **Auto refine** (its own switch, starts turned off): when you open one of those stations yourself, the raw materials of that craft are refined for you, a batch at a time, and a chat line says what was refined.
+- Auto refine waits unless Meticulous Disassembly is maxed, the craft's extraction passive is maxed, and your bag has room. Each check can be turned off. A writ for that craft always goes first: while it still has items to make, it waits at the station until they are made. When a check stops it, a red "didn't run" chat line says which. Every visit ends with a line saying whether it ran.
+- **Leave out jewelry grains** (starts turned off): Terne, Iridium, Zircon and Chromium grains stay for you to refine by hand.
 - `/fqol writcheck` lists each step of your crafting writs and which one auto refine and auto deconstruct wait for.
-- **Out of soul gems warning** (its own switch): when a weapon needs a charge and you have no filled soul gems, or you arrive in an instance with enchanted weapons and none, **Out of soul gems!** flashes for a second with a sound, and a chat line says so.
-- If another addon of yours charges weapons, turn that off so they don't conflict.
+- If you have an addon that does this, turn it off so they don't conflict.
+
+## Sneak auto loot
+
+*Starts turned off.*  
+
+- While you are hidden (crouched with the eye closed, or invisible), the game's own "Auto Loot Stolen" setting is turned on, so stolen items are looted the way the game auto loots. The moment you are seen or stand up, it is turned off again. It is also turned off at logout and when you turn this off, so it can never stay stuck on. The game's "Auto Loot" must be on for it to work. Taking stolen items can earn a bounty if someone sees you.
+- If any other addons have this turned on, turn it off there so only one of them does it.
+
+## Stickerbook bind
+
+*Starts turned off.*  
+
+- Gear that binds when equipped only goes into your Set Collection once it is bound. One click (settings button, key or `/fqol bind`) binds every such piece in your bag you haven't collected yet, after a pop-up that says how many.
+- Locked and stolen items are left alone, and so are items looted in a group that can still be traded, unless you turn on "Also bind group loot you could still trade" (starts turned off). Only the lowest quality of each piece is bound, and nothing better than Epic unless you change it.
+- Bound items can't be traded or sold to other players any more. "Bind when looted" does it as new pieces land in your bag, without asking, and looks through the bag once more after Open all. "Bind when a vendor opens" looks through the bag each time you open a merchant, so pieces already in your bag get bound too. Both start turned off.
+
+## Tome challenges
+
+*Starts turned off.*  
+
+- When a Tamriel Tomes challenge (weekly or seasonal) is done, its Tome Points are claimed at once, so the "claim your reward" prompt doesn't stay on screen. Anything left to claim when you log in is claimed too. One chat line says what was claimed, for example "Claimed 2 Tome challenges: 300 Tome Points."
+
+## Gear check
+
+*Starts turned off.*  
+
+- When you arrive in a group dungeon, trial or arena, one small pop-up lists anything about your gear that looks wrong: an empty slot, a set short of its bonus (2 to 4 of 5, or 1 of 2 unless you tick One monster piece is fine; with a mythic on, one set one piece short is normal) or over (6 of 5), no mundus stone. When nothing is wrong, you see nothing.
+- **Armor weight for my role** (its own switch): as Tank it warns when fewer than 4 of your 7 armor pieces are heavy; as Damage or Healer when 4 or more are heavy, and otherwise it wants most pieces medium when Stamina is your highest, light when Magicka is.
+- Also when the queue pops, in chat with a short flash. It waits for the end of a fight. `/fqol gearcheck` checks wherever you are. The mundus check needs the game in English.
+
+## Undaunted pledges
+
+*Nothing to turn on.*
+
+- The three dungeons of today's and tomorrow's Undaunted pledges. They change at the daily reset.
+- **Show them in chat** in the main window, or `/fqol pledges`, prints both lines in your chat. Only you see them.
+- With the Side panel on, hover its **QoL Features** button for the same two lines.
+- **Mark today's pledges** (in Dungeon finder list) and the pledge lists of the Stickerbook queue use the same calendar. The order comes from the [Undaunted Pledges page on UESP](https://en.uesp.net/wiki/Online:Undaunted_Pledges) (CC BY-SA 2.5). English dungeon names.
+
+## Queue alert
+
+*One switch. Starts turned off.*  
+When the dungeon finder, a battleground queue or another group finder queue asks if you are ready, a sound and **Your queue is ready!** across the screen tell you, so you don't miss it while you look away. You still accept it yourself, unless Accept the ready check is on. It has its own sound choice and a button to try it.  
+
+**Accept the ready check** (its own switch): when the queue pops, it is accepted for you after a short wait, 3 seconds unless you change it (0 to 10). Decline it in that time to stay out. It waits while you are in combat, and a chat line says when it accepted. Works with or without the alert. Starts turned off. If any other addons have an auto accept turned on, turn it off there so only one of them accepts.  
+
+## Companion rapport
+
+*Starts turned off.*  
+
+- One chat line each time your companion likes or dislikes something you did: "Mirri liked that: rapport up 45 (1,250, Friendly)."
 
 ## Reminders: Research reminder
 
@@ -383,19 +433,40 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - A few seconds after you log in, and again the moment the wait runs out while you play, it tells you when this character can take a riding lesson. Once speed, stamina and carry are all maxed, it stays quiet for good.
 - Pop-up or chat line, the same as the research reminder.
 
-## Dismiss pets and companions
+## Who pulled
+
+*Starts turned off.*  
+In group dungeons, trials and arenas, when you go into combat, one line in your own chat window names who pulled, with their role and the boss if there is one. It goes by the first damage report a group member shares through LibGroupCombatStats (optional library; most trial players run an addon that uses it, and turning this on shares your own damage numbers through it too). When no report comes in time, it says it couldn't tell. Nobody else sees it. Switches: skip it when a tank pulled, only boss fights, hide "couldn't tell". It can also flash on screen, or go in the group chat box once the fight is over, for you to send. Reports come about every two seconds, so it is close, not a referee.  
+
+## Type CONFIRM for me
 
 *Starts turned off.*  
 
-- In trials (and, if you tick them, group dungeons, arenas and the Endless Archive), your vanity pet and your companion are put away when you arrive. One you summon after that stays out. Pet and companion each have their own switch.
-- In a full group the game only hides your companion, and it pops back out when someone drops (for example goes link dead), then taunts or hits the wrong thing. This really dismisses it, hidden or not, so it can't pop back out. If you arrive during a fight, it waits until the fight is over. It can only put away your own companion, not other players'.
-- When you leave for anywhere else, the pet and companion you had out when you arrived come back out (as soon as you are somewhere they are allowed, and not in combat). One you dismissed yourself stays away. Pets wait until a fight is over. A chat line says what was put away or brought back.
+- When you improve, retrait or enchant a locked item, the game makes you type CONFIRM. This types it in for you. You still press Accept yourself. Keyboard interface only.
+- **Type DESTROY for me:** Fills in the word when the game asks you to type it before a valuable item is destroyed. You still press the button. Destroyed items are gone for good.
+- If any other addons have this turned on, turn it off there so only one of them does it.
 
-## Delete mail without asking
+## Close books
 
 *Starts turned off.*  
 
-- Deleting a mail with nothing attached happens at once, with no "Delete this mail?" box. Mail that still holds items or gold keeps the game's own warning.
+- Books, notes and letters you open in the world close at once. You still learn them: lore books and skill-line books count the moment they open.
+- Open the same book again within 10 seconds and it stays open. Books read from the Lore Library or your bag are left alone.
+- If any other addons have this turned on, turn it off there so only one of them does it.
+
+## Close books: Close motif books
+
+*Starts turned off.*  
+
+- When you learn a crafting motif from your bag, its book page closes at once and you are back in your bag. You still learn the motif.
+- Every other book you read from your bag still opens, so you can read lore books when you want to.
+- If you have an addon that does this, turn it off so they don't conflict.
+
+## Friend online lines
+
+*Starts turned off.*  
+
+- Hides the chat lines that say a friend has logged on or off. Your friends list still shows who is online.
 - If any other addons have this turned on, turn it off there so only one of them does it.
 
 ## Leave and large group pop-ups
@@ -416,12 +487,21 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - When you join a group whose leader is somewhere else, the "Travel to group leader?" prompt is hidden. Group finder groups use the game's own jump and are not touched. You can still travel from the group window.
 - If any other addons have this turned on, turn it off there so only one of them does it.
 
-## Friend online lines
+## Delete mail without asking
 
 *Starts turned off.*  
 
-- Hides the chat lines that say a friend has logged on or off. Your friends list still shows who is online.
+- Deleting a mail with nothing attached happens at once, with no "Delete this mail?" box. Mail that still holds items or gold keeps the game's own warning.
 - If any other addons have this turned on, turn it off there so only one of them does it.
+
+## Skip the first dialog
+
+*Each switch starts turned off.*  
+
+- Talking to a banker, merchant, stable master and so on opens what they offer at once, without their greeting. One switch per service: Armory, Bank, Deconstruct, Fence, Launder, Merchant, Stables. Assistants count too.
+- Hold Shift as you start talking to see the full dialog. Someone with a quest for you always shows the dialog.
+- When a person offers more than one service you switched on, Bank comes first, then Merchant, Fence, Launder, Armory, Deconstruct and Stables.
+- If you have an addon that does this, turn it off so they don't conflict.
 
 ## Wayshrine travel without asking
 
@@ -431,20 +511,153 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - Travel from the map away from a wayshrine costs gold, so it still asks unless you turn on "Also from the map anywhere". With a travel cooldown, or not enough gold, the game's own box shows as always.
 - If any other addons have this turned on, turn it off there so only one of them does it.
 
-## Type CONFIRM for me
+## Command Center lights
+
+With [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) installed, its strip on the game screen can show three lights from Quality of Life. Turn each one on or off in Command Center's settings.
+
+- **Combat log on:** lights while the game's combat log is recording.
+- **Quality of Life needs you:** one light for anything that waits for you, from the helpers you turned on: a queue waiting for you to accept, no bait left, worn gear that isn't locked.
+- **Watched groups open:** lights when the group finder window shows a group for a place you watch that still needs your role.
+
+## Group finder window
+
+*Starts turned off.*  
+A small window on your screen that lists group finder groups as they post, so you can join without opening the group finder. Double-click a group to apply, right-click it for more.
+
+- The top row: the category (click for the list), Normal or Veteran (click to flip), your role (click to change it), and how many groups were found. The tank, healer and damage icons head the count columns; a full role is greyed.
+- Green is your own group, yellow is a group you applied to. Right-click a group to whisper the leader, watch that place (a sound and a note when a new group posts), hide it, or blacklist the leader.
+- **Listing tools**: A small strip left of the group finder's Create panel: your last listing and saved listings, Fill in, Repost, and title and description colors. Fills the game's form with the picked listing. Change what you like, then post it.
+- In the game's Controls: show or hide the window, next category, Normal or Veteran, and repost your last listing. /fgroupfinder shows or hides the window too.
+
+## Group frames
+
+*Starts turned off.*  
+Our own group frames: one row per member, tanks first, then healers, then damage. Each row has the role icon in the role's color (so it never depends on color alone), the @name, CP (or level), max health (like 46.8k) and the percent, and the bar fills in the role's color. Up to 4 members stand in one column; in a trial (5 to 12) two columns of 6. With their own switches, a member out of support range fades, a death plays a sound, and the frames stay on screen when you are not in a group (your own row). A dead member's bar turns black, with a skull and "Dead". The group leader's row has a star, and a member who has a horn buff right now (War Horn, Sturdy Horn or Aggressive Horn) shows the horn icon, so you also see who was out of range. Hover a row for their character name, class, role, exact health and zone. Right-click a row for the game's own group member menu (whisper, travel to player, add friend, kick, promote to leader and the rest, the same as the Group window). "Hide the game's group frames" leaves only ours on screen while you are in a group. Movable.  
+
+## Group frames: Group companions
+
+*Starts turned off.*  
+Every companion in your group, yours too, each with its owner's @name beside its name, its level and its health. Solo, your own companion. A downed companion's bar turns black, with a skull and "Down". "Hide the game's companion frame" leaves only ours on screen. Movable.  
+
+## Leads
+
+Turn on its switch first (main window > Leads). Until then, `/fqol leads` only says the feature is turned off.  
 
 *Starts turned off.*  
 
-- When you improve, retrait or enchant a locked item, the game makes you type CONFIRM. This types it in for you. You still press Accept yourself. Keyboard interface only.
-- **Type DESTROY for me:** Fills in the word when the game asks you to type it before a valuable item is destroyed. You still press the button. Destroyed items are gone for good.
-- If any other addons have this turned on, turn it off there so only one of them does it.
+- A window with every antiquity lead: zone, codex entries still missing, times dug, type, and when the leads you hold run out.
+- Show what you can still find, the leads you hold, never dug, missing lore or all; one zone, the zone you are in, or all; tick the types you want to see (none ticked shows all), or a whole group at the top: Antique maps, Furniture, Lighting, Looks, Motifs, Mounts, Mythics, Pets, Treasure.
+- **Hide treasure** hides every Treasure lead (furnishings and motif chapters stay), **Hide finished lore** hides leads whose codex is complete, and **Hide one-time leads already dug** hides what can't drop again.
+- **Where to find the lead:** where each lead drops, from the [Antiquities by Zone pages on UESP](https://en.uesp.net/wiki/Online:Antiquities_by_Zone) (CC BY-SA 2.5; the list in LeadSources.lua is shared under the same license). English text.
+- The window remembers your picks. Click a heading to sort; hover a row for its details. A lead that gives an item, such as a mythic, shows the game's own tooltip for it. `/fqol leads` or a key opens it.
+- Everything comes from the game, so it works in any language.
 
-## Sneak auto loot
+## Loot history
 
 *Starts turned off.*  
 
-- While you are hidden (crouched with the eye closed, or invisible), the game's own "Auto Loot Stolen" setting is turned on, so stolen items are looted the way the game auto loots. The moment you are seen or stand up, it is turned off again. It is also turned off at logout and when you turn this off, so it can never stay stuck on. The game's "Auto Loot" must be on for it to work. Taking stolen items can earn a bounty if someone sees you.
-- If any other addons have this turned on, turn it off there so only one of them does it.
+- **Fury's Loot History:** a small window that lists what you get, like a chat tab. Newest at the bottom, the mouse wheel scrolls back, and item names are links (hover for the tooltip).
+- **What it shows:** items you get (bag, craft bag and quest items) and gold and other currencies, both on to begin with. **What group members loot** adds what the people in your group loot, with their @name (off to begin with).
+- **When it shows:** always (behind menus, like the chat), or only out in the world.
+- **Hide the game's own loot list:** turns off the game's loot list on the right of the screen. This is the game's own setting (Settings > Gameplay > Items > Loot History), so it stays off even with this addon off. Untick to bring it back.
+- **Look:** lines to keep (200 to begin with), text size, the time on each line, background darkness, lock the window, and Reset window spot.
+- **Match the main chat:** the background looks like your main chat window's, also when an addon changes that one, and follows it (off to begin with).
+- If you have an addon that does this, turn it off so they don't conflict.
+
+## Move my windows
+
+At the top of the settings (or `/fqol move`): every Quality of Life window you have turned on shows at once, unlocked, so you can place them against each other. The group frames show 12 sample players and the companions 3 samples, like a full trial. The game's prompts (ready checks, votes, group invites, revive), its revive bar, its death panel and its loot window, which pop up at the bottom in trials, show as boxes you can drag too. Windows of your other Fury addons (Tank Toolset, Command Center's strip) unlock with them. So do all the game's own windows its Edit HUD (Esc menu) moves: compass, quest tracker, buffs, synergy, alerts, announcements and more. A drop saves through the game's own Edit HUD, so both always agree; right-click a game box to put it back. **Game windows** on the banner shows or hides the game's boxes. Done or Esc locks them and opens the settings again. **Reset places** puts them back where they first were.
+
+## Quest tracker in trials
+
+*Starts turned off.*  
+
+- Hides the quest tracker while you are in a trial, and with its own switch in group dungeons and arenas too. It comes back the moment you leave.
+
+## Quickslot picker
+
+*Starts turned off.*  
+
+- Small boxes on the game screen, one for each slot of your quickslot wheel, with the item's icon and count. Click a box to make it your quickslot. It only picks it: you still use it with your own key.
+- Two per line: up and down (2 wide) or side by side (2 tall). Size, empty slots hidden, only in group dungeons, trials and arenas. Movable.
+
+## Resource bars
+
+*Starts turned off.*  
+Your own frame: class icon, name and champion points in gold on top, then health, magicka and stamina (always in that order), each with current and max on the left and the percent on the right. Under them a thin bar shows how close your next champion point is (below level 50, your next level); hover it for the numbers. "Hide the game's resource bars" leaves only ours on screen. Movable.  
+
+## Run Scorecard
+
+*Starts turned off.*  
+At the end of a dungeon, trial, arena or other instance, a scorecard for the run: completion time, fight time, kills, deaths for each person and where they died, damage and healing for each person with their share of the group, a section for every boss fight, and your own numbers (biggest hit, crits, damage taken and blocked).  
+
+- **Boss fights:** each boss gets its own section. A fight only ends in a wipe when the whole group is dead at once; a few deaths, combat dropping for a moment, or a boss vanishing for a phase stay one attempt. Each wipe is its own attempt.
+- **Groupmates' numbers:** their damage and healing show only when they run an addon that shares them through LibGroupCombatStats (optional library; most trial players have one). Your own numbers always show.
+- **Show it:** pop up when the run ends, or only when you open it. `/fqol lastrun` or its key opens the window on your last run any time. The **Run** drop-down picks an older one; **Runs to keep** sets how many are kept.
+- **Copy** shows the whole scorecard as text with tabs, already selected: press Ctrl+C and paste it where you like.
+- The window can be resized from any edge or corner, and it remembers its size and place.
+- Nothing runs outside instances.
+
+## Side panel
+
+*Starts turned off.*  
+A small upright bar of seven buttons on the game screen, A to Z (more in a house you can edit). Assistant: click it for a menu of the kinds you own (banker, merchant, ragpicker for deconstruction, armorer, smuggler) and pick one to summon it; which banker, merchant and so on is picked in the settings, else the first one you own. Companion: click it for a menu of the companions you own. Each shows the one you have out, and picking that one again sends it away. Difficulty: shows normal or veteran; click to switch, when the game lets you (solo or as group leader, not inside a dungeon). Emotes: click it for your favorite emotes, A to Z, and All emotes, which opens the game's Emotes window; right-click an emote there and pick Add to side panel favorites, and right-click a favorite in the menu to take it off. QoL Features: click it for a menu of Quality of Life's windows, A to Z (Auto invite, Crafting order, Group finder, House editor, Leads, Run scorecard and Survey maps, each while its feature is on, then Move my windows and the main window), Link my gear, and the combat log on or off; hover it for today's and tomorrow's pledges. House lights: only in a house where you can change the lights, a light switch that turns them all on or all off (see House lights). Role: shows your group finder role; click it to pick another. Tools: click it for a menu of the tools you own from Collections > Tools (like the Antiquarian's Eye), A to Z; pick one to use it. The buttons need the mouse cursor. Every button has a hover tip. Movable.  
+
+## Skill bars
+
+*Starts turned off.*  
+
+- Our own action bar in two rows: your front bar on top, your back bar under it, and a green arrow at the bar you are on.
+- Your quickslot on the left, and both ultimates on the right, front on top and back under it.
+- Every slot shows how long its effect has left. Your ultimate points can show once, to the right of the two ultimates, and each ultimate its cost: green when you have enough for it, yellow at 90%, red below. A ready ultimate gets a thicker frame.
+- With their own switches, skills show the icon of the skill style you equipped, and a toggle that is on (like a banner or an aura) gets a thick gold frame with a glow and the game's animated gold swirl. A ready ultimate can also play the game's own green ready-ultimate animation. Timer look picks how the time left shows: Current, Bright, Big or Small corner.
+- In werewolf form (or with Volendrung, Lucent Citadel's wisp form or any other bar the game swaps in) that bar shows in the top row while it is up.
+- The bar you are not on is dimmed, ultimate included. Key labels, the quickslot and points with cost each have their own switch. Size it in the settings, move it with **Move my windows**, and hide the game's own action bar if you like.
+- With the mouse cursor out, drag a skill off a slot or onto another, or right-click it to remove it. This works on both bars. **Lock skills on the bars** in the settings turns it off.
+- Your keys still fire the game's own buttons, so a back-bar skill or the back-bar ultimate needs a bar swap first.
+
+## Stack tracker
+
+*Starts turned off.*  
+
+- A small row for each class stack you turn on: Arcanist crux, Sorcerer Bound Armaments, Dragonknight Molten Whip (Seething Fury), Nightblade Grim Focus and its morphs, Necromancer Flame Skull and its morphs, and Warden Fetcher Infection.
+- Each row has a box per stack that lights up with the skill's icon, filling in from the bottom as the stack comes in, framed gold when they are all full. A row shows while its skill is slotted on either bar, or while you have stacks.
+- Its own switches add the time left as a number, a timer bar, a warning when the stacks are about to run out (red, pulsing, and a sound if you like), a pulse or a sound when they are full, and only in combat. Size it in the settings and move it with **Move my windows**.
+
+## Stack tracker: Crux number on skills (Arcanist)
+
+*Starts turned off.*  
+For Arcanists: the number of crux you have (1 to 3), bottom right on every slotted skill that uses crux, such as Fatecarver and Remedy Cascade, on the game's action bar and on Skill bars. Green at 3.  
+
+## Survey maps
+
+*Starts turned off.*  
+
+- A small list on screen of every zone you hold survey reports or treasure maps for: kinds of survey - survey reports / treasure maps, in your own line format.
+- Your bag to begin with. The bank and your other characters are switches of their own, and each zone then says where they are (other characters show up after you play them once with that switch on).
+- The zone you are in first, two sorts, filters for surveys and maps, shown with the world map too, move and lock, `/fqol surveys` and a key.
+- At a survey spot: a node counter (of 6), how many reports for that spot are left, and an alert on your last one (on screen and/or a sound, on the first or the last node).
+- Needs the game in English.
+
+## Chat log
+
+*Starts turned off.*  
+
+- The game can write all your chat to a file, live\Logs\ChatLog.log. That file leaves out which account and guild a line belongs to, the names of linked items, and every system message. This keeps those for 14 days, together with the events you tick below.
+- **Turn on the game's chat log:** Turns the game's own chat log on when you log in, if it is off. Type /chatlog to turn it on or off by hand.
+- **Leave this account out:** Saves nothing while you play this account, only that some chat was left out, without the account's name. The game's own file still gets its chat while the game's chat log is on.
+- **Achievements, collectibles, leads and motifs:** Each achievement, collectible, antiquity lead and motif page you get.
+- **Deaths:** Each time you die, and what killed you.
+- **Dungeon and trial runs:** When you go in and out of a dungeon, trial or arena, on normal or veteran, and a trial's score and time.
+- **Group members:** Who joins and leaves your groups, and who was there before you.
+- **Guild events:** Who joins and leaves your guilds, and rank changes, while you are online.
+- **Levels, champion points and research:** Each new level and champion point, and each trait your crafters finish.
+- **Loot and gold:** What you loot, and gold and other currencies you get or spend. Bank deposits and withdrawals are left out.
+- **Mail:** Sender, subject, gold and attachments of each mail you open, and who you send mail to. Guild store sales come by mail, so they are here too. The text of a mail is not saved.
+- **Places:** Each zone you go to.
+- **Quests:** Each quest you start and finish, pledges too.
+- **System messages:** The lines in your chat from the game itself and from your addons.
+- The game writes all this to your disk when you log out, quit or reload the UI. The newest 25,000 lines are kept, all accounts together.
 
 ## Chat times and copy
 
@@ -481,26 +694,6 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - **Channel to color:** Pick a channel, then press the button to give it another color. The list shows each channel in its color. Lines already in your chat keep the old one until the next login or reload.
 - While this feature is on, you can drag the chat as big as your screen.
 
-## Chat log
-
-*Starts turned off.*  
-
-- The game can write all your chat to a file, live\Logs\ChatLog.log. That file leaves out which account and guild a line belongs to, the names of linked items, and every system message. This keeps those for 14 days, together with the events you tick below.
-- **Turn on the game's chat log:** Turns the game's own chat log on when you log in, if it is off. Type /chatlog to turn it on or off by hand.
-- **Leave this account out:** Saves nothing while you play this account, only that some chat was left out, without the account's name. The game's own file still gets its chat while the game's chat log is on.
-- **Achievements, collectibles, leads and motifs:** Each achievement, collectible, antiquity lead and motif page you get.
-- **Deaths:** Each time you die, and what killed you.
-- **Dungeon and trial runs:** When you go in and out of a dungeon, trial or arena, on normal or veteran, and a trial's score and time.
-- **Group members:** Who joins and leaves your groups, and who was there before you.
-- **Guild events:** Who joins and leaves your guilds, and rank changes, while you are online.
-- **Levels, champion points and research:** Each new level and champion point, and each trait your crafters finish.
-- **Loot and gold:** What you loot, and gold and other currencies you get or spend. Bank deposits and withdrawals are left out.
-- **Mail:** Sender, subject, gold and attachments of each mail you open, and who you send mail to. Guild store sales come by mail, so they are here too. The text of a mail is not saved.
-- **Places:** Each zone you go to.
-- **Quests:** Each quest you start and finish, pledges too.
-- **System messages:** The lines in your chat from the game itself and from your addons.
-- The game writes all this to your disk when you log out, quit or reload the UI. The newest 25,000 lines are kept, all accounts together.
-
 ## Chat windows
 
 *Starts turned off.*  
@@ -518,87 +711,52 @@ For Arcanists: the number of crux you have (1 to 3), bottom right on every slott
 - **History:** lines from the last 3 hours (you pick, 0 to 48) come back after a reload or login, 1,000 lines at most per tab, kept for each account apart.
 - If you have an addon that does this, turn it off so they don't conflict.
 
-## Close books
+## Armory style
 
 *Starts turned off.*  
 
-- Books, notes and letters you open in the world close at once. You still learn them: lore books and skill-line books count the moment they open.
-- Open the same book again within 10 seconds and it stays open. Books read from the Lore Library or your bag are left alone.
-- If any other addons have this turned on, turn it off there so only one of them does it.
+- While [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) saves a look with each of its variations, "Save my look" and its switches here are greyed out; the armory screen extras keep working.
+- The game's Armory saves your gear, skills and champion points, but not your look. With this on, saving a build also saves what you have out: costume, hat, hair, skin, polymorph, markings, adornments, personality, mount and pet. Your title, group finder role and the skill styles on your slotted skills have their own switches.
+- Loading the build puts them back one at a time, waiting until the game confirms each one, and never in combat. A pet or mount you can't use where you are (a house, Cyrodiil) goes back when you next arrive where you can. A build saved where the game hides your pet still keeps that pet.
+- The title is saved by its name, so unlocking a new title can't change it. A chat line says what was saved or put back, and `/fqol styles` lists what each build keeps.
+- With its own switch, small icons at the right of the open build's header on the armory screen show what that build keeps (hover one for its name and the saved title).
+- With its own switch, a lock next to the open build's arrow keeps that build from being saved over by accident (Save is greyed out); loading still works.
+- With its own switch, "Sort:" at the top right of the armory screen lists your builds in the game's order, by name, first saved, last saved, last loaded or group role. Only the list order changes; the game keeps no dates for builds, so the times count from the first save or load with it on.
+- With its own switch, "Suggest a name" in the armory's build settings window fills in a short name from the build's role (Tank, Heal, DPS), the classes its skills come from (Arc, DK, NB, Sorc, Plar, Den, Necro) and up to three gear sets by their common nicknames, for example "Tank Arc/DK/NB Null/Spat/Slime", cut down to fit the game's name limit.
+- Its own switch shows "Current build:" with the build's icon and name at the top of the armory screen (keyboard mode): the build whose skills on both bars and gear match what you have on now, or UNK when none does.
 
-## Close books: Close motif books
+## Dungeon finder list
 
-*Starts turned off.*  
+*Two switches. Both start turned off.*  
 
-- When you learn a crafting motif from your bag, its book page closes at once and you are back in your bag. You still learn the motif.
-- Every other book you read from your bag still opens, so you can read lore books when you want to.
-- If you have an addon that does this, turn it off so they don't conflict.
+- **Dungeons in A to Z order:** the normal and veteran dungeon lists of the Dungeon Finder in A to Z order, by the game's own names, so it works in every language. Random dungeon stays at the top.
+- **DLC dungeons in gold:** dungeons that come with a DLC or chapter stand out in gold.
+- **Mark today's pledges:** "(daily)" after today's three Undaunted pledges, so you see them before you pick them up. `/fqol pledges` says today's and tomorrow's in chat. The order comes from the [Undaunted Pledges page on UESP](https://en.uesp.net/wiki/Online:Undaunted_Pledges) (CC BY-SA 2.5). English dungeon names.
 
-## Containers
-
-*Starts turned off.*  
-
-- An entry in the key bar at the bottom of the inventory screen: Open all opens every container in your bag, one after another, and takes what is inside. The number on it says how many are in your bag.
-- Press again to stop. It stops by itself in combat, or when your bag has 5 free slots or fewer (you pick the number). Locked items are skipped. An item that won't open is skipped after a few seconds, and the last chat line names it. Runeboxes for collectibles you already own are left alone and not counted. One chat line at the end says what was done.
-- Also `/fqol openall` and a key you can bind. Fillet all and Auto fillet are in Fishing.
-- **Open bonus containers as they land** (its own switch): Crow-Touched Clockwork Coffers, Mirri's Hidden Treasure Bags, Pelinal's Boon Boxes, Toxin Satchels, Wet Gunny Sacks, Zenithar's Bounty and Zenithar's Delightful Parcels open about a second after they land in your bag, out of combat, each with its own tick. Needs the game in English.
-- If any other addons have this turned on, turn it off there so only one of them does it.
-
-## Crafting order
-
-A window that reads a crafting order posted by the Fury's Crafting bot on Discord and puts its pieces in Dolgubon's Lazy Set Crafter's queue. Copy the whole order in Discord, paste it in the window with Ctrl+V, and each piece shows as an item link with its trait, glyph and style (or what is wrong with it). Add puts them all in Lazy Set Crafter's queue; craft them at the stations as usual. Glyphs ordered by themselves are made when you open an enchanting station. Pieces in the crafter's choice style use Lazy Set Crafter's free style choice. Needs Dolgubon's Lazy Set Crafter. Accepted orders keeps every order you took: right-click one to mail its finished pieces (they are attached for you, 6 a mail; you press Send), mark it done or remove it.  
-Open it with `/fcraftorder`, the button in its settings box, or a key you can bind.
-
-## Destroy event writs
+## Gear sets at the bank
 
 *Starts turned off.*  
 
-- Turn on **Quality of Life settings > Destroy event writs**. An entry shows in the key bar at the bottom of the inventory screen, beside Open all and Fillet all, with how many event writs are in your bag. You can also set a key for it.
-- One click destroys every event writ in your bag: the charity writs from Deep Winter, the Imperial event, New Life and the Witches Festival. A pop-up lists them first and asks.
-- Locked items are left alone, and so is your bank. One chat line at the end says how many went.
-- Also **Destroy event writs now** in the settings and `/fqol destroywrits`.
+- Gear sets, carry kits and groups you take out of the bank and put back in one click. A small window opens next to your bank or a storage chest (its own switch): pick a row, then **Wear**, **Take out** (into your bag, nothing worn) or **Store** (back into the open bank or chest; pieces you wear are named first and come off only if you say so). The same window can open next to your inventory (its own switch).
+- **Carry kit**: any pieces, any number, in any slots, for your bag. Made for a training kit: take it out, swap pieces in on the fly when a skill line maxes, and store it again without going through the bank piece by piece.
+- **Gear set**: one piece per slot, worn together. **Group**: several gear sets worn together, or **Carry only** to take them out and store them together.
+- **New** in the side window makes a carry kit, a gear set from what you wear, or a group. Right-click a row to **Edit** (name, type, tags, key, pieces) or **Delete** it.
+- **Right-click a piece** in your bag, bank, chest or character window (its own switch, needs [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html)): **Add to** the set you used last, **Add to a gear set...** (pick one, or name a new one and tick Carry kit), or **Remove from** a set it is in.
+- **Gear keys 1 to 5** in Controls > Fury's Addons: give each a set, kit or group in its editor. A set or group is worn; a kit at the bank is taken out, or stored when it is already in your bag.
+- With [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) installed, both addons show the same list and the same window, which then also lists your variations.
 
-## Gear check
+## @names
 
-*Starts turned off.*  
+*Three switches. All start turned off.*  
+Shows @names instead of character names in the **group window**, the **leaderboards** and the **Emperor list**. Hover a name to see the character name.  
 
-- When you arrive in a group dungeon, trial or arena, one small pop-up lists anything about your gear that looks wrong: an empty slot, a set short of its bonus (2 to 4 of 5, or 1 of 2 unless you tick One monster piece is fine; with a mythic on, one set one piece short is normal) or over (6 of 5), no mundus stone. When nothing is wrong, you see nothing.
-- **Armor weight for my role** (its own switch): as Tank it warns when fewer than 4 of your 7 armor pieces are heavy; as Damage or Healer when 4 or more are heavy, and otherwise it wants most pieces medium when Stamina is your highest, light when Magicka is.
-- Also when the queue pops, in chat with a short flash. It waits for the end of a fight. `/fqol gearcheck` checks wherever you are. The mundus check needs the game in English.
+## Stickerbook queue
 
-## Quest tracker in trials
+*One switch. Starts turned off.*  
 
-*Starts turned off.*  
-
-- Hides the quest tracker while you are in a trial, and with its own switch in group dungeons and arenas too. It comes back the moment you leave.
-
-## Quickslot picker
-
-*Starts turned off.*  
-
-- Small boxes on the game screen, one for each slot of your quickslot wheel, with the item's icon and count. Click a box to make it your quickslot. It only picks it: you still use it with your own key.
-- Two per line: up and down (2 wide) or side by side (2 tall). Size, empty slots hidden, only in group dungeons, trials and arenas. Movable.
-
-## Companion rapport
-
-*Starts turned off.*  
-
-- One chat line each time your companion likes or dislikes something you did: "Mirri liked that: rapport up 45 (1,250, Friendly)."
-
-## Tome challenges
-
-*Starts turned off.*  
-
-- When a Tamriel Tomes challenge (weekly or seasonal) is done, its Tome Points are claimed at once, so the "claim your reward" prompt doesn't stay on screen. Anything left to claim when you log in is claimed too. One chat line says what was claimed, for example "Claimed 2 Tome challenges: 300 Tome Points."
-
-## Skip the first dialog
-
-*Each switch starts turned off.*  
-
-- Talking to a banker, merchant, stable master and so on opens what they offer at once, without their greeting. One switch per service: Armory, Bank, Deconstruct, Fence, Launder, Merchant, Stables. Assistants count too.
-- Hold Shift as you start talking to see the full dialog. Someone with a quest for you always shows the dialog.
-- When a person offers more than one service you switched on, Bank comes first, then Merchant, Fence, Launder, Armory, Deconstruct and Stables.
-- If you have an addon that does this, turn it off so they don't conflict.
+- A drop-down beside the filter of the Dungeon Finder's dungeon list (Specific Dungeon). Pick one or more lists and the dungeons they cover get ticked. You press Join yourself.
+- The lists: missing set pieces (normal), missing monster helms (veteran), dungeon quests not done (normal or veteran), and today's pledges (normal or veteran).
+- It reads the game's own Set Collection, your finished quests, so new dungeons count without an update. Today's pledges come from the pledge calendar (Mark today's pledges). `/fqol stickerdebug` shows what it finds for each dungeon.
 
 ## UI tweaks
 
@@ -620,60 +778,9 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 - **Taller Add-Ons list:** The Add-Ons list in the Esc menu uses the whole height of the screen and shows more addons.
 - Each has its own switch, and turning it off puts the game's own sizes and timing back. If another addon changes the same windows, turn this off there or here so they don't conflict.
 
-## Auto invite
+## Hidden game settings
 
-Turn on its switch first (main window > Auto invite). Until then, `/fautoinvite` only says the feature is turned off.  
-
-Invite by code, in a small window. Anyone who types your code in a chat you listen in (your guilds, and public chat if you tick it), or whispers it to you, gets a group invite while you lead the group or are solo. Fill to says how far it goes: Dynamic group keeps the group full, or IA, Group or Trial fill to 2, 4 or 12 and turn it off. Kick offline members opens the spot of anyone offline too long. It starts turned off at every login and turns off when you leave the group. If you also use Fury's Guild Toolset, its Auto invite tab is the same thing: one setting for both. `/fautoinvite` or a key opens it.  
-
-## Leads
-
-Turn on its switch first (main window > Leads). Until then, `/fqol leads` only says the feature is turned off.  
-
-*Starts turned off.*  
-
-- A window with every antiquity lead: zone, codex entries still missing, times dug, type, and when the leads you hold run out.
-- Show what you can still find, the leads you hold, never dug, missing lore or all; one zone, the zone you are in, or all; tick the types you want to see (none ticked shows all), or a whole group at the top: Antique maps, Furniture, Lighting, Looks, Motifs, Mounts, Mythics, Pets, Treasure.
-- **Hide treasure** hides every Treasure lead (furnishings and motif chapters stay), **Hide finished lore** hides leads whose codex is complete, and **Hide one-time leads already dug** hides what can't drop again.
-- **Where to find the lead:** where each lead drops, from the [Antiquities by Zone pages on UESP](https://en.uesp.net/wiki/Online:Antiquities_by_Zone) (CC BY-SA 2.5; the list in LeadSources.lua is shared under the same license). English text.
-- The window remembers your picks. Click a heading to sort; hover a row for its details. A lead that gives an item, such as a mythic, shows the game's own tooltip for it. `/fqol leads` or a key opens it.
-- Everything comes from the game, so it works in any language.
-
-## Loot history
-
-*Starts turned off.*  
-
-- **Fury's Loot History:** a small window that lists what you get, like a chat tab. Newest at the bottom, the mouse wheel scrolls back, and item names are links (hover for the tooltip).
-- **What it shows:** items you get (bag, craft bag and quest items) and gold and other currencies, both on to begin with. **What group members loot** adds what the people in your group loot, with their @name (off to begin with).
-- **When it shows:** always (behind menus, like the chat), or only out in the world.
-- **Hide the game's own loot list:** turns off the game's loot list on the right of the screen. This is the game's own setting (Settings > Gameplay > Items > Loot History), so it stays off even with this addon off. Untick to bring it back.
-- **Look:** lines to keep (200 to begin with), text size, the time on each line, background darkness, lock the window, and Reset window spot.
-- **Match the main chat:** the background looks like your main chat window's, also when an addon changes that one, and follows it (off to begin with).
-- If you have an addon that does this, turn it off so they don't conflict.
-
-## Survey maps
-
-*Starts turned off.*  
-
-- A small list on screen of every zone you hold survey reports or treasure maps for: kinds of survey - survey reports / treasure maps, in your own line format.
-- Your bag to begin with. The bank and your other characters are switches of their own, and each zone then says where they are (other characters show up after you play them once with that switch on).
-- The zone you are in first, two sorts, filters for surveys and maps, shown with the world map too, move and lock, `/fqol surveys` and a key.
-- At a survey spot: a node counter (of 6), how many reports for that spot are left, and an alert on your last one (on screen and/or a sound, on the first or the last node).
-- Needs the game in English.
-
-## Housefly
-
-*A key, a button and a command. Nothing runs until you press one. Safe fall has its own switch, off until you turn it on.*  
-Walk on air in a house. One press puts a furnishing under your feet and keeps it there as you move. Press again and it goes back where it came from. Works in your own houses and where you are a decorator.  
-
-- **What you ride:** the Revolving Celestiodrome when you own it. It comes straight from your Collections, so nothing has to be in your bags. Without it: a High Elf Carpet (Rustic, Fresh Rain or Pine Scented) or Rough Planks, Wide, the nearest one in the house, else one from your bags or bank. Where you are a decorator, one of them has to stand in the house already.
-- **Flying:** jump to take off, the ride comes up under you. Hold the climb key and walk forward to go up. Hold the sink key to go down.
-- **Stopping:** a ride that stood in the house goes back to its spot, one that was placed for the flight is picked up again. If you leave the house while flying, it is put back the next time you are in that house.
-- The start waits for the game to say the ride is placed before it flies.
-- The ride moves when the server answers. On a slow connection you can drop through it.
-- **Safe fall:** in any house, a long fall (about 20 meters) moves you to the house's safe spot before you land. Works with or without flying.
-- **Fly button on the side panel:** with the Side panel turned on, it shows in houses where you can move furnishings. Click it for a small menu: start or stop, climb and sink. Climb and sink are toggles: click on, click off.
-- `/fqol fly` starts and stops too.
+A few of the game's own settings that its menus don't show: the frame rate limit (takes full effect after logging out to character select), skipping the logos at start-up, detail texture maps and the game language (asks first, then reloads the UI). They are saved by the game for every character and stay as you set them even without this addon. Nothing changes until you change it.  
 
 ## House editor
 
@@ -692,6 +799,20 @@ Moves placed furniture exactly: one item by numbers or small nudges, a group of 
 - Small window: only the nudges, Snap and Undo, so the house stays in view.
 - Opens beside the game's housing editor (a switch in the box), from `/fhouseeditor` or `/fqol houseeditor`, a key in Controls, and a side panel button in houses you own. Undo, Redo and Stop on every tab; Undo also takes back items you moved by hand. Every move is paced one item at a time.
 
+## Housefly
+
+*A key, a button and a command. Nothing runs until you press one. Safe fall has its own switch, off until you turn it on.*  
+Walk on air in a house. One press puts a furnishing under your feet and keeps it there as you move. Press again and it goes back where it came from. Works in your own houses and where you are a decorator.  
+
+- **What you ride:** the Revolving Celestiodrome when you own it. It comes straight from your Collections, so nothing has to be in your bags. Without it: a High Elf Carpet (Rustic, Fresh Rain or Pine Scented) or Rough Planks, Wide, the nearest one in the house, else one from your bags or bank. Where you are a decorator, one of them has to stand in the house already.
+- **Flying:** jump to take off, the ride comes up under you. Hold the climb key and walk forward to go up. Hold the sink key to go down.
+- **Stopping:** a ride that stood in the house goes back to its spot, one that was placed for the flight is picked up again. If you leave the house while flying, it is put back the next time you are in that house.
+- The start waits for the game to say the ride is placed before it flies.
+- The ride moves when the server answers. On a slow connection you can drop through it.
+- **Safe fall:** in any house, a long fall (about 20 meters) moves you to the house's safe spot before you land. Works with or without flying.
+- **Fly button on the side panel:** with the Side panel turned on, it shows in houses where you can move furnishings. Click it for a small menu: start or stop, climb and sink. Climb and sink are toggles: click on, click off.
+- `/fqol fly` starts and stops too.
+
 ## House lights
 
 *Two buttons and two keys. Nothing runs until you press one.*  
@@ -703,10 +824,6 @@ One press turns on every light and other on/off furnishing in the house you are 
 - **Light switch on the side panel:** with the Side panel turned on, a light switch button shows on it in houses where you can change the lights. Lever up and bright when every light is on, down and dim when some are off. Click it to turn them all on, or all off when they already are. Hover over it for how many are on.
 - `/fqol lights` and `/fqol lightsoff` do the same. `/fqol lightsdebug` lists each furnishing here that has states, with its state names (add part of a name to list only those, like `/fqol lightsdebug altar`).
 
-## Hidden game settings
-
-A few of the game's own settings that its menus don't show: the frame rate limit (takes full effect after logging out to character select), skipping the logos at start-up, detail texture maps and the game language (asks first, then reloads the UI). They are saved by the game for every character and stay as you set them even without this addon. Nothing changes until you change it.  
-
 ## Addon checker (moved)
 
 The addon checker is no longer part of Quality of Life. It is an addon of its own now, **Fury's Addon Test Bench**: in Minion, search for Fury's Addon Test Bench, or get it from [ESOUI](https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html). The first time you log in with it, it takes over your settings and recordings. `/fchecker` still opens it, and so does `/fbench`.
@@ -715,7 +832,7 @@ The folder `FurysQualityOfLifeChecker` stays in this download with nothing in it
 
 ## Settings, commands and keys
 
-**Main window:** `/fqol` or its key. It lists everything Quality of Life can do for you, also what has no settings, in seven groups on the left: Do it for me, Tell me, Don't ask me, Show me, Chat, Tidy the game's own screens, House and game. Each feature is one row; its small buttons turn it on or off, and a click on the row shows what it does, its slash commands and keys, how it works, and its settings. The search box finds a feature by any word in its text, commands, settings or tips. **Overview** lists every command and key in one place. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
+**Main window:** `/fqol` or its key. It lists everything Quality of Life can do for you, also what has no settings, in eight groups on the left: Do it for me, Tell me, Don't ask me, Show me, Chat, Tidy the game's own screens, UI tweaks, House and game. Each feature is one row; its small buttons turn it on or off, and a click on the row shows what it does, its slash commands and keys, how it works, and its settings. The search box finds a feature by any word in its text, commands, settings or tips. **Overview** lists every command and key in one place. **Settings page:** the gear at the top right of the window, or `/fqol settings`, opens the same settings in Settings > Addons > Fury's Quality of Life. A change in one shows in the other. At the top of that page, **Jump to** links take you straight to a group, and each group heading has a **Back to top** link.  
 **Key:** Press Esc, click **Controls**, then click **Fury's Addons**. Under **Fury's Quality of Life** there are keys for the main window, Housefly (start or stop, climb, sink), Select all, Lock what I'm wearing, Unlock what I'm wearing, Combat log on/off, Bind set pieces, Link my gear in chat, Open all containers, Fillet all fish, Leave group, Turn on all house lights, Turn off all house lights, Open/close Run Scorecard, and the group finder keys (show or hide the window, next category, Normal or Veteran, repost your last listing). They start unbound.  
 
 - `/fqol` open or close the main window
@@ -771,8 +888,11 @@ No. If you use it, what it protects from deconstruction is left alone. Without i
 **Does it send chat for me?**  
 No. Addons can't. The chest, heavy sack and who-pulled callouts only fill the group chat box; you press Enter.  
 
-**I use DungeonOrder, Armory Style Manager, AutoBind or one of the others. Do I need both?**  
-No. Turn the matching switch on here and the other addon off, so the two don't get in each other's way.  
+**I already use an addon that does one of these things. Do I need both?**  
+No. Use the one you like better. If you turn the switch on here, turn the same thing off in the other addon, so the two don't get in each other's way.  
+
+**Does anything leave my PC?**  
+Only what you turn on: Share with your group, Run Scorecard and Who pulled send your damage and healing numbers to your group through LibGroupCombatStats. Everything else stays in your own saved settings.  
 
 **What comes next?**  
 More small comforts, each with its own switch that starts turned off. Ideas are welcome in the comments.  
@@ -780,29 +900,36 @@ More small comforts, each with its own switch that starts turned off. Ideas are 
 ## More from Fury
 
 - [**Fury's Account Sync**](https://www.esoui.com/downloads/info5106.html): make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
+- [**Fury's Addon Test Bench**](https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html) (alpha): for addon authors and the curious: which addon throws errors, which one costs time.
 - [**Fury's Armory Toolset**](https://www.esoui.com/downloads/info5236-FurysArmory.html): more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
 - [**Fury's Character Toolset**](https://www.esoui.com/downloads/info5078.html): every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 - [**Fury's Command Center**](https://www.esoui.com/downloads/info5131.html): a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
+- [**Fury's DPS Toolset**](https://www.esoui.com/downloads/info5271-FurysDPSToolset.html) (beta): for damage dealers: a rotation bar that shows your next skill, a replay of your rotation after each fight, and two sheets that say what to fix first.
 - [**Fury's Guild Toolset**](https://www.esoui.com/downloads/info5063.html): an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
+- [**Fury's Healer Toolset**](https://www.esoui.com/downloads/info5265-FurysHealerToolset.html) (beta): for healers: group buffs at a glance, alerts for what the group needs, and a breakdown of every fight and death.
 - [**Fury's Inventory Toolset**](https://www.esoui.com/downloads/info5099.html): every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
 - [**Fury's Tank Toolset**](https://www.esoui.com/downloads/info5134-FurysTankTools.html): for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, a page with your mitigation against the caps, and a full breakdown of every fight you can save.
 
-All free here on ESOUI and in Minion.  
+All free on ESOUI and in Minion.  
 
 ## Bugs, ideas and source
 
-Bug reports and ideas are welcome in the comments.  
-Source code: [GitHub](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life)  
+Bug reports and ideas are welcome in the comments on the [ESOUI page](https://www.esoui.com/downloads/info5115.html), or as an issue here on GitHub.
+Source code: [GitHub](https://github.com/AlbertHoffpauir/Fury-s-Quality-of-Life). The addon's files are in [`FurysQualityOfLife/`](FurysQualityOfLife/), and each release is a zip in [`downloads/`](downloads/).
 
-FURY'S ADDONS   [Account Sync](https://www.esoui.com/downloads/info5106.html)   |   [Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)   |   [Character Toolset](https://www.esoui.com/downloads/info5078.html)   |   [Command Center](https://www.esoui.com/downloads/info5131.html)   |   [Guild Toolset](https://www.esoui.com/downloads/info5063.html)   |   [Inventory Toolset](https://www.esoui.com/downloads/info5099.html)   |   **Quality of Life**   |   [Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)
+<!-- md-only -->
+## Credits
 
-## What is in this repository
+- Settings page uses **LibAddonMenu-2.0** by Seerah and sirinsidiator.
+- Works alongside **FCO ItemSaver** by Baertram and **Item Saver** by Randactyl: what they protect is left alone. Neither is needed.
+- The addons below are great, and Quality of Life owes them its ideas. I ran many of them side by side, and with settings spread over that many places, keeping them all set up and updated got out of hand. Load screens were getting long with that many addons, too. So I made Quality of Life: one addon to load, manage and update in place of several, with settings shared by every account on the PC, plus a few tweaks I wanted. Thanks to their authors. The code here is written from scratch. Some of them do much more than the piece taken here, so keep them if you use the rest.
+- The addons: [DungeonOrder](https://www.esoui.com/downloads/info3701-DungeonOrder-AlphabeticalorderforDungeons.html) by KrykiZZ (Dungeon A to Z), [Easy Stalking](https://www.esoui.com/downloads/info2332-EasyStalking-Encounterlog.html) by muh (combat log), [Group User ID](https://www.esoui.com/downloads/info2589-GroupUserID.html) by @Jarva and @Masteroshi430 (@names in groups), [Lockpick Notifier](https://www.esoui.com/downloads/info3085-LockpickNotifier.html) by Rednas (chest callout), **Who Pulled** by @Duesentrieb (who pulled), [Fancy Action Bar+](https://www.esoui.com/downloads/info3938-FancyActionBar.html) by Incanus, dack_janiels, nogetrandom and andy.s (both bars, crux on skills, and skill styles and toggles on the bar), [Combat Metronome](https://www.esoui.com/downloads/info3987-CombatMetronomeGCDTrackerbeta.html) by Darianopolis and barny (stack tracker), [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) by @CyberOnEso, @Dekakaruk and loosej (armory style, saved-look icons and build lock), [AutoBind](https://www.esoui.com/downloads/info3217-AutoBind.html) by ShinyBones (Stickerbook bind), [Advanced Game Settings](https://www.esoui.com/downloads/info3173-AdvancedGameSettings.html) by @code65536 (hidden game settings), [Auto-Claim or Hide Tome Challenges](https://www.esoui.com/downloads/info4484.html) by @code65536 (Tome challenges), [Mass Deconstructor](https://www.esoui.com/downloads/info1118-MassDeconstructor.html) by ahmetertem and sinnereso (Refine all, auto deconstruct, a tick per screen, more kinds to leave out and best quality per kind in Select all), [PersonalAssistant](https://www.esoui.com/downloads/info3512-PersonalAssistantBankingConsumeJunkLootRepairWorkerMasteroshi430sbranch.html) by Klingo and Masteroshi430 (the checks auto refine and auto deconstruct make before they start), [Bandits User Interface](https://www.esoui.com/downloads/info1643-BanditsUserInterface.html) by secretrob and Hoft (group frames and their horn icon, group companions, the look of the quickslot picker, moving the game's prompts, resource bars, side panel, accept the ready check; delete mail, leave group, large group, travel to leader, friends, wayshrine and locked item notifications, looting while sneaking, close books, open all and fillet all, and the "(daily)" tag on today's pledges), [Wizard's Wardrobe](https://www.esoui.com/downloads/info3170-WizardsWardrobe.html) by STUDLETON, ownedbynico and JN_Slevin (auto eat, auto repair with kits and at merchants), [Auto Recharge (and repair)](https://www.esoui.com/downloads/info1091-AutoRecharge.html) by XanDDemoX and Baertram (auto charge weapons), [Dungeon Queue 4 Stickerbook](https://www.esoui.com/downloads/info3254-DungeonQueue4Stickerbook.html) by tim99, votan and Antisenil (Stickerbook queue), [Lock Weapon Swap](https://www.esoui.com/downloads/info2865-LockWeaponSwap.html) by andy.s and Immortalized007 (Cloudrest bar swap), [Survey Zone List](https://www.esoui.com/downloads/info2797-SurveyZoneList.html) by bulton-fr (survey maps), [Kyzderp's Derps](https://www.esoui.com/downloads/info2427-KyzderpsDerps.html) by Kyzeragon (bonus containers, gear check, quest tracker in trials, quickslot picker, companion rapport), [pChat](https://www.esoui.com/downloads/info93-pChat.html) by Puddy, Ayantir, DesertDwellers and Baertram (chat times and copy), [PerfectPixel](https://www.esoui.com/downloads/info2103-PerfectPixel.html) by KL1SK, Baertram and DakJaniels (UI tweaks: taller lists, slimmer rows, quick menus), **LeadList** by Irhak (leads), **WritWorthy** by ziggr (the event writ list in Destroy event writs), and **GroupFinder+** by @Atharti (the group finder window).
+- The food features use **LibFoodDrinkBuff** by Scootworks and Baertram (required since 1.0.40).
+- Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.
+- License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.
 
-| Folder | What it holds |
-| --- | --- |
-| `FurysQualityOfLife/` | The addon, exactly as it is installed in the AddOns folder. |
-| `downloads/` | A ready-made zip for each release. |
-| `FurysQualityOfLifeChecker/` | What is left of the addon checker, which moved to Fury's Addon Test Bench: no code, it only keeps what the checker saved. |
+**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game on my own characters before it goes up, and I maintain it.
+<!-- /md-only -->
 
 ## License
 
