@@ -104,7 +104,9 @@ end
 -- window art and the dark sheet would stand alone behind it, so the panels' parts hide meanwhile.
 local function ShowPanelParts(panel, show)
     for i = 1, panel:GetNumChildren() do
-        panel:GetChild(i):SetHidden(not show)
+        local child = panel:GetChild(i)
+        -- the game can answer nil for a child inside its count
+        if child then child:SetHidden(not show) end
     end
     local back = backs[panel]
     if back then back:SetHidden(not (show and dark)) end

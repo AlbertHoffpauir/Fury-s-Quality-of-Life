@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.58
+- Fixed a Lua error when the Add-Ons window opened with "Taller Add-Ons list" on.
+
 ## 2026.12.31.57
 - UI tweaks: at a crafting station where another addon shows its own smaller window, the game's tall window background is hidden too, with Taller lists or Dark backs on.
 

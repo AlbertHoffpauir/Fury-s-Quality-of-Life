@@ -25,6 +25,8 @@ local keepActions = false
 local ADDONS_TITLE, ADDONS_TITLE_AT = 70, 50
 -- room under the buttons, and how much longer the art is than what it must cover (its lower end fades)
 local ADDONS_FOOT, ADDONS_ART = 20, 1.15
+-- most room the buttons under the list may take (a control parked far off the screen must not count)
+local ADDONS_BELOW_MAX = 120
 local tallAddons, addonsHooked = false, false
 local addons
 local softEnd
@@ -180,7 +182,8 @@ local function LowestIn(window)
     local low = 0
     for i = 1, window:GetNumChildren() do
         local child = window:GetChild(i)
-        local counts = child:GetType() ~= CT_TEXTURE and not child:IsHidden()
+        -- the game can answer nil for a child inside its count
+        local counts = child and child:GetType() ~= CT_TEXTURE and not child:IsHidden()
         low = counts and zo_max(low, child:GetBottom()) or low
     end
     return low
@@ -195,7 +198,7 @@ local function ReadAddons(window, list)
     addons.tier = window:GetDrawTier()
     addons.listTop, addons.listHeight = list:GetTop(), list:GetHeight()
     -- the buttons hang under the list: so much room they need below it
-    addons.below = zo_max(0, LowestIn(window) - list:GetBottom())
+    addons.below = zo_clamp(LowestIn(window) - list:GetBottom(), 0, ADDONS_BELOW_MAX)
 end
 
 local function PlaceAddons(window, lift, grow)

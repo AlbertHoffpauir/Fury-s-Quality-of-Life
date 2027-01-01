@@ -98,7 +98,7 @@ local function FitArt(control, scale)
     for i = 1, control:GetNumChildren() do
         local art = control:GetChild(i)
         -- Dark backs' own sheet fills the background by itself
-        local was = not art.furyBack and GameArt(art)
+        local was = art and not art.furyBack and GameArt(art)
         if was then
             art:SetDimensions(was.width, was.height * scale)
             art:ClearAnchors()
@@ -114,7 +114,7 @@ local function BarSpan()
     local left, right
     for i = 1, bar:GetNumChildren() do
         local child = bar:GetChild(i)
-        if not child:IsHidden() then
+        if child and not child:IsHidden() then
             left = zo_min(left or child:GetLeft(), child:GetLeft())
             right = zo_max(right or child:GetRight(), child:GetRight())
         end
