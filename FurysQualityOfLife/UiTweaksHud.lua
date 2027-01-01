@@ -63,6 +63,8 @@ local function Back(host, frame, inset)
         back = WINDOW_MANAGER:CreateControl(host:GetName() .. "FuryBack", host, CT_TEXTURE)
         -- Taller lists stretches every other child of a window background: this one fills it by itself
         back.furyBack = true
+        -- a tooltip sizes itself to what is in it: the sheet must not count, or the two chase each other
+        back:SetExcludeFromResizeToFitExtents(true)
         back:SetDrawLayer(DL_BACKGROUND)
         back:SetAnchor(TOPLEFT, frame, TOPLEFT, inset, inset)
         back:SetAnchor(BOTTOMRIGHT, frame, BOTTOMRIGHT, -inset, -inset)

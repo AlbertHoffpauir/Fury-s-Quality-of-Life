@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.49
+- UI tweaks, Dark backs: fixed the error "Too many anchors processed" when the switch was turned on. A reload of the UI is enough.
+
 ## 2026.12.31.48
 - UI tweaks, Dark backs: a Darkness slider (0 to 100, 100 = solid black) sets how dark the backs are, and the list windows (bag, bank, store, crafting and the like) get a dark back too, so chat and other windows no longer show through them. A reload of the UI is enough.
 
