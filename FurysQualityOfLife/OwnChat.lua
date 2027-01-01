@@ -10,7 +10,6 @@ local KEEP_SECONDS = 14 * 24 * 3600
 local MOST_LINES, MOST_TOGETHER = 10000, 25000  -- per account, and all accounts together
 local TRIM_SLACK = 200          -- past the limit, lines go in steps of this many
 local BACK_HOURS, BACK_LINES = 24, 1000          -- what comes back at login; a chat box holds 1,000 lines
-local MOST_COPIED = 19000       -- bytes; the copy box takes 20,000 characters
 local SETTLE_MS = 1000          -- other chat addons take over the lines as you arrive, a moment after us
 local LINK_TYPE = "fqolchat"
 local MOST_IN_LINK = 100        -- bytes; the game drops the start of a link with long words (seen with 319 letters)
@@ -268,21 +267,21 @@ local function ShowCopy(title, text)
     ShowBox(title, GetString(SI_LIBFURY_COPY_HINT), text, true)
 end
 
+-- For the copy window (ChatCopy.lua)
+QOL.ChatStore = { LINE = LINE, Plain = Plain, CategoryOf = CategoryOf }
+
+-- Calls Take(line) for an account's lines, newest first, as long as it returns true.
+function QOL.ChatStore.Each(account, Take)
+    local list = Saved(account)
+    NewestFirst(list, #list, Take)
+end
+
+function QOL.ChatStore.Show(line) return Plain(Shown(line) or "") end
+
+function QOL.ChatStore.Stamp(time) return Plain(Stamp(time)) end
+
 local function CopyTab()
-    local main = CHAT_SYSTEM.primaryContainer
-    local tab = main.currentBuffer:GetParent().tab.index
-    local list, lines, size = Saved(), {}, 0
-    NewestFirst(list, #list, function(line)
-        local _, kind, guild = string.match(line, LINE)
-        local category = kind and CategoryOf(kind, guild)
-        if not category or not IsChatContainerTabCategoryEnabled(main.id, tab, category) then return true end
-        local text = Plain(Shown(line) or "")
-        size = size + #text + 1
-        if size > MOST_COPIED then return false end
-        table.insert(lines, 1, text)
-        return true
-    end)
-    ShowCopy(GetChatContainerTabInfo(main.id, tab), table.concat(lines, "\n"))
+    QOL.ShowChatCopy(CHAT_SYSTEM.primaryContainer.currentBuffer:GetParent().tab.index)
 end
 
 local function OnLink(_, button, _, _, linkType, id, part)
@@ -513,6 +512,7 @@ local function Settle()
     QOL.ChatStyle.Paint()
     QOL.ChatLook.Apply()
     QOL.ChatWords.Settle()
+    QOL.NoteChatGuilds()
     BringBack()
     QOL.RefillChatWindows()
 end
@@ -533,6 +533,7 @@ function QOL.RefreshOwnChat()
     QOL.ChatStyle.Paint()
     QOL.ChatLook.Apply()
     QOL.ChatWords.Settle()
+    QOL.NoteChatGuilds()
     QOL.RefillChatWindows()
 end
 

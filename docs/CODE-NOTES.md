@@ -484,6 +484,12 @@ long one is cut into several links. Your words match whole words in Latin letter
 [account][tab name]` = "kind;guild id;player", written by a hook on SetChannel, used by one on HandleTabClick.
 Offline test: test-chatwords.lua in the project files (build-qol-own-chat).
 
+Copy window (ChatCopy.lua): reads the saved lines through QOL.ChatStore. KeyOf gives each line the tick it belongs to; a page is
+cut by the length of the SAVED lines (a shown line is at most TAG_BYTES longer), so turning ticks draws only one page. The
+search looks in the player name and the words of the ticked lines, not in the time or channel. SetSelection is fed bytes; not seen
+yet whether the game counts characters there. chatGuildNames[id] holds guild names for the other accounts.
+Offline test: test-chatcopy.lua in the project files (build-qol-own-chat).
+
 Login: a fade does nothing before the chat is on the screen, so WakeUp waits for that and then gives the chat what the mouse gives
 it when it passes over (enter, a second later leave). Confirmed in game with .20.
 
@@ -797,6 +803,7 @@ Features so far:
   CombatLog.lua  the game's combat log on in the places you pick, off when you leave
   ChatNotes.lua  chat log: what the game's own chat log leaves out; ChatNotesEvents.lua the events
   OwnChat.lua    chat times and copy: time, history and right-click copy for the game's chat
+  ChatCopy.lua   chat times and copy: the copy window
   ChatWords.lua  chat times and copy: web addresses, words that light up, sounds, repeats, channel per tab
   ChatStyle.lua  chat times and copy: names, brackets and guild numbers of a line, the game's channel colors
   ChatArt.lua    chat windows: the game's background art and the look of the main chat

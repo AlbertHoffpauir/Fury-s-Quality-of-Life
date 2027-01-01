@@ -2272,3 +2272,18 @@ SI_FURYSQUALITYOFLIFE_UI_MENUS_ABOUT	note in that box and on its card | a few li
 SI_FURYSQUALITYOFLIFE_UI_QUICK_TIP	hover tip of the Quick menus switch | a few lines |
 SI_FURYSQUALITYOFLIFE_UI_FADE	slider name | ~40 chars | fade time in milliseconds
 SI_FURYSQUALITYOFLIFE_UI_FADE_TIP	hover tip of that slider | one or two lines |
+SI_FURYSQUALITYOFLIFE_COPYCHAT	window title | ~30 chars | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_TIP	settings tooltip | long, wraps | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_OPEN	settings button | ~30 chars | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_ALL	heading | ~16 chars | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_CHANNELS	heading | ~16 chars | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_LANGUAGES	heading | ~16 chars | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_GUILDS	heading | ~16 chars | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_OFFICER	check box: officer chat of the guild beside it | ~10 chars | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_NEXT	button | ~10 chars | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_NEXT_TIP	tooltip | wraps | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_FOUND	label, <<1>> = which one, <<2>> = how many | ~25 chars | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_PAGE	label, <<1>> <<2>> = numbers | ~25 chars | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_COPYCHAT_EMPTY	text in the box | wraps | own chat: the copy window
+SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDMARK	settings check box | ~40 chars | own chat: words that light up
+SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDMARK_TIP	settings tooltip | wraps | own chat: words that light up

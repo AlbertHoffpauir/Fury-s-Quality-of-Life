@@ -6,6 +6,7 @@ QOL.ChatWords = {}
 local Words = QOL.ChatWords
 
 local LINK_COLOR = "6fb7ff"
+local MARK = "|t100%:100%:" .. QOL.name .. "/Art/NameMark.dds|t"     -- as high as the text
 local REPEAT_SECONDS = 180     -- the same words of the same player come again after this long
 local MOST_SEEN = 500          -- messages kept for that
 local PCHAT_SAY = 98           -- pChat's own number for say, next to the game's 0
@@ -64,6 +65,7 @@ local function Light(words, Link, parts)
         if not first then break end
         lit = true
         parts[#parts + 1] = Link(string.sub(words, at, first - 1))
+        if S.chatWordMark then parts[#parts + 1] = MARK end
         parts[#parts + 1] = "|c" .. S.chatWordColor .. Link(string.sub(words, first, last)) .. "|r"
         at = last + 1
     end

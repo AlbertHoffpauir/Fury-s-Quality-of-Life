@@ -443,10 +443,12 @@ Pour les arcanistes : le nombre de crux que vous avez (1 à 3), en bas à droite
 - Met l'heure devant chaque ligne de votre discussion et garde les lignes 14 jours, pour chaque compte séparément. Les dernières 24 heures reviennent dans votre discussion après une connexion ou un rechargement. Clic droit sur l'heure ou les mots d'une ligne pour copier le message, la ligne entière ou tout l'onglet que vous regardez.
 - Votre discussion reçoit l'heure, un historique et un menu de copie au clic droit. Si vous l'activez en cours de jeu, l'historique revient à partir de la prochaine connexion ou du prochain rechargement.
 - **Reprendre depuis pChat:** Copie les paramètres et la discussion enregistrée de pChat. Cela ne marche que tant que pChat est activé, alors appuyez avant de le désactiver. Rien ne change dans pChat.
+- **Copier la discussion :** Ouvre toute votre discussion enregistrée sous forme de texte. Choisissez le compte, les canaux, les langues de zone et les guildes, cherchez, puis sélectionnez et appuyez sur Ctrl+C. Clic droit sur l'heure ou les mots d'une ligne > la copie de l'onglet l'ouvre avec les canaux de cet onglet.
 - **Adresses web cliquables :** Une adresse web dans la discussion s'affiche en bleu clair. Cliquez dessus et le jeu demande avant d'ouvrir votre navigateur. Le clic droit copie toujours la ligne.
 - **Masquer les messages de zone répétés :** Le même message du même joueur ne s'affiche qu'une fois toutes les 3 minutes dans la discussion de zone. Les répétitions ne sont pas enregistrées non plus.
 - **Chaque onglet retient son canal :** Cliquez sur un onglet et vous parlez dans le dernier canal que vous y avez utilisé, pour chaque compte séparément. Choisissez le canal une fois dans chaque onglet.
 - **Mots qui s'illuminent :** Votre nom, par exemple. Séparez les mots par une virgule. Ils s'illuminent dans ce qu'écrivent les autres joueurs, en majuscules ou en minuscules, et seulement en mots entiers.
+- **Un signe devant vos mots :** Un cercle jaune avec un point d'exclamation précède chacun de vos mots qui s'allume, pour le repérer vite.
 - **Couleur de vos mots :** Ouvre le sélecteur de couleurs du jeu. Les nouvelles lignes prennent la nouvelle couleur.
 - **Son pour vos mots :** Retentit quand un de vos mots s'illumine.
 - **Son pour un message privé :** Retentit quand quelqu'un vous envoie un message privé.

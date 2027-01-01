@@ -1,5 +1,13 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.25
+- Chat times and copy: a copy window with all your saved chat as text. Pick the account, channels, zone languages and guilds, search it, turn the pages, copy.
+- "Copy this chat tab" opens it with that tab's channels. It is also a button in the settings.
+- The notes taken while a chat tab is dragged are gone again.
+- A yellow circle with an exclamation mark stands in front of your words when they light up in chat (can be turned off).
+- New files ChatCopy.lua and Art/NameMark.dds: restart the game once.
+- Size: about 460 lines. The window is made when you open it the first time, and its texts are let go when you close it.
+
 ## 2026.12.31.24
 - New group of settings, UI tweaks. Everything in it starts off.
 - Taller lists: the bag, bank, store, fence, stable and crafting windows reach from under the top menu down to the key bar.

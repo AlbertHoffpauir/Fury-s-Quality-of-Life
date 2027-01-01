@@ -158,6 +158,8 @@ local function LineShows()
             Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_LINKS_TIP))),
         Under("ownChat", TickOn("chatNoRepeats", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_REPEAT),
             Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_REPEAT_TIP))),
+        Under("ownChat", Button(Text(SI_FURYSQUALITYOFLIFE_COPYCHAT_OPEN), Text(SI_FURYSQUALITYOFLIFE_COPYCHAT_TIP),
+            function() QOL.ShowChatCopy() end)),
         Under("ownChat", Tick("chatTabChannel", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TABCHANNEL),
             Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TABCHANNEL_TIP))),
     }
@@ -176,6 +178,8 @@ local function LineAlerts()
             tooltip = Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDS_TIP), default = "" })),
         Under("ownChat", Button(Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDCOLOR), Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDCOLOR_TIP),
             function() QOL.ChatWords.PickColor(ShowNewColor) end)),
+        Under("ownChat", TickOn("chatWordMark", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDMARK),
+            Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDMARK_TIP))),
         ChatSound("chatWordSound", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDSOUND),
             Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_WORDSOUND_TIP)),
         ChatSound("chatTellSound", Text(SI_FURYSQUALITYOFLIFE_OWNCHAT_TELLSOUND),

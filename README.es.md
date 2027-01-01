@@ -443,10 +443,12 @@ Para arcanistas: el número de crux que tienes (1 a 3), abajo a la derecha en ca
 - Pone la hora delante de cada línea de tu chat y guarda las líneas 14 días, cada cuenta por separado. Las últimas 24 horas vuelven a tu chat tras iniciar sesión o recargar. Haz clic derecho en la hora o en las palabras de una línea para copiar el mensaje, la línea entera o todo lo que hay en la pestaña que estás viendo.
 - Tu chat recibe horas, un historial y un menú de clic derecho para copiar. Si lo activas en mitad del juego, el historial vuelve a partir del próximo inicio de sesión o recarga.
 - **Traer desde pChat:** Copia los ajustes y el chat guardado de pChat. Solo funciona mientras pChat está activado, así que púlsalo antes de desactivarlo. En pChat no cambia nada.
+- **Copiar chat:** Abre todo tu chat guardado como texto. Elige la cuenta, los canales, los idiomas de zona y los gremios, busca en él, selecciona y pulsa Ctrl+C. Clic derecho en la hora o las palabras de una línea > copiar la pestaña lo abre con los canales de esa pestaña.
 - **Direcciones web con clic:** Una dirección web en el chat se muestra en azul claro. Haz clic en ella y el juego pregunta antes de abrir tu navegador. El clic derecho sigue copiando la línea.
 - **Ocultar mensajes de zona repetidos:** El mismo mensaje del mismo jugador aparece solo una vez cada 3 minutos en el chat de zona. Las repeticiones tampoco se guardan.
 - **Cada pestaña recuerda su canal:** Haz clic en una pestaña y hablas en el último canal que usaste en ella, cada cuenta por separado. Elige el canal una vez en cada pestaña.
 - **Palabras que se iluminan:** Tu nombre, por ejemplo. Separa las palabras con una coma. Se iluminan en lo que escriben otros jugadores, en mayúsculas o minúsculas, y solo como palabras completas.
+- **Una marca delante de tus palabras:** Un círculo amarillo con un signo de exclamación aparece delante de cada palabra tuya que se ilumina, para verla rápido.
 - **Color de tus palabras:** Abre el selector de color del juego. Las líneas nuevas usan el nuevo color.
 - **Sonido para tus palabras:** Suena cuando se ilumina una de tus palabras.
 - **Sonido para un susurro:** Suena cuando alguien te envía un susurro.

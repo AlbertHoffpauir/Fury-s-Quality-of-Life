@@ -443,10 +443,12 @@ Für Arkanisten: die Zahl deiner Crux (1 bis 3), unten rechts auf jeder ausgerü
 - Setzt vor jede Zeile deines Chats die Uhrzeit und hebt die Zeilen 14 Tage auf, für jeden Account einzeln. Die letzten 24 Stunden sind nach dem Einloggen oder Neuladen wieder in deinem Chat. Rechtsklick auf die Uhrzeit oder den Text einer Zeile kopiert die Nachricht, die ganze Zeile oder alles in dem Reiter, den du gerade siehst.
 - Dein Chat bekommt Uhrzeiten, einen Verlauf und ein Rechtsklickmenü zum Kopieren. Mitten im Spiel eingeschaltet, kommt der Verlauf ab dem nächsten Einloggen oder Neuladen zurück.
 - **Von pChat übernehmen:** Kopiert die Einstellungen und den gespeicherten Chat von pChat. Das geht nur, solange pChat an ist, also drücke es, bevor du pChat ausschaltest. An pChat ändert sich nichts.
+- **Chat kopieren:** Öffnet deinen ganzen gespeicherten Chat als Text. Wähle Account, Kanäle, Zonensprachen und Gilden, suche darin, markiere und drücke Strg+C. Rechtsklick auf die Zeit oder die Wörter einer Zeile > Diesen Chatreiter kopieren öffnet es mit den Kanälen dieses Reiters.
 - **Webadressen anklickbar:** Eine Webadresse im Chat leuchtet hellblau. Klick darauf, und das Spiel fragt, bevor es deinen Browser öffnet. Rechtsklick kopiert weiterhin die Zeile.
 - **Wiederholte Zonennachrichten verbergen:** Dieselbe Nachricht desselben Spielers erscheint im Zonenchat nur einmal alle 3 Minuten. Die Wiederholungen werden auch nicht gespeichert.
 - **Jeder Reiter merkt sich seinen Kanal:** Klick auf einen Reiter, und du schreibst in dem Kanal, den du dort zuletzt benutzt hast, für jeden Account einzeln. Wähle den Kanal einmal in jedem Reiter.
 - **Wörter, die aufleuchten:** Zum Beispiel dein Name. Trenne Wörter mit einem Komma. Sie leuchten in dem auf, was andere Spieler schreiben, egal ob groß oder klein geschrieben, und nur als ganze Wörter.
+- **Ein Zeichen vor deinen Wörtern:** Vor jedem deiner Wörter, das aufleuchtet, steht ein gelber Kreis mit Ausrufezeichen, damit du es schnell findest.
 - **Farbe deiner Wörter:** Öffnet die Farbauswahl des Spiels. Neue Zeilen bekommen die neue Farbe.
 - **Ton für deine Wörter:** Erklingt, wenn eines deiner Wörter aufleuchtet.
 - **Ton beim Flüstern:** Erklingt, wenn dir jemand eine Flüsternachricht schickt.

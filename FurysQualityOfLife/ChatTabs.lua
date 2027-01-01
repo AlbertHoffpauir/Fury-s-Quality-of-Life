@@ -156,24 +156,12 @@ local function OverMainChat(margin, place)
     return x > place.left - margin and x < place.right + margin and y > place.top - margin and y < place.bottom + margin
 end
 
--- FOR A FEW BUILDS ONLY: what happens while a tab is dragged, in the saved file.
-local function Note(...)
-    local x, y = GetUIMousePosition()
-    S.chatProbe = S.chatProbe or { QOL.version }
-    local list = S.chatProbe
-    if #list >= 60 then return end
-    list[#list + 1] = table.concat({ GetFrameTimeMilliseconds(), zo_round(x), zo_round(y), zo_round(ZO_ChatWindow:GetLeft()),
-        zo_round(ZO_ChatWindow:GetTop()), ... }, " ")
-end
-
 -- The game moves the whole chat along with a dragged tab: it stays where it was.
 local function KeepChat()
     local chat, was = ZO_ChatWindow, held.chat
     if zo_abs(chat:GetLeft() - was.left) < 1 and zo_abs(chat:GetTop() - was.top) < 1 then return end
-    if not held.moved then Note("moves") end
     chat:StopMovingOrResizing()
     SetAnchorOf(chat, was.anchor)
-    if not held.moved then Note("put back") end
     held.moved = true
 end
 
@@ -187,7 +175,6 @@ end
 local function WhileHeld()
     KeepChat()
     local away = not OverMainChat(AWAY, held.chat)
-    if away == outline:IsHidden() then Note(away and "away" or "over") end
     outline:SetHidden(not away)
     if not away then return end
     local x, y = GetUIMousePosition()
@@ -208,7 +195,6 @@ end
 local function LetGo(_, button)
     if not held or button ~= MOUSE_BUTTON_INDEX_LEFT then return end
     KeepChat()
-    Note("let go")
     local tab = held
     held = nil
     if tab.moved then zo_callLater(SaveChatSpot, 0) end
@@ -231,10 +217,8 @@ local function CanTakeOff(name)
 end
 
 local function Hold(tab, button)
-    if button ~= MOUSE_BUTTON_INDEX_LEFT then return end
+    if button ~= MOUSE_BUTTON_INDEX_LEFT or not S.chatWindows then return end
     local name = NameOf(tab)
-    Note("down", name, tostring(S.chatWindows), tostring(CanTakeOff(name)))
-    if not S.chatWindows then return end
     if not CanTakeOff(name) then return end
     outline = outline or Frame("Outline")
     outline:SetHidden(true)

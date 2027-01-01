@@ -157,7 +157,7 @@ end
 
 local function WakeUp()
     local name, tries = QOL.name .. "ChatWake", 0
-    S.chatProbe = nil           -- new notes each login (ChatTabs.lua)
+    S.chatProbe = nil           -- notes an older build took here
     EVENT_MANAGER:RegisterForUpdate(name, WAKE_MS, function()
         tries = tries + 1
         local there = not ZO_ChatWindow:IsHidden()
