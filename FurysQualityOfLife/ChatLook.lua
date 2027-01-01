@@ -138,21 +138,6 @@ function QOL.SetChatRest(rest)
     ZO_ChatWindow:GetNamedChild("Bg"):SetCenterColor(r, g, b, a)
 end
 
--- FOR A FEW BUILDS ONLY: what the chat's background does in the first half minute, one line a change, in the saved file.
-local noted
-local function Note(moment)
-    local bg = ZO_ChatWindow:GetNamedChild("Bg")
-    local _, _, _, solid = bg:GetCenterColor()
-    local state = table.concat({ tostring(ZO_ChatWindow:IsHidden()), ZO_ChatWindow:GetAlpha(), tostring(bg:IsHidden()),
-        bg:GetAlpha(), solid, bg:GetCenterTextureFileName(), bg:GetWidth(), bg:GetHeight(),
-        tostring(MouseIsOver(ZO_ChatWindow)) }, " ")
-    if state == noted and not moment then return end
-    noted = state
-    local list = S.chatProbe
-    if #list >= 40 then return end
-    list[#list + 1] = table.concat({ GetFrameTimeMilliseconds(), moment or "", state }, " ")
-end
-
 -- While the world loads the chat is not on the screen yet and a fade does nothing, so the background stayed clear until the
 -- mouse came by. Once the chat is there, it gets what the mouse would give it.
 local function MouseLeaves()
@@ -171,17 +156,13 @@ local function MouseEnters()
 end
 
 local function WakeUp()
-    local name, tries, woken = QOL.name .. "ChatWake", 0, false
-    S.chatProbe = { QOL.version }
-    noted = nil
+    local name, tries = QOL.name .. "ChatWake", 0
+    S.chatProbe = nil           -- notes the last build took here
     EVENT_MANAGER:RegisterForUpdate(name, WAKE_MS, function()
         tries = tries + 1
-        if tries >= WAKE_TRIES then EVENT_MANAGER:UnregisterForUpdate(name) end
-        Note()
-        if woken or not QOL.OwnChatSince() or ZO_ChatWindow:IsHidden() then return end
-        woken = true
-        MouseEnters()
-        Note("woken")
+        local there = not ZO_ChatWindow:IsHidden()
+        if there or tries >= WAKE_TRIES then EVENT_MANAGER:UnregisterForUpdate(name) end
+        if there and QOL.OwnChatSince() then MouseEnters() end
     end)
 end
 

@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.21
+- Fixed: dragging a tab off the main chat moved the whole chat instead. The chat now stays where it is, and the tab comes off.
+- The notes about the chat's background at login are gone again, also from the saved file.
+- A reload of the UI is enough.
+- Size: nothing runs unless you hold a tab with the mouse.
+
 ## 2026.12.31.20
 - Main chat's background at login, another try: once the chat is on the screen it gets what the mouse gives it when it passes over.
 - For now the first half minute of that background is noted in the saved file, to find the cause if it still starts clear.

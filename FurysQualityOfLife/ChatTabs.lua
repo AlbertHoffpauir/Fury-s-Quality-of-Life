@@ -11,7 +11,7 @@ local GRIP_X, GRIP_Y = 40, 12  -- where the mouse holds the new window: on its t
 local EVERY = 20               -- ms between two looks at the mouse while a tab is dragged
 
 local S                        -- QOL.SV()
-local held                     -- the tab under the pressed mouse: { name, slot }
+local held                     -- the tab under the pressed mouse: { name, slot, chat = where the main chat was }
 local carried                  -- the window dragged by its tab: { left = it was outside the main chat }
 local outline, glow            -- the frames shown while dragging
 local wired = {}               -- [tab button] = true: it can be dragged off
@@ -146,16 +146,35 @@ local function Frame(name)
     return top
 end
 
-local function OverMainChat(margin)
+local function PlaceOf(chat)
+    return { left = chat:GetLeft(), right = chat:GetRight(), top = chat:GetTop(), bottom = chat:GetBottom() }
+end
+
+local function OverMainChat(margin, place)
     local x, y = GetUIMousePosition()
-    local chat = ZO_ChatWindow
-    return x > chat:GetLeft() - margin and x < chat:GetRight() + margin
-        and y > chat:GetTop() - margin and y < chat:GetBottom() + margin
+    place = place or PlaceOf(ZO_ChatWindow)
+    return x > place.left - margin and x < place.right + margin and y > place.top - margin and y < place.bottom + margin
+end
+
+-- The game moves the whole chat along with a dragged tab: it stays where it was.
+local function KeepChat()
+    local chat, was = ZO_ChatWindow, held.chat
+    if zo_abs(chat:GetLeft() - was.left) < 1 and zo_abs(chat:GetTop() - was.top) < 1 then return end
+    chat:StopMovingOrResizing()
+    SetAnchorOf(chat, was.anchor)
+    held.moved = true
+end
+
+-- The game saves the chat's spot when a move ends, so it gets the old one.
+local function SaveChatSpot()
+    local Save = ZO_ChatWindow:GetHandler("OnMoveStop")
+    if Save then Save(ZO_ChatWindow) end
 end
 
 -- A tab dragged off
 local function WhileHeld()
-    local away = not OverMainChat(AWAY)
+    KeepChat()
+    local away = not OverMainChat(AWAY, held.chat)
     outline:SetHidden(not away)
     if not away then return end
     local x, y = GetUIMousePosition()
@@ -175,8 +194,10 @@ end
 
 local function LetGo(_, button)
     if not held or button ~= MOUSE_BUTTON_INDEX_LEFT then return end
+    KeepChat()
     local tab = held
     held = nil
+    if tab.moved then zo_callLater(SaveChatSpot, 0) end
     EVENT_MANAGER:UnregisterForUpdate(NAME)
     EVENT_MANAGER:UnregisterForEvent(NAME, EVENT_GLOBAL_MOUSE_UP)
     if outline:IsHidden() then return end
@@ -201,7 +222,8 @@ local function Hold(tab, button)
     if not CanTakeOff(name) then return end
     outline = outline or Frame("Outline")
     outline:SetHidden(true)
-    held = { name = name, slot = SlotFor(name) }
+    held = { name = name, slot = SlotFor(name), chat = PlaceOf(ZO_ChatWindow) }
+    held.chat.anchor = AnchorOf(ZO_ChatWindow)
     local spot = QOL.ChatWindowSpot(held.slot)
     outline:SetDimensions(spot.w, spot.h)
     EVENT_MANAGER:RegisterForUpdate(NAME, EVERY, WhileHeld)

@@ -478,6 +478,9 @@ as the game wrote it. Colors are the game's own channel colors only. pChat's, `c
 pChat shows it, are written into them by Style.Paint, once per character (`chatLook.painted`), as the game keeps chat colors per
 character. The color picker changes the game's color, and that list too for the characters still to come.
 
+Login: a fade does nothing before the chat is on the screen, so WakeUp waits for that and then gives the chat what the mouse gives
+it when it passes over (enter, a second later leave). Confirmed in game with .20.
+
 Darkness (chatDark) above 0: the background control gets SetInheritAlpha(false), so the window's fade (its alpha rests at the
 game's Minimum Transparency, 0.84 on Albert's) no longer thins it; windows that match do the same (QOL.MainChatDark).
 
@@ -518,6 +521,8 @@ Dragged-off tabs (ChatTabs.lua): chatWinTorn[name] = true hides the tab's BUTTON
 tab with its channels, so nothing is lost when the addon is off. The gap is closed by moving the next tabs' anchors; both
 ways the game could lay out the row are handled (each tab on the one before, or all on the chat window), again after every
 PerformLayout. Renaming or removing the tab in the game's menu is followed by comparing the tab names before and after.
+While a tab is held the game moves the whole main chat with it (seen in game, .19): KeepChat stops that and puts the chat back,
+and the game's OnMoveStop handler runs once more afterwards so it saves the old spot.
 Offline test: test-chattabs.lua in the project files (build-qol-own-chat).
 History: each tab's lines are kept for the hours you pick (1,000 lines at most per tab, per account)
 and put back in the window after a reload or login. Saved text loses the line numbers a chat addon
