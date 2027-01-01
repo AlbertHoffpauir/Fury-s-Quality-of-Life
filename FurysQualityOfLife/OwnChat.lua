@@ -319,7 +319,7 @@ function QOL.DropChatFill(key)
     end
 end
 
-local function EachBack(from, hours, tabs, Add, key, Done)
+local function EachBack(from, hours, tabs, Make, Write, key, Done)
     local container, oldest = CHAT_SYSTEM.primaryContainer.id, GetTimeStamp() - hours * 3600
     local picked, room = {}, {}
     for _, tab in ipairs(tabs) do room[tab] = BACK_LINES end
@@ -337,17 +337,21 @@ local function EachBack(from, hours, tabs, Add, key, Done)
         return true
     end)
     if not key then
-        for i = #picked, 1, -1 do Add(picked[i].line, picked[i].category, picked[i].tabs) end
+        for i = #picked, 1, -1 do
+            local made = Make(picked[i].line, picked[i].category, picked[i].tabs)
+            if made then Write(made) end
+        end
         return
     end
     QOL.DropChatFill(key)
-    fills[#fills + 1] = { key = key, picked = picked, at = #picked, Add = Add, Done = Done }
+    fills[#fills + 1] = { key = key, picked = picked, at = #picked, made = {}, Make = Make, Write = Write, Done = Done }
     EVENT_MANAGER:UnregisterForUpdate(NAME .. "Fill")
     -- check-ok timer-every-frame: runs only while old lines wait, 4 ms a frame, and ends itself after the last
     EVENT_MANAGER:RegisterForUpdate(NAME .. "Fill", 0, function() FillSome() end)
 end
 
--- A few milliseconds' worth of the waiting lines, or with all = true every one of them.
+-- A few milliseconds' worth of the waiting lines, or with all = true every one of them. A chat box's lines are
+-- made ready over the frames and written together in one: written a few per frame, the box scrolled through them.
 function FillSome(all)
     if filling then return end
     filling = true
@@ -357,9 +361,10 @@ function FillSome(all)
         local one = fill.picked[fill.at]
         if one then
             fill.at = fill.at - 1
-            fill.Add(one.line, one.category, one.tabs)
+            fill.made[#fill.made + 1] = fill.Make(one.line, one.category, one.tabs)
         else
             table.remove(fills, 1)
+            for _, made in ipairs(fill.made) do fill.Write(made) end
             if fill.Done then fill.Done() end
         end
         if not all and GetGameTimeMilliseconds() - start >= FILL_MS then break end
@@ -373,11 +378,14 @@ function QOL.FinishChatFill()
     if fills[1] then FillSome(true) end
 end
 
-local function PutBack(line, category, tabs)
+local function MakeBack(line, category, tabs)
     local text = Shown(line, NumberOf(line))
-    if not text then return end
+    return text and { text = text, category = category, tabs = tabs }
+end
+
+local function PutBack(made)
     local main = CHAT_SYSTEM.primaryContainer
-    for _, tab in ipairs(tabs) do main:AddEventMessageToWindow(main.windows[tab], text, category) end
+    for _, tab in ipairs(made.tabs) do main:AddEventMessageToWindow(main.windows[tab], made.text, made.category) end
 end
 
 -- The main chat goes back as far as the chat windows do, so both show the same.
@@ -385,7 +393,7 @@ local function BringBack()
     local hours, tabs = S.chatLook and S.chatLook.hours or BACK_HOURS, {}
     if S.chatWindows then hours = zo_max(hours, S.chatWinHours) end
     for tab in ipairs(CHAT_SYSTEM.primaryContainer.windows) do tabs[tab] = tab end
-    EachBack(savedBefore, hours, tabs, PutBack, "main")
+    EachBack(savedBefore, hours, tabs, MakeBack, PutBack, "main")
 end
 
 -- For ChatWords.lua: a channel as it is saved, and back.
@@ -400,11 +408,14 @@ function QOL.OwnChatSince()
     return active and (TimeOf(Saved()[1] or "") or GetTimeStamp()) or nil
 end
 
--- With a key the lines come a few per frame (an older fill under the same key is dropped), Done runs after the last.
+-- With a key the lines are made ready a few per frame and come together (an older fill under the same key is
+-- dropped), Done runs after the last.
 function QOL.OwnChatLines(tab, hours, Add, key, Done)
     EachBack(#Saved(), hours, { tab }, function(line, category)
         local text = Shown(line, NumberOf(line))
-        if text then Add(text, GetChatCategoryColor(category)) end
+        return text and { text = text, category = category }
+    end, function(made)
+        Add(made.text, GetChatCategoryColor(made.category))
     end, key, Done)
 end
 

@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.04
+- Chat times and copy: after a login or /reloadui each chat box gets its old lines in one go again. In .03 they came a few per frame and every box scrolled through them. They are still made ready over several frames, so the freeze stays away.
+
 ## 2027.01.01.03
 - Chat times and copy: the old chat lines come back a few per frame after a login or /reloadui. All at once froze the game for about a second (measured). New lines still land after the old ones.
 - UI tweaks, "Dark backs": the dark back of the right-hand window (bag, merchant, transmute, scribing) reaches 40 further left, over the lighter band at its edge.
