@@ -1,15 +1,42 @@
 -- Fury's Quality of Life - UI tweaks: taller lists and slimmer rows. The game's bag, bank, store and
--- crafting windows all hang on one shared background, so making that one taller makes all of them
--- taller. Rows get slimmer through the game's own "row height" call. Off means off: nothing is
--- changed until a switch is on, and turning it off puts the game's own sizes back.
+-- crafting windows hang on one shared background, the other windows on a few more: each background
+-- and window is anchored to the screen's top and bottom. Rows get slimmer through the game's own
+-- "row height" call. Off means off: nothing is changed until a switch is on, and turning it off puts
+-- the game's own sizes back.
 
 local QOL = FurysQualityOfLife
 
 local EVENT_NAME = QOL.name .. "UiLists"
 local GAME_ROW = 52
-local GAME_PANEL_HEIGHT, GAME_PANEL_Y = 750, 20
-local ART_SIZE, ART_X, ART_Y = 1024, -65, -75
-local ROOM_ABOVE, ROOM_BELOW = 140, 120
+-- The game's window background, measured from the middle of the screen.
+local GAME_BG_TOP, GAME_BG_BOTTOM, GAME_BG_HEIGHT = -355, 395, 750
+local ROOM_BAR, ROOM_FREE, ROOM_BELOW = 100, 20, 95
+local SIDE_PANEL_HEIGHT, SIDE_PANEL_BELOW = 750, 20
+local ART, STRETCH, RIDE = 1, 2, 3
+local CORNERS = { [RIGHT] = { TOPRIGHT, BOTTOMRIGHT }, [LEFT] = { TOPLEFT, BOTTOMLEFT } }
+local BACKGROUNDS = { "ZO_SharedRightPanelBackground", "ZO_SharedRightBackground", "ZO_SharedStatsBackground",
+    "ZO_SharedWideRightBackground", "ZO_SharedThinRightBackground", "ZO_SharedTreeUnderlay" }
+local WINDOWS = { "ZO_Skills", "ZO_CompanionSkills_Panel_Keyboard", "ZO_StatsPanel", "ZO_QuestJournal",
+    "ZO_QuestJournalQuestsPanel", "ZO_QuestJournalRumorsPanel", "ZO_Cadwell", "ZO_LoreLibrary", "ZO_Achievements",
+    "ZO_AntiquityJournal_Keyboard_TopLevel", "ZO_AntiquityLore_Keyboard_TopLevel", "ZO_Leaderboards",
+    "ZO_CollectionsBook_TopLevel", "ZO_ItemSetsBook_Keyboard_TopLevel", "ZO_SpecializedCollection_Book_Keyboard",
+    "ZO_TributePatronBook_Keyboard_TopLevel", "ZO_OutfitStylesBook_Keyboard_TopLevel", "ZO_HousingBook_Keyboard",
+    "ZO_DLCBook_Keyboard", "ZO_CompanionCharacter_Keyboard_TopLevel", "ZO_CompanionCollectionBook_Panel_Keyboard",
+    "ZO_KeyboardFriendsList", "ZO_KeyboardIgnoreList", "ZO_Notifications", "ZO_MailInbox",
+    "ZO_GiftInventory_Keyboard_TopLevel", "ZO_GroupMenu_Keyboard", "ZO_CampaignBrowser", "ZO_GuildHome",
+    "ZO_GuildRoster", "ZO_GuildRanks", "ZO_GuildHistory_Keyboard_TL", "ZO_GuildBrowser_Keyboard_TopLevel",
+    "ZO_GuildBrowser_GuildList_Keyboard_TopLevel", "ZO_GuildBrowser_ApplicationsList_Keyboard_TopLevel",
+    "ZO_GuildRecruitment_Keyboard_TopLevel", "ZO_GuildRecruitment_ApplicationsList_Keyboard_TopLevel",
+    "ZO_GuildRecruitment_Blacklist_Keyboard_TopLevel", "ZO_Help", "ZO_TradingHouse",
+    "ZO_RestyleStationTopLevel_Keyboard" }
+-- These have nothing that can grow: they only go up with the top of their background.
+local FIXED = { "ZO_SharedTitle", "ZO_SharedRightPanelTitle", "ZO_MainMenuSceneGroupBar", "ZO_GuildSelector",
+    "ZO_TradingHouseTitle", "ZO_MailSend", "ZO_Trade", "ZO_GuildCreate", "ZO_GuildHeraldry",
+    "ZO_GuildMailManagement", "ZO_CampaignOverview", "ZO_PlayerEmote_Keyboard_TopLevel",
+    "ZO_Daily_Login_Rewards_Keyboard", "ZO_HelpCustomerService_Keyboard",
+    "ZO_GuildBrowser_GuildInfo_Keyboard_TopLevel", "ZO_GuildBrowser_ApplicationsDefaultMessage_Keyboard_TopLevel",
+    "ZO_GuildRecruitment_ApplicationsDefaultMessage_Keyboard_TopLevel", "ZO_GuildListing_Keyboard_TopLevel",
+    "ZO_GuildRecruitment_GuildListingInfo_Keyboard_TopLevel" }
 local ICON_MAX, ICON_MARGIN, ICON_X = 40, 8, 70
 local STATUS_SIZE = 32
 local GAME_FONT, SLIM_FONT = "ZoFontGameShadow", "$(BOLD_FONT)|$(KB_15)|soft-shadow-thin"
@@ -18,28 +45,112 @@ local SLIM_FONT_UNDER = 48
 local rowHeight = GAME_ROW
 local watched = {}
 local tall, resizing, stillIcons = false, false, false
+local topBar, barWatched = false, false
+local gamePlace, gameArt = {}, {}
 local MENU_ROW, MENU_X = ZO_SCENE_MENU_HEIGHT, -40
 local shortTop = false
 
--- The shared background
-local function FitPanel()
-    local panel = ZO_SharedRightPanelBackground
-    local height = GuiRoot:GetHeight() - ROOM_ABOVE - ROOM_BELOW
-    local grow = tall and height > GAME_PANEL_HEIGHT
-    panel:ClearAnchors()
-    if grow then
-        panel:SetAnchor(TOPRIGHT, GuiRoot, TOPRIGHT, 0, ROOM_ABOVE)
-        panel:SetAnchor(BOTTOMRIGHT, GuiRoot, BOTTOMRIGHT, 0, -ROOM_BELOW)
-    else
-        height = GAME_PANEL_HEIGHT
-        panel:SetAnchor(RIGHT, GuiRoot, RIGHT, 0, GAME_PANEL_Y)
-        panel:SetHeight(height)
+-- Every window is placed from the game's own spot: a window another addon has moved is left alone.
+local function GamePlace(control)
+    local place = gamePlace[control]
+    if place ~= nil then return place end
+    local set, point, to, toPoint, x, y = control:GetAnchor(0)
+    local more = control:GetAnchor(1)
+    place = false
+    if set and not more and to == GuiRoot and CORNERS[point] and toPoint == point then
+        place = { point = point, x = x, y = y, height = control:GetHeight() }
     end
-    local stretch = height / GAME_PANEL_HEIGHT
-    local art = panel:GetNamedChild("Left")
-    art:SetDimensions(ART_SIZE, ART_SIZE * stretch)
-    art:ClearAnchors()
-    art:SetAnchor(TOPLEFT, panel, TOPLEFT, ART_X, ART_Y * stretch)
+    gamePlace[control] = place
+    return place
+end
+
+local function GameArt(art)
+    local was = gameArt[art]
+    if was then return was end
+    local _, point, to, toPoint, x, y = art:GetAnchor(0)
+    was = { point = point, to = to, toPoint = toPoint, x = x, y = y, width = art:GetWidth(), height = art:GetHeight() }
+    gameArt[art] = was
+    return was
+end
+
+-- The art of a background is stretched by as much as the background grew.
+local function FitArt(control, scale)
+    for i = 1, control:GetNumChildren() do
+        local art = control:GetChild(i)
+        local was = GameArt(art)
+        art:SetDimensions(was.width, was.height * scale)
+        art:ClearAnchors()
+        art:SetAnchor(was.point, was.to, was.toPoint, was.x, was.y * scale)
+    end
+end
+
+-- kind: STRETCH reaches from top to bottom, RIDE keeps its height and goes up with the top.
+local function Place(control, kind, grow, top)
+    local place = GamePlace(control)
+    if not place then return end
+    local corners = CORNERS[place.point]
+    local fromTop = top + place.y - GAME_BG_TOP
+    control:ClearAnchors()
+    if not grow then
+        control:SetAnchor(place.point, GuiRoot, place.point, place.x, place.y)
+    elseif kind == RIDE then
+        control:SetAnchor(place.point, GuiRoot, corners[1], place.x, fromTop)
+    else
+        local half = place.height / 2
+        control:SetAnchor(corners[1], GuiRoot, corners[1], place.x, fromTop - half)
+        control:SetAnchor(corners[2], GuiRoot, corners[2], place.x, place.y + half - GAME_BG_BOTTOM - ROOM_BELOW)
+    end
+    if kind == RIDE then return end
+    local height = place.height
+    if grow then
+        height = height + GuiRoot:GetHeight() - top - ROOM_BELOW - GAME_BG_HEIGHT
+    else
+        control:SetHeight(height)
+    end
+    if kind == ART then FitArt(control, height / place.height) end
+end
+
+local function PlaceAll(names, kind, grow, top)
+    for _, name in ipairs(names) do
+        local control = _G[name]
+        if control then Place(control, kind, grow, top) end
+    end
+end
+
+-- The panel beside the character's numbers hangs on that window and has a fixed height of its own.
+local function FitSidePanel(grow)
+    local panel, window = ZO_AdvancedStatsPanel, ZO_StatsPanel
+    if not (panel and GamePlace(window)) then return end
+    panel:ClearAnchors()
+    panel:SetAnchor(TOPRIGHT, window, TOPLEFT)
+    if grow then
+        panel:SetAnchor(BOTTOMRIGHT, window, BOTTOMLEFT, 0, SIDE_PANEL_BELOW)
+    else
+        panel:SetHeight(SIDE_PANEL_HEIGHT)
+    end
+end
+
+-- With the game's top menu on screen the windows start under it, without it near the screen's top.
+local function FitPanel()
+    local top = topBar and ROOM_BAR or ROOM_FREE
+    local grow = tall and GuiRoot:GetHeight() - ROOM_BAR - ROOM_BELOW > GAME_BG_HEIGHT
+    PlaceAll(BACKGROUNDS, ART, grow, top)
+    PlaceAll(WINDOWS, STRETCH, grow, top)
+    PlaceAll(FIXED, RIDE, grow, top)
+    FitSidePanel(grow)
+end
+
+local function WatchTopBar()
+    if barWatched then return end
+    barWatched = true
+    local bar = MAIN_MENU_KEYBOARD.categoryBarFragment
+    topBar = bar:IsShowing()
+    bar:RegisterCallback("StateChange", function(_, state)
+        local showing = state == SCENE_FRAGMENT_SHOWING
+        if not (showing or state == SCENE_FRAGMENT_HIDDEN) or showing == topBar then return end
+        topBar = showing
+        if tall then FitPanel() end
+    end)
 end
 
 local function WatchScreenSize(on)
@@ -161,6 +272,7 @@ function QOL.RefreshUiLists()
     local wantTall = sv.uiTallLists == true
     if wantTall ~= tall then
         tall = wantTall
+        WatchTopBar()
         FitPanel()
         WatchScreenSize(tall)
     end

@@ -604,7 +604,7 @@ Open it with `/fcraftorder`, the button in its settings box, or a key you can bi
 
 *Starts turned off.*  
 
-- **Taller lists:** the bag, bank, store, fence, stable and crafting windows reach from just under the top menu down to the key bar, so far more items show at once. The game's own window art is kept and stretched to fit.
+- **Taller lists:** the game's windows with a list use the whole height of the screen: bag, bank, store, crafting, skills, journal, character, collections, guild, mail and more. They start under the top menu, or near the top of the screen where there is no top menu, and end at the key bar. The game's window art is stretched to fit.
 - **Slimmer rows:** item rows in those lists get lower, with a smaller icon and name. A slider sets the height (the game's own is 52).
 - **Shorter top in the bag:** the row with ITEMS and the bag's tabs moves to just above the window, so the list starts higher.
 - **Item icons keep their size:** an item's icon no longer grows while your mouse is on its row.

@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2026.12.31.34
+- UI tweaks, Taller lists: now also the skills, quest journal, character (with Advanced Stats), collections, achievements, lore library, mail, friends, guild, group, Alliance War, help and guild store windows. Windows with nothing that can grow (send mail, trade and a few more) only move up with the rest.
+- UI tweaks, Taller lists: uses more of the screen. Where the game's top menu is not on screen (bank, store, crafting) the windows start near the top of the screen; with the top menu they start right under it. The bottom ends closer to the key bar.
+- A window that another addon has already moved is left alone.
+- A reload of the UI is enough.
+
 ## 2026.12.31.33
 - Chat times and copy: new switch "Travel in the menu of a name". Right-click a name in the chat to travel to a player of your group, your friends or your guilds who is online.
 - Chat times and copy: new switch "Show when new lines come below". While you are scrolled up, a small sign at the bottom of the main chat says so; a click takes you down.

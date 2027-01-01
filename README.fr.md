@@ -594,7 +594,7 @@ Ouvrez-la avec `/fcraftorder`, le bouton de son encadré de réglages ou une tou
 
 *Désactivé au départ.*  
 
-- **Listes plus hautes :** les fenêtres de l'inventaire, de la banque, des marchands, du receleur, de l'écurie et de l'artisanat vont du dessous du menu du haut jusqu'à la barre des touches, pour voir bien plus d'objets à la fois. Le décor de fenêtre du jeu est gardé et étiré.
+- **Listes plus hautes :** les fenêtres du jeu avec une liste utilisent toute la hauteur de l'écran : inventaire, banque, marchands, artisanat, compétences, journal, personnage, collections, guilde, courrier et d'autres. Elles commencent sous le menu du haut, ou près du haut de l'écran là où il n'y a pas de menu du haut, et finissent à la barre des touches. Le décor de fenêtre du jeu est étiré pour s'adapter.
 - **Lignes plus fines :** les lignes de ces listes sont moins hautes, avec une icône et un nom plus petits. Un curseur règle la hauteur (52 dans le jeu).
 - **Haut de l'inventaire plus court :** la ligne du titre et des onglets passe juste au-dessus de la fenêtre, la liste commence plus haut.
 - **Les icônes gardent leur taille :** l'icône d'un objet ne grossit plus quand la souris est sur sa ligne.
