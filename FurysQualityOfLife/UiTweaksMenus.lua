@@ -63,8 +63,9 @@ local function FitKeyBar()
     StyleBar(KEYBIND_STRIP_STANDARD_STYLE)
     StyleBar(KEYBIND_STRIP_CHAMPION_KEYBOARD_STYLE)
     ZO_KeybindStripControl:SetHeight(height)
-    ZO_KeybindStripMungeBackground:SetHeight(height)
-    ZO_KeybindStripMungeBackgroundTexture:SetHeight(GAME_BAR_ART * height / GAME_BAR)
+    local back = ZO_KeybindStripMungeBackground
+    back:SetHeight(height)
+    back:GetNamedChild("Texture"):SetHeight(GAME_BAR_ART * height / GAME_BAR)
     -- The keys on screen right now take the new look at once; the rest take it when they come.
     for _, button in pairs(KEYBIND_STRIP.keybinds) do
         if type(button) == "userdata" then KEYBIND_STRIP:SetUpButton(button) end
