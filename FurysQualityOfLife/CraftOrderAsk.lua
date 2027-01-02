@@ -71,7 +71,10 @@ end
 
 local function MakeAsk()
     local T = QOL.Theme
-    local win = T.PopupWindow(NAME, W, -80)
+    local win = T.PopupWindow(NAME, W, 0)
+    -- the middle of the left third: the game's own questions come up in the middle of the screen
+    win:ClearAnchors()
+    win:SetAnchor(CENTER, GuiRoot, LEFT, zo_max(W / 2 + PAD, GuiRoot:GetWidth() / 6), -80)
     local function Text(name, font, color)
         local label = WINDOW_MANAGER:CreateControl(NAME .. name, win, CT_LABEL)
         label:SetFont(font)
@@ -148,6 +151,10 @@ local function PickCOD(order)
         run = function() I.OpenMail(order, true) end }
 end
 
+local function PickCancel()
+    return { text = GetString(SI_DIALOG_CANCEL), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_LATER_TIP), run = function() end }
+end
+
 local function PiecesLeft(order) return #order.links - I.SentCount(order) end
 
 -- A mail without C.O.D.: asks first when the order still has a tip to ask for.
@@ -164,7 +171,16 @@ function I.MailPlain(order)
         PickCOD(order),
         { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_FREE_YES), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_PLAIN_TIP),
             run = function() I.OpenMail(order, false) end, kind = "danger" },
-        { text = GetString(SI_DIALOG_CANCEL), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_LATER_TIP), run = function() end },
+        PickCancel(),
+    })
+end
+
+-- The mail window holds a mail the player wrote.
+function I.AskReplace(asCOD, onYes)
+    local tip = asCOD and SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_COD_TIP or SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_PLAIN_TIP
+    Ask(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER), GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_REPLACE), {
+        { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_REPLACE_YES), tip = GetString(tip), run = onYes },
+        PickCancel(),
     })
 end
 
@@ -197,7 +213,8 @@ end
 
 -- Once per order, after the station is closed. Later = the next ready order, if there is one.
 function I.ShowReady()
-    if IsUnitInCombat("player") then return end   -- the panel and the order page still say it
+    -- the panel and the order page still say it
+    if IsUnitInCombat("player") or SCENE_MANAGER:IsShowing("mailSend") then return end
     local list, shares = I.Left()
     for _, left in ipairs(list) do
         local order = left.order

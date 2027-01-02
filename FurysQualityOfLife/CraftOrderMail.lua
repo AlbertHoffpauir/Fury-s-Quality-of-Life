@@ -145,6 +145,9 @@ function FillMail(order, asCOD)
 end
 
 local function OpenMail(order, asCOD)
+    -- The mail closes the station, and a moment later "Order ready" would ask the same again.
+    order.told = true
+    I.CloseAsk()
     local function Go()
         MAIL_SEND:ComposeMailTo(order.name)
         SCENE_MANAGER:CallWhen("mailSend", SCENE_SHOWN, function() FillMail(order, asCOD) end)
@@ -153,9 +156,7 @@ local function OpenMail(order, asCOD)
     local subject, body = MAIL_SEND.subject:GetText(), MAIL_SEND.body:GetText()
     local ours = I.mailing and subject == I.mailing.subject and body == I.mailing.body
     if not ours and (subject ~= "" or body ~= "") then
-        QOL.Theme.Confirm(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER),
-            GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_REPLACE),
-            GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_REPLACE_YES), Go)
+        I.AskReplace(asCOD, Go)
         return
     end
     Go()

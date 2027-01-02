@@ -1,5 +1,10 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.24
+- Crafting order: when you already picked how to mail a finished order, "Order ready" no longer comes up over the mail and asks again.
+- Crafting order: its pop-ups sit in the left third of the screen, clear of the game's own questions in the middle.
+- Size: no change.
+
 ## 2027.01.01.23
 - Crafting order: the pieces are now made without Lazy Set Crafter and its window. You need LibLazyCrafting (in Minion, search for LibLazyCrafting).
 - Crafting order: a small panel says which station to go to next, how many pieces are left and which materials are missing. Glyphs are made last and go on the pieces by themselves. Your orders are still there after a reload.
