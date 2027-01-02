@@ -168,11 +168,12 @@ function B.Containers()
     return Box(Text(SI_FURYSQUALITYOFLIFE_CONTAINERS_2), On("openAll", "bonusOpen"), OpenAllPart(), BonusContainers())
 end
 
--- A button only, nothing runs until pressed (CraftOrder.lua).
+-- Nothing runs until an order is added (CraftOrder.lua).
 function B.CraftOrder()
     return Box(Text(SI_FURYSQUALITYOFLIFE_CRAFT_ORDER), nil, {
         Note(Text(SI_FURYSQUALITYOFLIFE_CRAFT_DESC)),
         Button(Text(SI_FURYSQUALITYOFLIFE_CRAFT_OPEN), Text(SI_FURYSQUALITYOFLIFE_CRAFT_OPEN_TIP), QOL.ToggleCraftOrder),
+        TickOn("craftAsk", Text(SI_FURYSQUALITYOFLIFE_CRAFT_ASK_SETTING), Text(SI_FURYSQUALITYOFLIFE_CRAFT_ASK_SETTING_TIP)),
     })
 end
 

@@ -122,7 +122,7 @@ Quality of Life 是一个装满小帮手的插件，用于日常游玩。它替�
 
 - [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html)：银行装备组的右键菜单项。
 - LibGroupCombatStats：与队伍分享、谁拉的怪，以及副本成绩卡上队友的数字。在 Minion 中搜索 LibGroupCombatStats。
-- Dolgubon's Lazy Set Crafter：制作订单。
+- LibLazyCrafting：制作订单。
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html)：Command Center 指示灯。
 
 ## 第一步
@@ -236,7 +236,7 @@ Quality of Life 是一个装满小帮手的插件，用于日常游玩。它替�
 
 ## 制作订单
 
-一个窗口，读取 Fury's Crafting 机器人在 Discord 上发布的制作订单，并把其中的装备放入 Dolgubon's Lazy Set Crafter 的队列。在 Discord 中复制整个订单，用 Ctrl+V 粘贴到窗口中，每件装备会显示为带有特性、雕文和风格的物品链接（或说明问题）。点击添加会把它们全部放入 Lazy Set Crafter 的队列；照常在制作台上制作。风格为“由工匠决定”的装备使用 Lazy Set Crafter 的自由风格选择。需要 Dolgubon's Lazy Set Crafter。“已接订单”保存你接下的每个订单：右键点击可邮寄已完成的装备（自动添加附件，每封 6 件；由你点击发送）、标为已完成或移除。  
+读取 Fury's Crafting 机器人在 Discord 上发布的制作订单，并在制作台上制作其中的装备。在 Discord 中复制整个订单，用 Ctrl+V 粘贴到窗口中，然后点击添加。一个小面板会指出下一个制作台，直到全部完成。“已接订单”保存你接下的每个订单：点击一个订单，它的按钮可以邮寄已完成的装备（自动添加附件，每封 6 件；由你点击发送）、停止、标为已完成或移除。 每件装备显示为带有特性、雕文和风格的物品链接，或者说明哪里有问题。下方列出所需材料和你拥有的数量。风格为“由工匠决定”的装备会使用你材料最多的基础风格。 **在制作台制作前询问**: 当你打开的制作台上有订单装备可制作时，会弹出列表，在你点击“开始制作”之前不会制作任何东西。关闭：打开制作台后立即开始制作。 需要 LibLazyCrafting。  
 用 `/fcraftorder`、设置框中的按钮或按键打开。
 
 ## 分解

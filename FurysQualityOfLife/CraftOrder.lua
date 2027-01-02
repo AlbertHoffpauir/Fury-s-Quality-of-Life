@@ -1,6 +1,6 @@
 -- Fury's Quality of Life - Crafting order. Reads the one-line order code that the Fury's Crafting
--- Discord bot posts and puts each piece in Dolgubon's Lazy Set Crafter's queue. Paste the Discord
--- message into the box, press Add. The code: LSC1;@name;CP160;quality;style;tip|piece|piece...
+-- Discord bot posts. Paste the Discord message into the box, press Add. CraftOrderQueue.lua has the
+-- pieces made at the stations. The code: LSC1;@name;CP160;quality;style;tip|piece|piece...
 
 local QOL = FurysQualityOfLife
 QOL.orderInner = {}   -- what the Crafting order files share
@@ -25,11 +25,12 @@ local WEAPONS = {
 -- Armor slots a0-a6 (head, shoulders, chest, hands, waist, legs, feet) -> LibLazyCrafting's armor
 -- order (chest 1, feet 2, hands 3, head 4, legs 5, shoulders 6, waist 7).
 local ARMOR_ORDER = { [0] = 4, [1] = 6, [2] = 1, [3] = 3, [4] = 7, [5] = 5, [6] = 2 }
+-- Ring 1, necklace 2: what LibLazyCrafting's requests want for every set
+local JEWELRY = { [0] = 2, [1] = 1, [2] = 1 }
 local EQUIP = { [0] = EQUIP_TYPE_NECK, [1] = EQUIP_TYPE_RING, [2] = EQUIP_TYPE_RING }
 
 local function Ready()
     return LibLazyCrafting ~= nil and LibLazyCrafting.getItemLinkFromParticulars ~= nil
-        and DolgubonSetCrafter ~= nil and DolgubonSetCrafter.addByItemLinkToQueue ~= nil
 end
 
 local function Split(text, sep)
@@ -44,9 +45,8 @@ local function MakeLink(station, pattern, isCP, level, style, trait, set, qualit
         station, set, quality, potency, essence, aspect)
 end
 
--- One piece of the code -> { link } or { problem }. Gear is made at level 1, at every even level from
--- 4 to 50, and at CP10 to CP160 in tens. Any other level in a hand-edited order gave a Lua error in
--- the link builder.
+-- Gear is made at level 1, at every even level from 4 to 50, and at CP10 to CP160 in tens. Any other
+-- level in a hand-edited order gave a Lua error in the link builder.
 local function LevelOK(order)
     local level = order.level
     if level ~= zo_floor(level) then return false end
@@ -54,6 +54,7 @@ local function LevelOK(order)
     return level == 1 or (level >= 4 and level <= 50 and level % 2 == 0)
 end
 
+-- One piece of the code -> { link, gear } or { problem }; gear = what CraftOrderQueue.lua has made.
 local function ReadPiece(token, order)
     local f = Split(string.gsub(token, "%s", ""), ",")
     if f[1] == "g" and LevelOK(order) then
@@ -111,7 +112,9 @@ local function ReadPiece(token, order)
     if not link then
         return { problem = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_BAD_PIECE), text = token }
     end
-    return { link = link }
+    return { link = link, gear = { station = station, pattern = pattern or JEWELRY[slot], isCP = order.isCP,
+        level = order.level, style = style, trait = trait, set = set, quality = quality,
+        enchant = Glyphs.Runes(enchant, order.isCP, order.level, quality) and enchant } }
 end
 
 -- Reads the whole box. The code may sit anywhere in the pasted Discord message.
@@ -174,11 +177,12 @@ local function Refresh()
     local found = Read(I.win.box:GetText())
     local lines = {}
     if not Ready() then
-        lines[1] = T.WARN:Colorize(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NEED_LSC))
+        lines[1] = T.WARN:Colorize(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NEED_LIB))
     elseif found == nil and I.win.box:GetText() ~= "" then
         lines[1] = T.WARN:Colorize(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NO_CODE))
     end
     for _, piece in ipairs(pieces) do lines[#lines + 1] = Line(piece) end
+    I.AddMaterials(lines, pieces)
     I.win.who:SetText(found and who or "")
     I.win.list:SetText(table.concat(lines, "\n"))
     ZO_Scroll_ResetToTop(I.win.list.scroll)
@@ -190,23 +194,11 @@ end
 
 -- Accepted orders: the saved list
 --   sv.craftOrders = { { name, level, tip, time, links = { ... }, sent = { [n] = true }, mails, cod, done } }
---   cod = the part of the tip already asked as COD; for glyphs see CraftOrderGlyphs.lua
+--   cod = the part of the tip already asked as COD; what the crafting adds: CraftOrderQueue.lua
 local function Orders()
     local sv = QOL.SV()
     if not sv.craftOrders then sv.craftOrders = {} end
     return sv.craftOrders
-end
-
-local function Queue(order)
-    local gear = 0
-    for _, link in ipairs(order.links) do
-        if not Glyphs.Is(link) then
-            DolgubonSetCrafter.addByItemLinkToQueue(link)
-            gear = gear + 1
-        end
-    end
-    if gear > 0 then QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ADDED), gear, order.name)) end
-    Glyphs.Queue(order)
 end
 
 local function SentCount(order)
@@ -275,8 +267,6 @@ local function ShareOut(first)
     return shares
 end
 
-QOL.CraftShareOut = ShareOut
-
 local function OpenCount()
     local n = 0
     for _, order in ipairs(Orders()) do if not order.done then n = n + 1 end end
@@ -294,24 +284,26 @@ end
 local function Accept(order, text)
     local orders = Orders()
     orders[#orders + 1] = order
-    Queue(order)
     if I.win.box:GetText() == text then I.win.box:SetText("") end   -- OnTextChanged refreshes the list
     TabTexts()
+    I.StartOrder(order)
 end
 
 local function Add()
     if not Ready() then return end
-    local links, glyphs = {}, {}
+    local links, glyphs, gear = {}, {}, {}
     for _, piece in ipairs(pieces) do
         if piece.link then
             links[#links + 1] = piece.link
             glyphs[#links] = piece.runes
+            gear[#links] = piece.gear
         end
     end
     if #links == 0 then return end
     -- complete before the question below: the box can change while it is open
     local order = { name = orderName, level = orderLevel, tip = orderTip, time = os.time(),
-        links = links, sent = {}, done = false, glyphs = next(glyphs) and glyphs, account = GetDisplayName() }
+        links = links, sent = {}, done = false, glyphs = next(glyphs) and glyphs, gear = next(gear) and gear,
+        account = GetDisplayName() }
     local text, same = I.win.box:GetText(), table.concat(links)
     for _, old in ipairs(Orders()) do
         if not old.done and old.name == orderName and table.concat(old.links) == same then
@@ -324,5 +316,5 @@ local function Add()
     Accept(order, text)
 end
 
-I.NAME, I.Ready, I.Line, I.Refresh, I.Orders, I.Queue, I.SentCount = NAME, Ready, Line, Refresh, Orders, Queue, SentCount
-I.CraftedIn, I.TakeMatch, I.ShareOut, I.TabTexts, I.Add = CraftedIn, TakeMatch, ShareOut, TabTexts, Add
+I.NAME, I.Ready, I.Line, I.Refresh, I.Orders, I.SentCount = NAME, Ready, Line, Refresh, Orders, SentCount
+I.CraftedIn, I.TakeMatch, I.ShareOut, I.TabTexts, I.Add, I.SamePiece = CraftedIn, TakeMatch, ShareOut, TabTexts, Add, SamePiece

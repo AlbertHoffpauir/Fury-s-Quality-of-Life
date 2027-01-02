@@ -120,7 +120,7 @@ Optional, each for one helper:
 
 - [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html): the right-click entries of Gear sets at the bank.
 - LibGroupCombatStats: Share with your group, Who pulled, and your groupmates' numbers on the Run Scorecard. In Minion, search for LibGroupCombatStats.
-- Dolgubon's Lazy Set Crafter: Crafting order.
+- LibLazyCrafting: Crafting order.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): the Command Center lights.
 
 ## First steps
@@ -234,7 +234,7 @@ The game's own combat log (`/encounterlog`) writes every hit, heal and buff of a
 
 ## Crafting order
 
-A window that reads a crafting order posted by the Fury's Crafting bot on Discord and puts its pieces in Dolgubon's Lazy Set Crafter's queue. Copy the whole order in Discord, paste it in the window with Ctrl+V, and each piece shows as an item link with its trait, glyph and style (or what is wrong with it). Add puts them all in Lazy Set Crafter's queue; craft them at the stations as usual. Glyphs ordered by themselves are made when you open an enchanting station. Pieces in the crafter's choice style use Lazy Set Crafter's free style choice. Needs Dolgubon's Lazy Set Crafter. Accepted orders keeps every order you took: right-click one to mail its finished pieces (they are attached for you, 6 a mail; you press Send), mark it done or remove it.  
+Reads a crafting order posted by the Fury's Crafting bot on Discord and has its pieces made at the crafting stations. Copy the whole order in Discord, paste it in the window with Ctrl+V, then press Add. A small panel names the next station until every piece is made. Accepted orders keeps every order you took: click one and its buttons mail the finished pieces (they are attached for you, 6 a mail; you press Send), stop it, mark it done or remove it. Each piece shows as an item link with its trait, glyph and style, or says what is wrong with it, and the materials are listed below with how many you have. Pieces in the crafter's choice style use a basic style you have the most material for. **Ask before crafting at a station**: When you open a crafting station and an order has pieces to make there, a pop-up lists them and nothing is made until you press Start crafting. Off: crafting starts as soon as you open the station. Needs LibLazyCrafting.  
 Open it with `/fcraftorder`, the button in its settings box, or a key you can bind.
 
 ## Deconstruct

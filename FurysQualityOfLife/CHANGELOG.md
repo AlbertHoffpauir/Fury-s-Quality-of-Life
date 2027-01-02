@@ -1,5 +1,16 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.23
+- Crafting order: the pieces are now made without Lazy Set Crafter and its window. You need LibLazyCrafting (in Minion, search for LibLazyCrafting).
+- Crafting order: a small panel says which station to go to next, how many pieces are left and which materials are missing. Glyphs are made last and go on the pieces by themselves. Your orders are still there after a reload.
+- Crafting order: before a station makes anything, a pop-up lists the pieces and asks. You can turn that off in the settings, under Crafting order.
+- Crafting order: click an accepted order and it shows buttons for what you can do with it right now: craft, stop, mail, mark done, remove. Right-click still works.
+- Crafting order: when everything is in your backpack, "Order ready" offers to mail it. Mailing without C.O.D. asks first when the order has a tip.
+- Crafting order: the New order tab lists the materials and how many you have.
+- Orders you accepted before this version stay in Lazy Set Crafter's queue. You can still mail them from here.
+- There are new files: restart the game once, /reloadui is not enough.
+- Size: five new files and about 75 texts in each language. At login it reads your saved orders; stations are only watched while an order is open.
+
 ## 2027.01.01.22
 - UI tweaks, "Shorter top": on the Send mail page the bag's search box sat on the line under the mail window's top bar. It now sits one row lower, left of the filter icons.
 

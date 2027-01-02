@@ -122,7 +122,7 @@ Opcionales, cada una para una ayuda:
 
 - [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html): las entradas de clic derecho de Conjuntos en el banco.
 - LibGroupCombatStats: Compartir con tu grupo, Quién inició, y los números de tus compañeros de grupo en la Tarjeta de puntuación de partida. En Minion, busca LibGroupCombatStats.
-- Dolgubon's Lazy Set Crafter: Pedido de artesanía.
+- LibLazyCrafting: Pedido de artesanía.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): las Luces de Command Center.
 
 ## Primeros pasos
@@ -236,7 +236,7 @@ El propio registro de combate del juego (`/encounterlog`) escribe cada golpe, cu
 
 ## Pedido de artesanía
 
-Una ventana que lee un pedido de artesanía publicado por el bot Fury's Crafting en Discord y pone sus piezas en la cola de Dolgubon's Lazy Set Crafter. Copia el pedido entero en Discord y pégalo en la ventana con Ctrl+V. Cada pieza se muestra como un enlace de objeto con su rasgo, glifo y estilo (o lo que le pasa). Añadir las pone todas en la cola de Lazy Set Crafter; fabrícalas en las estaciones como siempre. Las piezas con el estilo «a elección del artesano» usan la elección libre de estilo de Lazy Set Crafter. Necesita Dolgubon's Lazy Set Crafter. Pedidos aceptados guarda cada pedido: haz clic derecho en uno para enviar sus piezas terminadas (se adjuntan por ti, 6 por correo; tú pulsas Enviar), marcarlo como terminado o quitarlo.  
+Lee un pedido de artesanía publicado por el bot Fury's Crafting en Discord y hace que sus piezas se fabriquen en las estaciones de artesanía. Copia el pedido entero en Discord, pégalo en la ventana con Ctrl+V y pulsa Añadir. Un panel pequeño indica la siguiente estación hasta que todo esté hecho. Pedidos aceptados guarda cada pedido: haz clic en uno y sus botones envían las piezas terminadas (se adjuntan por ti, 6 por correo; tú pulsas Enviar), lo detienen, lo marcan como terminado o lo quitan. Cada pieza se muestra como un enlace de objeto con su rasgo, glifo y estilo, o dice qué le pasa. Debajo se listan los materiales y cuántos tienes. Las piezas con el estilo «a elección del artesano» usan el estilo básico del que tengas más material. **Preguntar antes de fabricar en una estación**: Cuando abres una estación donde un pedido tiene piezas por hacer, una ventana las lista y no se fabrica nada hasta que pulses Empezar a fabricar. Desactivado: la fabricación empieza en cuanto abres la estación. Necesita LibLazyCrafting.  
 Ábrela con `/fcraftorder`, el botón de su cuadro de ajustes o una tecla.
 
 ## Desmantelar

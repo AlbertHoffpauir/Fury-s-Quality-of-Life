@@ -707,15 +707,25 @@ The Command Center counts it every few seconds. Without it installed, nothing he
 
 ## CraftOrder.lua
 
-Three files: CraftOrder.lua reads an order and shares the crafted pieces out, CraftOrderMail.lua mails them,
-CraftOrderWindow.lua is the window with its two tabs.
+Ten files, in load order:
+
+- CraftOrderCOD.lua: which part of the tip a mail asks for.
+- CraftOrderGlyphs.lua: reads glyphs, compares them, finds their runes.
+- CraftOrder.lua: reads an order, keeps the accepted ones, shares the crafted pieces out.
+- CraftOrderMail.lua: mails them.
+- CraftOrderQueue.lua: what is left to make, and the requests to LibLazyCrafting at an open station.
+- CraftOrderNeeds.lua: materials of a pasted order, and why a station could not make a piece.
+- CraftOrderAsk.lua: the pop-ups (question at a station, "Order ready", mail without C.O.D.) and the button row.
+- CraftOrderStops.lua: the way through an order, stop by stop, and what to do now.
+- CraftOrderPanel.lua: the small panel that shows it.
+- CraftOrderWindow.lua: the window with its two tabs, and the choices for an order by its stage.
 
 Above `local QOL = FurysQualityOfLife`:
 
 ```text
 Fury's Quality of Life - Crafting order
-Reads the one-line order code that the Fury's Crafting Discord bot posts and puts each piece in
-Dolgubon's Lazy Set Crafter's queue. Paste the Discord message into the box, press Add.
+Reads the one-line order code that the Fury's Crafting Discord bot posts and has each piece
+made through LibLazyCrafting. Paste the Discord message into the box, press Add.
 
 The code: LSC1;@name;CP160;quality;style;tip|piece|piece...
   w1-w3 = slot,weapon,set,trait,enchant[,quality,style]   weapon 1 axe ... 7 dagger, 8 bow,
@@ -728,21 +738,19 @@ id of LibLazyCrafting's glyph list, quality 1-5, style = game style id (0 = craf
   g,slot,enchant[,quality]                               a glyph by itself; the slot is not used
 A piece's own quality/style win over the header's. Level "CP160" or a plain level ("50").
 
-How: LibLazyCrafting makes the item link of each piece (getItemLinkFromParticulars), and Lazy
-Set Crafter's own addByItemLinkToQueue reads it, as its mail import does. Neither addon is
-required: without them the window says what is missing. Nothing is built or registered until
-the window opens (only the slash command and the key exist before).
+How: LibLazyCrafting makes the item link of each piece (getItemLinkFromParticulars) and crafts it at the
+station. It is optional: without it the window says what is missing. Without an open order nothing is
+built or registered until the window opens.
 
-Accepted orders: Add also keeps the order in the window's second
-tab, so a crafter can take several at once. Each order shows how many of its pieces are done
-(found in the backpack or already mailed). Right-click: mail it (the pieces are attached, the
-crafter presses Send), mail it with the tip as COD, mark it done, queue it again, remove it.
+Accepted orders are the queue: they are saved, the library's own requests are not. At every station our
+requests are taken back and sent anew from what is left, and switched off when the station closes, so a
+request that can't be made never holds up another addon. Only the account that took the order makes it.
 
-Glyphs by themselves (CraftOrderGlyphs.lua): Lazy Set Crafter refuses them, so they go into our own
-LibLazyCrafting queue. It is filled when an enchanting station opens and stopped when it closes: the
-library forgets it at a reload, takes the oldest request first and does not check skill, so a request
-that stays would hold up other addons' writ glyphs on a character that can't make it. Only the
-account that took the order makes its glyphs. order.made remembers a glyph that another character made.
+Gear is made without its glyph. order.begun keeps the unique id of the new piece; it is then improved,
+and its glyph is made at any enchanting table and put on by the library. A glyph that already lies in the
+backpack is used first. order.made = finished once, so a piece that is sold or traded is not made again
+unless "Make lost pieces again" is pressed. Orders from before order.gear existed only get their loose
+glyphs made; their gear was queued in another addon.
 
 COD (CraftOrderCOD.lua): every mail asks for its pieces' share of the tip, the last mail for the rest. It goes by pieces,
 not by mails, because nobody knows how many mails an order takes when pieces are finished on

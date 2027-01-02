@@ -122,7 +122,7 @@ Facultatif, chacune pour une aide :
 
 - [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html) : les entrées du clic droit d'Ensembles à la banque.
 - LibGroupCombatStats : Partager avec votre groupe, Qui a engagé, et les chiffres de vos coéquipiers sur la Carte de score de partie. Dans Minion, cherchez LibGroupCombatStats.
-- Dolgubon's Lazy Set Crafter : Commande d'artisanat.
+- LibLazyCrafting : Commande d'artisanat.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) : les Voyants du Command Center.
 
 ## Premiers pas
@@ -236,7 +236,7 @@ Le journal de combat du jeu (`/encounterlog`) écrit chaque coup, soin et bonus 
 
 ## Commande d'artisanat
 
-Une fenêtre qui lit une commande d'artisanat publiée par le bot Fury's Crafting sur Discord et place ses pièces dans la file de Dolgubon's Lazy Set Crafter. Copiez toute la commande dans Discord et collez-la dans la fenêtre avec Ctrl+V. Chaque pièce s'affiche comme un lien d'objet avec son trait, son glyphe et son style (ou ce qui ne va pas). Ajouter les place toutes dans la file de Lazy Set Crafter ; fabriquez-les aux ateliers comme d'habitude. Les pièces au style « au choix de l'artisan » utilisent le choix de style libre de Lazy Set Crafter. Nécessite Dolgubon's Lazy Set Crafter. Commandes acceptées garde chaque commande : clic droit pour envoyer ses pièces finies (jointes pour vous, 6 par courrier ; vous appuyez sur Envoyer), la marquer comme terminée ou la retirer.  
+Lit une commande d'artisanat publiée par le bot Fury's Crafting sur Discord et fait fabriquer ses pièces aux ateliers. Copiez toute la commande dans Discord, collez-la dans la fenêtre avec Ctrl+V, puis appuyez sur Ajouter. Un petit panneau indique le prochain atelier jusqu'à ce que tout soit fabriqué. Commandes acceptées garde chaque commande : cliquez sur l'une d'elles et ses boutons envoient les pièces finies (jointes pour vous, 6 par courrier ; vous appuyez sur Envoyer), l'arrêtent, la marquent comme terminée ou la retirent. Chaque pièce s'affiche comme un lien d'objet avec son trait, son glyphe et son style, ou indique ce qui ne va pas. Les matériaux sont listés en dessous, avec ce que vous avez. Les pièces au style « au choix de l'artisan » prennent le style de base dont vous avez le plus de matériaux. **Demander avant de fabriquer à un atelier**: Quand vous ouvrez un atelier où une commande a des pièces à faire, une fenêtre les liste et rien n'est fabriqué tant que vous n'appuyez pas sur Lancer la fabrication. Désactivé : la fabrication commence dès l'ouverture de l'atelier. Nécessite LibLazyCrafting.  
 Ouvrez-la avec `/fcraftorder`, le bouton de son encadré de réglages ou une touche.
 
 ## Déconstruire

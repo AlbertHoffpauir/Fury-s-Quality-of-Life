@@ -60,6 +60,7 @@ local function AfterSend()
     order.mails = (order.mails or 0) + 1
     local sent = SentCount(order)
     if sent == #order.links then order.done = true end
+    I.OrdersChanged()
     QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_SENT), order.name, sent, #order.links))
     -- the game takes 6 items a mail: the next one is filled in at once
     if not order.done and SCENE_MANAGER:IsShowing("mailSend") and MAIL_SEND.to:GetText() == ""

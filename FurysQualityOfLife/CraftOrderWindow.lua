@@ -1,11 +1,10 @@
 -- Crafting order: its window, with the New order and Accepted orders tabs. See CraftOrder.lua.
 
 local QOL = FurysQualityOfLife
-local CraftCOD, Glyphs = QOL.CraftCOD, QOL.CraftGlyphs
 local I = QOL.orderInner
-local NAME, Ready, Line, Refresh, Orders, Queue, SentCount = I.NAME, I.Ready, I.Line, I.Refresh, I.Orders, I.Queue, I.SentCount
+local NAME, Ready, Line, Refresh, Orders, SentCount = I.NAME, I.Ready, I.Line, I.Refresh, I.Orders, I.SentCount
 local CraftedIn, TakeMatch, ShareOut, TabTexts, Add = I.CraftedIn, I.TakeMatch, I.ShareOut, I.TabTexts, I.Add
-local PieceWords, StopWaiting, OpenMail = I.PieceWords, I.StopWaiting, I.OpenMail
+local PieceWords, StopWaiting = I.PieceWords, I.StopWaiting
 
 local SCENE = "FurysQualityOfLifeCraftOrder"
 local W, H = 760, 740
@@ -59,12 +58,14 @@ local function RowData(order, mine)
         status, color = SI_FURYSQUALITYOFLIFE_CRAFT_DONE, T.MUTED
     elseif sent + inBag == total then
         status, color = SI_FURYSQUALITYOFLIFE_CRAFT_READY, T.GOOD
+    elseif order.paused then
+        status, color = SI_FURYSQUALITYOFLIFE_CRAFT_STOPPED, T.MUTED
     elseif sent > 0 then
         status, color = SI_FURYSQUALITYOFLIFE_CRAFT_PART_SENT, T.BLUE
     else
         status, color = SI_FURYSQUALITYOFLIFE_CRAFT_MAKING, T.WARN
     end
-    return { order = order, mine = mine, made = sent + inBag, color = color, cells = {
+    return { order = order, mine = mine, made = sent + inBag, ready = I.IsReady(order, mine), inBag = inBag, color = color, cells = {
         name = order.name, level = order.level, tip = LibFury.Num(order.tip), time = T.Date(order.time),
         made = zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_N_OF_N), sent + inBag, total),
         status = GetString(status) } }
@@ -102,6 +103,7 @@ local function Remove(order)
             end
             if I.mailing and I.mailing.order == order then StopWaiting() end
             if I.win.picked == order then I.win.picked = nil end
+            I.OrdersChanged()
             ShowOrders()
         end, nil, "danger")
 end
@@ -117,6 +119,7 @@ end
 local function MarkDone(order)
     local function Close()
         order.done = true
+        I.OrdersChanged()
         ShowOrders()
     end
     local mine, lines, bank = ShareOut(order)[order], {}, nil
@@ -144,31 +147,64 @@ local function MarkDone(order)
         GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MARK_DONE), Close)
 end
 
+-- After a choice that changes the order: the list shows it at once.
+local function Then(job)
+    return function()
+        job()
+        ShowOrders()
+    end
+end
+
+local function CraftPicks(row)
+    local order = row.order
+    if not I.CanCraft(order) or row.ready then return {} end
+    local picks = {}
+    if I.InWork(order) then
+        picks[1] = { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_SHOW_STOP), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_SHOW_STOP_TIP),
+            run = function()
+                SCENE_MANAGER:Hide(SCENE)
+                I.PanelOn()
+            end }
+        picks[2] = { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_STOP), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_STOP_TIP),
+            run = Then(function() I.PauseOrder(order) end) }
+    else
+        picks[1] = { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAKE), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAKE_TIP),
+            run = Then(function() I.StartOrder(order) end) }
+    end
+    if #I.LostPieces(order, row.mine) > 0 then
+        picks[#picks + 1] = { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_AGAIN), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_AGAIN_TIP),
+            run = Then(function() I.MakeLostAgain(order, row.mine) end) }
+    end
+    return picks
+end
+
+-- What can be done with an order at its stage: the buttons under the list, and the right-click menu.
+local function Picks(row)
+    local order = row.order
+    local remove = { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_REMOVE), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_REMOVE_TIP),
+        run = function() Remove(order) end, kind = "danger" }
+    if order.done then
+        return { { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MARK_OPEN), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MARK_OPEN_TIP),
+            run = Then(function()
+                order.done = false
+                I.OrdersChanged()
+            end) }, remove }
+    end
+    local picks = CraftPicks(row)
+    -- Orders whose pieces this addon can't make are mailed with a list to attach by hand, as before.
+    if row.inBag > 0 or not I.CanCraft(order) then
+        for _, pick in ipairs(I.MailPicks(order)) do picks[#picks + 1] = pick end
+    end
+    if picks[1] then picks[1].kind = "main" end
+    picks[#picks + 1] = { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MARK_DONE), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MARK_DONE_TIP),
+        run = function() MarkDone(order) end }
+    picks[#picks + 1] = remove
+    return picks
+end
+
 local function RowMenu(row)
-    local order = row.data.order
     ClearMenu()
-    if not order.done then
-        AddMenuItem(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_TO), order.name),
-            function() OpenMail(order, false) end)
-        if CraftCOD.Offered(order, SentCount(order)) then
-            AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_COD), function() OpenMail(order, true) end)
-        end
-    end
-    AddMenuItem(GetString(order.done and SI_FURYSQUALITYOFLIFE_CRAFT_MARK_OPEN or SI_FURYSQUALITYOFLIFE_CRAFT_MARK_DONE),
-        function()
-            if not order.done then
-                MarkDone(order)
-                return
-            end
-            order.done = false
-            Glyphs.Watch()
-            ShowOrders()
-        end)
-    AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_SHOW_PIECES), function() Pick(order) end)
-    if Ready() and not order.done then
-        AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_AGAIN), function() Queue(order) end)
-    end
-    AddMenuItem(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_REMOVE), function() Remove(order) end)
+    for _, pick in ipairs(Picks(row.data)) do AddMenuItem(pick.text, pick.run) end
     ShowMenu(row.control)
 end
 
@@ -204,10 +240,25 @@ local function MakeRow(index)
     return row
 end
 
+-- The Status cell of a ready order is a button: with C.O.D. when the order has a tip left.
+local function MailButton(row)
+    local T = QOL.Theme
+    row.mail = T.Button(row.control:GetName() .. "Mail", row.control, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MAIL_IT), function()
+        T.HideTip()
+        I.MailPicks(row.data.order)[1].run()
+    end, function() return I.MailPicks(row.data.order)[1].tip end, "main")
+    row.mail:SetHeight(ROW_H - 4)
+    row.mail:SetAnchor(LEFT, row.cells.status, LEFT, 0, 0)
+    T.FitButton(row.mail)
+end
+
 local function FillRow(row, data)
     row.data = data
     for key, cell in pairs(row.cells) do cell:SetText(data.cells[key]) end
     row.cells.status:SetColor(data.color:UnpackRGBA())
+    row.cells.status:SetHidden(data.ready)
+    if data.ready and not row.mail then MailButton(row) end
+    if row.mail then row.mail:SetHidden(not data.ready) end
     row.light:SetHidden(data.order ~= I.win.picked)
     row.light:SetAlpha(0.25)
     row.control:SetHidden(false)
@@ -219,9 +270,11 @@ local function FillPieces(row)
     if not row then
         I.win.piecesHead:SetText(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_PICK_ONE))
         I.win.pieces:SetText("")
+        I.FillButtons(I.win.picks, {}, W - 32)
         return
     end
     local order, lines = row.order, {}
+    I.FillButtons(I.win.picks, Picks(row), W - 32)
     I.win.piecesHead:SetText(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_PIECES_OF), order.name))
     for i, link in ipairs(order.links) do
         local state = T.WARN:Colorize(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_P_TO_MAKE))
@@ -319,8 +372,11 @@ local function MakeOrdersPage(page)
     I.win.empty:SetAnchor(TOPRIGHT, page, TOPRIGHT, -6, 74)
     I.win.piecesHead = Label(NAME .. "PiecesHead", page, T.FONT_BODY, T.WARN)
     I.win.piecesHead:SetAnchor(TOPLEFT, scroll, BOTTOMLEFT, 6, 10)
+    I.win.picks = WINDOW_MANAGER:CreateControl(NAME .. "Picks", page, CT_CONTROL)
+    I.win.picks:SetWidth(W - 32)
+    I.win.picks:SetAnchor(TOPLEFT, I.win.piecesHead, BOTTOMLEFT, 0, 6)
     I.win.pieces = PieceList(NAME .. "Pieces", page, T.FONT_SMALL)
-    I.win.pieces.scroll:SetAnchor(TOPLEFT, I.win.piecesHead, BOTTOMLEFT, 0, 6)
+    I.win.pieces.scroll:SetAnchor(TOPLEFT, I.win.picks, BOTTOMLEFT, 0, 8)
     I.win.pieces.scroll:SetAnchor(BOTTOMRIGHT, page, BOTTOMRIGHT, 0, 0)
 end
 
@@ -462,5 +518,5 @@ end
 
 function QOL.InitCraftOrder()
     QOL.Theme.Slash(function() QOL.ToggleCraftOrder() end, "/fcraftorder")
-    Glyphs.Watch()
+    I.OrdersChanged()
 end
