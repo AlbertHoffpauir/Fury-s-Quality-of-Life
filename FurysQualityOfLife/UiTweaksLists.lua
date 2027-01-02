@@ -275,7 +275,11 @@ end
 local function FitRow(row)
     -- The game gives the price its own font again each time it fills a row.
     if row.furyRowHeight then FitNumbers(row) end
-    if (row.furyRowHeight or GAME_ROW) == rowHeight then return end
+    if (row.furyRowHeight or GAME_ROW) == rowHeight then
+        -- another addon's heading row of the game's height sets its own height again at each fill
+        if row.furyRowHeight then row:SetHeight(rowHeight) end
+        return
+    end
     row.furyRowHeight = rowHeight
     row:SetHeight(rowHeight)
     local icon = row:GetNamedChild("Button")

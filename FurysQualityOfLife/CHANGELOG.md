@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.02.02
+- UI tweaks, "Slimmer rows": in the Deconstruct and Improve lists a group heading from another addon could lie over the first item under it, so a click on that item hit the heading. The heading now gets the slim height too.
+
 ## 2027.01.02.01
 - Settings: a feature with no switch of its own, such as Crafting order, Housefly, Link my gear or Pledges, no longer says "Off" beside its name. It says nothing there.
 
