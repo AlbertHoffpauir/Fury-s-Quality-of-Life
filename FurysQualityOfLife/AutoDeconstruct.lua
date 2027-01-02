@@ -306,7 +306,7 @@ local POP_W, POP_PAD, ROW_H, ROWS_SHOWN = 600, 20, 44, 8
 local pop = nil
 
 local function QualityColor(quality)
-    return ZO_ColorDef:New(GetInterfaceColor(INTERFACE_COLOR_TYPE_ITEM_QUALITY_COLORS, quality))
+    return GetItemQualityColor(quality)
 end
 
 -- "Medium, Head, Divines" / "Bow, Precise" / "Ring, Arcane" / the item type for glyphs

@@ -2330,6 +2330,32 @@ SI_FURYSQUALITYOFLIFE_UI_ADDONS_TIP	hover tip of that check box | two lines |
 SI_FURYSQUALITYOFLIFE_UI_LOOT	check box + box title | ~40 chars | the game's loot window (Take All) sized to its loot
 SI_FURYSQUALITYOFLIFE_UI_LOOT_ABOUT	note on top of that box | a few lines |
 SI_FURYSQUALITYOFLIFE_UI_LOOT_TIP	hover tip of that check box | two lines |
+SI_FURYSQUALITYOFLIFE_IQ	check box + box title | ~40 chars | item quality shown by marks, a tooltip line and colors
+SI_FURYSQUALITYOFLIFE_IQ_ABOUT	note on top of that box | a few lines |
+SI_FURYSQUALITYOFLIFE_IQ_TIP	hover tip of that check box | two lines |
+SI_FURYSQUALITYOFLIFE_IQ_MARK	drop-down name | ~35 chars | the mark beside an item's name
+SI_FURYSQUALITYOFLIFE_IQ_MARK_TIP	hover tip of that drop-down | a few lines | quality names as the game writes them
+SI_FURYSQUALITYOFLIFE_IQ_ROMAN	choice in that drop-down | ~25 chars |
+SI_FURYSQUALITYOFLIFE_IQ_NUMBER	choice in that drop-down | ~25 chars |
+SI_FURYSQUALITYOFLIFE_IQ_STARS	choice in that drop-down | ~25 chars |
+SI_FURYSQUALITYOFLIFE_IQ_NONE	choice in that drop-down | ~25 chars |
+SI_FURYSQUALITYOFLIFE_IQ_PLACE	drop-down name | ~35 chars | before or after the item's name
+SI_FURYSQUALITYOFLIFE_IQ_PLACE_TIP	hover tip of that drop-down | two lines |
+SI_FURYSQUALITYOFLIFE_IQ_BEFORE	choice in that drop-down | ~25 chars |
+SI_FURYSQUALITYOFLIFE_IQ_AFTER	choice in that drop-down | ~25 chars |
+SI_FURYSQUALITYOFLIFE_IQ_TOOLTIP	check box | ~40 chars |
+SI_FURYSQUALITYOFLIFE_IQ_TOOLTIP_TIP	hover tip of that check box | two lines |
+SI_FURYSQUALITYOFLIFE_IQ_LINE	line in an item tooltip | ~30 chars | <<1>> = the game's word for the quality and the mark, "Epic  IV"
+SI_FURYSQUALITYOFLIFE_IQ_SET	drop-down name | ~35 chars | set of quality colors
+SI_FURYSQUALITYOFLIFE_IQ_SET_TIP	hover tip of that drop-down | a few lines |
+SI_FURYSQUALITYOFLIFE_IQ_SET_GAME	choice in that drop-down | ~28 chars | the game's own colors
+SI_FURYSQUALITYOFLIFE_IQ_SET_GENERIC	choice in that drop-down | ~28 chars | for no type in particular
+SI_FURYSQUALITYOFLIFE_IQ_SET_GREEN	choice in that drop-down | ~28 chars | type of color blindness
+SI_FURYSQUALITYOFLIFE_IQ_SET_RED	choice in that drop-down | ~28 chars | type of color blindness
+SI_FURYSQUALITYOFLIFE_IQ_SET_BLUE	choice in that drop-down | ~28 chars | type of color blindness
+SI_FURYSQUALITYOFLIFE_IQ_SET_NO_COLOR	choice in that drop-down | ~28 chars | type of color blindness, sees only gray
+SI_FURYSQUALITYOFLIFE_IQ_SET_OWN	choice in that drop-down | ~28 chars | colors picked by the player
+SI_FURYSQUALITYOFLIFE_IQ_COLOR_TIP	hover tip of the color fields | two lines | names the choice IQ_SET_OWN
 SI_FURYSQUALITYOFLIFE_UI_DOUBLE	chat line + on-screen alert at login when another addon that changes the same windows runs beside a UI tweak; never name it (Albert Jan 1 2027) | one line |
 SI_FURYSQUALITYOFLIFE_GAME_LOOT_WINDOW	label on a movable box while moving windows | ~400 px box | the game's loot window (Take All)
 SI_FURYSQUALITYOFLIFE_WOLF	feature name in left list, settings header | ~25 chars | werewolf form

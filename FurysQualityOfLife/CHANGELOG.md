@@ -1,5 +1,11 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.02.03
+- New in UI tweaks, off until you turn it on: **Item quality**. It shows an item's quality in more ways than its color: a mark before or after the name in the game's lists (Roman numeral, number or stars) and a quality line in item tooltips.
+- Item quality: choose the quality colors too. There is a generic set, a set for green-blind, red-blind, blue-blind and no color vision, or pick your own.
+- Size: with Item quality on, the addon listens to each way the game fills an item tooltip and to each item list. With it off there is nothing extra.
+- Needs the newest LibFury. This update adds a file, so restart the whole game once.
+
 ## 2027.01.02.02
 - UI tweaks, "Slimmer rows": in the Deconstruct and Improve lists a group heading from another addon could lie over the first item under it, so a click on that item hit the heading. The heading now gets the slim height too.
 

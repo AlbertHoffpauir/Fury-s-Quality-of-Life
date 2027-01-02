@@ -1495,6 +1495,16 @@ percent on the right; under them a thin bar for your progress to the next champi
 ones on screen. Nothing runs while it is off.
 ```
 
+## ItemQuality.lua
+
+UI tweaks, "Item quality": the mark in lists, the line in item tooltips and the quality colors.
+
+- **Colors.** The game keeps one shared color object per quality (plain, bright, dim). Only those objects are changed, so every list, store and addon that asks for them follows. GetInterfaceColor is never replaced: code that reads it directly keeps the game's colors. The game's own values are kept before the first change and put back when the switch goes off.
+- **The sets** were chosen by simulating each type of color blindness (Machado 2009) and measuring the distance between every pair of qualities (CIEDE2000). Smallest distance, game colors first: green-blind 4 and 21, red-blind set 25, blue-blind set 24. Without any color vision only brightness is left and seven grays come close (5), so that set needs the mark. Generic is the game's set with a dark green epic and a red legendary.
+- **Lists.** Each row type's setupCallback gets a hook after it, which also works when another addon wrapped that callback. The label remembers its plain text and our text, so a setting can change without running the game's row code again. Lists the game builds at the first opening (guild store, quickslots) are picked up then.
+- **Tooltips.** Each method that fills an item tooltip gets a hook after it, and the item link comes from the same values. The tooltips of worn gear are filled inside the game, which only reports the slot, so their line is added once both are complete.
+- **Not covered:** names in chat links, the large name in a tooltip (the game draws it, with its own color) and the Crown Store.
+
 ## RunSummary.lua
 
 Above `local QOL = FurysQualityOfLife`:

@@ -103,3 +103,46 @@ function B.UiShort()
     return OneSwitch("uiShortFooter", SI_FURYSQUALITYOFLIFE_UI_SHORT, SI_FURYSQUALITYOFLIFE_UI_SHORT_ABOUT,
         SI_FURYSQUALITYOFLIFE_UI_SHORT_TIP, QOL.RefreshUiShort)
 end
+
+-- The color sets by name, between the game's colors and the player's own.
+local function QualitySets()
+    local sets = { { "blueBlind", Text(SI_FURYSQUALITYOFLIFE_IQ_SET_BLUE) }, { "generic", Text(SI_FURYSQUALITYOFLIFE_IQ_SET_GENERIC) },
+        { "greenBlind", Text(SI_FURYSQUALITYOFLIFE_IQ_SET_GREEN) }, { "noColor", Text(SI_FURYSQUALITYOFLIFE_IQ_SET_NO_COLOR) },
+        { "redBlind", Text(SI_FURYSQUALITYOFLIFE_IQ_SET_RED) } }
+    table.sort(sets, function(a, b) return a[2] < b[2] end)
+    table.insert(sets, 1, { "game", Text(SI_FURYSQUALITYOFLIFE_IQ_SET_GAME) })
+    table.insert(sets, { "own", Text(SI_FURYSQUALITYOFLIFE_IQ_SET_OWN) })
+    return P.SoundList(sets)
+end
+
+local function QualityPicker(quality)
+    return Under("itemQuality", { type = "colorpicker",
+        name = Text("SI_ITEMDISPLAYQUALITY", quality) .. " (" .. QOL.QUALITY_NUMERALS[quality] .. ")",
+        tooltip = Text(SI_FURYSQUALITYOFLIFE_IQ_COLOR_TIP), getFunc = function() return QOL.QualityColor(quality) end,
+        setFunc = function(r, g, b) QOL.SetQualityColor(quality, r, g, b) end })
+end
+
+function B.ItemQuality()
+    local sets, setKeys = QualitySets()
+    local box = Box(Text(SI_FURYSQUALITYOFLIFE_IQ), On("itemQuality"), {
+        Note(Text(SI_FURYSQUALITYOFLIFE_IQ_ABOUT)),
+        Tick("itemQuality", Text(SI_FURYSQUALITYOFLIFE_IQ), Text(SI_FURYSQUALITYOFLIFE_IQ_TIP), QOL.RefreshItemQuality),
+        Under("itemQuality", Saved("itemQualityMark", { type = "dropdown", name = Text(SI_FURYSQUALITYOFLIFE_IQ_MARK),
+            tooltip = Text(SI_FURYSQUALITYOFLIFE_IQ_MARK_TIP), default = "roman",
+            choices = { Text(SI_FURYSQUALITYOFLIFE_IQ_ROMAN), Text(SI_FURYSQUALITYOFLIFE_IQ_NUMBER),
+                Text(SI_FURYSQUALITYOFLIFE_IQ_STARS), Text(SI_FURYSQUALITYOFLIFE_IQ_NONE) },
+            choicesValues = { "roman", "number", "stars", "none" } }, QOL.RefreshItemQuality)),
+        Under("itemQuality", Saved("itemQualityPlace", { type = "dropdown", name = Text(SI_FURYSQUALITYOFLIFE_IQ_PLACE),
+            tooltip = Text(SI_FURYSQUALITYOFLIFE_IQ_PLACE_TIP), default = "before",
+            choices = { Text(SI_FURYSQUALITYOFLIFE_IQ_BEFORE), Text(SI_FURYSQUALITYOFLIFE_IQ_AFTER) },
+            choicesValues = { "before", "after" } }, QOL.RefreshItemQuality)),
+        Under("itemQuality", P.TickOn("itemQualityTip", Text(SI_FURYSQUALITYOFLIFE_IQ_TOOLTIP),
+            Text(SI_FURYSQUALITYOFLIFE_IQ_TOOLTIP_TIP), QOL.RefreshItemQuality)),
+        Under("itemQuality", Saved("itemQualitySet", { type = "dropdown", name = Text(SI_FURYSQUALITYOFLIFE_IQ_SET),
+            tooltip = Text(SI_FURYSQUALITYOFLIFE_IQ_SET_TIP), choices = sets, choicesValues = setKeys, default = "game" },
+            QOL.RefreshItemQuality)),
+    })
+    for quality = ITEM_DISPLAY_QUALITY_TRASH, ITEM_DISPLAY_QUALITY_MYTHIC_OVERRIDE do box[#box + 1] = QualityPicker(quality) end
+    box[#box + 1] = OtherAddons()
+    return box
+end

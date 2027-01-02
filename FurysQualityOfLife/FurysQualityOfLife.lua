@@ -7,7 +7,7 @@ local QOL = FurysQualityOfLife
 
 QOL.name    = "FurysQualityOfLife"
 QOL.title   = "Fury's Quality of Life"
-QOL.version = "2027.01.02.02"
+QOL.version = "2027.01.02.03"
 
 -- A word put inside a sentence in lower case. German writes nouns with a capital letter, so it stays
 -- as it is there.
@@ -415,6 +415,11 @@ local defaults = {
     uiCompassRed = false,      -- the compass frame is red while in combat
     uiOpenQuests = false,      -- every heading of the quest and rumor lists open
     uiOpenSkills = false,      -- every heading of the skill lists open, companions too
+    itemQuality = false,       -- item quality: the mark, the tooltip line and the colors below
+    itemQualityMark = "roman", -- "roman", "number", "stars" or "none"
+    itemQualityPlace = "before",   -- "before" or "after" the item's name
+    itemQualityTip = true,     -- the line in item tooltips
+    itemQualitySet = "game",   -- "game", a key of SETS in ItemQuality.lua, or "own" (colors in itemQualityOwn)
     tomeClaim = false,         -- claim Tome challenge points at once
     skipArmory = false,        -- Skip the first dialog, one switch per service
     skipBank = false, skipDecon = false, skipMerchant = false, skipStable = false,   -- .05: Deconstruct in, guild bank/store out
@@ -723,6 +728,7 @@ local function OnAddOnLoaded(_, name)
     QOL.InitUiMenus()
     QOL.InitUiTrees()
     QOL.InitUiHud()
+    QOL.InitItemQuality()
     QOL.InitSettings()
 
     QOL.Theme.Slash(Slash, "/furyqol", "/fqol", "/qol")   -- /qol only when it is free
