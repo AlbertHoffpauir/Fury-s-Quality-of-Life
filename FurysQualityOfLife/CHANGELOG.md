@@ -1,5 +1,9 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.20
+- Tidied up the code: one needless check is gone. Nothing you see or do changes.
+- Size: no change.
+
 ## 2027.01.01.19
 - UI tweaks, "Taller Add-Ons list": the text boxes in the Add-Ons window (search, pack name) get a thin light edge. On the dark back they were hard to see.
 

@@ -146,8 +146,7 @@ function QOL.RefreshUiTurn()
     local want = QOL.SV().uiNoTurn == true
     if want == noTurn then return end
     noTurn = want
-    -- Without the game's preview object (a test game) the switch still works, previews get no turn.
-    if not turnHooked and ITEM_PREVIEW_KEYBOARD then
+    if not turnHooked then
         turnHooked = true
         SecurePostHook(ITEM_PREVIEW_KEYBOARD, "SharedPreviewSetup", OnPreview)
         ITEM_PREVIEW_KEYBOARD:RegisterCallback(PREVIEW_ENDED, OnPreviewEnd)
