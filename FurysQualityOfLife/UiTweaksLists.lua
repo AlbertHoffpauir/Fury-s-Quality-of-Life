@@ -53,6 +53,8 @@ local rowHeight = GAME_ROW
 local watched = {}
 local tall, resizing, stillIcons = false, false, false
 local topBar, barWatched = false, false
+-- Mail shows the bag on another background: the bag goes up beside the top menu only on its own.
+local panelShown = false
 local roomBelow = ROOM_BELOW
 local gamePlace, gameArt = {}, {}
 local MENU_ROW, SMALL_MENU_ROW, MENU_X = ZO_SCENE_MENU_HEIGHT, 32, -40
@@ -130,7 +132,7 @@ end
 -- edge, is clear of it and starts higher.
 local function TopFor(control)
     if not topBar then return ROOM_FREE end
-    if not BESIDE[control:GetName()] then return ROOM_BAR end
+    if not (panelShown and BESIDE[control:GetName()]) then return ROOM_BAR end
     local _, right = BarSpan()
     local panelLeft = ZO_SharedRightPanelBackground:GetLeft()
     local clear = right ~= nil and right + BAR_GAP < panelLeft
@@ -223,9 +225,19 @@ local function WatchScenes()
     SCENE_MANAGER:RegisterCallback("SceneStateChanged", FindWindows)
 end
 
+local function OnPanelState(_, state)
+    local shown = state == SCENE_FRAGMENT_SHOWING or state == SCENE_FRAGMENT_SHOWN
+    if shown == panelShown then return end
+    panelShown = shown
+    if tall and topBar then FitPanel() end
+end
+
 local function WatchTopBar()
     if barWatched then return end
     barWatched = true
+    local panel = RIGHT_PANEL_BG_FRAGMENT
+    panelShown = panel:IsShowing()
+    panel:RegisterCallback("StateChange", OnPanelState)
     local bar = MAIN_MENU_KEYBOARD.categoryBarFragment
     topBar = bar:IsShowing()
     bar:RegisterCallback("StateChange", function(_, state)

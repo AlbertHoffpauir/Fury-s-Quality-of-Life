@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.21
+- UI tweaks, "Taller lists": on the Send mail page the bag list sat too high, with its filter icons across the mail window's top bar. It now starts under that bar.
+
 ## 2027.01.01.20
 - Tidied up the code: one needless check is gone. Nothing you see or do changes.
 - Size: no change.
