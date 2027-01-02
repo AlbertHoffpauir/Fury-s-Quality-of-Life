@@ -50,7 +50,9 @@ end
 -- Is the finished glyph `have` the ordered glyph `want`?
 function Glyphs.Same(want, have)
     if GetItemLinkItemId(want) ~= GetItemLinkItemId(have) then return false end
-    if GetItemLinkFunctionalQuality(want) ~= GetItemLinkFunctionalQuality(have) then return false end
+    if GetItemLinkFunctionalQuality(want) ~= GetItemLinkFunctionalQuality(have) then
+        return false
+    end
     local level, championPoints = GetItemLinkGlyphMinLevels(want)
     local haveLevel, haveChampionPoints = GetItemLinkGlyphMinLevels(have)
     return level == haveLevel and championPoints == haveChampionPoints

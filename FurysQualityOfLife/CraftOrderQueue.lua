@@ -67,7 +67,9 @@ local function ItemsInWork()
         for slot in ZO_IterateBagSlots(bag) do
             local id = GetItemUniqueId(bag, slot)
             local key = id and Id64ToString(id)
-            if key and wanted[key] then items[key] = { bag = bag, slot = slot, id = id, link = GetItemLink(bag, slot) } end
+            if key and wanted[key] then
+                items[key] = { bag = bag, slot = slot, id = id, link = GetItemLink(bag, slot) }
+            end
         end
     end
     return items
@@ -75,8 +77,12 @@ end
 
 -- A piece in work: what it still needs, nil when it is finished.
 local function NextStep(order, piece, gear, item)
-    if GetItemLinkFunctionalQuality(item.link) < gear.quality then return "improve", gear.station end
-    if gear.enchant and not SamePiece(order.links[piece], item.link) then return "glyph", CRAFTING_TYPE_ENCHANTING end
+    if GetItemLinkFunctionalQuality(item.link) < gear.quality then
+        return "improve", gear.station
+    end
+    if gear.enchant and not SamePiece(order.links[piece], item.link) then
+        return "glyph", CRAFTING_TYPE_ENCHANTING
+    end
     order.made = order.made or {}
     order.made[piece] = true
 end
@@ -88,7 +94,9 @@ end
 
 local function RowFor(order, piece, share, items)
     local gear, runes = order.gear and order.gear[piece], order.glyphs and order.glyphs[piece]
-    if not gear and not runes or order.sent[piece] or order.made and order.made[piece] then return nil end
+    if not gear and not runes or order.sent[piece] or order.made and order.made[piece] then
+        return nil
+    end
     local item = order.begun and items[order.begun[piece]]
     local step, station = "make", gear and gear.station
     if item then
@@ -140,7 +148,9 @@ local function SpareGlyph(row, spare)
     local gear = row.gear
     local _, _, _, want = Glyphs.Runes(gear.enchant, gear.isCP, gear.level, gear.quality)
     for at, item in ipairs(spare) do
-        if Glyphs.Is(item.link) and Glyphs.Same(want, item.link) then return table.remove(spare, at) end
+        if Glyphs.Is(item.link) and Glyphs.Same(want, item.link) then
+            return table.remove(spare, at)
+        end
     end
 end
 
@@ -169,7 +179,9 @@ local function SendGlyphs(rows)
             glue.equipInfo[#glue.equipInfo + 1] = { uniqueId = row.item.id }
         else
             local runes = row.runes or { Glyphs.Runes(gear.enchant, gear.isCP, gear.level, gear.quality) }
-            if Glyphs.CanMake(llc, { runes[1], runes[2], runes[3] }) then ready[#ready + 1] = { row = row, runes = runes } end
+            if Glyphs.CanMake(llc, { runes[1], runes[2], runes[3] }) then
+                ready[#ready + 1] = { row = row, runes = runes }
+            end
         end
     end
     if #glue.glyphInfo > 0 then LibLazyCrafting.applyGlyphToItem(glue) end
@@ -258,7 +270,9 @@ function I.OnLibraryEvent(event, _, result)
         row.order.made = row.order.made or {}
         row.order.made[row.piece] = true
     end
-    if row or event == LLC_NO_FURTHER_CRAFT_POSSIBLE or result and result.reference == GLUE then LookSoon() end
+    if row or event == LLC_NO_FURTHER_CRAFT_POSSIBLE or result and result.reference == GLUE then
+        LookSoon()
+    end
 end
 
 -- The stations

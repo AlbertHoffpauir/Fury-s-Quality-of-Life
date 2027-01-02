@@ -71,7 +71,9 @@ local function ReadPiece(token, order)
         set, trait, enchant, quality, style = n[3], n[4], n[5], n[6], n[7]
         -- Nirnhoned has an armor and a weapon number; a shield uses the armor one
         if n[2] == 13 then
-            if trait == ITEM_TRAIT_TYPE_WEAPON_NIRNHONED then trait = ITEM_TRAIT_TYPE_ARMOR_NIRNHONED end
+            if trait == ITEM_TRAIT_TYPE_WEAPON_NIRNHONED then
+                trait = ITEM_TRAIT_TYPE_ARMOR_NIRNHONED
+            end
         elseif trait == ITEM_TRAIT_TYPE_ARMOR_NIRNHONED then
             trait = ITEM_TRAIT_TYPE_WEAPON_NIRNHONED
         end
@@ -85,7 +87,9 @@ local function ReadPiece(token, order)
             station, pattern = CRAFTING_TYPE_BLACKSMITHING, index + 7
         end
         set, trait, enchant, quality, style = n[3], n[4], n[5], n[6], n[7]
-        if trait == ITEM_TRAIT_TYPE_WEAPON_NIRNHONED then trait = ITEM_TRAIT_TYPE_ARMOR_NIRNHONED end
+        if trait == ITEM_TRAIT_TYPE_WEAPON_NIRNHONED then
+            trait = ITEM_TRAIT_TYPE_ARMOR_NIRNHONED
+        end
     elseif kind == "j" and EQUIP[slot] then
         station, equip = CRAFTING_TYPE_JEWELRYCRAFTING, EQUIP[slot]
         set, trait, enchant, quality = n[2], n[3], n[4], n[5]
@@ -212,7 +216,9 @@ end
 local function SamePiece(want, have)
     if Glyphs.Is(want) then return Glyphs.Same(want, have) end
     if GetItemLinkItemId(want) ~= GetItemLinkItemId(have) then return false end
-    if GetItemLinkFunctionalQuality(want) ~= GetItemLinkFunctionalQuality(have) then return false end
+    if GetItemLinkFunctionalQuality(want) ~= GetItemLinkFunctionalQuality(have) then
+        return false
+    end
     if GetItemLinkRequiredLevel(want) ~= GetItemLinkRequiredLevel(have) then return false end
     if GetItemLinkRequiredChampionPoints(want) ~= GetItemLinkRequiredChampionPoints(have) then
         return false

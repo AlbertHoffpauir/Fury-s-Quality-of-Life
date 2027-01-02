@@ -89,9 +89,15 @@ local function Lacks(row, reasons)
     local cant = reasons.missingKnowledge or {}
     local know = cant.knowledge or {}
     local name = I.PieceWords(row.order.links[row.piece])
-    if cant.craftSkill then return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CANT_SKILL), name) end
-    if know.trait then return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CANT_TRAIT), name) end
-    if know.traitNumber then return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CANT_TRAITS), name) end
+    if cant.craftSkill then
+        return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CANT_SKILL), name)
+    end
+    if know.trait then
+        return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CANT_TRAIT), name)
+    end
+    if know.traitNumber then
+        return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CANT_TRAITS), name)
+    end
     if know.style then
         return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CANT_STYLE), name, GetItemStyleName(row.gear.style))
     end
@@ -116,7 +122,9 @@ local WHY = { improve = SI_FURYSQUALITYOFLIFE_CRAFT_CANT_IMPROVE, glyph = SI_FUR
 local function Short(total, noStyle)
     local words = {}
     for _, item in ipairs(Listed(total)) do
-        if item.have < item.need then words[#words + 1] = LibFury.Num(item.need - item.have) .. " " .. item.name end
+        if item.have < item.need then
+            words[#words + 1] = LibFury.Num(item.need - item.have) .. " " .. item.name
+        end
     end
     if noStyle then words[#words + 1] = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MISS_STYLE) end
     if #words == 0 then return nil end
@@ -135,7 +143,9 @@ local function Reason(rows, llc)
     local total, noStyle = {}, false
     for _, row in ipairs(rows) do
         local need, lacks, style = Look(row, llc)
-        if lacks then return { title = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CANT), text = lacks } end
+        if lacks then
+            return { title = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CANT), text = lacks }
+        end
         Add(total, need)
         noStyle = noStyle or style
     end

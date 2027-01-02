@@ -15,7 +15,9 @@ local FillMail
 local function PieceWords(link)
     local words = zo_strformat(SI_TOOLTIP_ITEM_NAME, GetItemLinkName(link))
     local trait = GetItemLinkTraitInfo(link)
-    if trait ~= ITEM_TRAIT_TYPE_NONE then words = words .. ", " .. GetString("SI_ITEMTRAITTYPE", trait) end
+    if trait ~= ITEM_TRAIT_TYPE_NONE then
+        words = words .. ", " .. GetString("SI_ITEMTRAITTYPE", trait)
+    end
     return words
 end
 
@@ -130,7 +132,9 @@ function FillMail(order, asCOD)
         end
         QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NOTHING_TO_ATTACH), order.name))
     end
-    if refused > 0 then QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_REFUSED), refused)) end
+    if refused > 0 then
+        QOL.Msg(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_REFUSED), refused))
+    end
     MAIL_SEND.to:SetText(order.name)
     MAIL_SEND.subject:SetText(Subject(order))
     MAIL_SEND.body:SetText(body)

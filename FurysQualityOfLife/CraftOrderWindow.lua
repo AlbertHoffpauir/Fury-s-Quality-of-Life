@@ -196,7 +196,8 @@ local function Picks(row)
         for _, pick in ipairs(I.MailPicks(order)) do picks[#picks + 1] = pick end
     end
     if picks[1] then picks[1].kind = "main" end
-    picks[#picks + 1] = { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MARK_DONE), tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MARK_DONE_TIP),
+    picks[#picks + 1] = { text = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MARK_DONE),
+        tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_MARK_DONE_TIP),
         run = function() MarkDone(order) end }
     picks[#picks + 1] = remove
     return picks

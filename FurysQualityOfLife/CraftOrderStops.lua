@@ -113,7 +113,9 @@ end
 -- What to do now
 
 local function HereText(rows, visit)
-    if visit.state == "ask" or visit.state == "declined" then return GetString(SI_FURYSQUALITYOFLIFE_CRAFT_HERE_WAIT) end
+    if visit.state == "ask" or visit.state == "declined" then
+        return GetString(SI_FURYSQUALITYOFLIFE_CRAFT_HERE_WAIT)
+    end
     local here = 0
     for _, row in ipairs(rows) do if I.IsHere(row) then here = here + 1 end end
     return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_HERE_MAKING), here)
@@ -123,7 +125,9 @@ local function NextText(stop)
     if stop.station == CRAFTING_TYPE_ENCHANTING then
         return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NEXT_ENCHANT), stop.now)
     end
-    if stop.set == 0 then return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NEXT_ANY), stop.now) end
+    if stop.set == 0 then
+        return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NEXT_ANY), stop.now)
+    end
     return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NEXT_SET), SetName(stop.set), stop.now)
 end
 
@@ -152,7 +156,9 @@ end
 function I.StopState(stop, nextStop)
     local T = QOL.Theme
     if stop.left == 0 then return GetString(SI_FURYSQUALITYOFLIFE_CRAFT_DONE), T.GOOD end
-    if I.stuck[stop.key] then return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_N_LEFT), stop.left), T.BAD end
+    if I.stuck[stop.key] then
+        return zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_N_LEFT), stop.left), T.BAD
+    end
     if stop ~= nextStop then return GetString(SI_FURYSQUALITYOFLIFE_CRAFT_AFTER_THAT), T.SUB end
     local visit = I.Visit()
     if visit and visit.station == stop.station and visit.state == "working" then
