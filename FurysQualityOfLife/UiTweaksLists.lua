@@ -60,6 +60,8 @@ local gamePlace, gameArt = {}, {}
 local MENU_ROW, SMALL_MENU_ROW, MENU_X = ZO_SCENE_MENU_HEIGHT, 32, -40
 -- From the bag's top left corner; the height is measured on a picture, level with the title's words.
 local SEARCH_X, SEARCH_Y = 20, -13
+-- On the Send mail page the mail window's own bar is there: the box goes left of the filter icons.
+local MAIL_SEARCH_X, MAIL_SEARCH_Y = 5, 29
 local gameSearch, searchWatched = {}, {}
 -- The bag's other tabs are windows of their own, which the game starts one title row down.
 local TAB_WINDOWS = { "ZO_QuickSlot_Keyboard_TopLevel", "ZO_InventoryWallet", "ZO_QuestItems" }
@@ -394,8 +396,10 @@ end
 -- row's new place, on the left and level with the title, each time that addon places it again.
 local function SearchSpot(home)
     local name = home:GetName()
-    if shortTop and BAG_HOMES[name] then return SEARCH_Y end
-    if fitBanks and BANK_HOMES[name] then return BANK_SEARCH_Y end
+    local inMail = PLAYER_INVENTORY.appliedLayout == BACKPACK_MAIL_LAYOUT_FRAGMENT.layoutData
+    if shortTop and inMail and name == "ZO_PlayerInventory" then return MAIL_SEARCH_Y, MAIL_SEARCH_X end
+    if shortTop and BAG_HOMES[name] then return SEARCH_Y, SEARCH_X end
+    if fitBanks and BANK_HOMES[name] then return BANK_SEARCH_Y, SEARCH_X end
 end
 
 -- In a bank the NAME and VALUE headings hang under the search box's row. With the box taken out, that
@@ -414,15 +418,15 @@ end
 
 local function PlaceSearch(search)
     local home = search:GetParent()
-    local spot = SearchSpot(home)
+    local spot, left = SearchSpot(home)
     if not spot then return end
     if BANK_HOMES[home:GetName()] then KeepHeadings(home, true) end
     local _, point, to, toPoint, x, y = search:GetAnchor(0)
     local second = search:GetAnchor(1)
-    if point == LEFT and not second then return end
+    if point == LEFT and not second and x == left and y == spot then return end
     if point ~= LEFT then gameSearch[search] = { point = point, to = to, toPoint = toPoint, x = x, y = y } end
     search:ClearAnchors()
-    search:SetAnchor(LEFT, home, TOPLEFT, SEARCH_X, spot)
+    search:SetAnchor(LEFT, home, TOPLEFT, left, spot)
 end
 
 local function FitSearch(search)

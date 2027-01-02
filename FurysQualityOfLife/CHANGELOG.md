@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.22
+- UI tweaks, "Shorter top": on the Send mail page the bag's search box sat on the line under the mail window's top bar. It now sits one row lower, left of the filter icons.
+
 ## 2027.01.01.21
 - UI tweaks, "Taller lists": on the Send mail page the bag list sat too high, with its filter icons across the mail window's top bar. It now starts under that bar.
 
