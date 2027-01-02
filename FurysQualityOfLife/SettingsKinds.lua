@@ -468,3 +468,17 @@ function QOL.BuildKinds(boxes)
     end
     return kinds
 end
+
+-- The game's settings page from the kinds. LibFury says Off beside every box that has nothing on. A feature without a
+-- switch of its own (a button, a window) says nothing there.
+function QOL.KindPage(kinds)
+    local options = QOL.Theme.KindOptions(kinds)
+    local at = 0
+    for _, kind in ipairs(kinds) do
+        for _, row in ipairs(kind.rows) do
+            repeat at = at + 1 until options[at].type == "header" and options[at].state
+            if not row.state and next(row.chips) == nil then options[at].state = nil end
+        end
+    end
+    return options
+end

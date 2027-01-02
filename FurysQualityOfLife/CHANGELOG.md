@@ -1,5 +1,8 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.02.01
+- Settings: a feature with no switch of its own, such as Crafting order, Housefly, Link my gear or Pledges, no longer says "Off" beside its name. It says nothing there.
+
 ## 2027.01.01.25
 - Crafting order: one page instead of two tabs. Pending orders are on top, and completed orders are under a divider. The View drop-down is gone, because you always see both.
 - Crafting order: the New order button opens a pop-up to paste the order into. After Add it closes, and the new order is selected in the list.

@@ -98,7 +98,7 @@ end
 
 -- Nothing runs until the key or button is pressed, Safe fall until switched on (Fly.lua).
 function B.Housefly()
-    return Box(Text(SI_FURYSQUALITYOFLIFE_FLY), On("safeFall"), {
+    return Box(Text(SI_FURYSQUALITYOFLIFE_FLY), nil, {
         Note(Text(SI_FURYSQUALITYOFLIFE_FLY_DESC)),
         Note(zo_strformat(Text(SI_FURYSQUALITYOFLIFE_FLY_ITEMS), QOL.FlyRideNames())),
         Note(Text(SI_FURYSQUALITYOFLIFE_FLY_HOW)),

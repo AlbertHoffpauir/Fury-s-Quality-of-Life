@@ -205,7 +205,7 @@ function QOL.InitSettings()
     rest = T.Boxes(rest)
     -- The page: the big button, then every setting under its kind of help, each row a box, A to Z (LibFury).
     local options = TopOfPage()
-    Add(options, T.Boxes(T.KindOptions(QOL.kinds)))
+    Add(options, T.Boxes(QOL.KindPage(QOL.kinds)))
     Add(options, rest)
     T.MoreOptions(options)
     LibAddonMenu2:RegisterOptionControls(PANEL, options)
