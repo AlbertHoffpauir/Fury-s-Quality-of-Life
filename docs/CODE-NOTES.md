@@ -718,7 +718,10 @@ Ten files, in load order:
 - CraftOrderAsk.lua: the pop-ups (question at a station, "Order ready", mail without C.O.D.) and the button row.
 - CraftOrderStops.lua: the way through an order, stop by stop, and what to do now.
 - CraftOrderPanel.lua: the small panel that shows it.
-- CraftOrderWindow.lua: the window with its two tabs, and the choices for an order by its stage.
+- CraftOrderWindow.lua: the window (pending orders, divider, completed orders), and the choices for an order
+  by its stage.
+- CraftOrderNew.lua: the New order pop-up.
+- CraftOrderGuide.lua: Start here, eight steps from the Discord order to the C.O.D. mail.
 
 Above `local QOL = FurysQualityOfLife`:
 

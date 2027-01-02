@@ -57,7 +57,7 @@ local function Listed(total)
     return list
 end
 
--- New order tab: the materials under the pieces, in red where there are not enough.
+-- New order pop-up: the materials under the pieces, in red where there are not enough.
 function I.AddMaterials(lines, pieces)
     if not I.Ready() then return end
     local T, total = QOL.Theme, {}

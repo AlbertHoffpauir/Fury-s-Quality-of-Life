@@ -1,52 +1,45 @@
--- Crafting order: its window, with the New order and Accepted orders tabs. See CraftOrder.lua.
+-- Crafting order: its window. Pending orders on top, completed orders under a divider. The New order
+-- pop-up is in CraftOrderNew.lua, Start here in CraftOrderGuide.lua.
 
 local QOL = FurysQualityOfLife
 local I = QOL.orderInner
-local NAME, Ready, Line, Refresh, Orders, SentCount = I.NAME, I.Ready, I.Line, I.Refresh, I.Orders, I.SentCount
-local CraftedIn, TakeMatch, ShareOut, TabTexts, Add = I.CraftedIn, I.TakeMatch, I.ShareOut, I.TabTexts, I.Add
+local NAME, Line, Orders, SentCount = I.NAME, I.Line, I.Orders, I.SentCount
+local Label, PieceList = I.Label, I.PieceList
+local CraftedIn, TakeMatch, ShareOut = I.CraftedIn, I.TakeMatch, I.ShareOut
 local PieceWords, StopWaiting = I.PieceWords, I.StopWaiting
 
 local SCENE = "FurysQualityOfLifeCraftOrder"
-local W, H = 760, 740
+local W, H, MIN_H = 760, 740, 600   -- as it first opens; never narrower than that
 local MAX_MISSING = 20   -- pieces the "Missing pieces" pop-up names
 
-local ShowOrders   -- draws the Accepted orders tab (below)
+local ShowOrders   -- draws the page (below)
 
-local function Label(name, parent, font, color)
-    local label = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
-    label:SetFont(QOL.Theme.Font(font))
-    label:SetColor(color:UnpackRGBA())
-    return label
-end
-
--- A list of pieces with links to click. An order can have 30 pieces and more, so it scrolls.
--- The caller anchors .scroll.
-local function PieceList(name, page, font)
-    local T = QOL.Theme
-    local scroll = WINDOW_MANAGER:CreateControlFromVirtual(name .. "Scroll", page, "ZO_ScrollContainer")
-    local child = scroll:GetNamedChild("ScrollChild")
-    local label = Label(name, child, font, T.TEXT)
-    label:SetAnchor(TOPLEFT, child, TOPLEFT, 0, 0)
-    label:SetWidth(W - 64)   -- leaves room for the scroll bar
-    label:SetMouseEnabled(true)
-    label:SetLinkEnabled(true)
-    label:SetHandler("OnLinkMouseUp", function(_, _, link, button)
-        ZO_LinkHandler_OnLinkMouseUp(link, button, label)
-    end)
-    label.scroll = scroll
-    return label
-end
-
--- The Accepted orders tab
-local ROW_H = 28
+-- The list of orders
+local ROW_H, SECTION_H, CELL_GAP = 28, 32, 6
+local PAGE_TOP, LIST_TOP = 66, 66   -- the page in the window, the list on the page
 local COLUMNS = {
-    { key = "name", width = 210, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_FOR },
-    { key = "level", width = 70, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_LEVEL },
-    { key = "made", width = 100, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_MADE },
-    { key = "tip", width = 90, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_TIP },
-    { key = "time", width = 105, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_ACCEPTED },
-    { key = "status", width = 115, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_STATUS },
+    { key = "name", text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_FOR },
+    { key = "level", width = 64, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_LEVEL },
+    { key = "made", width = 94, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_MADE },
+    { key = "tip", width = 84, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_TIP },
+    { key = "time", width = 109, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_ACCEPTED },
+    { key = "status", width = 109, text = SI_FURYSQUALITYOFLIFE_CRAFT_COL_STATUS },
 }
+
+-- One control per column, side by side from `y` on `parent`. "For" gets its width in Layout.
+local function PlaceCells(parent, cells, y)
+    local last
+    for _, column in ipairs(COLUMNS) do
+        local cell = cells[column.key]
+        if column.width then cell:SetWidth(column.width) end
+        if last then
+            cell:SetAnchor(TOPLEFT, last, TOPRIGHT, CELL_GAP, 0)
+        else
+            cell:SetAnchor(TOPLEFT, parent, TOPLEFT, CELL_GAP, y)
+        end
+        last = cell
+    end
+end
 
 -- What a row shows: the order, the slots of its finished pieces, and its cells.
 local function RowData(order, mine)
@@ -112,6 +105,12 @@ local function Pick(order)
     I.win.picked = order
     ShowOrders()
     ZO_Scroll_ResetToTop(I.win.pieces.scroll)
+end
+
+-- An order was taken: the pop-up closes, and the list shows the order with its buttons.
+function I.Taken(order)
+    I.CloseNew()
+    Pick(order)
 end
 
 -- Marks an order done. Pieces that are neither mailed nor in the backpack are named first,
@@ -213,24 +212,21 @@ local function MakeRow(index)
     local T = QOL.Theme
     local name = NAME .. "Row" .. index
     local control = WINDOW_MANAGER:CreateControl(name, I.win.child, CT_CONTROL)
-    control:SetDimensions(W - 60, ROW_H)
-    control:SetAnchor(TOPLEFT, I.win.child, TOPLEFT, 0, (index - 1) * ROW_H)
+    control:SetHeight(ROW_H)
     control:SetMouseEnabled(true)
     local light = T.Rect(name .. "Highlight", control, T.VIOLET, DL_BACKGROUND, 1)
     light:SetAnchorFill(control)
     light:SetHidden(true)
     local row = { control = control, light = light, cells = {} }
-    local x = 6
     for _, column in ipairs(COLUMNS) do
         local cell = Label(name .. column.key, control, T.FONT_BODY, T.TEXT)
-        cell:SetDimensions(column.width - 6, ROW_H)
-        cell:SetAnchor(TOPLEFT, control, TOPLEFT, x, 0)
+        cell:SetHeight(ROW_H)
         cell:SetVerticalAlignment(TEXT_ALIGN_CENTER)
         cell:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
         cell:SetMaxLineCount(1)
         row.cells[column.key] = cell
-        x = x + column.width
     end
+    PlaceCells(control, row.cells, 0)
     T.Tip(control, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ROW_TIP))
     control:SetHandler("OnMouseUp", function(_, button, upInside)
         if not upInside then return end
@@ -253,8 +249,10 @@ local function MailButton(row)
     T.FitButton(row.mail)
 end
 
-local function FillRow(row, data)
+local function FillRow(row, data, y)
     row.data = data
+    row.control:ClearAnchors()
+    row.control:SetAnchor(TOPLEFT, I.win.child, TOPLEFT, 0, y)
     for key, cell in pairs(row.cells) do cell:SetText(data.cells[key]) end
     row.cells.status:SetColor(data.color:UnpackRGBA())
     row.cells.status:SetHidden(data.ready)
@@ -271,11 +269,11 @@ local function FillPieces(row)
     if not row then
         I.win.piecesHead:SetText(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_PICK_ONE))
         I.win.pieces:SetText("")
-        I.FillButtons(I.win.picks, {}, W - 32)
+        I.win.choices = {}
         return
     end
     local order, lines = row.order, {}
-    I.FillButtons(I.win.picks, Picks(row), W - 32)
+    I.win.choices = Picks(row)
     I.win.piecesHead:SetText(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_PIECES_OF), order.name))
     for i, link in ipairs(order.links) do
         local state = T.WARN:Colorize(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_P_TO_MAKE))
@@ -298,37 +296,94 @@ local function Heads()
     end
 end
 
+-- A heading in the list: Pending orders, and under the divider Completed orders.
+local function Section(key, divider)
+    local T = QOL.Theme
+    local name = NAME .. "Section" .. key
+    local control = WINDOW_MANAGER:CreateControl(name, I.win.child, CT_CONTROL)
+    control:SetHeight(SECTION_H)
+    local label = Label(name .. "Text", control, T.FONT_BODY, T.SUB)
+    label:SetAnchor(BOTTOMLEFT, control, BOTTOMLEFT, CELL_GAP, -2)
+    if divider then
+        local line = T.Rect(name .. "Line", control, T.VIOLET, DL_CONTROLS, 2)
+        line:SetAnchor(TOPLEFT, control, TOPLEFT, 0, 2)
+        line:SetAnchor(TOPRIGHT, control, TOPRIGHT, 0, 2)
+        line:SetHeight(2)
+    end
+    control.label = label
+    return control
+end
+
+-- Puts one part of the list at `y`: its heading, then its rows, which go on after row `used`.
+local function FillSection(section, text, list, y, used)
+    section:ClearAnchors()
+    section:SetAnchor(TOPLEFT, I.win.child, TOPLEFT, 0, y)
+    section:SetHidden(false)
+    section.label:SetText(zo_strformat(GetString(text), #list))
+    y = y + SECTION_H
+    for i, data in ipairs(list) do
+        FillRow(I.win.rows[used + i] or MakeRow(used + i), data, y)
+        y = y + ROW_H
+    end
+    return y, used + #list
+end
+
+-- Fits everything to the window's size. The list is as high as its rows; while an order's pieces show
+-- under it, it takes at most 40 of 100 parts of the room.
+local function Layout()
+    local win = I.win
+    local inner, room = win.top:GetWidth() - 32, win.top:GetHeight() - PAGE_TOP - 16 - LIST_TOP
+    local rowW = inner - 28   -- leaves room for the scroll bar
+    local nameW = rowW - CELL_GAP
+    for _, column in ipairs(COLUMNS) do
+        if column.width then nameW = nameW - column.width - CELL_GAP end
+    end
+    win.heads.name:SetWidth(nameW)
+    for _, row in ipairs(win.rows) do
+        row.control:SetWidth(rowW)
+        row.cells.name:SetWidth(nameW)
+    end
+    win.pending:SetWidth(rowW)
+    win.completed:SetWidth(rowW)
+    win.child:SetHeight(win.listHeight)
+    local most = #win.choices > 0 and zo_floor(room * 0.4) or room - 40
+    win.scroll:SetHeight(zo_clamp(win.listHeight, 3 * ROW_H, most))
+    win.picks:SetWidth(inner)
+    I.FillButtons(win.picks, win.choices, inner)
+    win.pieces:SetWidth(inner - 32)
+end
+
 function ShowOrders()
     local sv, T = QOL.SV(), QOL.Theme
-    TabTexts()
     Heads()
-    T.SetDrop(I.win.view, { prefix = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_VIEW) .. " ", value = sv.craftView,
-        choices = {
-            { id = "all", label = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_VIEW_ALL) },
-            { id = "done", label = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_DONE) },
-            { id = "open", label = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_VIEW_OPEN) },
-        },
-        tip = GetString(SI_FURYSQUALITYOFLIFE_CRAFT_VIEW_TIP),
-        onPick = function(value)
-            QOL.SV().craftView = value
-            ShowOrders()
-        end })
     local shares, list, picked = ShareOut(), {}, nil
     for _, order in ipairs(Orders()) do
         local row = RowData(order, shares[order])
         if order == I.win.picked then picked = row end
-        if sv.craftView == "all" or (sv.craftView == "done") == (order.done == true) then
-            list[#list + 1] = row
-        end
+        list[#list + 1] = row
     end
     list = T.SearchRows(list, I.win.search:GetSearch(), SearchWords)
     list = T.SortRows(list, function(row) return SortValue(row, sv.craftSort) end, sv.craftDown)
-    for i, data in ipairs(list) do FillRow(I.win.rows[i] or MakeRow(i), data) end
-    for i = #list + 1, #I.win.rows do I.win.rows[i].control:SetHidden(true) end
-    I.win.child:SetHeight(#list * ROW_H)
+    local open, done = {}, {}
+    for _, row in ipairs(list) do
+        local part = row.order.done and done or open
+        part[#part + 1] = row
+    end
+    I.win.pending:SetHidden(true)
+    I.win.completed:SetHidden(true)
+    local y, used = 0, 0
+    if #list > 0 then
+        y, used = FillSection(I.win.pending, SI_FURYSQUALITYOFLIFE_CRAFT_PENDING, open, y, used)
+    end
+    if #done > 0 then
+        y, used = FillSection(I.win.completed, SI_FURYSQUALITYOFLIFE_CRAFT_COMPLETED, done, y + 8, used)
+    end
+    for i = used + 1, #I.win.rows do I.win.rows[i].control:SetHidden(true) end
+    I.win.listHeight = y
     I.win.empty:SetHidden(#list > 0)
     I.win.empty:SetText(GetString(#Orders() == 0 and SI_FURYSQUALITYOFLIFE_CRAFT_NONE_YET or SI_FURYSQUALITYOFLIFE_CRAFT_NONE_HERE))
     FillPieces(picked)
+    Layout()
 end
 
 local function SortBy(key)
@@ -343,128 +398,54 @@ end
 
 local function MakeOrdersPage(page)
     local T = QOL.Theme
-    I.win.rows, I.win.heads = {}, {}
-    I.win.view = T.DropDown(NAME .. "View", page)
-    I.win.view:SetAnchor(TOPLEFT, page, TOPLEFT, 0, 0)
+    I.win.rows, I.win.heads, I.win.choices, I.win.listHeight = {}, {}, {}, 0
+    local new = T.Button(NAME .. "New", page, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NEW), function()
+        T.HideTip()
+        I.OpenNew()
+    end, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_NEW_TIP), "main")
+    new:SetHeight(30)
+    new:SetAnchor(TOPLEFT, page, TOPLEFT, 0, 0)
+    T.FitButton(new, 120)
+    local start = T.Button(NAME .. "Start", page, GetString(SI_LIBFURY_START_HERE), function()
+        T.HideTip()
+        I.OpenGuide()
+    end, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_HOWTO_TIP))
+    start:SetHeight(30)
+    start:SetAnchor(LEFT, new, RIGHT, 10, 0)
+    T.FitButton(start, 110)
     I.win.search = T.SearchBox(NAME .. "Search", page, 250, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_SEARCH),
         function() ShowOrders() end)
     I.win.search:SetAnchor(TOPRIGHT, page, TOPRIGHT, 0, 0)
-    local x = 6
     for _, column in ipairs(COLUMNS) do
         local key = column.key
         local head = LibFury.Make(NAME .. "Head" .. key, page, "Button", { OnClicked = function() SortBy(key) end })
         head:SetFont(T.Font(T.FONT_SMALL))
         head:SetNormalFontColor(T.SUB:UnpackRGBA())
         head:SetMouseOverFontColor(T.TEXT:UnpackRGBA())
-        head:SetDimensions(column.width - 6, 24)
+        head:SetHeight(24)
         head:SetHorizontalAlignment(TEXT_ALIGN_LEFT)
-        head:SetAnchor(TOPLEFT, page, TOPLEFT, x, 40)
         T.Tip(head, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_SORT_TIP))
         I.win.heads[key] = head
-        x = x + column.width
     end
+    PlaceCells(page, I.win.heads, 40)
     local scroll = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "Scroll", page, "ZO_ScrollContainer")
-    scroll:SetAnchor(TOPLEFT, page, TOPLEFT, 0, 66)
-    scroll:SetAnchor(TOPRIGHT, page, TOPRIGHT, 0, 66)
-    scroll:SetHeight(ROW_H * 8)
-    I.win.child = scroll:GetNamedChild("ScrollChild")
+    scroll:SetAnchor(TOPLEFT, page, TOPLEFT, 0, LIST_TOP)
+    scroll:SetAnchor(TOPRIGHT, page, TOPRIGHT, 0, LIST_TOP)
+    I.win.scroll, I.win.child = scroll, scroll:GetNamedChild("ScrollChild")
+    I.win.pending, I.win.completed = Section("Pending"), Section("Completed", true)
     I.win.empty = Label(NAME .. "Empty", page, T.FONT_BODY, T.MUTED)
     I.win.empty:SetAnchor(TOPLEFT, page, TOPLEFT, 6, 74)
     I.win.empty:SetAnchor(TOPRIGHT, page, TOPRIGHT, -6, 74)
     I.win.piecesHead = Label(NAME .. "PiecesHead", page, T.FONT_BODY, T.WARN)
     I.win.piecesHead:SetAnchor(TOPLEFT, scroll, BOTTOMLEFT, 6, 10)
     I.win.picks = WINDOW_MANAGER:CreateControl(NAME .. "Picks", page, CT_CONTROL)
-    I.win.picks:SetWidth(W - 32)
     I.win.picks:SetAnchor(TOPLEFT, I.win.piecesHead, BOTTOMLEFT, 0, 6)
-    I.win.pieces = PieceList(NAME .. "Pieces", page, T.FONT_SMALL)
+    I.win.pieces = PieceList(NAME .. "Pieces", page, T.FONT_SMALL, W - 64)
     I.win.pieces.scroll:SetAnchor(TOPLEFT, I.win.picks, BOTTOMLEFT, 0, 8)
     I.win.pieces.scroll:SetAnchor(BOTTOMRIGHT, page, BOTTOMRIGHT, 0, 0)
 end
 
 -- The window
-local function ShowTab(key)
-    for name, tab in pairs(I.win.tabs) do
-        QOL.Theme.TabActive(tab.button, name == key)
-        tab.control:SetHidden(name ~= key)
-    end
-    I.win.tab = key
-    if key == "orders" then
-        I.win.box:LoseFocus()
-        ShowOrders()
-    else
-        Refresh()
-    end
-end
-
-local function MakeTabs(top)
-    local T = QOL.Theme
-    local bar = WINDOW_MANAGER:CreateControl(NAME .. "Tabs", top, CT_CONTROL)
-    bar:SetAnchor(TOPLEFT, top, TOPLEFT, 20, 54)
-    bar:SetAnchor(TOPRIGHT, top, TOPRIGHT, -20, 54)
-    bar:SetHeight(32)
-    I.win.tabs = {}
-    local last
-    for _, key in ipairs({ "new", "orders" }) do
-        local button = T.Tab(NAME .. "Tab" .. key, bar, { OnClicked = function() ShowTab(key) end })
-        button:SetHeight(32)
-        if last then
-            button:SetAnchor(LEFT, last, RIGHT, 4, 0)
-        else
-            button:SetAnchor(LEFT, bar, LEFT, 0, 0)
-        end
-        last = button
-        local control = WINDOW_MANAGER:CreateControl(NAME .. "Page" .. key, top, CT_CONTROL)
-        control:SetAnchor(TOPLEFT, top, TOPLEFT, 16, 98)
-        control:SetAnchor(BOTTOMRIGHT, top, BOTTOMRIGHT, -16, -16)
-        I.win.tabs[key] = { button = button, control = control }
-    end
-    T.TabLine(NAME .. "TabLine", bar)
-    local first = I.win.tabs.new.button
-    first:SetText(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_TAB_NEW))
-    first:SetWidth(first:GetLabelControl():GetTextWidth() + 28)
-    TabTexts()
-    T.Tip(first, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_HINT))
-    T.Tip(I.win.tabs.orders.button, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_TAB_ORDERS_TIP))
-end
-
-local function MakeNewPage(page)
-    local T = QOL.Theme
-    local hint = Label(NAME .. "Hint", page, T.FONT_SMALL, T.MUTED)
-    -- check-ok text-under-text: the hint is one short line in all 7 languages (the window is 760 wide, never resized)
-    hint:SetAnchor(TOPLEFT, page, TOPLEFT, 4, 0)
-    hint:SetAnchor(TOPRIGHT, page, TOPRIGHT, -4, 0)
-    hint:SetText(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_HINT))
-
-    local boxBg = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "BoxBg", page, "ZO_MultiLineEditBackdrop_Keyboard")
-    boxBg:SetAnchor(TOPLEFT, page, TOPLEFT, 0, 26)
-    boxBg:SetAnchor(TOPRIGHT, page, TOPRIGHT, 0, 26)
-    boxBg:SetHeight(110)
-    local box = WINDOW_MANAGER:CreateControlFromVirtual(NAME .. "Box", boxBg, "ZO_DefaultEditMultiLineForBackdrop")
-    box:SetFont(T.Font(T.FONT_SMALL))
-    box:SetMultiLine(true)
-    box:SetNewLineEnabled(true)
-    box:SetMaxInputChars(5000)
-    box:SetHandler("OnTextChanged", function() Refresh() end)
-    T.SkinEdit(boxBg, box)
-    I.win.box = box
-
-    I.win.who = Label(NAME .. "Who", page, T.FONT_BODY, T.WARN)
-    I.win.who:SetAnchor(TOPLEFT, boxBg, BOTTOMLEFT, 4, 12)
-    I.win.who:SetAnchor(TOPRIGHT, boxBg, BOTTOMRIGHT, -4, 12)
-
-    I.win.list = PieceList(NAME .. "List", page, T.FONT_BODY)
-    I.win.list.scroll:SetAnchor(TOPLEFT, I.win.who, BOTTOMLEFT, 0, 10)
-    I.win.list.scroll:SetAnchor(BOTTOMRIGHT, page, BOTTOMRIGHT, 0, -46)   -- ends above the buttons
-
-    I.win.add = T.Button(NAME .. "Add", page, zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ADD), 0), Add,
-        GetString(SI_FURYSQUALITYOFLIFE_CRAFT_ADD_TIP))
-    I.win.add:SetAnchor(BOTTOMLEFT, page, BOTTOMLEFT, 4, 0)
-    local clear = T.Button(NAME .. "Clear", page, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CLEAR), function()
-        I.win.box:SetText("")
-    end, GetString(SI_FURYSQUALITYOFLIFE_CRAFT_CLEAR_TIP))
-    clear:SetAnchor(LEFT, I.win.add, RIGHT, 10, 0)
-end
-
 local function Make()
     if I.win then return end
     local T = QOL.Theme
@@ -489,17 +470,22 @@ local function Make()
     T.NotMain(top)
     T.TitleIcons(top, close)
 
-    MakeTabs(top)
-    MakeNewPage(I.win.tabs.new.control)
-    MakeOrdersPage(I.win.tabs.orders.control)
+    local page = WINDOW_MANAGER:CreateControl(NAME .. "Page", top, CT_CONTROL)
+    page:SetAnchor(TOPLEFT, top, TOPLEFT, 16, PAGE_TOP)
+    page:SetAnchor(BOTTOMRIGHT, top, BOTTOMRIGHT, -16, -16)
+    MakeOrdersPage(page)
+    I.MakeNew(top)
+    T.Resizable(top, { minW = W, minH = MIN_H, onSize = Layout,
+        get = function() return QOL.SV().craftSize or { w = W, h = H } end,
+        save = function(w, h) QOL.SV().craftSize = { w = w, h = h } end }):Fit()
 
     local fragment = ZO_SimpleSceneFragment:New(top)
     fragment:RegisterCallback("StateChange", function(_, newState)
         if newState == SCENE_FRAGMENT_SHOWING then
-            ShowTab(I.win.tab or "new")
+            ShowOrders()
         elseif newState == SCENE_FRAGMENT_HIDDEN then
-            I.win.box:LoseFocus()
-            T.HideTip()
+            I.CloseNew()
+            I.CloseGuide()
         end
     end)
     local scene = ZO_Scene:New(SCENE, SCENE_MANAGER)
@@ -513,11 +499,11 @@ function QOL.ToggleCraftOrder()
         SCENE_MANAGER:Hide(SCENE)
     else
         SCENE_MANAGER:Show(SCENE)
-        if I.win.tab ~= "orders" then I.win.box:TakeFocus() end
     end
 end
 
 function QOL.InitCraftOrder()
     QOL.Theme.Slash(function() QOL.ToggleCraftOrder() end, "/fcraftorder")
+    QOL.SV().craftView = nil   -- a saved choice that nothing reads
     I.OrdersChanged()
 end

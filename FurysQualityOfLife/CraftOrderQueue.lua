@@ -326,11 +326,14 @@ local function OnLeave()
 end
 
 -- Listens for stations only while an order of this account is in work.
+local watching = false
 local function Watch()
     local needed = false
     if I.Ready() then
         for _, order in ipairs(Orders()) do needed = needed or I.InWork(order) end
     end
+    if needed == watching then return needed end
+    watching = needed
     if needed then
         EVENT_MANAGER:RegisterForEvent(NAME, EVENT_CRAFTING_STATION_INTERACT, OnStation)
         EVENT_MANAGER:RegisterForEvent(NAME, EVENT_END_CRAFTING_STATION_INTERACT, OnLeave)

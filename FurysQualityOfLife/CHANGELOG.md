@@ -1,5 +1,12 @@
 # Fury's Quality of Life changelog
 
+## 2027.01.01.25
+- Crafting order: one page instead of two tabs. Pending orders are on top, and completed orders are under a divider. The View drop-down is gone, because you always see both.
+- Crafting order: the New order button opens a pop-up to paste the order into. After Add it closes, and the new order is selected in the list.
+- Crafting order: drag the window's edges or corners to resize it. It keeps its size.
+- Crafting order: a new Start here button explains it all in eight short steps, from the order form on Discord to the mail with C.O.D.
+- There are new files: restart the game once, /reloadui is not enough.
+
 ## 2027.01.01.24
 - Crafting order: when you already picked how to mail a finished order, "Order ready" no longer comes up over the mail and asks again.
 - Crafting order: its pop-ups sit in the left third of the screen, clear of the game's own questions in the middle.

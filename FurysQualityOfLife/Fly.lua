@@ -508,7 +508,6 @@ function QOL.RefreshSafeFall()
 end
 
 function QOL.InitFly()
-    QOL.SV().flyTrace = nil   -- a test recording, nothing reads it
     if QOL.SV().flyLeft then EVENT_MANAGER:RegisterForEvent(NAME, EVENT_PLAYER_ACTIVATED, OnActivated) end
     QOL.RefreshSafeFall()
 end

@@ -152,9 +152,5 @@ function QOL.RefreshWerewolf()
 end
 
 function QOL.InitWerewolf()
-    local sv = QOL.SV()
-    -- One switch became two: on stays on for both
-    if sv.wolfHold then sv.wolfPounce, sv.wolfBack = true, true end
-    sv.wolfHold = nil
     if AnyOn() then QOL.RefreshWerewolf() end
 end

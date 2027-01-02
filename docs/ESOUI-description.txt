@@ -38,7 +38,7 @@ Tired of clicking forty items into the deconstruct slot one by one, or of starin
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/Fury-s-Quality-of-Life/main/docs/images/divider.png[/IMG]
 [CENTER][YOUTUBE]6ZNde13Ybws[/YOUTUBE]
 [SIZE="1"][URL="https://www.youtube.com/watch?v=6ZNde13Ybws"]Watch it on YouTube[/URL][/SIZE][/CENTER]
-Type [FONT="Courier New"][B]/fcraftorder[/B][/FONT], paste the order code from Discord, and click Add. The pieces are made when you open the crafting stations. Needs LibLazyCrafting (in Minion, search for LibLazyCrafting).
+Type [FONT="Courier New"][B]/fcraftorder[/B][/FONT], press New order, paste the order code from Discord, and click Add. The pieces are made when you open the crafting stations. Needs LibLazyCrafting (in Minion, search for LibLazyCrafting).
 [LIST]
 [*][B]What to do next:[/B] a small panel names the station to go to, counts what is left and says which materials are missing. Glyphs go on the pieces by themselves.
 [*][B]Asks first:[/B] a pop-up lists the pieces before a station makes anything. You can turn it off in the settings.

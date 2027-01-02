@@ -196,7 +196,7 @@ local function Refresh()
     I.win.add:SetEnabled(n > 0)
 end
 
--- Accepted orders: the saved list
+-- The orders you took: the saved list
 --   sv.craftOrders = { { name, level, tip, time, links = { ... }, sent = { [n] = true }, mails, cod, done } }
 --   cod = the part of the tip already asked as COD; what the crafting adds: CraftOrderQueue.lua
 local function Orders()
@@ -273,26 +273,14 @@ local function ShareOut(first)
     return shares
 end
 
-local function OpenCount()
-    local n = 0
-    for _, order in ipairs(Orders()) do if not order.done then n = n + 1 end end
-    return n
-end
-
-local function TabTexts()
-    local tab = I.win.tabs.orders.button
-    tab:SetText(zo_strformat(GetString(SI_FURYSQUALITYOFLIFE_CRAFT_TAB_ORDERS), OpenCount()))
-    tab:SetWidth(tab:GetLabelControl():GetTextWidth() + 28)
-end
-
 -- `text`: the box as it was when the order was read. It is emptied so a second click can't add the same
 -- order again; another order pasted meanwhile stays.
 local function Accept(order, text)
     local orders = Orders()
     orders[#orders + 1] = order
     if I.win.box:GetText() == text then I.win.box:SetText("") end   -- OnTextChanged refreshes the list
-    TabTexts()
     I.StartOrder(order)
+    I.Taken(order)
 end
 
 local function Add()
@@ -323,4 +311,4 @@ local function Add()
 end
 
 I.NAME, I.Ready, I.Line, I.Refresh, I.Orders, I.SentCount = NAME, Ready, Line, Refresh, Orders, SentCount
-I.CraftedIn, I.TakeMatch, I.ShareOut, I.TabTexts, I.Add, I.SamePiece = CraftedIn, TakeMatch, ShareOut, TabTexts, Add, SamePiece
+I.CraftedIn, I.TakeMatch, I.ShareOut, I.Add, I.SamePiece = CraftedIn, TakeMatch, ShareOut, Add, SamePiece
